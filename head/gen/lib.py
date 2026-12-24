@@ -83,8 +83,10 @@ TO_DIGITIZER = ("MISO", "RAMP_FLAG", "LOCK")
 
 
 def header():
-    """2 x 20 pins at 2.54 mm. The digitizer's 3.3 V outputs are modelled as drivers that float until it is configured."""
-    out = dict(voh=Level(v=2.9), vol=Level(v=0.4), hiz=True, out_max=3.47)        # ECP5 LVCMOS33: VCCIO - 0.4 with VCCIO 3.3
+    """2 x 20 pins at 2.54 mm. The digitizer's 3.3 V outputs are modelled as drivers that float until it is configured.
+    outside=True: they are another board's, on its own supply. In the states that say so (circuit.STATES) they can be high
+    while the head has no power, which naming V6 as their supply had hidden (an outside review, 2026-12-24, F-01)."""
+    out = dict(voh=Level(v=2.9), vol=Level(v=0.4), hiz=True, out_max=3.47, outside=True)   # ECP5 LVCMOS33: VCCIO - 0.4, VCCIO 3.3
     inp = dict(vih=Level(v=2.0), vil=Level(v=0.8), abs_v=3.6, above_rail=1e9)
     pins = []
     for n, name in HEADER.items():
@@ -256,7 +258,8 @@ def xo50():
     """YXC YSO110TR, 3225 body. OE has the maker's pull-up; it is tied high all the same."""
     pins = [Pin(1, "OE", ANA), Pin(2, "GND", GND), Pin(3, "OUT", OUT, "VDD", voh=Level(frac=0.9), vol=Level(frac=0.1)), Pin(4, "VDD", PWR)]
     return PartType("50 MHz", pins, mpn="OT2EL4C4JI-111OLP-50M", lcsc="C5203552", footprint="Oscillator:Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm",
-                    supplies={"VDD": dict(vmin=1.62, vmax=3.63, absmax=4.0, cite="YSO110TR data sheet: 1.8 to 3.3 V, +-10 %; maximum not found")},
+                    supplies={"VDD": dict(vmin=1.62, vmax=3.63, absmax=4.0, cite="YSO110TR data sheet, page 1: 'VDD 1.8 V ~ 3.3 V' and no more. The 10 % each way and the 4.0 V are ASSUMED, "
+                                                     "as such oscillators are usually specified: the maker is to be asked (docs/TO_FETCH.md)")},
                     current={"VDD": 12.0}, prefix="Y", provisional=False, cite="ot2el_50m_C5203552.pdf page 1 (an image): 12 mA at most at 3.3 V, 41 to 54 MHz; "
                     "duty cycle 45 to 55 %; edges 4 ns at most; jitter 0.7 ps at most, 12 kHz to 20 MHz", desc="crystal oscillator")
 
@@ -291,7 +294,8 @@ def tvs(volts):
     KiCad's D_SMA: pad 1 is the cathode."""
     code = {"SMAJ7.0A": "C266335", "SMAJ13A": "C153724", "SMAJ26A": "C309879"}[volts]
     return PartType(volts, [Pin(1, "K", PAS), Pin(2, "A", PAS)], mpn=volts, lcsc=code, footprint="Diode_SMD:D_SMA", prefix="D",
-                    provisional=False, cite="JLCPCB's listing", desc="transient suppressor")
+                    provisional=False, desc="transient suppressor",
+                    cite={"SMAJ7.0A": "smaj7a_C266335.pdf, the table", "SMAJ26A": "smaj26a_C309879.pdf, the table"}.get(volts, "JLCPCB's listing"))
 
 
 def test_pad():

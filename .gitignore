@@ -51,3 +51,5 @@ __pycache__/
 /design_reviews/_runs/
 /design_reviews/*/project/
 /design_reviews/*/work/big/
+/design_reviews/*/work/*.log
+/design_reviews/*/work/netlist/

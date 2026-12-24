@@ -171,11 +171,16 @@ def decode(r):
                 trig_a=r[58] >> 4, ramp_en=r[58] & 1, low=signed33(75, 3), high=signed33(79, 4), segments=segs)
 
 
-def run(r, period):
+def run(r, period, late=False):
     """The ramp engine as the data sheet describes it, cycle by cycle, from the registers alone: one period of `period`
     phase-detector cycles with the trigger in its first cycle. Yields (the fraction's offset from its start, flag 0) for each
-    cycle. An increment is taken to act from the first cycle of its tick. For tests and for the sum below; it is not a model
-    of the loop, and it knows only the kind of list this file writes: segment 0 waits for trigger A."""
+    cycle. For tests and for the sum below; it is not a model of the loop, and it knows only the kind of list this file
+    writes: segment 0 waits for trigger A.
+
+    **The data sheet does not say whether a tick's increment acts in that tick or in the next.** late=False: in that tick
+    (the first tick of the sweep is already one step up); late=True: in the next (the first tick is still at the start).
+    The two sums differ by the sweep's whole height, 44,450,000 here, which is 0.65 of a turn of the spurs' phase:
+    which it is has to be measured (docs/BRINGUP.md, step 9b), and start_for() below turns the measurement into a start."""
     segs = decode(r)["segments"]
     assert segs[0]["next_trig"] == 1 and segs[0]["inc"] == 0 and segs[0]["reset"], "segment 0 must wait at the start for trigger A"
     acc, k, n = 0, segs[0]["nxt"], 0
@@ -189,27 +194,30 @@ def run(r, period):
                 yield 0, s["flag"] & 1
             return
         for _ in range(s["length"]):
-            acc += s["inc"]
+            if not late:
+                acc += s["inc"]
             for _ in range(2 if s["two_cycles"] else 1):
                 yield acc, s["flag"] & 1
                 n += 1
+            if late:
+                acc += s["inc"]
         k = s["nxt"]
     raise ValueError("the sweep is longer than the period: the next trigger would come while it runs")
 
 
-def turn(s, period):
+def turn(s, period, late=False):
     """How far the phase of an integer-boundary spur moves on from one sweep to the next, as a part of a turn: the sum of the
     fraction over every phase-detector cycle of one period, less its whole turns (docs/SYSTEM.md, "Spurs where the sweep
     crosses..."; the same sum as sim/boundary_spurs.py makes in closed form, made here by running the registers)."""
-    total = s.start * period + sum(a for a, _ in run(registers(s), period))
+    total = s.start * period + sum(a for a, _ in run(registers(s), period, late))
     return (total % DEN) / DEN
 
 
-def quiet_starts(s, period, near=None, count=2):
+def quiet_starts(s, period, near=None, count=2, late=False):
     """The start fractions nearest `near` for which that phase comes round to the same place every second sweep, which is every
     sweep of one polarization when two take turns: twice the sum is a whole number of turns."""
     near = s.start if near is None else near
-    rest = sum(a for a, _ in run(registers(s), period))
+    rest = sum(a for a, _ in run(registers(s), period, late))
     half = DEN // 2
     g = math.gcd(period, half)
     if rest % g:
@@ -220,6 +228,23 @@ def quiet_starts(s, period, near=None, count=2):
     return sorted((s0 + step * j for j in range(k - count, k + count + 1) if 0 <= s0 + step * j < DEN), key=lambda v: abs(v - near))[:count]
 
 
+def start_for(start, measured_turn, period, reach=1 << 18):
+    """From what the bench shows to the start that is quiet, without knowing how the part counts: with the start at `start`
+    the spurs' line stood at `measured_turn` of the sweep rate (step 9b: a thousand sweeps of a cable, transformed across
+    the sweeps). Returns the start nearest to it for which twice that phase is a whole turn, and how far from whole it stays
+    (of a turn). If the line's sign was taken wrongly the answer is wrong by the same amount the other way: try both."""
+    m = round(measured_turn * DEN)
+    best = None
+    for d in sorted(range(-reach, reach + 1), key=abs):
+        r = (2 * (m + d * period)) % DEN
+        r = min(r, DEN - r)
+        if best is None or r < best[1]:
+            best = (start + d, r)
+            if r == 0:
+                break
+    return best[0], best[1] / DEN
+
+
 def main():
     s = Sweep()
     r = registers(s)
@@ -227,9 +252,10 @@ def main():
           % (s.f_pd / 1e6, s.start_hz() / 1e6, s.span_hz() / 1e6, s.linear * 2e6 / s.f_pd, s.slope_hz_per_s() / 1e9,
              s.back / s.f_pd * 1e6, s.cycles() / s.f_pd * 1e6))
     period = 110000
-    print("with a trigger every %.0f us the spurs' phase moves %.4f of a turn a sweep; quiet starts near this one: %s"
-          % (period / s.f_pd * 1e6, turn(s, period),
-             ", ".join("%d (%.4f MHz)" % (q, s.hz(q) / 1e6) for q in quiet_starts(s, period))))
+    for late in (False, True):
+        print("with a trigger every %.0f us, an increment acting in %s: the spurs' phase moves %.4f of a turn a sweep; quiet starts: %s"
+              % (period / s.f_pd * 1e6, "the next tick" if late else "its own tick", turn(s, period, late),
+                 ", ".join("%d (%.4f MHz)" % (q, s.hz(q) / 1e6) for q in quiet_starts(s, period, late=late))))
     print("registers that are not zero:")
     for k in sorted(r):
         if r[k]:

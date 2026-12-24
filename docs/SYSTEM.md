@@ -59,7 +59,8 @@ target, cured with a loop of 60 kHz. Ours is 290 kHz, and until the review of 20
 - **Where the lines fall is arithmetic.** Locked, the oscillator's phase against the grid of 100 MHz multiples moves on each cycle by the
   fraction then in the registers. Summed over one period from trigger to trigger, what is left over after whole turns is how far the
   burst's phase has moved by the next sweep. With the start at 5655.000 MHz and a period of 1100 us it is 0.378 of a turn: lines at
-  111 Hz either side of zero in each polarization. **With the start at 5654.2160 or 5657.3410 MHz it is nothing or a half**, the burst
+  111 Hz either side of zero in each polarization. **With the start at 5654.2160 or 5657.3410 MHz it is nothing or a half** (if the synthesizer makes a step in the tick that counts
+  it; if one tick later, at 5653.6502 or 5656.7752 MHz: the data sheet does not say, and the bench decides, [BRINGUP.md](BRINGUP.md) step 9b), the burst
   is identical in every sweep of one polarization, and it sits at 0 Hz with the leakage, where taking the mean sweep away removes both.
 - So the wide loop stays, the firmware chooses its start frequency by this sum, and the bench checks it (step 9b). The narrower loop
   is three values on the board if the spur turns out stronger than -30 dBc. The trigger must come from the head's own clock, or none

@@ -14,7 +14,7 @@
 //   - less than 8 dB on the dummy load more often than one sweep in sixteen (the load is two eighth-watt resistors);
 //   - a change of the transmit switch with the amplifier on; a change of the amplifier with a signal at its input;
 //   - a word on the serial wires while a sweep's flag is high, or a host's word while sweeps run;
-//   - to go on transmitting when the host has gone quiet (WDOG sweeps without a write of CTRL with ARM set);
+//   - to go on transmitting when the host has gone quiet (WDOG sweeps without a write of WDOG);
 //   - to keep the amplifier on when the synthesizer does not answer the trigger with its flag within FLAG_BY.
 //
 // At reset every output is low, which is the head's own resting state: amplifier off, switch on the dummy load, latches low.
@@ -28,7 +28,8 @@
 //   10 T_ON      rw   clocks before the trigger at which the amplifier is switched on (600: 12 us; at least 400). Not while running
 //   14 LOCK_MIN  rw   clocks that LOCK must have been high (250: 5 us). Not while running
 //   18 N_SWEEPS  rw   ARM clears itself after this many transmitted sweeps; 0: no limit
-//   1C WDOG      rw   ARM clears itself after this many triggers without a write of CTRL with ARM set (2048); 0: never
+//   1C WDOG      rw   ARM clears itself after this many triggers without a write of this register, or of CTRL with ARM set
+//                     (2048); 0: never. Writing it again is how a host says that it is still there: it arms nothing
 //   20 STATUS    r    0 LOCK  1 RAMP_FLAG  2 PA_EN  4:3 TX_SEL  5 running  6 serial busy  7 attenuator known  14:8 attenuator now
 //                     19:16 state  20 LOCK long enough
 //   24 FAULT     r/w1c 0 LOCK fell in a sweep  1 no flag came  2 the flag rose before the attenuator was set  3 watchdog
@@ -312,7 +313,7 @@ module head_ctrl #(
             8'h10: if (running) fault[4] <= 1'b1; else t_on <= (bus_wdata[15:0] < T_ON_MIN) ? T_ON_MIN : bus_wdata[15:0];
             8'h14: if (running) fault[4] <= 1'b1; else lock_min <= bus_wdata[15:0];
             8'h18: n_sweeps <= bus_wdata[15:0];
-            8'h1C: wdog <= bus_wdata[15:0];
+            8'h1C: begin wdog <= bus_wdata[15:0]; wd_left <= bus_wdata[15:0]; end      // "the host is still here"
             8'h24: fault <= fault & ~bus_wdata[5:0];
             8'h44: if (running) fault[4] <= 1'b1; else flag_by <= bus_wdata[15:0];
             8'h3C: if (running || run || spi_busy || state != P_OFF) fault[5] <= 1'b1;

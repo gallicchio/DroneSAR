@@ -8,11 +8,10 @@
 `default_nettype none
 module head_bench_top #(
     parameter CLKS_PER_BIT = 434,         // 115,200 baud
-    parameter WATCH_TIMEOUT = 4096,
-    parameter WATCH_GOOD = 64
+    parameter WATCH_HALF = 256            // clk_aux's cycles in 512 of the head's: 256 at 25 MHz
 ) (
     input  wire       clk50,              // the head's clock
-    input  wire       clk_aux,            // the FPGA board's own, 2 to 100 MHz: only to see whether the head's is running
+    input  wire       clk_aux,            // the FPGA board's own (25 MHz, or say which with WATCH_HALF): only to see whether the head's is running
     input  wire       uart_rx,
     output wire       uart_tx,
     output wire       sck, mosi, pll_le, att_le,
@@ -27,7 +26,7 @@ module head_bench_top #(
     output wire [3:0] led                 // 0: LOCK (blinking: no clock from the head)  1: sweeps running  2: the amplifier's line, stretched  3: a fault
 );
     wire alive, rst;
-    clk_watch #(.TIMEOUT(WATCH_TIMEOUT), .GOOD(WATCH_GOOD)) u_watch (.clk_aux(clk_aux), .clk50(clk50), .alive(alive), .rst50(rst));
+    clk_watch #(.HALF_AUX(WATCH_HALF)) u_watch (.clk_aux(clk_aux), .clk50(clk50), .alive(alive), .rst50(rst));
     assign head_alive = alive;
 
     wire        bus_we;

@@ -63,8 +63,14 @@ def power(c):
     12 V is for the VCO's tuning voltage only."""
     c.block = "power"
     c.add("D1", lib.tvs("SMAJ7.0A"), K="V6", A="GND")
-    # R4003 first, then the suppressor: whatever the battery lead does, D2 carries (V - 30 V) / 100 ohm and holds the regulator's
-    # input under its 36 V. The resistor also makes a low-pass with C4003 at 300 to 600 Hz for the motor controllers' ripple, and costs
+    # R4003 first, then the suppressor. D2's data sheet (smaj26a_C309879.pdf): it stands off 26 V, breaks down between 28.9 and
+    # 31.9 V at 1 mA, and reaches its "clamping voltage" of 42.1 V only at 9.5 A, which 100 ohm before it never lets flow: between
+    # those two points it rises 1.07 V for each ampere at most. A lead that rings to twice a full 6S pack (50.4 V) sends 0.18 A:
+    # 32.1 V at the regulator, 34.0 V with the diode at 85 C (its breakdown taken 6 % higher there: an estimate, the sheet gives no
+    # coefficient). The regulator is for 35 V in use and 36 V at most. A pulse must reach 145 V at the pin before 35 V is passed
+    # with the diode hot (324 V cold): docs/HEAD_INTERFACE.md asks the digitizer to keep the pin under 60 V. (Until the outside
+    # review of 2026-12-24 this said only "holds the regulator's input under its 36 V", from a listing.)
+    # The resistor also makes a low-pass with C4003 at 300 to 600 Hz for the motor controllers' ripple, and costs
     # 0.5 V at 5 mA. 0603: it takes the 8 W, 0.3 ms pulse of a battery plugged in (an estimate from makers' pulse curves).
     c.two("R4003", R("100R", "0603"), "V12", "V12F")
     c.add("D2", lib.tvs("SMAJ26A"), K="V12F", A="GND")
@@ -367,7 +373,10 @@ def rf_nets(c):
 
 
 STATES = [dict(name="running"), dict(name="digitizer not configured", configured=False),
-          dict(name="head unpowered", off=("V6", "V12", "V12F"))]
+          dict(name="head unpowered", off=("V6", "V12", "V12F")),
+          # the bench: a controller on its own supply, and nothing yet (or no longer) on the head's. docs/HEAD_INTERFACE.md forbids
+          # a high line then; this state says what happens if one is high all the same
+          dict(name="head unpowered, its controller powered and driving", off=("V6", "V12", "V12F"), outside=True)]
 
 
 # loads that reach their part through a choke, not a supply pin: qpl9503, 56 mA typical and 90 at most, each

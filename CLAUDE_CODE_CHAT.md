@@ -733,3 +733,15 @@ the full lists are in the three survey files.
 ## Prompt 11 (2026-12-24, 10:38, the same)
 
 > OpenRouter has more credits now, and Kimi can be run as a reviewer.
+
+## Relayed by another session (2026-12-24, about 11:00, the same turn)
+
+Not typed here: another of Jason's Claude sessions on this machine passed on words it says he gave it at 10:50, for all sessions:
+
+> Tell all of the active claude agents that they should write gateware and firmware today before 11:30pm before tokens expire. Simulate and debug it.
+
+> They should each simulate and debug.
+
+It added, as its own: that this is not his approval of anything a session must ask him about; that the machine is busy, so `nice`,
+few threads, small simulations; and that a project with neither FPGA nor microcontroller should say so. Taken up here on its merits:
+the head's bring-up needs a controller anyway, and writing one orders nothing and changes no board file.

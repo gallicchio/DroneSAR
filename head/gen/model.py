@@ -490,6 +490,8 @@ class Circuit:
 
     def _pin_off(self, inst, p, st):
         """A pin is unpowered when its own supply is off (a logic pin), or its part's every supply is (an analog one)."""
+        if st.get("outside") and p.spec.get("outside"):
+            return False                                 # DroneSAR: a connector's pin that another board drives from its own supply
         if p.domain:
             r = self.supply_of(inst, p, st)
             return r is not None and r[1] == 0
@@ -497,6 +499,8 @@ class Circuit:
 
     def _pin_volts(self, inst, p, st):
         """The most a source pin can put out: its own supply's top, or its part's highest supply."""
+        if st.get("outside") and p.spec.get("outside"):
+            return p.spec.get("out_max", 0.0)            # DroneSAR: the other board is on, whatever this one's rails do
         if p.domain:
             r = self.supply_of(inst, p, st)
             return min(r[1], p.spec.get("out_max", 1e9)) if r else 0.0
@@ -558,6 +562,19 @@ class Circuit:
                     if v <= limit + 1e-9:
                         continue
                     ma = (v - limit) / r * 1000 if r > 0 else float("inf")
+                    if st.get("outside"):
+                        # DroneSAR, after the outside review of 2026-12-24 (F-01). This state is one the interface forbids and the
+                        # controller's logic keeps from happening; no part on this board can prevent it. So it is listed at every
+                        # build and fails none: what the rule protects, and by how much the resistors bound the harm. A data sheet
+                        # that gives a voltage limit and no current permits no current.
+                        if "clamp_ma" not in p.spec or ma > clamp:
+                            self.say("note", "into an unpowered part",
+                                     "[%s] %s can put %.2f V through %.0f ohm into %s %s on %s, whose supplies are off: %.1f mA, %s "
+                                     "the %.0f mA this check %s (the data sheet: %.1f V over the supply and no more). "
+                                     "docs/HEAD_INTERFACE.md forbids the state; nothing on this board prevents it"
+                                     % (st["name"], what, v, r, inst.ref, p.name, net, ma, "OVER" if ma > clamp else "under",
+                                        clamp, "is given" if "clamp_ma" in p.spec else "ASSUMES", limit))
+                        continue
                     if ma > clamp:
                         self.say("error", "into an unpowered part",
                                  "[%s] %s pushes up to %.2f V%s into %s %s on %s, whose supplies are off: %s "

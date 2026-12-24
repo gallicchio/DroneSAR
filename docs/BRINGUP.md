@@ -129,7 +129,9 @@ and the cable's loss are known, so its height checks the whole level plan at onc
 move. Everything belongs at 0 Hz. Lines elsewhere, the same at every range, are the synthesizer's boundary spurs coming round at a different phase in each sweep, and their place
 says by how much: at 0.378 of a turn a sweep (the start at 5655.000 MHz, by `sim/boundary_spurs.py`) they stand at 0.378 of the sweep rate. Move the start to a quiet one
 (5654.2160 or 5657.3410 MHz with a period of 1100 us) and they must fall onto 0 Hz. If they fall elsewhere the sum in that script counts the synthesizer's steps wrongly by one:
-correct it there until it predicts what is seen.
+correct it there until it predicts what is seen. Two ways of counting are worked out already: a step made in the tick that counts it
+(those two starts), or one tick later (5653.6502 or 5656.7752 MHz); and whatever the line's place, `start_for(start, place, period)`
+in `firmware/dronesar_head/lmx2491.py` gives the start that puts it at 0 Hz.
 
 **10. The calibration path.** TX_SEL 00, attenuator 31.75 dB, CAL_CHOP at 500 kHz: a line 500 kHz from the leakage in both receivers. It is worth nothing as a number, everything as a habit: the same
 number tomorrow means the same radar.

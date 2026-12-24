@@ -157,12 +157,14 @@ class Head:
         self.bus.write(ATT, q)
         self.bus.write(N_SWEEPS, sweeps)
         self.bus.write(WDOG, watchdog)
+        self.watchdog = watchdog
         self.ctrl = 1 | (2 if armed else 0) | (4 if cal else 0) | (8 if len(a) == 2 else 0) | (a[0] << 4) | (a[-1] << 6)
         self.bus.write(CTRL, self.ctrl)
 
     def kick(self):
-        """The host is still here: without this every `watchdog` sweeps the amplifier stays off."""
-        self.bus.write(CTRL, self.ctrl)
+        """The host is still here: without this every `watchdog` sweeps the amplifier stays off. It arms nothing: a burst
+        that has ended stays ended."""
+        self.bus.write(WDOG, self.watchdog)
 
     def stop(self):
         """No more sweeps; the one that is being transmitted is finished properly. Returns when the core has come to rest."""

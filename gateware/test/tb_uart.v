@@ -3,7 +3,8 @@
 module tb_uart;
     parameter CPB = 8;
     localparam BIT = CPB * 20;
-    reg clk = 0; always #10 clk = ~clk;
+    real half = 10.0; reg on = 1;
+    reg clk = 0; always #(half) clk = on ? ~clk : clk;
     reg uart_rx = 1; wire uart_tx;
     reg aux = 0; always #20.5 aux = ~aux;                // 24.4 MHz: the bench board's own clock, not quite half of the head's
     head_bench_top #(.CLKS_PER_BIT(CPB)) top (.clk50(clk), .clk_aux(aux), .head_alive(), .uart_rx(uart_rx), .uart_tx(uart_tx), .miso(1'b0), .ramp_flag(1'b0), .lock(1'b0),
@@ -21,6 +22,11 @@ module tb_uart;
         begin uart_rx = 0; #(BIT); for (b = 0; b < 8; b = b + 1) begin uart_rx = c[b]; #(BIT); end uart_rx = 1; #(BIT); end
     endtask
     integer fails = 0;
+    task watch(input want, input [8*30-1:0] what);
+        if (top.head_alive !== want || (!want && (uart_tx !== 1'b1 || top.sck || top.pa_en))) begin
+            fails = fails + 1; $display("FAIL the watcher, %0s: alive %b", what, top.head_alive);
+        end else $display("ok   the watcher, %0s: alive %b", what, top.head_alive);
+    endtask
     task ask(input [8*20-1:0] text, input [8*16-1:0] want);
         integer i; reg started;
         begin
@@ -49,8 +55,19 @@ module tb_uart;
         ask("R 10", "00000258");
         ask("W 10 00000001", "K");
         ask("R 10", "00000190");
+        // the watcher: the head's clock still, back, too fast, too slow
+        watch(1, "running");
+        on = 0;       #20000;   watch(0, "the clock still for 20 us");
+        on = 1;       #1000000; watch(1, "back for a millisecond");
+        ask("R 00", "44534331");
+        ask("R 0C", "0000007F");                         // and the controller began again: the 8 dB written above is gone
+        half = 6.25;  #30000;   watch(0, "at 80 MHz for 30 us");
+        half = 10.0;  #1000000; watch(1, "at 50 MHz again");
+        half = 16.67; #30000;   watch(0, "at 30 MHz for 30 us");
+        half = 10.0;  #1000000; watch(1, "at 50 MHz again");
+        half = 10.4;  #1000000; watch(1, "4 % slow: within the window");
         if (fails) $display("tb_uart: %0d FAILED", fails); else $display("tb_uart: all ok");
         $finish;
     end
-    initial begin #50000000; $display("tb_uart: FAILED, no answer"); $finish; end
+    initial begin #80000000; $display("tb_uart: FAILED, no answer"); $finish; end
 endmodule

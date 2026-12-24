@@ -70,6 +70,17 @@ if B:
     check("the quiet starts", sorted(q), sorted({B.quiet_start(9227469), B.quiet_start(9227469 - 2 ** 18), B.quiet_start(9227469 + 2 ** 18)} & set(q)))
     check("the nearest quiet start is the closed form's", q[0], B.quiet_start(9227469))
     check("at a quiet start twice the phase is a whole turn", [(2 * L.turn(L.Sweep(start=v), 110000)) % 1 for v in q], [0.0, 0.0])
+# the other way of counting, which the data sheet leaves open: the sum is less by the sweep's height, and the bench's measurement finds the start
+a, b = (sum(x for x, _ in L.run(r, 110000, late)) for late in (False, True))
+check("an increment acting a tick later lowers the sum by the sweep's height", a - b, 889 * 50000)
+ql = L.quiet_starts(s, 110000, late=True)
+check("that way too there are quiet starts at 1100 us, and they are other ones", (len(ql), set(ql) & set(L.quiet_starts(s, 110000))), (2, set()))
+check("and they are quiet", [(2 * L.turn(L.Sweep(start=v), 110000, late=True)) % 1 for v in ql], [0.0, 0.0])
+for late in (False, True):
+    seen_turn = L.turn(L.Sweep(start=9227469), 110000, late)             # what step 9b would show with the start at 5655 MHz
+    found, off = L.start_for(9227469, seen_turn, 110000)
+    check("from the measured line to a quiet start, counting %s" % ("late" if late else "early"),
+          ((2 * L.turn(L.Sweep(start=found), 110000, late)) % 1, off, abs(found - 9227469) <= 2 ** 18), (0.0, 0.0, True))
 for bad, why in ((dict(back=1000), "a way back under 30 us"), (dict(back=3001), "a way back that does not end at the start")):
     try:
         L.registers(L.Sweep(**bad))

@@ -108,6 +108,16 @@ for a low and 2.64 V or more for a high (0.2 and 0.8 of its supply, data sheet p
 
 - Each has 330 ohm in series and 10 k to ground on the head. **Unplugged, or with an FPGA that is not configured, nothing is sent**: the
   amplifier is off, its input is at full attenuation and its output is on the dummy load. That is three things, any one enough.
+- **No line is driven high while the head has no power.** Four of them (SCK, MOSI, PLL_LE, RAMP_TRIG) go to the synthesizer,
+  whose inputs may be 0.3 V over its supply at most; with its supply at zero a 3.3 V output would put 9.6 mA through each 330 ohm
+  into its protection diodes and feed its rail from behind. A fifth, PA_EN, goes to the amplifier, whose data sheet says "Turn off PA
+  enable prior to turning off VCC". The resistors bound the current; they do not make it allowed. The digitizer switches the head's
+  V6 itself and so knows; on a bench the head's clock is the sign of its power, and the controller holds every line low without it
+  ([`gateware/`](../gateware/README.md)); PA_EN needs LOCK besides, which a head without power cannot give. The circuit's check
+  lists the five at every build, in a state of its own ("head unpowered, its controller powered and driving"), as notes: until
+  2026-12-24 it took the digitizer's outputs to be powered from the head's V6 and saw nothing. (An outside review that day, finding
+  F-01, named the four; the corrected check found the fifth. A buffer on the head that tolerates a driven input without supply,
+  one more part and a new layout of that corner, is the other answer: for a rev B, or for Jason to ask for now.)
 - **On the dummy load: 8 dB of attenuation or more for as long as wanted, less only for single sweeps.** The load is two resistors of an eighth of a watt; at 8 dB it takes 0.11 W, at
   4 dB all 0.25. (The first version said 31.75 dB only. But a calibration then sees the amplifier 24 dB under its working level and the attenuator in another state: calibrate at the
   setting that is flown.)
@@ -161,7 +171,10 @@ register table, read from the data sheet and not yet tried on a part. None of th
   so a trigger from any other clock would start each sweep up to 10 ns early or late: 6 degrees of phase at 1 km, different every sweep.
 - **The start frequency and the period are chosen together**, so that the synthesizer's integer-boundary spurs come at the same phase in
   every sweep and the mean sweep removes them with the leakage: [SYSTEM.md](SYSTEM.md), "Spurs where the sweep crosses 5700, 5800 and
-  5900 MHz". With a period of 1100 us that is a start of 5654.2160 or 5657.3410 MHz, not 5655 (`sim/boundary_spurs.py`).
+  5900 MHz". With a period of 1100 us that is a start of 5654.2160 or 5657.3410 MHz, not 5655 (`sim/boundary_spurs.py`),
+  **if the synthesizer makes a step in the tick that counts it; if it makes it one tick later, 5653.6502 or 5656.7752 MHz.** The
+  data sheet does not say, and the two differ by 0.65 of a turn a sweep. Step 9b of the bring-up measures where the spurs' line
+  stands, and `lmx2491.start_for()` in `firmware/` turns that into the start, however the part counts.
 - **An attenuator word is `0x80 0x00` and then the setting with its bits reversed**: a read of register 0, so MISO answers 0x18 each time,
   a free check of the wires. 4 dB is 0x08, 31.75 dB is 0xFE. Pulse PLL_LE after every word. ATT_LE stays low while the synthesizer is
   written, because the attenuator's shift register then holds whatever went by.
@@ -177,7 +190,8 @@ before any board. Each is a rule for whatever stands behind the head; none chang
 - **A second clock watches the head's.** The controller runs on the head's 50 MHz, and that clock stops when the head loses its
   supply. Logic without a clock keeps its outputs where they were: PA_EN high into a head without power, and still high when the
   power comes back to a synthesizer that has forgotten its registers. So a clock of the digitizer's own holds every line low while
-  the head's is still, and holds the controller in reset until it has run again for half a millisecond.
+  the head's is still, or is not at 50 MHz within an eighth (an input with nothing on it can pick up anything), and holds the
+  controller in reset until it has run again, at its frequency, for half a millisecond.
 - **After a reset, no word until RAMP_FLAG has been low for 80 us.** A trigger given just before the reset is answered by the flag
   20 us after it, and the logic no longer knows that it gave one.
 - **When LOCK falls in a sweep the amplifier goes off with a signal at its input.** "Low at once" and "quiet for 1 us before PA_EN
@@ -217,7 +231,14 @@ cost the digitizer a second, step-up converter, one more thing that switches bes
 pin as it is. Behind the pin stand R4003 (100 ohm), then a 26 V suppressor and 50 V capacitors, then the regulator, which is good to
 35 V. The resistor limits what the suppressor must carry when the battery's lead rings, and with the capacitors takes the motor
 controllers' ripple off above some 300 to 600 Hz before the regulator takes off 50 dB more. It drops 0.5 V, so the pin wants 10.5 V at
-least. The digitizer adds a fuse and its own suppressor at the XT60. (Until 2026-12-24 this pin was 10.5 to 13 V, with a 13 V suppressor
+least. The digitizer adds a fuse and its own suppressor at the XT60, **and keeps this pin under 60 V in any pulse**. What the head's own
+protection is good for, from the suppressor's data sheet (Brightking SMAJ26A: it stands off 26 V, breaks down between 28.9 and 31.9 V
+at 1 mA, and clamps at 42.1 V only at 9.5 A): with 100 ohm before it the current stays small, and between those two points its
+voltage rises at most 1.07 V for each ampere. A lead that rings to twice a full pack, 50.4 V, sends 0.18 A through it and leaves
+32.1 V at the regulator, or 34.0 V with the diode at 85 C (breakdown taken 6 % higher there: an estimate, its sheet gives no
+coefficient); the regulator is made for 35 V in use and 36 V at most. A pulse has to reach 145 V at the pin before the regulator
+sees 35 V with the diode hot, 324 V with it cold. Computed, not tried. (An outside review of 2026-12-24 found the earlier words,
+"holds it under 36 V", resting on the 42.1 V of a listing.) (Until 2026-12-24 this pin was 10.5 to 13 V, with a 13 V suppressor
 and 25 V capacitors.)
 
 ## On the bench, before there is a digitizer

@@ -9,10 +9,10 @@ the head before it is ordered: a controller that cannot be written to the interf
 |---|---|
 | `rtl/head_ctrl.v` | **The controller.** Every sweep: amplifier on, attenuator to its setting, trigger, wait for the synthesizer's flag to rise and fall, attenuator to 31.75 dB, amplifier off, transmit switch to the next antenna. 32-bit registers; the map is at the top of the file |
 | `rtl/head_spi.v` | One 24-bit word on SCK and MOSI at 8.3 MHz, then PLL_LE, or PLL_LE and ATT_LE together |
-| `rtl/clk_watch.v` | Is the head's clock running? Holds every line low when it is not |
+| `rtl/clk_watch.v` | Is the head's clock running, and at 50 MHz? Holds every line low when it is not |
 | `rtl/uart_bridge.v` | The registers on a serial line, as text a person can type: `W 0C 00000020` answers `K`, `R 20` answers eight hex digits |
 | `rtl/head_bench_top.v` | The four above as one design for a bench: 2,000 look-up tables and 840 flip-flops (8 % of the smallest ECP5 in use here), no memory, no PLL |
-| `bench/` | That design on ECP5-2ADC-2DAC rev A: a wrapper and its pins. `./build.sh` makes `build/head_bench_ecp5.bit` (104 MHz reached where 50 is asked) |
+| `bench/` | That design on ECP5-2ADC-2DAC rev A: a wrapper and its pins. `./build.sh` makes `build/head_bench_ecp5.bit` (100 MHz reached where 50 is asked) |
 | `test/models/` | **The head as its controller sees it**: the LMX2491 and the PE43711 from their data sheets, the header from the netlist, and 25 rules that count every breach. Written by a separate agent that was not shown the controller; `MODELS.md` there says what each rule is and what the data sheets leave open |
 | `test/tb_*.v` | The tests: below |
 | [`../firmware/dronesar_head/`](../firmware/dronesar_head) | The host's side in Python: `lmx2491.py` makes the synthesizer's registers from a sweep's description; `ctrl.py` is the driver (`Head`), over a serial port or over the simulation |
@@ -59,7 +59,9 @@ In the head and its interface (now in `docs/HEAD_INTERFACE.md`, "What the contro
 
 1. **The controller is clocked by the head, and the head's clock stops when the head loses power.** Logic without a clock keeps
    its outputs: PA_EN high into a dead head, and still high when the power comes back to a synthesizer that has forgotten
-   everything. Hence `clk_watch.v` and a second clock. The digitizer has to have one too.
+   everything. Hence `clk_watch.v` and a second clock, which also refuses a clock that is not at 50 MHz: on the bench the head's
+   clock comes in through a comparator, and a comparator with nothing at its input makes edges of its own. The digitizer has to
+   have a second clock too.
 2. **A reset does not undo a trigger.** Reset 0 to 20 us after a trigger, the controller sent its first word just as the flag
    rose (the reset test, 101 of 2400 clocks). It now waits until the flag has been down for 82 us before any word it sends unasked.
 3. **Read-back cannot be relied on to tell which way round it comes.** The data sheet says neither on which clock edge the data

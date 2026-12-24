@@ -109,6 +109,9 @@ def main():
         h.start(att_db=10, antennas=("H",), sweeps=3)
         bus.wait(6.5 * PERIOD)
         check("three sent, ARM cleared itself, triggers go on", (h.status()["transmitted"] - n0, bus.read(ctrl.CTRL) & 3), (3, 1))
+        h.kick()
+        bus.wait(2 * PERIOD)
+        check("and the host's sign of life does not start it again", (h.status()["transmitted"] - n0, bus.read(ctrl.CTRL) & 3), (3, 1))
         h.stop()
 
         step("less than 4 dB is asked")
@@ -238,7 +241,7 @@ def main():
                 break
             bus.wait(50e-6)
         bus.power(0)
-        bus.wait(400e-6)                                      # the watcher needs 168 us of its own clock
+        bus.wait(30e-6)                                       # the watcher needs 12 us of its own clock
         check("the design knows", bus.peek()["alive"], 0)
         bus.wait(3e-3)
         b = new_breaches()
