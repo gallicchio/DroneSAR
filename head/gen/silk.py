@@ -396,7 +396,7 @@ def labels(S, fps, B):
     for ref, name in (("J1", "TX H"), ("J2", "TX V")):
         x = PL.P[ref][0]
         S.label_any(name, [(x + 7.0 + e, 1.5 + d) for d in (0, 0.3) for e in (0, 0.3, -0.3)], h=1.5, stroke=0.26)
-        S.label_any("OUT +24 dBm", [(x + 7.6 + e, 3.4 + d) for d in (0, 0.2, 0.4) for e in (0, 0.3, 0.6, -0.3)], h=0.8)
+        S.label_any("OUT 28 dBm MAX", [(x + 7.9 + e, 3.4 + d) for d in (0, 0.2, 0.4) for e in (0, 0.3, 0.6, -0.3)], h=0.8, w=0.6)
     for ref, name in (("J3", "RX 1"), ("J4", "RX 2")):
         y = PL.P[ref][1]
         S.label_any(name, [(97.3 + e, y - 4.3 - d) for d in (0, 0.1, 0.2, 0.3) for e in (0, 0.3, -0.3, 0.6)], h=1.0, stroke=0.18)

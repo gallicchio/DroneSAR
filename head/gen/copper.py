@@ -186,6 +186,10 @@ def pad_vias(R, fps, c):
     """3V3_D has users far outside its pour: their capacitors' vias are where the router meets them.
     Each paddle on a grid of vias; each small part's ground or supply pad, and each piece of a shield's foot, on a via of its own."""
     in_pad.drills = [(it.shape[1], it.shape[2]) for it in R.items if it.what == "via"]
+    for ref, away in (("D20", -1), ("D30", 1)):          # the jacks' diodes: 0.36 mm pads, the ground via in the pad, its ring away from the line
+        x, y = PL.pin(ref, "2")
+        if not in_pad(R, "GND", x, y + 0.05 * away, "in pads"):
+            raise SystemExit("no room for %s's ground via" % ref)
     for ref, fp in sorted(fps.items()):
         own = {p.GetNumber() for p in fp.Pads() if p.GetAttribute() == pcbnew.PAD_ATTRIB_PTH}       # a paddle that brings its vias
         for p in fp.Pads():
