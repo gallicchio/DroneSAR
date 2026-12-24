@@ -745,3 +745,113 @@ Not typed here: another of Jason's Claude sessions on this machine passed on wor
 It added, as its own: that this is not his approval of anything a session must ask him about; that the machine is busy, so `nice`,
 few threads, small simulations; and that a project with neither FPGA nor microcontroller should say so. Taken up here on its merits:
 the head's bring-up needs a controller anyway, and writing one orders nothing and changes no board file.
+
+## Response 8 2026-12-24 10:15 - 12:20 Claude Fable 5.2
+
+This answers Prompts 8 to 11 and the relayed request together: they came into one turn.
+
+**In short.** Your four decisions are recorded. The head now has a controller in Verilog and a driver in Python, simulated against
+models of its chips that another agent wrote from the data sheets; every test passes, and nothing has run on hardware. Kimi K3.1 Pro
+reviewed the head and said "do not order as it is" on four findings: each is answered, none by a changed part, and one choice from
+it is yours. The patch is centred in the model. Nothing was ordered or pushed.
+
+### Your decisions, recorded (Prompts 8 to 10)
+
+- **The panel is 2 by 2 with the simple feed, on RO4350B.**
+- **The X-band receiver chip (HMC1113LP5E) is taken without an evaluation board.** The risk is bounded: the HMC908A fits the same
+  pads if the first chip disappoints.
+- **The 8720ES is yours until May 2027** (to 20 GHz; found in `~/lab-instrument-control`'s inventory). So I put the X-band panel and
+  a coupon of that head's stack-up before its schematic: they need the analyzer, the schematic does not. That reordering is mine;
+  say if you want it otherwise.
+- **The FieldFox N9918B is shared and may be used for bring-up.** Which options it has is not known.
+- **The QPA0813's data sheet is read** (`docs/DATASHEETS.md`, `docs/XBAND.md`). Its headline figures are pulsed; the continuous row
+  is 26.4 dBm at 10 dBm in, 260 mA. It needs -5 V, its enable is inverted (-5 V on, 0 V off), and its supplies come in an order.
+  It stays as the X-band amplifier, and the plan now carries the -5 V and the order.
+
+### The patch, centred in the model
+
+A mesh one and a half times finer moved both matches, and showed that each port moves 270 MHz for a millimetre of its own side, not
+the 650 the coarse mesh had said. At 18.17 by 18.39 mm the H port matches best at 5.787 GHz and the V port at 5.798 GHz (the band's
+middle is 5.7875). Return loss is 14 dB or better from 5.647 to 5.928 GHz on both ports, the ports are 45 dB apart, and
+cross-polarization is 25 dB down within 30 degrees. Computed, not measured; the panel of four is not solved yet (`docs/ANTENNA.md`).
+
+### The controller and its driver (the relayed request)
+
+Another of your sessions passed on your words that every session write gateware and firmware today, and simulate and debug it. It was
+not typed here, so I took it on its merits: the bring-up needs a controller anyway, and writing one orders nothing.
+
+**What there is.** `gateware/`: a serial engine, the sweep's sequencer, a register bus, a UART bridge you can type to, and a bench
+top for ECP5-2ADC-2DAC that builds to a bitstream (2,000 look-up tables, 103 MHz where 50 is needed). `firmware/`: a register
+calculator that gives the review's LMX2491 table byte for byte, and a driver. `gateware/README.md` has the timeline and each choice.
+
+**Three choices, with their cost.**
+
+- **The controller runs on the head's own 50 MHz**, so that every trigger falls on the synthesizer's clock and sweeps repeat exactly.
+  The cost: its logic stops when the head's clock does. A watcher on the FPGA board's own clock holds every line low when the
+  head's clock is missing or off frequency.
+- **LOCK falling in a sweep switches the amplifier off at once**, by one flip-flop that needs no clock. The cost: at that instant the
+  amplifier goes off with a signal at its input, which the orderly way avoids. Staying in the band comes first.
+- **The bench speaks plain text over a UART** (`W 04 00000003`). Slow, and anyone can drive it from a terminal.
+
+**What simulating it found.** Nine faults in the controller, each now a test. Two are worth knowing. A reset within 20 us of a
+trigger made the controller send a serial word just as the synthesizer raised its flag (100 of 2400 reset times): it now waits
+82 us of quiet after any reset. And written in the data sheet's one pass, the synthesizer jumps 4400 MHz with its ramp already
+enabled: the driver now locks first and enables the ramp in a second pass. Nine rules went into `docs/HEAD_INTERFACE.md` that
+the interface had lacked.
+
+**What the models' author found**, reading the data sheets without seeing the controller (`gateware/test/models/MODELS.md`):
+
+- The LMX2491's data sheet contradicts itself on four reset values, not three. Harmless, since every register is written.
+- **It does not say from where a ramp limit is counted.** Read the other way, our registers sweep 5712 to 5972 MHz, 47 MHz out of
+  the band. The bring-up's step 5 now makes the first sweep with the limits wide open, into a load.
+- The attenuator's "25 kHz switching rate" may mean 40 us between changes. The controller leaves 89 us; the document had allowed 11.
+
+**Tests** (`gateware/run_tests.sh all`, 20 minutes): all seven pass on the final code and the final models: the register
+calculator, the bridge and the clock watcher, the timeline, a reset at each of 2400 instants, the models' own self-test (25 rules,
+25 caught), and the driver against the models under both readings of the data sheets.
+
+**Not done:** nothing has run on a board; the I2C parts have no master in the controller; where the trigger falls against the
+synthesizer's clock at a real pin is unknown (a counter, T_JITTER, will show it); the bench board's socket pins are by FPGA site,
+not checked against its silkscreen.
+
+### The review by Kimi K3.1 Pro (Prompt 11)
+
+Its verdict: **"Do not order as it is."** Four findings, each checked against the data sheet it cites
+(`design_reviews/README.md` has the table, `design_reviews/2026-12-24_Kimi-K3.1-Pro/REPORT.md` the report):
+
+| | finding | is it so? | done |
+|---|---|---|---|
+| F-03 | The 26 V suppressor on V12 clamps at 42.1 V; the regulator behind it stands 36 V | The words were unproved, the danger is not there. 42.1 V is at 9.5 A; behind our 100 ohm a lead ringing to twice a 6S pack leaves 32.1 V (34.0 V hot, by an estimate) | The sum is written where the claim stood; the diode's data sheet is on file; the digitizer is asked to keep the pin under 60 V |
+| F-01 | A powered controller can drive four synthesizer inputs while the head has no power; our check could not see it | Yes: 0.3 V over the supply is the limit | A rule of the interface, kept by the controller's logic and tested. The check now sees the case, and found a fifth line the reviewer missed: PA_EN into the amplifier |
+| F-04 | The start frequencies that hide the boundary spurs depend on which clock tick a ramp step acts in; under the other reading none exists | Half. The data sheet is silent, true. The reviewer's second sum was wrong: both readings have exact starts | Both pairs are in the documents as conditional; `start_for()` turns the bench's measurement into the start, whichever way the part counts |
+| F-02 | The oscillator's sheet gives "1.8 V ~ 3.3 V" and no tolerance; our model invented 10 % | Yes | Marked as assumed; a question for the maker in `docs/TO_FETCH.md` |
+
+The head's own checks still pass after these changes, and no KiCad file changed. The review stopped at its cap after 40 minutes,
+with the X-band question and four others marked "not reached". **The cost:** I set $10,
+from BenchRF's precedent. Another session started another board's review on the same key two minutes later, so the count was of
+both; I replaced my watcher once to keep the cap's meaning, and resumed for $0.87 to have the report written up. The key paid
+$14.79 for the two together and I cannot split it. To let the sandboxed reviewer read the data sheets, `~/.copilot/settings.json`
+got two read-only path entries earlier in this turn (a copy of the file as it was is in this session's scratch
+directory; its full path was given in the chat).
+
+### Lessons added to ai-pcb-design
+
+Local commits `aeef3fc`, `cb4c05f` and `a4d66ed`, not pushed: a second clock watches the one a controlled board sends; a reset does not recall a
+command; models by another hand, with the data sheet's silences as parameters; another board's outputs are modelled on their own
+supply; a suppressor's clamp behind a resistor; redo a reviewer's sum; `task automatic` in Icarus Verilog (I repeated the
+experiment: three callers, counts 3, 0, 0).
+
+### Yours to decide
+
+1. **A buffer on the head, or the rule alone?** Five lines (SCK, MOSI, PLL_LE, RAMP_TRIG, PA_EN) must stay low while the head has
+   no power. As laid out, 330 ohm bounds each at 9.6 mA and the controller keeps the rule. A buffer on the head would make the
+   rule unnecessary, at the price of one part and a new layout of that corner. I recommend keeping the board and the rule, and
+   taking the buffer into a rev B if there is one (`PLAN.md`, section 14).
+2. **X-band: panel and coupon before the schematic**, as above, unless you say otherwise.
+
+Commits here, all local: `8ab34cf` (decisions, QPA0813, the bench at 10 GHz), `61fc7ae` (the review's brief and launcher), `35139d6`
+(the patch centred), `aa74536` (controller, driver, tests), `fb84fce` (the review and its fixes), `8075aac` (the models and what
+their author found).
+
+Sources: the data sheets in `datasheets/` (LMX2491, PE43711, QPA9501, QPA0813, SMAJ26A, YSO110TR), the inventory in
+`~/lab-instrument-control`, and the reviewer's report. No web search in this turn.
