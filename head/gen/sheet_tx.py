@@ -7,7 +7,7 @@ from sch_blocks import pi_pad
 G = 2.54
 PAPER = "A3"
 TITLE = "the transmitter"
-SAYS = "A step attenuator, an amplifier of up to 0.8 W, a harmonic filter, and a switch: H, V or a dummy load."
+SAYS = "A step attenuator, an amplifier of up to 0.6 W, a harmonic filter, and a switch: H, V or a dummy load."
 
 
 def draw(c):
@@ -95,8 +95,8 @@ def draw(c):
     finish(s, size=1.0)
     about(u, "PE43711, step attenuator, 0 to 31.75 dB in steps of 0.25, set over the serial lines it shares with the synthesizer. It wakes at 31.75 dB.\n"
              "- The 8 dB pad before it keeps the amplifier's input under its +5 dBm limit, even with the attenuator at 0.", cols=48, dy=2 * G)
-    about(pa, "QPA9501, power amplifier, 4.9 to 5.9 GHz, 32 dB. 0.13 to 0.25 W is what this radar needs; 0.8 W is there. About 0.85 A from 5 V at 1 W.\n"
-              "- PA_EN rests low. It is raised for the sweep and dropped for the way back, so nothing is sent while the oscillator hurries.\n"
+    about(pa, "QPA9501, power amplifier, 4.9 to 5.9 GHz, 32 dB. 0.1 to 0.25 W is what this radar needs, 8 to 4 dB in the attenuator. 0 dB would give 0.6 W and ask its regulator for all it has: keep to 4 dB or more.\n"
+              "- PA_EN rests low. Before it changes, the attenuator goes to 31.75 dB: the maker wants no signal at the input when the amplifier is switched (docs/HEAD_INTERFACE.md).\n"
               "- DET is its own power detector, read over I2C.", cols=56, dy=2 * G)
     about(f, "LFCN-6000+, low-pass, 9 W: 30 dB off the second and third harmonics.", cols=30, dy=2 * G)
     note(40.64, 220.98, "PE42442, 33 dBm. TX_SEL1, TX_SEL0: 01 is H, 10 is V, 00 is the dummy load and the calibration path, where it rests.\n"

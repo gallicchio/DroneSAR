@@ -4,6 +4,7 @@
     python3 head/build.py
 
   circuit      gen/circuit.py: the netlist as a typed model; supplies, logic levels, resting states, loads
+  stability    ../sim/if_stability.py: the baseband amplifiers do not oscillate, by the data sheet's method
   interface    docs/HEAD_INTERFACE.md's pin table is the connector of gen/lib.py
   footprints   gen/footprints.py: those KiCad's library does not have
   schematic    gen/draw.py: the sheets; KiCad's netlist of them against the model, ERC, text that overlaps
@@ -41,7 +42,7 @@ def script(*argv):
     return run
 
 
-STAGES = [[("circuit", script("circuit.py")), ("interface", interface), ("footprints", script("footprints.py"))],
+STAGES = [[("circuit", script("circuit.py")), ("stability", script("../../sim/if_stability.py")), ("interface", interface), ("footprints", script("footprints.py"))],
           [("schematic", script("draw.py"))]]
 
 

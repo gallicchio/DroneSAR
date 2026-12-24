@@ -386,3 +386,45 @@ Sources:
 - [TI on sweeping the LMX2594](https://e2e.ti.com/support/clock-timing-group/clock-and-timing/f/clock-timing-forum/615157/lmx2594-lmx2594-classic-linear-fmcw-waveform)
 - [esp32-cam-fpv](https://github.com/RomanLut/hx-esp32-cam-fpv)
 - [RunCam WiFiLink, an OpenIPC link](https://oscarliang.com/runcam-wifilink-openipc)
+
+## Response 4, continued 2026-12-23 23:35 - 23:43 Claude Opus 5.6
+
+(The background review finished; no new prompt.)
+
+**The independent review is in, and it found a real fault: as first drawn, the four baseband amplifiers would have oscillated.** That and the
+smaller faults are fixed, and the schematic is ready for you to read.
+
+I checked each finding against the data sheets before changing anything. The full build passes again: KiCad's netlist matches the circuit model,
+with no electrical rule errors. The reviewer compared 20 chips' pins with the makers' drawings and found none wrong.
+
+### What was wrong and is now fixed
+
+- **Baseband amplifiers:** the capacitor that makes the low-pass filter also made each amplifier unstable near 765 MHz. A 10 pF capacitor across
+  its inputs cures it and changes the echoes by less than 0.1 dB. This is calculated from data sheet curves, so I still want to run TI's SPICE
+  model before you order.
+- **Synthesizer input:** it was getting its minimum signal level because I had miscalculated. One resistor changed, and it now sits mid-range.
+- **Calibration switch:** I had read its truth table backwards, so at rest it was connected to the receivers. The two control lines are swapped.
+- **One 3.3 V regulator** had more output capacitance than it is stable with. One capacitor is now smaller.
+- **Low-noise amplifiers:** two small capacitors were not where the maker puts them. They are now.
+
+The build now checks the amplifier stability and the regulator capacitance every time. Both checks fail on the old values, as they should.
+
+### What changes for you
+
+- **Transmit power is a little lower than I told you.** You get 100 to 250 mW with the attenuator at 8 to 4 dB, and 0.6 W at most.
+- **The digitizer's firmware has three new rules**, all in `docs/HEAD_INTERFACE.md`: never go below 4 dB of attenuation, quiet the amplifier's
+  input before switching it, and send attenuator settings in a way the synthesizer can't mistake for its own.
+- **Cost is unchanged** at $186 a board in parts, and so is the list of parts to buy elsewhere.
+
+### To measure on the first board
+
+- **The receivers' 5 V supply:** it carries about 0.82 A of the 1 A its regulator guarantees.
+- **The clock:** its noise, and whether its edges are fast enough for the synthesizer's best performance.
+
+Each finding and what I did about it is in `docs/reviews/2026-12-23-schematic.md`. Everything is committed locally and nothing is pushed.
+
+### Your turn
+
+Read the schematic, starting from the block diagram, and ask about anything you couldn't explain to a student. My shielding question is still
+open, and I need the answer before I place parts: are you happy to buy shield frames and solder them on by hand, or would you rather have a
+milled lid?

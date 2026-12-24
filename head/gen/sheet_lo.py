@@ -40,9 +40,9 @@ def draw(c):
     tag(q[0] - 3 * G, q[1], "LO", size=0.8)
     port(p2[0], p2[1], "LO_1", shape="output")
     port(q2[0], q2[1], "LO_2", shape="output")
-    sig(p[0] - 14 * G, y - 5 * G, "+10 dBm to the transmitter", cols=30)
-    sig(p2[0] - 6 * G, p2[1] - 5 * G, "+4 dBm to each mixer's balun", cols=30)
-    about(u, "QPL9503, low-noise amplifier used as a buffer: 21.6 dB (data sheet, 5.5 GHz). +2 dBm from the oscillator, -4 after the pad, +17.6 here, 1.4 dB under its 1 dB compression point (sim/level_plan.py).\n"
+    sig(p[0] - 14 * G, y - 5 * G, "+9.5 dBm to the transmitter", cols=30)
+    sig(p2[0] - 6 * G, p2[1] - 5 * G, "+3.5 dBm to each mixer's balun", cols=30)
+    about(u, "QPL9503, low-noise amplifier used as a buffer: 21.6 dB (data sheet, 5.5 GHz). +2 dBm from the oscillator, -4 after the pad, +17.5 here, where it begins to compress at the top of the sweep, which only steadies the level (sim/level_plan.py).\n"
              "- What the lines beyond it do, a switch thrown or a cable pulled off, cannot pull the oscillator: the pad and the buffer's "
              "isolation stand between.\n"
              "- 4.3 k sets its current, 56 mA typical. 18 nH feeds it. 0.2 pF and 0.4 pF match its ends at 5 to 6 GHz (data sheet's board).", cols=62, dy=4 * G)

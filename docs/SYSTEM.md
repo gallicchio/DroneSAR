@@ -1,8 +1,9 @@
 # The system's numbers, and the choices they settled
 
-Everything here is **computed**, from data sheets' typical values, by three scripts that print the full tables:
+Everything here is **computed**, from data sheets' typical values, by four scripts that print the full tables:
 
     python3 sim/level_plan.py                                       levels, noise, leakage, the baseband's filters
+    python3 sim/if_stability.py                                     do the baseband amplifiers oscillate?
     python sim/pll_sweep.py --plot                                  the sweeping loop (needs numpy, scipy, matplotlib)
     python sim/image.py                                             raw data, and the image it makes (needs numpy, matplotlib)
 
@@ -40,10 +41,11 @@ A 265 MHz sweep would cross several, each with a recalibration and a jump in pha
 | point | level |
 |---|---|
 | oscillator | +2 dBm |
-| after the 6 dB pad and the buffer | +17.6 dBm, 1.4 dB under the buffer's compression |
-| to the transmitter, after the first splitter | +10.3 dBm |
-| at each mixer's oscillator input | +3 dBm (specified at 0) |
-| at the antenna jack, attenuator at 0, 6, 8 and 31.75 dB | 0.78 W, 210 mW, 133 mW, 0.6 mW |
+| after the 6 dB pad and the buffer | +17.5 dBm, where the buffer begins to compress at the top of the sweep. That only steadies the level |
+| into the synthesizer's own input | +0.5 dBm; it takes -5 to +5 |
+| to the transmitter, after the first splitter | +9.5 dBm |
+| at each mixer's oscillator input | +2 dBm (specified at 0) |
+| at the antenna jack, attenuator at 0, 4, 8 and 31.75 dB | 0.6 W, 250 mW, 100 mW, 0.4 mW |
 
 | receiver, jack to mixer output | |
 |---|---|
@@ -60,6 +62,13 @@ scale. The transmitter heard directly, 50 dB down across the gap between antenna
   raises the floor by 3.6 dB, at 20 dBm by 0.8. Ten nanoseconds instead of five costs 4 dB more. **So: short antenna leads, and above about
   a quarter of a watt more power mostly buys more noise.**
 
+## The baseband amplifiers' stability
+
+`sim/if_stability.py`, a step of the build. The 5.6 pF across each feedback resistor makes the low-pass, and by itself it also makes this
+amplifier an oscillator: near 765 MHz the signal comes round the loop upside down and 4.6 dB larger than it left. 10 pF between the two inputs
+sends less of it back up there. With them the margin is 93 degrees, and the echoes change by less than 0.1 dB. The independent review of the
+schematic found this; the first drawing did not have them.
+
 ## From sweeps to an image
 
 `sim/image.py` makes the samples the radar would record over a small scene 300 m away, three corner reflectors and the letters SAR in points
@@ -67,11 +76,11 @@ of 0.1 m2, and focuses them by backprojection. Reading it is the shortest way to
 
 ![The simulated image, with the track known exactly and with 1 cm of error](images/image_sim.png)
 
-| 133 mW, 10 dBi antennas, 16 m of track | simulated | by formula |
+| 100 mW, 10 dBi antennas, 16 m of track | simulated | by formula |
 |---|---|---|
 | resolution along the track | 0.69 m | 0.70 m |
 | resolution across, on the ground | 0.88 m | 0.88 m |
-| a 30 cm corner reflector over the noise | 64.3 dB | 64.0 dB |
+| a 30 cm corner reflector over the noise | 63.0 dB | 62.8 dB |
 
 **The right half is the lesson**: the same samples, with the drone believed to be 1 cm rms from where it was. The peak falls by only 1.3 dB,
 but every target smears for metres along the track. That is satellite positioning at its best, so autofocus is a part of this radar and not a
@@ -85,7 +94,7 @@ the same samples have not been put through torchbp yet.
 | choice | settled as | because |
 |---|---|---|
 | Where the mixers' oscillator is tapped | **before the power amplifier** | The receivers work with the transmitter off, and the attenuator sets the power without starving the mixers. The amplifier's own ripple is measured by the calibration path instead of cancelling |
-| How much amplifier | QPA9501, 0.13 to 0.25 W in use, 0.78 W there | Its price is $7. The power is a setting |
+| How much amplifier | QPA9501, 0.1 to 0.25 W in use, 0.6 W there | Its price is $7. The power is a setting |
 | Layers | **six**, BenchRF's stack | Its 50 ohm line and its end launch are solved to 6 GHz already |
 | Shield cans | wanted over the synthesizer, the transmitter and each receiver; **none found at JLCPCB yet** | The board is to have the ground fence and pads for soldered frames whatever the source |
 | Blanking | PA_EN, one line, timed by the FPGA | Off outside the linear sweep |
@@ -103,7 +112,10 @@ Three more came up on the way:
 
 - The crystal oscillator's phase noise (-155 dBc/Hz) is a guess: its data sheet gives none. It counts as much as the synthesizer's own
   noise from 1 to 300 kHz, so it is the first thing to measure.
-- The attenuator's and switches' losses at 5.8 GHz are read off curves.
+- The synthesizer's best noise figure is quoted for clock edges of 3 V/ns. Ours may be as slow as 0.4 by the oscillator's limits. Measure with
+  the clock doubler on and off.
+- The switches' losses at 5.8 GHz are read off curves, and so are the gain and phase in the stability check (about 1 dB, 3 degrees).
+- The 5 V receive supply carries 0.82 A typical of the 1 A its regulator guarantees, perhaps 0.9 at worst: measure it on the first board.
 - 50 dB between transmit and receive antennas is a target, not a finding.
 - **Harmonics of 50 MHz fall in the band** (5700, 5750, 5800, 5850, 5900 MHz). The sweep crosses each in microseconds: a short blip at five
   known times in every sweep. The layout decides how large, and software can blank them.

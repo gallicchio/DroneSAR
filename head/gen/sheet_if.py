@@ -34,6 +34,12 @@ def amp(ref, name, y):
             W((xp, hi), t)
             W(b, (xp, lo))
             sch.tee(xp, q[1])
+    p, m = xy(u, "IN+"), xy(u, "IN-")
+    xd = p[0] - 2 * G
+    t, b = V("C%s24" % n, xd, (p[1] + m[1]) / 2, text="left")
+    for end, y1 in ((t, min(p[1], m[1])), (b, max(p[1], m[1]))):
+        W((xd, y1), end)
+        sch.tee(xd, y1)
     decouple(u, ["12", "5", "6", "7", "8"], ["C%s22" % n, "C%s23" % n], side=+1, rise=4 * G)
     grounds(u, ["13", "14", "15", "16", "17"])
     q = xy(u, "Vocm")
@@ -70,6 +76,7 @@ def draw(c, k):
          "- 10 nF and the 150 ohm with the mixer's own 25: a high-pass at 90 kHz, 50 m of range. 3.3 nF into 536 ohm: another. An echo's strength falls with range, "
          "and these two make the converter see it nearly level.\n"
          "- 5.1 k over 175 ohm: 29 dB. 5.6 pF over the 5.1 k: a low-pass at 5.6 MHz, 3 km.\n"
+         "- 10 pF between the inputs, right at the pins: without it the 5.6 pF would make this an oscillator near 800 MHz (sim/if_stability.py).\n"
          "- The capacitors that carry the signal are C0G. X7R turns a drone's vibration into voltage.", cols=50)
     note(300.0, 135.0, "Out: 0 V in the middle, 1 V each way between the legs at full scale. The 536 ohm to ground set the level, so the far end must not load it: at the "
          "bench set the instrument to high impedance.", cols=50)

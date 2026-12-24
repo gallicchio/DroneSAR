@@ -41,7 +41,7 @@ def draw(root, c, sheets, pages):
     title(20.32, 20.32, "DroneSAR-C: the radar's microwave half, 5655 to 5920 MHz", size=3.0)
     text(20.32, 28.0, "Nine hundred sweeps a second, a millisecond each, go out of the H or the V antenna, and two receivers multiply what comes back by the same sweep. An echo comes out as a tone: "
          "1.8 kHz for every metre.", size=1.8)
-    text(20.32, 33.5, "Red carries microwaves, blue the echoes as tones, grey control. Every box is a sheet.", size=1.8)
+    text(20.32, 33.5, "Red carries microwaves, blue the echoes as tones, grey control (the transmitter and the calibration path have theirs too). Every box is a sheet.", size=1.8)
     out = []
     at = {}
     for name, x, y, w, h, head in BOXES:

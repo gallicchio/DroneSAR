@@ -60,10 +60,10 @@ is also how its true frequency is known.
 
 | line | at rest | what it does |
 |---|---|---|
-| SCK, MOSI, PLL_LE | low | LMX2491: 24-bit words, latched by PLL_LE rising (its data sheet's timing) |
-| ATT_LE | low | PE43711: its own word on the same two wires, latched by ATT_LE. It wakes at 31.75 dB, and is not touched while PLL_LE is used |
+| SCK, MOSI, PLL_LE | low | LMX2491: 24-bit words, highest bit first, latched by PLL_LE rising |
+| ATT_LE | low | PE43711: the last 8 bits before ATT_LE rises, **lowest bit first**, at 10 MHz or slower. It wakes at 31.75 dB. How to share the wires: below |
 | RAMP_TRIG | low | rising edge starts the sweep the synthesizer has been loaded with |
-| PA_EN | low | high: the amplifier is on. Raise it after RAMP_FLAG rises, drop it before the sweep ends |
+| PA_EN | low | high: the amplifier is on. When to change it: below |
 | TX_SEL1, TX_SEL0 | 00 | 01: H antenna. 10: V antenna. 00: the dummy load and the calibration path. 11: a spare throw, 50 ohm. Change them only with PA_EN low, at most 25,000 times a second |
 | CAL_CHOP | low | some 500 kHz in a calibration sweep; else low, which is off |
 
@@ -71,13 +71,30 @@ is also how its true frequency is known.
   amplifier is off, its input is at full attenuation and its output is on the dummy load. That is three things, any one enough.
 - **On the dummy load, transmit only at 31.75 dB of attenuation.** The load is two resistors of an eighth of a watt.
 - MISO, RAMP_FLAG and LOCK leave through 100 ohm.
+
+**Two chips on one pair of serial wires.** The synthesizer has no chip select: with PLL_LE low it takes every clock as its own, and after a
+full word it goes on writing into its next lower register. Its data sheet does not say what clocks do while PLL_LE is high. So an attenuator
+setting is never sent as 8 bits alone. It is sent as the last 8 bits of a 24-bit *read* command to the synthesizer, where they mean nothing,
+and then both PLL_LE and ATT_LE are pulsed. Each chip sees a whole and harmless word.
+
+**Between sweeps.** The amplifier's maker wants its input quiet for 1 us before PA_EN falls and until 1 us after it rises. The attenuator does
+that, 32 dB down. In the 100 us from one sweep to the next:
+
+1. RAMP_FLAG falls. Attenuator to 31.75 dB: 2.4 us to send, 1.6 to settle.
+2. 1 us later PA_EN low, then TX_SEL to the other antenna (0.3 us).
+3. When the synthesizer is back at the start and settled, PA_EN high. 1 us later the attenuator to its setting.
+
+That is about 11 us in all.
+
+**Never less than 4 dB in the attenuator.** It is the 250 mW this radar is meant to use at most. At 0 dB the amplifier could ask its regulator
+for the whole 1 A that is guaranteed. The digitizer's firmware enforces it.
 - I2C has its 4.7 k pull-ups on the head: 0x48 thermometer, 0x49 slow ADC, 0x50 serial number and 256 bytes for calibration.
 
 ## Supplies
 
 | pin | volts | at most | what for |
 |---|---|---|---|
-| V6 | 5.7 to 6.5 | 1.7 A typical with the amplifier at full power (its 0.85 A is an estimate) | two 5 V regulators |
+| V6 | 5.7 to 6.5 | 1.7 A typical with the amplifier at 0.85 A, an estimate for full power; allow 2 A | two 5 V regulators |
 | V12 | 10.5 to 13 | 10 mA | the oscillator's tuning voltage |
 
 All the head's regulators are linear. The digitizer's switching converter that makes V6 has to stay out of 50 kHz to 5.6 MHz or be

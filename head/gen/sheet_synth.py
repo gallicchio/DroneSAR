@@ -116,8 +116,10 @@ def draw(c):
     W(e, (e[0] + 2 * G, q[1]))
     port(e[0] + 2 * G, q[1], "SYN", shape="input")
     q = xy(u, "Fin*")
-    e = ser("C502", *q, lead=2 * G, text="inline")
-    gnd(e[0], e[1], rot=90)
+    e = ser("C502", *q, lead=3 * G, text="inline")
+    r = ser("R504", *e, lead=8 * G, text="inline")
+    tag(e[0] + 0.5 * G, q[1], "FIN_R", size=0.8, up=False)
+    gnd(r[0], r[1], rot=90)
     tag(q[0] + 0.5 * G, q[1], "FIN_N", size=0.8, up=False)
     finish(u)
     about(u, "LMX2491, fractional-N synthesizer with a ramp generator of its own: it plays the sweep from its registers, started by RAMP_TRIG, and "

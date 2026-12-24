@@ -118,10 +118,10 @@ def amplifier(c, ref, vin, vout, rail="5V_RX"):
     n = ref[1:]
     i, o = "LNA%s_I" % n, "LNA%s_O" % n
     c.add(ref, lib.qpl9503(), Vbias="LNA%s_B" % n, RFIN=i, NC="GND", GND="GND", SD="GND", RFOUT=o, EP="GND")
-    c.two("C%s01" % n, C("0p2 RF"), vin, "GND")
     c.two("C%s02" % n, C("10p RF"), vin, i)
+    c.two("C%s01" % n, C("0p2 RF"), i, "GND")
     c.two("R%s01" % n, R("4k3"), rail, "LNA%s_B" % n)
-    c.two("C%s03" % n, C("100p"), "LNA%s_B" % n, "GND")
+    c.two("C%s03" % n, C("100p"), rail, "GND")               # at the resistor's supply end, as theirs is, not on the pin
     c.two("L%s01" % n, L("18n"), rail, o)
     c.two("C%s04" % n, C("100p"), rail, "GND")
     c.two("C%s05" % n, C("1u"), rail, "GND")
@@ -140,7 +140,7 @@ def synthesizer(c):
           MOD="RAMP_FLAG_R", MUXout="MISO_R", Rset=None, CPout="CP")
     for k in range(5):
         c.two("C11%d" % (k + 1), C("100n"), "3V3_PLL", "GND")
-    c.two("C116", C("10u 16V", "0805"), "3V3_PLL", "GND")
+    c.two("C116", C("4u7"), "3V3_PLL", "GND")               # not 10: an LP5907 is stable with 0.7 to 10 uF in all (ldo_caps)
     c.two("R111", R("10R"), "5V_RX", "5V_CP")
     c.filtered("5V_CP", "5V_RX", 0.2)
     c.two("C117", C("1u"), "5V_CP", "GND")
@@ -166,10 +166,11 @@ def synthesizer(c):
     pad(c, 20, "VCO", "BUF_IN", "150R", "37R4")
     amplifier(c, "U4", "BUF_IN", "BUF_OUT")
     c.add("FL1", lib.bpf(), IN="BUF_OUT", GND="GND", OUT="SYN")
-    c.two("R501", R("270R"), "SYN", "FIN_T")                # 16 dB down: +1 dBm to the synthesizer, which takes -5 to +5
+    c.two("R501", R("115R"), "SYN", "FIN_T")                # about 0 dBm into the synthesizer, which takes -5 to +5 (sim/level_plan.py)
     c.two("R502", R("49R9"), "FIN_T", "GND")
     c.two("C501", C("100p"), "FIN_T", "FIN")
-    c.two("C502", C("100p"), "FIN_N", "GND")
+    c.two("C502", C("100p"), "FIN_N", "FIN_R")              # the other half of its input sees about what the first does (data sheet, pins 4 and 5)
+    c.two("R504", R("49R9"), "FIN_R", "GND")
     c.two("R503", R("270R"), "SYN", "SYN_J")
     c.add("J5", lib.mmcx(), SIG="SYN_J", GND="GND")
     star(c, 41, "SYN", "TX_A", "LO")
@@ -222,7 +223,7 @@ def calibration(c):
     c.two("R1402", R("100R", "0805"), "TX_LOAD", "GND")
     c.two("R1403", R("1k"), "TX_LOAD", "CAL_A")             # about 25 dB down
     c.two("C1401", C("10p RF"), "CAL_A", "CAL_B")
-    c.add("U14", lib.sky13351(), IN="CAL_B", OUT1="CAL_C", OUT2="CAL_P", GND="GND", VCTL1="CHOP", VCTL2="CHOP_N")
+    c.add("U14", lib.sky13351(), IN="CAL_B", OUT1="CAL_C", OUT2="CAL_P", GND="GND", VCTL1="CHOP_N", VCTL2="CHOP")     # VCTL2 high: OUT1. At rest OUT2, the load
     c.two("C1402", C("10p RF"), "CAL_P", "CAL_Q")
     c.two("R1404", R("49R9"), "CAL_Q", "GND")
     c.two("C1403", C("10p RF"), "CAL_C", "CAL_D")
@@ -275,6 +276,7 @@ def if_amplifier(c, ref, name):
         c.two("R%s0%d" % (n, k), R("150R"), "%s_C%d" % (a, k), "%s_I%s" % (a, inp))
         c.two("R%s1%d" % (n, k), R("5k1"), "%s_F%s" % (a, out), "%s_I%s" % (a, inp))
         c.two("C%s1%d" % (n, k), C("5p6 RF"), "%s_F%s" % (a, out), "%s_I%s" % (a, inp))
+    c.two("C%s24" % n, C("10p RF"), a + "_IP", a + "_IN")   # without it the 5.6 pF make this an oscillator near 800 MHz (sim/if_stability.py)
     c.add(ref, lib.ths4541(), **{"IN+": a + "_IP", "IN-": a + "_IN", "FB-": a + "_FN", "FB+": a + "_FP", "OUT+": a + "_OP", "OUT-": a + "_ON",
                                 "Vocm": a + "_CM", "PD": "5V_RX", "Vs+": "5V_RX", "Vs-": "GND", "EP": "GND"})
     c.two("C%s21" % n, C("100n"), a + "_CM", "GND")
@@ -343,6 +345,25 @@ STATES = [dict(name="running"), dict(name="digitizer not configured", configured
 EXTRA = {"5V_RX": [("three QPL9503", 3 * 65.0)]}
 
 
+def ldo_caps(c):
+    """An LP5907 is stable with 0.7 to 10 uF on its output, all the capacitors of the rail together: [(rail, uF)] and what is wrong."""
+    out, bad = [], []
+    unit = {"p": 1e-6, "n": 1e-3, "u": 1.0}
+    for ref, p in c.parts.items():
+        if not p.type.value.startswith("LP5907"):
+            continue
+        rail = p.net["5"]
+        total = 0.0
+        for q in c.parts.values():
+            if q.type.prefix == "C" and rail in q.net.values() and "GND" in q.net.values():
+                a, u, b = re.match(r"(\d+)([pnu])(\d*)", q.type.value).groups()
+                total += float(a + "." + (b or "0")) * unit[u]
+        out.append((rail, total))
+        if not 0.7 <= total <= 10:
+            bad.append(("error", ref, "%.1f uF on %s: an LP5907 wants 0.7 to 10" % (total, rail)))
+    return out, bad
+
+
 def build():
     c = model.Circuit("DroneSAR-C")
     for blk in (rails, power, clock, synthesizer, transmitter, calibration):
@@ -356,7 +377,10 @@ def build():
 
 def main():
     c = build()
-    found = c.check(STATES)
+    found = list(c.check(STATES))
+    caps, bad = ldo_caps(c)
+    found += bad
+    print("on each LP5907's output: " + ", ".join("%s %.1f uF" % k for k in caps))
     for f in found:
         print("%-8s %-16s %s" % f)
     print("\nrail      volts          what it carries, mA (typical)")

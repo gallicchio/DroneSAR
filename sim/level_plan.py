@@ -23,13 +23,29 @@ def undb(x):
     return 10 ** (x / 10)
 
 
+def par(*r):
+    return 1 / sum(1 / x for x in r)
+
+
+LNA_P1 = 17.5                       # QPL9503, dBm at 5.9 GHz, off its curve: 20 at 5 GHz, 18 at 5.8, 17.1 at 6
+FIN_TAP, FIN_SHUNT, JACK_TAP = 115.0, 49.9, 270.0
+
+
+def tap(jack):
+    """(what the two taps take from the line, dB; from the line's level to the power in a 50 ohm Fin pin, dB)."""
+    fin = FIN_TAP + par(FIN_SHUNT, 50)
+    load = par(50, fin, JACK_TAP + 50) if jack else par(50, fin)
+    return 20 * math.log10(2 * load / (50 + load)), 20 * math.log10(par(FIN_SHUNT, 50) / fin)
+
+
+TAPS_DB = tap(False)[0]
 # name, gain dB, output P1dB dBm (None: not a limit), maximum input dBm, source
 SYNTH = [
     ("VCO, HMC431LP4E", 2.0, None, None, "data sheet table: +2 typ, -1 min"),
     ("6 dB pad", -6.0, None, None, "three 0402 resistors; isolates the VCO from its load (pulling 9 MHz pp)"),
-    ("buffer, QPL9503", 21.6, 19.0, 30.0, "data sheet, 5.5 GHz"),
+    ("buffer, QPL9503", 21.6, LNA_P1, 30.0, "data sheet: gain at 5.5 GHz, P1dB at 5.9 read off its curve (18 at 5.8)"),
     ("band-pass, DEA165538BT-2263A1", -0.6, None, 31.0, "data sheet: 0.63 typ, 5150-5925 MHz"),
-    ("two 270 ohm taps (PLL, monitor jack)", -0.7, None, None, "computed: each loads the line with 320 ohm"),
+    ("taps to the synthesizer and the bench jack", TAPS_DB, None, None, "computed: 115 ohm into 49.9 beside a 50 ohm pin; jack open"),
     ("resistive splitter", -6.0, None, None, "three 16.5 ohm; loses 6 dB, needs no quarter waves"),
 ]
 LO = [
@@ -38,7 +54,7 @@ LO = [
 ]
 TX = [
     ("8 dB pad", -8.0, None, None, "keeps the PA's input under its +5 dBm limit in every state"),
-    ("step attenuator, PE43711, at 0 dB", -2.0, None, 28.0, "0 to 31.75 dB in 0.25 dB; loss at 5.8 GHz read as about 2"),
+    ("step attenuator, PE43711, at 0 dB", -2.4, None, 28.0, "0 to 31.75 dB in 0.25 dB; loss 2.4 typ, 2.8 max at 4 to 6 GHz"),
     ("PA, QPA9501", 32.0, 33.0, 5.0, "data sheet, 5.8 GHz: gain 29.5 to 36, P1dB 29.5 min, 33 typ"),
     ("low-pass, LFCN-6000", -0.75, None, 39.0, "data sheet, 6 GHz"),
     ("four-way switch, PE42442", -1.9, None, 33.0, "data sheet, 6 GHz: 1.90 typ, 2.35 max"),
@@ -48,7 +64,7 @@ TX = [
 RX = [
     ("jack, line, calibration tap", -0.4, 0.4, None, "estimate"),
     ("band-pass, DEA165538BT-2263A1", -0.63, 0.63, None, "data sheet"),
-    ("low-noise amplifier, QPL9503", 21.6, 0.95, 19.0, "data sheet, 5.5 GHz"),
+    ("low-noise amplifier, QPL9503", 21.6, 0.95, LNA_P1, "data sheet, 5.5 GHz; P1dB at 5.9"),
     ("line and balun, HHM1907B1", -1.0, 1.0, None, "0.8 dB balun, 0.2 dB line"),
     ("demodulator, ADL5380", 5.8, 15.5, 8.2 + 5.8, "data sheet, 5.8 GHz table; 18.9 dB beside a -5 dBm blocker"),
 ]
@@ -91,6 +107,10 @@ def main():
     split = chain("Synthesizer", None, SYNTH)
     lo = chain("LO, to each demodulator", split, LO)
     print("\nThe ADL5380 is specified at 0 dBm of LO.")
+    print("\n| into the synthesizer's Fin, which takes -5 to +5 dBm | bench jack open | with 50 ohm on it |\n|---|---|---|")
+    line = min(SYNTH[0][1] + SYNTH[1][1] + SYNTH[2][1], LNA_P1) + SYNTH[3][1]
+    for name, lost in (("typical", 0.0), ("oscillator at its minimum, 3 dB down", 3.0)):
+        print("| %s | %+.1f dBm | %+.1f dBm |" % ((name,) + tuple(line - lost + sum(tap(j)) for j in (False, True))))
     chain("Transmit, attenuator at 0 dB", split, TX)
     print("\n| attenuator | PA output | at the antenna jack | at the jack |\n|---|---|---|---|")
     after = sum(s[1] for s in TX[3:])
@@ -101,7 +121,7 @@ def main():
         psat = TX[2][2] + 1.5
         out = lin - 10 / 4 * math.log10(1 + 10 ** ((lin - psat) * 4 / 10 / 1.0 * 0.5 * 2 / 2))
         print("| %.2f dB | %.1f dBm | %.1f dBm | %.0f mW |" % (a, out, out + after, undb(out + after)))
-    worst = 3.5 - 6 + 22.5 - 0.4 - 0.5 - 6 - 8 - 1.6
+    worst = 3.5 - 6 + 22.5 - 0.4 - 1.2 - 6 - 8 - 1.6
     print("\nHottest PA input the tolerances allow: about %.1f dBm (limit +5)." % worst)
 
     print("\n**Receive**\n\n| stage | gain, dB | noise figure, dB | source |\n|---|---|---|---|")
@@ -119,13 +139,13 @@ def main():
               db(1 + (adc_noise() / (math.hypot(vn, AMP_EN * 1e9) * 10 ** (IF_GAIN_DB / 20))) ** 2)))
 
     print("\n**Leakage**: the transmitter heard directly by a receive antenna, 50 dB down.\n\n"
-          "| at the transmit jack | at the receive jack | LNA output (P1dB 19) | demodulator input (P1dB 8.2) | its output, peak (limit about 1 V) |\n|---|---|---|---|---|")
+          "| at the transmit jack | at the receive jack | LNA output (P1dB %.1f) | demodulator input (P1dB 8.2) | its output, peak (limit about 1 V) |\n|---|---|---|---|---|" % LNA_P1)
     for ptx in (30, 28, 24, 20):
         leak = ptx - 50.0
         lna = leak + sum(s[1] for s in RX[:3])
         dem = lna + RX[3][1]
         vpk = math.sqrt(undb(dem + RX[4][1]) * 1e-3 * 50 * 2)
-        print("| %d dBm | %.0f dBm | %.1f dBm, %.0f dB under | %.1f dBm, %.0f dB under | %.2f V |" % (ptx, leak, lna, 19 - lna, dem, 8.2 - dem, vpk))
+        print("| %d dBm | %.0f dBm | %.1f dBm, %.0f dB under | %.1f dBm, %.0f dB under | %.2f V |" % (ptx, leak, lna, LNA_P1 - lna, dem, 8.2 - dem, vpk))
     print("\nIsolation at which the demodulator is 3 dB under compression with 28 dBm transmitted: %.0f dB."
           % (28 + sum(s[1] for s in RX[:4]) - (8.2 - 3)))
 

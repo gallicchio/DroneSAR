@@ -469,7 +469,7 @@
 		)
 		(uuid "166f5d57-db82-bd11-b1c0-183969d86985")
 	)
-	(text "A step attenuator, an amplifier of up to 0.8 W, a"
+	(text "A step attenuator, an amplifier of up to 0.6 W, a"
 		(exclude_from_sim no)
 		(at 220.98 71.12 0)
 		(effects
@@ -526,7 +526,7 @@
 		)
 		(uuid "35ff4550-162c-a45c-63cb-2c965d9b9953")
 	)
-	(text "Red carries microwaves, blue the echoes as tones, grey control. Every box is a sheet."
+	(text "Red carries microwaves, blue the echoes as tones, grey control (the transmitter and the calibration path have theirs too). Every box is a sheet."
 		(exclude_from_sim no)
 		(at 20.32 33.02 0)
 		(effects

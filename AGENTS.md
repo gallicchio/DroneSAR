@@ -19,6 +19,7 @@ each step himself.
 | [`PLAN.md`](PLAN.md) | The plan: decisions, architecture, numbers, stages, risks, open questions |
 | [`docs/SYSTEM.md`](docs/SYSTEM.md) | The computed numbers and the choices they settled |
 | [`docs/HEAD_INTERFACE.md`](docs/HEAD_INTERFACE.md) | What crosses between head and digitizer, pin by pin; the bench use |
+| [`docs/reviews/`](docs/reviews/) | What outside readers found, and what was done about each |
 | [`docs/PARTS.md`](docs/PARTS.md), [`docs/DATASHEETS.md`](docs/DATASHEETS.md) | Each part and why; what was read. [`head/docs/BOM.md`](head/docs/BOM.md) is the priced list |
 | [`docs/reference/FORSTEN_SCHEMATIC.md`](docs/reference/FORSTEN_SCHEMATIC.md) | His radar's schematic, transcribed from the PDF: every part, value and note. A summary, then all 20 sheets |
 | [`docs/reference/FORSTEN_BLOG.md`](docs/reference/FORSTEN_BLOG.md) | His 14 radar posts, digested: what he built, measured and got wrong |
@@ -33,6 +34,7 @@ each step himself.
     python3 head/gen/draw.py --only power        one sheet, as a picture to look at: head/build/sch_preview/power.png
     python3 sim/system_budget.py     the plan's numbers (standard library only)
     python3 sim/level_plan.py        levels, noise, leakage (standard library only)
+    python3 sim/if_stability.py      do the baseband amplifiers oscillate? (standard library only)
     python sim/pll_sweep.py --plot   the sweeping loop (numpy, scipy, matplotlib)
     python sim/image.py              raw data and the image it makes (numpy, matplotlib; 15 s)
     python3 tools/pick_passives.py   a JLCPCB code for every resistor, capacitor and inductor (network)

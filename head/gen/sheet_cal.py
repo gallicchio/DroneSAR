@@ -48,7 +48,7 @@ def draw(c):
     tag(e[0] + 0.5 * G, q[1], "CAL_Q", size=0.8)
     down("R1404", *n)
     # the two control lines and the inverters that make them
-    for pin, cap, net in (("VCTL1", "C1404", "CHOP"), ("VCTL2", "C1405", "CHOP_N")):
+    for pin, cap, net in (("VCTL1", "C1405", "CHOP_N"), ("VCTL2", "C1404", "CHOP")):
         q = xy(s, pin)
         n = (q[0] - 5 * G, q[1])
         W(q, n)
@@ -70,7 +70,7 @@ def draw(c):
     W(q, (q[0] + 6 * G, q[1]))
     finish(v)
     about(v, "Two inverters in a row make the chopper's two opposite lines from CAL_CHOP.", cols=50)
-    about(s, "SKY13351, switches in 0.1 us. OUT1 when CHOP is high.", cols=32, dx=-4 * G, dy=G)
+    about(s, "SKY13351, switches in 0.1 us. OUT1, to the receivers, when CHOP is high; at rest OUT2, a load.", cols=32, dx=-4 * G, dy=G)
     note(200.0, 190.0, "Why it is chopped. The path from the transmitter to the receivers is 2 ns long here, and a sweep of 265 MHz in 1 ms turns 2 ns into a beat "
          "of 530 Hz: the baseband's high-pass filters, there to hold back the leakage, take it down by 89 dB. Switching the sample at some 500 kHz puts it at "
          "500 kHz, in the middle of the echoes' band, where its amplitude and phase across the sweep are the whole chain's.\n"

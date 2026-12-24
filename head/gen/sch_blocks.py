@@ -40,22 +40,25 @@ def star(n, x, y, drop=9 * G, reach=5 * G, low=None):
 def lna(ref, x, y, out=4 * G):
     """A QPL9503 with its bias and matching parts, from the point (x, y) on its input's line; returns the point on its output's line."""
     n = ref[1:]
-    n1 = (x + 2 * G, y)
-    W((x, y), n1)
+    e = ser("C%s02" % n, x, y, lead=2 * G)
+    n1 = (e[0] + 2 * G, y)
+    u = chip(ref, n1[0] + 4 * G, y, pin="RFIN")
+    W(e, n1)
+    W(n1, xy(u, "RFIN"))
     down("C%s01" % n, *n1, text="left")
-    e = ser("C%s02" % n, *n1, lead=2 * G)
-    u = chip(ref, e[0] + 4 * G, y, pin="RFIN")
-    W(e, xy(u, "RFIN"))
     tag(e[0] + 0.5 * G, y, netof(ref, "RFIN"), size=0.8, up=False)
-    # the bias pin: its resistor to the supply, its capacitor beside it
+    # the bias pin: its resistor to the supply, and a capacitor at the supply's end of that
     q = xy(u, "Vbias")
     b = (q[0], q[1] - 4 * G)
     W(q, b)
-    up("R%s01" % n, *b, text="right")
-    c = (b[0] - 5 * G, b[1])
-    W(b, c)
+    side_tag(q[0], q[1] - 2 * G, netof(ref, "Vbias"), right=False)
+    t = up("R%s01" % n, *b, text="right", end=False)
+    f = (t[0], t[1] - G)
+    W(t, f)
+    flag(netof("R%s01" % n, 1), *f)
+    c = (f[0] - 5 * G, f[1])
+    W(f, c)
     down("C%s03" % n, *c, text="left")
-    tag(c[0] + 0.5 * G, c[1], netof(ref, "Vbias"), size=0.8)
     # the output: a choke from the supply, whose capacitors stand at the choke's far end
     q = xy(u, "RFOUT")
     o = (q[0] + 3 * G, y)
