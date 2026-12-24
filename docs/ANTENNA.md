@@ -179,7 +179,7 @@ Each port's resonance follows the patch's side that its current runs along (seri
 own side), so the patch is not square: 18.17 mm along x for the H port and 18.39 mm along y for the V port, whose slot loads it more.
 With that both ports are within 11 MHz of the band's middle and hold 14 dB over the whole band, with 3 MHz to spare at each end.
 **The model is one thing and the board another**: the FR-4 above the patch (4.4 assumed) and the 3 mm of air
-move a real patch by more than 20 MHz, and the band has 10 MHz to spare. A first panel on the network analyzer and a second
+move a real patch by more than 20 MHz, and the band has 3 MHz to spare at each end. A first panel on the network analyzer and a second
 panel will finish it, as for any patch antenna.
 
 **The match is as wide as the band and no wider.** 4.7 to 5.0 % at 14 dB is 270 to 290 MHz, and the band is 275. Nothing is left for

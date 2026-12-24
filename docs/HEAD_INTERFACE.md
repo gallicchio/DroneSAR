@@ -168,6 +168,35 @@ register table, read from the data sheet and not yet tried on a part. None of th
 
 **Never less than 4 dB in the attenuator.** It is the 250 mW this radar is meant to use at most. At 0 dB the amplifier could ask its regulator
 for the whole 1 A that is guaranteed. The digitizer's firmware enforces it.
+
+### What the controller's logic must also do
+
+Found on 2026-12-24 by writing that logic ([`gateware/`](../gateware/README.md)) and running it against models of the head's chips,
+before any board. Each is a rule for whatever stands behind the head; none changes the head.
+
+- **A second clock watches the head's.** The controller runs on the head's 50 MHz, and that clock stops when the head loses its
+  supply. Logic without a clock keeps its outputs where they were: PA_EN high into a head without power, and still high when the
+  power comes back to a synthesizer that has forgotten its registers. So a clock of the digitizer's own holds every line low while
+  the head's is still, and holds the controller in reset until it has run again for half a millisecond.
+- **After a reset, no word until RAMP_FLAG has been low for 80 us.** A trigger given just before the reset is answered by the flag
+  20 us after it, and the logic no longer knows that it gave one.
+- **When LOCK falls in a sweep the amplifier goes off with a signal at its input.** "Low at once" and "quiet for 1 us before PA_EN
+  falls" cannot both be kept at that instant; staying inside the band comes first. Every other way off goes through the attenuator.
+- **A missing RAMP_FLAG ends the sweep.** If the flag has not risen 40 us after the trigger the synthesizer is not sweeping
+  (not programmed, reset by a dip of its supply), and the amplifier is taken off, in the proper order.
+- **The synthesizer is programmed in two passes**: everything from R141 down to R16 with RAMP_EN clear, so that it locks at the
+  start frequency as a plain synthesizer; then RAMP_EN, and R16 once more, which puts the ramp at its first segment. In one pass the
+  jump from the part's waking frequency to ours would happen with the ramp enabled.
+- **Read-back is tried both ways.** The data sheet gives neither the clock edge on which MISO changes nor which bit comes first,
+  and the fixed 0x18 of register 0 reads the same from both ends. Sample MISO in both halves of SCK and keep the half that reads
+  0x18; then read a register just written (R39, 0x3A) for the order.
+- **The trigger's own delay is unknown until a board exists.** The synthesizer samples RAMP_TRIG with its doubled clock, an edge
+  every 10 ns. Made from the head's clock the trigger always falls at the same place between two of those edges, but where depends
+  on the FPGA's pin and the wires. If it is at an edge, sweeps start 10 ns early or late at random. The controller counts the
+  sweeps whose flag came at another clock than the sweep before (T_JITTER); if that counts, delay the trigger at its pin.
+- **The dummy load's rule, as the logic keeps it**: with less than 8 dB one sweep in sixteen is sent and the rest are skipped
+  and counted, so the load carries a sixteenth of what the same setting would put into it without a pause.
+- **The antenna follows the count of triggers**, A and B in turn, whether or not a sweep is sent.
 - I2C has its 4.7 k pull-ups on the head: 0x48 thermometer, 0x49 slow ADC, 0x50 serial number and 256 bytes for calibration.
 
 ## Supplies

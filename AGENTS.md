@@ -14,7 +14,8 @@ one is in stock at the build, and is marked for a rev B; power comes in on one X
 takes 10.5 to 26 V. **Begun that day, and no further than begun: our own antennas (`docs/ANTENNA.md`: one patch solved, no panel yet)
 and an X-band head (`docs/XBAND.md`: a plan and candidate parts, no schematic).** Jason in Prompt 8: the panel is 2 by 2 on RO4350B; the
 X-band receiver chip is taken without an evaluation board; **the 8720ES network analyzer (to 20 GHz) is his until May 2027**, so the
-X-band panel and a coupon of that head's stack-up come before its schematic. Its amplifier's data sheet is read (it needs -5 V and an order of supplies); a shared FieldFox to 26.5 GHz may be used for bring-up. The digitizer (DroneSAR-D) is not started; what it must do is in
+X-band panel and a coupon of that head's stack-up come before its schematic. Its amplifier's data sheet is read (it needs -5 V and an order of supplies); a shared FieldFox to 26.5 GHz may be used for bring-up. **A controller for the head and its host software are written and simulated against models of the head's chips (2026-12-24,
+[`gateware/`](gateware/README.md)); nothing of it has run on hardware.** The digitizer (DroneSAR-D) is not started; what it must do is in
 `docs/HEAD_INTERFACE.md`. What Jason decided is in section 2 of
 [`PLAN.md`](PLAN.md), what is open in section 14, what comes next in section 15. The first
 session was planning by Claude Fable; the design is by Claude Opus, with Jason going through
@@ -28,6 +29,7 @@ each step himself.
 | [`docs/SYSTEM.md`](docs/SYSTEM.md) | The computed numbers and the choices they settled |
 | [`docs/LAYOUT.md`](docs/LAYOUT.md) | The head's layout, choice by choice, with what checks it |
 | [`docs/HEAD_INTERFACE.md`](docs/HEAD_INTERFACE.md) | What crosses between head and digitizer, pin by pin; the bench use |
+| [`gateware/README.md`](gateware/README.md) | The head's controller in Verilog, the host's driver in Python, the models they are tested against, and what the tests found |
 | [`docs/BRINGUP.md`](docs/BRINGUP.md) | The first head on the bench: ten steps, what each should show, what it means if it does not |
 | [`docs/ANTENNA.md`](docs/ANTENNA.md) | The antennas: what is asked, how many patches, how they are fed, what the field solver says so far |
 | [`docs/XBAND.md`](docs/XBAND.md) | The X-band head's plan: what changes at 10 GHz, which parts, what is not known. [`docs/reference/XBAND_PARTS.md`](docs/reference/XBAND_PARTS.md) and [`XBAND_RULES.md`](docs/reference/XBAND_RULES.md) are the surveys under it |
@@ -62,6 +64,9 @@ each step himself.
     nice -n 19 $EM antenna/sim/element.py run NAME [key=value ...]   one dual-polarized patch solved in 3D (15 min on two threads; drive=2: its other port); show: the cases solved; draw F.png: its copper
     python sim/image.py              raw data and the image it makes (numpy, matplotlib; 15 s)
     python sim/torchbp_check.py      the same data through torchbp and its autofocus (its top says how to install it; 20 s)
+    gateware/run_tests.sh            the head's controller and the host's driver, simulated (4 min; all: the driver against the chips' models, 15 min more)
+    gateware/build.sh                the bench bitstream for ECP5-2ADC-2DAC (1 min; yosys, nextpnr-ecp5, ecppack)
+    cd firmware && python3 -m dronesar_head.lmx2491     the synthesizer's registers for the sweep, and the quiet start frequencies
     python3 tools/render.py          the pictures in docs/images of the board as it is now
     python3 tools/pick_passives.py   a JLCPCB code for every resistor, capacitor and inductor (network)
     python3 tools/bom.py             the bill of materials with today's stock and price (network)

@@ -494,11 +494,16 @@ Tasks 1 to 5 (stage 0's models, the survey, the interface, the schematic) were d
    Its power comes in on one XT60 from a 4S to 6S pack (12.0 to 25.2 V): a fuse and a suppressor there, one switching converter to
    6 V kept out of 50 kHz to 5.6 MHz, and the filtered battery passed to the head's V12 pin as it is.
 3b. The antennas ([docs/ANTENNA.md](docs/ANTENNA.md)), the largest lever left on the image. Begun: the plan's numbers and one patch in the
-   field solver, its two ports 45 dB apart and its match as wide as the band (a model; the match is not yet centred, and the mesh
-   sets its frequency to 1 or 2 %). Next: a finer mesh for the patch, then the panel of four with its two feed networks, what it radiates
+   field solver, its two ports 45 dB apart and both matched to 14 dB over the whole band (a model, on a mesh that sets its
+   frequency to a third of a percent; the patch is 18.17 by 18.39 mm). Next: the panel of four with its two feed networks, what it radiates
    backwards, and two panels side by side for the isolation between them; then boards generated as the head's are.
 3c. The X-band head ([docs/XBAND.md](docs/XBAND.md)). Begun: the plan and the candidate parts. **First its passive hardware, for the
    8720ES while Jason has it (until May 2027): the X-band panel, and a coupon of the head's six layers with a line, two launches, the
    divider and the filters' lands.** The head's schematic waits on one data sheet nobody could open; its receiver chip is taken at
    Jason's risk, with pads and rails that take the HMC908A too. The C-band head is still built first.
+3d. The head's controller ([gateware/README.md](gateware/README.md)), written and simulated on 2026-12-24: the logic that keeps
+   the amplifier's and the synthesizer's rules, a bench design for ECP5-2ADC-2DAC, and the host's driver, tested against models
+   of the head's chips made from their data sheets by another hand. It found five rules the interface did not have (a second
+   clock, a wait after a reset, lock before ramp, read-back tried both ways, the trigger's unknown delay) and no reason to
+   change the head. Not run on hardware; no I2C yet. The digitizer takes `head_ctrl.v` as it is.
 4. The first head on the bench: [docs/BRINGUP.md](docs/BRINGUP.md).

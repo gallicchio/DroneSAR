@@ -1,0 +1,29 @@
+#!/bin/sh
+# Every test of the gateware and the host software, each ending in one line. "all" adds the driver against the models, twice.
+# iverilog and vvp on the PATH; python3 with nothing but its standard library (numpy too, for the comparison with sim/boundary_spurs.py).
+cd "$(dirname "$0")" || exit 1
+mkdir -p build
+bad=0
+run() { name=$1; shift; if out=$("$@" 2>&1); then echo "ok    $name: $(echo "$out" | grep -v '\$finish' | tail -n 1 | cut -c1-150)"; else bad=1; echo "FAIL  $name"; echo "$out" | tail -n 15; fi; }
+# one test bench: compiled without a warning, run, and its last line looked at; build/NAME.log keeps all it printed
+sim() {
+    n=$1; shift
+    iverilog -g2005 -Wall -o build/$n.vvp "$@" > build/$n.compile.log 2>&1
+    [ -s build/$n.compile.log ] && { cat build/$n.compile.log; return 1; }
+    nice -n 19 vvp -n build/$n.vvp > build/$n.log 2>&1
+    grep -v '\$finish' build/$n.log | tail -n 1
+    grep -q "all ok" build/$n.log && ! grep -q "FAIL\|VIOLATION" build/$n.log
+}
+tb() { run "$1" sim "$@"; }
+PY=${PY:-python3}
+run "the register calculator" $PY ../firmware/test/test_lmx2491.py
+[ -x test/models/run_selftest.sh ] && run "the models' own test" test/models/run_selftest.sh
+tb tb_uart  test/tb_uart.v rtl/head_spi.v rtl/head_ctrl.v rtl/uart_bridge.v rtl/clk_watch.v rtl/head_bench_top.v
+tb tb_smoke test/tb_smoke.v rtl/head_spi.v rtl/head_ctrl.v
+tb tb_reset test/tb_reset.v rtl/head_spi.v rtl/head_ctrl.v
+if [ "$1" = all ]; then
+    run "the driver against the models" nice -n 19 $PY ../firmware/test/test_sim.py
+    run "the same, the data sheets read the other way" nice -n 19 $PY ../firmware/test/test_sim.py ALT
+fi
+[ $bad = 0 ] && echo "all ok" || echo "SOMETHING FAILED"
+exit $bad

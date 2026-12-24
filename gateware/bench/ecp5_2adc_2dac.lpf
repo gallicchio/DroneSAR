@@ -1,0 +1,33 @@
+# head_bench_ecp5 on ECP5-2ADC-2DAC rev A. The sites are that board's (its gateware/ecp5_2adc_2dac.lpf, read 2026-12-24):
+# clk_ext, clk_tcxo, uart_rx, uart_tx, led0..3, pmoda[0..7], pmodb[0..7], in that order below.
+# Which pin of a Pmod socket each site is: that board's schematic. Its rev A sockets are mirrored against the Pmod standard.
+BLOCK RESETPATHS;
+BLOCK ASYNCPATHS;
+FREQUENCY PORT "clk_ext" 50.000 MHZ;
+FREQUENCY PORT "clk_tcxo" 25.000 MHZ;
+LOCATE COMP "clk_ext" SITE "K2";      IOBUF PORT "clk_ext" IO_TYPE=LVCMOS33;
+LOCATE COMP "clk_tcxo" SITE "C7";     IOBUF PORT "clk_tcxo" IO_TYPE=LVCMOS33;
+LOCATE COMP "uart_rx" SITE "H15";     IOBUF PORT "uart_rx" IO_TYPE=LVCMOS33 PULLMODE=UP;
+LOCATE COMP "uart_tx" SITE "H14";     IOBUF PORT "uart_tx" IO_TYPE=LVCMOS33;
+LOCATE COMP "led[0]" SITE "E6";       IOBUF PORT "led[0]" IO_TYPE=LVCMOS33;
+LOCATE COMP "led[1]" SITE "E5";       IOBUF PORT "led[1]" IO_TYPE=LVCMOS33;
+LOCATE COMP "led[2]" SITE "E10";      IOBUF PORT "led[2]" IO_TYPE=LVCMOS33;
+LOCATE COMP "led[3]" SITE "E11";      IOBUF PORT "led[3]" IO_TYPE=LVCMOS33;
+# Pmod A: the serial wires and the synthesizer's three answers. The answers float until the synthesizer is programmed: pulled down.
+LOCATE COMP "sck" SITE "R15";         IOBUF PORT "sck" IO_TYPE=LVCMOS33 DRIVE=4 SLEWRATE=SLOW;
+LOCATE COMP "mosi" SITE "P15";        IOBUF PORT "mosi" IO_TYPE=LVCMOS33 DRIVE=4 SLEWRATE=SLOW;
+LOCATE COMP "miso" SITE "N16";        IOBUF PORT "miso" IO_TYPE=LVCMOS33 PULLMODE=DOWN;
+LOCATE COMP "pll_le" SITE "M16";      IOBUF PORT "pll_le" IO_TYPE=LVCMOS33 DRIVE=4 SLEWRATE=SLOW;
+LOCATE COMP "att_le" SITE "R16";      IOBUF PORT "att_le" IO_TYPE=LVCMOS33 DRIVE=4 SLEWRATE=SLOW;
+LOCATE COMP "ramp_trig" SITE "P16";   IOBUF PORT "ramp_trig" IO_TYPE=LVCMOS33 DRIVE=4 SLEWRATE=SLOW;
+LOCATE COMP "ramp_flag" SITE "M15";   IOBUF PORT "ramp_flag" IO_TYPE=LVCMOS33 PULLMODE=DOWN;
+LOCATE COMP "lock" SITE "L15";        IOBUF PORT "lock" IO_TYPE=LVCMOS33 PULLMODE=DOWN;
+# Pmod B: the amplifier, the switches, and four lines for an oscilloscope
+LOCATE COMP "pa_en" SITE "L16";       IOBUF PORT "pa_en" IO_TYPE=LVCMOS33 DRIVE=4 SLEWRATE=SLOW;
+LOCATE COMP "cal_chop" SITE "N14";    IOBUF PORT "cal_chop" IO_TYPE=LVCMOS33 DRIVE=4 SLEWRATE=SLOW;
+LOCATE COMP "tx_sel0" SITE "M14";     IOBUF PORT "tx_sel0" IO_TYPE=LVCMOS33 DRIVE=4 SLEWRATE=SLOW;
+LOCATE COMP "tx_sel1" SITE "L14";     IOBUF PORT "tx_sel1" IO_TYPE=LVCMOS33 DRIVE=4 SLEWRATE=SLOW;
+LOCATE COMP "sweep_tick" SITE "P14";  IOBUF PORT "sweep_tick" IO_TYPE=LVCMOS33;
+LOCATE COMP "sweep_gate" SITE "M13";  IOBUF PORT "sweep_gate" IO_TYPE=LVCMOS33;
+LOCATE COMP "sweep_ok" SITE "L13";    IOBUF PORT "sweep_ok" IO_TYPE=LVCMOS33;
+LOCATE COMP "head_alive" SITE "L12";  IOBUF PORT "head_alive" IO_TYPE=LVCMOS33;

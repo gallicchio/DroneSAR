@@ -1,0 +1,119 @@
+# Gateware and host software for the head
+
+Written and simulated 2026-12-24, before any board exists. **Nothing here has run on hardware.** What it is for: the first head
+on the bench needs something that keeps its rules ([`docs/HEAD_INTERFACE.md`](../docs/HEAD_INTERFACE.md)) while a person tries
+things, and the digitizer will need the same logic later. Writing it now, against models of the head's chips, is also a check of
+the head before it is ordered: a controller that cannot be written to the interface means the interface is wrong.
+
+| file | what |
+|---|---|
+| `rtl/head_ctrl.v` | **The controller.** Every sweep: amplifier on, attenuator to its setting, trigger, wait for the synthesizer's flag to rise and fall, attenuator to 31.75 dB, amplifier off, transmit switch to the next antenna. 32-bit registers; the map is at the top of the file |
+| `rtl/head_spi.v` | One 24-bit word on SCK and MOSI at 8.3 MHz, then PLL_LE, or PLL_LE and ATT_LE together |
+| `rtl/clk_watch.v` | Is the head's clock running? Holds every line low when it is not |
+| `rtl/uart_bridge.v` | The registers on a serial line, as text a person can type: `W 0C 00000020` answers `K`, `R 20` answers eight hex digits |
+| `rtl/head_bench_top.v` | The four above as one design for a bench: 2,000 look-up tables and 840 flip-flops (8 % of the smallest ECP5 in use here), no memory, no PLL |
+| `bench/` | That design on ECP5-2ADC-2DAC rev A: a wrapper and its pins. `./build.sh` makes `build/head_bench_ecp5.bit` (104 MHz reached where 50 is asked) |
+| `test/models/` | **The head as its controller sees it**: the LMX2491 and the PE43711 from their data sheets, the header from the netlist, and 25 rules that count every breach. Written by a separate agent that was not shown the controller; `MODELS.md` there says what each rule is and what the data sheets leave open |
+| `test/tb_*.v` | The tests: below |
+| [`../firmware/dronesar_head/`](../firmware/dronesar_head) | The host's side in Python: `lmx2491.py` makes the synthesizer's registers from a sweep's description; `ctrl.py` is the driver (`Head`), over a serial port or over the simulation |
+| `../firmware/test/` | The driver's tests, among them the driver against the simulated design |
+
+## What the controller does, and when
+
+With the period at 1100 us and everything at its reset value (times from the simulation, from the trigger):
+
+| at | what |
+|---|---|
+| -12.0 us | LOCK has been high for 5 us, no fault stands, the switch has rested 1 us: **PA_EN high** (the attenuator is at 31.75 dB) |
+| -11.0 to -8.0 us | the attenuator's word; **latched at its setting** at -8.0 us; settled 1.6 us later |
+| 0 | **RAMP_TRIG rises**, exactly PERIOD clocks after the last one |
+| +20 us | RAMP_FLAG rises (the synthesizer's lead-in is over). From here the serial wires are still |
+| +1000 us | RAMP_FLAG falls |
+| +1003 us | the attenuator is back at 31.75 dB |
+| +1006 us | **PA_EN low**, 3 us after it (1.6 us of settling and the amplifier maker's 1 us of quiet, with room) |
+| +1007 us | the transmit switch moves to the next sweep's antenna, and rests |
+
+The choices in it, each with what it costs:
+
+- **In logic, not in the host's software.** A serial port, a Python program and an operating system cannot promise 20 ns, and the
+  rules are about microseconds. The host sets things up and looks on; the cost is that every rule has to be thought of beforehand.
+- **PA_EN is cleared by the pins themselves when LOCK is low while RAMP_FLAG is high**: an asynchronous clear, no clock between.
+  The synchronized copies would be 40 to 60 ns later, and the simulation's rule allows 20. The cost: at that instant the amplifier is
+  switched off with a signal at its input, which its maker asks not to do (the model's rule V1). The interface's two rules cannot
+  both be kept then, and staying in the band wins. Every other way off goes through the attenuator first.
+- **The trigger is never late and never early**: a counter on the head's own clock, so that the spurs of `sim/boundary_spurs.py`
+  stand still from sweep to sweep. A sweep that cannot be sent (no LOCK, a fault, the load's rest) still gets its trigger and is
+  counted in SKIPPED; only while an emergency is tidied up are triggers withheld, and they come back on the same grid.
+- **The antenna follows the count of triggers**: A, B, A, B, whatever is skipped. So a recorder that counts `sweep_tick` knows
+  the polarization without being told.
+- **The host programs the synthesizer; the controller does not know its registers.** The sweep is a setting (`lmx2491.Sweep`).
+  The controller only measures what comes back: T_RISE and T_FALL are the flag's times in clocks, and FLAG_BY is how long it waits
+  for the flag before it calls the synthesizer dead.
+- **What it refuses**, whatever is written: under 4 dB with the amplifier on; under 8 dB on the dummy load more than one sweep
+  in sixteen; a move of the switch with the amplifier on; a word on the serial wires during a flag; a word of the host's while
+  sweeps run; to go on when the host is quiet for WDOG sweeps.
+
+## What writing and simulating it found
+
+In the head and its interface (now in `docs/HEAD_INTERFACE.md`, "What the controller's logic must also do"):
+
+1. **The controller is clocked by the head, and the head's clock stops when the head loses power.** Logic without a clock keeps
+   its outputs: PA_EN high into a dead head, and still high when the power comes back to a synthesizer that has forgotten
+   everything. Hence `clk_watch.v` and a second clock. The digitizer has to have one too.
+2. **A reset does not undo a trigger.** Reset 0 to 20 us after a trigger, the controller sent its first word just as the flag
+   rose (the reset test, 101 of 2400 clocks). It now waits until the flag has been down for 82 us before any word it sends unasked.
+3. **Read-back cannot be relied on to tell which way round it comes.** The data sheet says neither on which clock edge the data
+   moves nor which bit is first, and register 0's fixed 0x18 reads the same from both ends. `head_spi` samples MISO in both halves
+   of SCK and the driver takes the one that reads 0x18, then reads register 39 for the bit order.
+4. **Lock first, then ramp.** Written in the data sheet's one pass, the frequency jumps from the part's waking value to ours with
+   the ramp already enabled. The driver now writes everything with RAMP_EN off, R16 last; then RAMP_EN, and R16 again.
+5. **The synthesizer takes the trigger with its own 100 MHz clock**, and nothing says how near its edge our trigger falls: that
+   depends on the FPGA's pin. If it is near, the sweep starts 10 ns early or late at random. T_JITTER counts the sweeps whose
+   flag came at another clock than the sweep before; if it counts, the trigger needs a delay at its pin.
+
+In the controller itself (each found by a test, and fixed):
+
+6. A sweep whose turn came before the last one was tidied up was neither sent nor counted, and the antennas lost step.
+7. At RUN the switch went to antenna B for 20 ns and then to A; at RUN with the chopper asked on an antenna, one edge of
+   CAL_CHOP got out before the switch had left the load.
+8. A missing flag kept the amplifier on for a whole period; now 40 us, and it is taken off in the proper order.
+9. The bench top read two signals inside the controller by their path: simulation allowed it, synthesis tied them to nothing.
+
+## Running the tests
+
+    cd gateware && ./run_tests.sh          everything but the long one (4 minutes at the lowest priority)
+    ./run_tests.sh all                     and the driver against the models, twice (15 minutes more)
+    ./build.sh                             the bitstream for ECP5-2ADC-2DAC (1 minute)
+
+| test | what it shows |
+|---|---|
+| `firmware/test/test_lmx2491.py` | The register calculator against the table a reviewer derived from the data sheet (every byte), against `sim/boundary_spurs.py`'s closed form and its quiet start frequencies, and against its own decoder |
+| `test/models/run_selftest.sh` | The models' own: each rule is broken on purpose and must be caught |
+| `test/tb_uart.v` | The serial bridge: what is typed and what must come back, wrong lines refused |
+| `test/tb_smoke.v` | The controller alone with the least head there can be; prints the timeline above |
+| `test/tb_reset.v` | **A reset at every one of the 2400 clocks of a shortened period**: on the next clock every line is low, the one word that follows comes with the flag down, every register reads as at power-on |
+| `firmware/test/test_sim.py` | **The host's own Python against the design and the models**, through the lines a serial port would carry: wires and registers, sweeps on H and V, a burst, the 4 dB floor, the load's rule, the chopper, LOCK lost in a sweep and between sweeps, a quiet host, refused writes, a synthesizer that does not sweep, the head's supply cut in the middle of a sweep. The models count four kinds of breach in the whole run, each expected and checked to be only that: the amplifier taken off at once when LOCK fell (V1), the instant the supply went (V13, V19), and the triggers the test itself sent to a synthesizer it had disabled (V21) |
+| the same with `ALT` | The models told to read their data sheets the other way wherever those leave it open: read-back on the other edge and lowest bit first, clocks ignored while PLL_LE is high, the last byte acting at its eighth clock, a later and remembered trigger, the ramp started by RAMP_EN |
+
+## On the bench
+
+`bench/ecp5_2adc_2dac.lpf` has the pins: the head's CLK jack to the board's CLK IN, twelve leads from the two Pmod sockets to
+the header, the USB's serial channel. Then, from `firmware/`:
+
+    from dronesar_head.ctrl import Head, UartBus
+    h = Head(UartBus("/dev/ttyUSB1"))
+    h.check_wires()                                        # register 0 answers 0x18
+    h.program(lmx2491.Sweep(low_hz=None))                  # the first time with the ramp's limits wide open
+    h.start(armed=False)                                   # triggers only: look at SYN on the analyzer
+    h.start(att_db=31.75, antennas=("load",), sweeps=1)    # one sweep with the amplifier on, into the load
+    h.status()
+
+LED 0 blinks while the head's clock is missing, and the serial port does not answer then.
+
+## Not here yet
+
+- **The I2C to the head's thermometer, slow ADC and serial-number memory.** On the bench a USB adapter or the Raspberry Pi
+  reads them. The rule that nothing moves on I2C during a sweep will be the controller's to keep when it is added.
+- **Recording.** `sweep_tick`, `sweep_gate`, `sweep_pol` and `sweep_ok` are what a recorder needs from here; the converters and
+  what stores their samples are the digitizer's.
+- **A second look at the clock crossing in `clk_watch`** by a tool made for it, and the trigger's delay at a real pin (item 5).

@@ -62,8 +62,9 @@ DEFAULT = dict(
     w50=1.12,                                   # a 50 ohm line on it (sim/antenna_plan.py)
     gap=3.0,                                    # air under the patch
     tp=0.6, er_p=4.4, tand_p=0.02,              # the patch board: thin FR-4, the patch on its under side
-    L=17.92,                                    # the patch along x, which is the side port A's resonance follows. Series k (fine mesh): 65 MHz high
-    Ly=0.0,                                     # its side along y, port B's; 0: square. Series k: port B 125 MHz high, so it wants the longer side
+    L=18.17,                                    # the patch along x, which is the side port A's resonance follows (270 MHz a millimetre)
+    Ly=18.39,                                   # its side along y, port B's; 0: square. Series m, on the mesh edge=0.10 fine=0.30:
+                                                # 5.787 and 5.798 GHz. On the default mesh the same patch reads 10 to 20 MHz higher
     ls=7.5, ws=0.8,                             # slot A's bar: length, width
     lb=3.25, wb=0.8,                            # the cross-bar at each end of it: length, width (lb=0: a plain slot)
     off=3.0, side=0.0,                          # slot A's centre from the patch's centre: along its own length, and across it (in

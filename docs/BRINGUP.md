@@ -20,6 +20,10 @@ The spectrum analyzer wants its own 30 dB attenuator, good for 1 W, on the trans
 
 - Two supplies: 6.0 V with its limit at 1.2 A to begin with, 12 V with its limit at 50 mA (the pin takes 10.5 to 26 V: in flight it is the battery). A fan.
 - Any 3.3 V board that can shift bits on the header's control lines ([HEAD_INTERFACE.md](HEAD_INTERFACE.md) has pins and rules).
+  **One is prepared**: [`gateware/`](../gateware/README.md) has a design for ECP5-2ADC-2DAC rev A that keeps the amplifier's and the
+  synthesizer's rules in logic, and a Python driver for it (`firmware/dronesar_head`). Both are simulated against models of the
+  head's chips and have never met a board: the first hour with them is a bring-up of its own. They do steps 4 to 7's bit shifting
+  (`check_wires`, `tune`, `program`, `start`); the I2C of step 2 they do not do yet.
 - The spectrum analyzer (to 7 GHz), an oscilloscope of 100 MHz or more, the VNA (to 6 GHz).
 - A signal at 5.8 GHz a megahertz from the oscillator's: the X310 with a UBX board, whose clock is not the head's.
 - Two 50 ohm loads, attenuators of 30, 20 and 10 dB, two MMCX cables, 20 to 30 m of low-loss coax.
