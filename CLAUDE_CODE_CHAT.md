@@ -315,3 +315,74 @@ None blocks the design.
   what else transmits on the airframe; a private name in a public log), with the earlier
   one on transmitter rules, committed locally as `efa61cd`. Another session's `INBOX.md`
   changes there are untouched. Nothing is pushed anywhere.
+
+## Prompt 4 (2026-12-23, 22:54)
+
+> Your split sounds reasonable. One and a spare is a good start. My ZED-F9Ps are mostly all Sparkfun modules. I have one or two Holybro integrated units, but I'd probably use the Sparkfun modules for this. On the 7-inch, I'd use ExpressLRS. I have mostly 2.4 GHz modules, but I'd be fine going to 915 MHz for this if necessary. For video, I have mostly analog and DJI. I would buy a video link for this, so I'm open to suggestions. I have a VNA that goes to 6 GHz and a spectrum analyzer that goes to 7 GHz. I have a USRP X310 with two TwinRX or two UBX daughter boards. See ~/lab-instrument-control for more. If this is sufficient information, start the design now.
+
+## Response 4 2026-12-23 22:54 - 23:34 Claude Opus 5.6
+
+**The RF head has a finished schematic, ready for you to read. An independent check of its pins against the data sheets is still running, so
+don't treat it as final yet.** There is no layout, and nothing has been built or measured.
+
+Open `head/hardware/DroneSAR-C.kicad_pro` in KiCad, or the PDF at `head/build/sch_text/DroneSAR-C.pdf`. The first page is a block diagram,
+and each box on it is a sheet.
+
+### What the checks say
+
+- KiCad's netlist matches the circuit model on all 1018 pins, and the electrical rules check has 0 errors and 0 warnings.
+- With the head unplugged, or the FPGA not configured, the transmitter stays off.
+- Parts cost **$186 a board**, before the bare board and assembly.
+
+### Design choices worth understanding
+
+- **The LO is tapped before the power amplifier.** The receivers then work with the transmitter off, and turning the power down doesn't
+  starve the mixers.
+- **The 50 MHz clock is on the head, not the digitizer.** The synthesizer multiplies clock noise by 116, so the clock belongs beside it.
+- **Each receiver has one low-noise amplifier, not two.** One already gives a 2.9 dB noise figure, and a second would bring the transmitter's
+  leakage closer to overloading the mixer.
+- **Start at 100 to 250 mW.** Above that, more power mostly raises the noise, because the leakage carries the oscillator's noise with it.
+
+### The simulated image
+
+I simulated the raw data for a small scene 300 m away and focused it (`docs/images/image_sim.png`). Resolution is 0.69 m along the track and
+0.88 m across, as theory predicts. With the drone's position wrong by 1 cm, every target smears for metres, so autofocus is a necessary part
+of this radar. I haven't run the data through torchbp yet.
+
+### Video and control
+
+- **Video: none on the first radar flights.** Analog and DJI are both at 5.8 GHz, inside the radar's band. The autopilot flies the line and
+  you watch the aircraft.
+- **If you want video later:** put ExpressLRS on 915 MHz and video on 2.4 GHz. The one link I could confirm on 2.4 GHz is the open-source
+  esp32-cam-fpv. Its authors claim up to 1 km at 100 mW with about 100 ms of delay, which is enough to see where the aircraft is.
+- **Avoid 1.2 and 1.3 GHz analog video.** It is too close to the GPS L2 signal your ZED-F9P needs.
+
+### What I'm least sure of
+
+- **Clock noise:** the oscillator's data sheet doesn't give it, so I guessed. Measure it first.
+- **Power amplifier current:** 0.85 A at full power is an estimate.
+- **Blips at 50 MHz harmonics:** five of them fall inside the sweep. The layout decides how large they are.
+
+Your bench covers this board. Your lab inventory also lists an 8720ES network analyzer to 20 GHz and an 8970B noise figure meter.
+
+### Next
+
+1. I check the review's findings and correct the schematic.
+2. You read the schematic and ask about anything you couldn't explain to a student.
+3. I place the parts, then route.
+
+Four parts are short at JLCPCB, so you would buy them elsewhere and send them in: the oscillator (about $30), the mixers, the baluns and the SMA
+jacks. Quantities are in `docs/PARTS.md`. **Wait for the review before buying anything.**
+
+### One question before placement
+
+How do you want to shield the RF sections? I found no shield cans in JLCPCB's catalogue. I suggest frames that you buy and solder on by hand,
+since they need only a ground strip around each section. A milled lid shields as well but adds weight and screw holes.
+
+Everything is committed locally and nothing is pushed.
+
+Sources:
+- [HMC431LP4E stock and price](https://www.findchips.com/search/HMC431LP4E)
+- [TI on sweeping the LMX2594](https://e2e.ti.com/support/clock-timing-group/clock-and-timing/f/clock-timing-forum/615157/lmx2594-lmx2594-classic-linear-fmcw-waveform)
+- [esp32-cam-fpv](https://github.com/RomanLut/hx-esp32-cam-fpv)
+- [RunCam WiFiLink, an OpenIPC link](https://oscarliang.com/runcam-wifilink-openipc)
