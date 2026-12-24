@@ -8456,7 +8456,7 @@
 				(names "/receiver_1/")
 				(tstamps "/0994f06d-86c0-44c4-4446-3d8029ef7a88/")
 			)
-			(tstamps "fbe8b7f8-3b5b-2de8-e322-03e348f0b59d")
+			(tstamps "7eb41b38-2b88-bcb4-e1ff-10fa387599af")
 			(units
 				(unit
 					(name "A")
@@ -8516,7 +8516,7 @@
 				(names "/receiver_1/")
 				(tstamps "/0994f06d-86c0-44c4-4446-3d8029ef7a88/")
 			)
-			(tstamps "3ca986ac-1840-24e2-77b5-6a4174592077")
+			(tstamps "b8855711-0482-b9bb-162b-bd2569885a40")
 			(units
 				(unit
 					(name "A")
@@ -8576,7 +8576,7 @@
 				(names "/receiver_1/")
 				(tstamps "/0994f06d-86c0-44c4-4446-3d8029ef7a88/")
 			)
-			(tstamps "e527a948-a4ae-bddd-692b-3c8e616514b4")
+			(tstamps "170e1309-92d8-0faa-284e-6cd91d54e031")
 			(units
 				(unit
 					(name "A")
@@ -8636,7 +8636,7 @@
 				(names "/receiver_1/")
 				(tstamps "/0994f06d-86c0-44c4-4446-3d8029ef7a88/")
 			)
-			(tstamps "7382fb61-314f-2edc-5674-9670a0c2e2f9")
+			(tstamps "7191daf6-1b31-1d2d-1a45-e24120d83b42")
 			(units
 				(unit
 					(name "A")
@@ -8696,7 +8696,7 @@
 				(names "/receiver_1/")
 				(tstamps "/0994f06d-86c0-44c4-4446-3d8029ef7a88/")
 			)
-			(tstamps "0f0e7194-cd06-ec15-355d-002b0bd91de1")
+			(tstamps "92530551-59db-a2d3-0bae-0e759175c34f")
 			(units
 				(unit
 					(name "A")
@@ -8756,7 +8756,7 @@
 				(names "/receiver_1/")
 				(tstamps "/0994f06d-86c0-44c4-4446-3d8029ef7a88/")
 			)
-			(tstamps "12163679-4396-488f-089e-ef117775a10e")
+			(tstamps "6fbad69e-a6c7-9a90-c0bf-09b06ac7e2b5")
 			(units
 				(unit
 					(name "A")
@@ -8816,7 +8816,7 @@
 				(names "/receiver_1/")
 				(tstamps "/0994f06d-86c0-44c4-4446-3d8029ef7a88/")
 			)
-			(tstamps "0eb034ed-9e4a-e38e-f48b-3b58570ac28f")
+			(tstamps "9a894bb6-7366-0538-eaca-75af7b835421")
 			(units
 				(unit
 					(name "A")
@@ -12555,7 +12555,7 @@
 				(names "/receiver_2/")
 				(tstamps "/2f3290e8-3064-886c-042e-d223bb43089e/")
 			)
-			(tstamps "c8511efc-f0f8-022b-2c10-e1bd76025576")
+			(tstamps "2db49772-6e46-e7d9-a9b0-d6ff1304603b")
 			(units
 				(unit
 					(name "A")
@@ -12615,7 +12615,7 @@
 				(names "/receiver_2/")
 				(tstamps "/2f3290e8-3064-886c-042e-d223bb43089e/")
 			)
-			(tstamps "64179b06-b6a7-33bf-2267-2839f7fa9aef")
+			(tstamps "111cedd8-6053-c53c-c556-81f730c27092")
 			(units
 				(unit
 					(name "A")
@@ -12675,7 +12675,7 @@
 				(names "/receiver_2/")
 				(tstamps "/2f3290e8-3064-886c-042e-d223bb43089e/")
 			)
-			(tstamps "1f1322cb-5038-a085-5c46-1f90373141e8")
+			(tstamps "74e2cc3a-2065-74e4-0555-407f5af73a27")
 			(units
 				(unit
 					(name "A")
@@ -12735,7 +12735,7 @@
 				(names "/receiver_2/")
 				(tstamps "/2f3290e8-3064-886c-042e-d223bb43089e/")
 			)
-			(tstamps "bfaaa46f-ec6d-91f0-d81d-b29bf386f617")
+			(tstamps "dd0b10f4-68f8-6550-8675-e8192498aa7e")
 			(units
 				(unit
 					(name "A")
@@ -12795,7 +12795,7 @@
 				(names "/receiver_2/")
 				(tstamps "/2f3290e8-3064-886c-042e-d223bb43089e/")
 			)
-			(tstamps "d287a008-7e33-d26d-e1b7-b381c50c97f6")
+			(tstamps "e3d32f59-81d5-ca57-272c-bd3fd73ff06f")
 			(units
 				(unit
 					(name "A")
@@ -12855,7 +12855,7 @@
 				(names "/receiver_2/")
 				(tstamps "/2f3290e8-3064-886c-042e-d223bb43089e/")
 			)
-			(tstamps "6663dd6b-bdd9-0373-94d3-c6c1678da09b")
+			(tstamps "9b32b521-ae8c-513d-c473-a5e7d98fc86f")
 			(units
 				(unit
 					(name "A")
@@ -12915,7 +12915,7 @@
 				(names "/receiver_2/")
 				(tstamps "/2f3290e8-3064-886c-042e-d223bb43089e/")
 			)
-			(tstamps "8b1046fb-2ffc-616e-6976-5cd287f82381")
+			(tstamps "5a554d1e-757b-0847-250d-998b924a8bab")
 			(units
 				(unit
 					(name "A")
@@ -19986,6 +19986,135 @@
 			)
 		)
 		(comp
+			(ref "SH1")
+			(value "BMI-S-205-F")
+			(footprint "DroneSAR-C:Laird_BMI-S-205-F_38.10x25.40mm")
+			(fields
+				(field
+					(name "Footprint") "DroneSAR-C:Laird_BMI-S-205-F_38.10x25.40mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneSAR-C")
+				(part "BMI-S-205-F")
+				(description "shield frame, 38.10x25.40mm")
+			)
+			(property
+				(name "Sheetname")
+				(value "power")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(sheetpath
+				(names "/power/")
+				(tstamps "/1c7a91ff-542a-0927-dc30-3d1b2724caf3/")
+			)
+			(tstamps "5df08e09-878a-1c68-1ed5-fde6e2b95c05")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "SH2")
+			(value "BMI-S-203-F")
+			(footprint "DroneSAR-C:Laird_BMI-S-203-F_26.21x26.21mm")
+			(fields
+				(field
+					(name "Footprint") "DroneSAR-C:Laird_BMI-S-203-F_26.21x26.21mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneSAR-C")
+				(part "BMI-S-203-F")
+				(description "shield frame, 26.21x26.21mm")
+			)
+			(property
+				(name "Sheetname")
+				(value "power")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(sheetpath
+				(names "/power/")
+				(tstamps "/1c7a91ff-542a-0927-dc30-3d1b2724caf3/")
+			)
+			(tstamps "725f0d07-d17d-ed0c-0475-34f0ad125ed5")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "SH3")
+			(value "BMI-S-205-F")
+			(footprint "DroneSAR-C:Laird_BMI-S-205-F_38.10x25.40mm")
+			(fields
+				(field
+					(name "Footprint") "DroneSAR-C:Laird_BMI-S-205-F_38.10x25.40mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneSAR-C")
+				(part "BMI-S-205-F")
+				(description "shield frame, 38.10x25.40mm")
+			)
+			(property
+				(name "Sheetname")
+				(value "power")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(sheetpath
+				(names "/power/")
+				(tstamps "/1c7a91ff-542a-0927-dc30-3d1b2724caf3/")
+			)
+			(tstamps "e70cde23-dc28-a981-65c1-e908cf619d29")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
 			(ref "TP1")
 			(value "TP")
 			(footprint "TestPoint:TestPoint_Pad_D1.0mm")
@@ -21476,6 +21605,58 @@
 					(num "10")
 					(name "SCL")
 					(type "input")
+				)
+			)
+		)
+		(libpart
+			(lib "DroneSAR-C")
+			(part "BMI-S-203-F")
+			(description "shield frame, 26.21x26.21mm")
+			(fields
+				(field
+					(name "Reference") "SH")
+				(field
+					(name "Value") "BMI-S-203-F")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "shield frame, 26.21x26.21mm")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "FRAME")
+					(type "power_in")
+				)
+			)
+		)
+		(libpart
+			(lib "DroneSAR-C")
+			(part "BMI-S-205-F")
+			(description "shield frame, 38.10x25.40mm")
+			(fields
+				(field
+					(name "Reference") "SH")
+				(field
+					(name "Value") "BMI-S-205-F")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "shield frame, 38.10x25.40mm")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "FRAME")
+					(type "power_in")
 				)
 			)
 		)
@@ -26492,6 +26673,24 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "SH1")
+				(pin "1")
+				(pinfunction "FRAME_1")
+				(pintype "power_in")
+			)
+			(node
+				(ref "SH2")
+				(pin "1")
+				(pinfunction "FRAME_1")
+				(pintype "power_in")
+			)
+			(node
+				(ref "SH3")
+				(pin "1")
+				(pinfunction "FRAME_1")
+				(pintype "power_in")
+			)
+			(node
 				(ref "T20")
 				(pin "4")
 				(pinfunction "GND_4")
@@ -27993,8 +28192,8 @@
 			)
 			(node
 				(ref "U22")
-				(pin "10")
-				(pinfunction "LOIN_10")
+				(pin "9")
+				(pinfunction "LOIP_9")
 				(pintype "passive")
 			)
 		)
@@ -28009,8 +28208,8 @@
 			)
 			(node
 				(ref "U22")
-				(pin "9")
-				(pinfunction "LOIP_9")
+				(pin "10")
+				(pinfunction "LOIN_10")
 				(pintype "passive")
 			)
 		)
@@ -28057,8 +28256,8 @@
 			)
 			(node
 				(ref "U32")
-				(pin "10")
-				(pinfunction "LOIN_10")
+				(pin "9")
+				(pinfunction "LOIP_9")
 				(pintype "passive")
 			)
 		)
@@ -28073,8 +28272,8 @@
 			)
 			(node
 				(ref "U32")
-				(pin "9")
-				(pinfunction "LOIP_9")
+				(pin "10")
+				(pinfunction "LOIN_10")
 				(pintype "passive")
 			)
 		)

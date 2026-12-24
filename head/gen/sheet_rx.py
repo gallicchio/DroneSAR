@@ -43,7 +43,13 @@ def draw(c, k):
             tag(q[0] + 0.5 * G, q[1], "%s%d_B%s" % (pre, k, leg), size=0.8)
             if mx is None:
                 mx = chip(m, e[0] + 5 * G, e[1], pin=pins[0])
-            W(e, xy(mx, pins[0] if leg == "P" else pins[1]))
+            to = xy(mx, pins[0] if leg == "P" else pins[1])
+            if abs(to[1] - e[1]) < 0.01:
+                W(e, to)
+            else:                                       # the oscillator's legs change places: joined by name
+                W(e, (e[0] + 0.5 * G, e[1]))
+                W((to[0] - 2 * G, to[1]), to)
+                tag(to[0] - 2 * G, to[1], "%s%d_%s" % (pre, k, leg), size=0.8)
             tag(e[0] + 0.5 * G, e[1], "%s%d_%s" % (pre, k, leg), size=0.8)
     pair(t, ("C%d01" % (n + 2), "C%d02" % (n + 2)), "RX", ("RFIP", "RFIN"))
     finish(t)
@@ -52,7 +58,7 @@ def draw(c, k):
     q = xy(t2, "UNBAL")
     W(q, (q[0] - 3 * G, q[1]))
     port(q[0] - 3 * G, q[1], "LO_%d" % k, face="left", shape="input")
-    pair(t2, ("C%d03" % (n + 2), "C%d04" % (n + 2)), "LO", ("LOIP", "LOIN"))
+    pair(t2, ("C%d03" % (n + 2), "C%d04" % (n + 2)), "LO", ("LOIN", "LOIP"))
     finish(t2)
     s = n + 2
     decouple(mx, ["VCC1", "VCC2", "VCC3"], ["C%d%d%d" % (s, a, j) for j in (1, 2, 3) for a in (1, 2)], side=+1, rise=3 * G, pitch=5 * G, first=4 * G)

@@ -18,6 +18,7 @@ from model import (PartType, Pin, Level, two_pin, PWR, GND, IN, OUT, IO, OD, PAS
 LIB = BI.NAME
 QFN24_PSEMI = LIB + ":pSemi_QFN-24-1EP_4x4mm_P0.5mm_EP2.75mm"
 CONSIGN = {}                                            # mpn -> why
+HAND = {}                                               # mpn -> what Jason buys and solders himself: not on JLCPCB's list
 
 # value|package -> [JLCPCB code, maker's number], chosen by tools/pick_passives.py from JLCPCB's shelf
 _codes = os.path.join(HERE, "passive_codes.json")
@@ -193,6 +194,15 @@ def balun():
     return PartType("HHM1907B1", [Pin(1, "UNBAL", ANA), Pin(2, "BAL1", ANA), Pin(3, "BAL2", ANA), Pin(4, "GND", GND)], mpn="HHM1907B1",
                     lcsc="C531388", footprint=LIB + ":Balun_TDK_HHM1907B1", prefix="T", provisional=False,
                     cite="hhm1907b1_C531388.pdf", desc="1:1 balun, 4.9 to 5.95 GHz")
+
+
+def shield(kind):
+    """A Laird two-piece shield: the frame is soldered down by hand after assembly, its cover (same number, -C) snaps on. The frame's foot is
+    cut away between its lands, 3 mm wide and 0.5 mm high: the lines go in and out there. Sizes chosen in sim/can_modes.py."""
+    size = {"BMI-S-203-F": "26.21x26.21mm", "BMI-S-205-F": "38.10x25.40mm"}[kind]
+    HAND[kind] = "shield frame, with its cover %s" % kind.replace("-F", "-C")
+    return PartType(kind, [Pin(1, "FRAME", GND)], mpn=kind, footprint=LIB + ":Laird_%s_%s" % (kind, size), prefix="SH", provisional=False,
+                    cite="KiCad's RF_Shielding library; the family checked against Laird's drawing BMI-S-209-SALES", desc="shield frame, " + size)
 
 
 def esd_rf():

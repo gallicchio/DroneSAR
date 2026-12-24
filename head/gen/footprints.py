@@ -10,6 +10,10 @@
   MiniCircuits_FV1206                      LFCN-6000+ data sheet, "PCB Land Pattern", dimensions G to P
   MMCX_Vertical_THT_4Legs                  DreamLNK DL-MMCX-KE-180's drawing; BAT Wireless BWMMCX-KE is the same shape
 
+  Laird_BMI-S-203-F, Laird_BMI-S-205-F     KiCad's own shield frames less their paste, courtyard and silkscreen: the frames are soldered by
+                                           hand after assembly, and parts stand inside them. KiCad's BMI-S-209-F, of the same script,
+                                           agrees with Laird's drawing BMI-S-209-SALES in every dimension
+
 Copied unchanged from Jason's other boards, where their generators are:
   SMA_EndLaunch_Amphenol_132322, pSemi_QFN-24-1EP_4x4mm_P0.5mm_EP2.75mm, Infineon_TSLP-2-20 (BenchRF, gen/footprints.py)
   Balun_TDK_HHM1907B1 (CostasLink-FMC)
@@ -164,8 +168,24 @@ def mmcx():
     f.save()
 
 
+def frame(kind, size):
+    import re
+    sys.path.insert(0, BI.TOOLS)
+    import kienv
+    src = os.path.join(kienv.share(), "footprints", "RF_Shielding.pretty", "Laird_Technologies_%s_%s.kicad_mod" % (kind, size))
+    t = open(src, encoding="utf-8").read()
+    name = "Laird_%s_%s" % (kind, size)
+    t = t.replace("Laird_Technologies_%s_%s" % (kind, size), name).replace(' "F.Paste"', "")
+    t = re.sub(r"\n\t\(fp_(?:line|rect)\n(?:(?!\n\t\)).)*?\(layer \"F\.(?:SilkS|CrtYd)\"\).*?\n\t\)", "", t, flags=re.S)
+    assert "CrtYd" not in t and "Paste" not in t and t.count('(pad "1"') >= 20, kind
+    open(os.path.join(OUT, name + ".kicad_mod"), "w", encoding="utf-8").write(t)
+    print("  ", name)
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
+    frame("BMI-S-203-F", "26.21x26.21mm")
+    frame("BMI-S-205-F", "38.10x25.40mm")
     for make in (qpl9503, qpa9501, sky13351, dea165538, fv1206, mmcx):
         make()
 

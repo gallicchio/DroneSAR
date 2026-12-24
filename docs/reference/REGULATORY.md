@@ -8,6 +8,27 @@ work into cables, attenuators and loads needs none of it.
 
 FAA rules for flying the aircraft are a separate matter and were not researched.
 
+## Three corrections, 2026-12-24
+
+Another of Jason's Claude sessions is planning the licences for all his drone transmitters. It read this note against the eCFR text of that
+day and sent three corrections. I read each quoted passage in the saved rule text and the quotes are right; **what they mean for a radar is
+still a reading, and nobody has asked the FCC or ARRL.** Nothing radiates until section 9 of the plan is settled.
+
+1. **The larger question is who the radar is for.** 97.113(a)(3) forbids "communications in which the station licensee or control operator has
+   a pecuniary interest, including communications on behalf of an employer". The exception for teachers, (iii), covers a station "used by that
+   teacher as a part of classroom instruction". So Jason's own experiments may use his amateur licence; funded research or a student project
+   run for the College probably may not, and needs an experimental licence (Part 5) from its first radiated test.
+2. **"Brief periods" is probably not the limit in this band.** 97.305(b) allows a test emission for brief periods on *any* amateur frequency;
+   97.305(c) lists test and pulse among the 5 cm band's own emissions, with no such words.
+3. **A beacon may be a better footing for a one-way signal**: a station "transmitting communications for the purposes of observation of
+   propagation and reception or other related experimental activities" (97.3(a)(9)), which "may transmit one-way communications" (97.203(g)).
+   97.203 has conditions of its own on channels, power and control, which a 275 MHz sweep would have to meet. No ruling on a radar was found.
+
+The question to put to ARRL or the FCC becomes: *may an amateur station operating as a beacon under 97.203 send an FMCW sweep in the 5 cm band
+and receive its own echoes, and does that change if the operator is a professor and the images are used in research or teaching?*
+
+Also: at 10 to 10.5 GHz "pulsed emissions are prohibited" (footnote US128, 2.106), so a later X-band head has to stay FMCW, as planned.
+
 ## The short version
 
 1. **No unlicensed rule fits** a radar with useful range and resolution on a drone, except
@@ -21,7 +42,7 @@ FAA rules for flying the aircraft are a separate matter and were not researched.
 4. The design is the same under 2 and 3: same band, same power, same boards. So the choice
    does not hold up the design; it has to be settled before the first radiated test.
 
-**Recommended**: design for 5650 to 5925 MHz; ask ARRL's regulatory desk the two questions
+**Recommended** (before the corrections above; read point 1 first): design for 5650 to 5925 MHz; ask ARRL's regulatory desk the two questions
 below; and if this becomes a class with students operating it, apply for a Part 5
 conventional licence for the field site in parallel.
 

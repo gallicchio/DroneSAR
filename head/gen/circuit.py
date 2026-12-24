@@ -10,6 +10,7 @@ References. A part that serves one chip carries its number: C1101 and R1102 are 
   U11 step attenuator, U12 power amplifier, U13 the H/V switch, U14 the calibration chopper, U15 its inverters
   receiver 1: U21 LNA, U22 demodulator, U23 I amplifier, U24 Q amplifier; receiver 2: U31 to U34
   U41 to U46 regulators; U51 EEPROM, U52 thermometer, U53 slow ADC
+  SH1 the transmitter's shield, SH2 the synthesizer's, SH3 the receivers'
   J1 H, J2 V, J3 receiver 1, J4 receiver 2 (SMA); J5 synthesizer, J6 clock, J7 to J10 I1 Q1 I2 Q2 (MMCX); J20 the digitizer
 """
 import os
@@ -249,6 +250,9 @@ def receiver(c, k):
     amplifier(c, "U%d" % (n + 1), "RX%d_F" % k, "RX%d_A" % k)
     c.add("T%d" % n, lib.balun(), UNBAL="RX%d_A" % k, BAL1="RX%d_BP" % k, BAL2="RX%d_BN" % k, GND="GND")
     c.add("T%d" % (n + 1), lib.balun(), UNBAL="LO_%d" % k, BAL1="LO%d_BP" % k, BAL2="LO%d_BN" % k, GND="GND")
+    # The oscillator's two legs arrive the other way round. Balun and mixer both number their pins anticlockwise, so on one face a straight
+    # pair meets pin for opposite pin; crossing it would cost two vias at 5.8 GHz. Turned over, the oscillator only changes the sign of I and
+    # of Q together, in both receivers alike, and an image does not know it.
     d = "U%d" % (n + 2)
     m = n + 2
     c.two("C%d01" % m, C("1p5 RF"), "RX%d_BP" % k, "RX%d_P" % k)
@@ -256,7 +260,7 @@ def receiver(c, k):
     c.two("C%d03" % m, C("10p RF"), "LO%d_BP" % k, "LO%d_P" % k)
     c.two("C%d04" % m, C("10p RF"), "LO%d_BN" % k, "LO%d_N" % k)
     c.add(d, lib.adl5380(), GND1="GND", GND2="GND", GND3="GND", GND4="GND", EP="GND", VCC1="5V_RX", VCC2="5V_RX", VCC3="5V_RX", ENBL="GND",
-          ADJ=None, NC=None, RFIP="RX%d_P" % k, RFIN="RX%d_N" % k, LOIP="LO%d_P" % k, LOIN="LO%d_N" % k,
+          ADJ=None, NC=None, RFIP="RX%d_P" % k, RFIN="RX%d_N" % k, LOIP="LO%d_N" % k, LOIN="LO%d_P" % k,
           IHI="I%d_HI" % k, ILO="I%d_LO" % k, QHI="Q%d_HI" % k, QLO="Q%d_LO" % k)
     for j in range(3):
         c.two("C%d1%d" % (m, j + 1), C("100n"), "5V_RX", "GND")
@@ -308,6 +312,14 @@ def housekeeping(c):
         c.two("C53%d1" % (k + 1), C("100n"), node, "GND")
     c.two("R5101", R("4k7"), "3V3_D", "SDA")
     c.two("R5102", R("4k7"), "3V3_D", "SCL")
+
+
+def shields(c):
+    """Three cans. The oscillator must not hear the amplifier it drives, nor the receivers either of them; and what the digitizer
+    switches stays outside all three."""
+    c.block = "shields"
+    for ref, kind in (("SH1", "BMI-S-205-F"), ("SH2", "BMI-S-203-F"), ("SH3", "BMI-S-205-F")):      # transmitter, synthesizer, receivers
+        c.add(ref, lib.shield(kind), FRAME="GND")
 
 
 REST = ("SCK", "MOSI", "PLL_LE", "ATT_LE", "RAMP_TRIG", "PA_EN", "CAL_CHOP", "TX_SEL0", "TX_SEL1")
@@ -372,6 +384,7 @@ def build():
     receiver(c, 2)
     housekeeping(c)
     connector(c)
+    shields(c)
     return c
 
 

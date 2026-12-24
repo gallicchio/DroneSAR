@@ -105,3 +105,7 @@ def draw(c):
         tp("TP%d" % (k + 1), xt, 256.54)
         supply(net, xt, 256.54 + G, rot=0 if net == "GND" else 180)
         W((xt, 256.54), (xt, 256.54 + G))
+    for k, (ref, says) in enumerate((("SH1", "transmitter"), ("SH2", "synthesizer"), ("SH3", "receivers"))):
+        u = chip(ref, 330.2 + 11 * G * k, 203.2)
+        grounds(u, ["1"])
+        finish(u)
