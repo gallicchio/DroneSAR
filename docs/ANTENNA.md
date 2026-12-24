@@ -139,7 +139,8 @@ What the solves have taught so far, in the order they were run on 2026-12-24:
 | i | series h with the patch board misplaced 0.2 mm across the mirror plane (the H port driven) | **The isolation holds: -47 dB**, 1.4 dB worse. **But the match moved up 90 MHz, which 0.2 mm cannot do to a patch.** The mesh had done it: in some cases the smoothing had put a line between the two lines that belong to a patch edge, and in others not, and with one there the metal is in effect a little larger. That is the 50 MHz of series d and h. The mesher now takes such a line out (`keep_edges`) |
 | j | 17.92 mm, with the mesh corrected | Higher again: the H port at 5.87 GHz (52 dB deep; 14 dB or better from 5.73 to 6.01 GHz, 4.8 %), the V port at 5.94 GHz and only 17 dB deep, its short wide stub now out of tune. The ports at -45 dB; cross-polarization 24 to 28 dB down. **So the mesh, not the copper, has been setting the last 1 to 2 % of frequency all day**, and more tuning on this mesh is not worth its fifteen minutes: the next solve is this case on a finer one |
 | k | series j on a mesh one and a half times finer in the plane (0.13 mm at the edges where j had 0.2; 2.0 million cells, 23 minutes a port) | **The corrected mesh was right to 10 and 20 MHz**: the H port at 5.86 GHz (14 dB or better from 5.72 to 5.99 GHz, 4.7 %), the V port at 5.92 GHz (5.78 to 6.05 GHz, 4.7 %) and now 29 dB deep, so its stub was not out of tune: series j's mesh had been too coarse for a stub 2 mm wide. The ports at -44 dB; cross-polarization 24 to 29 dB down; 93 %. **The two ports sit 60 MHz apart and both too high**, by 65 and 125 MHz at the middle of their 14 dB widths |
-| l | **the patch no longer square**: 18.02 mm along x, which the H port's resonance follows, and 18.11 mm along y for the V port; the finer mesh | running as this is written |
+| l | **the patch no longer square**: 18.02 mm along x, which the H port's resonance follows, and 18.11 mm along y for the V port; the finer mesh | Each port moved with its own side: the H port to 5.83 GHz (14 dB or better from 5.69 to 5.97 GHz, 4.8 %), the V port to 5.87 GHz (5.72 to 6.01 GHz, 5.0 %); in the band 12.8 and 11.4 dB at worst. The ports at -45 dB; cross-polarization 24 to 28 dB down. **But by 270 MHz for each millimetre, not the 650 that series e to h had given**: those were on the mesh that was then found wrong. 270 is what a half-wave patch must give (its frequency divided by its length with the fringes, 5.8 GHz over some 21 mm), and that sum would have shown the 650 to be wrong the day it was written down |
+| m | **18.17 by 18.39 mm**, by the 270 MHz a millimetre | **Both ports centred**: the H port matches best at 5.787 GHz, the V port at 5.798 GHz, where the band's middle is 5.7875. Return loss 14.7 and 14.8 dB at worst in the band, and 14 dB or better from 5.647 to 5.928 GHz for both (4.8 %), which is the band with 3 MHz over at each end. The ports -45.3 dB apart; cross-polarization 25 dB down within 30 degrees; 93 % radiated; 10.1 and 10.2 dBi. **This is the patch the panel is drawn with** |
 
 The second lesson is the one worth keeping: *an aperture-coupled patch needs a slot about a fifth of a wavelength long to couple
 through 3 mm of air, a patch is under half a wavelength, and two such slots at right angles do not fit under it side by side.* That
@@ -172,10 +173,12 @@ neighbours. The targets of the table at the top are for the panel. For one patch
 | gain of one patch on its 64 mm ground | | 10.1 dBi |
 | backwards, against forwards | | 15 to 18 dB down |
 
-**Settled to about 20 MHz in the model, and not yet centred.** A mesh one and a half times finer (series k) moved the two matches
-by 10 and 20 MHz, so the model's own error is now a third of a percent, where the uncorrected mesh had been wrong by 1 to 2 %. What
-is left is to centre them: each port's resonance follows the patch's side that its current runs along, so the two sides differ by
-0.09 mm (series l). **The model is one thing and the board another**: the FR-4 above the patch (4.4 assumed) and the 3 mm of air
+**Settled to about 20 MHz in the model, and centred (series m).** A mesh one and a half times finer (series k) moved the two matches
+by 10 and 20 MHz, so the model's own error is now a third of a percent, where the uncorrected mesh had been wrong by 1 to 2 %.
+Each port's resonance follows the patch's side that its current runs along (series l showed it: 270 MHz for each millimetre of its
+own side), so the patch is not square: 18.17 mm along x for the H port and 18.39 mm along y for the V port, whose slot loads it more.
+With that both ports are within 11 MHz of the band's middle and hold 14 dB over the whole band, with 3 MHz to spare at each end.
+**The model is one thing and the board another**: the FR-4 above the patch (4.4 assumed) and the 3 mm of air
 move a real patch by more than 20 MHz, and the band has 10 MHz to spare. A first panel on the network analyzer and a second
 panel will finish it, as for any patch antenna.
 
@@ -235,8 +238,7 @@ that needs the gain. The mount should allow 10 to 20 degrees, because the first 
 
 ## Not done, in the order it will be
 
-1. **The patch centred** (series l, on the finer mesh). The rest of one patch is at its target in the model: the table
-   above.
+1. ~~The patch centred~~ Done in the model (series m, on the finer mesh): the table above.
 2. **The panel of four**: two feed networks on one layer, each splitting twice, with the pairs mirrored. Solved whole: about 4
    million cells, an hour or two.
 3. **What goes backwards.** A slot radiates both ways, and the feed lines are bare on the back: the back of the panel faces the
