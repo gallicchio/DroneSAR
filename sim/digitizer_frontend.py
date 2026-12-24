@@ -10,9 +10,15 @@ One leg of a balanced circuit, as a small nodal solve in complex numbers:
 
 What it is held against is docs/HEAD_INTERFACE.md, "What the digitizer must do with the four pairs": 10 k and 20 pF a leg at the pin;
 flat to 0.5 dB from 0.15 to 3.6 MHz; 60 dB down from 46 MHz up, the head's own pole counted; four channels alike to 0.1 dB and 1 degree;
-4 V peak to peak at the pins is 2 V at the converter.
+4 V peak to peak at the pins fits the converter's 2 V; and +-2.3 V a leg, the head's amplifiers at their rails, breaks nothing.
 
-From data sheets: THS4521 at 5 V (4.6 nV/rtHz, 0.6 pA/rtHz, gain-bandwidth 95 MHz, 0.7 pF between its inputs); AD9251-80 (6 pF a pin,
+The last one sets the gain. The first choice was a half, so that 4 V filled the converter; +-2.3 V then puts 2.5 V on a pin that stands its supply
++ 0.2 V, 1.93 V at the least. At a quarter the head's amplifiers reach their rails before the converter is hurt. The price is 6 dB less of the
+head's noise over the converter's: 0.2 dB of noise in all instead of 0.06. A step from rail to rail through the head's 3.3 nF is twice 2.3 V for
+two microseconds; there the driver's own lower rail is the limit (its common-mode loop then holds the other leg near twice 1.07 V less 0.1): 2.0 to
+2.1 V behind 47 ohm. That sentence is reasoning, not a data sheet's.
+
+From data sheets: THS4521 at 3.3 V (4.6 nV/rtHz, 0.6 pA/rtHz, gain-bandwidth 93 MHz, 0.7 pF between its inputs); AD9251-80 (6 pF a pin,
 0.98 LSB rms, 2 V span, 14 bits). ASSUMED, and marked so where printed: the amplifier's second pole and open-loop output resistance, its
 summing node's stray 0.5 pF, the capacitor's 0.5 nH. From listings: the coil's self-resonance (170 MHz), its 1.5 ohm and 5 %.
 """
@@ -26,10 +32,13 @@ HEAD_POLE = 5.6e6                       # the head's one low-pass pole (sim/leve
 HEAD_NOISE = 495e-9                     # V/rtHz across a pair, a load on the receive jack (HEAD_INTERFACE.md)
 BAND = (0.15e6, 3.6e6)
 K4T = 4 * 1.380649e-23 * 300.0
-GBW, P2, RO = 95e6, 200e6, 40.0         # P2, RO assumed
+GBW, P2, RO = 93e6, 200e6, 40.0         # P2, RO assumed
 CIN = 2 * 0.7e-12 + 0.5e-12             # a leg's share of the pin's 0.7 pF differential, and a stray (assumed)
 L_SRF, C_ESL, DCR = 170e6, 0.5e-9, 1.5  # the coil's listing (FHW0805UF); 0.5 nH assumed
-VAL = dict(Rg=10e3, Rf=4.99e3, Cf=2.7e-12, Rs=47.0, L=2.2e-6, C=82e-12)
+VOCM = (1.00, 1.093)                    # V, least and most (digitizer/gen/circuit.py proves it from the divider)
+PIN_LIMIT = (-0.3, 1.73 + 0.2)          # V: AD9251 absolute maximum, AVDD + 0.2 V, with AVDD at its lowest behind the bead
+OVERDRIVE = 2.3                         # V a leg (HEAD_INTERFACE.md)
+VAL = dict(Rg=10e3, Rf=2.49e3, Cf=5.1e-12, Rs=47.0, L=2.2e-6, C=82e-12)
 
 
 def par(*z):
@@ -102,7 +111,7 @@ def tolerance(v, n=3000, seed=1):
     def one():
         w = {}
         for k, x in v.items():
-            w[k] = x + 0.1e-12 * r.uniform(-1, 1) if tol[k] is None else x * (1 + tol[k] * r.uniform(-1, 1))
+            w[k] = x + 0.25e-12 * r.uniform(-1, 1) if tol[k] is None else x * (1 + tol[k] * r.uniform(-1, 1))
         return leg(f, w)[0]
     d = np.array([one() / one() for _ in range(n)])
     a, p = np.abs(db(d)), np.abs(np.degrees(np.angle(d)))
@@ -122,7 +131,7 @@ def tolerance(v, n=3000, seed=1):
 
 def search():
     best = []
-    for cf, rs, l, c in itertools.product((1.8, 2.2, 2.7, 3.3, 3.9), (47, 56, 68, 82, 100, 120, 150), (1.0, 1.2, 1.5, 1.8, 2.2, 2.7, 3.3),
+    for cf, rs, l, c in itertools.product((3.9, 4.3, 4.7, 5.1, 5.6), (47, 56, 68, 82, 100, 120, 150), (1.0, 1.2, 1.5, 1.8, 2.2, 2.7, 3.3),
                                           (47, 56, 68, 82, 100, 120, 150)):
         v = dict(VAL, Cf=cf * 1e-12, Rs=float(rs), L=l * 1e-6, C=c * 1e-12)
         q = figures(v)
@@ -159,12 +168,15 @@ if __name__ == "__main__":
     own = db(leg(fs, v, head=False)[0]) - db(leg(np.array([1e6]), v, head=False)[0])[0]
     print("     the digitizer's three poles alone: %.1f dB at 46.4 MHz" % -own[0])
     g = abs(leg(np.array([1e6]), v, head=False)[0][0])
-    line("4 V peak to peak at the pins is 2 V at the converter", "%.2f V" % (4 * g), 1.85 <= 4 * g <= 2.05)
+    line("4 V peak to peak at the pins fits the converter's 2 V", "%.2f V: the converter is full at %.1f V" % (4 * g, 2 / g), 4 * g <= 2.0)
+    top = 1.01 * np.abs(leg(np.linspace(0.05e6, 5e6, 200), v, head=False)[0]).max()
+    lo, hi = VOCM[0] - OVERDRIVE * top, VOCM[1] + OVERDRIVE * top
+    line("+-2.3 V a leg keeps the converter's pins inside their rating (-0.3 to 1.93 V)", "%.2f to %.2f V" % (lo, hi), lo >= PIN_LIMIT[0] and hi <= PIN_LIMIT[1])
     f, sig, amp, adc = noise(v)
     tot = np.sqrt(amp ** 2 + adc ** 2)
     for a, b in zip(f, sig):
-        line("the head's noise over the digitizer's own at %.1f MHz (15 dB)" % (a / 1e6), "%.1f dB (%.0f against %.0f and %.0f nV/rtHz: amplifier, converter)" % (
-            20 * np.log10(b / tot), b * 1e9, amp * 1e9, adc * 1e9), 20 * np.log10(b / tot) > 15)
+        line("what the digitizer adds to the head's noise at %.1f MHz (0.25 dB)" % (a / 1e6), "%.2f dB (%.0f against %.0f and %.0f nV/rtHz: amplifier, converter)" % (
+            20 * np.log10(np.hypot(b, tot) / b), b * 1e9, amp * 1e9, adc * 1e9), 20 * np.log10(np.hypot(b, tot) / b) <= 0.25)
     hp0 = 1 / (2 * np.pi * 3.3e-9 * (536 + 50))
     hp1 = 1 / (2 * np.pi * 3.3e-9 * (1 / (1 / 536 + 1 / v["Rg"]) + 50))
     line("the head's 82 kHz pole moves (5 %)", "%.1f %% (%.1f to %.1f kHz)" % (100 * (hp1 / hp0 - 1), hp0 / 1e3, hp1 / 1e3), hp1 / hp0 < 1.05)

@@ -5,7 +5,7 @@ system: a C-band FMCW radar in two boards and a recorder, flown first on a Tarot
 small enough for something lighter.
 
 **Status, 2026-12-24: the RF head has its circuit, schematic and a routed board that passes every check; nothing is ordered, built or
-measured. The digitizer is not started.** Sections 2, 3, 6, 8, 9 and 11 to 15 are kept current; sections 4 and 5 are the plan as it was made on
+measured. The digitizer has a checked circuit and no drawing or layout.** Sections 2, 3, 6, 8, 9 and 11 to 15 are kept current; sections 4 and 5 are the plan as it was made on
 2026-12-23, with what replaced them named at their head. The numbers are computed, not measured.
 
 Where it comes from: Henrik Forstén's drone SAR (<https://hforsten.com/>), whose posts and
@@ -252,35 +252,16 @@ now goes the other way:
 
 ## 7. DroneSAR-D, the digitizer
 
-Second board; its design starts once the head's interface has been exercised on the bench.
+Second board. **Its circuit was made on 2026-12-24 and passes its checks; each choice is in [docs/DIGITIZER.md](docs/DIGITIZER.md).** The plan had it wait
+until the head's interface was tried on the bench. The paper design costs nothing, and it asks the interface questions while the head is
+still not ordered: it found two that wanted an answer in writing and none that changes the head. **Its order still waits for the bench.**
 
-- **ECP5** (LFE5U-25F in the 256-ball package, whose escape is proven on ECP5-2ADC-2DAC),
-  with that board's configuration flash, FT2232H (with rev B's fixes) and gigabit PHY.
-- **Four ADC channels.** Two candidates, to survey and read:
-  - two dual converters with parallel outputs, as on that board (AD9238, 12 bits; its
-    14-bit sibling if it is pin-compatible and in stock): proven on the bench, about 50
-    data lines;
-  - one quad converter with serial LVDS outputs: six pairs, and less board. A newer
-    private board of Jason's (December 2026; designed and checked, not built) joins two
-    fast LVDS converters to an ECP5 this way: a 2.5 V bank with the FPGA's own
-    termination, the pins' own gearboxes, firmware that trains each lane's delay at every
-    start, and balls chosen by a script for uncrossed lines. Its timing closes in
-    simulation; real pins wait for its bring-up.
-  Decide in stage 4, with stock and whatever that board's first article has shown.
-- **Generated, not drawn afresh**: that newer board was made from ECP5-2ADC-2DAC's
-  generator as a base, with its own blocks added. The digitizer is made the same way.
-- **The head's 50 MHz**, fanned out to the ADCs and the FPGA. The ADCs are clocked from the
-  fan-out, never through the FPGA's PLL.
-- **GNSS**: a ZED-F9P, of which Jason has several, as on the DroneChirp boards: raw data
-  to the recorder for PPK, its time pulse to the FPGA. (His are SparkFun modules: the digitizer
-  has a socket for one. Which pins bring out the time pulse and the serial port is to be
-  read off the module's own drawing.)
-- **IMU** sampled by the FPGA on the same timebase.
-- **Power**: 12 to 26 V in with reverse, surge and fault protection; switching converters
-  kept out of the 50 kHz to 4 MHz IF band or filtered hard, then linear regulators.
-- No DDR, no eMMC, no SD: samples leave by Ethernet as they are made. (The microSD socket
-  of ECP5-2ADC-2DAC rev A has never answered a card, by the newer board's notes: one more
-  reason.)
+- ECP5 (LFE5U-25F, 256 balls), flash, FT2232H and gigabit PHY as on ECP5-2ADC-2DAC, with that board's list of faults applied.
+- **Four channels: two AD9251** (dual, 14 bits, parallel). The other candidate, one quad with serial outputs, was out of stock in every make surveyed.
+- The head's 50 MHz, fanned out to the converters and the FPGA; the converters are never clocked through the FPGA.
+- GNSS by a plug for one of Jason's SparkFun ZED-F9P modules; a motion sensor on the board; a listen-only plug for the autopilot.
+- 12 to 25.2 V in, 6.12 V for the head. **The switching converters run inside the echoes' band and locked to the sweep**, instead of outside it.
+- No DDR, no eMMC, no SD: samples leave by Ethernet as they are made.
 
 ## 8. Recorder, antennas, navigation
 
@@ -503,7 +484,8 @@ Tasks 1 to 5 (stage 0's models, the survey, the interface, the schematic) were d
    [docs/reviews/2026-12-24-before-the-order.md](docs/reviews/2026-12-24-before-the-order.md). In short: buy the three parts to consign and the
    jacks, frames and header that are soldered by hand ([docs/PARTS.md](docs/PARTS.md)); build the release again on the day; read the placement
    preview against `PLACEMENT_CHECKS.txt`; read the drilling charge off the cart; look for the filled holes in the production file.
-3. The digitizer, DroneSAR-D: the head's outline, holes and connector are fixed now, and
+3. The digitizer, DroneSAR-D: **its circuit is made and checked (2026-12-24, [docs/DIGITIZER.md](docs/DIGITIZER.md)); next its drawn schematic, three
+   footprints and the layout.** The head's outline, holes and connector are fixed now, and
    [HEAD_INTERFACE.md](docs/HEAD_INTERFACE.md) lists what it must do: 50 MS/s, three more low-pass poles, the synthesizer's rules, a way out for the head's heat.
    Its power comes in on one XT60 from a 4S to 6S pack (12.0 to 25.2 V): a fuse and a suppressor there, one switching converter to
    6 V kept out of 50 kHz to 5.6 MHz, and the filtered battery passed to the head's V12 pin as it is.

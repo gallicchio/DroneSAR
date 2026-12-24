@@ -983,3 +983,47 @@ the data sheets in `datasheets/`; the two reviewers' reports and the walk in `de
 > Continue a Opus
 
 (A second message a moment later: "Continue as Opus".)
+
+## Response 10 2026-12-24 14:21 - 14:57 Claude Opus 5.6
+
+The digitizer, DroneSAR-D, now has a complete circuit that passes its checks: 431 parts, $149 of them a board at today's JLCPCB prices. It has no
+drawn schematic, layout or FPGA design yet. Everything is computed or from data sheets, nothing is measured, and nothing was ordered or pushed.
+Each choice and its trade-off is in `docs/DIGITIZER.md`.
+
+### The choices that shape it
+
+- **Converters: two AD9251**, dual 14-bit parts, $37 each. The single quad chip with serial outputs that the plan preferred is out of stock in every
+  make I looked at.
+- **Power supplies switch inside the radar's own band, locked to the sweep.** Their ripple is then the same in every sweep and drops out with the
+  average. Computed at the head: 0.05 mV, where 10 mV is allowed.
+- **Everything samples on the head's 50 MHz.** The FPGA can stand in for it on the bench.
+- **The Raspberry Pi keeps its own 5 V supply**, and the autopilot plug can only listen.
+
+### What the work turned up
+
+- **My first front end could have damaged the converters.** With the receiver overloaded it put about 2.5 V on a pin rated 1.93 V. Halving the gain fixes
+  it with no added parts (1.90 V at worst) and costs 0.14 dB of noise.
+- **A clean check meant little at first.** The first run found only two errors, so I planted 45 faults and it missed 17, including the crossed USB pair
+  that hurt ECP5-2ADC-2DAC rev A. After a second, independent list of the wiring by pin number, it finds every fault that matters out of 725 made
+  mechanically. That also exposed a gap in the rules the head shares; the head passes the new rule.
+- **The head does not change.** One statement in its interface, that its two supplies need no particular order, now has its reasons written down.
+
+### What is not known yet
+
+- Many of the supply currents are my estimates.
+- Both channels of a converter share one set of pins, which has to be switched on by software. If that failed, the two channels that remain still make
+  images, 3 dB noisier.
+- Three footprints must be drawn from the makers' drawings, and a few small parts (suppressor, diodes, fuse, coils) are chosen from listings only.
+
+### For Jason
+
+Read `docs/DIGITIZER.md` and ask about anything you could not explain to a student; changes are cheap until the layout. Two parts are scarce: the
+FT2232H USB chip (57 in stock) and the AD9251 (169). I suggest buying two sets when the head is ordered, about $170, although this board's own order
+should wait until the head has run on the bench. The head's order still waits on the six steps in `docs/reviews/2026-12-24-before-the-order.md`.
+Next I would draw the schematic and the three footprints, then start the layout.
+
+Three lessons went to ai-pcb-design (a local commit): let a loop choose the planted faults, set a converter driver's gain by the source's rails, and lock
+supplies to the sweep.
+
+Sources: JLCPCB's catalogue through `tools/parts_survey.py`; the data sheets listed in `docs/DATASHEETS.md`; SparkFun's
+[hookup guide for the ZED-F9P board](https://learn.sparkfun.com/tutorials/gps-rtk2-hookup-guide/hardware-overview).

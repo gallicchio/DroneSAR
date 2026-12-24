@@ -73,8 +73,9 @@ From the review of 2026-12-24. The head has one low-pass pole at 5.6 MHz and no 
    0.5 dB from 0.15 to 3.6 MHz, the four channels alike to 0.1 dB and 1 degree or calibrated by the chopper. Without them a strong burst
    cannot be cut out of a sweep: one pole leaves its folds only 14 dB down. With them, cutting a -57 dBm burst leaves 0.5 to 2.3 dB of
    loss where it left 16 to 18.
-4. **Full scale 4 V peak to peak between the legs** if the converter allows, not 2: thermal noise is 21 dB over a 12-bit converter's own, and
-   6 dB of it is better spent as room for interference. Twelve bits are enough.
+4. **Full scale 4 V peak to peak between the legs or more**, not 2: thermal noise is 21 dB over a 12-bit converter's own, and
+   6 dB of it is better spent as room for interference. Twelve bits are enough. (DroneSAR-D takes 7.9 V with 14 bits: with the converter full at
+   4 V, the +-2.3 V of rule 1 would have broken it. [DIGITIZER.md](DIGITIZER.md).)
 5. **Decimate one-sided**: the echoes are all on one side of zero, so shift by half the output band and then low-pass (60 dB), which is what
    makes 3.3 MS/s enough. Keep the other side's power, and the power 3 to 6 MHz out, as a few numbers per sweep: nothing but noise and
    interference ever lands there, so they are the interference detector.
@@ -234,7 +235,10 @@ before any board. Each is a rule for whatever stands behind the head; none chang
 | V12 | **10.5 to 26** | 10 mA | the oscillator's tuning voltage. 12 V on the bench; **in flight the battery itself, 4S to 6S** (12.0 V empty to 25.2 V full), which is why the digitizer needs no converter for it |
 
 All the head's regulators are linear. The digitizer's switching converter that makes V6 has to stay out of 50 kHz to 5.6 MHz or be
-filtered; how far down is a number for the digitizer's design. No order is asked of the two supplies.
+filtered; how far down is a number for the digitizer's design. **No order is asked of the two supplies**, for these reasons (2026-12-24, when the
+digitizer's design asked): with V12 alone, the loop's op amp puts up to 9.4 V on the tuning pin of an oscillator that has no supply, and that pin is
+rated 0 to 11 V with no word of the supply (HMC431, absolute maximum ratings); with V6 alone, the synthesizer's charge pump drives the op amp while
+that is off, with 3.1 mA at most where the op amp's inputs stand 10 mA.
 
 **The system's power comes in on one XT60 from a 4S to 6S battery, split off the flight battery** (Jason, 2026-12-24); a 12 V bench supply
 should work as well, which it does: 12 V is the bottom of a 4S pack. The digitizer makes V6 from it with a switching converter. The pin

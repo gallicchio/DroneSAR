@@ -13,8 +13,8 @@ References. A part that serves one chip carries its number: C2101 and R2102 are 
   U10 FPGA, U11 its memory, Y1 its own 25 MHz; U40 Ethernet with Y2, J3 its jack; U50 USB with Y3, U51 its settings, J4 the cable
   U60 motion sensor, U61 and U62 slow ADCs, U63 serial number; J5 GNSS, J6 autopilot (listening only), U64 its buffer; J7 JTAG, J8 spare
 """
-import json
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -161,7 +161,7 @@ CHANNELS = [("I1", "U31", "U21", "A"), ("Q1", "U33", "U21", "B"), ("I2", "U32", 
 
 
 def receivers(c):
-    """Four alike: gain of a half, one pole in the amplifier, two in the coil and capacitor before the converter (sim/digitizer_frontend.py)."""
+    """Four alike: gain of a quarter (more would let the head's amplifiers, at their rails, drive the converters past their rating), one pole in the amplifier, two in the coil and capacitor before the converter (sim/digitizer_frontend.py)."""
     c.block = "receivers"
     c.two("FB30", D.bead("220R 2A"), "3V3", "3V3_DRV")
     c.filtered("3V3_DRV", "3V3", drop=0.03)
@@ -179,8 +179,8 @@ def receivers(c):
         c.two("C%s02" % n, C("100n"), "VOCM", "GND")
         for k, (leg, pin, out) in enumerate((("P", "_XP", "_ON"), ("N", "_XN", "_OP"))):
             c.two("R%s%d1" % (n, k + 1), R("10k"), name + leg, name + pin)
-            c.two("R%s%d2" % (n, k + 1), R("4k99"), name + pin, name + out)
-            c.two("C%s%d1" % (n, k + 1), C("2p7 B"), name + pin, name + out)
+            c.two("R%s%d2" % (n, k + 1), R("2k49"), name + pin, name + out)
+            c.two("C%s%d1" % (n, k + 1), C("5p1"), name + pin, name + out)
         for k, (out, node) in enumerate((("_OP", "P"), ("_ON", "N"))):
             c.two("R%s%d3" % (n, k + 1), R("47R"), name + out, name + "_R" + node)
             c.two("L%s%d1" % (n, k + 1), D.coil("2u2 5%", "FHW0805UF2R2JST", "C41651", "Inductor_SMD:L_0805_2012Metric"), name + "_R" + node, name + "_A" + node)
@@ -391,6 +391,21 @@ def _r(c, a, b):
     return got[0] if len(got) == 1 else None
 
 
+def si(value):
+    """'22k1' -> 22100.0, '4p3 B' -> 4.3e-12, '10u' -> 1e-05"""
+    m = re.match(r"(\d+)([RkMpnum])(\d*)", str(value))
+    return float(m.group(1) + "." + (m.group(3) or "0")) * {"R": 1, "k": 1e3, "M": 1e6, "p": 1e-12, "n": 1e-9, "u": 1e-6, "m": 1e-3}[m.group(2)] if m else None
+
+
+def _from_sim(text, name):
+    """A constant assigned at the start of a line, alone or in a list: `RC, CC = 1, 2`."""
+    for names, values in re.findall(r"^([A-Z][\w, ]*) = ([^#\n]+)", text, re.M):
+        names = [n.strip() for n in names.split(",")]
+        if name in names:
+            return float(values.split(",")[names.index(name)])
+    return float("nan")
+
+
 def settings(c):
     """What the model takes on trust, proved from the netlist: voltages from their dividers, thresholds against their limits, the header against the head's
     own table, pairs and channels end to end, bus addresses. [(level, rule, text)]"""
@@ -480,6 +495,15 @@ def settings(c):
         say("fpga balls", p)
     for p in wires.problems(c):
         say("wires", p)
+    # the values the two simulations were run with are the ones on the board
+    for path, names in (("digitizer_frontend.py", {"Rg": "R3111", "Rf": "R3112", "Cf": "C3111", "Rs": "R3113", "L": "L3111", "C": "C3131"}),
+                        ("digitizer_power.py", {"RC": "R115", "CC": "C116", "CP": "C117", "RTOP": "R113", "RBOT": "R114", "L1": "L1"})):
+        text = open(os.path.join(D.ROOT, "sim", path)).read()
+        for name, ref in names.items():
+            want = _from_sim(text, name) if path.endswith("power.py") else float(re.search(r"^VAL = .*?\b%s=([\d.e-]+)" % name, text, re.M).group(1))
+            got = si(c.parts[ref].value)
+            if got is None or abs(got - want) > 0.002 * want:
+                say("simulated value", "%s is %s and sim/%s has %s = %.4g" % (ref, c.parts[ref].value, path, name, want))
     seen = {}
     for ref, addr in (("U8", 0x40), ("U61", 0x48 + (_nets(c, "U61", "ADDR") == ["3V3"])), ("U62", 0x48 + (_nets(c, "U62", "ADDR") == ["3V3"])), ("U63", 0x50)):
         if addr in seen:

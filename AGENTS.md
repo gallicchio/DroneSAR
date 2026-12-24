@@ -23,7 +23,8 @@ else (Kimi again, and Claude Opus): both found a regulator a quarter turn off it
 is ready to submit: what is Jason's to do first is at the end of [`docs/reviews/2026-12-24-before-the-order.md`](docs/reviews/2026-12-24-before-the-order.md).
 The four edge jacks are now soldered by hand, like the frames and the header. A walk of every signal path and every pin from the netlist, against the data
 sheets' application circuits, found no wiring error and five rules that were missing (the amplifier never on the switch's spare throw; each board's power set
-from its own measurement, since the amplifier's gain varies by 6.5 dB).** The digitizer (DroneSAR-D) is not started; what it must do is in
+from its own measurement, since the amplifier's gain varies by 6.5 dB).** **The digitizer (DroneSAR-D) has a circuit that passes its checks
+(2026-12-24, `digitizer/gen/`, [`docs/DIGITIZER.md`](docs/DIGITIZER.md)): no drawn schematic, no layout, no gateware of its own yet.** What it must do is in
 `docs/HEAD_INTERFACE.md`. What Jason decided is in section 2 of
 [`PLAN.md`](PLAN.md), what is open in section 14, what comes next in section 15. The first
 session was planning by Claude Fable; the design is by Claude Opus, with Jason going through
@@ -37,6 +38,7 @@ each step himself.
 | [`docs/SYSTEM.md`](docs/SYSTEM.md) | The computed numbers and the choices they settled |
 | [`docs/LAYOUT.md`](docs/LAYOUT.md) | The head's layout, choice by choice, with what checks it |
 | [`docs/HEAD_INTERFACE.md`](docs/HEAD_INTERFACE.md) | What crosses between head and digitizer, pin by pin; the bench use |
+| [`docs/DIGITIZER.md`](docs/DIGITIZER.md) | The second board: each choice with its trade-off, how its circuit was checked, the rules for its FPGA |
 | [`gateware/README.md`](gateware/README.md) | The head's controller in Verilog, the host's driver in Python, the models they are tested against, and what the tests found |
 | [`docs/BRINGUP.md`](docs/BRINGUP.md) | The first head on the bench: ten steps, what each should show, what it means if it does not |
 | [`docs/ANTENNA.md`](docs/ANTENNA.md) | The antennas: what is asked, how many patches, how they are fed, what the field solver says so far |
@@ -80,10 +82,15 @@ each step himself.
     gateware/build.sh                the bench bitstream for ECP5-2ADC-2DAC (1 min; yosys, nextpnr-ecp5, ecppack)
     cd firmware && python3 -m dronesar_head.lmx2491     the synthesizer's registers for the sweep, and the quiet start frequencies
     python3 tools/render.py          the pictures in docs/images of the board as it is now
-    python3 tools/pick_passives.py   a JLCPCB code for every resistor, capacitor and inductor (network)
+    python3 digitizer/gen/circuit.py the digitizer's circuit: checks, power tree (1 s)
+    python3 tools/prove_digitizer.py plants faults in it (5 s); sweep: exchanges every two neighbouring pins (15 s)
+    $EM sim/digitizer_frontend.py    the digitizer from the head's pair to the converter (10 s); search: other values
+    python3 sim/digitizer_power.py   its supplies: ripple, stability, heat (1 s)
+    python3 tools/pick_passives.py   (or with: digitizer) a JLCPCB code for every resistor, capacitor and inductor (network)
     python3 tools/bom.py             the bill of materials with today's stock and price (network)
 
-**The circuit is `head/gen/circuit.py`** (parts in `lib.py`, their pins from the data sheets); the KiCad files are written
+**The digitizer is `digitizer/gen/`**: `circuit.py`, `dlib.py` (parts), `fpga.py` (balls), `wires.py` (the connections again, by pin number); it uses the head's `model.py` and `lib.py`,
+so a change to those is a change to both boards: run both circuits. **The head's circuit is `head/gen/circuit.py`** (parts in `lib.py`, their pins from the data sheets); the KiCad files are written
 from it and are never edited by hand. **The layout is three plans**: `place.py` (where parts stand), `rfplan.py` (every 50 ohm line), `copper.py` (the rest,
 and what the router is told). `gen/route_first.json` holds the nets the router had to take first: delete it when the placement changes much. `gen/model.py` and `gen/sch.py` are BenchRF's, with the changes noted in them.
 

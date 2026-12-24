@@ -4,7 +4,7 @@ A synthetic aperture radar that a small drone can carry, designed in the open as
 to teach from.
 
 **Status (2026-12-24): the RF head has a checked circuit, a schematic and a routed six-layer board that passes
-its checks. Nothing is ordered, built or measured; the digitizer is not started.** The plan is [PLAN.md](PLAN.md); the head's
+its checks. Nothing is ordered, built or measured; the digitizer has a checked circuit and no layout.** The plan is [PLAN.md](PLAN.md); the head's
 numbers and choices are in [docs/SYSTEM.md](docs/SYSTEM.md), its layout is explained in [docs/LAYOUT.md](docs/LAYOUT.md), its KiCad files are
 in `head/hardware/`.
 

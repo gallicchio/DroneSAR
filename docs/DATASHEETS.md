@@ -32,6 +32,27 @@ distributor serves a stub for theirs. All read on 2026-12-23.
 
 | Laird BMI-S-203-F, BMI-S-205-F | `laird_3196380.pdf` (BMI-S-209, the same family), `laird_3196379.pdf`, `laird_bls_catalog.pdf` | The foot's lands, the notches between them, the heights. The lands on the board are KiCad's, compared with the drawing of BMI-S-209 |
 
+## Parts on DroneSAR-D
+
+Read on 2026-12-24 unless a row says otherwise. "Another board" means that the pins were transcribed and checked for one of Jason's, and are used from there.
+
+| part | file | what was read |
+|---|---|---|
+| AD9251-80 | `ad9251.pdf` (Analog Devices' own) | Pins, limits, supplies, input range, output timing, registers 0x08 to 0x18 and 0xFF; pin table from another board |
+| THS4521 | `ths4521_C170157.pdf` | Pins (DGK), limits, the 3.3 V table, common-mode range at 3.3 and 5 V, enable |
+| CDCLVD1204 | `cdclvd1204_C485561.pdf` | Pins, input thresholds and terminations; pin table from another board |
+| LFE5U-25F | `FPGA-SC-02033-2-0-ECP5U-25-Pinout.csv`, Lattice FPGA-DS-02012 and FPGA-TN-02032 | Every ball of the 256-ball package, levels, which banks take LVDS and which may be driven unpowered |
+| TPS54560 | `tps54560_C31966.pdf` | Pins, start threshold, clock input, compensation, tables |
+| TPS62913 | `tps62913_C5189914.pdf` | Pins, tables, clock input, S-CONF, output filter, feedback resistors |
+| TPS259470 | `tps259470_C3662799.pdf` | Tables, thresholds; pin table from another board |
+| TPS7A2018, LP5907 | `tps7a2018_C963430.pdf`, `lp5907_C182423.pdf` | Pins, limits, enable |
+| AOD409 | `aod409_C36220.pdf` | Limits (60 V, gate 20 V), resistance, pins |
+| ISM330DHCX | `ism330dhcx_C2655101.pdf` | Pins in mode 1, supplies, noise |
+| XT60PW-M | `xt60pw-m_C98732.pdf` | A drawing. **Which pad is minus is to be held against it at layout** |
+| INA226 | `ina226_C49851.pdf` | Pins, limits (36 V in use, 40 V at most) |
+| RTL8211F, FT2232H, W25Q128JV, 93LC56B, USB4105, USBLC6, HR911130A, CO32H4 | by name | Pins from another board; from FTDI's sheet also the self-powered wiring |
+| **Not read, only their listings** | | SMDJ26A, B560C, BZT52C12, B5819W, the fuse, the coils and beads: to be read before an order |
+
 ## Read and not used
 
 `adf4159`, `se5004l`, `sky65404`, `ltc5586`, `adl5611`, `hmc219b`, `gva-84`, `pma3-83ln`, `bfcn-5750`, `lfcn-5850`, `dea165150ht`,
