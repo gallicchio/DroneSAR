@@ -3,9 +3,12 @@
 A synthetic aperture radar that a small drone can carry, designed in the open as something
 to teach from.
 
-**Status (2026-12-23): the RF head has a checked circuit and a schematic, and no layout yet.
-Nothing is built or measured.** The plan is [PLAN.md](PLAN.md); the head's numbers and choices are
-in [docs/SYSTEM.md](docs/SYSTEM.md), its schematic in `head/hardware/`.
+**Status (2026-12-24): the RF head has a checked circuit, a schematic and a routed six-layer board that passes
+its checks. Nothing is ordered, built or measured; the digitizer is not started.** The plan is [PLAN.md](PLAN.md); the head's
+numbers and choices are in [docs/SYSTEM.md](docs/SYSTEM.md), its layout is explained in [docs/LAYOUT.md](docs/LAYOUT.md), its KiCad files are
+in `head/hardware/`.
+
+![the RF head, rendered: nothing is built yet](docs/images/head_3d.png)
 
 ## What it will be
 

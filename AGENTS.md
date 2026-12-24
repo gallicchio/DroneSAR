@@ -5,8 +5,8 @@ DroneSAR is a synthetic aperture radar for a small drone, built to be taught fro
 (DroneSAR-D), with a Raspberry Pi as recorder. It follows Henrik Forstén's drone SAR in
 outline and is a new, open design.
 
-**The RF head (DroneSAR-C) has a checked circuit and a drawn schematic; it has no layout (2026-12-23).**
-Its parts are chosen, their data sheets read, stock and price surveyed. Nothing is built or
+**The RF head (DroneSAR-C) has a checked circuit, a drawn schematic and a routed board that passes every gate (2026-12-24).**
+Its parts are chosen, their data sheets read, stock and price surveyed; the release files are generated. Nothing is ordered, built or
 measured. The digitizer (DroneSAR-D) is not started. What Jason decided is in section 2 of
 [`PLAN.md`](PLAN.md), what is open in section 14, what comes next in section 15. The first
 session was planning by Claude Fable; the design is by Claude Opus, with Jason going through
@@ -18,6 +18,7 @@ each step himself.
 |---|---|
 | [`PLAN.md`](PLAN.md) | The plan: decisions, architecture, numbers, stages, risks, open questions |
 | [`docs/SYSTEM.md`](docs/SYSTEM.md) | The computed numbers and the choices they settled |
+| [`docs/LAYOUT.md`](docs/LAYOUT.md) | The head's layout, choice by choice, with what checks it |
 | [`docs/HEAD_INTERFACE.md`](docs/HEAD_INTERFACE.md) | What crosses between head and digitizer, pin by pin; the bench use |
 | [`docs/reviews/`](docs/reviews/) | What outside readers found, and what was done about each |
 | [`docs/PARTS.md`](docs/PARTS.md), [`docs/DATASHEETS.md`](docs/DATASHEETS.md) | Each part and why; what was read. [`head/docs/BOM.md`](head/docs/BOM.md) is the priced list |
@@ -30,18 +31,27 @@ each step himself.
 
 ## Commands
 
-    python3 head/build.py            the head, everything in order, each step with its check (10 s)
+    python3 head/build.py            the head, everything in order, each step with its check (1 to 2 min); --checks: without drawing and routing (20 s)
+    python3 head/gen/board.py        the board alone: placement, copper, routing, silkscreen (30 to 60 s)
+    python3 tools/pcb_check.py -v    KiCad's rules on the board, each finding with its place
+    python3 tools/plot_layers.py     every layer as a picture: head/build/pdf/*.png; x0 y0 x1 y1 dpi for a closer look
+    python3 head/mfg/make_release.py what JLCPCB is sent, with today's stock and cost (network; orders nothing)
     python3 head/gen/draw.py --only power        one sheet, as a picture to look at: head/build/sch_preview/power.png
     python3 sim/system_budget.py     the plan's numbers (standard library only)
     python3 sim/level_plan.py        levels, noise, leakage (standard library only)
     python3 sim/if_stability.py      do the baseband amplifiers oscillate? (standard library only)
+    EM=~/.local/micromamba/envs/em/bin/python            numpy, scipy, shapely, openEMS; for the next five
+    $EM tools/ground_check.py; $EM tools/etch_check.py; $EM sim/supply_drop.py; $EM sim/as_laid.py; $EM sim/thermal.py
+    $EM tools/prove_checks.py        plants faults in copies of the board and sees that the checks find them
+    $EM sim/field/groups.py show     small pieces of the RF copper solved in 3D (run NAME: ten minutes and more each)
     python sim/pll_sweep.py --plot   the sweeping loop (numpy, scipy, matplotlib)
     python sim/image.py              raw data and the image it makes (numpy, matplotlib; 15 s)
     python3 tools/pick_passives.py   a JLCPCB code for every resistor, capacitor and inductor (network)
     python3 tools/bom.py             the bill of materials with today's stock and price (network)
 
 **The circuit is `head/gen/circuit.py`** (parts in `lib.py`, their pins from the data sheets); the KiCad files are written
-from it and are never edited by hand. `gen/model.py` and `gen/sch.py` are BenchRF's, with the changes noted in them.
+from it and are never edited by hand. **The layout is three plans**: `place.py` (where parts stand), `rfplan.py` (every 50 ohm line), `copper.py` (the rest,
+and what the router is told). `gen/route_first.json` holds the nets the router had to take first: delete it when the placement changes much. `gen/model.py` and `gen/sch.py` are BenchRF's, with the changes noted in them.
 
 ## Ground rules
 

@@ -96,7 +96,7 @@ the same samples have not been put through torchbp yet.
 | Where the mixers' oscillator is tapped | **before the power amplifier** | The receivers work with the transmitter off, and the attenuator sets the power without starving the mixers. The amplifier's own ripple is measured by the calibration path instead of cancelling |
 | How much amplifier | QPA9501, 0.1 to 0.25 W in use, 0.6 W there | Its price is $7. The power is a setting |
 | Layers | **six**, BenchRF's stack | Its 50 ohm line and its end launch are solved to 6 GHz already |
-| Shield cans | wanted over the synthesizer, the transmitter and each receiver; **none found at JLCPCB yet** | The board is to have the ground fence and pads for soldered frames whatever the source |
+| Shield cans | **three Laird frames, soldered by hand**: transmitter, synthesizer, both receivers together | JLCPCB has none. The sizes are the largest whose first resonance is over the band: `sim/can_modes.py` |
 | Blanking | PA_EN, one line, timed by the FPGA | Off outside the linear sweep |
 
 Three more came up on the way:

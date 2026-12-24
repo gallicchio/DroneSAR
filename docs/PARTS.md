@@ -1,6 +1,6 @@
 # DroneSAR-C: the parts and why each
 
-Stock and price are JLCPCB's on 2026-12-23. [../head/docs/BOM.md](../head/docs/BOM.md) has every line: **$186 a board in parts**, of which
+Stock and price are JLCPCB's on 2026-12-24. [../head/docs/BOM.md](../head/docs/BOM.md) has every line: **$192 a board in parts**, of which
 $46 is the two mixers, $30 the oscillator and $25 the four baseband amplifiers. Data sheets read: [DATASHEETS.md](DATASHEETS.md).
 
 | job | part | why this one | passed over |
@@ -23,6 +23,15 @@ $46 is the two mixers, $30 the oscillator and $25 the four baseband amplifiers. 
 | 9 V, 3.3 V, 3.0 V | TPS7A4901, LP5907 | quiet, small | |
 | Antenna jacks | Amphenol 132322 | End launch, solved on BenchRF | through-hole SMAs: poor at 6 GHz |
 | Bench jacks | BWMMCX-KE | Vertical, through-hole. Its sister BWMMCX-KEF, listed as "SMD", lies over the board's edge: **the drawing, not the listing, says which** | |
+
+| Shields | Laird BMI-S-205-F and -203-F, covers -C | Two pieces: the cover comes off for a probe. The foot has notches that lines pass through | one-piece cans; the next size up, whose cavity rings near the band |
+
+**Power amplifier's band.** The QPA9501 is specified from 4900 to 5900 MHz; the sweep ends at 5925. 25 MHz past its table it will have a little less gain: to measure.
+
+## To buy and solder by hand
+
+For two boards with one spare set: 6 BMI-S-205-F, 6 BMI-S-205-C, 3 BMI-S-203-F, 3 BMI-S-203-C (DigiKey listed thousands of each at $0.66 to $1.35 on 2026-12-24;
+check on the day), and two 2x20 headers, 2.54 mm. The header stands on the back: a second side of assembly costs more than soldering it.
 
 ## To buy and send to JLCPCB
 

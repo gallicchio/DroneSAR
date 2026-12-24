@@ -45,7 +45,18 @@ wave. Ground beside a line with no via of its own for a long way rings: on Bench
 **An 0402 part is wider than the line**, so its pads are a small capacitor to ground. Where a part stands in a line, In1 is open under it (0.7 by 1.6 mm) and the
 ground it sees is In2, three times as far. BenchRF solved that in 3D: 10 dB of return loss without the opening, more than 25 with it.
 
-@RXGROUP@
+**The receive jacks showed how much it is worth.** An ESD diode and the calibration tap hang on that line, before the first amplifier, where every tenth of a dB is
+lost for good. The first layout had no opening under them. The circuit calculation found it, and a 3D solution of the board's own copper
+([`sim/field/groups.py`](../sim/field/groups.py), openEMS) settled the size:
+
+| In1 under the diode and the tap | return loss at 5.8 GHz | lost on the way |
+|---|---|---|
+| whole | 11.9 dB | 0.49 dB |
+| open under each part, 0.70 mm wide | 17.6 | 0.27 |
+| open under both, 1.55 by 1.42 mm | 22.6 | 0.22 |
+| **open under both, 1.95 by 1.42 mm** | **27.9** | **0.20** |
+
+The last 0.2 dB are the tap itself: 1 k beside a 50 ohm line.
 
 [`sim/as_laid.py`](../sim/as_laid.py) solves each RF path with these lengths and with the chips' reflections at their data sheets' size and any phase:
 
@@ -100,5 +111,6 @@ The supply and the clock of the calibration's chopper go round outside them. The
 
 - No RF number here is measured. The first board's first task is to compare the jacks and lines with them on the network analyzer.
 - The amplifier is specified to 5900 MHz; the sweep ends at 5925.
-- The notches in the cans' walls, with a line under them, are not solved yet.
+- The notches in the cans' walls are estimated, not solved: the wall's foot stands 0.5 mm over a line of 0.32 mm and adds 0.03 pF at the very most, 32 dB of return
+  loss. By the usual rule for a slot a 3 mm notch shields 19 dB, so the two walls between transmitter and receivers are worth some 38 dB.
 - The heat's largest unknown is the air.

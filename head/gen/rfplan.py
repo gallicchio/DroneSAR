@@ -235,7 +235,8 @@ IN_LINE = ("R202", "C402", "C406", "R411", "R412", "R413", "R1102", "C1201", "C1
            "C3106", "C2201", "C2202", "C2203", "C2204", "C3201", "C3202", "C3203", "C3204")
 WINDOW = (0.70, 1.60)                                   # across the line, along it
 # the parts that hang on a receive jack's line, diode and calibration tap: (name, box on the board). Sized in sim/field/groups.py
-GROUPS = ()
+# (none: 11.9 dB of return loss at 5.8 GHz for the two parts together; 1.55 by 1.42 mm: 22.6; this, 1.95 by 1.42: 27.9). Receiver 2's is the mirror image
+GROUPS = (("D20 and R1431", (93.55, 10.85, 95.50, 12.27)), ("D30 and R1432", (93.55, 28.73, 95.50, 30.15)))
 
 
 def openings():

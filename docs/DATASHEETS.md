@@ -27,6 +27,8 @@ distributor serves a stub for theirs. All read on 2026-12-23.
 | Amphenol 132322 | in BenchRF | The drawing, there |
 | BWMMCX-KE, DL-MMCX-KE-180 | by name | Drawings: the same part from two makers; the second has the land |
 
+| Laird BMI-S-203-F, BMI-S-205-F | `laird_3196380.pdf` (BMI-S-209, the same family), `laird_3196379.pdf`, `laird_bls_catalog.pdf` | The foot's lands, the notches between them, the heights. The lands on the board are KiCad's, compared with the drawing of BMI-S-209 |
+
 ## Read and not used
 
 `adf4159`, `se5004l`, `sky65404`, `ltc5586`, `adl5611`, `hmc219b`, `gva-84`, `pma3-83ln`, `bfcn-5750`, `lfcn-5850`, `dea165150ht`,

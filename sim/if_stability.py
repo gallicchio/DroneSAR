@@ -8,6 +8,10 @@ larger than it left. Round the loop is: the amplifier's own gain, divided by the
 upside down. This part is "slightly decompensated": its own gain levels off near 7 dB from 600 to 800 MHz, just where its phase passes -180.
 So the noise gain has to be well over 7 dB up there, and there it is set by capacitors alone: 1 + C(input) / C(feedback).
 A feedback capacitor by itself, the ordinary way to make a low-pass, brings it to 1 and makes an oscillator.
+
+Not to be checked with TI's SPICE model (SBOM932A, version 2.0 of 2018, read 2026-12-24). The model has one pole at 2.1 GHz over the main one: at 765 MHz
+it says +0.6 dB and -110 degrees where the data sheet's figures say +7 dB and -180. With it the circuit that oscillates by the figures has 84 degrees in hand.
+On the first board: look for a line at 600 to 900 MHz on I1, Q1, I2, Q2 with a spectrum analyzer.
 """
 import cmath
 import math

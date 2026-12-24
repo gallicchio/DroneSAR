@@ -4,9 +4,9 @@ A synthetic aperture radar that a small drone can carry, designed in the open as
 system: a C-band FMCW radar in two boards and a recorder, flown first on a Tarot X6 and
 small enough for something lighter.
 
-**Status, 2026-12-23: planning, with Jason's answers to two rounds of questions folded in.
-Nothing is designed, no data sheet has been read, no price or stock has been checked.** Every part number below is a candidate. The numbers are
-arithmetic from `sim/system_budget.py`, not measurements.
+**Status, 2026-12-24: the RF head has its circuit, schematic and a routed board that passes every check; nothing is ordered, built or
+measured. The digitizer is not started.** Sections 2, 3, 6, 8, 9 and 11 to 15 are kept current; sections 4 and 5 are the plan as it was made on
+2026-12-23, with what replaced them named at their head. The numbers are computed, not measured.
 
 Where it comes from: Henrik Forstén's drone SAR (<https://hforsten.com/>), whose posts and
 schematic are read in [docs/reference/](docs/reference/). His processing library, torchbp,
@@ -47,6 +47,8 @@ Budget: a few thousand US dollars for a first working system (section 12).
 | Control link | ExpressLRS; Jason has mostly 2.4 GHz and would go to 915 MHz | Jason, 2026-12-23 | 915 MHz leaves 2.4 GHz free for video, if there is any |
 | Clock | **On the head**, 50 MHz, sent to the digitizer | Opus, 2026-12-23 | The synthesizer multiplies its noise by 116, the converters by nothing: [docs/SYSTEM.md](docs/SYSTEM.md) |
 | Connector | 2 x 20 pins, 2.54 mm | Opus, 2026-12-23 | Nothing fast crosses it, and bench leads fit: [docs/HEAD_INTERFACE.md](docs/HEAD_INTERFACE.md) |
+| Shields | **Bought frames, soldered by hand**: Laird BMI-S-205 over the transmitter and the receivers, BMI-S-203 over the synthesizer | Jason, 2026-12-24; the sizes by their cavity resonance, `sim/can_modes.py` | None is in JLCPCB's catalogue. About $6 a board with their covers |
+| The head's outline | **100 by 58 mm**, not the Raspberry Pi's 85 by 56 | Opus, 2026-12-24: [docs/LAYOUT.md](docs/LAYOUT.md) | Three cans, four jacks and the connector do not fit on 85 mm. The digitizer takes the head's outline and holes |
 | Processing | Jason's laptop with an NVIDIA GPU for torchbp; his Jetson Orin for the field, or as recorder on the larger airframes | Jason, 2026-12-23 | |
 | Flying sites | Near campus and in public parks | Jason, 2026-12-23 | Wi-Fi is close by: one more reason for low power and for the receive filters |
 
@@ -295,7 +297,7 @@ Second board; its design starts once the head's interface has been exercised on 
 
 | item | estimate |
 |---|---|
-| RF head: six layers, about 85 by 56 mm, shield cans, four SMA jacks | 40 g |
+| RF head: six layers, 100 by 58 mm, shield frames with covers, four SMA jacks | 50 g |
 | Digitizer: the same outline, GNSS module, Ethernet jack | 40 g |
 | Standoffs, connector, a thin cover | 20 g |
 | Two dual-polarized antennas on PCB | 60 g |
@@ -303,10 +305,10 @@ Second board; its design starts once the head's interface has been exercised on 
 | GNSS antenna, multi-band helical | 30 g |
 | Recorder: Raspberry Pi 5, NVMe board and drive, Ethernet lead | 100 g |
 | 5 V converter, wiring, mount | 40 g |
-| **Pod** | **about 350 g** |
+| **Pod** | **about 360 g** |
 
-- The 85 by 56 mm outline is the Raspberry Pi's, so that head, digitizer and recorder could
-  share one set of standoffs. A target to test in stage 1's mechanical concept, not a finding.
+- The head came out at 100 by 58 mm (its layout, 2026-12-24). The Raspberry Pi's 85 by 56 mm was the target; the recorder now
+  needs its own standoffs.
 - **Tarot X6 and the 650-class**: kilograms to spare. First flights here.
 - **7-inch**: such airframes carry 300 to 500 g; the pod fits, with flight time to be
   measured. The small target.
@@ -386,7 +388,7 @@ Not legal advice; what is called "our reading" is to be confirmed by Jason as li
 |---|---|---|
 | 0 (done but for torchbp) | Arithmetic and system simulation: budget, sweeping-PLL model, level plan, raw data into torchbp | `docs/SYSTEM.md` has every number with its source, and a simulated image focuses |
 | 1 (head: done) | Parts survey, data sheets read, interface written, mechanical concept | Jason has seen the bill of materials' price and the interface |
-| 2 (schematic done) | **DroneSAR-C rev A**: schematic, placement, routing, gates, outside reviews, release; bench adapter; antennas bought | Every gate passes on the file that ships; Jason orders |
+| 2 (schematic and layout done, 2026-12-24) | **DroneSAR-C rev A**: schematic, placement, routing, gates, outside reviews, release; bench adapter; antennas bought | Every gate passes on the file that ships; Jason orders |
 | 3 | Head on the bench with ECP5-2ADC-2DAC rev A: tone, sweep linearity, a coax delay line as a target, noise floor, isolation | A delay line shows as one clean range peak at the predicted level |
 | 4 | **DroneSAR-D rev A** and the recorder software | Two receivers stream to disk with GNSS time on every sweep |
 | 5 | Ground SAR: a cart, a car or a rail, with RTK | A focused image with corner reflectors where they were put |
@@ -402,12 +404,12 @@ survey script's output.
 
 | item | estimate (USD) |
 |---|---|
-| DroneSAR-C rev A, 5 boards, 2 assembled | 600 to 800 |
+| DroneSAR-C rev A, 5 boards, 2 assembled | 1,050 (`head/mfg/make_release.py`, 2026-12-24, with duty and shipping, less the consigned parts' own shipping) |
 | DroneSAR-D rev A, 5 boards, 2 assembled, with two GNSS modules | 700 to 900 |
 | Raspberry Pi, NVMe, converter | 150 to 250 |
 | GNSS antennas, bought 5.8 GHz antennas, our antenna boards | 250 to 450 |
 | Cables, attenuators, loads, a coax delay line, corner reflectors, mount | 250 to 450 |
-| **First system** | **about 2,000 to 2,900** |
+| **First system** | **about 2,400 to 3,200** |
 | One respin of each board | 1,300 to 1,700 |
 
 ## 13. Risks, and what rescues each
@@ -435,9 +437,10 @@ GNSS modules, GPU, sites, licence, power, names. They are in section 2. Still op
 blocking the design:
 
 1. **The Part 97 point** (section 9) before the first radiated test: Jason's to settle.
-2. **The bench jacks and the shield**: solder-down cans over the synthesizer, transmitter
-   and receivers are not in JLCPCB's catalogue as searched. Frames bought and soldered by
-   hand, or a milled lid?
+2. **Is this Jason's own hobby or work for the College?** The amateur rules bar a station whose operator is paid for it (97.113(a)(3)):
+   a radar flown as College work likely needs a Part 5 licence, his own experiments do not. [REGULATORY.md](docs/reference/REGULATORY.md) has the text.
+
+Answered in Prompt 5 (2026-12-24): shield frames bought and soldered by hand.
 
 Answered in Prompt 4 (2026-12-23): SparkFun ZED-F9P modules; ExpressLRS, 915 MHz if need
 be; no committed video link; one system and a spare; instruments (a network analyser to
@@ -447,10 +450,10 @@ inventory, among them an 8720ES to 20 GHz and an 8970B noise-figure meter).
 ## 15. First tasks for the design session
 
 Tasks 1 to 5 (stage 0's models, the survey, the interface, the schematic) were done on
-2026-12-23. Next, in order:
+2026-12-23, the head's layout on 2026-12-24. Next, in order:
 
-1. Jason reads the schematic (`head/hardware/DroneSAR-C.kicad_sch`) and asks.
-2. Placement: the outline, the jacks, the sections in their shield cans, the heat.
-3. Routing on BenchRF's six-layer stack, with its solved line and launch; the gates.
+1. Jason reads the schematic (`head/hardware/DroneSAR-C.kicad_sch`) and the layout with [docs/LAYOUT.md](docs/LAYOUT.md), and asks.
+2. The parts to consign are priced and bought ([docs/PARTS.md](docs/PARTS.md)); the release is built again on the day of the order.
+3. The digitizer, DroneSAR-D: the head's outline, holes and connector are fixed now.
 4. The simulated raw data of `sim/image.py` through torchbp and its autofocus, on the laptop
    with the GPU: what is left of stage 0.

@@ -4,7 +4,7 @@ What crosses between an RF head and whatever is behind it: the digitizer in the 
 head exist (another band) and what lets the first one be tested before a digitizer does. `python3 head/build.py` checks the pin table
 against the circuit. Levels are computed or from data sheets; **nothing is measured yet.**
 
-**Status: draft of 2026-12-23, for DroneSAR-C rev A.** It is fixed when the head is ordered.
+**Status: draft of 2026-12-24, for DroneSAR-C rev A.** It is fixed when the head is ordered.
 
 ## The connector
 
@@ -37,6 +37,19 @@ against the circuit. Levels are computed or from data sheets; **nothing is measu
 vibration when standoffs hold the boards, and takes the loose leads of a lab bench. A finer connector would save 20 mm of board and cost
 the bench its access. **It is not a Raspberry Pi header and must not be mistaken for one**: 12 V is on pin 40. The boards' outline and
 standoffs have to make that impossible, not a label.
+
+## The boards' shape
+
+| | mm |
+|---|---|
+| outline | 100 by 58, corners rounded 2 |
+| holes | four for M3, 3.5 from each edge: 93 by 51 between them |
+| connector | on the **back** of the head, along the south edge; pin 1 is 9.8 from the east edge and 3.3 from the south, pin 2 inboard of it |
+| antenna jacks | transmit H and V on the north edge at 10.85 and 28.85 from the west; receivers 1 and 2 on the east edge at 11.5 and 29.5 from the north. They stand out 9.5 |
+| height over the head's top | the shield covers: 6.0 over the transmitter and receivers, 5.1 over the synthesizer (Laird's catalogue) |
+
+The digitizer lies under the head, parts facing down or away from the head's flat back. Between them air has to pass: the head makes 9.4 W
+([LAYOUT.md](LAYOUT.md)). Two boards with the same header and different pins must not fit each other: the holes at 93 by 51 are no Raspberry Pi's (58 by 49).
 
 ## Echoes
 
@@ -103,6 +116,7 @@ filtered; how far down is a number for the digitizer's design. No order is asked
 ## On the bench, before there is a digitizer
 
 - A lab supply on V6 and V12 with its current limit at 2 A and 50 mA.
+- **A fan.** In still air the amplifier passes its maker's 170 C limit (computed, `sim/thermal.py`).
 - Loose leads from any 3.3 V FPGA board or microcontroller to the control lines.
 - Six MMCX jacks: SYN (the sweep, about 0 dBm), CLK (50 MHz), and one leg each of I1, Q1, I2 and Q2. One leg is half of the pair's voltage.
 - ECP5-2ADC-2DAC rev A takes two of the four at a time, **with its inputs set to high impedance**, and runs from CLK.

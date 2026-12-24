@@ -5,7 +5,8 @@
 
 COMPUTED, NOT MEASURED. Every planned line of head/gen/rfplan.py is cut where a pad or another line meets it and solved as one circuit with the resistors
 and capacitors that stand on it. Lines: impedance, loss and wavelength from head/gen/stack.py (a 2D field solution). An 0402 part is its value between two
-pieces of line of 0.5 mm: with the ground opened under it, BenchRF's 3D solution has such a capacitor better than 38 dB at 6 GHz (its sim/aslaid/README.md).
+pieces of line of 0.5 mm: with the ground opened under it, BenchRF's 3D solution has such a capacitor better than 38 dB at 6 GHz (its sim/aslaid/README.md). Before the ground was
+opened under the receive jacks' diode and tap this circuit gave 10.7 dB for the two, the 3D solution (sim/field/groups.py, rx_none) 11.9.
 A chip's pin is a 50 ohm load with the data sheet's return loss at an unknown phase: 400 draws; the middle and the 5th and 95th of 100 are given.
 """
 import math
@@ -23,6 +24,8 @@ import stack                                                            # noqa: 
 FREQS = np.linspace(5.65e9, 5.925e9, 12)
 DRAWS = 400
 HALF = 0.5                                              # mm of line for each half of an 0402 part
+Z_OPEN = 84.0                                           # ohm: a line, or a hanging part's pad, over an opening of rfplan.GROUPS; fitted by group_check()
+SOLVED = {3.0e9: 31.5, 5.0e9: 29.3, 5.8e9: 27.9}         # dB of return loss of D20 and R1431 on their line, sim/field/groups.py rx_c
 # pin: return loss in dB, where the figure is from
 PORTS = {
     "FL1.3": (15.0, "DEA165538 data sheet: 12 least, 17 typical"), "U11.5": (15.0, "PE43711 data sheet, figure 7, read by eye"),
@@ -41,6 +44,28 @@ def value(s):
     u = {"p": 1e-12, "n": 1e-9}[next(c for c in s if c in "pn")]
     a = s.replace("p", ".").replace("n", ".").rstrip(".")
     return "C", float(a) * u
+
+
+def split(a, b):
+    """[(mm from a, ohm), ..., (None, ohm)]: a straight piece of line, cut where it enters or leaves an opening of rfplan.GROUPS."""
+    L = math.dist(a, b)
+    ts = {0.0, L}
+    for _, (x0, y0, x1, y1) in RP.GROUPS:
+        for u, lo, hi in ((0, x0, x1), (1, y0, y1)):
+            d = (b[u] - a[u]) / L
+            for w in (lo, hi):
+                if abs(d) > 1e-6 and 0.05 < (w - a[u]) / d < L - 0.05:
+                    ts.add((w - a[u]) / d)
+    ts = sorted(ts)
+    out = []
+    for s, t in zip(ts, ts[1:]):
+        m = [a[u] + (b[u] - a[u]) / L * (s + t) / 2 for u in (0, 1)]
+        over = any(x0 < m[0] < x1 and y0 < m[1] < y1 for _, (x0, y0, x1, y1) in RP.GROUPS)
+        z = Z_OPEN if over else stack.LINE_Z0
+        if out and out[-1][1] == z:                     # the box's edge drawn on past its corner cut nothing
+            out.pop()
+        out.append((None if t == ts[-1] else t, z))
+    return out
 
 
 class Net:
@@ -80,8 +105,15 @@ class Net:
                         k = self.node((net, round(c[0], 2), round(c[1], 2)))
                         via[c] = k
                     if last and pos - last[0] > 0.02 and k != last[1]:
-                        self.lines.append((last[1], k, pos - last[0]))
-                    last = (pos, k)
+                        cuts_ = split(last[2], c)           # an opening is crossed on a straight piece; elsewhere there is one piece, bends and all
+                        assert len(cuts_) == 1 or abs(math.dist(last[2], c) - (pos - last[0])) < 0.02, "a line bends inside an opening"
+                        done, at = 0.0, last[1]
+                        for part, z in cuts_:
+                            end = pos - last[0] if part is None else part
+                            m = k if part is None else self.node((net, "cut", round(c[0], 3), round(c[1], 3), round(part, 3)))
+                            self.lines.append((at, m, end - done, z))
+                            done, at = end, m
+                    last = (pos, k, c)
             for name, q in pads:
                 near = min(via, key=lambda v: math.dist(v, q))
                 assert math.dist(near, q) < (3.0 if name[0] == "J" else 0.6), "%s is %.2f mm from its line" % (name, math.dist(near, q))
@@ -90,24 +122,24 @@ class Net:
             p = C.parts[r]
             kind, v = ("C", CDIODE) if p.value.startswith("ESD103") else value(p.value)
             a, b = (self.ends.get("%s.%s" % (r, k)) if n != "GND" else -1 for k, n in sorted(p.net.items(), key=lambda t: str(t[0])))
-            self.parts.append((a, b, kind, v))
+            z = Z_OPEN if any(r in name.split(" and ") for name, _ in RP.GROUPS) else stack.LINE_Z0
+            self.parts.append((a, b, kind, v, z))
 
     def solve(self, f, source, gammas):
         """Voltage at each node for 1 V behind the source's impedance (matched power 1/200 W), over the draws."""
         n = self.n + 2 * len(self.parts)
         Y = np.zeros((DRAWS, n, n), complex)
         w = 2 * math.pi * f
-        z0 = stack.LINE_Z0
         loss = np.interp(f, sorted(stack.LINE_LOSS), [stack.LINE_LOSS[k] for k in sorted(stack.LINE_LOSS)]) / 8.686
         eff = np.interp(f, sorted(stack.LINE_EEFF_AT), [stack.LINE_EEFF_AT[k] for k in sorted(stack.LINE_EEFF_AT)])
         g = loss + 1j * w * math.sqrt(eff) / 2.998e11
 
-        def line(a, b, mm):
+        def line(a, b, mm, z0=stack.LINE_Z0):
             y, m = 1 / (z0 * np.tanh(g * mm)), -1 / (z0 * np.sinh(g * mm))
             Y[:, a, a] += y; Y[:, b, b] += y; Y[:, a, b] += m; Y[:, b, a] += m              # noqa: E702
-        for a, b, mm in self.lines:
-            line(a, b, mm)
-        for k, (a, b, kind, v) in enumerate(self.parts):
+        for a, b, mm, z in self.lines:
+            line(a, b, mm, z)
+        for k, (a, b, kind, v, z) in enumerate(self.parts):
             y = 1 / v if kind == "R" else 1j * w * v
             p, q = self.n + 2 * k, self.n + 2 * k + 1
             Y[:, p, p] += y; Y[:, q, q] += y; Y[:, p, q] -= y; Y[:, q, p] -= y              # noqa: E702
@@ -115,7 +147,7 @@ class Net:
                 if e == -1:
                     Y[:, i, i] += 1e4
                 else:
-                    line(e, i, HALF)
+                    line(e, i, HALF, z)
         cur = np.zeros((DRAWS, n), complex)
         for name, gam in gammas.items():
             k = self.ends[name]
@@ -150,9 +182,30 @@ def run(title, nets, refs, source, sinks, open_pins=(), rng=np.random.default_rn
     return out
 
 
+def group_check():
+    """The circuit of the parts on receive jack 1's line against its 3D solution: how far this page's shorthand can be trusted, dB at each frequency."""
+    N = Net()
+    N.build(["ANT_R1", "CAL_1"], ["D20", "R1431", "R1421"])
+    out = []
+    for f, want in sorted(SOLVED.items()):
+        z = stack.LINE_Z0
+        zero = (z - 50) / (z + 50) * np.ones(DRAWS)
+        V = N.solve(f, "J3.1", {"J3.1": zero, "FL20.1": zero})[0]
+        i = (1 - zero[0]) / 50
+        v = V[N.ends["J3.1"]]
+        s11 = 2 * v / (i * z) - 1                       # a current source with z beside it: v = i z / 2 when matched
+        out.append((f, want, -20 * math.log10(abs(s11))))
+    return out
+
+
 def main():
     import level_plan as LP
     bad = []
+    if RP.GROUPS:
+        for f, want, got in group_check():
+            print("Parts on a receive jack's line, %.1f GHz: return loss %.1f dB in 3D, %.1f by this page's circuit." % (f / 1e9, want, got))
+            bad += ["the circuit of the receive jack's parts is %.1f dB off its 3D solution" % abs(got - want)] * int(f > 5e9 and abs(got - want) > 3)
+        print()
     spine = ["SYN", "SYN_J", "FIN_T", "STAR_41", "STAR_42", "TX_A", "TX_B", "LO", "LO_1", "LO_2"]
     parts = ["R501", "R502", "R503", "R411", "R412", "R413", "R421", "R422", "R423", "R1101", "R1102", "R1103", "C501"]
     nets = spine + ["FIN"]
