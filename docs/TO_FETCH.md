@@ -9,7 +9,7 @@ Each with why it matters and what waits on it. Papers and other people's files g
 |---|---|---|
 | ARRL Regulatory Information's answer (or the FCC's) to the two questions in [reference/REGULATORY.md](reference/REGULATORY.md), section 2 | Whether a radar sweep is an authorized amateur transmission for more than brief experiments | Any transmission into an antenna |
 | The whole of 47 CFR 97.305(b) | We have only the fragment "brief periods for experimental purposes" | The same |
-| **Is the radar Jason's hobby, or work for the College?** | 97.113(a)(3) bars an amateur station whose operator is paid for it. It decides between his own licence and a Part 5 one | The same |
+| ~~Is the radar Jason's hobby, or work for the College?~~ **His own hobby** (Jason, 2026-12-24) | 97.113(a)(3) bars an amateur station whose operator is paid for it: it does not apply | Settled |
 | Whether the College would file a Part 5 experimental application, and who signs | The route that covers a class with unlicensed students | Class use |
 | A flying site, and what else uses 5.6 to 5.9 GHz near it | Amateurs are secondary in the band | Flight |
 

@@ -33,7 +33,7 @@ Budget: a few thousand US dollars for a first working system (section 12).
 
 | decision | chosen | by | why |
 |---|---|---|---|
-| Authorization | Amateur radio (Part 97), on Jason's own licence at this stage; a Part 5 licence through the College if a class comes of it. One point is still open (section 9); Jason will consider asking ARRL later | Jason, 2026-12-23 | No unlicensed rule gives useful bandwidth and range |
+| Authorization | Amateur radio (Part 97), on Jason's own licence: **this is his own hobby, with no plan to make it part of anything at the College** (Jason, 2026-12-24). A Part 5 licence would be the route only if that changed. One point is still open (section 9); Jason will consider asking ARRL later | Jason, 2026-12-23 | No unlicensed rule gives useful bandwidth and range |
 | Band | **5650 to 5925 MHz** (the 5 cm amateur band) first; a 10.0 to 10.5 GHz head possible later | Jason, 2026-12-23 | Cheap Wi-Fi parts, FR4 is adequate, and it reuses the 5 to 6 GHz lessons of CostasLink and BenchRF |
 | Partition | **One cut, at the IF**: an RF head and a band-independent digitizer, stacked rigidly on one board-to-board connector with no cables between them. Nothing else is split off. A merged single board is the later option for a 5-inch airframe | Jason accepted the split, 2026-12-23, and then asked where and why: section 3 | The RF is where rev A is most likely to need a second try, and the head can be proven on a board Jason already has |
 | Digital back end | **ECP5 + gigabit Ethernet** on the digitizer, a **Raspberry Pi** as recorder | Jason, 2026-12-23 | Open toolchain; blocks already proven on ECP5-2ADC-2DAC; Linux, Wi-Fi and Python where students can reach them |
@@ -437,8 +437,10 @@ GNSS modules, GPU, sites, licence, power, names. They are in section 2. Still op
 blocking the design:
 
 1. **The Part 97 point** (section 9) before the first radiated test: Jason's to settle.
-2. **Is this Jason's own hobby or work for the College?** The amateur rules bar a station whose operator is paid for it (97.113(a)(3)):
-   a radar flown as College work likely needs a Part 5 licence, his own experiments do not. [REGULATORY.md](docs/reference/REGULATORY.md) has the text.
+
+Answered in Prompt 6 (2026-12-24): **his own hobby**, with no current plan to make it part of anything at the College. So 97.113(a)(3), which bars a
+station whose operator is paid for it, does not stand in the way, and his own licence is the footing. If a class ever comes of it the question opens again
+([REGULATORY.md](docs/reference/REGULATORY.md)).
 
 Answered in Prompt 5 (2026-12-24): shield frames bought and soldered by hand.
 

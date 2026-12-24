@@ -486,3 +486,7 @@ I also wrote [docs/BRINGUP.md](docs/BRINGUP.md), ten bench steps with the readin
 Sources: [Laird board level shields catalogue (TTI)](https://www.tti.com/content/dam/ttiinc/manufacturers/laird-performance-materials/doc/laird-board-level-shields-datasheet-specifications.pdf),
 [BMI-S-203-F at DigiKey](https://www.digikey.ca/en/products/detail/laird-technologies-emi/BMI-S-203-F/2175890), [BMI-S-205-F at Octopart](https://octopart.com/part/laird/BMI-S-205-F),
 [DigiKey's list of EMI shields](https://www.digikey.com/en/ptm/l/laird-technologies-emi/emi-board-level-shields), [THS4541 at TI](https://www.ti.com/product/THS4541), [torchbp](https://github.com/Ttl/torchbp).
+
+## Prompt 6 (2026-12-24, 05:38)
+
+> My own hobby.  There is no current plan to incorporate this into anything related to the college. I want you, now as Fable, to do a design review of this, as of you're coming at it fresh. Are there things that were unduly influenced from the blog's design that should have been approached differently if we had thought about the project from first principles? If the current design is still good, do the review. Launch sub agents as Fable or Opus, depending on the level of analysis sophistication.

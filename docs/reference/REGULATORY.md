@@ -18,6 +18,7 @@ still a reading, and nobody has asked the FCC or ARRL.** Nothing radiates until 
    a pecuniary interest, including communications on behalf of an employer". The exception for teachers, (iii), covers a station "used by that
    teacher as a part of classroom instruction". So Jason's own experiments may use his amateur licence; funded research or a student project
    run for the College probably may not, and needs an experimental licence (Part 5) from its first radiated test.
+   **Jason, 2026-12-24: it is his own hobby, and there is no current plan to make it part of anything at the College.** So his own licence is the footing.
 2. **"Brief periods" is probably not the limit in this band.** 97.305(b) allows a test emission for brief periods on *any* amateur frequency;
    97.305(c) lists test and pulse among the 5 cm band's own emissions, with no such words.
 3. **A beacon may be a better footing for a one-way signal**: a station "transmitting communications for the purposes of observation of
