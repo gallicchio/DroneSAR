@@ -137,7 +137,10 @@ that, 32 dB down. In the 100 us from one sweep to the next:
 2. 1 us later PA_EN low, then TX_SEL to the other antenna (0.3 us).
 3. When the synthesizer is back at the start and settled, PA_EN high. 1 us later the attenuator to its setting.
 
-That is about 11 us in all.
+That is about 11 us in all. **The attenuator's two changes are kept 40 us apart or more**: its data sheet gives "a maximum 25 kHz
+switching rate" (page 6) and does not say whether that is the least time between two changes or an average; the other switch's
+sheet defines the same figure as a least time. The way back takes 31 us, so the setting returns in the 100 us between sweeps and
+not as soon as the synthesizer is back: the controller sends it 8 us before the next trigger, 89 us after the 31.75 dB.
 
 ## The synthesizer: what the firmware must know
 
@@ -146,7 +149,9 @@ register table, read from the data sheet and not yet tried on a part. None of th
 
 - **It wakes asleep and mute.** POWERDOWN is 0 at reset whatever CE says: write R2 first. Nothing reads back until R39 has made MUXout a
   push-pull read-back pin (0x3A); then register 0 answers 0x18.
-- **Every register is written, none trusted.** The data sheet gives two different reset values for three of them.
+- **Every register is written, none trusted.** The data sheet gives two different reset values for four of them (the fourth,
+  found on 2026-12-24 by the author of the chips' models and seen again in the text: register 70, with the top bit of each ramp
+  limit, is 0x08 in the register map and 0x10 by the table of its fields).
 - **The loop's sign.** The op amp inverts: CPPOL = 1. At reset it is 0, and the loop would run to a rail.
 - **A 1 ms sweep is two phase-detector cycles a step.** One ramp segment counts 65,536 steps at most and 1 ms is 100,000 cycles of 100 MHz,
   so RAMPx_DLY = 1: 50,000 steps of 20 ns. The step is a whole number, 889 of 2^24 parts of 100 MHz, so the sweep is **264.9426 MHz,

@@ -15,7 +15,10 @@ takes 10.5 to 26 V. **Begun that day, and no further than begun: our own antenna
 and an X-band head (`docs/XBAND.md`: a plan and candidate parts, no schematic).** Jason in Prompt 8: the panel is 2 by 2 on RO4350B; the
 X-band receiver chip is taken without an evaluation board; **the 8720ES network analyzer (to 20 GHz) is his until May 2027**, so the
 X-band panel and a coupon of that head's stack-up come before its schematic. Its amplifier's data sheet is read (it needs -5 V and an order of supplies); a shared FieldFox to 26.5 GHz may be used for bring-up. **A controller for the head and its host software are written and simulated against models of the head's chips (2026-12-24,
-[`gateware/`](gateware/README.md)); nothing of it has run on hardware.** The digitizer (DroneSAR-D) is not started; what it must do is in
+[`gateware/`](gateware/README.md)); nothing of it has run on hardware.** **An outside review of the head by Kimi K3.1 Pro (2026-12-24,
+[`design_reviews/`](design_reviews/README.md)) said "do not order as it is" on four findings; each is answered there, three by proof, rule
+or check and none by a changed part. One choice from it is Jason's: a buffer on the head for the five lines that must stay low while the
+head has no power, or the rule alone (PLAN.md, section 14).** The digitizer (DroneSAR-D) is not started; what it must do is in
 `docs/HEAD_INTERFACE.md`. What Jason decided is in section 2 of
 [`PLAN.md`](PLAN.md), what is open in section 14, what comes next in section 15. The first
 session was planning by Claude Fable; the design is by Claude Opus, with Jason going through
@@ -34,6 +37,7 @@ each step himself.
 | [`docs/ANTENNA.md`](docs/ANTENNA.md) | The antennas: what is asked, how many patches, how they are fed, what the field solver says so far |
 | [`docs/XBAND.md`](docs/XBAND.md) | The X-band head's plan: what changes at 10 GHz, which parts, what is not known. [`docs/reference/XBAND_PARTS.md`](docs/reference/XBAND_PARTS.md) and [`XBAND_RULES.md`](docs/reference/XBAND_RULES.md) are the surveys under it |
 | [`docs/reviews/`](docs/reviews/) | What outside readers found, and what was done about each |
+| [`design_reviews/`](design_reviews/README.md) | Reviews by other models, each run alone in its own directory: the brief, how one is started and capped, what each found and what was done |
 | [`docs/PARTS.md`](docs/PARTS.md), [`docs/DATASHEETS.md`](docs/DATASHEETS.md) | Each part and why; what was read. [`head/docs/BOM.md`](head/docs/BOM.md) is the priced list |
 | [`docs/reference/FORSTEN_SCHEMATIC.md`](docs/reference/FORSTEN_SCHEMATIC.md) | His radar's schematic, transcribed from the PDF: every part, value and note. A summary, then all 20 sheets |
 | [`docs/reference/FORSTEN_BLOG.md`](docs/reference/FORSTEN_BLOG.md) | His 14 radar posts, digested: what he built, measured and got wrong |

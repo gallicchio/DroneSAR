@@ -75,6 +75,12 @@ multiple of the doubled one). Inside 300 kHz the lines should be equal and, by o
 start frequency is one of the quiet ones. Stronger than -30 dBc: halve the loop's width (three values: R302 300 ohm, C302 18 nF, C303 330 pF), which costs 9 us of settling.
 
 **5. The sweep.** 5655 to 5920 MHz in 1 ms. On the analyzer a flat top 265 MHz wide, 0.6 dB or less from end to end.
+**The first sweep is made with the synthesizer's two ramp limits wide open** (`Sweep(low_hz=None)` in `firmware/dronesar_head/lmx2491.py`),
+at the SYN jack with the amplifier off, and its ends are read on the analyzer. Then the limits (5652 and 5922 MHz) are written and
+the same picture must stay. The data sheet does not say from where a limit is counted. Read one way the registers are right; read the
+other way (from the start frequency, not from the whole number N) the same registers sweep 5712 to 5972 MHz, 47 MHz out of the band at
+the top, with a jump of 52 MHz at each start: found by running the register table in a model of the chip with that reading set
+(`gateware/test/models/review_table.v`). Into a load it harms nothing; it must be known before anything radiates.
 
 **6. The receivers, transmitter off.** The oscillator stands still at 5787.5 MHz; the X310 gives a line 1 MHz above it, -60 dBm at a receive jack through a 20 dB attenuator at the jack.
 

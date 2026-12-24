@@ -463,6 +463,14 @@ GNSS modules, GPU, sites, licence, power, names. They are in section 2. Still op
 blocking the design:
 
 1. **The Part 97 point** (section 9) before the first radiated test: Jason's to settle.
+2. **A buffer on the head, or the rule alone?** (from the outside review of 2026-12-24, [`design_reviews/`](design_reviews/README.md), F-01.)
+   Five lines from the controller (SCK, MOSI, PLL_LE, RAMP_TRIG, PA_EN) must not be high while the head has no power: the
+   synthesizer's inputs are rated to 0.3 V over its supply, and the amplifier's data sheet wants its enable off before its supply.
+   As laid out, 330 ohm in each line bounds the current at 9.6 mA and the rule is the controller's to keep: the digitizer switches
+   the head's supply itself, and the bench controller holds every line low when the head's clock is missing (simulated). The other
+   way is one more part on the head, a buffer that tolerates a driven input without supply (the SN74LVC family the head already
+   uses has that property), and a new layout of the header's corner. **Recommended: keep the board, keep the rule; take the buffer
+   into a rev B if there is one.** The rule costs nothing and is tested; the buffer protects against a controller nobody has written yet.
 
 Answered in Prompt 6 (2026-12-24): **his own hobby**, with no current plan to make it part of anything at the College. So 97.113(a)(3), which bars a
 station whose operator is paid for it, does not stand in the way, and his own licence is the footing. If a class ever comes of it the question opens again
