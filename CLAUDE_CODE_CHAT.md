@@ -428,3 +428,7 @@ Each finding and what I did about it is in `docs/reviews/2026-12-23-schematic.md
 Read the schematic, starting from the block diagram, and ask about anything you couldn't explain to a student. My shielding question is still
 open, and I need the answer before I place parts: are you happy to buy shield frames and solder them on by hand, or would you rather have a
 milled lid?
+
+## Prompt 5 (2026-12-24, 03:55)
+
+> I'm happy to buy commercial shield frames and solder them by hand. Start on the PCB and simulation and everything else. Take it as far as you can go.  The load on bell is high now, so nice your proceses.

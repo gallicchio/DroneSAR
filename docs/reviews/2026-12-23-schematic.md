@@ -20,7 +20,11 @@ sheet by the designer before anything was changed. Nothing here was measured or 
 
 **Still open**
 
-- The amplifier's stability in TI's SPICE model, before the order.
+- The amplifier's stability in TI's SPICE model, before the order. **Read 2026-12-24, and it cannot answer**: the model (SBOM932A, version 2.0) has one plain pole at
+  2.1 GHz where the data sheet's own curves have a plateau of 7 dB with the phase running through -180 degrees. It calls the circuit that oscillates by the curves
+  stable, with 84 degrees. `sim/if_stability.py` works from the curves. Look for a line at 600 to 900 MHz on the first board.
 - Which of two paddle sizes the ordered THS4541 has (1.45 or 1.66 mm). The land is 1.68: settle it with the solder paste opening in layout.
+  **Settled 2026-12-24: either will do.** The paste is four windows of 0.68 mm, 1.7 mm2 in all; TI's own stencil for the 1.45 mm paddle is 1.34 mm square, 1.8 mm2, and
+  under the larger paddle ours covers 63 %, a usual share.
 - SN74LVC1G17 and SN74LVC2G04: pins came from other boards' part files and were not compared with a data sheet here. (TMP1075 was, afterwards:
-  pins and address agree.)
+  pins and address agree.) **Compared 2026-12-24** with SCES663E and SCES195O: every pin agrees.

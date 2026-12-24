@@ -361,7 +361,7 @@ def around(S, text, x, y, hx, hy, h=TEXT_H, w=None, **kw):
 
 def reserved():
     """Where the top's block of text and the test points' names go: gen/copper.py puts no via there."""
-    return [(1.8, 44.2, 14.3, 49.6), (7.3, 51.4, 25.9, 55.2), (14.8, 0.4, 22.8, 4.1), (32.8, 0.4, 40.8, 4.1), (93.0, 33.2, 99.8, 39.4), (39.8, 39.3, 45.4, 41.0)]
+    return [(1.8, 44.2, 14.3, 49.6), (7.3, 51.4, 25.9, 57.7), (14.8, 0.4, 22.8, 4.1), (32.8, 0.4, 40.8, 4.1), (93.0, 33.2, 99.8, 39.4), (39.8, 39.3, 45.4, 41.0)]
 
 
 WHAT = {"U1": "LMX2491 PLL", "U2": "HMC431 VCO", "U3": "loop filter", "U4": "buffer", "U11": "attenuator", "U12": "POWER AMP", "U13": "H/V switch",

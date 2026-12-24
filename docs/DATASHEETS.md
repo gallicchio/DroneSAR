@@ -23,6 +23,7 @@ distributor serves a stub for theirs. All read on 2026-12-23.
 | OPA1611 | `opa1611_C86723.pdf` | Pins, limits, input range |
 | TPS7A47, TPS7A49, LP5907 | `tps7a47_C114839.pdf`, `tps7a49_C16430.pdf`, `lp5907_C182423.pdf` | Pins, limits, capacitors |
 | YXC YSO110TR 50 MHz | `ot2el_50m_C5203552.pdf` | Images only, looked at. **No phase noise in it** |
+| SN74LVC1G17-Q1 (SCES663E), SN74LVC2G04 (SCES195O) | [1G17](https://www.ti.com/lit/ds/symlink/sn74lvc1g17-q1.pdf), [2G04](https://www.ti.com/lit/ds/symlink/sn74lvc2g04.pdf) | Pin tables, against `head/gen/parts/` (2026-12-24): agree |
 | SN65LVDS1, ADS1115, TMP1075, 24AA025E48 | by name | Pins, limits, addresses |
 | Amphenol 132322 | in BenchRF | The drawing, there |
 | BWMMCX-KE, DL-MMCX-KE-180 | by name | Drawings: the same part from two makers; the second has the land |
