@@ -87,8 +87,8 @@ def synthesizer():
     line("LO_1", (x, y), (x, ty + 0.5), (x + 0.5, ty), (tx, ty))
     x, y = pad("R423", "LO_2")
     tx, ty = pad("T31", "LO_2")
-    a = 69.5
-    line("LO_2", (x, y), (x, ty - 0.5 - (x - a)), (a, ty - 0.5), (a + 0.5, ty), (tx, ty))
+    a = 69.3                                            # over to the west early: the balun's ground pad has to stay open to the north
+    line("LO_2", (x, y), (x, 24.0), (a, 24.0 + x - a), (a, ty - 0.5), (a + 0.5, ty), (tx, ty))
 
 
 def transmitter():
@@ -131,7 +131,7 @@ def calibration():
     ux, uy = pad("U14", "CAL_B")
     e = (99.2, uy)
     y1, y2 = 25.0, 20.9                                 # south of the synthesizer chip, whose pins need vias; then between the receivers
-    line("CAL_B", v, (38.0, v[1]), (38.0 + y1 - v[1], y1), (64.0, y1), (64.0 + y1 - y2, y2), (e[0] - (y2 - e[1]), y2), e, layer=B)
+    line("CAL_B", v, (38.0, v[1]), (38.0 + y1 - v[1], y1), (64.0, y1), (64.0 + y1 - y2, y2), (91.0, y2), (91.0 + y2 - e[1], e[1]), e, layer=B)
     line("CAL_B", e, (ux + 0.35, uy))
     line("CAL_B", (ux + 0.35, uy), (ux, uy), w=0.15)
     VIAS.extend([("CAL_B", *v), ("CAL_B", *e)])

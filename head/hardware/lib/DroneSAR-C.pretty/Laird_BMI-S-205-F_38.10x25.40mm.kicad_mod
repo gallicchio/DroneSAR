@@ -14,7 +14,7 @@
 			)
 		)
 	)
-	(property "Value" "Laird_BMI-S-205-F_38.10x25.40mm"
+	(property "Value" "Laird_Technologies_BMI-S-205-F_38.10x25.40mm"
 		(at 0 14.05 0)
 		(layer "F.Fab")
 		(effects
@@ -198,7 +198,7 @@
 		(layers "F.Cu" "F.Mask")
 	)
 	(embedded_fonts no)
-	(model "${KICAD10_3DMODEL_DIR}/RF_Shielding.3dshapes/Laird_BMI-S-205-F_38.10x25.40mm.step"
+	(model "${KICAD10_3DMODEL_DIR}/RF_Shielding.3dshapes/Laird_Technologies_BMI-S-205-F_38.10x25.40mm.step"
 		(offset
 			(xyz 0 0 0)
 		)

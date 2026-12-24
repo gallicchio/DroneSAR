@@ -6,6 +6,12 @@
 (rule "no other track or via inside an RF line's gap"
     (constraint clearance (min 0.179mm))
     (condition "A.NetClass == 'RF50' && A.Type == 'Track' && (B.Type == 'Track' || B.Type == 'Via') && A.NetName != B.NetName"))
+(rule "at the chopper, whose pins stand 0.35 mm apart"
+    (constraint clearance (min 0.127mm))
+    (condition "A.intersectsCourtyard('U14') && B.intersectsCourtyard('U14')"))
+(rule "a bench jack's leg joins the ground on six layers: one spoke on any of them will do"
+    (constraint min_resolved_spokes 1)
+    (condition "A.memberOfFootprint('J*')"))
 (rule "the end-launch jacks' pads reach the board's edge"
     (severity ignore)
     (constraint edge_clearance (min 0mm))

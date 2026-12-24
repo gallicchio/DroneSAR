@@ -18,6 +18,7 @@ import board as BD
 import launch_geom as LG
 import place as PL
 import rfplan as RP
+import silk
 import router as GR
 import routing as RT
 import stack
@@ -32,6 +33,7 @@ VIA = (stack.VIA_D, stack.VIA_DRILL)
 FENCE = 2.4                                             # mm between a line's ground vias: a tenth of a wave at 5.8 GHz
 FENCE_OFF = stack.LINE_W / 2 + stack.LINE_GAP + stack.VIA_D / 2 + 0.03
 COUNT = {}
+TEXTS = silk.reserved()                                 # the largest labels' places on the top
 OPENINGS = []                                           # what In1 has open: no via's copper in it
 
 # In3: each supply's pour. The rest of the layer is ground
@@ -43,6 +45,9 @@ POURS = {
               (61.4, 36.4), (31.9, 36.4), (31.9, 42.4), (26.2, 42.4)],
     "3V3_D": [(39.4, 41.0), (60.9, 41.0), (60.9, 50.3), (39.4, 50.3)],
 }
+# where a pour carries its whole current: no slow track on In3 may cut across (the first routing cut the receivers' 0.8 A in two)
+TRUNKS = [(26.0, 31.8, 45.0, 42.6), (14.7, 43.0, 46.2, 57.2), (14.7, 36.8, 20.7, 44.0), (32.4, 36.8, 38.7, 44.0), (8.6, 19.1, 28.6, 42.4),
+          (42.0, 27.5, 72.0, 36.6), (61.2, 36.2, 64.8, 45.9)]
 SUPPLIES = ("V6", "V12", "5V_PA", "5V_RX", "9V0", "3V3_PLL", "3V0_VCO", "3V3_D")
 
 # In1 is opened under each 0402 that stands in one of these lines: its pads, twice the line's width, would load it. BenchRF solved the size
@@ -184,7 +189,7 @@ def pad_vias(R, fps, c):
     for ref, fp in sorted(fps.items()):
         own = {p.GetNumber() for p in fp.Pads() if p.GetAttribute() == pcbnew.PAD_ATTRIB_PTH}       # a paddle that brings its vias
         for p in fp.Pads():
-            if ref[0] == "U" and p.GetNumber() in own:
+            if ref not in PL.CANS and p.GetNumber() in own:
                 continue
             net, (x, y) = p.GetNetname(), BD.B(p.GetPosition())
             if not net or p.GetAttribute() != pcbnew.PAD_ATTRIB_SMD or not poured(net, x, y) or ref[0] == "J" and ref not in PL.BACK:
@@ -255,6 +260,8 @@ def escapes(R):
     for n, x in (("16", 28.90), ("17", 28.30), ("18", 28.90)):                          # the attenuator's three, west
         p = PL.pin("U11", n)
         out.append((RP._C.parts["U11"].net[n], [p, (x, p[1])]))
+    x, y = PL.P["U14"][:2]                              # the chopper's ground is a star: a via beyond its north and south points
+    out += [("GND", [(x, y + s * 0.55), (x, y + s * 0.95)]) for s in (-1, 1)]
     out.append(("CAL_CHOP_R", [PL.pin("U15", "1"), (95.60, PL.pin("U15", "1")[1])]))
     for net, k in (("MON_TUNE", 1), ("MON_V6", 2), ("MON_9V", 3)):
         out += [(net, [RP.pad("R53%d2" % k, net)]), (net, [RP.pad("C53%d1" % k, net)])]                 # in the pads
@@ -268,6 +275,25 @@ def escapes(R):
         R.via(net, x, y, size=VIA)
         in_pad.drills.append((x, y))
         bump("escapes")
+
+
+def round_the_outside(R):
+    """The chopper stands beyond the receivers' can. Its clock and its supply go round that can on In3, not under the receivers, where the router put
+    them first: between the bench jacks and the connector, then up the board's east side."""
+    a, b = RP.pad("C4602", "3V3_D"), RP.pad("C1501", "3V3_D")
+    c, d = RP.pad("R2072", "CAL_CHOP_R"), (95.60, PL.pin("U15", "1")[1])
+    for net, q in (("3V3_D", a), ("3V3_D", b), ("CAL_CHOP_R", c)):
+        if not in_pad(R, net, *q, "in pads"):
+            raise SystemExit("no room for %s's via at %s" % (net, q))
+    R.polyline("3V3_D", IN3, chamfer([a, (a[0], 49.6), (93.45, 49.6), (93.45, 15.3), (b[0], 15.3), b], 0.8), 0.3)
+    R.polyline("CAL_CHOP_R", IN3, chamfer([c, (c[0], 50.15), (93.95, 50.15), (93.95, d[1]), d], 0.8), 0.15)
+
+
+def walls(R):
+    """No slow track on the top through a can's wall: the notches are the RF lines', and a foot is soldered over the rest."""
+    for ref in PL.CANS:
+        for b in PL.feet(ref):
+            R.keepout(*b, [F], via=False)
 
 
 def chamfer(pts, r=0.3):
@@ -300,6 +326,8 @@ def try_via(R, x, y, what="stitch"):
     if not (0.7 < x < W - 0.7 and 0.7 < y < H - 0.7):
         return False
     k = R.g.k(x, y)
+    if any(a - 0.25 < x < c + 0.25 and b - 0.25 < y < d + 0.25 for a, b, c, d in TEXTS):
+        return False
     if any(R.g.keep[L][k] for L in range(GR.NL)):
         return False
     if any(math.hypot(max(a - x, 0, x - c), max(b - y, 0, y - d)) < VIA[0] / 2 + 0.02 for a, b, c, d in OPENINGS):
@@ -668,19 +696,27 @@ def lay(board, fps, c, args):
     in_pad.drills = [(it.shape[1], it.shape[2]) for it in R.items if it.what == "via"]
     echoes(R)
     escapes(R)
+    round_the_outside(R)
     pad_vias(R, fps, c)
     to_paddle(R, fps)
     print("planned: %d tracks, %d vias, %.0f s" % (R.n_tracks, R.n_vias, time.time() - t0))
     with lifted(R):
         via_rings(R)
         sides(R, 4.0)                                   # before the tracks take the room
+    walls(R)
+    for b in TRUNKS:
+        R.keepout(*b, [IN3], via=False)
+    for a, b, c1, d in TEXTS:
+        for i in range(math.floor(a * 10), math.ceil(c1 * 10) + 1):
+            for j in range(math.floor(b * 10), math.ceil(d * 10) + 1):
+                R.g.novia[R.g.k(i / 10, j / 10)] = 1
     local, rest = plan(R, c)
     if "--planned" not in args:
         for n in local:
             route_one(R, n, widths(n), TOP, local=True)
         print("local nets: %d, %.0f s" % (len(local), time.time() - t0), flush=True)
     for net in ("GND", *POURS):
-        n = R.fanout(net, width=0.2, reach=1.8)
+        n = R.fanout(net, width=0.2, reach=1.8, skip=("U14.",))
         print("fan-out %s: %d vias" % (net, n))
     if "--planned" not in args:
         R.g.weight = 1.7

@@ -318,7 +318,7 @@ def if_outputs():
         for k, leg, xc, xr in ((1, "P", -2.2, 0.95), (2, "N", -0.55, 1.85)):
             shunt("C%s3%d" % (ref, k), "A%s_H%s" % (ref, leg), (x + xc, 41.2), "D")
             shunt("R%s4%d" % (ref, k), name + leg, (x + xr, 42.75), "U")
-        put(jack, x, 46.6, 0)
+        put(jack, x, 46.25, 0)
 
 
 def clock():
@@ -385,6 +385,19 @@ def power():
     shunt("R4302", "FB_9V", (16.4, 49.4), "D")
     for k in range(9):
         put("TP%d" % (k + 1), 8.2 + 2.1 * k, 55.9, 0)
+
+
+def feet(ref):
+    """The four strips a can's foot stands on, notches and all: (x0, y0, x1, y1)."""
+    x, y, a = CANS[ref]
+    q = [turn(p, a) for p, _, _ in geom_pads(ref)]
+    x0, x1, y0, y1 = min(p[0] for p in q) + x, max(p[0] for p in q) + x, min(p[1] for p in q) + y, max(p[1] for p in q) + y
+    m = 0.7
+    return [(x0 - m, y0 - m, x1 + m, y0 + m), (x0 - m, y1 - m, x1 + m, y1 + m), (x0 - m, y0 - m, x0 + m, y1 + m), (x1 - m, y0 - m, x1 + m, y1 + m)]
+
+
+def geom_pads(ref):
+    return [(p["at"], p["box"], p["n"]) for p in geom(ref)["pads"]]
 
 
 def everything():

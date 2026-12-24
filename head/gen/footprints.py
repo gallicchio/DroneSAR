@@ -175,7 +175,7 @@ def frame(kind, size):
     src = os.path.join(kienv.share(), "footprints", "RF_Shielding.pretty", "Laird_Technologies_%s_%s.kicad_mod" % (kind, size))
     t = open(src, encoding="utf-8").read()
     name = "Laird_%s_%s" % (kind, size)
-    t = t.replace("Laird_Technologies_%s_%s" % (kind, size), name).replace(' "F.Paste"', "")
+    t = t.replace('(footprint "Laird_Technologies_%s_%s"' % (kind, size), '(footprint "%s"' % name).replace(' "F.Paste"', "")
     t = re.sub(r"\n\t\(fp_(?:line|rect)\n(?:(?!\n\t\)).)*?\(layer \"F\.(?:SilkS|CrtYd)\"\).*?\n\t\)", "", t, flags=re.S)
     assert "CrtYd" not in t and "Paste" not in t and t.count('(pad "1"') >= 20, kind
     open(os.path.join(OUT, name + ".kicad_mod"), "w", encoding="utf-8").write(t)
