@@ -490,3 +490,70 @@ Sources: [Laird board level shields catalogue (TTI)](https://www.tti.com/content
 ## Prompt 6 (2026-12-24, 05:38)
 
 > My own hobby.  There is no current plan to incorporate this into anything related to the college. I want you, now as Fable, to do a design review of this, as of you're coming at it fresh. Are there things that were unduly influenced from the blog's design that should have been approached differently if we had thought about the project from first principles? If the current design is still good, do the review. Launch sub agents as Fable or Opus, depending on the level of analysis sophistication.
+
+## Response 6 2026-12-24 05:38 - 06:34 Claude Fable 5.2
+
+**The architecture holds. Four things came over from the blog without a reason of our own, and one of them is on the board.** Six
+reviewers looked independently (four Fable, two Opus); I checked each main claim against the data sheets and our own scripts before
+acting on it. Everything is computed or read from data sheets; nothing is measured.
+
+### What holds
+
+A design from your requirements alone, by a reviewer told not to open this repository or the blog, arrives at the same skeleton:
+C-band first, FMCW with deramp, a ramping PLL into a one-band oscillator, two receivers, two boards cut at the baseband, one clock.
+(That reviewer reports it was shown AGENTS.md all the same, so its agreement on the band and the two boards is weaker evidence than
+I intended.) I/Q against real mixers is a toss-up that leans the way you chose.
+
+### What was inherited and should have been thought through
+
+| | what came over | what first principles say | done |
+|---|---|---|---|
+| amplifier | a linear 1 W Wi-Fi part, like his | it makes 2.3 to 2.8 W of heat to send 0.1 to 0.25 W; stacked on the digitizer with air on one face, its junction is at 186 C at 250 mW, against a limit of 170 | its supply is now selectable, 5.0 or 3.4 V (two 0402 positions, fitted as before); a plate against the board's bare back |
+| flying site | his geometry, over fields | near houses, Wi-Fi shares 240 of the sweep's 265 MHz and raises the image's noise 2 to 7 dB over a suburb, up to 13 dB on a campus | the plan corrected; nothing to change on the head |
+| antennas | 10 dBi, 50 dB of isolation | about 14 dBi (20 to 30 degrees along the track) is worth 8 dB; isolation should be the power in dBm plus 32 dB | the plan's antenna figures rewritten |
+| synthesizer | his two parts, a loop five times wider than his cure | spurs at 5700, 5800 and 5900 MHz become lines at one Doppler frequency; a start of 5654.2160 MHz puts them at zero | modelled, a rule for the firmware, two bench steps |
+
+Also his: 110 m, 5 m/s and the quarter-wavelength rule for the sweep rate. Harmless: an image needs 243 Hz, not 386, so 455 Hz
+serves 9.3 m/s.
+
+### Errors of our own that the review caught
+
+- The bring-up plan said a healthy receiver shows 324 nV/rtHz at the header. It shows 495, because each of I and Q carries both
+  sidebands: a good board would have looked 3.7 dB too noisy.
+- "Transmit power is not the limit" holds to 600 m. At 1 km with 10 dBi antennas the cross-polarized ground is under the noise, and
+  going from 24 to 28 dBm buys 1.5 dB, because the leakage's noise rises with the power.
+- One pole at 5.6 MHz is not an anti-alias filter. The digitizer needs 50 MS/s and three more poles, or Wi-Fi bursts cannot be cut
+  out of a sweep. HEAD_INTERFACE.md now lists what the digitizer must do.
+- The synthesizer: no pin wrong, but five rules the firmware needs. It wakes asleep with read-back off; the way back must be a ramp
+  of 30 us or it leaves the band; lock must gate the amplifier in logic. The register table is in the review's file, untried.
+- PLAN.md offered 5650 to 5725 MHz as a refuge from Wi-Fi. It is where access points must vacate for radar: the worst part.
+
+### State
+
+The board is rebuilt with the one change and passes every gate: 332 parts, DRC 0 errors, six planted faults all found, the release
+regenerated. Committed locally here and in ai-pcb-design (nine rules); nothing pushed, nothing ordered.
+
+### Not verified
+
+The low-pass filter's rejection at the harmonics (a reviewer's reading of its table); 97.213(b)'s three minutes; the Wi-Fi model's
+duty factors, with which the result moves dB for dB; the ground's reflectivity (5 dB either way); the amplifier at 3.4 V, for which
+its data sheet has no curve (bench step 8b).
+
+### Yours to decide
+
+1. Rev A as it is, with the 3.4 V option and a plate, or wait for a saturating amplifier (about 0.5 W of heat; none at JLCPCB, so
+   consigned, and the transmitter corner laid again)? I would build rev A.
+2. First flights over open land, and a listen-only flight before imaging near houses?
+3. An antenna designed to about 14 dBi, with the bought 5.8 GHz antennas for bring-up only?
+4. X-band as the planned head for flying near buildings, and the digitizer sized for it?
+5. The head's 12 V from the battery, which saves the digitizer a converter? It changes the rating of three parts on the head (D2,
+   C4003, C4301), so it is to decide before the head is ordered.
+
+The whole review: [docs/reviews/2026-12-24-first-principles.md](docs/reviews/2026-12-24-first-principles.md).
+
+Sources: [NTIA TR-20-544](https://its.ntia.gov/publications/download/TR-20-544.pdf), [FCC 20-51](https://docs.fcc.gov/public/attachments/FCC-20-51A1.pdf),
+[ECC Report 302](https://docdb.cept.org/download/1397), [Ofcom's airborne measurement of 5 GHz Wi-Fi](https://www.itu.int/dms_pub/itu-r/md/15/wp5a/c/R15-WP5A-C-0976!N17-P4!MSW-E.docx),
+[NTIA 11-473](https://its.ntia.gov/publications/download/11-473.pdf), [NTIA 11-479](https://its.ntia.gov/publications/download/11-479.pdf),
+[47 CFR 97.307](https://www.law.cornell.edu/cfr/text/47/97.307), [Forstén on autofocus and calibration](https://hforsten.com/synthetic-aperture-radar-autofocus-and-calibration.html),
+[Forstén's interferometric radar](https://hforsten.com/interferometric-synthetic-aperture-radar-drone.html), [UPC ARBRES](https://www.mdpi.com/1424-8220/13/3/3204),
+[DLR's drone SAR](https://elib.dlr.de/202949/1/2023145311.pdf), [DJI O4 specifications](https://www.dji.com/o4-air-unit/specs), [FPV channels](https://oscarliang.com/fpv-channels).
