@@ -19,7 +19,8 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-sys.path.insert(0, os.path.join(ROOT, "gen"))
+for _d in ("gen", "head/gen"):                                          # whichever board's generator is there, if none is loaded yet
+    sys.path.append(os.path.join(ROOT, _d))
 import kienv                                                            # noqa: E402
 import board_info as BI                                                 # noqa: E402
 
@@ -36,7 +37,7 @@ def words(pdf):
 
 def check(sch):
     """(how many words, [a line for each overlapping pair])."""
-    out_dir = os.path.join(ROOT, "build", "sch_text")
+    out_dir = os.path.join(BI.ROOT, "build", "sch_text")
     os.makedirs(out_dir, exist_ok=True)
     pdf = os.path.join(out_dir, os.path.splitext(os.path.basename(sch))[0] + ".pdf")
     kienv.run_cli(["sch", "export", "pdf", "-o", pdf, sch])

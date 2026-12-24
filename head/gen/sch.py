@@ -22,7 +22,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-sys.path.insert(0, os.path.join(ROOT, "tools"))
+sys.path.insert(0, os.path.join(os.path.dirname(ROOT), "tools"))
 import kisch                                                            # noqa: E402
 from kisch import _hdr, _pin, _rect, _poly                              # noqa: E402
 import board_info as BI                                                 # noqa: E402
@@ -38,14 +38,14 @@ SHAPE = {IN: "input", LVDS_IN: "input", OUT: "output", LVDS_OUT: "output", IO: "
 # KiCad's own two-pin symbols, copied into the project's library under the project's name
 # (a two-pin D here is a two-way ESD diode and is drawn as one, but for the rectifiers named in ONE_WAY)
 STOCK_FROM = {"R": "Device:R", "C": "Device:C", "L": "Device:L", "D": "Device:D_TVS", "J": "Connector:Conn_Coaxial",
-              "TP": "Connector:TestPoint", "D1": "Device:D"}
+              "TP": "Connector:TestPoint", "D1": "Device:D_Zener"}
 STOCK = {k: "%s:%s" % (NAME, v.split(":")[1]) for k, v in STOCK_FROM.items()}
 STOCK["SW"] = NAME + ":Button"                              # drawn by define_button()
 FOOT = {("R", "0402"): "Resistor_SMD:R_0402_1005Metric", ("R", "0603"): "Resistor_SMD:R_0603_1608Metric",
-        ("R", "0805"): "Resistor_SMD:R_0805_2012Metric",
+        ("R", "0805"): "Resistor_SMD:R_0805_2012Metric", ("L", "0402"): "Inductor_SMD:L_0402_1005Metric",
         ("C", "0402"): "Capacitor_SMD:C_0402_1005Metric", ("C", "0603"): "Capacitor_SMD:C_0603_1608Metric",
         ("C", "0805"): "Capacitor_SMD:C_0805_2012Metric", ("C", "1206"): "Capacitor_SMD:C_1206_3216Metric"}
-ONE_WAY = ("M7", "B5819W")
+ONE_WAY = ("SMAJ7.0A", "SMAJ13A")   # one-way suppressors: cathode to the supply
 POLAR = ("D",)                  # two-pin parts drawn with pin 1 on the model's pin-1 net (KiCad's symbol lies down)
 
 S = None                        # the kisch.Sch being drawn
@@ -82,7 +82,7 @@ def lib_id(ptype):
 
 
 # nets that are not rails of the model but read as one, drawn with a flag: the controller's own core supply
-FLAG_AS_RAIL = {"1V1", "VLED"}                           # supplies no regulator of the model makes: the controller's own, and the one behind D100
+FLAG_AS_RAIL = {"5V_CP", "PA_V1"}                       # supplies behind a series resistor: the charge pump's, the amplifier's first stage
 
 
 def is_supply(net):
@@ -184,6 +184,10 @@ def define(ptype):
             if n:
                 out.append(_pin(n, by[n].name, grid(x), yy, ang, 5.08, _etype(ptype, by[n], src)))
                 side_of[n] = side
+                for m in a.get("stack", {}).get(n, []):     # pins joined to this one on the board: hidden, on its own end
+                    out.append('(pin passive line (at %.2f %.2f %d) (length 5.08) (hide yes) (name "%s" %s) (number "%s" %s))'
+                               % (grid(x), yy, ang, by[m].name, kisch._eff(1.02), m, kisch._eff(1.02)))
+                    side_of[m] = side
     _hidden_pins(out, a, by, hw, side_of)
     out.append(')')
     out += ['(embedded_fonts no)', ')']
@@ -445,7 +449,7 @@ def chip(ref, x, y, pin=None, rot=0, mirror=None, unit=1, **kw):
     return pl
 
 
-CRYSTALS = {"Y1"}
+CRYSTALS = set()
 
 
 def _label_kw(lid, x, y, rot, mirror, unit, ref, value, fsize):

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Draw the circuit as KiCad sheets, read them back through KiCad, and compare with the model.
 
-    python3 gen/draw.py                      everything; exit 1 on any difference or ERC error
-    python3 gen/draw.py --only ports_a ...   only these sheets, each plotted to build/sch_preview/<sheet>.png
+    python3 head/gen/draw.py                      everything; exit 1 on any difference or ERC error
+    python3 head/gen/draw.py --only power ...   only these sheets, each plotted to build/sch_preview/<sheet>.png
 
 The circuit is gen/circuit.py's; the schematic is a view of it. Each sheet is a short program (gen/sheet_*.py) written
 with the toolbox of gen/sch.py: it places the model's parts by reference and draws the wires; values, footprints and nets
@@ -10,7 +10,7 @@ are looked up. Global labels join the sheets. KiCad then upgrades the files to i
 its netlist, and that netlist is compared with the model's, pin by pin and name by name: a slip of the drawing is an
 error here and never a fault of the circuit.
 
-Writes hardware/BenchRF.kicad_sch (the root, gen/sch_root.py) and a file for each sheet, hardware/lib/BenchRF.kicad_sym,
+Writes hardware/DroneSAR-C.kicad_sch (the root, gen/sch_root.py) and a file for each sheet, hardware/lib/DroneSAR-C.kicad_sym,
 hardware/sym-lib-table, hardware/fp-lib-table, hardware/checks/erc.json, hardware/checks/netlist.net and
 docs/SCHEMATIC_CHECKS.md. The same circuit gives the same bytes on every run.
 """
@@ -24,30 +24,27 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-sys.path.insert(0, os.path.join(ROOT, "tools"))
-import kienv                                                            # noqa: E402
 import board_info as BI                                                 # noqa: E402
+sys.path.insert(0, BI.TOOLS)
+import kienv                                                            # noqa: E402
 import kisch                                                            # noqa: E402
 import sexp                                                             # noqa: E402
 import circuit                                                          # noqa: E402
-import project                                                          # noqa: E402
 import sch                                                              # noqa: E402
 import sch_sym                                                          # noqa: E402,F401  (fills sch.ARR)
 import sch_text_check                                                   # noqa: E402
 from model import PWR                                                   # noqa: E402
 
 import sch_root                                                         # noqa: E402
-import sheet_chain                                                      # noqa: E402
-import sheet_controller                                                 # noqa: E402
-import sheet_leds                                                       # noqa: E402
-import sheet_link                                                       # noqa: E402
-import sheet_loose                                                      # noqa: E402
-import sheet_ports                                                      # noqa: E402
+import sheet_synth                                                      # noqa: E402
+import sheet_lo                                                         # noqa: E402
+import sheet_tx                                                         # noqa: E402
+import sheet_cal                                                        # noqa: E402
+import sheet_rx                                                         # noqa: E402
+import sheet_if                                                         # noqa: E402
 import sheet_power                                                      # noqa: E402
-import sheet_sense                                                      # noqa: E402
-import sheet_source                                                     # noqa: E402
-import sheet_trigger                                                    # noqa: E402
-import sheet_trunk                                                      # noqa: E402
+import sheet_connector                                                  # noqa: E402
+import sheet_loose                                                      # noqa: E402
 
 NAME, HW = BI.NAME, BI.HW
 kisch.POWER_LIB = NAME
@@ -56,17 +53,12 @@ CREDIT = "Jason Gallicchio with Claude"
 # name -> what draws it: paper, title, one line for the root's box, the function
 Sheet = collections.namedtuple("Sheet", "paper title says module draw")
 SHEETS = collections.OrderedDict()
-for _n, _t, _s, _d in (
-        ("instrument_1", "instrument 1", "Jack I1, mode switch M1, trunk switch T1, extras switch X1; AUX1, E1A, E1B.", lambda c: sheet_trunk.one_instrument(c, 1)),
-        ("instruments_2_3", "instruments 2 and 3", "Jacks I2 and I3, trunk switches T, extras switches X; E2A to E3B.",
-         lambda c: sheet_trunk.two_instruments(c, (2, 3))),
-        ("instrument_4", "instrument 4", "Jack I4, mode switch M4, trunk switch T4, extras switch X4; AUX2, E4A, E4B.", lambda c: sheet_trunk.one_instrument(c, 4))):
-    SHEETS[_n] = Sheet("A3", _t + (": trunks, expansion" if "2" in _t else ": trunk, expansion, AUX"), _s, "sheet_trunk", _d)
-for _p in ((1, 2), (3, 4), (5, 6), (7, 8)):
-    SHEETS["ports_%d_%d" % _p] = Sheet("A3", "board ports %d and %d: standards and jacks" % _p, sheet_ports.SAYS, "sheet_ports",
-                                       lambda c, _p=_p: sheet_ports.draw(c, _p))
-for _n, _m in (("link", sheet_link), ("source", sheet_source), ("controller", sheet_controller), ("chain", sheet_chain), ("sense", sheet_sense),
-               ("power", sheet_power), ("leds", sheet_leds), ("trigger", sheet_trigger)):
+for _n, _m in (("synthesizer", sheet_synth), ("oscillator", sheet_lo), ("transmitter", sheet_tx), ("calibration", sheet_cal)):
+    SHEETS[_n] = Sheet(_m.PAPER, _m.TITLE, _m.SAYS, _m.__name__, _m.draw)
+for _k in (1, 2):
+    for _n, _m in (("receiver_%d", sheet_rx), ("baseband_%d", sheet_if)):
+        SHEETS[_n % _k] = Sheet(_m.PAPER, _m.TITLE % _k, _m.SAYS % _k, _m.__name__, lambda c, _k=_k, _m=_m: _m.draw(c, _k))
+for _n, _m in (("connector", sheet_connector), ("power", sheet_power)):
     SHEETS[_n] = Sheet(_m.PAPER, _m.TITLE, _m.SAYS, _m.__name__, _m.draw)
 LOOSE = Sheet(sheet_loose.PAPER, sheet_loose.TITLE, sheet_loose.SAYS, "sheet_loose", sheet_loose.draw)
 # ERC warnings that may stand, and why. Any other warning is listed in the report as "not explained"
@@ -105,7 +97,7 @@ def draw_sheet(c, name, sh, root=True):
 def draw_root(c, sheets):
     """The first page: (the page, its problems)."""
     root = kisch.Sch(NAME, NAME + ".kicad_sch", paper=sch_root.PAPER, title="%s: the block diagram" % NAME, rev=BI.REV, date=BI.DATE,
-                     company=CREDIT, comments=["Drawn by gen/sch_root.py from the plan (gen/rfplan.py): a view, not the source", BI.LICENCE])
+                     company=CREDIT, comments=["Drawn by gen/sch_root.py: a view of the circuit (gen/circuit.py), not the source", BI.LICENCE])
     return root, sch_root.draw(root, c, sheets, {b: k + 2 for k, b in enumerate(sheets)})
 
 
@@ -116,8 +108,7 @@ def prepare(c):
         node = kisch.SYMS.stock(lid, os.path.join(share, "symbols"))
         kisch.SYMS._sym[sch.STOCK[k]] = (node, kisch._pins_of(node))
     sch.define_button()
-    sch.RN_ROWS = switch_rows(c)
-    sch.RF = set(project.RF_NETS)
+    sch.RF = set(circuit.rf_nets(c))
     sch.flag_sym()
     for rail, g in c.regs.items():                       # a regulator's output pin drives its rail
         if g["ref"][0] not in "RD":                      # through a resistor or a diode KiCad sees no source: a mark says so
@@ -128,18 +119,6 @@ def prepare(c):
     powered = {inst.net.get(p.num) for inst in c.parts.values() for p in inst.type.pins if p.kind == PWR}
     sch.NEED = ({"GND"} | set(c.rails) | sch.FLAG_AS_RAIL | powered) - sourced - {None}
     return share
-
-
-def switch_rows(c):
-    """The resistor array's pins in the order V1, V2, V3, V4 of the switch it holds: the layout chooses it, the same for
-    every switch."""
-    rows = set()
-    for ref, inst in c.parts.items():
-        if inst.type.prefix == "RN":
-            rows.add(tuple(sorted("1234", key=lambda p: inst.net[p][-1])))
-    if len(rows) != 1:
-        raise SystemExit("gen/draw.py: the switches' resistor arrays are wired in %d orders; gen/sch.py draws one" % len(rows))
-    return rows.pop()
 
 
 def kicad_nets(path):

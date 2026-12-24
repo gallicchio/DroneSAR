@@ -1,0 +1,87 @@
+{
+  "$schema": "https://schemas.kicad.org/erc.v1.json",
+  "coordinate_units": "mm",
+  "date": "2026-12-23T00:00:00",
+  "ignored_checks": [
+    {
+      "description": "Global label only appears once in the schematic",
+      "key": "single_global_label"
+    },
+    {
+      "description": "Four connection points are joined together",
+      "key": "four_way_junction"
+    },
+    {
+      "description": "SPICE model issue",
+      "key": "simulation_model_issue"
+    },
+    {
+      "description": "Assigned footprint doesn't match footprint filters",
+      "key": "footprint_filter"
+    }
+  ],
+  "included_severities": [
+    "error",
+    "warning",
+    "exclusion"
+  ],
+  "kicad_version": "10.0.7",
+  "sheets": [
+    {
+      "path": "/",
+      "uuid_path": "/46fda84d-4727-3a69-0545-8881980ebd27",
+      "violations": []
+    },
+    {
+      "path": "/synthesizer/",
+      "uuid_path": "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666",
+      "violations": []
+    },
+    {
+      "path": "/oscillator/",
+      "uuid_path": "/46fda84d-4727-3a69-0545-8881980ebd27/0164fa37-7c8e-9caa-8b2d-14e92d4b0d65",
+      "violations": []
+    },
+    {
+      "path": "/transmitter/",
+      "uuid_path": "/46fda84d-4727-3a69-0545-8881980ebd27/41ec8204-d6c1-12bb-263c-1a60abbb3550",
+      "violations": []
+    },
+    {
+      "path": "/calibration/",
+      "uuid_path": "/46fda84d-4727-3a69-0545-8881980ebd27/63a18d86-cc88-d14b-9b91-18f359f07948",
+      "violations": []
+    },
+    {
+      "path": "/receiver_1/",
+      "uuid_path": "/46fda84d-4727-3a69-0545-8881980ebd27/0994f06d-86c0-44c4-4446-3d8029ef7a88",
+      "violations": []
+    },
+    {
+      "path": "/baseband_1/",
+      "uuid_path": "/46fda84d-4727-3a69-0545-8881980ebd27/0e131873-2cb8-45e9-5adb-b7c353d5881c",
+      "violations": []
+    },
+    {
+      "path": "/receiver_2/",
+      "uuid_path": "/46fda84d-4727-3a69-0545-8881980ebd27/2f3290e8-3064-886c-042e-d223bb43089e",
+      "violations": []
+    },
+    {
+      "path": "/baseband_2/",
+      "uuid_path": "/46fda84d-4727-3a69-0545-8881980ebd27/f089e5ca-1072-e006-c1ff-6028393b90e1",
+      "violations": []
+    },
+    {
+      "path": "/connector/",
+      "uuid_path": "/46fda84d-4727-3a69-0545-8881980ebd27/3f5d6e9f-5384-ae26-dc5b-ce935f7197d6",
+      "violations": []
+    },
+    {
+      "path": "/power/",
+      "uuid_path": "/46fda84d-4727-3a69-0545-8881980ebd27/1c7a91ff-542a-0927-dc30-3d1b2724caf3",
+      "violations": []
+    }
+  ],
+  "source": "../DroneSAR-C.kicad_sch"
+}

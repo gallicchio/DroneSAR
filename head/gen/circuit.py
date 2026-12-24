@@ -13,6 +13,7 @@ References. A part that serves one chip carries its number: C1101 and R1102 are 
   J1 H, J2 V, J3 receiver 1, J4 receiver 2 (SMA); J5 synthesizer, J6 clock, J7 to J10 I1 Q1 I2 Q2 (MMCX); J20 the digitizer
 """
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -323,6 +324,15 @@ def connector(c):
         c.must_rest_low(net + "_R", "nothing drives it until the digitizer is configured")
     for k, net in enumerate(("MISO", "RAMP_FLAG", "LOCK")):
         c.two("R21%d1" % (k + 1), R("100R"), net + "_R", net)
+
+
+# the 50 ohm lines (and their halves behind a balun): drawn wide, routed as solved lines
+RF_PATTERNS = (r"VCO|BUF_IN|BUF_OUT|SYN|SYN_J|FIN_T|FIN|LO|LO_[12]|STAR_\d+|LNA\d+_[IO]|TX_(A|B|C|SW|H|V|LOAD)|PA_(IN|OUT|F)|CAL_[A-DPQ12]"
+               r"|ANT_(H|V|R1|R2)|RX\d_\w+|LO\d_\w+")
+
+
+def rf_nets(c):
+    return sorted(n for n in c.nets if re.fullmatch(RF_PATTERNS, n))
 
 
 STATES = [dict(name="running"), dict(name="digitizer not configured", configured=False),

@@ -1,0 +1,4272 @@
+(kicad_sch (version 20250114) (generator "eeschema") (generator_version "9.0")
+	(uuid "f2a8e1bd-10fa-0956-afa7-039c576e3bcd")
+	(paper "A3")
+	(title_block
+		(title "DroneSAR-C: the clock and the sweeping synthesizer")
+		(date "2026-12-23")
+		(rev "A")
+		(company "Jason Gallicchio with Claude")
+		(comment 1 "Drawn by gen/sheet_synth.py from the circuit (gen/circuit.py): a view, not the source")
+		(comment 2 "Hardware CERN-OHL-P-2.0, software MIT")
+	)
+	(lib_symbols
+		(symbol "DroneSAR-C:50_MHz"
+			(pin_names
+				(offset 0.762)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "Y"
+				(at 0 11.43 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "50 MHz"
+				(at 0 -11.43 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "~"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "crystal oscillator"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "50_MHz_0_1"
+				(rectangle
+					(start -7.62 5.08)
+					(end 7.62 -5.08)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "50_MHz_1_1"
+				(pin output line
+					(at 12.70 2.54 180)
+					(length 5.08)
+					(name "OUT"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -2.54 10.16 270)
+					(length 5.08)
+					(name "VDD"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 10.16 270)
+					(length 5.08)
+					(name "OE"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0.00 -10.16 90)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "DroneSAR-C:C"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.254)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "C"
+				(at 0.635 2.54 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "C"
+				(at 0.635 -2.54 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" ""
+				(at 0.9652 -3.81 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Unpolarized capacitor"
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "cap capacitor"
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "C_*"
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "C_0_1"
+				(polyline
+					(pts
+						(xy -2.032 0.762)
+						(xy 2.032 0.762)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.032 -0.762)
+						(xy 2.032 -0.762)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "C_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 2.794)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 2.794)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "DroneSAR-C:Conn_Coaxial"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "J"
+				(at 0.254 3.048 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Conn_Coaxial"
+				(at 2.921 0 90)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)"
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "BNC SMA SMB SMC LEMO coaxial connector CINCH RCA MCX MMCX U.FL UMRF"
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "*BNC* *SMA* *SMB* *SMC* *Cinch* *LEMO* *UMRF* *MCX* *U.FL*"
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Conn_Coaxial_0_1"
+				(polyline
+					(pts
+						(xy -2.54 0)
+						(xy -0.508 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start 1.778 0)
+					(mid 0.222 -1.8079)
+					(end -1.778 -0.508)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start -1.778 0.508)
+					(mid 0.2221 1.8084)
+					(end 1.778 0)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 0 0)
+					(radius 0.508)
+					(stroke
+						(width 0.2032)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 -2.54)
+						(xy 0 -1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "Conn_Coaxial_1_1"
+				(pin passive line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "In"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -5.08 90)
+					(length 2.54)
+					(name "Ext"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "DroneSAR-C:HMC431LP4E"
+			(pin_names
+				(offset 0.762)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at 0 12.70 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "HMC431LP4E"
+				(at 0 -12.70 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "~"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "VCO, 5.5 to 6.1 GHz, 0 to 10 V tuning"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "HMC431LP4E_0_1"
+				(rectangle
+					(start -10.16 6.35)
+					(end 10.16 -6.35)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "HMC431LP4E_1_1"
+				(pin passive line
+					(at -15.24 1.27 0)
+					(length 5.08)
+					(name "VTUNE"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "22"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 15.24 1.27 180)
+					(length 5.08)
+					(name "RFOUT"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "16"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0.00 11.43 270)
+					(length 5.08)
+					(name "VCC"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "20"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -5.08 -11.43 90)
+					(length 5.08)
+					(name "NC"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -11.43 90)
+					(length 5.08)
+					(hide yes)
+					(name "NC"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -11.43 90)
+					(length 5.08)
+					(hide yes)
+					(name "NC"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -11.43 90)
+					(length 5.08)
+					(hide yes)
+					(name "NC"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -11.43 90)
+					(length 5.08)
+					(hide yes)
+					(name "NC"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -11.43 90)
+					(length 5.08)
+					(hide yes)
+					(name "NC"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -11.43 90)
+					(length 5.08)
+					(hide yes)
+					(name "NC"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -11.43 90)
+					(length 5.08)
+					(hide yes)
+					(name "NC"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -11.43 90)
+					(length 5.08)
+					(hide yes)
+					(name "NC"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -11.43 90)
+					(length 5.08)
+					(hide yes)
+					(name "NC"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "10"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -11.43 90)
+					(length 5.08)
+					(hide yes)
+					(name "NC"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "11"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -11.43 90)
+					(length 5.08)
+					(hide yes)
+					(name "NC"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "12"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -11.43 90)
+					(length 5.08)
+					(hide yes)
+					(name "NC"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "13"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -11.43 90)
+					(length 5.08)
+					(hide yes)
+					(name "NC"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "14"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -11.43 90)
+					(length 5.08)
+					(hide yes)
+					(name "NC"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "17"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -11.43 90)
+					(length 5.08)
+					(hide yes)
+					(name "NC"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "18"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -11.43 90)
+					(length 5.08)
+					(hide yes)
+					(name "NC"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "19"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -11.43 90)
+					(length 5.08)
+					(hide yes)
+					(name "NC"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "21"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -11.43 90)
+					(length 5.08)
+					(hide yes)
+					(name "NC"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "23"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -11.43 90)
+					(length 5.08)
+					(hide yes)
+					(name "NC"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "24"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0.00 -11.43 90)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "15"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 5.08 -11.43 90)
+					(length 5.08)
+					(name "EP"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "25"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "DroneSAR-C:LMX2491"
+			(pin_names
+				(offset 0.762)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at 0 35.56 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "LMX2491"
+				(at 0 -35.56 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "~"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "fractional-N synthesizer, 0.5 to 6.4 GHz, eight-segment ramp generator"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "LMX2491_0_1"
+				(rectangle
+					(start -20.32 29.21)
+					(end 20.32 -29.21)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "LMX2491_1_1"
+				(pin passive line
+					(at -25.40 26.67 0)
+					(length 5.08)
+					(name "OSCin"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -25.40 19.05 0)
+					(length 5.08)
+					(name "OSCin*"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "10"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -25.40 1.27 0)
+					(length 5.08)
+					(name "CE"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "13"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -25.40 -3.81 0)
+					(length 5.08)
+					(name "CLK"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "14"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -25.40 -6.35 0)
+					(length 5.08)
+					(name "DATA"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "15"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -25.40 -8.89 0)
+					(length 5.08)
+					(name "LE"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "16"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -25.40 -13.97 0)
+					(length 5.08)
+					(name "TRIG1"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "20"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at -25.40 -16.51 0)
+					(length 5.08)
+					(name "MOD"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "12"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at -25.40 -19.05 0)
+					(length 5.08)
+					(name "TRIG2"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "21"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at -25.40 -21.59 0)
+					(length 5.08)
+					(name "MUXout"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "17"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 25.40 26.67 180)
+					(length 5.08)
+					(name "CPout"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "24"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 25.40 -6.35 180)
+					(length 5.08)
+					(name "Fin"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 25.40 -21.59 180)
+					(length 5.08)
+					(name "Fin*"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin no_connect line
+					(at 25.40 -26.67 180)
+					(length 5.08)
+					(name "Rset"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "23"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -10.16 34.29 270)
+					(length 5.08)
+					(name "Vcp"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "22"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0.00 34.29 270)
+					(length 5.08)
+					(name "Vcc"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 2.54 34.29 270)
+					(length 5.08)
+					(name "Vcc"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 5.08 34.29 270)
+					(length 5.08)
+					(name "Vcc"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 7.62 34.29 270)
+					(length 5.08)
+					(name "Vcc"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "18"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 10.16 34.29 270)
+					(length 5.08)
+					(name "Vcc"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "19"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -5.08 -34.29 90)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -2.54 -34.29 90)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0.00 -34.29 90)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 2.54 -34.29 90)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "11"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 5.08 -34.29 90)
+					(length 5.08)
+					(name "DAP"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "25"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "DroneSAR-C:OPA1611"
+			(pin_names
+				(offset 0.762)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at 0 13.97 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "OPA1611"
+				(at 0 -13.97 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "~"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "op amp, 1.1 nV/rtHz, 40 MHz, 27 V/us"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "OPA1611_0_1"
+				(polyline
+					(pts
+						(xy -7.6200 7.6200)
+						(xy 7.6200 0.0000)
+						(xy 7.6200 -0.0000)
+						(xy -7.6200 -7.6200)
+						(xy -7.6200 7.6200)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(text "-"
+					(at -5.60 2.54 0)
+					(effects
+						(font
+							(size 2.00 2.00)
+						)
+					)
+				)
+				(text "+"
+					(at -5.60 -2.54 0)
+					(effects
+						(font
+							(size 2.00 2.00)
+						)
+					)
+				)
+			)
+			(symbol "OPA1611_1_1"
+				(pin passive line
+					(at -12.70 2.54 0)
+					(length 5.08)
+					(name "IN-"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -12.70 -2.54 0)
+					(length 5.08)
+					(name "IN+"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.70 0.00 180)
+					(length 5.08)
+					(name "OUT"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -2.54 10.16 270)
+					(length 5.08)
+					(name "V+"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -2.54 -10.16 90)
+					(length 5.08)
+					(name "V-"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin no_connect line
+					(at -6.35 0.00 0)
+					(length 0)
+					(hide yes)
+					(name "NC"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin no_connect line
+					(at -5.08 0.00 0)
+					(length 0)
+					(hide yes)
+					(name "NC"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin no_connect line
+					(at -3.81 0.00 0)
+					(length 0)
+					(hide yes)
+					(name "NC"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "DroneSAR-C:PWR_3V0_VCO"
+			(power)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "#PWR"
+				(at 0 -3.81 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Value" "3V0_VCO"
+				(at 0 3.556 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "PWR_3V0_VCO_0_1"
+				(polyline
+					(pts
+						(xy -0.7620 1.2700)
+						(xy 0.0000 2.5400)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.0000 0.0000)
+						(xy 0.0000 2.5400)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.0000 2.5400)
+						(xy 0.7620 1.2700)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "PWR_3V0_VCO_1_1"
+				(pin power_in line
+					(at 0.00 0.00 90)
+					(length 0.00)
+					(name "3V0_VCO"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "DroneSAR-C:PWR_3V3_D"
+			(power)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "#PWR"
+				(at 0 -3.81 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Value" "3V3_D"
+				(at 0 3.556 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "PWR_3V3_D_0_1"
+				(polyline
+					(pts
+						(xy -0.7620 1.2700)
+						(xy 0.0000 2.5400)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.0000 0.0000)
+						(xy 0.0000 2.5400)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.0000 2.5400)
+						(xy 0.7620 1.2700)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "PWR_3V3_D_1_1"
+				(pin power_in line
+					(at 0.00 0.00 90)
+					(length 0.00)
+					(name "3V3_D"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "DroneSAR-C:PWR_3V3_PLL"
+			(power)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "#PWR"
+				(at 0 -3.81 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Value" "3V3_PLL"
+				(at 0 3.556 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "PWR_3V3_PLL_0_1"
+				(polyline
+					(pts
+						(xy -0.7620 1.2700)
+						(xy 0.0000 2.5400)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.0000 0.0000)
+						(xy 0.0000 2.5400)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.0000 2.5400)
+						(xy 0.7620 1.2700)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "PWR_3V3_PLL_1_1"
+				(pin power_in line
+					(at 0.00 0.00 90)
+					(length 0.00)
+					(name "3V3_PLL"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "DroneSAR-C:PWR_5V_CP"
+			(power)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "#PWR"
+				(at 0 -3.81 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Value" "5V_CP"
+				(at 0 3.556 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "PWR_5V_CP_0_1"
+				(polyline
+					(pts
+						(xy -0.7620 1.2700)
+						(xy 0.0000 2.5400)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.0000 0.0000)
+						(xy 0.0000 2.5400)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.0000 2.5400)
+						(xy 0.7620 1.2700)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "PWR_5V_CP_1_1"
+				(pin power_in line
+					(at 0.00 0.00 90)
+					(length 0.00)
+					(name "5V_CP"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "DroneSAR-C:PWR_5V_RX"
+			(power)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "#PWR"
+				(at 0 -3.81 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Value" "5V_RX"
+				(at 0 3.556 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "PWR_5V_RX_0_1"
+				(polyline
+					(pts
+						(xy -0.7620 1.2700)
+						(xy 0.0000 2.5400)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.0000 0.0000)
+						(xy 0.0000 2.5400)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.0000 2.5400)
+						(xy 0.7620 1.2700)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "PWR_5V_RX_1_1"
+				(pin power_in line
+					(at 0.00 0.00 90)
+					(length 0.00)
+					(name "5V_RX"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "DroneSAR-C:PWR_9V0"
+			(power)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "#PWR"
+				(at 0 -3.81 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Value" "9V0"
+				(at 0 3.556 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "PWR_9V0_0_1"
+				(polyline
+					(pts
+						(xy -0.7620 1.2700)
+						(xy 0.0000 2.5400)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.0000 0.0000)
+						(xy 0.0000 2.5400)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.0000 2.5400)
+						(xy 0.7620 1.2700)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "PWR_9V0_1_1"
+				(pin power_in line
+					(at 0.00 0.00 90)
+					(length 0.00)
+					(name "9V0"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "DroneSAR-C:PWR_FLAG"
+			(power)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "#FLG"
+				(at 0 1.905 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Value" "PWR_FLAG"
+				(at 0 3.81 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "PWR_FLAG_0_0"
+				(pin power_out line
+					(at 0 0 90)
+					(length 0)
+					(name "pwr"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "PWR_FLAG_0_1"
+				(polyline
+					(pts
+						(xy 0 0)
+						(xy 0 1.27)
+						(xy -1.016 1.905)
+						(xy 0 2.54)
+						(xy 1.016 1.905)
+						(xy 0 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "DroneSAR-C:PWR_GND"
+			(power)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "#PWR"
+				(at 0 -3.81 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Value" "GND"
+				(at 0 -3.810 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "PWR_GND_0_1"
+				(polyline
+					(pts
+						(xy 0.0000 0.0000)
+						(xy 0.0000 -1.2700)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.2700 -1.2700)
+						(xy 1.2700 -1.2700)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.7620 -1.9050)
+						(xy 0.7620 -1.9050)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.2540 -2.5400)
+						(xy 0.2540 -2.5400)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "PWR_GND_1_1"
+				(pin power_in line
+					(at 0.00 0.00 90)
+					(length 0.00)
+					(name "GND"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "DroneSAR-C:R"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "R"
+				(at 2.032 0 90)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "R"
+				(at 0 0 90)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at -1.778 0 90)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Resistor"
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "R res resistor"
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "R_*"
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "R_0_1"
+				(rectangle
+					(start -1.016 -2.54)
+					(end 1.016 2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "R_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "DroneSAR-C:SN65LVDS1"
+			(pin_names
+				(offset 0.762)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at 0 11.43 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "SN65LVDS1"
+				(at 0 -11.43 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "~"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "LVDS driver"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "SN65LVDS1_0_1"
+				(rectangle
+					(start -7.62 5.08)
+					(end 7.62 -5.08)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "SN65LVDS1_1_1"
+				(pin input line
+					(at -12.70 2.54 0)
+					(length 5.08)
+					(name "D"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.70 2.54 180)
+					(length 5.08)
+					(name "Y"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.70 -2.54 180)
+					(length 5.08)
+					(name "Z"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0.00 10.16 270)
+					(length 5.08)
+					(name "VCC"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0.00 -10.16 90)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "DroneSAR-C:SN74LVC1G17-Q1"
+			(pin_names
+				(offset 0.762)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at 0 11.43 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "SN74LVC1G17-Q1"
+				(at 0 -11.43 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "~"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "The data sheet on disk is the automotive one, SN74LVC1G17-Q1 (url name sn74lvc1g"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "SN74LVC1G17-Q1_0_1"
+				(rectangle
+					(start -7.62 5.08)
+					(end 7.62 -5.08)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "SN74LVC1G17-Q1_1_1"
+				(pin input line
+					(at -12.70 2.54 0)
+					(length 5.08)
+					(name "A"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 12.70 2.54 180)
+					(length 5.08)
+					(name "Y"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0.00 10.16 270)
+					(length 5.08)
+					(name "VCC"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0.00 -10.16 90)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin no_connect line
+					(at -6.35 0.00 0)
+					(length 0)
+					(hide yes)
+					(name "NC"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+	)
+	(text "A 50 MHz crystal, multiplied by 116 and swept: 5655 to 5920 MHz in one millisecond, nine hundred times a second" (exclude_from_sim no) (at 20.3200 20.3200 0) (effects (font (size 2.50 2.50) (bold yes)) (justify left bottom)) (uuid "15910e35-05ac-0d31-cbdc-2411745f5a37"))
+	(symbol (lib_id "DroneSAR-C:50_MHz") (at 30.4800 106.6800 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "0e9c1a9d-1420-3feb-70c6-6ea2777bd2e5")
+		(property "Reference" "Y1" (at 25.0000 100.3300 0) (effects (font (size 1.27 1.27)) (justify right bottom)))
+		(property "Value" "50 MHz" (at 21.5900 113.0300 0) (effects (font (size 1.27 1.27)) (justify right top)))
+		(property "Footprint" "Oscillator:Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm" (at 30.4800 106.6800 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 30.4800 106.6800 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Description" "" (at 30.4800 106.6800 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "LCSC" "C5203552" (at 30.4800 106.6800 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(pin "3" (uuid "675760b4-c58d-3d6b-4cad-a932fb5713fa"))
+		(pin "4" (uuid "e13a2a07-9f64-1e0c-d504-a24ad8ab88a0"))
+		(pin "1" (uuid "7d13833b-8b26-aea1-1cb1-b749128aa485"))
+		(pin "2" (uuid "8ea9dd90-6f6e-9895-37df-297f93747c9a"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "Y1") (unit 1)))))
+	(symbol (lib_id "DroneSAR-C:PWR_3V3_PLL") (at 27.9400 81.2800 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "1b9f2797-a7d1-4d0f-ff98-2c1822228e80")
+		(property "Reference" "#PWR" (at 27.9400 81.2800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "3V3_PLL" (at 27.9400 77.4700 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 27.9400 81.2800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 27.9400 81.2800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 27.9400 81.2800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "1d426986-3e00-5816-995f-c8e3b1e2e504"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "DroneSAR-C:C") (at 43.1800 90.1700 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "52ac24f4-5560-9877-7ac9-151f5e2d5fa1")
+		(property "Reference" "C101" (at 45.9800 89.8200 0) (effects (font (size 1.00 1.00)) (justify left bottom)))
+		(property "Value" "100n" (at 45.9800 90.5200 0) (effects (font (size 1.00 1.00)) (justify left top)))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 43.1800 90.1700 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 43.1800 90.1700 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Description" "" (at 43.1800 90.1700 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "LCSC" "C1525" (at 43.1800 90.1700 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(pin "1" (uuid "b2bf074d-f28e-57d8-2beb-ef4bd0dbced7"))
+		(pin "2" (uuid "3966a525-4f0b-7b6c-9814-42bd746d4e02"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "C101") (unit 1)))))
+	(symbol (lib_id "DroneSAR-C:PWR_GND") (at 43.1800 93.9800 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "422d3dea-4968-608a-18d3-9b6314783911")
+		(property "Reference" "#PWR" (at 43.1800 93.9800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 43.1800 97.7900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "" (at 43.1800 93.9800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 43.1800 93.9800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 43.1800 93.9800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "1aed256d-0b09-de7f-b18d-d2a1a1b4fec7"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "#PWR") (unit 1)))))
+	(global_label "XO" (shape passive) (at 44.4500 102.8700 0) (fields_autoplaced yes) (effects (font (size 0.80 0.80)) (justify left)) (uuid "55ba3068-3a00-9139-4b31-6ce20a52449d")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 44.4500 102.8700 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(symbol (lib_id "DroneSAR-C:R") (at 54.6100 104.1400 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "b802949e-9b0d-de9d-26f4-93b05d6f3a95")
+		(property "Reference" "R101" (at 52.7600 102.8700 90) (effects (font (size 1.00 1.00)) (justify top)))
+		(property "Value" "33R" (at 56.9000 101.7500 90) (effects (font (size 1.00 1.00)) (justify bottom)))
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 54.6100 104.1400 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 54.6100 104.1400 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Description" "" (at 54.6100 104.1400 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "LCSC" "C25105" (at 54.6100 104.1400 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(pin "1" (uuid "a08b615d-29de-7a41-9078-215e0800e6c8"))
+		(pin "2" (uuid "69bebff2-f2ba-78da-40c1-e16c20f3103d"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "R101") (unit 1)))))
+	(global_label "XO_R" (shape output) (at 63.5000 124.4600 270) (fields_autoplaced yes) (effects (font (size 1.00 1.00)) (justify right)) (uuid "39fdad30-3d57-8270-6c41-c4fb7f72bd52")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 63.5000 124.4600 270) (effects (font (size 1.27 1.27)) (hide yes))))
+	(symbol (lib_id "DroneSAR-C:PWR_GND") (at 30.4800 119.3800 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "38d7734c-87df-cb0a-5a2e-30401a7402ad")
+		(property "Reference" "#PWR" (at 30.4800 119.3800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 30.4800 123.1900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "" (at 30.4800 119.3800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 30.4800 119.3800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 30.4800 119.3800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "29318810-f807-754e-8d55-6389fc056966"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "DroneSAR-C:R") (at 72.3900 104.1400 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "bfa542ba-6a91-5aab-dd7d-b8bee0a97036")
+		(property "Reference" "R102" (at 70.1000 102.8700 90) (effects (font (size 1.00 1.00)) (justify top)))
+		(property "Value" "150R" (at 74.6900 101.7500 90) (effects (font (size 1.00 1.00)) (justify bottom)))
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 72.3900 104.1400 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 72.3900 104.1400 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Description" "" (at 72.3900 104.1400 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "LCSC" "C140202" (at 72.3900 104.1400 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(pin "1" (uuid "0aa01989-a3f8-6f05-af3d-6d2d002a14cd"))
+		(pin "2" (uuid "bb48e13c-e5e5-6e1e-caa0-716e3b2d1ee6"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "R102") (unit 1)))))
+	(symbol (lib_id "DroneSAR-C:R") (at 81.2800 110.4900 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "6a4d9def-02b7-0f65-bb45-b96d6cbd0214")
+		(property "Reference" "R103" (at 83.1800 110.1400 0) (effects (font (size 1.00 1.00)) (justify left bottom)))
+		(property "Value" "300R" (at 83.1800 110.8400 0) (effects (font (size 1.00 1.00)) (justify left top)))
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 81.2800 110.4900 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 81.2800 110.4900 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Description" "" (at 81.2800 110.4900 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "LCSC" "C25102" (at 81.2800 110.4900 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(pin "1" (uuid "a614f3cc-8b72-b421-355c-b2037b74ca5b"))
+		(pin "2" (uuid "a70337b3-421c-f062-0434-8e3f31f2adc2"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "R103") (unit 1)))))
+	(symbol (lib_id "DroneSAR-C:PWR_GND") (at 81.2800 114.3000 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "f9995b75-2854-2ded-227b-3d8c7608e782")
+		(property "Reference" "#PWR" (at 81.2800 114.3000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 81.2800 118.1100 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "" (at 81.2800 114.3000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 81.2800 114.3000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 81.2800 114.3000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "5fb85d52-122c-fa5a-0c48-fdd63675b20d"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "#PWR") (unit 1)))))
+	(global_label "REF_D" (shape passive) (at 82.5500 102.8700 0) (fields_autoplaced yes) (effects (font (size 0.80 0.80)) (justify left)) (uuid "95c12913-37bb-b7af-78aa-59c51d69cd63")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 82.5500 102.8700 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(symbol (lib_id "DroneSAR-C:C") (at 97.7900 104.1400 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "f07c92db-ae88-172a-7794-72893ba1e304")
+		(property "Reference" "C102" (at 95.5400 101.7400 90) (effects (font (size 1.00 1.00)) (justify top)))
+		(property "Value" "100n" (at 100.0900 100.6200 90) (effects (font (size 1.00 1.00)) (justify bottom)))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 97.7900 104.1400 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 97.7900 104.1400 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Description" "" (at 97.7900 104.1400 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "LCSC" "C1525" (at 97.7900 104.1400 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(pin "1" (uuid "6794bb45-63a6-b2ee-5b4a-33a24fba23c0"))
+		(pin "2" (uuid "1fc157db-047d-0cea-4c01-7e65db026c80"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "C102") (unit 1)))))
+	(symbol (lib_id "DroneSAR-C:LMX2491") (at 142.2400 130.8100 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "df409295-8897-d0eb-65a6-c163f9021ec1")
+		(property "Reference" "U1" (at 121.9200 100.3300 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
+		(property "Value" "LMX2491" (at 121.9200 161.2900 0) (effects (font (size 1.27 1.27)) (justify left top)))
+		(property "Footprint" "Package_DFN_QFN:Texas_RTW_WQFN-24-1EP_4x4mm_P0.5mm_EP2.7x2.7mm" (at 142.2400 130.8100 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 142.2400 130.8100 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Description" "" (at 142.2400 130.8100 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "LCSC" "C2651213" (at 142.2400 130.8100 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(pin "9" (uuid "ff8c2b72-4bed-6a53-7a94-b301e44eda3e"))
+		(pin "10" (uuid "0b871235-59e6-48f8-fde3-99c7f858f241"))
+		(pin "13" (uuid "2efaef40-0ef9-d778-8881-99c3bd176ee5"))
+		(pin "14" (uuid "38dbb2bc-2a6a-ccbf-5510-4caeae32a026"))
+		(pin "15" (uuid "b080000d-80f3-5de6-f457-eb15223f2c7b"))
+		(pin "16" (uuid "f0c67922-8a5c-7f13-cf58-27b065cfdd2b"))
+		(pin "20" (uuid "17019c5d-3b9d-0bc8-1979-d44d1699179c"))
+		(pin "12" (uuid "6018c569-9272-072e-9196-e7fa9928a4a7"))
+		(pin "21" (uuid "72b2affe-f88e-05c8-8d2b-a926551f859a"))
+		(pin "17" (uuid "1ecdb5ee-12c7-f650-89d8-f5f1b03bf622"))
+		(pin "24" (uuid "abfa3863-6317-3941-b88c-c6e0c1283332"))
+		(pin "4" (uuid "eaba096b-ba19-cb21-7fca-a91b0a3a6861"))
+		(pin "5" (uuid "292c56b7-2be8-be9d-6fb4-8cef191e3cbf"))
+		(pin "23" (uuid "20195a9d-e4d3-c29a-89d6-2701c28e8471"))
+		(pin "22" (uuid "92eef4dd-177d-9bd6-fbdb-a2dc400d477d"))
+		(pin "6" (uuid "447fff8d-d6ef-a984-8c01-fbf914693b9b"))
+		(pin "7" (uuid "ddd54909-3d7e-c28b-0145-5e011b9b655c"))
+		(pin "8" (uuid "9a58cfc3-93ab-e9b9-9a00-d6c27e131072"))
+		(pin "18" (uuid "e6c850de-9efb-b207-744a-8bacee300f71"))
+		(pin "19" (uuid "61a327f1-f16a-7c6d-b0c3-edf94cdbe17d"))
+		(pin "1" (uuid "1566ef06-c32a-729b-d69d-532cd832b3d8"))
+		(pin "2" (uuid "28bc7109-86e7-9565-81bf-d05a557e0b48"))
+		(pin "3" (uuid "a7cf01e0-0e95-85a8-a50f-f8d78f4e3acb"))
+		(pin "11" (uuid "d5c5e61e-18c4-5864-a66a-b83d4c6e2ffa"))
+		(pin "25" (uuid "34f50b0c-8b45-2365-1f41-c3fb1a3f1386"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "U1") (unit 1)))))
+	(global_label "OSCIN" (shape passive) (at 106.6800 102.8700 0) (fields_autoplaced yes) (effects (font (size 0.80 0.80)) (justify left)) (uuid "f93a25a9-e6f4-0ac1-5986-913f699120a1")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 106.6800 102.8700 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(symbol (lib_id "DroneSAR-C:C") (at 105.4100 111.7600 270) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "48728e08-6e38-d7c7-7cde-f547d8421be4")
+		(property "Reference" "C103" (at 103.1600 109.3600 90) (effects (font (size 1.00 1.00)) (justify bottom)))
+		(property "Value" "100n" (at 107.7100 108.2400 90) (effects (font (size 1.00 1.00)) (justify top)))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 105.4100 111.7600 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 105.4100 111.7600 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Description" "" (at 105.4100 111.7600 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "LCSC" "C1525" (at 105.4100 111.7600 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(pin "1" (uuid "2d89118d-7e59-54fb-9710-7ae375d95023"))
+		(pin "2" (uuid "d268e6a3-521b-2ab3-6f50-b315f7b8aa0d"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "C103") (unit 1)))))
+	(global_label "OSCIN_N" (shape passive) (at 110.4900 113.0300 0) (fields_autoplaced yes) (effects (font (size 0.80 0.80)) (justify left)) (uuid "aeb1042d-da51-77d7-42c6-88bdaa783659")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 110.4900 113.0300 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(symbol (lib_id "DroneSAR-C:R") (at 99.0600 118.1100 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "1032fe1e-fcee-09eb-d5eb-0b8b287fae9a")
+		(property "Reference" "R104" (at 100.9600 117.7600 0) (effects (font (size 1.00 1.00)) (justify left bottom)))
+		(property "Value" "100R" (at 100.9600 118.4600 0) (effects (font (size 1.00 1.00)) (justify left top)))
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 99.0600 118.1100 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 99.0600 118.1100 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Description" "" (at 99.0600 118.1100 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "LCSC" "C25076" (at 99.0600 118.1100 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(pin "1" (uuid "adfec8d1-50b1-9b26-16e6-6723ade8a8f7"))
+		(pin "2" (uuid "4e878c4a-bf88-178e-0d38-198ff27a231b"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "R104") (unit 1)))))
+	(symbol (lib_id "DroneSAR-C:PWR_GND") (at 99.0600 121.9200 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "9f6d0318-a78a-1548-d148-2512d3c1375b")
+		(property "Reference" "#PWR" (at 99.0600 121.9200 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 99.0600 125.7300 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "" (at 99.0600 121.9200 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 99.0600 121.9200 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 99.0600 121.9200 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "f739a131-0b40-69f7-406b-80b2eeaf7c03"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "#PWR") (unit 1)))))
+	(global_label "REF_N" (shape passive) (at 99.0600 110.4900 180) (fields_autoplaced yes) (effects (font (size 0.80 0.80)) (justify right)) (uuid "97cd1a75-4779-7f7e-802f-4310cd74cf33")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 99.0600 110.4900 180) (effects (font (size 1.27 1.27)) (hide yes))))
+	(symbol (lib_id "DroneSAR-C:R") (at 102.8700 129.5400 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "aaf692ef-4617-08ef-f921-b6aa242bd293")
+		(property "Reference" "R112" (at 101.1100 128.2700 90) (effects (font (size 1.00 1.00)) (justify top)))
+		(property "Value" "10k" (at 105.1700 127.1500 90) (effects (font (size 1.00 1.00)) (justify bottom)))
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 102.8700 129.5400 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 102.8700 129.5400 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Description" "" (at 102.8700 129.5400 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "LCSC" "C25744" (at 102.8700 129.5400 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(pin "1" (uuid "8c554305-21d1-8353-02d0-4715aa5bf02e"))
+		(pin "2" (uuid "1c0df26e-90d5-d5fc-16d6-eb2bbeb88413"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "R112") (unit 1)))))
+	(symbol (lib_id "DroneSAR-C:PWR_3V3_PLL") (at 99.0600 129.5400 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "38010540-7d99-1c09-0381-d82f287949b6")
+		(property "Reference" "#PWR" (at 99.0600 129.5400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "3V3_PLL" (at 95.2500 129.5400 90) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "" (at 99.0600 129.5400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 99.0600 129.5400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 99.0600 129.5400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "efc33a56-7859-3d0c-20d6-41f233a2add6"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "#PWR") (unit 1)))))
+	(global_label "PLL_CE" (shape passive) (at 107.9500 128.2700 0) (fields_autoplaced yes) (effects (font (size 0.80 0.80)) (justify left)) (uuid "5d41603d-e836-7231-a6c9-1a2506d36f0a")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 107.9500 128.2700 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(symbol (lib_id "DroneSAR-C:PWR_3V3_PLL") (at 142.2400 81.2800 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "a8c28d92-4ecc-d400-2d04-a1d3aecadebf")
+		(property "Reference" "#PWR" (at 142.2400 81.2800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "3V3_PLL" (at 142.2400 77.4700 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 142.2400 81.2800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 142.2400 81.2800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 142.2400 81.2800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "c8cab5ba-0ac4-c882-6009-1756b400930d"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "DroneSAR-C:C") (at 161.2900 90.1700 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "735a2a44-2b5b-800c-edff-9a02e72de2b9")
+		(property "Reference" "C111" (at 164.0900 89.8200 0) (effects (font (size 1.00 1.00)) (justify left bottom)))
+		(property "Value" "100n" (at 164.0900 90.5200 0) (effects (font (size 1.00 1.00)) (justify left top)))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 161.2900 90.1700 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 161.2900 90.1700 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Description" "" (at 161.2900 90.1700 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "LCSC" "C1525" (at 161.2900 90.1700 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(pin "1" (uuid "271e4d29-af4e-43e8-5230-2b68a637a951"))
+		(pin "2" (uuid "cfb8d80d-233a-8ebc-5ff4-9f41a49c66d5"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "C111") (unit 1)))))
+	(symbol (lib_id "DroneSAR-C:PWR_GND") (at 161.2900 93.9800 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "e41b4881-03eb-45d2-6a38-50026caae867")
+		(property "Reference" "#PWR" (at 161.2900 93.9800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 161.2900 97.7900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "" (at 161.2900 93.9800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 161.2900 93.9800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 161.2900 93.9800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "3edd391e-73cc-7966-5c84-d7bbb5c29a26"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "DroneSAR-C:C") (at 170.1800 90.1700 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "3d5602fb-15cc-0c0f-bad3-269e9a79b1be")
+		(property "Reference" "C112" (at 172.9800 89.8200 0) (effects (font (size 1.00 1.00)) (justify left bottom)))
+		(property "Value" "100n" (at 172.9800 90.5200 0) (effects (font (size 1.00 1.00)) (justify left top)))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 170.1800 90.1700 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 170.1800 90.1700 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Description" "" (at 170.1800 90.1700 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "LCSC" "C1525" (at 170.1800 90.1700 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(pin "1" (uuid "3b0a089f-15f5-f0a4-fb49-00e0baff049e"))
+		(pin "2" (uuid "0ffed97c-2071-e838-b10a-701f02565099"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "C112") (unit 1)))))
+	(symbol (lib_id "DroneSAR-C:PWR_GND") (at 170.1800 93.9800 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "e9905cc1-bedd-e786-fa1d-55456eabdbaf")
+		(property "Reference" "#PWR" (at 170.1800 93.9800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 170.1800 97.7900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "" (at 170.1800 93.9800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 170.1800 93.9800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 170.1800 93.9800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "29344bd0-8599-292d-c771-5e6bd61043b1"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "DroneSAR-C:C") (at 179.0700 90.1700 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "11733fda-f018-b745-3f20-b8ba3c76cd02")
+		(property "Reference" "C113" (at 181.8700 89.8200 0) (effects (font (size 1.00 1.00)) (justify left bottom)))
+		(property "Value" "100n" (at 181.8700 90.5200 0) (effects (font (size 1.00 1.00)) (justify left top)))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 179.0700 90.1700 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 179.0700 90.1700 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Description" "" (at 179.0700 90.1700 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "LCSC" "C1525" (at 179.0700 90.1700 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(pin "1" (uuid "dbe22f41-b0db-e9e3-023c-3617a16b240d"))
+		(pin "2" (uuid "fda3dcb3-fea5-a44d-b018-565b1224cd47"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "C113") (unit 1)))))
+	(symbol (lib_id "DroneSAR-C:PWR_GND") (at 179.0700 93.9800 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "1c778bb1-bba2-9cfe-1f79-e16582b0d8e8")
+		(property "Reference" "#PWR" (at 179.0700 93.9800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 179.0700 97.7900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "" (at 179.0700 93.9800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 179.0700 93.9800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 179.0700 93.9800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "73baf657-f2f4-dfcc-c3d5-7fdfc0f8cc16"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "DroneSAR-C:C") (at 187.9600 90.1700 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "29533917-db34-ae57-083f-e95efb9819f0")
+		(property "Reference" "C114" (at 190.7600 89.8200 0) (effects (font (size 1.00 1.00)) (justify left bottom)))
+		(property "Value" "100n" (at 190.7600 90.5200 0) (effects (font (size 1.00 1.00)) (justify left top)))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 187.9600 90.1700 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 187.9600 90.1700 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Description" "" (at 187.9600 90.1700 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "LCSC" "C1525" (at 187.9600 90.1700 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(pin "1" (uuid "2e717370-07e0-aa5f-2549-1836f4d1735c"))
+		(pin "2" (uuid "205872de-6fd4-54ef-07df-a09ec33cd943"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "C114") (unit 1)))))
+	(symbol (lib_id "DroneSAR-C:PWR_GND") (at 187.9600 93.9800 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "608a0e39-cd89-355f-19df-01ea1d55f34a")
+		(property "Reference" "#PWR" (at 187.9600 93.9800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 187.9600 97.7900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "" (at 187.9600 93.9800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 187.9600 93.9800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 187.9600 93.9800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "29e70e8f-6353-4f00-2b64-884ea44994b3"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "DroneSAR-C:C") (at 196.8500 90.1700 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "55c5d398-89e9-c645-053d-e488ed101a17")
+		(property "Reference" "C115" (at 199.6500 89.8200 0) (effects (font (size 1.00 1.00)) (justify left bottom)))
+		(property "Value" "100n" (at 199.6500 90.5200 0) (effects (font (size 1.00 1.00)) (justify left top)))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 196.8500 90.1700 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 196.8500 90.1700 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Description" "" (at 196.8500 90.1700 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "LCSC" "C1525" (at 196.8500 90.1700 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(pin "1" (uuid "e3402f6c-d695-4dcc-63be-6653bf8780da"))
+		(pin "2" (uuid "824a4b23-079a-9c44-be73-d6c79c16c74c"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "C115") (unit 1)))))
+	(symbol (lib_id "DroneSAR-C:PWR_GND") (at 196.8500 93.9800 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "4bc866cf-0334-3efb-9779-0e95f7d709f2")
+		(property "Reference" "#PWR" (at 196.8500 93.9800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 196.8500 97.7900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "" (at 196.8500 93.9800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 196.8500 93.9800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 196.8500 93.9800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "3f39003e-f30a-cf2d-e0e5-d2cfd205b927"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "DroneSAR-C:C") (at 205.7400 90.1700 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "f4cdffdd-2bde-6053-dbfa-e94d7570e096")
+		(property "Reference" "C116" (at 208.5400 89.8200 0) (effects (font (size 1.00 1.00)) (justify left bottom)))
+		(property "Value" "10u 16V" (at 208.5400 90.5200 0) (effects (font (size 1.00 1.00)) (justify left top)))
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 205.7400 90.1700 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 205.7400 90.1700 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Description" "" (at 205.7400 90.1700 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "LCSC" "C95841" (at 205.7400 90.1700 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(pin "1" (uuid "c89e45b9-fd8a-93ed-267c-faa8523b6239"))
+		(pin "2" (uuid "621eadf0-b66e-cffe-ac08-e3f30fef5c65"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "C116") (unit 1)))))
+	(symbol (lib_id "DroneSAR-C:PWR_GND") (at 205.7400 93.9800 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "65d81900-d2b3-2c28-4c6b-ccc198917316")
+		(property "Reference" "#PWR" (at 205.7400 93.9800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 205.7400 97.7900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "" (at 205.7400 93.9800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 205.7400 93.9800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 205.7400 93.9800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "ed4d4dc4-c494-8f2f-c427-954343f59093"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "DroneSAR-C:PWR_5V_CP") (at 132.0800 81.2800 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "1fa13f0d-0d65-886d-bef0-7bc9f208a2ac")
+		(property "Reference" "#PWR" (at 132.0800 81.2800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "5V_CP" (at 132.0800 77.4700 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 132.0800 81.2800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 132.0800 81.2800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 132.0800 81.2800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "2928c113-05c6-2530-49e0-9b50ef4ee847"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "DroneSAR-C:C") (at 121.9200 90.1700 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "b66e408f-7bf2-e86a-da00-887b9a321b41")
+		(property "Reference" "C118" (at 119.1200 89.8200 0) (effects (font (size 1.00 1.00)) (justify right bottom)))
+		(property "Value" "100n" (at 119.1200 90.5200 0) (effects (font (size 1.00 1.00)) (justify right top)))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 121.9200 90.1700 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 121.9200 90.1700 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Description" "" (at 121.9200 90.1700 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "LCSC" "C1525" (at 121.9200 90.1700 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(pin "1" (uuid "f2d60152-75a6-4df2-fbf7-6f351676c7e6"))
+		(pin "2" (uuid "3d683696-506c-c3ab-fc61-0928ae895064"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "C118") (unit 1)))))
+	(symbol (lib_id "DroneSAR-C:PWR_GND") (at 121.9200 93.9800 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "3fab6dab-bb5f-d566-d61b-e475cc9386ef")
+		(property "Reference" "#PWR" (at 121.9200 93.9800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 121.9200 97.7900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "" (at 121.9200 93.9800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 121.9200 93.9800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 121.9200 93.9800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "81be6138-0a8d-7220-4bbe-a265519a5195"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "DroneSAR-C:C") (at 111.7600 90.1700 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "f2672420-9876-d5ea-fb74-eda17ddf6f79")
+		(property "Reference" "C117" (at 108.9600 89.8200 0) (effects (font (size 1.00 1.00)) (justify right bottom)))
+		(property "Value" "1u" (at 108.9600 90.5200 0) (effects (font (size 1.00 1.00)) (justify right top)))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 111.7600 90.1700 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 111.7600 90.1700 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Description" "" (at 111.7600 90.1700 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "LCSC" "C52923" (at 111.7600 90.1700 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(pin "1" (uuid "48b5f769-7ebf-e0fd-6e34-53911044398e"))
+		(pin "2" (uuid "1365a08a-736e-953d-3d1f-d8591cd2196a"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "C117") (unit 1)))))
+	(symbol (lib_id "DroneSAR-C:PWR_GND") (at 111.7600 93.9800 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "eff79aab-b6ac-c884-18ec-a4b4d5dabe22")
+		(property "Reference" "#PWR" (at 111.7600 93.9800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 111.7600 97.7900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "" (at 111.7600 93.9800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 111.7600 93.9800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 111.7600 93.9800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "62e6198b-f9ee-e28f-de94-b62a2ef28268"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "DroneSAR-C:R") (at 97.7900 83.8200 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "2c65bbec-1eee-6659-a13f-8f0d7e9518e6")
+		(property "Reference" "R111" (at 95.9400 82.5500 90) (effects (font (size 1.00 1.00)) (justify top)))
+		(property "Value" "10R" (at 100.0800 81.4300 90) (effects (font (size 1.00 1.00)) (justify bottom)))
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 97.7900 83.8200 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 97.7900 83.8200 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Description" "" (at 97.7900 83.8200 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "LCSC" "C25077" (at 97.7900 83.8200 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(pin "1" (uuid "ff5dff5c-eda5-2c62-20e7-b05cef7a6553"))
+		(pin "2" (uuid "f177505f-470c-53af-b57a-b77ddfef4081"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "R111") (unit 1)))))
+	(symbol (lib_id "DroneSAR-C:PWR_5V_RX") (at 93.9800 83.8200 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "543dc2c1-386c-f0d8-055a-668f0ae36956")
+		(property "Reference" "#PWR" (at 93.9800 83.8200 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "5V_RX" (at 90.1700 83.8200 90) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "" (at 93.9800 83.8200 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 93.9800 83.8200 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 93.9800 83.8200 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "2026abf6-9562-c4c7-c3f4-afd35a0b9fea"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "DroneSAR-C:PWR_GND") (at 137.1600 170.1800 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "c561af42-f030-a7f6-3727-fb284e280663")
+		(property "Reference" "#PWR" (at 137.1600 170.1800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 137.1600 173.9900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "" (at 137.1600 170.1800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 137.1600 170.1800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 137.1600 170.1800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "6ea0a609-f240-a454-6c09-e98b8742c981"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "#PWR") (unit 1)))))
+	(global_label "CP" (shape passive) (at 168.9100 102.8700 0) (fields_autoplaced yes) (effects (font (size 0.80 0.80)) (justify left)) (uuid "2db8917f-7305-12bf-0426-c41a574ac29b")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 168.9100 102.8700 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(symbol (lib_id "DroneSAR-C:C") (at 175.2600 110.4900 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "eddf0fd7-d173-e11d-6dd1-a1bb059dbe8a")
+		(property "Reference" "C301" (at 178.0600 110.1400 0) (effects (font (size 1.00 1.00)) (justify left bottom)))
+		(property "Value" "100p" (at 178.0600 110.8400 0) (effects (font (size 1.00 1.00)) (justify left top)))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 175.2600 110.4900 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 175.2600 110.4900 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Description" "" (at 175.2600 110.4900 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "LCSC" "C1546" (at 175.2600 110.4900 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(pin "1" (uuid "c8797e80-c938-e6b9-96b5-f33e2432ca4b"))
+		(pin "2" (uuid "7fe368bd-b5ed-4161-6648-5a6df67b8022"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "C301") (unit 1)))))
+	(symbol (lib_id "DroneSAR-C:PWR_GND") (at 175.2600 114.3000 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "2e6a3a71-db62-b4d1-5e56-6167b6209c28")
+		(property "Reference" "#PWR" (at 175.2600 114.3000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 175.2600 118.1100 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "" (at 175.2600 114.3000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 175.2600 114.3000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 175.2600 114.3000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "33524463-7fe6-2ff4-928b-7ba412d08cd4"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "DroneSAR-C:R") (at 204.4700 104.1400 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "fa3d1724-5a83-386b-22bc-f79cb38e306e")
+		(property "Reference" "R301" (at 202.1700 102.8700 90) (effects (font (size 1.00 1.00)) (justify top)))
+		(property "Value" "49R9" (at 206.7700 101.7500 90) (effects (font (size 1.00 1.00)) (justify bottom)))
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 204.4700 104.1400 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 204.4700 104.1400 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Description" "" (at 204.4700 104.1400 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "LCSC" "C25120" (at 204.4700 104.1400 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(pin "1" (uuid "5659075f-01fe-bd12-7768-72656c9f90b1"))
+		(pin "2" (uuid "da74f16f-7425-8e28-eea4-e38183f1609d"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "R301") (unit 1)))))
+	(symbol (lib_id "DroneSAR-C:OPA1611") (at 248.9200 106.6800 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "0dc49a23-da80-060d-1bf9-3a783a5f5a4d")
+		(property "Reference" "U3" (at 243.6700 97.7900 0) (effects (font (size 1.27 1.27)) (justify right bottom)))
+		(property "Value" "OPA1611" (at 240.0300 115.5700 0) (effects (font (size 1.27 1.27)) (justify right top)))
+		(property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm" (at 248.9200 106.6800 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 248.9200 106.6800 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Description" "" (at 248.9200 106.6800 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "LCSC" "C86723" (at 248.9200 106.6800 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(pin "2" (uuid "0f478b26-4f93-d695-2965-f735a89272fc"))
+		(pin "3" (uuid "a27f5fa0-0f37-4a91-5f12-c8e95a089ad0"))
+		(pin "6" (uuid "f20025d2-4e58-57da-fb1e-8fed988ddb0f"))
+		(pin "7" (uuid "74a29044-75df-cc8d-f9b8-1be07a46b5bd"))
+		(pin "4" (uuid "d3703ec1-8476-bec2-4b13-42ac20cc5307"))
+		(pin "1" (uuid "e85bb369-21a9-b218-ce7d-045d8350efc3"))
+		(pin "5" (uuid "42294a61-eecb-139a-3553-0db1d141feda"))
+		(pin "8" (uuid "7cec6fc5-446f-b503-6a44-94568019f6b2"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "U3") (unit 1)))))
+	(global_label "LF_IN" (shape passive) (at 215.9000 105.4100 0) (fields_autoplaced yes) (effects (font (size 0.80 0.80)) (justify left)) (uuid "52902d0a-eebf-a487-9d46-7cf4c463bffc")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 215.9000 105.4100 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(symbol (lib_id "DroneSAR-C:R") (at 222.2500 71.1200 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "afd71e54-3a73-129d-be27-3cbd2538045c")
+		(property "Reference" "R302" (at 222.2500 66.7200 90) (effects (font (size 1.00 1.00)) (justify top)))
+		(property "Value" "620R" (at 222.2500 67.2200 90) (effects (font (size 1.00 1.00)) (justify bottom)))
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 222.2500 71.1200 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 222.2500 71.1200 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Description" "" (at 222.2500 71.1200 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "LCSC" "C2909374" (at 222.2500 71.1200 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(pin "1" (uuid "dc728c65-ca8d-f80a-d56a-3b9c95f9e99d"))
+		(pin "2" (uuid "5c27c3a7-1d4d-d00f-39b6-15eb5bfb018f"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "R302") (unit 1)))))
+	(symbol (lib_id "DroneSAR-C:C") (at 237.4900 71.1200 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "3ae8156a-4134-9025-c44b-7ada022500d0")
+		(property "Reference" "C302" (at 237.4900 66.7200 90) (effects (font (size 1.00 1.00)) (justify top)))
+		(property "Value" "4n7 C0G" (at 237.4900 67.2200 90) (effects (font (size 1.00 1.00)) (justify bottom)))
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 237.4900 71.1200 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 237.4900 71.1200 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Description" "" (at 237.4900 71.1200 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "LCSC" "C85980" (at 237.4900 71.1200 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(pin "1" (uuid "781527a9-59ad-24a7-36f7-89d30520b899"))
+		(pin "2" (uuid "6c3fdd19-d811-b1ab-94e8-fffeb40c6c30"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "C302") (unit 1)))))
+	(global_label "LF_Z" (shape passive) (at 227.3300 69.8500 0) (fields_autoplaced yes) (effects (font (size 0.80 0.80)) (justify left)) (uuid "a6ab7142-065a-bef3-db97-8eac581fc041")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 227.3300 69.8500 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(symbol (lib_id "DroneSAR-C:C") (at 232.4100 58.4200 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "276138de-8906-60a6-70f4-8b4896beafa0")
+		(property "Reference" "C303" (at 232.4100 54.0200 90) (effects (font (size 1.00 1.00)) (justify top)))
+		(property "Value" "82p" (at 232.4100 54.5200 90) (effects (font (size 1.00 1.00)) (justify bottom)))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 232.4100 58.4200 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 232.4100 58.4200 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Description" "" (at 232.4100 58.4200 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "LCSC" "C45501" (at 232.4100 58.4200 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(pin "1" (uuid "9be9fe2a-71d5-fa27-cd0a-51da68f381c4"))
+		(pin "2" (uuid "5dea7095-5c3e-50a3-d60b-878d63efe6be"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "C303") (unit 1)))))
+	(symbol (lib_id "DroneSAR-C:PWR_9V0") (at 246.3800 83.8200 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "34914fa2-fd7b-a79a-ff5b-a7a66e569c17")
+		(property "Reference" "#PWR" (at 246.3800 83.8200 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "9V0" (at 246.3800 80.0100 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 246.3800 83.8200 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 246.3800 83.8200 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 246.3800 83.8200 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "fc4c5681-a922-f265-96ca-7f4dc47b5956"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "DroneSAR-C:C") (at 256.5400 92.7100 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "205707cd-620c-bb2b-ab42-bb5afec451d6")
+		(property "Reference" "C306" (at 259.3400 92.3600 0) (effects (font (size 1.00 1.00)) (justify left bottom)))
+		(property "Value" "100n" (at 259.3400 93.0600 0) (effects (font (size 1.00 1.00)) (justify left top)))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 256.5400 92.7100 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 256.5400 92.7100 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Description" "" (at 256.5400 92.7100 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "LCSC" "C1525" (at 256.5400 92.7100 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(pin "1" (uuid "c18417ec-f415-b990-6d76-0d07ec0282c2"))
+		(pin "2" (uuid "3381a758-000d-2d9b-3cc0-ef795532f86e"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "C306") (unit 1)))))
+	(symbol (lib_id "DroneSAR-C:PWR_GND") (at 256.5400 96.5200 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "236818d1-dfcb-e15c-8d43-2816471dcb73")
+		(property "Reference" "#PWR" (at 256.5400 96.5200 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 256.5400 100.3300 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "" (at 256.5400 96.5200 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 256.5400 96.5200 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 256.5400 96.5200 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "6e2ec9ee-731d-7379-4a5b-d56b1c14eade"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "DroneSAR-C:C") (at 231.1400 128.2700 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "2e6a511f-46a0-fd29-5641-1381f5ae4d9d")
+		(property "Reference" "C305" (at 233.9400 127.9200 0) (effects (font (size 1.00 1.00)) (justify left bottom)))
+		(property "Value" "1u" (at 233.9400 128.6200 0) (effects (font (size 1.00 1.00)) (justify left top)))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 231.1400 128.2700 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 231.1400 128.2700 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Description" "" (at 231.1400 128.2700 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "LCSC" "C52923" (at 231.1400 128.2700 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(pin "1" (uuid "52e043da-d2f3-82dc-9d84-5e1e7baf1b69"))
+		(pin "2" (uuid "7d1a2b37-7ee6-c8a1-9137-e53004161fc2"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "C305") (unit 1)))))
+	(symbol (lib_id "DroneSAR-C:PWR_GND") (at 231.1400 132.0800 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "2aab6747-8ffc-ae8a-3b30-f7c71f0a7023")
+		(property "Reference" "#PWR" (at 231.1400 132.0800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 231.1400 135.8900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "" (at 231.1400 132.0800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 231.1400 132.0800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 231.1400 132.0800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "113d28c1-5d7e-4149-4063-dda796e6a9da"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "DroneSAR-C:R") (at 215.9000 128.2700 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "efeadc0d-e3cd-8eb4-b956-4df7309a2b03")
+		(property "Reference" "R305" (at 217.8000 127.9200 0) (effects (font (size 1.00 1.00)) (justify left bottom)))
+		(property "Value" "10k" (at 217.8000 128.6200 0) (effects (font (size 1.00 1.00)) (justify left top)))
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 215.9000 128.2700 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 215.9000 128.2700 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Description" "" (at 215.9000 128.2700 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "LCSC" "C25744" (at 215.9000 128.2700 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(pin "1" (uuid "79047aa7-9072-ae00-2b86-dfe6b297a6dc"))
+		(pin "2" (uuid "f6c742af-0f15-a960-5aa6-3beb560b6833"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "R305") (unit 1)))))
+	(symbol (lib_id "DroneSAR-C:PWR_GND") (at 215.9000 132.0800 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "e05abc0c-b64e-71e0-6e16-89643e27d7b2")
+		(property "Reference" "#PWR" (at 215.9000 132.0800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 215.9000 135.8900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "" (at 215.9000 132.0800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 215.9000 132.0800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 215.9000 132.0800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "7662deab-3f4d-cca6-f2a8-01277a13110c"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "#PWR") (unit 1)))))
+	(global_label "LF_REF" (shape passive) (at 218.4400 120.6500 0) (fields_autoplaced yes) (effects (font (size 0.80 0.80)) (justify left)) (uuid "848373d2-f7a3-9f0c-415c-8ef16eb723b2")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 218.4400 120.6500 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(symbol (lib_id "DroneSAR-C:R") (at 209.5500 121.9200 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "560149d1-4da1-4ebe-7d4c-ea33e33ba078")
+		(property "Reference" "R304" (at 207.7900 120.6500 90) (effects (font (size 1.00 1.00)) (justify top)))
+		(property "Value" "10k" (at 211.8500 119.5300 90) (effects (font (size 1.00 1.00)) (justify bottom)))
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 209.5500 121.9200 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 209.5500 121.9200 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Description" "" (at 209.5500 121.9200 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "LCSC" "C25744" (at 209.5500 121.9200 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(pin "1" (uuid "ab50a57a-7644-f75f-b661-cf03a6db6d88"))
+		(pin "2" (uuid "f852a897-d672-0839-4548-4f23388f733a"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "R304") (unit 1)))))
+	(symbol (lib_id "DroneSAR-C:PWR_5V_CP") (at 205.7400 121.9200 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "fed937c1-db11-3b10-364b-d57bae69e400")
+		(property "Reference" "#PWR" (at 205.7400 121.9200 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "5V_CP" (at 201.9300 121.9200 90) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "" (at 205.7400 121.9200 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 205.7400 121.9200 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 205.7400 121.9200 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "1764b8db-4593-1dd0-5167-861ec6013526"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "DroneSAR-C:PWR_GND") (at 246.3800 116.8400 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "0430cdde-8d4a-71f9-0c3e-1a108dfc83d4")
+		(property "Reference" "#PWR" (at 246.3800 116.8400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 246.3800 120.6500 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "" (at 246.3800 116.8400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 246.3800 116.8400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 246.3800 116.8400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "e498c2f4-7aed-a733-c988-651e11ca9179"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "DroneSAR-C:R") (at 283.2100 106.6800 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "0f7ea6b4-1956-05a6-bd29-0df15f7c85ce")
+		(property "Reference" "R303" (at 283.2100 102.2800 90) (effects (font (size 1.00 1.00)) (justify top)))
+		(property "Value" "100R" (at 283.2100 102.7800 90) (effects (font (size 1.00 1.00)) (justify bottom)))
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 283.2100 106.6800 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 283.2100 106.6800 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Description" "" (at 283.2100 106.6800 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "LCSC" "C25076" (at 283.2100 106.6800 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(pin "1" (uuid "47c65ee9-4959-55cc-1a70-93411b2878b5"))
+		(pin "2" (uuid "730830ff-8643-09ae-bdc2-0c42d76da856"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "R303") (unit 1)))))
+	(global_label "LF_OUT" (shape passive) (at 269.2400 105.4100 0) (fields_autoplaced yes) (effects (font (size 0.80 0.80)) (justify left)) (uuid "b24954f7-a191-9f33-376f-da04c53a944e")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 269.2400 105.4100 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(symbol (lib_id "DroneSAR-C:C") (at 294.6400 113.0300 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "635fd699-c52c-1928-5603-4a40f06303bd")
+		(property "Reference" "C304" (at 297.4400 112.6800 0) (effects (font (size 1.00 1.00)) (justify left bottom)))
+		(property "Value" "330p" (at 297.4400 113.3800 0) (effects (font (size 1.00 1.00)) (justify left top)))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 294.6400 113.0300 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 294.6400 113.0300 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Description" "" (at 294.6400 113.0300 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "LCSC" "C76965" (at 294.6400 113.0300 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(pin "1" (uuid "c18f6062-e502-c83f-2687-119d7e5889d7"))
+		(pin "2" (uuid "6848ff08-06bf-d4b6-2fec-343123e0f0f6"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "C304") (unit 1)))))
+	(symbol (lib_id "DroneSAR-C:PWR_GND") (at 294.6400 116.8400 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "7c3d677b-80b9-a88e-8673-843caef29f91")
+		(property "Reference" "#PWR" (at 294.6400 116.8400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 294.6400 120.6500 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "" (at 294.6400 116.8400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 294.6400 116.8400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 294.6400 116.8400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "4e3ed290-2647-ae5c-abf4-dbafe7e1ce89"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "DroneSAR-C:HMC431LP4E") (at 325.1200 107.9500 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "6b317f5c-6ce8-3bb2-21da-3064a03b67f9")
+		(property "Reference" "U2" (at 317.3300 100.3300 0) (effects (font (size 1.27 1.27)) (justify right bottom)))
+		(property "Value" "HMC431LP4E" (at 313.6900 115.5700 0) (effects (font (size 1.27 1.27)) (justify right top)))
+		(property "Footprint" "Package_DFN_QFN:QFN-24-1EP_4x4mm_P0.5mm_EP2.6x2.6mm" (at 325.1200 107.9500 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 325.1200 107.9500 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Description" "" (at 325.1200 107.9500 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "LCSC" "C661863" (at 325.1200 107.9500 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(pin "22" (uuid "7fae122c-c5c9-e2ab-febb-f61833e8d4af"))
+		(pin "16" (uuid "4319e4b4-3cd3-917a-ee5c-e9c0f7c57611"))
+		(pin "20" (uuid "a1a7433a-0082-6f5f-f939-5396d46a0921"))
+		(pin "1" (uuid "646e0a06-05e7-af51-7693-82e07fb01d45"))
+		(pin "2" (uuid "a5dc03db-26db-6e22-13a0-0427c8a17ab8"))
+		(pin "3" (uuid "eb4ec365-5321-abca-bbd8-02767026cf03"))
+		(pin "4" (uuid "26426e1d-112e-832d-2ee5-a3e98e45452b"))
+		(pin "5" (uuid "730002c3-f0fd-81ec-e019-30e8494fe290"))
+		(pin "6" (uuid "7d50c292-9a57-854e-9b68-d8b0ff8fa0d8"))
+		(pin "7" (uuid "fb180fab-5e19-df41-34d0-e347afbe201d"))
+		(pin "8" (uuid "12ef136b-500e-ed51-08e7-997589c65f4f"))
+		(pin "9" (uuid "f372d776-4eeb-9807-eb2d-a6273f42b846"))
+		(pin "10" (uuid "7b828c0f-d6e3-2f23-d718-c08d2e592ccf"))
+		(pin "11" (uuid "85cd7025-3423-5ce0-37cb-277deb5e8ad8"))
+		(pin "12" (uuid "a09c9ec1-d3a2-07e2-6f5f-f478b6122d36"))
+		(pin "13" (uuid "28aeab60-25e1-ef50-fc53-d7d9754c6990"))
+		(pin "14" (uuid "8c162500-4b99-d10b-27f8-e459e67454f2"))
+		(pin "17" (uuid "82bcffd3-3ac4-c8ed-ba00-1caf6961b84b"))
+		(pin "18" (uuid "60cc043e-1526-2bf0-41f5-194c649baab3"))
+		(pin "19" (uuid "8d67903d-7ea4-1867-4cbe-4c072ccd4de2"))
+		(pin "21" (uuid "1034bd16-89b9-d8c8-d86b-c78fe9c31a25"))
+		(pin "23" (uuid "0f075dda-6b12-4335-2893-6f378663db71"))
+		(pin "24" (uuid "1e858940-e88b-2b80-e3e3-e2c7962e58ae"))
+		(pin "15" (uuid "9292d0c6-996d-ccfa-7d4e-75ebcaaa547f"))
+		(pin "25" (uuid "a2a66d4e-361f-6079-356f-3f816c5debd1"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "U2") (unit 1)))))
+	(global_label "VTUNE" (shape passive) (at 297.1800 105.4100 0) (fields_autoplaced yes) (effects (font (size 0.80 0.80)) (justify left)) (uuid "1a3f217f-a0bf-b3d9-6170-45062d947fb9")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 297.1800 105.4100 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(symbol (lib_id "DroneSAR-C:PWR_3V0_VCO") (at 325.1200 81.2800 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "7d3d6bba-ac10-d4e1-f1b9-51a08e8b97f1")
+		(property "Reference" "#PWR" (at 325.1200 81.2800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "3V0_VCO" (at 325.1200 77.4700 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 325.1200 81.2800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 325.1200 81.2800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 325.1200 81.2800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "a99919d4-4d47-3c64-a675-9b4993312233"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "DroneSAR-C:C") (at 335.2800 90.1700 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "2e08d74d-f956-49cc-f7c3-2d4529b6bc90")
+		(property "Reference" "C201" (at 338.0800 89.8200 0) (effects (font (size 1.00 1.00)) (justify left bottom)))
+		(property "Value" "10n" (at 338.0800 90.5200 0) (effects (font (size 1.00 1.00)) (justify left top)))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 335.2800 90.1700 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 335.2800 90.1700 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Description" "" (at 335.2800 90.1700 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "LCSC" "C15195" (at 335.2800 90.1700 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(pin "1" (uuid "4d644691-4335-e8eb-df99-abda98477041"))
+		(pin "2" (uuid "7ebc1b4a-da0a-76b2-0d9e-0567ba2cee41"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "C201") (unit 1)))))
+	(symbol (lib_id "DroneSAR-C:PWR_GND") (at 335.2800 93.9800 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "d4264135-344d-1261-8097-c7054bb8242b")
+		(property "Reference" "#PWR" (at 335.2800 93.9800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 335.2800 97.7900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "" (at 335.2800 93.9800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 335.2800 93.9800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 335.2800 93.9800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "7de0a74a-a958-596f-6e51-1d70126b5c99"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "DroneSAR-C:C") (at 345.4400 90.1700 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "e983fec7-afdd-2ef0-38dc-0b52feb71e11")
+		(property "Reference" "C202" (at 348.2400 89.8200 0) (effects (font (size 1.00 1.00)) (justify left bottom)))
+		(property "Value" "4u7" (at 348.2400 90.5200 0) (effects (font (size 1.00 1.00)) (justify left top)))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 345.4400 90.1700 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 345.4400 90.1700 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Description" "" (at 345.4400 90.1700 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "LCSC" "C23733" (at 345.4400 90.1700 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(pin "1" (uuid "858c49e4-f92b-c771-0930-e975a085423c"))
+		(pin "2" (uuid "865f0af4-0597-0f60-fb3b-f51392638fcb"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "C202") (unit 1)))))
+	(symbol (lib_id "DroneSAR-C:PWR_GND") (at 345.4400 93.9800 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "390dec15-2718-f829-6242-1dd1c77264fb")
+		(property "Reference" "#PWR" (at 345.4400 93.9800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 345.4400 97.7900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "" (at 345.4400 93.9800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 345.4400 93.9800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 345.4400 93.9800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "bec441d7-5953-8096-fe5a-ac023bc54af6"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "DroneSAR-C:PWR_GND") (at 320.0400 124.4600 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "7d081c46-48c5-ed7b-bbe0-64d3eff74faf")
+		(property "Reference" "#PWR" (at 320.0400 124.4600 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 320.0400 128.2700 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "" (at 320.0400 124.4600 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 320.0400 124.4600 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 320.0400 124.4600 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "d7bc15c7-ce5c-4adf-de35-fcb498999932"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "#PWR") (unit 1)))))
+	(global_label "VCO" (shape passive) (at 342.9000 106.6800 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "77958a19-c4c8-10bf-0367-62ec66941628")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 342.9000 106.6800 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(symbol (lib_id "DroneSAR-C:C") (at 179.0700 137.1600 270) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "62d35f4a-261c-7a26-0a8f-3830018ded11")
+		(property "Reference" "C501" (at 176.8200 134.7600 90) (effects (font (size 1.00 1.00)) (justify bottom)))
+		(property "Value" "100p" (at 181.3700 133.6400 90) (effects (font (size 1.00 1.00)) (justify top)))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 179.0700 137.1600 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 179.0700 137.1600 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Description" "" (at 179.0700 137.1600 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "LCSC" "C1546" (at 179.0700 137.1600 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(pin "1" (uuid "e9a8117a-dc7c-5e58-578c-f9a73461332b"))
+		(pin "2" (uuid "3073ae17-2607-9071-53f9-9ecc576e60dd"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "C501") (unit 1)))))
+	(global_label "FIN" (shape passive) (at 168.9100 135.8900 0) (fields_autoplaced yes) (effects (font (size 0.80 0.80)) (justify left)) (uuid "c554da48-cc74-246c-1739-4a72f38c0cd8")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 168.9100 135.8900 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "FIN_T" (shape passive) (at 184.1500 138.4300 0) (fields_autoplaced yes) (effects (font (size 0.80 0.80)) (justify left)) (uuid "130de60d-9a01-22f8-944d-f8d09eca60ae")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 184.1500 138.4300 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(symbol (lib_id "DroneSAR-C:R") (at 190.5000 143.5100 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "b442613a-6590-ac2c-a8ea-8f94b3799431")
+		(property "Reference" "R502" (at 192.4000 143.1600 0) (effects (font (size 1.00 1.00)) (justify left bottom)))
+		(property "Value" "49R9" (at 192.4000 143.8600 0) (effects (font (size 1.00 1.00)) (justify left top)))
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 190.5000 143.5100 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 190.5000 143.5100 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Description" "" (at 190.5000 143.5100 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "LCSC" "C25120" (at 190.5000 143.5100 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(pin "1" (uuid "e90b817b-dea9-88c4-bad7-fdba720517f0"))
+		(pin "2" (uuid "8e9096a6-7b2c-e7e7-df03-b35c4c26fc52"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "R502") (unit 1)))))
+	(symbol (lib_id "DroneSAR-C:PWR_GND") (at 190.5000 147.3200 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "e3adcf68-b20a-b901-3e76-c209d886f8b2")
+		(property "Reference" "#PWR" (at 190.5000 147.3200 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 190.5000 151.1300 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "" (at 190.5000 147.3200 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 190.5000 147.3200 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 190.5000 147.3200 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "0ca51bb6-2aab-58d4-5331-6effbea6f1f6"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "DroneSAR-C:R") (at 201.9300 137.1600 270) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "e132ab98-1201-75d8-b712-ced1ddc25ada")
+		(property "Reference" "R501" (at 199.6300 135.8900 90) (effects (font (size 1.00 1.00)) (justify bottom)))
+		(property "Value" "270R" (at 204.2200 134.7700 90) (effects (font (size 1.00 1.00)) (justify top)))
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 201.9300 137.1600 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 201.9300 137.1600 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Description" "" (at 201.9300 137.1600 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "LCSC" "C2909342" (at 201.9300 137.1600 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(pin "1" (uuid "d025d73e-8ea3-3a25-ec30-03901c8adb71"))
+		(pin "2" (uuid "8e3d7737-8f19-b47e-1cba-0ce18b808c6e"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "R501") (unit 1)))))
+	(global_label "SYN" (shape input) (at 210.8200 137.1600 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "c94d7878-f479-137e-b688-4965510d6cac")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 210.8200 137.1600 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(symbol (lib_id "DroneSAR-C:C") (at 176.5300 152.4000 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "2eca6e4e-d930-af74-e35e-6fc541d17e28")
+		(property "Reference" "C502" (at 174.2800 150.0000 90) (effects (font (size 1.00 1.00)) (justify top)))
+		(property "Value" "100p" (at 178.8300 148.8800 90) (effects (font (size 1.00 1.00)) (justify bottom)))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 176.5300 152.4000 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 176.5300 152.4000 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Description" "" (at 176.5300 152.4000 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "LCSC" "C1546" (at 176.5300 152.4000 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(pin "1" (uuid "012fb41e-74ce-fa0f-d8d0-0da7a0037777"))
+		(pin "2" (uuid "23042471-b3c9-5031-cc58-f768103dd07c"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "C502") (unit 1)))))
+	(symbol (lib_id "DroneSAR-C:PWR_GND") (at 180.3400 152.4000 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "78a6da82-a782-784a-946c-ced17c4edf35")
+		(property "Reference" "#PWR" (at 180.3400 152.4000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 185.4200 152.4000 90) (effects (font (size 1.27 1.27)) (justify right) (hide yes)))
+		(property "Footprint" "" (at 180.3400 152.4000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 180.3400 152.4000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 180.3400 152.4000 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "702ea6d0-030e-022c-0d46-fbbc30b9c678"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "#PWR") (unit 1)))))
+	(global_label "FIN_N" (shape passive) (at 168.9100 153.6700 0) (fields_autoplaced yes) (effects (font (size 0.80 0.80)) (justify left)) (uuid "79e23c32-3ae5-5e19-f375-ee4edf1d2355")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 168.9100 153.6700 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "RAMP_FLAG_R" (shape output) (at 114.3000 147.3200 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "02db8ddb-7042-788c-1cf1-85d5b4ae2075")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 114.3000 147.3200 180) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "SCK_R" (shape input) (at 114.3000 134.6200 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "c5e2c998-da80-d516-785d-52c8f44bd1ac")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 114.3000 134.6200 180) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "MOSI_R" (shape input) (at 114.3000 137.1600 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "25e9eafa-2cee-373c-9761-a5990486c60c")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 114.3000 137.1600 180) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "PLL_LE_R" (shape input) (at 114.3000 139.7000 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "a44bfecc-2bec-8e98-77c1-9a1b5d0fce05")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 114.3000 139.7000 180) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "MISO_R" (shape output) (at 114.3000 152.4000 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "7713bc64-7d30-7cac-8327-bf2dd4c61d8c")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 114.3000 152.4000 180) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "RAMP_TRIG_R" (shape input) (at 114.3000 144.7800 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "f24024c7-f86b-eead-f622-d5c13c25beab")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 114.3000 144.7800 180) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "LOCK_R" (shape output) (at 114.3000 149.8600 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "2acaa280-ccab-8812-1da0-5b7109ceca61")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 114.3000 149.8600 180) (effects (font (size 1.27 1.27)) (hide yes))))
+	(no_connect (at 167.6400 157.4800) (uuid "731e1093-00fc-1020-f563-9462b216d372"))
+	(global_label "XO_R" (shape input) (at 60.9600 228.6000 180) (fields_autoplaced yes) (effects (font (size 1.00 1.00)) (justify right)) (uuid "b52d1466-3751-11a3-e645-c25b074b5c82")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 60.9600 228.6000 180) (effects (font (size 1.27 1.27)) (hide yes))))
+	(symbol (lib_id "DroneSAR-C:SN65LVDS1") (at 83.8200 231.1400 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "cc8a68bc-99c2-b0a3-952c-0ea03f692db1")
+		(property "Reference" "U6" (at 78.5600 224.7900 0) (effects (font (size 1.27 1.27)) (justify right bottom)))
+		(property "Value" "SN65LVDS1" (at 74.9300 237.4900 0) (effects (font (size 1.27 1.27)) (justify right top)))
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5" (at 83.8200 231.1400 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 83.8200 231.1400 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Description" "" (at 83.8200 231.1400 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "LCSC" "C465731" (at 83.8200 231.1400 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(pin "5" (uuid "b5a37b2f-8a91-d1be-b9a4-bd9e9095a4ea"))
+		(pin "4" (uuid "5954707a-16b9-24c7-ed4c-c5c98e49bf98"))
+		(pin "3" (uuid "7f4370fc-4f16-be07-f6ae-ef1530d55c39"))
+		(pin "1" (uuid "b0e5dba1-1272-7263-ce0e-d224a837a98b"))
+		(pin "2" (uuid "29b48b32-c8d9-5993-131d-3bf92f15ba51"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "U6") (unit 1)))))
+	(symbol (lib_id "DroneSAR-C:PWR_3V3_D") (at 83.8200 205.7400 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "88bfee82-a5e2-ef09-1f2d-98a91c3e0a16")
+		(property "Reference" "#PWR" (at 83.8200 205.7400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "3V3_D" (at 83.8200 201.9300 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 83.8200 205.7400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 83.8200 205.7400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 83.8200 205.7400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "340aa224-528a-b426-3125-ebcf68eacab1"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "DroneSAR-C:C") (at 93.9800 214.6300 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "6b29f014-136f-4ba6-36b9-1a682f734825")
+		(property "Reference" "C601" (at 96.7800 214.2800 0) (effects (font (size 1.00 1.00)) (justify left bottom)))
+		(property "Value" "100n" (at 96.7800 214.9800 0) (effects (font (size 1.00 1.00)) (justify left top)))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 93.9800 214.6300 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 93.9800 214.6300 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Description" "" (at 93.9800 214.6300 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "LCSC" "C1525" (at 93.9800 214.6300 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(pin "1" (uuid "84e52f06-ec4e-dc41-5f3a-9d34ce1e1003"))
+		(pin "2" (uuid "837d81cc-76f1-1ba4-9c78-ada10c2dccdd"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "C601") (unit 1)))))
+	(symbol (lib_id "DroneSAR-C:PWR_GND") (at 93.9800 218.4400 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "68d1653e-a405-3696-efef-bc13ec7ebdff")
+		(property "Reference" "#PWR" (at 93.9800 218.4400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 93.9800 222.2500 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "" (at 93.9800 218.4400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 93.9800 218.4400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 93.9800 218.4400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "d9bb3fe4-5741-d1cb-1687-c03d76ac342b"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "DroneSAR-C:PWR_GND") (at 83.8200 243.8400 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "ad1edb3d-1acf-a1fc-6f32-b2fac024ed6d")
+		(property "Reference" "#PWR" (at 83.8200 243.8400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 83.8200 247.6500 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "" (at 83.8200 243.8400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 83.8200 243.8400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 83.8200 243.8400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "ab19f10d-c94f-ee4a-5052-bdf6e4d015a7"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "#PWR") (unit 1)))))
+	(global_label "CLKN" (shape output) (at 99.0600 233.6800 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "0319e3c3-b8b8-4809-2d4b-da4a780017ce")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 99.0600 233.6800 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "CLKP" (shape output) (at 99.0600 228.6000 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "b85cbdd4-cf0d-c93b-46ed-465d5838bb55")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 99.0600 228.6000 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(text "50 MHz to the digitizer, 100 ohm pair" (exclude_from_sim no) (at 119.3800 232.4100 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "2d2a27f0-d1e6-7209-67aa-b13671de272d"))
+	(global_label "XO_R" (shape input) (at 177.8000 228.6000 180) (fields_autoplaced yes) (effects (font (size 1.00 1.00)) (justify right)) (uuid "2f8a4d50-c489-6337-6537-7bc295cd9911")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 177.8000 228.6000 180) (effects (font (size 1.27 1.27)) (hide yes))))
+	(symbol (lib_id "DroneSAR-C:SN74LVC1G17-Q1") (at 200.6600 231.1400 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "45b282ea-146b-663d-f53f-326dde345f44")
+		(property "Reference" "U7" (at 195.4100 224.7900 0) (effects (font (size 1.27 1.27)) (justify right bottom)))
+		(property "Value" "SN74LVC1G17-Q1" (at 191.7700 237.4900 0) (effects (font (size 1.27 1.27)) (justify right top)))
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-353_SC-70-5" (at 200.6600 231.1400 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 200.6600 231.1400 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Description" "" (at 200.6600 231.1400 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "LCSC" "C205900" (at 200.6600 231.1400 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(pin "2" (uuid "f5173bf2-1259-1e82-4fbc-fbf2eed52d03"))
+		(pin "4" (uuid "afe2330f-45fa-a340-ecab-a3f3e12c01ed"))
+		(pin "5" (uuid "fe0b8438-9ada-451e-8ca0-82e07d4c3e50"))
+		(pin "3" (uuid "281ca6b5-0eb3-c302-9cc2-7e2be7573ff5"))
+		(pin "1" (uuid "fe8df557-43e9-1d11-89d7-d7612d04c0e3"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "U7") (unit 1)))))
+	(symbol (lib_id "DroneSAR-C:PWR_3V3_D") (at 200.6600 205.7400 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "dc6a0afa-189b-66f5-9628-3e40a79040d3")
+		(property "Reference" "#PWR" (at 200.6600 205.7400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "3V3_D" (at 200.6600 201.9300 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 200.6600 205.7400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 200.6600 205.7400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 200.6600 205.7400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "cbcf3c59-6bb2-215e-8cdb-d6b732f455c4"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "DroneSAR-C:C") (at 210.8200 214.6300 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "19257530-540f-31c2-64f2-640f5f7fbf76")
+		(property "Reference" "C701" (at 213.6200 214.2800 0) (effects (font (size 1.00 1.00)) (justify left bottom)))
+		(property "Value" "100n" (at 213.6200 214.9800 0) (effects (font (size 1.00 1.00)) (justify left top)))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 210.8200 214.6300 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 210.8200 214.6300 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Description" "" (at 210.8200 214.6300 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "LCSC" "C1525" (at 210.8200 214.6300 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(pin "1" (uuid "e5a2a9c8-e4e3-0504-94cb-7b8038a01cfc"))
+		(pin "2" (uuid "fe53842f-0d32-f032-d7c0-ae30fc153374"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "C701") (unit 1)))))
+	(symbol (lib_id "DroneSAR-C:PWR_GND") (at 210.8200 218.4400 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "1d7bbd65-d8df-b0ea-f210-9a295e0b2e41")
+		(property "Reference" "#PWR" (at 210.8200 218.4400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 210.8200 222.2500 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "" (at 210.8200 218.4400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 210.8200 218.4400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 210.8200 218.4400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "2a709da7-fb5d-ec38-2abc-bee64cf4cd32"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "DroneSAR-C:R") (at 227.3300 228.6000 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "4fd14f31-4825-2a58-2e18-12681b22c942")
+		(property "Reference" "R701" (at 225.4800 227.3300 90) (effects (font (size 1.00 1.00)) (justify top)))
+		(property "Value" "39R" (at 229.6300 226.2100 90) (effects (font (size 1.00 1.00)) (justify bottom)))
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 227.3300 228.6000 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 227.3300 228.6000 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Description" "" (at 227.3300 228.6000 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "LCSC" "C2909354" (at 227.3300 228.6000 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(pin "1" (uuid "8c6cb313-e8eb-d30a-45dd-7ef36e676eb5"))
+		(pin "2" (uuid "1eb6efdd-754e-185a-64b7-f60667e95cf3"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "R701") (unit 1)))))
+	(global_label "CLK_Y" (shape passive) (at 214.6300 227.3300 0) (fields_autoplaced yes) (effects (font (size 0.80 0.80)) (justify left)) (uuid "809ebe6b-ad10-c18b-4efd-8b7ddb76ec03")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 214.6300 227.3300 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "CLK_J" (shape passive) (at 233.6800 227.3300 0) (fields_autoplaced yes) (effects (font (size 0.80 0.80)) (justify left)) (uuid "ec27b97e-942b-c2c7-e070-cfbda33e156d")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 233.6800 227.3300 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(symbol (lib_id "DroneSAR-C:Conn_Coaxial") (at 248.9200 228.6000 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "6a159e08-0fed-5162-ec00-92fade4c80bf")
+		(property "Reference" "J6" (at 245.9200 224.2000 0) (effects (font (size 1.00 1.00)) (justify left bottom)))
+		(property "Value" "MMCX" (at 245.9200 224.6000 0) (effects (font (size 1.00 1.00)) (justify left top)))
+		(property "Footprint" "DroneSAR-C:MMCX_Vertical_THT_4Legs" (at 248.9200 228.6000 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 248.9200 228.6000 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "Description" "" (at 248.9200 228.6000 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "LCSC" "C5137198" (at 248.9200 228.6000 0) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(pin "1" (uuid "b5bcb2c3-62b3-5f54-2328-fe7baec909a2"))
+		(pin "2" (uuid "41fbd8c5-414f-f69c-d900-d1052937f0b8"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "J6") (unit 1)))))
+	(symbol (lib_id "DroneSAR-C:PWR_GND") (at 248.9200 233.6800 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "96b71302-33fb-d74e-3ebc-5b16e110d1e8")
+		(property "Reference" "#PWR" (at 248.9200 233.6800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 248.9200 237.4900 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "" (at 248.9200 233.6800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 248.9200 233.6800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 248.9200 233.6800 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "f71b8308-c334-7c62-56ae-468e71153f5f"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "#PWR") (unit 1)))))
+	(text "CLK" (exclude_from_sim no) (at 251.4600 228.6000 0) (effects (font (size 2.00 2.00) (bold yes)) (justify left)) (uuid "fc132170-d3c6-9859-25ff-182e29664416"))
+	(text "50 MHz, 3.3 V behind 50 ohm" (exclude_from_sim no) (at 251.4600 232.4100 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "2e36dadd-01dc-48b5-1300-c2d58da907e0"))
+	(symbol (lib_id "DroneSAR-C:PWR_GND") (at 200.6600 243.8400 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "173c77ed-6017-d8f5-ebf6-7f8f264d303c")
+		(property "Reference" "#PWR" (at 200.6600 243.8400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 200.6600 247.6500 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "" (at 200.6600 243.8400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 200.6600 243.8400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "" (at 200.6600 243.8400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "6fe4f45e-b60b-d612-e1e0-3ee74358d7f0"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "#PWR") (unit 1)))))
+	(symbol (lib_id "DroneSAR-C:PWR_FLAG") (at 132.0800 81.2800 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no)
+		(uuid "ff9ad134-8376-cf58-5d30-f62b9c35aff8")
+		(property "Reference" "#FLG004" (at 131.0600 77.4700 0) (effects (font (size 1.27 1.27)) (justify left bottom) (hide yes)))
+		(property "Value" "PWR_FLAG" (at 131.0600 82.5500 0) (effects (font (size 1.27 1.27)) (justify left top) (hide yes)))
+		(property "Footprint" "" (at 132.0800 81.2800 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Datasheet" "~" (at 132.0800 81.2800 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(property "Description" "" (at 132.0800 81.2800 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))
+		(pin "1" (uuid "4f98ec62-d4f6-61ca-8458-9d2dd0820d09"))
+		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/6a65bbe6-d08b-f5fb-de0f-078811468666" (reference "#FLG004") (unit 1)))))
+	(text_box "YXC 50 MHz oscillator, 3.3 V.\nIts drift only moves the scale\nof the range axis, by parts in\n100,000; what matters is that\nit is quiet." (exclude_from_sim no) (at 17.7800 124.4600 0) (size 34.2900 12.7000)
+		(margins 0.9525 0.9525 0.9525 0.9525) (stroke (width 0) (type default))
+		(fill (type color) (color 255 255 194 1)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "e973e68f-4ac4-9db8-fd16-acb317da1faf"))
+	(text_box "LMX2491, fractional-N synthesizer with a ramp generator of its\nown: it plays the sweep from its registers, started by RAMP_TRIG,\nand RAMP_FLAG marks the linear part.\n- The clock is doubled inside to 100 MHz at the phase detector.\n- LOCK is its lock detector on TRIG2; MISO reads its registers\n  back." (exclude_from_sim no) (at 121.9200 175.2600 0) (size 72.3900 13.9700)
+		(margins 0.9525 0.9525 0.9525 0.9525) (stroke (width 0) (type default))
+		(fill (type color) (color 255 255 194 1)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "d11d504e-a852-90dd-7712-03d8e148df5f"))
+	(text_box "The loop filter is an integrator around the op amp. The oscillator needs\nup to 5.5 V when hot, more than the charge pump can give, and this way the\npump works into a node that stays at half its own supply. The op amp\ninverts, so the pump's polarity bit is set to negative (CPPOL = 1). The\nloop is 250 to 330 kHz wide with 68 degrees of margin (sim/pll_sweep.py).\nC302 is C0G: X7R is a microphone." (exclude_from_sim no) (at 203.2000 30.4800 0) (size 85.0900 13.9700)
+		(margins 0.9525 0.9525 0.9525 0.9525) (stroke (width 0) (type default))
+		(fill (type color) (color 255 255 194 1)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "7af9da0d-4c16-dd73-4269-7a8b67459dea"))
+	(text_box "HMC431LP4E, oscillator, 5.5 to 6.1 GHz,\n+2 dBm.\n- 2.3 to 5.5 V tunes it over our sweep,\n  cold to hot.\n- Its not-connected pins are grounded,\n  all in one." (exclude_from_sim no) (at 322.5800 124.4600 0) (size 45.7200 13.9700)
+		(margins 0.9525 0.9525 0.9525 0.9525) (stroke (width 0) (type default))
+		(fill (type color) (color 255 255 194 1)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "920d4949-f24f-ec86-06be-095d09013436"))
+	(text_box "SN65LVDS1: the digitizer's converters and\nFPGA run from this copy, so that every\nsample has a fixed place in the sweep." (exclude_from_sim no) (at 76.2000 248.9200 0) (size 46.9900 8.8900)
+		(margins 0.9525 0.9525 0.9525 0.9525) (stroke (width 0) (type default))
+		(fill (type color) (color 255 255 194 1)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "53ab28f6-5b5b-db35-6526-8c9e1e2e3466"))
+	(text_box "A buffer for the bench: ECP5-2ADC-2DAC's\nclock input, or a counter." (exclude_from_sim no) (at 193.0400 248.9200 0) (size 49.5300 6.3500)
+		(margins 0.9525 0.9525 0.9525 0.9525) (stroke (width 0) (type default))
+		(fill (type color) (color 255 255 194 1)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "3611dd16-aad7-6cad-9cb3-ce15910cbd7e"))
+	(wire (pts (xy 27.9400 96.5200) (xy 27.9400 83.8200)) (stroke (width 0) (type default)) (uuid "7897af3b-1162-c262-263e-52c48ef5805c"))
+	(wire (pts (xy 33.0200 96.5200) (xy 33.0200 83.8200)) (stroke (width 0) (type default)) (uuid "25266293-a8f4-4b26-2956-0438dee1c610"))
+	(wire (pts (xy 27.9400 83.8200) (xy 33.0200 83.8200)) (stroke (width 0) (type default)) (uuid "1d84248a-feef-ffd4-9cd8-c77b01e51926"))
+	(wire (pts (xy 27.9400 83.8200) (xy 27.9400 81.2800)) (stroke (width 0) (type default)) (uuid "c797193e-ef5e-a0e7-7af8-e66da944e88e"))
+	(wire (pts (xy 33.0200 83.8200) (xy 43.1800 83.8200)) (stroke (width 0) (type default)) (uuid "41a2fa09-d3aa-9ad0-2f22-aed94cce88f8"))
+	(wire (pts (xy 43.1800 83.8200) (xy 43.1800 86.3600)) (stroke (width 0) (type default)) (uuid "c91f8b9a-c85b-db7e-ff37-1ba72bd55fe7"))
+	(wire (pts (xy 44.4500 104.1400) (xy 44.4500 102.8700)) (stroke (width 0) (type default)) (uuid "6b83f59e-9d3e-fb61-318d-67f205d5d792"))
+	(wire (pts (xy 43.1800 104.1400) (xy 44.4500 104.1400)) (stroke (width 0) (type default)) (uuid "0bd16c62-4ff2-ec15-0206-e7cc1d42c20b"))
+	(wire (pts (xy 44.4500 104.1400) (xy 50.8000 104.1400)) (stroke (width 0) (type default)) (uuid "d8c7e529-4fb4-6643-a433-4ce937daa301"))
+	(wire (pts (xy 58.4200 104.1400) (xy 63.5000 104.1400)) (stroke (width 0) (type default)) (uuid "099daac5-bf73-8dec-c9b1-8004992a6dec"))
+	(wire (pts (xy 63.5000 104.1400) (xy 63.5000 124.4600)) (stroke (width 0) (type default)) (uuid "57b570ce-9851-702c-41a4-e5ff6b5ae8e2"))
+	(wire (pts (xy 30.4800 116.8400) (xy 30.4800 119.3800)) (stroke (width 0) (type default)) (uuid "04516e60-5579-e96a-7999-fa6b18217bbd"))
+	(wire (pts (xy 63.5000 104.1400) (xy 68.5800 104.1400)) (stroke (width 0) (type default)) (uuid "255b18f4-263e-43df-ce95-c750d9b47cb7"))
+	(wire (pts (xy 76.2000 104.1400) (xy 81.2800 104.1400)) (stroke (width 0) (type default)) (uuid "82f15fa4-0beb-f1a1-aa9e-123e50412213"))
+	(wire (pts (xy 81.2800 104.1400) (xy 81.2800 106.6800)) (stroke (width 0) (type default)) (uuid "5a5bba05-f575-ff6d-2ce4-80a790a58233"))
+	(wire (pts (xy 82.5500 104.1400) (xy 82.5500 102.8700)) (stroke (width 0) (type default)) (uuid "ae69722c-d0bb-ef9f-e130-6f631dc5316e"))
+	(wire (pts (xy 81.2800 104.1400) (xy 82.5500 104.1400)) (stroke (width 0) (type default)) (uuid "72f5cd83-d2e2-8c52-4fd5-1e73ac5b7c62"))
+	(wire (pts (xy 82.5500 104.1400) (xy 93.9800 104.1400)) (stroke (width 0) (type default)) (uuid "78847c52-34f1-315e-687f-b767e24fb7f7"))
+	(wire (pts (xy 101.6000 104.1400) (xy 106.6800 104.1400)) (stroke (width 0) (type default)) (uuid "d0c00d45-a3d4-086d-5253-fe034e41c7ec"))
+	(wire (pts (xy 106.6800 104.1400) (xy 116.8400 104.1400)) (stroke (width 0) (type default)) (uuid "a5e88fb8-723a-bca8-6b4f-521695e0f0e3"))
+	(wire (pts (xy 106.6800 104.1400) (xy 106.6800 102.8700)) (stroke (width 0) (type default)) (uuid "9bbb3579-7323-b0d2-32b4-b110074f8536"))
+	(wire (pts (xy 116.8400 111.7600) (xy 110.4900 111.7600)) (stroke (width 0) (type default)) (uuid "ca4b495d-57f2-a38f-04fb-d1c3ddb25032"))
+	(wire (pts (xy 110.4900 111.7600) (xy 109.2200 111.7600)) (stroke (width 0) (type default)) (uuid "675b4d2b-7f1d-38e3-9e31-f36690daf3c5"))
+	(wire (pts (xy 110.4900 111.7600) (xy 110.4900 113.0300)) (stroke (width 0) (type default)) (uuid "fbc6b2d8-8aa6-b979-4ccf-76b41f976258"))
+	(wire (pts (xy 101.6000 111.7600) (xy 99.0600 111.7600)) (stroke (width 0) (type default)) (uuid "3737f61b-21ef-1eb7-7468-f4a3c1e42726"))
+	(wire (pts (xy 99.0600 111.7600) (xy 99.0600 114.3000)) (stroke (width 0) (type default)) (uuid "635b4e35-2868-1d72-50b6-85fd35d75d6a"))
+	(wire (pts (xy 99.0600 111.7600) (xy 99.0600 110.4900)) (stroke (width 0) (type default)) (uuid "e11de8c9-c0e6-b946-5962-30639d986dcc"))
+	(wire (pts (xy 116.8400 129.5400) (xy 107.9500 129.5400)) (stroke (width 0) (type default)) (uuid "bfa56c4e-1e63-b7aa-86ed-1b36b4ba371b"))
+	(wire (pts (xy 107.9500 129.5400) (xy 106.6800 129.5400)) (stroke (width 0) (type default)) (uuid "78f719ef-7ef9-902a-9a0d-4f2488aec29d"))
+	(wire (pts (xy 107.9500 129.5400) (xy 107.9500 128.2700)) (stroke (width 0) (type default)) (uuid "5446d8f2-daf4-b468-03bc-7cc791f863e2"))
+	(wire (pts (xy 142.2400 96.5200) (xy 142.2400 83.8200)) (stroke (width 0) (type default)) (uuid "4ca4749a-3fac-8618-0dfb-8f82f4a577b3"))
+	(wire (pts (xy 144.7800 96.5200) (xy 144.7800 83.8200)) (stroke (width 0) (type default)) (uuid "bc7f16ea-29ae-8363-c714-7ee1e3d28a0f"))
+	(wire (pts (xy 147.3200 96.5200) (xy 147.3200 83.8200)) (stroke (width 0) (type default)) (uuid "2c1d986b-1751-723a-95a6-1198689b82bf"))
+	(wire (pts (xy 149.8600 96.5200) (xy 149.8600 83.8200)) (stroke (width 0) (type default)) (uuid "0e3586fa-a047-341f-c390-8115687c148e"))
+	(wire (pts (xy 152.4000 96.5200) (xy 152.4000 83.8200)) (stroke (width 0) (type default)) (uuid "7cb356aa-551d-14ae-f879-4a5144ee7721"))
+	(wire (pts (xy 142.2400 83.8200) (xy 144.7800 83.8200)) (stroke (width 0) (type default)) (uuid "b11988a8-6185-466f-2a8d-60062755365c"))
+	(wire (pts (xy 144.7800 83.8200) (xy 147.3200 83.8200)) (stroke (width 0) (type default)) (uuid "261ed402-6aa9-43d2-8c45-e5910c907e86"))
+	(wire (pts (xy 147.3200 83.8200) (xy 149.8600 83.8200)) (stroke (width 0) (type default)) (uuid "107d6595-ff54-ef29-8b05-96b6be864076"))
+	(wire (pts (xy 149.8600 83.8200) (xy 152.4000 83.8200)) (stroke (width 0) (type default)) (uuid "adc10f36-0af7-13ac-ea1e-32d4a3ab4932"))
+	(wire (pts (xy 142.2400 83.8200) (xy 142.2400 81.2800)) (stroke (width 0) (type default)) (uuid "9af7d7a3-f8eb-5b7a-de86-24a4415cc1df"))
+	(wire (pts (xy 152.4000 83.8200) (xy 161.2900 83.8200)) (stroke (width 0) (type default)) (uuid "9acb831b-f938-64fd-e278-d2494531194f"))
+	(wire (pts (xy 161.2900 83.8200) (xy 161.2900 86.3600)) (stroke (width 0) (type default)) (uuid "e704e48f-790b-b665-bc23-c2a6d5921a5c"))
+	(wire (pts (xy 161.2900 83.8200) (xy 170.1800 83.8200)) (stroke (width 0) (type default)) (uuid "fe2f0e5d-9e61-04f6-7e3c-73fcb5ab9103"))
+	(wire (pts (xy 170.1800 83.8200) (xy 170.1800 86.3600)) (stroke (width 0) (type default)) (uuid "332340c9-c206-1454-286d-2dd809bead56"))
+	(wire (pts (xy 170.1800 83.8200) (xy 179.0700 83.8200)) (stroke (width 0) (type default)) (uuid "a55cfc80-17a8-9bba-ade2-2a37629eda96"))
+	(wire (pts (xy 179.0700 83.8200) (xy 179.0700 86.3600)) (stroke (width 0) (type default)) (uuid "85f70b78-ed62-a5bc-38cb-f992f415e617"))
+	(wire (pts (xy 179.0700 83.8200) (xy 187.9600 83.8200)) (stroke (width 0) (type default)) (uuid "dddfc88a-d55d-481a-f65c-f9180213904b"))
+	(wire (pts (xy 187.9600 83.8200) (xy 187.9600 86.3600)) (stroke (width 0) (type default)) (uuid "3e8532e1-bb3f-cee2-73b0-fcc209da6271"))
+	(wire (pts (xy 187.9600 83.8200) (xy 196.8500 83.8200)) (stroke (width 0) (type default)) (uuid "79a2d513-8fa1-7251-7a1f-90b7522434ae"))
+	(wire (pts (xy 196.8500 83.8200) (xy 196.8500 86.3600)) (stroke (width 0) (type default)) (uuid "aafc1a27-ea2b-cbb4-169a-148508c26dca"))
+	(wire (pts (xy 196.8500 83.8200) (xy 205.7400 83.8200)) (stroke (width 0) (type default)) (uuid "c352ca40-d7fe-5db1-fd32-bd9fcbb8991d"))
+	(wire (pts (xy 205.7400 83.8200) (xy 205.7400 86.3600)) (stroke (width 0) (type default)) (uuid "9197c305-fd3e-0b78-5316-da4000105e65"))
+	(wire (pts (xy 132.0800 96.5200) (xy 132.0800 83.8200)) (stroke (width 0) (type default)) (uuid "f81603f1-336f-e58c-c7d0-4b9547a5dc18"))
+	(wire (pts (xy 132.0800 83.8200) (xy 132.0800 81.2800)) (stroke (width 0) (type default)) (uuid "4ce1ddb9-14bf-0cee-a961-af52a1f22f8c"))
+	(wire (pts (xy 132.0800 83.8200) (xy 121.9200 83.8200)) (stroke (width 0) (type default)) (uuid "d5533497-3692-a92d-d786-0232bd94c5d6"))
+	(wire (pts (xy 121.9200 83.8200) (xy 121.9200 86.3600)) (stroke (width 0) (type default)) (uuid "7bf86971-5285-0007-b8d5-cb93f0348843"))
+	(wire (pts (xy 121.9200 83.8200) (xy 111.7600 83.8200)) (stroke (width 0) (type default)) (uuid "89825da6-8305-8c25-d690-545a82108a79"))
+	(wire (pts (xy 111.7600 83.8200) (xy 111.7600 86.3600)) (stroke (width 0) (type default)) (uuid "251925a1-c2ce-d58b-e372-b48821f8f713"))
+	(wire (pts (xy 111.7600 83.8200) (xy 101.6000 83.8200)) (stroke (width 0) (type default)) (uuid "28ca9c23-c6d1-011a-2bcc-b51487c81ee4"))
+	(wire (pts (xy 137.1600 165.1000) (xy 137.1600 167.6400)) (stroke (width 0) (type default)) (uuid "095488ac-4a29-761f-0c7a-14a386664453"))
+	(wire (pts (xy 139.7000 165.1000) (xy 139.7000 167.6400)) (stroke (width 0) (type default)) (uuid "ff899417-07d5-5ce2-7919-5ad3647ead4b"))
+	(wire (pts (xy 142.2400 165.1000) (xy 142.2400 167.6400)) (stroke (width 0) (type default)) (uuid "939583c6-f3a8-c4ca-a717-d19ea4e5fbfd"))
+	(wire (pts (xy 144.7800 165.1000) (xy 144.7800 167.6400)) (stroke (width 0) (type default)) (uuid "0e04b439-c438-41d5-6c2c-d9d6de0a26cb"))
+	(wire (pts (xy 147.3200 165.1000) (xy 147.3200 167.6400)) (stroke (width 0) (type default)) (uuid "910d1dec-cdb1-7d24-1d5b-00e89d2bfe0e"))
+	(wire (pts (xy 137.1600 167.6400) (xy 139.7000 167.6400)) (stroke (width 0) (type default)) (uuid "1523fb2c-ebd9-7379-57bd-3b3852cbf347"))
+	(wire (pts (xy 139.7000 167.6400) (xy 142.2400 167.6400)) (stroke (width 0) (type default)) (uuid "0f20a9ab-3dfe-e601-390c-91b97dc3c1c8"))
+	(wire (pts (xy 142.2400 167.6400) (xy 144.7800 167.6400)) (stroke (width 0) (type default)) (uuid "6f16eb73-1e33-8abb-f846-3ca32b16b333"))
+	(wire (pts (xy 144.7800 167.6400) (xy 147.3200 167.6400)) (stroke (width 0) (type default)) (uuid "b1314fa6-d15d-524d-f007-1b29599abf34"))
+	(wire (pts (xy 137.1600 167.6400) (xy 137.1600 170.1800)) (stroke (width 0) (type default)) (uuid "c3e9189e-78ed-c46e-ce4a-a7999a90308f"))
+	(wire (pts (xy 167.6400 104.1400) (xy 168.9100 104.1400)) (stroke (width 0) (type default)) (uuid "394bdbdf-6681-1a53-9aed-1292ed794408"))
+	(wire (pts (xy 168.9100 104.1400) (xy 175.2600 104.1400)) (stroke (width 0) (type default)) (uuid "65142ebc-4fca-c9cb-6156-9a4319551d2d"))
+	(wire (pts (xy 168.9100 104.1400) (xy 168.9100 102.8700)) (stroke (width 0) (type default)) (uuid "53de71bb-5c56-6c65-cd63-6c725cc87d1a"))
+	(wire (pts (xy 175.2600 104.1400) (xy 175.2600 106.6800)) (stroke (width 0) (type default)) (uuid "06c0cea3-65a5-e800-d4dc-6744fb678b1c"))
+	(wire (pts (xy 175.2600 104.1400) (xy 200.6600 104.1400)) (stroke (width 0) (type default)) (uuid "cafbe9f3-e814-4e6f-d47b-4f472c2a2c1e"))
+	(wire (pts (xy 208.2800 104.1400) (xy 213.3600 104.1400)) (stroke (width 0) (type default)) (uuid "25b82e23-ef13-227c-fc71-b2fa903ab434"))
+	(wire (pts (xy 213.3600 104.1400) (xy 215.9000 104.1400)) (stroke (width 0) (type default)) (uuid "fc8d152f-f1e5-b35f-e375-8c3655633617"))
+	(wire (pts (xy 215.9000 104.1400) (xy 236.2200 104.1400)) (stroke (width 0) (type default)) (uuid "9522b597-2fac-33a9-2c48-18d39464d5e7"))
+	(wire (pts (xy 215.9000 104.1400) (xy 215.9000 105.4100)) (stroke (width 0) (type default)) (uuid "ce2e15b9-6611-0287-25cc-569ec3029750"))
+	(wire (pts (xy 261.6200 106.6800) (xy 266.7000 106.6800)) (stroke (width 0) (type default)) (uuid "18f70e17-3604-8b05-71f5-ec7e221f0899"))
+	(wire (pts (xy 213.3600 104.1400) (xy 213.3600 71.1200)) (stroke (width 0) (type default)) (uuid "b26e8ff0-4310-f7ef-eacf-94d4c9986115"))
+	(wire (pts (xy 213.3600 71.1200) (xy 213.3600 58.4200)) (stroke (width 0) (type default)) (uuid "dd01a5fc-e573-3b19-3ed4-728091fffeb7"))
+	(wire (pts (xy 213.3600 71.1200) (xy 218.4400 71.1200)) (stroke (width 0) (type default)) (uuid "7dc461c5-5905-02f8-1672-5c20d46cc493"))
+	(wire (pts (xy 226.0600 71.1200) (xy 227.3300 71.1200)) (stroke (width 0) (type default)) (uuid "08a4507f-4f51-6d93-089d-ed6cfc8d770c"))
+	(wire (pts (xy 227.3300 71.1200) (xy 233.6800 71.1200)) (stroke (width 0) (type default)) (uuid "ada6ba35-cdb2-f76c-6cc6-a6fb3a1dcca1"))
+	(wire (pts (xy 227.3300 71.1200) (xy 227.3300 69.8500)) (stroke (width 0) (type default)) (uuid "02abf7a7-c267-11d5-7038-7934a182b8f5"))
+	(wire (pts (xy 241.3000 71.1200) (xy 266.7000 71.1200)) (stroke (width 0) (type default)) (uuid "84d064b2-d0a2-6301-84c2-c7369b0220ff"))
+	(wire (pts (xy 266.7000 71.1200) (xy 266.7000 106.6800)) (stroke (width 0) (type default)) (uuid "6b633999-ea1f-4eeb-4f40-37f78432e56a"))
+	(wire (pts (xy 213.3600 58.4200) (xy 228.6000 58.4200)) (stroke (width 0) (type default)) (uuid "7bce2cdd-0cb1-6780-5a66-8ccb17062a6e"))
+	(wire (pts (xy 236.2200 58.4200) (xy 266.7000 58.4200)) (stroke (width 0) (type default)) (uuid "bfd157b4-ab8f-04d2-384c-e2b94c022333"))
+	(wire (pts (xy 266.7000 58.4200) (xy 266.7000 71.1200)) (stroke (width 0) (type default)) (uuid "7fc62028-a1b5-7828-7e17-d0cd66f722dd"))
+	(wire (pts (xy 246.3800 96.5200) (xy 246.3800 86.3600)) (stroke (width 0) (type default)) (uuid "8b3862f8-e923-5ac1-09e7-fa45ec07d8c2"))
+	(wire (pts (xy 246.3800 86.3600) (xy 246.3800 83.8200)) (stroke (width 0) (type default)) (uuid "be713643-1130-50c2-aaf9-a1bcc96e4ae2"))
+	(wire (pts (xy 246.3800 86.3600) (xy 256.5400 86.3600)) (stroke (width 0) (type default)) (uuid "abc4a149-1734-ab7a-41f2-8b8d36fae1c9"))
+	(wire (pts (xy 256.5400 86.3600) (xy 256.5400 88.9000)) (stroke (width 0) (type default)) (uuid "5a5e3970-19d7-0b9f-108d-d78f336b305a"))
+	(wire (pts (xy 236.2200 109.2200) (xy 231.1400 109.2200)) (stroke (width 0) (type default)) (uuid "5d47ac10-efdc-7c5d-f75c-7eb1f85c67c2"))
+	(wire (pts (xy 231.1400 109.2200) (xy 231.1400 121.9200)) (stroke (width 0) (type default)) (uuid "b4542984-9558-e3fb-1d37-1af57531c011"))
+	(wire (pts (xy 231.1400 121.9200) (xy 231.1400 124.4600)) (stroke (width 0) (type default)) (uuid "6b9ca349-032e-6d28-dc5d-a5599c528b35"))
+	(wire (pts (xy 231.1400 121.9200) (xy 218.4400 121.9200)) (stroke (width 0) (type default)) (uuid "34c9435b-6538-00d3-4c29-af826b2c3cc1"))
+	(wire (pts (xy 218.4400 121.9200) (xy 215.9000 121.9200)) (stroke (width 0) (type default)) (uuid "52a188ea-c7ee-d7f1-29ec-9233d8b93490"))
+	(wire (pts (xy 215.9000 121.9200) (xy 215.9000 124.4600)) (stroke (width 0) (type default)) (uuid "49814501-5223-bc1a-b8cf-6b51fe33b10e"))
+	(wire (pts (xy 218.4400 121.9200) (xy 218.4400 120.6500)) (stroke (width 0) (type default)) (uuid "ad28a5d3-7ac0-debe-0725-ece21b3aeb66"))
+	(wire (pts (xy 215.9000 121.9200) (xy 213.3600 121.9200)) (stroke (width 0) (type default)) (uuid "816698e4-6c8a-02ea-2dec-f156fc8aaf84"))
+	(wire (pts (xy 266.7000 106.6800) (xy 269.2400 106.6800)) (stroke (width 0) (type default)) (uuid "e3801a64-bc98-eeb1-ba19-3fa6c523f591"))
+	(wire (pts (xy 269.2400 106.6800) (xy 279.4000 106.6800)) (stroke (width 0) (type default)) (uuid "edb536a0-13ed-5a75-e5c9-1432dfc1b426"))
+	(wire (pts (xy 269.2400 106.6800) (xy 269.2400 105.4100)) (stroke (width 0) (type default)) (uuid "b2b2ba73-a091-0730-2408-efbe1f1bc7c2"))
+	(wire (pts (xy 287.0200 106.6800) (xy 294.6400 106.6800)) (stroke (width 0) (type default)) (uuid "3c33a354-2665-9ff1-63f4-07d8c8bca14d"))
+	(wire (pts (xy 294.6400 106.6800) (xy 294.6400 109.2200)) (stroke (width 0) (type default)) (uuid "4ef4453d-fd9c-6083-5cd1-44c096c3bc80"))
+	(wire (pts (xy 294.6400 106.6800) (xy 297.1800 106.6800)) (stroke (width 0) (type default)) (uuid "c13ba629-23a3-3bed-f298-c5b2e737574e"))
+	(wire (pts (xy 297.1800 106.6800) (xy 309.8800 106.6800)) (stroke (width 0) (type default)) (uuid "077e3b1b-a5f7-5011-9138-57fb75c49ba3"))
+	(wire (pts (xy 297.1800 106.6800) (xy 297.1800 105.4100)) (stroke (width 0) (type default)) (uuid "43bb0299-3a57-386a-2a3b-630ab3d6d895"))
+	(wire (pts (xy 325.1200 96.5200) (xy 325.1200 83.8200)) (stroke (width 0) (type default)) (uuid "f33630cf-8081-3bac-68c6-f923891d59a3"))
+	(wire (pts (xy 325.1200 83.8200) (xy 325.1200 81.2800)) (stroke (width 0) (type default)) (uuid "ca33526d-85d3-f8aa-9c19-c449e1179af4"))
+	(wire (pts (xy 325.1200 83.8200) (xy 335.2800 83.8200)) (stroke (width 0) (type default)) (uuid "3f482568-a583-f8d0-0b52-8e6d19d2b04b"))
+	(wire (pts (xy 335.2800 83.8200) (xy 335.2800 86.3600)) (stroke (width 0) (type default)) (uuid "375e3811-91de-af03-4f14-3f19243192f8"))
+	(wire (pts (xy 335.2800 83.8200) (xy 345.4400 83.8200)) (stroke (width 0) (type default)) (uuid "812a4128-9142-6f8a-5f6e-e238d48f5ba3"))
+	(wire (pts (xy 345.4400 83.8200) (xy 345.4400 86.3600)) (stroke (width 0) (type default)) (uuid "5299613c-436d-5d32-ec40-f4a40a04c835"))
+	(wire (pts (xy 320.0400 119.3800) (xy 320.0400 121.9200)) (stroke (width 0) (type default)) (uuid "ffb3a16f-42ed-1700-bdd1-bc2c15873852"))
+	(wire (pts (xy 325.1200 119.3800) (xy 325.1200 121.9200)) (stroke (width 0) (type default)) (uuid "9f0f7429-254b-067b-f380-6d9102270a77"))
+	(wire (pts (xy 330.2000 119.3800) (xy 330.2000 121.9200)) (stroke (width 0) (type default)) (uuid "09add1dd-0dfe-2c93-56a7-6f419d960ed0"))
+	(wire (pts (xy 320.0400 121.9200) (xy 325.1200 121.9200)) (stroke (width 0) (type default)) (uuid "9a49c119-5ef1-12ce-a00f-fa3409bee9e1"))
+	(wire (pts (xy 325.1200 121.9200) (xy 330.2000 121.9200)) (stroke (width 0) (type default)) (uuid "17bee90f-d90c-b20e-4d2d-11e567754594"))
+	(wire (pts (xy 320.0400 121.9200) (xy 320.0400 124.4600)) (stroke (width 0) (type default)) (uuid "844b9773-3b7d-826b-bcd7-da6792ffb0d1"))
+	(wire (pts (xy 340.3600 106.6800) (xy 342.9000 106.6800)) (stroke (width 0.50) (type default)) (uuid "d28a63be-1dd8-99ac-b959-7752b13650b5"))
+	(wire (pts (xy 167.6400 137.1600) (xy 168.9100 137.1600)) (stroke (width 0.50) (type default)) (uuid "cc14671c-5d8d-307c-daa3-729a88f9a624"))
+	(wire (pts (xy 168.9100 137.1600) (xy 175.2600 137.1600)) (stroke (width 0.50) (type default)) (uuid "0d7796ca-5c17-37e5-83f4-b5f1fe87ebee"))
+	(wire (pts (xy 182.8800 137.1600) (xy 184.1500 137.1600)) (stroke (width 0.50) (type default)) (uuid "0a0ee2f5-4286-73f8-e794-5cac5dd806a5"))
+	(wire (pts (xy 184.1500 137.1600) (xy 190.5000 137.1600)) (stroke (width 0.50) (type default)) (uuid "5c66246f-cb5e-1ce6-e0c5-4973850727c9"))
+	(wire (pts (xy 168.9100 137.1600) (xy 168.9100 135.8900)) (stroke (width 0) (type default)) (uuid "d18cda1d-f38c-51c8-b53b-adc9e796624b"))
+	(wire (pts (xy 184.1500 137.1600) (xy 184.1500 138.4300)) (stroke (width 0) (type default)) (uuid "2e576b7f-d7aa-187a-8d14-156001d8d1bf"))
+	(wire (pts (xy 190.5000 137.1600) (xy 190.5000 139.7000)) (stroke (width 0) (type default)) (uuid "e09eaa38-9648-9221-ca11-7d2a1c0d4c21"))
+	(wire (pts (xy 190.5000 137.1600) (xy 198.1200 137.1600)) (stroke (width 0.50) (type default)) (uuid "82f7e559-1a81-afb7-3010-aec5558d6dc2"))
+	(wire (pts (xy 205.7400 137.1600) (xy 210.8200 137.1600)) (stroke (width 0.50) (type default)) (uuid "1de6ed44-2871-1b47-1da0-2a114decab35"))
+	(wire (pts (xy 167.6400 152.4000) (xy 168.9100 152.4000)) (stroke (width 0) (type default)) (uuid "8128a908-09ee-2975-1317-695e5f461841"))
+	(wire (pts (xy 168.9100 152.4000) (xy 172.7200 152.4000)) (stroke (width 0) (type default)) (uuid "41406cf8-07a2-8081-1e5a-cae3977fc1b0"))
+	(wire (pts (xy 168.9100 152.4000) (xy 168.9100 153.6700)) (stroke (width 0) (type default)) (uuid "af1715ff-0717-8709-8283-7484cdded620"))
+	(wire (pts (xy 116.8400 147.3200) (xy 114.3000 147.3200)) (stroke (width 0) (type default)) (uuid "19c55b89-6b51-6198-4abd-f83645f9c9ea"))
+	(wire (pts (xy 116.8400 134.6200) (xy 114.3000 134.6200)) (stroke (width 0) (type default)) (uuid "838493c5-368b-a505-d28b-8165d680d244"))
+	(wire (pts (xy 116.8400 137.1600) (xy 114.3000 137.1600)) (stroke (width 0) (type default)) (uuid "d2999e6f-d150-47f2-78f4-4efe16bd4a33"))
+	(wire (pts (xy 116.8400 139.7000) (xy 114.3000 139.7000)) (stroke (width 0) (type default)) (uuid "be18bd3a-24b2-a40a-08ff-81e7c08f006f"))
+	(wire (pts (xy 116.8400 152.4000) (xy 114.3000 152.4000)) (stroke (width 0) (type default)) (uuid "efa89a6f-f7f8-a165-1f4e-129d3fe2065a"))
+	(wire (pts (xy 116.8400 144.7800) (xy 114.3000 144.7800)) (stroke (width 0) (type default)) (uuid "5d63c1b3-41ed-0677-e9ca-ddbbcb83ca93"))
+	(wire (pts (xy 116.8400 149.8600) (xy 114.3000 149.8600)) (stroke (width 0) (type default)) (uuid "5806e4de-bdca-4cd5-7ef1-5155a0b470a4"))
+	(wire (pts (xy 60.9600 228.6000) (xy 71.1200 228.6000)) (stroke (width 0) (type default)) (uuid "d0a69aca-61a5-6ebb-d84a-4f29b522c2dc"))
+	(wire (pts (xy 83.8200 220.9800) (xy 83.8200 208.2800)) (stroke (width 0) (type default)) (uuid "90d2e1f9-01fa-75e3-5e53-59be63a5120a"))
+	(wire (pts (xy 83.8200 208.2800) (xy 83.8200 205.7400)) (stroke (width 0) (type default)) (uuid "04b24114-ea72-f94a-ef7d-081be4264301"))
+	(wire (pts (xy 83.8200 208.2800) (xy 93.9800 208.2800)) (stroke (width 0) (type default)) (uuid "efce82e8-611b-4e00-4f05-89701983c0a6"))
+	(wire (pts (xy 93.9800 208.2800) (xy 93.9800 210.8200)) (stroke (width 0) (type default)) (uuid "ded5b7f2-26fe-8c15-e606-2a07165a096e"))
+	(wire (pts (xy 83.8200 241.3000) (xy 83.8200 243.8400)) (stroke (width 0) (type default)) (uuid "6703fd67-92da-e5e0-555a-f0fdee0a5700"))
+	(wire (pts (xy 96.5200 233.6800) (xy 99.0600 233.6800)) (stroke (width 0) (type default)) (uuid "c202ed73-d585-7ea7-0340-80256216797e"))
+	(wire (pts (xy 96.5200 228.6000) (xy 99.0600 228.6000)) (stroke (width 0) (type default)) (uuid "1e0549f8-4d4b-6357-1728-0ed40f64844d"))
+	(wire (pts (xy 177.8000 228.6000) (xy 187.9600 228.6000)) (stroke (width 0) (type default)) (uuid "bf763ff7-4333-a39b-98ec-4ba9e0dd77a2"))
+	(wire (pts (xy 200.6600 220.9800) (xy 200.6600 208.2800)) (stroke (width 0) (type default)) (uuid "ee0e1a10-d3f6-97c4-01ed-310fa9150032"))
+	(wire (pts (xy 200.6600 208.2800) (xy 200.6600 205.7400)) (stroke (width 0) (type default)) (uuid "281161ea-7520-72e5-bea3-6eba2c01fde6"))
+	(wire (pts (xy 200.6600 208.2800) (xy 210.8200 208.2800)) (stroke (width 0) (type default)) (uuid "2d8cfe8c-4432-1715-955b-1dd03bb30c0a"))
+	(wire (pts (xy 210.8200 208.2800) (xy 210.8200 210.8200)) (stroke (width 0) (type default)) (uuid "45234fda-bc37-301d-743b-8cac9d15b8f8"))
+	(wire (pts (xy 213.3600 228.6000) (xy 214.6300 228.6000)) (stroke (width 0) (type default)) (uuid "130e2ecf-8961-0066-a13f-37616cdbbacb"))
+	(wire (pts (xy 214.6300 228.6000) (xy 223.5200 228.6000)) (stroke (width 0) (type default)) (uuid "220daad0-7ac2-0f79-7076-94a2d5d5d8ef"))
+	(wire (pts (xy 214.6300 228.6000) (xy 214.6300 227.3300)) (stroke (width 0) (type default)) (uuid "2e2a71e0-bc50-165e-2c5e-9513067c3354"))
+	(wire (pts (xy 231.1400 228.6000) (xy 233.6800 228.6000)) (stroke (width 0) (type default)) (uuid "464136c1-48b5-01db-fbc8-f52227d9b8df"))
+	(wire (pts (xy 233.6800 228.6000) (xy 243.8400 228.6000)) (stroke (width 0) (type default)) (uuid "26ee2915-149a-dd7e-ccd1-480a2e059c44"))
+	(wire (pts (xy 233.6800 228.6000) (xy 233.6800 227.3300)) (stroke (width 0) (type default)) (uuid "b363c3da-ba89-8b22-331c-5ef4c9368e15"))
+	(wire (pts (xy 200.6600 241.3000) (xy 200.6600 243.8400)) (stroke (width 0) (type default)) (uuid "906a7d0f-5fee-b5f1-e6fe-7d9d70bd1eeb"))
+	(junction (at 27.9400 83.8200) (diameter 0) (color 0 0 0 0) (uuid "f8906318-eab4-7026-fcae-ece88cfb20b6"))
+	(junction (at 33.0200 83.8200) (diameter 0) (color 0 0 0 0) (uuid "4d68bb48-c57e-189a-a0d1-4aeb965e7ae1"))
+	(junction (at 44.4500 104.1400) (diameter 0) (color 0 0 0 0) (uuid "7eaa7094-48a4-34e8-2bf1-39d0577053d3"))
+	(junction (at 63.5000 104.1400) (diameter 0) (color 0 0 0 0) (uuid "0abff0d3-454d-9593-b3c6-248cc8db7da7"))
+	(junction (at 81.2800 104.1400) (diameter 0) (color 0 0 0 0) (uuid "1ab1a91c-4b70-f91e-4f5c-de182616ce3f"))
+	(junction (at 82.5500 104.1400) (diameter 0) (color 0 0 0 0) (uuid "29ff70fe-39f8-8aac-fbc2-d9cb2aaf62f8"))
+	(junction (at 83.8200 208.2800) (diameter 0) (color 0 0 0 0) (uuid "ef715c4f-f2a8-c6f4-1128-ed4a1c8e4e72"))
+	(junction (at 99.0600 111.7600) (diameter 0) (color 0 0 0 0) (uuid "28e18941-7d34-9620-6c7c-2c6eb37bd3bf"))
+	(junction (at 106.6800 104.1400) (diameter 0) (color 0 0 0 0) (uuid "bc6f393f-8401-2cd2-ef45-ca311bdb5188"))
+	(junction (at 107.9500 129.5400) (diameter 0) (color 0 0 0 0) (uuid "d9755079-c00b-deab-a904-739b84c81c35"))
+	(junction (at 110.4900 111.7600) (diameter 0) (color 0 0 0 0) (uuid "b9e6dee8-d52f-104d-265b-7156c53bec7c"))
+	(junction (at 111.7600 83.8200) (diameter 0) (color 0 0 0 0) (uuid "8c527744-e1a8-a10b-c841-17200b1f70f7"))
+	(junction (at 121.9200 83.8200) (diameter 0) (color 0 0 0 0) (uuid "92e2e565-f09b-f710-971e-d52415e27eb2"))
+	(junction (at 132.0800 83.8200) (diameter 0) (color 0 0 0 0) (uuid "0b771533-591c-3d03-5275-3a56da55c718"))
+	(junction (at 137.1600 167.6400) (diameter 0) (color 0 0 0 0) (uuid "5aee5d9b-572b-036a-c9f8-e0cc9fb0a882"))
+	(junction (at 139.7000 167.6400) (diameter 0) (color 0 0 0 0) (uuid "6b140baf-203b-8e25-4536-48a36e2acb91"))
+	(junction (at 142.2400 83.8200) (diameter 0) (color 0 0 0 0) (uuid "0ddf5f6b-b272-afa1-b023-57e16d82fd6d"))
+	(junction (at 142.2400 167.6400) (diameter 0) (color 0 0 0 0) (uuid "fa4817fb-2bf5-ca1f-e5d6-1d0ca9a2932b"))
+	(junction (at 144.7800 83.8200) (diameter 0) (color 0 0 0 0) (uuid "14c8ca9e-2163-aaef-0f6f-759f4af37fa5"))
+	(junction (at 144.7800 167.6400) (diameter 0) (color 0 0 0 0) (uuid "80d2ea67-c624-bcbb-63f3-4664f7a1badf"))
+	(junction (at 147.3200 83.8200) (diameter 0) (color 0 0 0 0) (uuid "daa5cfed-0bac-d387-ee2f-3d93de63f2ac"))
+	(junction (at 149.8600 83.8200) (diameter 0) (color 0 0 0 0) (uuid "808d4a3c-da85-f839-797e-34e66e2ffb8c"))
+	(junction (at 152.4000 83.8200) (diameter 0) (color 0 0 0 0) (uuid "798c7edb-6f7b-3649-ed96-232de8dec4f7"))
+	(junction (at 161.2900 83.8200) (diameter 0) (color 0 0 0 0) (uuid "1318ed4b-6092-5ce3-0d59-2100eca0b96d"))
+	(junction (at 168.9100 104.1400) (diameter 0) (color 0 0 0 0) (uuid "fe9cf6e4-58a8-b92f-9670-9372e3807a5b"))
+	(junction (at 168.9100 137.1600) (diameter 0) (color 0 0 0 0) (uuid "ffdf0588-43e1-59c5-d2ba-b6927a05aa62"))
+	(junction (at 168.9100 152.4000) (diameter 0) (color 0 0 0 0) (uuid "4d5e52f6-11fb-f065-fa4c-be8ed6b5e5a9"))
+	(junction (at 170.1800 83.8200) (diameter 0) (color 0 0 0 0) (uuid "fc104239-0db4-56fa-7035-9f641a21575d"))
+	(junction (at 175.2600 104.1400) (diameter 0) (color 0 0 0 0) (uuid "585a7ffb-e0ae-bd56-48a5-f74e949a62cb"))
+	(junction (at 179.0700 83.8200) (diameter 0) (color 0 0 0 0) (uuid "7006023d-3c47-eaea-7daa-23b26cb904f0"))
+	(junction (at 184.1500 137.1600) (diameter 0) (color 0 0 0 0) (uuid "63a170ac-7b8b-fdc0-f3a1-496ecadbf1ff"))
+	(junction (at 187.9600 83.8200) (diameter 0) (color 0 0 0 0) (uuid "08a27277-6285-67a2-6c97-00f5bf4e0d4b"))
+	(junction (at 190.5000 137.1600) (diameter 0) (color 0 0 0 0) (uuid "41c15509-6859-8be2-df40-08d16de0a5a2"))
+	(junction (at 196.8500 83.8200) (diameter 0) (color 0 0 0 0) (uuid "13d7d6da-10ca-faee-21ed-aab8b467b16d"))
+	(junction (at 200.6600 208.2800) (diameter 0) (color 0 0 0 0) (uuid "920aaf16-2998-11b8-6c6a-37fdf5d847b6"))
+	(junction (at 213.3600 71.1200) (diameter 0) (color 0 0 0 0) (uuid "82400a15-8d09-0f92-906e-e5cdc33b1ed3"))
+	(junction (at 213.3600 104.1400) (diameter 0) (color 0 0 0 0) (uuid "6ee878fe-7a8c-51f9-6b8a-7af6c8379014"))
+	(junction (at 214.6300 228.6000) (diameter 0) (color 0 0 0 0) (uuid "36c6979c-e204-9141-625c-9de9133adf48"))
+	(junction (at 215.9000 104.1400) (diameter 0) (color 0 0 0 0) (uuid "f41b98b1-ec62-e8b0-9ed2-8a04959df491"))
+	(junction (at 215.9000 121.9200) (diameter 0) (color 0 0 0 0) (uuid "340194a6-3b76-c953-7068-c2d9d788e58a"))
+	(junction (at 218.4400 121.9200) (diameter 0) (color 0 0 0 0) (uuid "d7699419-ca34-4e8e-bdf1-4361d68125e7"))
+	(junction (at 227.3300 71.1200) (diameter 0) (color 0 0 0 0) (uuid "c77e8195-d2d1-35f0-e3dc-fc047cdea733"))
+	(junction (at 231.1400 121.9200) (diameter 0) (color 0 0 0 0) (uuid "00056d3f-bfad-3f44-cd49-02014a56772d"))
+	(junction (at 233.6800 228.6000) (diameter 0) (color 0 0 0 0) (uuid "86aab02a-1ad2-dc57-c5db-c40f7f27019c"))
+	(junction (at 246.3800 86.3600) (diameter 0) (color 0 0 0 0) (uuid "57f47a56-b39e-f92c-e671-e7125359a8bf"))
+	(junction (at 266.7000 71.1200) (diameter 0) (color 0 0 0 0) (uuid "7992c53e-f8db-c690-2cf4-80aed8b79f38"))
+	(junction (at 266.7000 106.6800) (diameter 0) (color 0 0 0 0) (uuid "b1faf172-2c9f-3f8d-dff9-76ac1e152047"))
+	(junction (at 269.2400 106.6800) (diameter 0) (color 0 0 0 0) (uuid "35a63e16-eadc-0109-799f-fb32757524a9"))
+	(junction (at 294.6400 106.6800) (diameter 0) (color 0 0 0 0) (uuid "b0705d09-bdc4-4207-8fef-1cf4537218b1"))
+	(junction (at 297.1800 106.6800) (diameter 0) (color 0 0 0 0) (uuid "b332d65d-c0b1-9021-8f51-fe1fbb2854f0"))
+	(junction (at 320.0400 121.9200) (diameter 0) (color 0 0 0 0) (uuid "1bc75a3d-0042-9b9f-ede3-55511b692ab4"))
+	(junction (at 325.1200 83.8200) (diameter 0) (color 0 0 0 0) (uuid "e6f43150-4aa4-9fad-239a-07fa41043ec9"))
+	(junction (at 325.1200 121.9200) (diameter 0) (color 0 0 0 0) (uuid "830b15ac-0229-68ef-ca79-a28de9012267"))
+	(junction (at 335.2800 83.8200) (diameter 0) (color 0 0 0 0) (uuid "edf1a20b-070b-50b9-f155-535ba615fdc9"))
+	(embedded_fonts no)
+)

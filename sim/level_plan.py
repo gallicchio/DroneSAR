@@ -30,7 +30,7 @@ SYNTH = [
     ("buffer, QPL9503", 21.6, 19.0, 30.0, "data sheet, 5.5 GHz"),
     ("band-pass, DEA165538BT-2263A1", -0.6, None, 31.0, "data sheet: 0.63 typ, 5150-5925 MHz"),
     ("two 270 ohm taps (PLL, monitor jack)", -0.7, None, None, "computed: each loads the line with 320 ohm"),
-    ("resistive splitter", -6.0, None, None, "three 16.9 ohm; loses 6 dB, needs no quarter waves"),
+    ("resistive splitter", -6.0, None, None, "three 16.5 ohm; loses 6 dB, needs no quarter waves"),
 ]
 LO = [
     ("resistive splitter, receiver 1 / 2", -6.0, None, None, ""),
@@ -52,7 +52,7 @@ RX = [
     ("line and balun, HHM1907B1", -1.0, 1.0, None, "0.8 dB balun, 0.2 dB line"),
     ("demodulator, ADL5380", 5.8, 15.5, 8.2 + 5.8, "data sheet, 5.8 GHz table; 18.9 dB beside a -5 dBm blocker"),
 ]
-IF_GAIN_DB = 30.0                   # the IF amplifier in the middle of its band
+IF_GAIN_DB = 28.5                   # 5.1 k over 150 + 25 ohm is 29.3 dB; 49.9 into 536 ohm at the output takes 0.8
 AMP_EN = 3.6e-9                     # V/rtHz at the IF amplifier's input: THS4541 2.2, its 150 ohm resistors 2.2, current
 ADC_FS_PK, ADC_SNR, ADC_FS = 1.0, 70.0, 50e6      # +-1 V, 12-bit class, 50 MS/s
 
@@ -140,11 +140,11 @@ def main():
         print("| %d dBm | %s |" % (ptx, " | ".join(c)))
 
     print("\n**The IF band.** Beat frequency is 265 Hz for each ns of delay, 1.77 kHz for each metre.\n\n"
-          "| echo | beat | high-pass (two poles at 90 kHz) | low-pass (one pole at 5.3 MHz) |\n|---|---|---|---|")
+          "| echo | beat | high-pass (two poles at 90 kHz) | low-pass (one pole at 5.6 MHz) |\n|---|---|---|---|")
     for nme, fb in (("leakage, 5 ns", 1.3e3), ("calibration path, 2 ns", 530.0), ("50 m", 88e3), ("110 m, straight down", 194e3),
                     ("300 m", 530e3), ("1000 m", 1.77e6), ("1500 m", 2.65e6)):
         hp = 2 * db((fb / 90e3) ** 2 / (1 + (fb / 90e3) ** 2))
-        lp = -db(1 + (fb / 5.3e6) ** 2)
+        lp = -db(1 + (fb / 5.57e6) ** 2)
         print("| %s | %.1f kHz | %.1f dB | %.1f dB |" % (nme, fb / 1e3, hp, lp))
 
     print("\n**Strong echoes at the converter** (28 dBm, 10 dBi antennas, %.0f dB from jack to converter):\n" % (g + IF_GAIN_DB))
