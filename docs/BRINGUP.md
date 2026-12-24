@@ -18,7 +18,7 @@ The spectrum analyzer wants its own 30 dB attenuator, good for 1 W, on the trans
 
 ## What is needed
 
-- Two supplies: 6.0 V with its limit at 1.2 A to begin with, 12 V with its limit at 50 mA. A fan.
+- Two supplies: 6.0 V with its limit at 1.2 A to begin with, 12 V with its limit at 50 mA (the pin takes 10.5 to 26 V: in flight it is the battery). A fan.
 - Any 3.3 V board that can shift bits on the header's control lines ([HEAD_INTERFACE.md](HEAD_INTERFACE.md) has pins and rules).
 - The spectrum analyzer (to 7 GHz), an oscilloscope of 100 MHz or more, the VNA (to 6 GHz).
 - A signal at 5.8 GHz a megahertz from the oscillator's: the X310 with a UBX board, whose clock is not the head's.
@@ -32,7 +32,8 @@ The spectrum analyzer wants its own 30 dB attenuator, good for 1 W, on the trans
 
 | test point | volts | |
 |---|---|---|
-| TP1 V6, TP2 V12 | as supplied | their protection diodes stand across them, not in series: a supply the wrong way round is short-circuited, and its current limit does the rest |
+| TP1 V6 | as supplied | its protection diode stands across it, not in series: a supply the wrong way round is short-circuited, and its current limit does the rest |
+| TP2 V12F | 0.4 to 0.5 V under V12 | the pin reaches the regulator through R4003, 100 ohm: the drop is the 9 V rail's current, 4 to 5 mA. Much more drop: something draws from 9 V. Then raise V12 to 25 V once: TP5 must not move |
 | TP3 5V PA, TP4 5V RX | 5.0 | |
 | TP5 9V | 9.0 | needs V12 |
 | TP6 3V3 PLL, TP8 3V3 D | 3.3 | |

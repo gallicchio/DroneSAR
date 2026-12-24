@@ -374,12 +374,13 @@ def power():
     shunt("R4101", "SET32_41", (13.0, 44.4), "L")      # under the regulator's south row: the two that choose the amplifier's 5.0 or 3.4 V
     shunt("R4102", "SET16_41", (14.6, 44.4), "R")
     put("D1", 35.0, 54.6, 0)
-    put("D2", 35.0, 51.0, 180)
+    put("D2", 34.4, 51.0, 180)
+    put("R4003", 39.4, 51.0, 0)                          # between pin 40 and the suppressor: the battery's lead ends here
     shunt("C4001", "V6", (29.6, 54.8), "L")
     shunt("C4002", "V6", (29.6, 52.2), "L")
-    shunt("C4003", "V12", (29.5, 50.0), "L")
+    shunt("C4003", "V12F", (29.5, 50.0), "L")
     put("U43", 21.5, 47.8, 0)
-    shunt("C4301", "V12", (25.8, 46.8), "R")
+    shunt("C4301", "V12F", (25.8, 46.8), "R")
     shunt("C4303", "NR_43", (25.6, 48.3), "R")
     shunt("C4302", "9V0", (17.2, 45.8), "L")
     shunt("C4304", "9V0", (17.3, 47.5), "D")

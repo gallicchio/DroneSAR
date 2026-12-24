@@ -142,6 +142,10 @@
       },
       {
         "netclass": "Power",
+        "pattern": "V12F"
+      },
+      {
+        "netclass": "Power",
         "pattern": "5V_PA"
       },
       {

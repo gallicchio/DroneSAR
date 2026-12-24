@@ -238,6 +238,14 @@ clock edge changes read-back data.
 
 ## Left to Jason
 
+**Answered on 2026-12-24 (Prompt 7):** 1, the amplifier stays as it is unless a better one is in stock right before the build, and is
+marked for a possible rev B (`docs/PARTS.md`, "For a second version"; the release prints a watch list). 2, yes. 3, yes, and the design is
+started (`docs/ANTENNA.md`). 4 waits for the bench. 5: the system takes one XT60 from a 4S to 6S battery, and a 12 V bench supply
+should work too; so the head's V12 pin was made to take 10.5 to 26 V (R4003, D2, C4003, C4301), and the digitizer needs no converter for
+it. Also started on his word: an X-band head and its antennas (`docs/XBAND.md`).
+
+As they were put:
+
 1. A second version with a saturating amplifier, or rev A as it is with the 3.4 V option and a plate.
 2. The order of flights: open land first; a listen-only flight before any image near houses.
 3. The antenna: design to the figures of finding 3, which are not the bought 5.8 GHz antennas' figures.

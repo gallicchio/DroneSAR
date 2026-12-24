@@ -19,7 +19,7 @@ import circuit                                                          # noqa: 
 import place as PL                                                      # noqa: E402
 
 GAP = 0.15
-SUPPLY = {"V6": "#c2410c", "V12": "#7c2d12", "5V_PA": "#dc2626", "5V_RX": "#ea580c", "9V0": "#b45309", "3V3_PLL": "#ca8a04", "3V0_VCO": "#a16207",
+SUPPLY = {"V6": "#c2410c", "V12": "#7c2d12", "V12F": "#7c2d12", "5V_PA": "#dc2626", "5V_RX": "#ea580c", "9V0": "#b45309", "3V3_PLL": "#ca8a04", "3V0_VCO": "#a16207",
           "3V3_D": "#d97706", "5V_CP": "#e11d48", "GND": "#6b7280"}
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 

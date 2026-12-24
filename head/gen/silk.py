@@ -407,7 +407,7 @@ def labels(S, fps, B):
         x, y, _ = PL.P[ref]
         S.label_any(name, ([(x + 4.9 + e, y - 1.2 + d) for d in (0, 0.2, 0.4, -0.2) for e in (0, 0.3, -0.3)] if ref == "J5" else []) + [(x + e, y + s * (2.75 + d)) for d in (0, 0.2, 0.4) for s in ((1, -1) if ref in ("J5", "J6") else (1,)) for e in (0, 0.4, -0.4, 0.8, -0.8)],
                     h=1.0, stroke=0.18)
-    for k, name in enumerate(("V6", "V12", "5V PA", "5V RX", "9V", "3V3 PLL", "3V VCO", "3V3 D", "GND")):
+    for k, name in enumerate(("V6", "V12F", "5V PA", "5V RX", "9V", "3V3 PLL", "3V VCO", "3V3 D", "GND")):
         x, y, _ = PL.P["TP%d" % (k + 1)]
         n = 0.8 * 0.95 * len(name) / 2
         S.label_any(name, [(x + e, y - 0.85 - n - d, 90) for d in (0, 0.2, 0.5, 1.0) for e in (0, 0.2, -0.2)], h=0.8, w=0.75)
@@ -438,7 +438,7 @@ def back(S):
                            ("one transmitter (H or V), two I/Q receivers", 10.2, 1.0, 0.16), ("Jason Gallicchio, with Claude", 13.2, 1.2, 0.2),
                            (BI.DATE + "   rev " + BI.REV, 15.4, 1.2, 0.2), (BI.URL, 17.6, 1.2, 0.2), (BI.LICENCE, 19.6, 0.9, 0.15),
                            ("A 50 ohm load or an antenna on both TX jacks", 23.2, 1.1, 0.18), ("before the amplifier is on.", 25.0, 1.1, 0.18),
-                           ("V6: 5.7 to 6.5 V, 2 A.   V12: 10.5 to 13 V, 50 mA.", 28.0, 1.0, 0.16), ("Logic: 3.3 V.   Needs moving air: 10 W.", 29.8, 1.0, 0.16)):
+                           ("V6: 5.7 to 6.5 V, 2 A.   V12: 10.5 to 26 V, 10 mA.", 28.0, 1.0, 0.16), ("Logic: 3.3 V.   Needs moving air: 10 W.", 29.8, 1.0, 0.16)):
         S.label_any(text, [(X + e, y + d) for d in (0, 0.4) for e in (0, 0.5, -0.5, 1.0, -1.0)], h=h, stroke=st, **kw)
     for ref, name, dx, dy in (("J1", "TX H", 7.0, 2.4), ("J2", "TX V", 7.0, 2.4), ("J3", "RX 1", -8.0, 0.0), ("J4", "RX 2", -8.0, 0.0)):
         x, y, _ = PL.P[ref]

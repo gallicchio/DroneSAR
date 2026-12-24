@@ -41,6 +41,10 @@ Budget: a few thousand US dollars for a first working system (section 12).
 | Waveform | FMCW, deramp on receive, sweep from a fractional-N PLL | Fable, from Forstén | The IF is a few MHz, so the ADCs and the storage are easy |
 | First back end for the bench | The existing ECP5-2ADC-2DAC rev A | Jason, 2026-12-23 | The head is then the only new board at first. It has two ADC channels: one receiver's I and Q at a time |
 | Transmit power | **100 to 250 mW at first**, with the 1 W amplifier's place on the board as an option | Jason, 2026-12-23 | A tenth of a watt reaches a kilometre by the budget (section 4); less leakage, heat and interference |
+| The amplifier | **The QPA9501 as it is, unless a better one is in stock right before the build; a saturating amplifier is marked for a possible rev B** | Jason, 2026-12-24, after the review | It is a linear 1 W part that makes 2.3 to 2.8 W of heat for 0.1 to 0.25 W sent. `head/mfg/make_release.py` asks JLCPCB for the candidates each time it runs and prints what it finds under WATCH; [docs/PARTS.md](docs/PARTS.md), "For a second version" |
+| Power in | **One XT60 from a 4S to 6S battery, split off the flight battery**; a 12 V bench supply should work too | Jason, 2026-12-24 | 12.0 to 25.2 V. The digitizer makes 6 V from it with one converter; the head's other supply pin takes the battery as it is ([HEAD_INTERFACE.md](docs/HEAD_INTERFACE.md), "Supplies") |
+| Antennas | **Our own, to about 15 dBi: six dual-polarized patches, 3 along the track by 2 in elevation**; bought 5.8 GHz antennas for the bench only | Jason said yes to the review's figures and to starting, 2026-12-24 | The largest lever left on the image, 8 dB over 10 dBi antennas: [docs/ANTENNA.md](docs/ANTENNA.md) |
+| Second band | **A 10.0 to 10.5 GHz head, DroneSAR-X, started** as the answer for flying near buildings | Jason, 2026-12-24 | Wi-Fi is not there, and 500 MHz gives 0.3 m: [docs/XBAND.md](docs/XBAND.md) |
 | Airframes | The Tarot X6 or Jason's 650-class first. **A 7-inch quadcopter is the small target**: the pod is held to about 350 g. A 5-inch needs a merged, lighter revision | Jason named the airframes, 2026-12-23; the masses are estimates (section 8) | |
 | Navigation hardware | Jason's ZED-F9Ps, mostly **SparkFun modules**: one plugs into the digitizer as rover, one is his own base, raw data logged at both for PPK. The digitizer gets a socket, not a soldered module | Jason, 2026-12-23 | |
 | How many | One flying system and a spare | Jason, 2026-12-23 | |
@@ -50,7 +54,7 @@ Budget: a few thousand US dollars for a first working system (section 12).
 | Shields | **Bought frames, soldered by hand**: Laird BMI-S-205 over the transmitter and the receivers, BMI-S-203 over the synthesizer | Jason, 2026-12-24; the sizes by their cavity resonance, `sim/can_modes.py` | None is in JLCPCB's catalogue. About $6 a board with their covers |
 | The head's outline | **100 by 58 mm**, not the Raspberry Pi's 85 by 56 | Opus, 2026-12-24: [docs/LAYOUT.md](docs/LAYOUT.md) | Three cans, four jacks and the connector do not fit on 85 mm. The digitizer takes the head's outline and holes |
 | Processing | Jason's laptop with an NVIDIA GPU for torchbp; his Jetson Orin for the field, or as recorder on the larger airframes | Jason, 2026-12-23 | |
-| Flying sites | Near campus and in public parks | Jason, 2026-12-23 | **Wi-Fi shares 240 of the sweep's 265 MHz** and no filter can help in band. By the review of 2026-12-24 it raises the image's noise by 2 to 7 dB over a suburb and up to 13 on a campus (computed from others' measurements, not ours): first flights over open land, a listen-only flight to measure it, bursts cut out in software ([reviews](docs/reviews/2026-12-24-first-principles.md)) |
+| Flying sites | Near campus and in public parks | Jason, 2026-12-23 | **Wi-Fi shares 240 of the sweep's 265 MHz** and no filter can help in band. By the review of 2026-12-24 it raises the image's noise by 2 to 7 dB over a suburb and up to 13 on a campus (computed from others' measurements, not ours): first flights over open land, a listen-only flight to measure it (**Jason: yes, 2026-12-24**), bursts cut out in software ([reviews](docs/reviews/2026-12-24-first-principles.md)) |
 
 Names (accepted by Jason, 2026-12-23): **DroneSAR-C** the C-band head, **DroneSAR-D** the
 digitizer, **DroneSAR-X** a later X-band head, **DroneSAR-A** antennas.
@@ -471,9 +475,9 @@ inventory, among them an 8720ES to 20 GHz and an 8970B noise-figure meter).
 Tasks 1 to 5 (stage 0's models, the survey, the interface, the schematic) were done on
 2026-12-23, the head's layout on 2026-12-24. Next, in order:
 
-0. **Jason reads [the review from first principles](docs/reviews/2026-12-24-first-principles.md)** and decides what it leaves to him: a
-   second version's amplifier, the order of flights (open land and a listen-only flight first), the antenna's figures, and with the
-   digitizer whether the 12 V comes from the battery.
+0. Decided by Jason on 2026-12-24 (Prompt 7), after [the review from first principles](docs/reviews/2026-12-24-first-principles.md): the
+   amplifier stays unless a better one is in stock at the build, and is marked for a rev B; open land first and a listen-only flight;
+   our own antennas, started; an X-band head and its antennas, started; power from one XT60, 4S to 6S.
 1. Jason reads the schematic (`head/hardware/DroneSAR-C.kicad_sch`) and the layout with [docs/LAYOUT.md](docs/LAYOUT.md), and asks.
 2. The parts to consign are priced and bought ([docs/PARTS.md](docs/PARTS.md)); the release is built again on the day of the order.
 3. The digitizer, DroneSAR-D: the head's outline, holes and connector are fixed now, and

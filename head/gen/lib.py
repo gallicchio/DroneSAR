@@ -289,7 +289,7 @@ def eui48():
 def tvs(volts):
     """Unidirectional: it clamps a surge, and with the supply reversed it conducts and lets the bench supply's limit act.
     KiCad's D_SMA: pad 1 is the cathode."""
-    code = {"SMAJ7.0A": "C266335", "SMAJ13A": "C153724"}[volts]
+    code = {"SMAJ7.0A": "C266335", "SMAJ13A": "C153724", "SMAJ26A": "C309879"}[volts]
     return PartType(volts, [Pin(1, "K", PAS), Pin(2, "A", PAS)], mpn=volts, lcsc=code, footprint="Diode_SMD:D_SMA", prefix="D",
                     provisional=False, cite="JLCPCB's listing", desc="transient suppressor")
 

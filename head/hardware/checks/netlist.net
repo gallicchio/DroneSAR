@@ -18611,11 +18611,11 @@
 		)
 		(comp
 			(ref "C4003")
-			(value "10u 25V")
+			(value "4u7 50V")
 			(footprint "Capacitor_SMD:C_0805_2012Metric")
 			(fields
 				(field
-					(name "LCSC") "C15850")
+					(name "LCSC") "C437557")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
 				(field
@@ -18632,7 +18632,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C15850")
+				(value "C437557")
 			)
 			(property
 				(name "Sheetname")
@@ -18654,7 +18654,7 @@
 				(names "/power/")
 				(tstamps "/1c7a91ff-542a-0927-dc30-3d1b2724caf3/")
 			)
-			(tstamps "0a0980e8-19e9-3485-ebec-486bb0aae3ba")
+			(tstamps "398c415d-f974-f241-b8e4-04676fa96aa2")
 			(units
 				(unit
 					(name "A")
@@ -18714,7 +18714,7 @@
 				(names "/power/")
 				(tstamps "/1c7a91ff-542a-0927-dc30-3d1b2724caf3/")
 			)
-			(tstamps "87786bf6-a8f9-260e-5db1-3ea5dcaada46")
+			(tstamps "1d039245-5d95-885c-72d8-cf1c73022d44")
 			(units
 				(unit
 					(name "A")
@@ -18774,7 +18774,7 @@
 				(names "/power/")
 				(tstamps "/1c7a91ff-542a-0927-dc30-3d1b2724caf3/")
 			)
-			(tstamps "b6a538dc-45cf-fdab-710a-940a32765eda")
+			(tstamps "1f4fa247-81b3-6a58-6100-72a9e461386b")
 			(units
 				(unit
 					(name "A")
@@ -18834,7 +18834,7 @@
 				(names "/power/")
 				(tstamps "/1c7a91ff-542a-0927-dc30-3d1b2724caf3/")
 			)
-			(tstamps "0ee21044-2ac7-be05-c93b-c1896a2a5f79")
+			(tstamps "f9b3aa1e-efd4-7397-9ee0-f9700a0d5855")
 			(units
 				(unit
 					(name "A")
@@ -18894,7 +18894,7 @@
 				(names "/power/")
 				(tstamps "/1c7a91ff-542a-0927-dc30-3d1b2724caf3/")
 			)
-			(tstamps "50bb46a1-86e3-f65c-a8a3-62a0a436bed3")
+			(tstamps "16051f35-7259-01a6-86a6-b90839b3c432")
 			(units
 				(unit
 					(name "A")
@@ -18954,7 +18954,7 @@
 				(names "/power/")
 				(tstamps "/1c7a91ff-542a-0927-dc30-3d1b2724caf3/")
 			)
-			(tstamps "764a13b4-d61d-c2f9-b22f-e8c6e73905e3")
+			(tstamps "0d334b45-af55-b846-56da-5911d0d18545")
 			(units
 				(unit
 					(name "A")
@@ -19014,7 +19014,7 @@
 				(names "/power/")
 				(tstamps "/1c7a91ff-542a-0927-dc30-3d1b2724caf3/")
 			)
-			(tstamps "23645ee4-4f13-f921-43c2-6ec0d91aaa5d")
+			(tstamps "48cd54aa-526c-ad71-1a6c-2c8e85d1e9f4")
 			(units
 				(unit
 					(name "A")
@@ -19074,7 +19074,7 @@
 				(names "/power/")
 				(tstamps "/1c7a91ff-542a-0927-dc30-3d1b2724caf3/")
 			)
-			(tstamps "668a3aba-b2a8-b560-19da-8babfa400be5")
+			(tstamps "45723128-f99f-9309-ebbf-92a36859f2f6")
 			(units
 				(unit
 					(name "A")
@@ -19134,7 +19134,7 @@
 				(names "/power/")
 				(tstamps "/1c7a91ff-542a-0927-dc30-3d1b2724caf3/")
 			)
-			(tstamps "fe11b4e9-232a-22e2-ed37-45728fd0f426")
+			(tstamps "b0af6676-daaa-5ab1-1d69-e681a4ff4534")
 			(units
 				(unit
 					(name "A")
@@ -19151,11 +19151,11 @@
 		)
 		(comp
 			(ref "C4301")
-			(value "1u 25V")
+			(value "2u2 50V")
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
-					(name "LCSC") "C29936")
+					(name "LCSC") "C913904")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
 				(field
@@ -19172,7 +19172,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C29936")
+				(value "C913904")
 			)
 			(property
 				(name "Sheetname")
@@ -19194,7 +19194,7 @@
 				(names "/power/")
 				(tstamps "/1c7a91ff-542a-0927-dc30-3d1b2724caf3/")
 			)
-			(tstamps "070d919c-0aaf-55b3-b114-92e489e89efb")
+			(tstamps "03198f45-bada-988c-36ed-7a90545e92f5")
 			(units
 				(unit
 					(name "A")
@@ -19211,11 +19211,11 @@
 		)
 		(comp
 			(ref "C4302")
-			(value "10u 16V")
+			(value "10u 25V")
 			(footprint "Capacitor_SMD:C_0805_2012Metric")
 			(fields
 				(field
-					(name "LCSC") "C95841")
+					(name "LCSC") "C15850")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
 				(field
@@ -19232,7 +19232,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C95841")
+				(value "C15850")
 			)
 			(property
 				(name "Sheetname")
@@ -19254,7 +19254,7 @@
 				(names "/power/")
 				(tstamps "/1c7a91ff-542a-0927-dc30-3d1b2724caf3/")
 			)
-			(tstamps "4d4aeaf7-5ba0-105f-e0b3-5d09708dab0f")
+			(tstamps "d108e0b7-2592-95a3-d801-fdb6d9e8dc4f")
 			(units
 				(unit
 					(name "A")
@@ -19314,7 +19314,7 @@
 				(names "/power/")
 				(tstamps "/1c7a91ff-542a-0927-dc30-3d1b2724caf3/")
 			)
-			(tstamps "901ba8fc-cb9a-8c98-c017-e66f98dd3b9a")
+			(tstamps "bde2be41-72c1-9c11-360e-94faea58a282")
 			(units
 				(unit
 					(name "A")
@@ -19374,7 +19374,7 @@
 				(names "/power/")
 				(tstamps "/1c7a91ff-542a-0927-dc30-3d1b2724caf3/")
 			)
-			(tstamps "ae10722b-acb1-b614-d264-be02d7e041fc")
+			(tstamps "8977efcf-2c0d-f586-a4d8-19bf78d9b2e1")
 			(units
 				(unit
 					(name "A")
@@ -19434,7 +19434,7 @@
 				(names "/power/")
 				(tstamps "/1c7a91ff-542a-0927-dc30-3d1b2724caf3/")
 			)
-			(tstamps "bb3317b9-9198-c445-425b-a308687969d5")
+			(tstamps "3c95bcf5-40ab-f0e1-fbb2-61ec16c21632")
 			(units
 				(unit
 					(name "A")
@@ -19494,7 +19494,7 @@
 				(names "/power/")
 				(tstamps "/1c7a91ff-542a-0927-dc30-3d1b2724caf3/")
 			)
-			(tstamps "b96525ba-2ea3-09ae-dcaf-a26f42c822f2")
+			(tstamps "3bd22262-452e-5d41-959e-dbf8f6de6c30")
 			(units
 				(unit
 					(name "A")
@@ -19554,7 +19554,7 @@
 				(names "/power/")
 				(tstamps "/1c7a91ff-542a-0927-dc30-3d1b2724caf3/")
 			)
-			(tstamps "2a9c0403-06d6-6966-214d-35b5f9299511")
+			(tstamps "68617a0c-fce5-d6eb-41ac-ed1bf6886a7a")
 			(units
 				(unit
 					(name "A")
@@ -19614,7 +19614,7 @@
 				(names "/power/")
 				(tstamps "/1c7a91ff-542a-0927-dc30-3d1b2724caf3/")
 			)
-			(tstamps "75e6bfa6-9404-88a3-c677-c8233a6a9ad8")
+			(tstamps "8f93d620-cd16-2b68-d6b5-96c9842f6dcb")
 			(units
 				(unit
 					(name "A")
@@ -19674,7 +19674,7 @@
 				(names "/power/")
 				(tstamps "/1c7a91ff-542a-0927-dc30-3d1b2724caf3/")
 			)
-			(tstamps "754f5221-f2c7-9611-58a3-a1dad8d61a7c")
+			(tstamps "50dfc5d0-71d4-5720-77b1-34695be87749")
 			(units
 				(unit
 					(name "A")
@@ -19734,7 +19734,7 @@
 				(names "/power/")
 				(tstamps "/1c7a91ff-542a-0927-dc30-3d1b2724caf3/")
 			)
-			(tstamps "23b75650-4f14-16b1-de3c-7a22e7176461")
+			(tstamps "0589f8ed-4338-359d-21b7-4f62eb02b60e")
 			(units
 				(unit
 					(name "A")
@@ -19811,11 +19811,11 @@
 		)
 		(comp
 			(ref "D2")
-			(value "SMAJ13A")
+			(value "SMAJ26A")
 			(footprint "Diode_SMD:D_SMA")
 			(fields
 				(field
-					(name "LCSC") "C153724")
+					(name "LCSC") "C309879")
 				(field
 					(name "Footprint") "Diode_SMD:D_SMA")
 				(field
@@ -19832,7 +19832,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C153724")
+				(value "C309879")
 			)
 			(property
 				(name "Sheetname")
@@ -19854,7 +19854,67 @@
 				(names "/power/")
 				(tstamps "/1c7a91ff-542a-0927-dc30-3d1b2724caf3/")
 			)
-			(tstamps "84fe6449-7178-ed36-9268-b7a68ccd37e3")
+			(tstamps "78a20ada-8e22-c150-e8c7-6d54b035ab11")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R4003")
+			(value "100R")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "LCSC") "C22775")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneSAR-C")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C22775")
+			)
+			(property
+				(name "Sheetname")
+				(value "power")
+			)
+			(property
+				(name "Sheetfile")
+				(value "power.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/power/")
+				(tstamps "/1c7a91ff-542a-0927-dc30-3d1b2724caf3/")
+			)
+			(tstamps "b95001dc-5e57-acc0-3811-227592254059")
 			(units
 				(unit
 					(name "A")
@@ -19914,7 +19974,7 @@
 				(names "/power/")
 				(tstamps "/1c7a91ff-542a-0927-dc30-3d1b2724caf3/")
 			)
-			(tstamps "fe5a0c60-e94c-3f1c-7a4b-08d8b0261fe8")
+			(tstamps "deebf8b1-58d6-594d-f84e-f87218b3b82d")
 			(units
 				(unit
 					(name "A")
@@ -19977,7 +20037,7 @@
 				(names "/power/")
 				(tstamps "/1c7a91ff-542a-0927-dc30-3d1b2724caf3/")
 			)
-			(tstamps "b7e3472e-8349-1602-3526-8badcc10b907")
+			(tstamps "49c9d182-6502-b260-03f2-24622e06b551")
 			(units
 				(unit
 					(name "A")
@@ -20037,7 +20097,7 @@
 				(names "/power/")
 				(tstamps "/1c7a91ff-542a-0927-dc30-3d1b2724caf3/")
 			)
-			(tstamps "48e3526a-1412-0bf5-0f3c-45fe59fcc2bd")
+			(tstamps "68c59e72-81ac-2a2c-f1b7-2bfd60737dd1")
 			(units
 				(unit
 					(name "A")
@@ -20097,7 +20157,7 @@
 				(names "/power/")
 				(tstamps "/1c7a91ff-542a-0927-dc30-3d1b2724caf3/")
 			)
-			(tstamps "c47892a5-4826-4ea9-ff00-6bf5f60be2b0")
+			(tstamps "6c1a8283-9c09-7e25-5495-78509c9d9194")
 			(units
 				(unit
 					(name "A")
@@ -20143,7 +20203,7 @@
 				(names "/power/")
 				(tstamps "/1c7a91ff-542a-0927-dc30-3d1b2724caf3/")
 			)
-			(tstamps "e4bc45f6-f942-1481-4eac-b654637506dc")
+			(tstamps "1fe72a00-7632-5745-69ab-fc4092155f5c")
 			(units
 				(unit
 					(name "A")
@@ -20186,7 +20246,7 @@
 				(names "/power/")
 				(tstamps "/1c7a91ff-542a-0927-dc30-3d1b2724caf3/")
 			)
-			(tstamps "d46e35f2-e479-6d03-e3c8-8237d5c3ee40")
+			(tstamps "2683ce44-ca9a-c9a4-9240-62c2ab699d8d")
 			(units
 				(unit
 					(name "A")
@@ -20229,7 +20289,7 @@
 				(names "/power/")
 				(tstamps "/1c7a91ff-542a-0927-dc30-3d1b2724caf3/")
 			)
-			(tstamps "bd935a2d-bda4-5683-0276-b509b5ef4201")
+			(tstamps "55ee2795-9251-b4c7-b683-f6d31cf742bd")
 			(units
 				(unit
 					(name "A")
@@ -20283,7 +20343,7 @@
 				(names "/power/")
 				(tstamps "/1c7a91ff-542a-0927-dc30-3d1b2724caf3/")
 			)
-			(tstamps "59f71623-921d-e1a9-5e93-2ad431c8d448")
+			(tstamps "43f397f1-ce3d-4d1f-09c1-f3490441fbb8")
 			(units
 				(unit
 					(name "A")
@@ -20337,7 +20397,7 @@
 				(names "/power/")
 				(tstamps "/1c7a91ff-542a-0927-dc30-3d1b2724caf3/")
 			)
-			(tstamps "acd76bfc-6c00-7f6b-5746-8f70c88375fd")
+			(tstamps "9fea603e-8ca5-1c4a-77ab-7d58e82b4ff2")
 			(units
 				(unit
 					(name "A")
@@ -20391,7 +20451,7 @@
 				(names "/power/")
 				(tstamps "/1c7a91ff-542a-0927-dc30-3d1b2724caf3/")
 			)
-			(tstamps "3f14b75e-5135-91ec-f677-735c86c3cb45")
+			(tstamps "da4a081e-2efa-7d67-e723-522398c7110a")
 			(units
 				(unit
 					(name "A")
@@ -20445,7 +20505,7 @@
 				(names "/power/")
 				(tstamps "/1c7a91ff-542a-0927-dc30-3d1b2724caf3/")
 			)
-			(tstamps "ae3d8f01-4028-0a19-1e27-4a543b7967f1")
+			(tstamps "7bf22e5a-f8ff-bdeb-9f9c-9bd1cd4422b7")
 			(units
 				(unit
 					(name "A")
@@ -20499,7 +20559,7 @@
 				(names "/power/")
 				(tstamps "/1c7a91ff-542a-0927-dc30-3d1b2724caf3/")
 			)
-			(tstamps "2f695153-4c64-156d-ec8d-ce61be28023b")
+			(tstamps "6c028fdc-1265-acf1-982b-3f962dc6b615")
 			(units
 				(unit
 					(name "A")
@@ -20553,7 +20613,7 @@
 				(names "/power/")
 				(tstamps "/1c7a91ff-542a-0927-dc30-3d1b2724caf3/")
 			)
-			(tstamps "d89efc95-2ad7-dd2b-3014-8e8a8ddebf41")
+			(tstamps "e3d52560-6318-48fa-ee71-2c82b22ed031")
 			(units
 				(unit
 					(name "A")
@@ -20607,7 +20667,7 @@
 				(names "/power/")
 				(tstamps "/1c7a91ff-542a-0927-dc30-3d1b2724caf3/")
 			)
-			(tstamps "1df006d2-e192-4a9b-c203-bc4714d02eb3")
+			(tstamps "535fbc50-d6d6-8ec3-f348-5a5c3f9abe2e")
 			(units
 				(unit
 					(name "A")
@@ -20661,7 +20721,7 @@
 				(names "/power/")
 				(tstamps "/1c7a91ff-542a-0927-dc30-3d1b2724caf3/")
 			)
-			(tstamps "608b62e6-7b06-f1e4-312a-9a2899197711")
+			(tstamps "d3957c15-b53b-9906-7250-498cc1e93336")
 			(units
 				(unit
 					(name "A")
@@ -20715,7 +20775,7 @@
 				(names "/power/")
 				(tstamps "/1c7a91ff-542a-0927-dc30-3d1b2724caf3/")
 			)
-			(tstamps "c754c6ab-d3b9-87b0-aac6-7663e1660d97")
+			(tstamps "70a40d8b-2e59-c192-10be-075b058cae7c")
 			(units
 				(unit
 					(name "A")
@@ -20764,7 +20824,7 @@
 				(names "/power/")
 				(tstamps "/1c7a91ff-542a-0927-dc30-3d1b2724caf3/")
 			)
-			(tstamps "e83f67d9-1520-fca0-a340-2e4ac4128940")
+			(tstamps "bc5cab25-df4a-52e8-0e79-f68eb3ecdab4")
 			(units
 				(unit
 					(name "A")
@@ -20873,7 +20933,7 @@
 				(names "/power/")
 				(tstamps "/1c7a91ff-542a-0927-dc30-3d1b2724caf3/")
 			)
-			(tstamps "482d9046-9332-421f-ce7e-3af775cdc4dd")
+			(tstamps "36e89972-f499-e609-34dc-c650a0f1a0cd")
 			(units
 				(unit
 					(name "A")
@@ -20982,7 +21042,7 @@
 				(names "/power/")
 				(tstamps "/1c7a91ff-542a-0927-dc30-3d1b2724caf3/")
 			)
-			(tstamps "73624a34-1d8b-5090-c82f-b1a52c733bc6")
+			(tstamps "a30043a4-8e53-bbfe-d57e-e7d597388138")
 			(units
 				(unit
 					(name "A")
@@ -21055,7 +21115,7 @@
 				(names "/power/")
 				(tstamps "/1c7a91ff-542a-0927-dc30-3d1b2724caf3/")
 			)
-			(tstamps "47d32e6a-cd05-b7db-1067-194106c6a3ad")
+			(tstamps "17f8c405-3c62-e630-da29-a74a85e99905")
 			(units
 				(unit
 					(name "A")
@@ -21116,7 +21176,7 @@
 				(names "/power/")
 				(tstamps "/1c7a91ff-542a-0927-dc30-3d1b2724caf3/")
 			)
-			(tstamps "17058138-c692-9e76-8757-445f76899185")
+			(tstamps "f7a5b133-fb05-0489-9b39-8e329a7f3c02")
 			(units
 				(unit
 					(name "A")
@@ -21177,7 +21237,7 @@
 				(names "/power/")
 				(tstamps "/1c7a91ff-542a-0927-dc30-3d1b2724caf3/")
 			)
-			(tstamps "87ad124f-5276-ff00-e5a7-c21a9ad07c4a")
+			(tstamps "c0cc9ce9-6480-bafa-1379-a17f9f01f93a")
 			(units
 				(unit
 					(name "A")
@@ -29960,6 +30020,22 @@
 			(name "V12")
 			(class "Power")
 			(node
+				(ref "J20")
+				(pin "40")
+				(pinfunction "V12_40")
+				(pintype "passive")
+			)
+			(node
+				(ref "R4003")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "192")
+			(name "V12F")
+			(class "Power")
+			(node
 				(ref "C4003")
 				(pin "1")
 				(pintype "passive")
@@ -29976,9 +30052,8 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "J20")
-				(pin "40")
-				(pinfunction "V12_40")
+				(ref "R4003")
+				(pin "2")
 				(pintype "passive")
 			)
 			(node
@@ -30001,7 +30076,7 @@
 			)
 		)
 		(net
-			(code "192")
+			(code "193")
 			(name "VCO")
 			(class "RF50")
 			(node
@@ -30022,7 +30097,7 @@
 			)
 		)
 		(net
-			(code "193")
+			(code "194")
 			(name "VTUNE")
 			(class "Default")
 			(node
@@ -30043,7 +30118,7 @@
 			)
 		)
 		(net
-			(code "194")
+			(code "195")
 			(name "XO")
 			(class "Default")
 			(node
@@ -30059,7 +30134,7 @@
 			)
 		)
 		(net
-			(code "195")
+			(code "196")
 			(name "XO_R")
 			(class "Default")
 			(node
@@ -30086,7 +30161,7 @@
 			)
 		)
 		(net
-			(code "196")
+			(code "197")
 			(name "unconnected-(U1-Rset-Pad23)")
 			(class "Default")
 			(node
@@ -30097,7 +30172,7 @@
 			)
 		)
 		(net
-			(code "197")
+			(code "198")
 			(name "unconnected-(U3-NC-Pad1)")
 			(class "Default")
 			(node
@@ -30108,7 +30183,7 @@
 			)
 		)
 		(net
-			(code "198")
+			(code "199")
 			(name "unconnected-(U3-NC-Pad5)")
 			(class "Default")
 			(node
@@ -30119,7 +30194,7 @@
 			)
 		)
 		(net
-			(code "199")
+			(code "200")
 			(name "unconnected-(U3-NC-Pad8)")
 			(class "Default")
 			(node
@@ -30130,7 +30205,7 @@
 			)
 		)
 		(net
-			(code "200")
+			(code "201")
 			(name "unconnected-(U7-NC-Pad1)")
 			(class "Default")
 			(node
@@ -30141,7 +30216,7 @@
 			)
 		)
 		(net
-			(code "201")
+			(code "202")
 			(name "unconnected-(U12-DET_ALT-Pad7)")
 			(class "Default")
 			(node
@@ -30152,7 +30227,7 @@
 			)
 		)
 		(net
-			(code "202")
+			(code "203")
 			(name "unconnected-(U22-ADJ-Pad19)")
 			(class "Default")
 			(node
@@ -30163,7 +30238,7 @@
 			)
 		)
 		(net
-			(code "203")
+			(code "204")
 			(name "unconnected-(U22-NC-Pad12)")
 			(class "Default")
 			(node
@@ -30174,7 +30249,7 @@
 			)
 		)
 		(net
-			(code "204")
+			(code "205")
 			(name "unconnected-(U32-ADJ-Pad19)")
 			(class "Default")
 			(node
@@ -30185,7 +30260,7 @@
 			)
 		)
 		(net
-			(code "205")
+			(code "206")
 			(name "unconnected-(U32-NC-Pad12)")
 			(class "Default")
 			(node
@@ -30196,7 +30271,7 @@
 			)
 		)
 		(net
-			(code "206")
+			(code "207")
 			(name "unconnected-(U41-0P1V-Pad12)")
 			(class "Default")
 			(node
@@ -30207,7 +30282,7 @@
 			)
 		)
 		(net
-			(code "207")
+			(code "208")
 			(name "unconnected-(U41-0P2V-Pad11)")
 			(class "Default")
 			(node
@@ -30218,7 +30293,7 @@
 			)
 		)
 		(net
-			(code "208")
+			(code "209")
 			(name "unconnected-(U41-0P8V-Pad9)")
 			(class "Default")
 			(node
@@ -30229,7 +30304,7 @@
 			)
 		)
 		(net
-			(code "209")
+			(code "210")
 			(name "unconnected-(U41-6P4V1-Pad5)")
 			(class "Default")
 			(node
@@ -30240,7 +30315,7 @@
 			)
 		)
 		(net
-			(code "210")
+			(code "211")
 			(name "unconnected-(U41-6P4V2-Pad4)")
 			(class "Default")
 			(node
@@ -30251,7 +30326,7 @@
 			)
 		)
 		(net
-			(code "211")
+			(code "212")
 			(name "unconnected-(U41-NC-Pad2)")
 			(class "Default")
 			(node
@@ -30262,7 +30337,7 @@
 			)
 		)
 		(net
-			(code "212")
+			(code "213")
 			(name "unconnected-(U41-NC-Pad17)")
 			(class "Default")
 			(node
@@ -30273,7 +30348,7 @@
 			)
 		)
 		(net
-			(code "213")
+			(code "214")
 			(name "unconnected-(U41-NC-Pad18)")
 			(class "Default")
 			(node
@@ -30284,7 +30359,7 @@
 			)
 		)
 		(net
-			(code "214")
+			(code "215")
 			(name "unconnected-(U41-NC-Pad19)")
 			(class "Default")
 			(node
@@ -30295,7 +30370,7 @@
 			)
 		)
 		(net
-			(code "215")
+			(code "216")
 			(name "unconnected-(U42-0P1V-Pad12)")
 			(class "Default")
 			(node
@@ -30306,7 +30381,7 @@
 			)
 		)
 		(net
-			(code "216")
+			(code "217")
 			(name "unconnected-(U42-0P2V-Pad11)")
 			(class "Default")
 			(node
@@ -30317,7 +30392,7 @@
 			)
 		)
 		(net
-			(code "217")
+			(code "218")
 			(name "unconnected-(U42-0P8V-Pad9)")
 			(class "Default")
 			(node
@@ -30328,7 +30403,7 @@
 			)
 		)
 		(net
-			(code "218")
+			(code "219")
 			(name "unconnected-(U42-1P6V-Pad8)")
 			(class "Default")
 			(node
@@ -30339,7 +30414,7 @@
 			)
 		)
 		(net
-			(code "219")
+			(code "220")
 			(name "unconnected-(U42-6P4V1-Pad5)")
 			(class "Default")
 			(node
@@ -30350,7 +30425,7 @@
 			)
 		)
 		(net
-			(code "220")
+			(code "221")
 			(name "unconnected-(U42-6P4V2-Pad4)")
 			(class "Default")
 			(node
@@ -30361,7 +30436,7 @@
 			)
 		)
 		(net
-			(code "221")
+			(code "222")
 			(name "unconnected-(U42-NC-Pad2)")
 			(class "Default")
 			(node
@@ -30372,7 +30447,7 @@
 			)
 		)
 		(net
-			(code "222")
+			(code "223")
 			(name "unconnected-(U42-NC-Pad17)")
 			(class "Default")
 			(node
@@ -30383,7 +30458,7 @@
 			)
 		)
 		(net
-			(code "223")
+			(code "224")
 			(name "unconnected-(U42-NC-Pad18)")
 			(class "Default")
 			(node
@@ -30394,7 +30469,7 @@
 			)
 		)
 		(net
-			(code "224")
+			(code "225")
 			(name "unconnected-(U42-NC-Pad19)")
 			(class "Default")
 			(node
@@ -30405,7 +30480,7 @@
 			)
 		)
 		(net
-			(code "225")
+			(code "226")
 			(name "unconnected-(U43-DNC-Pad7)")
 			(class "Default")
 			(node
@@ -30416,7 +30491,7 @@
 			)
 		)
 		(net
-			(code "226")
+			(code "227")
 			(name "unconnected-(U43-NC-Pad3)")
 			(class "Default")
 			(node
@@ -30427,7 +30502,7 @@
 			)
 		)
 		(net
-			(code "227")
+			(code "228")
 			(name "unconnected-(U44-NC-Pad4)")
 			(class "Default")
 			(node
@@ -30438,7 +30513,7 @@
 			)
 		)
 		(net
-			(code "228")
+			(code "229")
 			(name "unconnected-(U45-NC-Pad4)")
 			(class "Default")
 			(node
@@ -30449,7 +30524,7 @@
 			)
 		)
 		(net
-			(code "229")
+			(code "230")
 			(name "unconnected-(U46-NC-Pad4)")
 			(class "Default")
 			(node
@@ -30460,7 +30535,7 @@
 			)
 		)
 		(net
-			(code "230")
+			(code "231")
 			(name "unconnected-(U52-ALERT-Pad3)")
 			(class "Default")
 			(node
@@ -30471,7 +30546,7 @@
 			)
 		)
 		(net
-			(code "231")
+			(code "232")
 			(name "unconnected-(U53-ALERT-Pad2)")
 			(class "Default")
 			(node

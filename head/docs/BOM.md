@@ -3,7 +3,7 @@
 Written by `python3 tools/bom.py 2` on 2026-12-24 from the model and JLCPCB's stock and prices that day; do not edit.
 USD, parts alone: no attrition, feeder fees or assembly.
 
-**322 parts in 82 lines, 62 of them not in JLCPCB's basic set; $192 a board in parts.**
+**323 parts in 84 lines, 63 of them not in JLCPCB's basic set; $192 a board in parts.**
 
 | value | part | JLCPCB | a board | each | a board, USD | stock | |
 |---|---|---|---|---|---|---|---|
@@ -41,18 +41,20 @@ USD, parts alone: no attrition, feeder fees or assembly.
 | 2x20 | PZ254V-12-40P | C22465944 | 1 | 0.257 | 0.26 | 1181 |  |
 | 0p4 RF | GJM1555C1HR40WB01D | C88900 | 3 | 0.076 | 0.23 | 13848 |  |
 | SN74LVC2G04 | SN74LVC2G04DCKR | C105251 | 1 | 0.199 | 0.20 | 37801 |  |
-| 10u 16V | CL21B106KOQNNNE | C95841 | 5 | 0.038 | 0.19 | 560414 |  |
 | 3n3 C0G | GRM1885C1H332JA01D | C77036 | 8 | 0.022 | 0.18 | 18602 |  |
 | 1p5 RF | GJM1555C1H1R5WB01D | C76901 | 4 | 0.044 | 0.17 | 39328 |  |
+| 10u 16V | CL21B106KOQNNNE | C95841 | 4 | 0.038 | 0.15 | 560414 |  |
 | 18n | LQW15AN18NJ00D | C82917 | 3 | 0.046 | 0.14 | 72022 |  |
 | 22u 16V | CL31A226KOHNNNE | C90146 | 2 | 0.061 | 0.12 | 255784 |  |
+| 4u7 50V | GRM21BZ71H475KE15L | C437557 | 1 | 0.120 | 0.12 | 140074 |  |
 | 0p2 RF | GJM1555C1HR20WB01D | C76908 | 3 | 0.037 | 0.11 | 45837 |  |
 | 22u 10V | CL21A226MPQNNNE | C29277 | 4 | 0.026 | 0.10 | 160767 |  |
 | 100n | CL05B104KO5NNNC | C1525 | 37 | 0.002 | 0.09 | 42714146 | basic |
 | SMAJ7.0A | SMAJ7.0A | C266335 | 1 | 0.074 | 0.07 | 7909 |  |
 | 1u | CL05A105KA5NQNC | C52923 | 17 | 0.004 | 0.07 | 11966180 | basic |
+| SMAJ26A | SMAJ26A | C309879 | 1 | 0.054 | 0.05 | 169878 |  |
 | 16R5 | ERJ2RKF16R5X | C2076780 | 9 | 0.005 | 0.04 | 81524 |  |
-| SMAJ13A | SMAJ13A | C153724 | 1 | 0.042 | 0.04 | 60143 |  |
+| 2u2 50V | CL10A225KB8NNNC | C913904 | 1 | 0.029 | 0.03 | 456586 |  |
 | 100p | 0402CG101J500NT | C1546 | 19 | 0.002 | 0.03 | 3285729 | basic |
 | 10u 25V | CL21A106KAYNNNE | C15850 | 1 | 0.022 | 0.02 | 9146653 | basic |
 | 4n7 C0G | GRM1885C1H472JA01D | C85980 | 1 | 0.020 | 0.02 | 19395 |  |
@@ -64,7 +66,6 @@ USD, parts alone: no attrition, feeder fees or assembly.
 | 330R | 0402WGF3300TCE | C25104 | 9 | 0.001 | 0.01 | 2057156 | basic |
 | 536R | FRC0402F5360TS | C5153974 | 8 | 0.001 | 0.01 | 28792 |  |
 | 10n | CL05B103KB5NNNC | C15195 | 3 | 0.003 | 0.01 | 4246918 | basic |
-| 1u 25V | CL10B105KA8NNNC | C29936 | 1 | 0.008 | 0.01 | 4324716 |  |
 | 100R | 0805W8F1000T5E | C17408 | 2 | 0.003 | 0.01 | 4307738 | basic |
 | 5k1 | 0402WGF5101TCE | C25905 | 8 | 0.001 | 0.01 | 8545865 | basic |
 | 100R | 0402WGF1000TCE | C25076 | 5 | 0.001 | 0.01 | 7844984 | basic |
@@ -77,6 +78,7 @@ USD, parts alone: no attrition, feeder fees or assembly.
 | 82p | 0402CG820J500NT | C45501 | 1 | 0.003 | 0.00 | 79452 |  |
 | 2R | FRC0402F2R00TS | C2998051 | 2 | 0.001 | 0.00 | 928745 |  |
 | 4k7 | 0402WGF4701TCE | C25900 | 2 | 0.001 | 0.00 | 13689996 | basic |
+| 100R | 0603WAF1000T5E | C22775 | 1 | 0.002 | 0.00 | 11677663 | basic |
 | 270R | FRC0402F2700TS | C2909342 | 1 | 0.001 | 0.00 | 778207 |  |
 | 37R4 | 0402WGF374JTCE | C25108 | 1 | 0.001 | 0.00 | 23568 |  |
 | 27R | 0402WGF270JTCE | C25100 | 1 | 0.001 | 0.00 | 314006 |  |

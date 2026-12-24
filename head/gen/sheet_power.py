@@ -6,7 +6,7 @@ from sch import *      # noqa: F401,F403
 G = 2.54
 PAPER = "A3"
 TITLE = "supplies"
-SAYS = "6 V and 12 V in; six linear regulators; no switching converter on this board."
+SAYS = "6 V and 12 to 25 V in; six linear regulators; no switching converter on this board."
 
 
 def big(ref, rail, x, y, says):
@@ -64,13 +64,19 @@ def draw(c):
     for net, d, caps, xx in (("V6", "D1", ("C4001", "C4002"), x), ("V12", "D2", ("C4003",), x + 34 * G)):
         flag(net, xx, port_y)
         last = (xx, port_y)
+        if net == "V12":                                # the battery's lead ends in a resistor: then the suppressor, then the regulator
+            last = ser("R4003", xx, port_y)
         for part in (d,) + caps:
             p = (last[0] + 6 * G, port_y)
             W(last, p)
             down(part, *p)
             last = p
-    note(38.1, 86.0, "V6 is 5.7 to 6.5 V, up to 2 A; V12 is 10.5 to 13 V, a few mA; both from the digitizer or a bench supply. The suppressors also catch a reversed supply: they "
-         "conduct, and the supply's current limit does the rest.", cols=62)
+        if net == "V12":
+            W(last, (last[0] + 6 * G, port_y))
+            flag("V12F", last[0] + 6 * G, port_y, rot=180)
+    note(38.1, 86.0, "V6 is 5.7 to 6.5 V, up to 2 A, from the digitizer's converter or a bench supply. V12 is 10.5 to 26 V at 5 mA: 12 V on the bench, and in flight the "
+         "battery itself, 4S to 6S, so that the digitizer needs no converter for it. R4003 limits what D2 has to carry and, with C4003, takes the motor controllers' ripple "
+         "off (300 to 600 Hz). The suppressors also catch a reversed supply: they conduct, and the supply's current limit, or R4003, does the rest.", cols=62)
     big("U41", "5V_PA", 68.58, 129.54, "TPS7A4700, 5 V for the power amplifier alone, whose current steps when it is keyed. Each pin that is grounded adds its name to 1.4 V: 0P4V always, "
                                        "3P2V through R4101, so 5.0 V. Move that resistor to R4102 and it is 3.4 V: the amplifier idles at 0.35 A whatever it sends, and a "
                                        "lower supply is the cheap way to halve its heat. Its maker allows 3.15 to 5.5 V; try it on the bench (BRINGUP.md, step 8b).")
@@ -82,7 +88,7 @@ def draw(c):
     xb = a[0] - 2 * G
     bar([a, en], xb)
     W((xb, y), (xb - 5 * G, y))
-    flag("V12", xb - 5 * G, y)
+    flag("V12F", xb - 5 * G, y)
     down("C4301", xb - 3 * G, y, text="left")
     q, fb, nr = xy(u, "OUT"), xy(u, "FB"), xy(u, "NR")
     x1, x2, x3 = q[0] + 3 * G, q[0] + 9 * G, q[0] + 14 * G
@@ -107,7 +113,7 @@ def draw(c):
     small("U44", "3V3_PLL", 68.58, 205.74, "LP5907, 3.3 V: the synthesizer and the crystal oscillator.")
     small("U45", "3V0_VCO", 170.18, 205.74, "LP5907, 3.0 V: the oscillator alone. 6.5 uV of noise on a supply that would tune it.")
     small("U46", "3V3_D", 271.78, 205.74, "LP5907, 3.3 V: the switches, the attenuator, the I2C parts.")
-    for k, net in enumerate(("V6", "V12", "5V_PA", "5V_RX", "9V0", "3V3_PLL", "3V0_VCO", "3V3_D", "GND")):
+    for k, net in enumerate(("V6", "V12F", "5V_PA", "5V_RX", "9V0", "3V3_PLL", "3V0_VCO", "3V3_D", "GND")):
         xt = 45.72 + 9 * G * k
         tp("TP%d" % (k + 1), xt, 256.54)
         supply(net, xt, 256.54 + G, rot=0 if net == "GND" else 180)

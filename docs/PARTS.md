@@ -48,3 +48,21 @@ Watch: LMX2491 (44 in stock), LFCN-6000+ (18).
 
 62 of the 79 lines are not in JLCPCB's basic set, and each such line costs a feeder fee (about $3, from memory). That is as much as a board's
 parts, so before the order it is worth a pass to merge odd resistor values.
+
+## For a second version
+
+Marked by Jason on 2026-12-24: **the amplifier stays as it is for the first boards, unless a better one is in stock right before the
+build**, and a change of amplifier is the first item of a possible rev B.
+
+| what | why | what would be wanted | what it costs |
+|---|---|---|---|
+| The power amplifier | The QPA9501 is a linear 1 W Wi-Fi amplifier: 0.35 A with nothing sent, 2.3 W of heat at 100 mW and 2.8 W at 250 mW. In the stack, with air on one face, its junction is over its limit ([LAYOUT.md](LAYOUT.md)) | A stage that saturates at 24 to 27 dBm in 5.65 to 5.925 GHz and takes under 1 W from its supply at 250 mW out: about 0.5 W of heat where there is 2.8 | The transmitter's corner laid again: the amplifier's land, its match and bias, the pad and attenuator's levels ahead of it, the harmonic filter after it (a saturated stage makes more harmonics: the low-pass has 33 dB at the second and 22 dB at the third) |
+
+Candidates named by the review, **none of whose data sheets has been read**: HMC406MS8G, HMC407MS8G, SE5003L1, SKY85402. None was in
+JLCPCB's stock on 2026-12-24. `head/mfg/make_release.py` asks for them every time it makes the release and prints what it finds under
+WATCH, so "right before the build" needs nobody's memory. If one shows stock, the order of work is: read its data sheet (output and
+current against input power, supply, land), put it through `sim/level_plan.py` and `sim/thermal.py`, and only then decide.
+
+Until then the first boards have two helps: the amplifier's supply can be moved from 5.0 to 3.4 V (R4101 to R4102; BRINGUP.md step 8b),
+and the board's bare back takes a plate.
+

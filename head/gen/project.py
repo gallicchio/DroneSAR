@@ -35,7 +35,7 @@ LIMITS = {
 }
 
 RF_NETS = sorted({ln[0] for ln in RP.LINES})
-SUPPLIES = ("V6", "V12", "5V_PA", "5V_RX", "9V0", "3V3_PLL", "3V0_VCO", "3V3_D")
+SUPPLIES = ("V6", "V12", "V12F", "5V_PA", "5V_RX", "9V0", "3V3_PLL", "3V0_VCO", "3V3_D")
 # name, track, clearance, via dia, via drill, diff-pair width, diff-pair gap
 CLASSES = [
     ("Default", 0.15, 0.127, 0.45, 0.25, 0.15, 0.15),

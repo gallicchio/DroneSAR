@@ -22,6 +22,8 @@ sim/**/out/
 sim/**/*.h5
 sim/**/*.npy
 sim/**/tmp*/
+/antenna/sim/out/
+/antenna/**/*.h5
 
 # Gateware and firmware build products.
 /gateware/build*/

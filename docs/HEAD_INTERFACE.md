@@ -35,7 +35,7 @@ against the circuit. Levels are computed or from data sheets; **nothing is measu
 
 **Why an ordinary header.** The fastest thing here is a 50 MHz pair; the echoes are under 6 MHz. A 2.54 mm header is 14 cents, stands
 vibration when standoffs hold the boards, and takes the loose leads of a lab bench. A finer connector would save 20 mm of board and cost
-the bench its access. **It is not a Raspberry Pi header and must not be mistaken for one**: 12 V is on pin 40. The boards' outline and
+the bench its access. **It is not a Raspberry Pi header and must not be mistaken for one**: up to 25 V is on pin 40. The boards' outline and
 standoffs have to make that impossible, not a label.
 
 ## The boards' shape
@@ -175,16 +175,27 @@ for the whole 1 A that is guaranteed. The digitizer's firmware enforces it.
 | pin | volts | at most | what for |
 |---|---|---|---|
 | V6 | 5.7 to 6.5 | 0.8 A with the amplifier asleep, 1.2 A with it awake and silent, 1.5 A at 250 mW, 1.7 A at full power (from its efficiency curve); allow 2 A. It steps by 0.5 to 0.7 A in 0.4 us each time PA_EN changes, 909 times a second | two 5 V regulators |
-| V12 | 10.5 to 13 | 10 mA | the oscillator's tuning voltage |
+| V12 | **10.5 to 26** | 10 mA | the oscillator's tuning voltage. 12 V on the bench; **in flight the battery itself, 4S to 6S** (12.0 V empty to 25.2 V full), which is why the digitizer needs no converter for it |
 
 All the head's regulators are linear. The digitizer's switching converter that makes V6 has to stay out of 50 kHz to 5.6 MHz or be
 filtered; how far down is a number for the digitizer's design. No order is asked of the two supplies.
+
+**The system's power comes in on one XT60 from a 4S to 6S battery, split off the flight battery** (Jason, 2026-12-24); a 12 V bench supply
+should work as well, which it does: 12 V is the bottom of a 4S pack. The digitizer makes V6 from it with a switching converter. The pin
+called V12 it does not have to make at all. All that pin feeds is one 9 V regulator drawing 5 mA for the oscillator's tuning voltage,
+and a linear regulator cannot make 12 V from a 4S pack that is itself at 12 to 13 V when nearly empty: asking for "12 V" would have
+cost the digitizer a second, step-up converter, one more thing that switches beside a receiver. So the head takes the battery on that
+pin as it is. Behind the pin stand R4003 (100 ohm), then a 26 V suppressor and 50 V capacitors, then the regulator, which is good to
+35 V. The resistor limits what the suppressor must carry when the battery's lead rings, and with the capacitors takes the motor
+controllers' ripple off above some 300 to 600 Hz before the regulator takes off 50 dB more. It drops 0.5 V, so the pin wants 10.5 V at
+least. The digitizer adds a fuse and its own suppressor at the XT60. (Until 2026-12-24 this pin was 10.5 to 13 V, with a 13 V suppressor
+and 25 V capacitors.)
 
 ## On the bench, before there is a digitizer
 
 Step by step, with the values to expect: [BRINGUP.md](BRINGUP.md). In short:
 
-- A lab supply on V6 and V12 with its current limit at 2 A and 50 mA.
+- A lab supply on V6 and V12 with its current limit at 2 A and 50 mA: 6.0 V and 12 V (V12 takes anything from 10.5 to 26 V).
 - **A fan, whenever the board has power.** In still air the amplifier passes its maker's 170 C limit, and with it asleep the board still settles near 83 C (computed, `sim/thermal.py`).
 - Loose leads from any 3.3 V FPGA board or microcontroller to the control lines.
 - Six MMCX jacks: SYN (the sweep, about 0 dBm), CLK (50 MHz), and one leg each of I1, Q1, I2 and Q2. One leg is half of the pair's voltage.

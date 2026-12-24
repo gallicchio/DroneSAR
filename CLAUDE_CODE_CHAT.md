@@ -557,3 +557,7 @@ Sources: [NTIA TR-20-544](https://its.ntia.gov/publications/download/TR-20-544.p
 [47 CFR 97.307](https://www.law.cornell.edu/cfr/text/47/97.307), [Forstén on autofocus and calibration](https://hforsten.com/synthetic-aperture-radar-autofocus-and-calibration.html),
 [Forstén's interferometric radar](https://hforsten.com/interferometric-synthetic-aperture-radar-drone.html), [UPC ARBRES](https://www.mdpi.com/1424-8220/13/3/3204),
 [DLR's drone SAR](https://elib.dlr.de/202949/1/2023145311.pdf), [DJI O4 specifications](https://www.dji.com/o4-air-unit/specs), [FPV channels](https://oscarliang.com/fpv-channels).
+
+## Prompt 7 (2026-12-24, 07:07)
+
+> My decisions: amplifier as is unless another comes in stock right before I build. Mark this for possible rev B. Yes on flight. Yes on antennas. Start that design now. Start the X band design and antennas too. I don't fully understand "12 V from the battery". I want this to take an XT60 from a 4S to 6S  battery (split off from the drone battery). If you're asking if i also want to run it on 12 V (less thab 4S's lower limit), it would be convenient, but not necessary.

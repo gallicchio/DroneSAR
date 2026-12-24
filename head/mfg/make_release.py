@@ -298,7 +298,7 @@ def code_value_check(smt, refresh):
 
 
 OHM = {"r": 1.0, "k": 1e3, "m": 1e6}
-VOLTS = {"V6": 6.5, "V12": 13.0, "V9": 9.5}          # V: the most a rail may have; every other net of the board is 5 V or less
+VOLTS = {"V6": 6.5, "V12": 26.0, "V12F": 26.0, "9V0": 9.5}          # V: the most a rail may have; every other net of the board is 5 V or less
 STANDARDS = ()
 
 
@@ -512,10 +512,34 @@ def notes(smt, by, fits, unchecked, moved, boards, assembled, refresh, drc, nf, 
     N += ["  %-46s %9.2f" % r for r in rows]
     N += ["  a working board: %.0f" % (rows[-1][1] / assembled), "  Fees: a real cart for the same stack-up, 2026-10-09, scaled to this board's area. Not in it: the drilling charge.", ""]
     N += ["THIN STOCK (less than three times what this order buys):"] + (["  " + t for t in thin] or ["  none"]) + [""]
+    N += ["WATCH (Jason, 2026-12-24: the amplifier stays as it is unless a better one is in stock right before the build):"] + watch(refresh) + [""]
     N += ["Checks passed: DRC clean (%s); %d filled zone polygons; every part has a code whose description matches its value and" % (drc, nf),
           "package. Land patterns: %s (FOOTPRINT_CHECK.txt)." % fp_verdict, "Files: " + ", ".join(gfiles)]
     open(os.path.join(OUT, "FABRICATION_NOTES.txt"), "w").write("\n".join(N) + "\n")
     return N
+
+
+# Amplifiers the review of 2026-12-24 named as nearer to what a steady 0.1 to 0.25 W needs than the linear 1 W part on the board. None was in
+# stock then and NONE OF THEIR DATA SHEETS HAS BEEN READ: stock here is a reason to read one, not to fit it. Wanted: a saturated output of
+# 24 to 27 dBm at 5.65 to 5.925 GHz, and under 1 W from the supply at 250 mW out (the part fitted takes 3.3 W). A change of amplifier is a
+# change of the transmitter's corner of the board: docs/PARTS.md, "For a second version".
+WATCH = ("HMC406MS8G", "HMC407MS8G", "SE5003L1", "SKY85402")
+
+
+def watch(refresh=False):
+    out = []
+    for kw in WATCH:
+        try:
+            rows = jlc_api.search(kw, page_size=20, refresh=refresh)[0]
+        except Exception as e:                          # the network: say so and go on, this is not a gate
+            out.append("  %s: not asked (%s)" % (kw, str(e)[:60]))
+            continue
+        hit = [(r.get("componentCode"), r.get("componentModelEn"), r.get("stockCount") or 0) for r in rows
+               if kw.lower() in (r.get("componentModelEn") or "").lower()]
+        n = sum(h[2] for h in hit)
+        out.append("  %-12s %s" % (kw, "IN STOCK: " + ", ".join("%s %s %d" % h for h in hit if h[2]) + ". Read its data sheet before the order."
+                                   if n else "none in stock" + ("" if hit else " (not listed)")))
+    return out
 
 
 def main(argv):

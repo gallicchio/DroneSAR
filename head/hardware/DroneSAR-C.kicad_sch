@@ -673,17 +673,6 @@
 		)
 		(uuid "8a0825a0-8950-e0d9-01dc-6ff081b56cdd")
 	)
-	(text "6 V and 12 V in; six linear regulators; no"
-		(exclude_from_sim no)
-		(at 27.94 241.3 0)
-		(effects
-			(font
-				(size 1.5 1.5)
-			)
-			(justify left bottom)
-		)
-		(uuid "8e2a06a3-524b-d539-7c4f-05ed655d009b")
-	)
 	(text "Supplies"
 		(exclude_from_sim no)
 		(at 27.94 236.22 0)
@@ -731,6 +720,17 @@
 			(justify left bottom)
 		)
 		(uuid "a33c8fbc-b0fe-6307-78ee-4abf6df8caaa")
+	)
+	(text "6 V and 12 to 25 V in; six linear regulators; no"
+		(exclude_from_sim no)
+		(at 27.94 241.3 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "ab5201b4-470b-989a-bb9d-b2b7781641f5")
 	)
 	(text "harmonic filter, and a switch: H, V or a dummy load."
 		(exclude_from_sim no)

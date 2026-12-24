@@ -26,7 +26,10 @@ from lib import C, R, L                                                 # noqa: 
 
 def rails(c):
     c.rail("V6", 6.0, lo=5.7, hi=6.5, source="the digitizer, or the bench: 2 A")
-    c.rail("V12", 12.0, lo=10.5, hi=13.0, source="the digitizer, or the bench: 20 mA")
+    # "V12" is 12 V on the bench and the battery itself in flight, 4S to 6S (Jason, 2026-12-24): 12.0 V empty to 25.2 V full. It feeds
+    # one 9 V regulator that draws 5 mA, so the digitizer needs no converter for it: it passes the battery through.
+    c.rail("V12", 12.0, lo=10.5, hi=26.0, source="the digitizer (the battery, 4S to 6S), or the bench at 12 V: 10 mA")
+    c.rail("V12F", 11.5, lo=10.0, hi=26.0, source="V12 through R4003")
 
 
 def supply_47(c, ref, rail, choose=False):
@@ -60,19 +63,24 @@ def power(c):
     12 V is for the VCO's tuning voltage only."""
     c.block = "power"
     c.add("D1", lib.tvs("SMAJ7.0A"), K="V6", A="GND")
-    c.add("D2", lib.tvs("SMAJ13A"), K="V12", A="GND")
+    # R4003 first, then the suppressor: whatever the battery lead does, D2 carries (V - 30 V) / 100 ohm and holds the regulator's
+    # input under its 36 V. The resistor also makes a low-pass with C4003 at 300 to 600 Hz for the motor controllers' ripple, and costs
+    # 0.5 V at 5 mA. 0603: it takes the 8 W, 0.3 ms pulse of a battery plugged in (an estimate from makers' pulse curves).
+    c.two("R4003", R("100R", "0603"), "V12", "V12F")
+    c.add("D2", lib.tvs("SMAJ26A"), K="V12F", A="GND")
     c.two("C4001", C("22u 16V", "1206"), "V6", "GND")
     c.two("C4002", C("22u 16V", "1206"), "V6", "GND")
-    c.two("C4003", C("10u 25V", "0805"), "V12", "GND")
+    c.two("C4003", C("4u7 50V", "0805"), "V12F", "GND")     # with C4301 some 2.5 uF are left at a full 6S pack's 25.2 V (an estimate from
+    #                                                         typical bias curves, to be read off the makers'); the regulator asks 2.2
     # The amplifier is a linear one that idles at 0.35 A whatever it sends, and its junction is the hottest thing on the board
     # (sim/thermal.py). Its maker allows 3.15 to 5.5 V and gives curves at 5 V only. So 5 V is fitted, and one resistor moved makes 3.4 V,
     # to be tried on the bench: about 3 dB less power to be had, and by an estimate half the heat (docs/BRINGUP.md, step 8b).
     supply_47(c, "U41", "5V_PA", choose=True)
     supply_47(c, "U42", "5V_RX")
-    c.add("U43", lib.tps7a49(), IN="V12", EN="V12", OUT="9V0", FB="FB_9V", NR="NR_43", GND="GND", EP="GND", NC=None, DNC=None)
-    c.regulator("U43", "OUT", "9V0", 9.06, 0.035, "V12", dropout=0.6, imax=150)
-    c.two("C4301", C("1u 25V", "0603"), "V12", "GND")
-    c.two("C4302", C("10u 16V", "0805"), "9V0", "GND")
+    c.add("U43", lib.tps7a49(), IN="V12F", EN="V12F", OUT="9V0", FB="FB_9V", NR="NR_43", GND="GND", EP="GND", NC=None, DNC=None)
+    c.regulator("U43", "OUT", "9V0", 9.06, 0.035, "V12F", dropout=0.6, imax=150)
+    c.two("C4301", C("2u2 50V", "0603"), "V12F", "GND")
+    c.two("C4302", C("10u 25V", "0805"), "9V0", "GND")      # 25 V, not 16: the release's check had this net under a wrong name until 2026-12-24
     c.two("C4303", C("10n"), "NR_43", "GND")
     c.two("C4304", C("10n"), "9V0", "FB_9V")
     c.two("R4301", R("66k5"), "9V0", "FB_9V")
@@ -80,7 +88,7 @@ def power(c):
     supply_59(c, "U44", "3V3_PLL", "3.3")
     supply_59(c, "U45", "3V0_VCO", "3.0")
     supply_59(c, "U46", "3V3_D", "3.3")
-    for k, net in enumerate(("V6", "V12", "5V_PA", "5V_RX", "9V0", "3V3_PLL", "3V0_VCO", "3V3_D", "GND")):
+    for k, net in enumerate(("V6", "V12F", "5V_PA", "5V_RX", "9V0", "3V3_PLL", "3V0_VCO", "3V3_D", "GND")):
         c.add("TP%d" % (k + 1), lib.test_pad(), **{"1": net})
 
 
@@ -359,7 +367,7 @@ def rf_nets(c):
 
 
 STATES = [dict(name="running"), dict(name="digitizer not configured", configured=False),
-          dict(name="head unpowered", off=("V6", "V12"))]
+          dict(name="head unpowered", off=("V6", "V12", "V12F"))]
 
 
 # loads that reach their part through a choke, not a supply pin: qpl9503, 56 mA typical and 90 at most, each
