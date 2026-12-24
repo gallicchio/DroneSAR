@@ -863,3 +863,117 @@ Sources: the data sheets in `datasheets/` (LMX2491, PE43711, QPA9501, QPA0813, S
 ## Prompt 13 (2026-12-24, 12:56, while Prompt 12 was being answered)
 
 > Keep going to get a reviewed board ready to submit.
+
+## Response 9 2026-12-24 12:54 - 14:06 Claude Fable 5.2
+
+(To Prompts 12 and 13.)
+
+### Where the head stands
+
+**The C-band head is reviewed and ready to submit. Nothing is ordered, nothing is pushed, and nothing has been built or measured.**
+The board file passes every gate, the release in `head/mfg/release/` was made from exactly that file (the hash in `made_from.txt`
+agrees), and three readers who had only the files have been through it. The review that gathers all of it, with what each gate
+cannot see, is [`docs/reviews/2026-12-24-before-the-order.md`](docs/reviews/2026-12-24-before-the-order.md).
+
+Your two defaults are recorded (Prompt 12): the five lines into an unpowered head stay low by rule in the controller's logic and the
+buffer goes on the rev B list; the X-band panel and coupon come before that head's schematic.
+
+### The fault that would have cost the boards
+
+The order's own files went to two reviewers who had nothing else, Kimi K3.1 Pro and Claude Opus, each on a made copy outside the
+repository. **Each found the same blocker alone: U45, the oscillator's 3.0 V regulator, was a quarter turn off its pads in the
+placement file.** The rotation table held one correction for the package, read in a preview of another board; JLCPCB draws this part
+lying the other way. It has an entry for its own code now, and the release script lays every part of three pads or more on JLCPCB's
+drawing and stops where the two disagree. It stopped at U45 and at nothing else. The new rotation is predicted from their drawing and
+not yet seen, so U45 is the first thing to look at in the placement preview.
+
+### What else the two found, and what changed
+
+| finding | done |
+|---|---|
+| The four edge jacks stand past two adjacent edges, so they asked for rails on two adjacent edges: a request outside the order form, on a board that is under 70 by 70 mm and gets rails anyway | **The jacks are soldered by hand**, with the frames and the header. A default I chose: see below |
+| R4102, which is not fitted, had paste on its lands; a bridge across it would make 6.6 V of the amplifier's 5.0 V | No paste on any part the assembler does not place; a check fails on it, and a planted fault proves the check |
+| 54 holes stand in pads under paste and are labelled component holes in the drill file | The order's remark names every hole of 0.25 and 0.30 mm, 1017 of them, counted from the board |
+| The shield frames were in no list | The hand-solder list is made from the circuit: J1 to J4, J20, SH1 to SH3 |
+| No pin 1 mark at nine parts | A dot at each (U13, U14, U21, U31, T20, T30, D2, D20, D30) |
+
+Two of Kimi's findings were not so: "ink on every pad" (it counted shapes in the legend file without their polarity: they take ink
+away) and "text under 0.8 mm" (it read width as height). Both misreadings are in the brief for the next reviewer. All twelve findings
+with their answers are in [`design_reviews/README.md`](design_reviews/README.md).
+
+### A walk of every signal path
+
+A third reader, a Claude Fable agent with the netlist, the board, the interface and the data sheets, followed every signal from pin
+to pin and held every pin against its data sheet's application circuit: 60 paths, 487 pins. **It found no wiring error.** It found
+five things that had no rule. None changes the board:
+
+1. **The transmit switch's fourth position, which nothing uses, ends in one 0402 resistor of a sixteenth of a watt**, and the
+   amplifier would put a ninth of a watt into it. Nothing forbade the state. The controller's logic now never switches the amplifier
+   on there. A test asked for sweeps there: eight were sent before the change, none after. The rule is also in the driver and in the
+   model of the head that the controller is tested against (26 rules, each broken on purpose and caught). Every test of the
+   controller and the driver passes with it, and the bench bitstream still builds.
+2. **"4 dB is 250 mW" was one typical amplifier's figure.** Its gain is 29.5 to 36 dB by its data sheet, so one setting gives 15 to
+   30 dBm from board to board. Each board's power is now set from its own measurement in step 7 of the bring-up, with the analyzer
+   or the amplifier's own detector.
+3. **The synthesizer's RF input** is in the middle of its window with typical parts and 2 dB under it with three parts at their
+   minimums together. I left the resistor as it is: more level there trades this corner for the opposite one. The bring-up says what
+   a starved input looks like and which resistor cures it.
+4. **The transmit jacks have no path to ground for DC**, and a slot-fed patch has none either. The antenna's feed board gets one;
+   on the head it is on the rev B list.
+5. Three sentences of the interface were wrong or missing: the calibration memory holds 128 writable bytes, not 256; the slow
+   converter must be set to its wider range before it is believed; the I2C lines get no pull-up on the controller's side.
+
+Its document is [`design_reviews/2026-12-24_Claude-Fable_paths/PATHS.md`](design_reviews/2026-12-24_Claude-Fable_paths/PATHS.md).
+Two data sheets it could not find were in BenchRF's folder and are here now (the receive jacks' diode, the SMA jack). One is still to
+fetch: the 18 nH choke's. It is a wire-wound Murata, the same kind as the Coilcraft the amplifier's data sheet names; its
+self-resonance is known only from distributors' listings.
+
+### The gates, proved
+
+Each gate was given the fault it exists for. On copies of the board: 8 planted, 8 found. In the circuit: the check found 2 of the 10
+it had to find on the first run (it had been told answers it should have derived: a regulator's voltage, a diode's direction, an
+enable's level); it now finds all 10. The circuit itself had none of these faults.
+
+### What it cost, and one thing to know
+
+Kimi's second review cost $3.95 (28 minutes, cap $8); the OpenRouter key had $20.20 left of $100 afterwards. GPT-6.3 Astra, which
+the guide says to run first, was not run: those are your Copilot credits and you had named Kimi only.
+
+The first Kimi review (Prompt 11) ran on a clone inside the repository. So that reviewer could read the chat log, and its tool
+outputs carried your home directory's path to OpenRouter. Your e-mail address is not in that session's record. The second round
+used made copies outside the repository with names replaced, and that is how reviews are started now.
+
+### Three choices of mine that are yours to reverse
+
+1. **The jacks by hand.** JLCPCB would have had to be sent them as consigned parts and asked for rails the form does not offer. By
+   hand it is four more parts on a list that already had the header and the frames.
+2. **R501 stays 115 ohm** (item 3 above).
+3. **The controller's two power limits (4 dB, and 8 dB on the dummy load) stay fixed numbers for now.** They are right for a typical
+   amplifier. Limits read from each board's own memory are listed as not there yet in `gateware/README.md`.
+
+### Yours, before paying
+
+1. Buy: HMC431LP4E x 3, ADL5380ACPZ x 5 and HHM1907B1 x 12 to send to JLCPCB as consigned parts; for home, ten 132322 jacks, the
+   three frames with covers, the header (`docs/PARTS.md`).
+2. On the day: `python3 head/build.py --checks`, then `python3 head/mfg/make_release.py`. It orders nothing and stops if stock or a
+   drawing no longer agrees.
+3. Upload the three files and choose what `FABRICATION_NOTES.txt` says; paste its two remarks.
+4. In the placement preview go through `PLACEMENT_CHECKS.txt`: U45 first, then D1 and D2.
+5. Read the drilling charge off the cart, and ask whether 1091 holes are accepted under Standard PCBA.
+6. In the production file: the filled holes under the six chips and in FL2's pads, rails on two opposite edges, the jack lands
+   reaching the edge.
+
+### Commits and lessons
+
+Five local commits in DroneSAR (the last is this log), none pushed. In `ai-pcb-design`, three local commits with thirteen additions,
+none pushed: among them a
+rotation kept per part code, faults planted in the circuit model, no paste on an unfitted part, and from the walk: every position of
+a switch behind an amplifier ends in a part that can take its power, and a power limit belongs to the board, not to a table of
+typical gains. Another session had an uncommitted change in that repository; it was left as it was.
+
+Sources: JLCPCB's help pages on [assembly sizes](https://jlcpcb.com/capabilities/pcb-assembly-capabilities),
+[edge rails](https://jlcpcb.com/help/article/how-to-add-edge-rails-fiducials-for-pcb-assembly-order) and
+[after-sales questions](https://jlcpcb.com/help/article/common-pcba-after-sales-issues-and-faq); for the choke, the listings at
+[RS](https://uk.rs-online.com/web/p/surface-mount-inductors/1669792) and
+[Coilcraft's page of the 0402CS-18N](https://www.coilcraft.com/en-us/products/rf/ceramic-core-chip-inductors/0402-(1005)/0402cs/0402cs-18n);
+the data sheets in `datasheets/`; the two reviewers' reports and the walk in `design_reviews/`.
