@@ -855,3 +855,11 @@ their author found).
 
 Sources: the data sheets in `datasheets/` (LMX2491, PE43711, QPA9501, QPA0813, SMAJ26A, YSO110TR), the inventory in
 `~/lab-instrument-control`, and the reviewer's report. No web search in this turn.
+
+## Prompt 12 (2026-12-24, 12:54)
+
+> I have no strong opinion on the things to decide. Your Defaults sound good.
+
+## Prompt 13 (2026-12-24, 12:58, while Prompt 12 was being answered)
+
+> Keep going to get a reviewed board ready to submit.

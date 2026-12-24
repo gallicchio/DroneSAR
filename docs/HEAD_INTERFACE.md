@@ -117,7 +117,7 @@ for a low and 2.64 V or more for a high (0.2 and 0.8 of its supply, data sheet p
   lists the five at every build, in a state of its own ("head unpowered, its controller powered and driving"), as notes: until
   2026-12-24 it took the digitizer's outputs to be powered from the head's V6 and saw nothing. (An outside review that day, finding
   F-01, named the four; the corrected check found the fifth. A buffer on the head that tolerates a driven input without supply,
-  one more part and a new layout of that corner, is the other answer: for a rev B, or for Jason to ask for now.)
+  one more part and a new layout of that corner, is the other answer: Jason took the rule alone on 2026-12-24, and the buffer is marked for a rev B.)
 - **On the dummy load: 8 dB of attenuation or more for as long as wanted, less only for single sweeps.** The load is two resistors of an eighth of a watt; at 8 dB it takes 0.11 W, at
   4 dB all 0.25. (The first version said 31.75 dB only. But a calibration then sees the amplifier 24 dB under its working level and the attenuator in another state: calibrate at the
   setting that is flown.)

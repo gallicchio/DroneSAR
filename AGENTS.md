@@ -17,8 +17,8 @@ X-band receiver chip is taken without an evaluation board; **the 8720ES network 
 X-band panel and a coupon of that head's stack-up come before its schematic. Its amplifier's data sheet is read (it needs -5 V and an order of supplies); a shared FieldFox to 26.5 GHz may be used for bring-up. **A controller for the head and its host software are written and simulated against models of the head's chips (2026-12-24,
 [`gateware/`](gateware/README.md)); nothing of it has run on hardware.** **An outside review of the head by Kimi K3.1 Pro (2026-12-24,
 [`design_reviews/`](design_reviews/README.md)) said "do not order as it is" on four findings; each is answered there, three by proof, rule
-or check and none by a changed part. One choice from it is Jason's: a buffer on the head for the five lines that must stay low while the
-head has no power, or the rule alone (PLAN.md, section 14).** The digitizer (DroneSAR-D) is not started; what it must do is in
+or check and none by a changed part. Jason's answer to the one choice it left (Prompt 12): the five lines that must stay low while the head has no power are kept
+low by rule, in the controller's logic; a buffer on the head is marked for a rev B.** The digitizer (DroneSAR-D) is not started; what it must do is in
 `docs/HEAD_INTERFACE.md`. What Jason decided is in section 2 of
 [`PLAN.md`](PLAN.md), what is open in section 14, what comes next in section 15. The first
 session was planning by Claude Fable; the design is by Claude Opus, with Jason going through
