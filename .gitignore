@@ -46,3 +46,8 @@ __pycache__/
 .unison*
 /head/build/
 __pycache__/
+
+# Outside reviewers: their clones, their large scratch, and the runs' transcripts and usage.
+/design_reviews/_runs/
+/design_reviews/*/project/
+/design_reviews/*/work/big/
