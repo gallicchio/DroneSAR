@@ -1,0 +1,41 @@
+# DroneSAR-C: the parts and why each
+
+Stock and price are JLCPCB's on 2026-12-23. [../head/docs/BOM.md](../head/docs/BOM.md) has every line: **$186 a board in parts**, of which
+$46 is the two mixers, $30 the oscillator and $25 the four baseband amplifiers. Data sheets read: [DATASHEETS.md](DATASHEETS.md).
+
+| job | part | why this one | passed over |
+|---|---|---|---|
+| Synthesizer | LMX2491 | Ramps by itself from its registers; a trigger pin and a flag pin | ADF4159: does the same, in stock, the second choice |
+| Oscillator | HMC431LP4E | 5.5 to 6.1 GHz in one tuning band, quiet, used by Forstén | synthesizers with the oscillator inside: a sweep this wide crosses their bands |
+| Loop op amp | OPA1611 | 1.1 nV/rtHz, 27 V/us, 9 V | |
+| Clock | YXC 50 MHz, 3225 | In stock by the hundred thousand | its phase noise is not in its data sheet: measure it |
+| Buffer, low-noise amplifiers | QPL9503 | 0.9 dB, 21.6 dB, 5 V, needs little around it; one part for three places | Forstén's BGU7258: no data sheet to be had |
+| Band-pass filters | TDK DEA165538BT-2263A1 | 5150 to 5925 MHz, 0.6 dB, 17 cents | Wi-Fi filters that end at 5850 |
+| Step attenuator | PE43711 | 0.25 dB steps, wakes at full attenuation; on BenchRF | |
+| Power amplifier | QPA9501 | 32 dB, 33 dBm, 5 V, its own detector, $7, 473 in stock | SE5004L (Forstén): more current |
+| Harmonic filter | LFCN-6000 | 9 W; 30 dB at the second and third harmonics | only 18 in stock |
+| Transmit switch | PE42442 | 33 dBm at 6 GHz, four throws: H, V, dummy load, spare | |
+| Chopper | SKY13351 | 0.1 us | SKY13330 and BGS12P2: over 1 us |
+| Mixers | ADL5380 | I and Q to 6 GHz; on CostasLink, whose lessons apply | LTC5586: more to set up |
+| Baluns | HHM1907B1 | 4.9 to 5.95 GHz, 1 to 1; on CostasLink | TCM1-63AX: larger |
+| Baseband amplifiers | THS4541 | 2.2 nV/rtHz, differential, its feedback pins beside its inputs | |
+| 5 V regulators | TPS7A4700 | 4 uV of noise, 1 A | a switching converter: its lines would be among the echoes |
+| 9 V, 3.3 V, 3.0 V | TPS7A4901, LP5907 | quiet, small | |
+| Antenna jacks | Amphenol 132322 | End launch, solved on BenchRF | through-hole SMAs: poor at 6 GHz |
+| Bench jacks | BWMMCX-KE | Vertical, through-hole. Its sister BWMMCX-KEF, listed as "SMD", lies over the board's edge: **the drawing, not the listing, says which** | |
+
+## To buy and send to JLCPCB
+
+For two assembled boards, with one spare of each expensive part and a few of each small one:
+
+| part | a board | buy | why not from JLCPCB | from |
+|---|---|---|---|---|
+| HMC431LP4E | 1 | 3 | 2 in stock | DigiKey, $29.99; Newark had 37 |
+| ADL5380ACPZ | 2 | 5 | 4 in stock | not priced yet |
+| HHM1907B1 | 4 | 12 | 7 in stock | not priced yet |
+| Amphenol 132322 | 4 | 10 | 1 in stock | not priced yet; can also be soldered by hand |
+
+Watch: LMX2491 (44 in stock), LFCN-6000+ (18).
+
+62 of the 79 lines are not in JLCPCB's basic set, and each such line costs a feeder fee (about $3, from memory). That is as much as a board's
+parts, so before the order it is worth a pass to merge odd resistor values.

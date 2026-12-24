@@ -1,0 +1,88 @@
+# The system's numbers, and the choices they settled
+
+Everything here is **computed**, from data sheets' typical values, by two scripts that print the full tables:
+
+    python3 sim/level_plan.py                                       levels, noise, leakage, the baseband's filters
+    python sim/pll_sweep.py --plot                                  the sweeping loop (needs numpy, scipy, matplotlib)
+
+Nothing is measured. Change a script, not a number on this page. Still to come in stage 0: raw data simulated into a focused image.
+
+## What the radar does with frequency
+
+The transmitter sweeps from 5655 to 5920 MHz in 1 ms. An echo from a target at range R arrives 2R/c late, so it is a copy of the sweep a
+little behind. Multiply it by the sweep being sent now, and what is left is the difference: a steady tone, 1.77 kHz for every metre. A
+kilometre is 1.77 MHz. That is why the "receiver" after the mixer is an audio-like chain and the converters can be slow.
+
+## The sweeping loop
+
+The part is LMX2491 with an HMC431LP4E oscillator and an active loop filter ([images/pll_sweep.png](images/pll_sweep.png),
+[images/pll_noise.png](images/pll_noise.png)).
+
+| | |
+|---|---|
+| loop bandwidth, over the sweep | 334 to 252 kHz (the oscillator's slope falls from 121 to 94 MHz/V) |
+| phase margin | 68 degrees |
+| settled to 10 kHz after the sweep's corner | 7 us |
+| error left in the used sweep | 0.03 kHz rms |
+| highest false echo that error makes | -77 dBc at 300 m, -63 dBc at 1500 m |
+| phase noise at 100 kHz, 1 MHz, 3 MHz | -105, -117, -129 dBc/Hz |
+| tuning voltage, -40 to +85 C | 2.27 to 5.49 V |
+
+**Why an op amp.** The last line is the reason: the oscillator needs 5.5 V hot, and the charge pump, on 5 V, stops short of that. The op amp
+on 9 V makes the voltage, and the pump works into a node that never moves, which also keeps its up and down currents matched.
+
+**Why a separate oscillator.** Synthesizers with the oscillator inside (LMX2594 and its kind) switch between dozens of narrow tuning bands.
+A 265 MHz sweep would cross several, each with a recalibration and a jump in phase in the middle of the sweep.
+
+## The levels
+
+| point | level |
+|---|---|
+| oscillator | +2 dBm |
+| after the 6 dB pad and the buffer | +17.6 dBm, 1.4 dB under the buffer's compression |
+| to the transmitter, after the first splitter | +10.3 dBm |
+| at each mixer's oscillator input | +3 dBm (specified at 0) |
+| at the antenna jack, attenuator at 0, 6, 8 and 31.75 dB | 0.78 W, 210 mW, 133 mW, 0.6 mW |
+
+| receiver, jack to mixer output | |
+|---|---|
+| gain | 25.4 dB, then 28.5 dB at baseband |
+| noise figure | 2.9 dB; 3.8 beside strong leakage |
+| what the converter's own noise adds | under 0.1 dB |
+
+**Leakage rules the design**, not echoes. The strongest echo listed, a large building at 150 m, reaches 15 dB under the converter's full
+scale. The transmitter heard directly, 50 dB down across the gap between antennas, is 30 to 40 dB stronger than that:
+
+- It must not overload the mixer. With 28 dBm sent it is 11 dB under, and the isolation could fall to 42 dB before it came within 3 dB.
+- It must not reach the baseband gain. It beats at about 1 kHz, and two high-pass filters at 90 kHz take 74 dB off it.
+- It brings the oscillator's phase noise with it. Sent and heard 5 ns apart, most of that noise cancels in the mixer; at 28 dBm what is left
+  raises the floor by 3.6 dB, at 20 dBm by 0.8. Ten nanoseconds instead of five costs 4 dB more. **So: short antenna leads, and above about
+  a quarter of a watt more power mostly buys more noise.**
+
+## The choices of PLAN.md section 5, settled
+
+| choice | settled as | because |
+|---|---|---|
+| Where the mixers' oscillator is tapped | **before the power amplifier** | The receivers work with the transmitter off, and the attenuator sets the power without starving the mixers. The amplifier's own ripple is measured by the calibration path instead of cancelling |
+| How much amplifier | QPA9501, 0.13 to 0.25 W in use, 0.78 W there | Its price is $7. The power is a setting |
+| Layers | **six**, BenchRF's stack | Its 50 ohm line and its end launch are solved to 6 GHz already |
+| Shield cans | wanted over the synthesizer, the transmitter and each receiver; **none found at JLCPCB yet** | The board is to have the ground fence and pads for soldered frames whatever the source |
+| Blanking | PA_EN, one line, timed by the FPGA | Off outside the linear sweep |
+
+Three more came up on the way:
+
+- **The clock is on the head, not on the digitizer** (PLAN.md had it the other way). The synthesizer multiplies its clock's noise by 116
+  and the converters by nothing, so it sits beside the synthesizer and the digitizer gets a copy.
+- **One low-noise amplifier per receiver, not two.** One with 21.6 dB already sets the noise figure. A second would bring the leakage 22 dB
+  nearer the mixer's limit.
+- **The calibration path is chopped.** It is 2 ns long on this board, which is a beat of 530 Hz: the same high-pass filters that stop the
+  leakage would take 89 dB off it. A switch that takes 0.1 us chops it at some 500 kHz, which puts it in the middle of the echoes' band.
+
+## What is assumed
+
+- The crystal oscillator's phase noise (-155 dBc/Hz) is a guess: its data sheet gives none. It counts as much as the synthesizer's own
+  noise from 1 to 300 kHz, so it is the first thing to measure.
+- The attenuator's and switches' losses at 5.8 GHz are read off curves.
+- 50 dB between transmit and receive antennas is a target, not a finding.
+- **Harmonics of 50 MHz fall in the band** (5700, 5750, 5800, 5850, 5900 MHz). The sweep crosses each in microseconds: a short blip at five
+  known times in every sweep. The layout decides how large, and software can blank them.

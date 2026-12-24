@@ -42,7 +42,11 @@ Budget: a few thousand US dollars for a first working system (section 12).
 | First back end for the bench | The existing ECP5-2ADC-2DAC rev A | Jason, 2026-12-23 | The head is then the only new board at first. It has two ADC channels: one receiver's I and Q at a time |
 | Transmit power | **100 to 250 mW at first**, with the 1 W amplifier's place on the board as an option | Jason, 2026-12-23 | A tenth of a watt reaches a kilometre by the budget (section 4); less leakage, heat and interference |
 | Airframes | The Tarot X6 or Jason's 650-class first. **A 7-inch quadcopter is the small target**: the pod is held to about 350 g. A 5-inch needs a merged, lighter revision | Jason named the airframes, 2026-12-23; the masses are estimates (section 8) | |
-| Navigation hardware | Jason's ZED-F9P modules: one on the digitizer as rover, one as his own base, raw data logged at both for PPK | Jason, 2026-12-23 | |
+| Navigation hardware | Jason's ZED-F9Ps, mostly **SparkFun modules**: one plugs into the digitizer as rover, one is his own base, raw data logged at both for PPK. The digitizer gets a socket, not a soldered module | Jason, 2026-12-23 | |
+| How many | One flying system and a spare | Jason, 2026-12-23 | |
+| Control link | ExpressLRS; Jason has mostly 2.4 GHz and would go to 915 MHz | Jason, 2026-12-23 | 915 MHz leaves 2.4 GHz free for video, if there is any |
+| Clock | **On the head**, 50 MHz, sent to the digitizer | Opus, 2026-12-23 | The synthesizer multiplies its noise by 116, the converters by nothing: [docs/SYSTEM.md](docs/SYSTEM.md) |
+| Connector | 2 x 20 pins, 2.54 mm | Opus, 2026-12-23 | Nothing fast crosses it, and bench leads fit: [docs/HEAD_INTERFACE.md](docs/HEAD_INTERFACE.md) |
 | Processing | Jason's laptop with an NVIDIA GPU for torchbp; his Jetson Orin for the field, or as recorder on the larger airframes | Jason, 2026-12-23 | |
 | Flying sites | Near campus and in public parks | Jason, 2026-12-23 | Wi-Fi is close by: one more reason for low power and for the receive filters |
 
@@ -57,10 +61,10 @@ digitizer, **DroneSAR-X** a later X-band head, **DroneSAR-A** antennas.
   +-----+-----+------------------+-----+------+        +------------------+---------------+
   | DroneSAR-C   RF head, 5650-5925 MHz       |        | DroneSAR-D   digitizer           |
   |                                           |        |                                  |
-  | PLL + VCO -> buffer -> step attenuator    |  ref   | TCXO -> fan-out (PLL, ADCs, FPGA)|
-  |   -> PA -> coupler -> H/V switch          |<-------|                                  |
+  | 50 MHz -> PLL + VCO -> buffer -> split    | clock  | fan-out (ADCs, FPGA)             |
+  |   -> attenuator -> PA -> H/V switch       |------->|                                  |
   |        \-> LO split -> 2 x I/Q demodulator| trig,  | ECP5: sweep timer, capture,      |
-  | RX jack -> filter -> LNA -> LNA -> demod  | SPI    |   decimate, time-tag, UDP        |
+  | RX jack -> filter -> LNA -> demod         | SPI    |   decimate, time-tag, UDP        |
   | 4 x IF: high-pass, gain, low-pass         |<-------| 4 ADC channels gigabit PHY       |
   | ID EEPROM, thermometer, power detector    | 4 x IF | GNSS (PPS, raw data)   IMU       |
   |                                           |------->| input 12-26 V, rails for the head|
@@ -70,12 +74,11 @@ digitizer, **DroneSAR-X** a later X-band head, **DroneSAR-A** antennas.
                                                         (Pi 5, Jetson)      (Cube Orange)
 ```
 
-- **The head** holds everything that depends on the band. It takes a reference clock, a
-  sweep trigger and SPI, and returns four differential IF signals (I and Q of two
+- **The head** holds everything that depends on the band. It takes a sweep trigger and
+  SPI, and returns its 50 MHz clock and four differential IF signals (I and Q of two
   receivers) of a few MHz.
-- **The digitizer** holds everything that does not: clock, FPGA, converters, navigation,
-  power. It owns time: the same clock makes the sweep, samples the IF and counts the GNSS
-  second.
+- **The digitizer** holds everything that does not: FPGA, converters, navigation, power.
+  One clock, the head's, makes the sweep, samples the IF and counts the GNSS second.
 - **The recorder** is a bought computer. It writes the UDP stream to disk, logs the
   autopilot, shows a quick look, and is where students work.
 - **The payload is self-contained**: its own GNSS receiver, antenna and IMU, one power lead
@@ -172,6 +175,10 @@ What they say:
 
 ## 5. DroneSAR-C, the RF head
 
+**Superseded where it differs by the design itself** (2026-12-23): the circuit is `head/gen/circuit.py`, the
+choices below are settled in [docs/SYSTEM.md](docs/SYSTEM.md), the parts are in
+[docs/PARTS.md](docs/PARTS.md). What follows is the plan as it was.
+
 Blocks, with candidates from Forstén's schematic and from Jason's boards. **All "to read":
 no data sheet has been opened and no stock checked.**
 
@@ -208,8 +215,8 @@ not an opinion):
 
 ## 6. The head interface
 
-To be written as `docs/HEAD_INTERFACE.md` before either board is drawn, because it is what
-lets a second head exist. First sketch (the table in section 3 is what crosses):
+**Written: [docs/HEAD_INTERFACE.md](docs/HEAD_INTERFACE.md).** The first sketch, kept for its reasons; the clock
+now goes the other way:
 
 - **One board-to-board connector** carries everything: no coax between the boards. Its
   family, height and pin count come from the parts survey, its orientation from a board a
@@ -246,11 +253,12 @@ Second board; its design starts once the head's interface has been exercised on 
   Decide in stage 4, with stock and whatever that board's first article has shown.
 - **Generated, not drawn afresh**: that newer board was made from ECP5-2ADC-2DAC's
   generator as a base, with its own blocks added. The digitizer is made the same way.
-- **One TCXO**, fanned out to the head's PLL, the ADCs and the FPGA. The ADCs are clocked
-  from the fan-out, never through the FPGA's PLL.
+- **The head's 50 MHz**, fanned out to the ADCs and the FPGA. The ADCs are clocked from the
+  fan-out, never through the FPGA's PLL.
 - **GNSS**: a ZED-F9P, of which Jason has several, as on the DroneChirp boards: raw data
-  to the recorder for PPK, its time pulse to the FPGA. (Whether his are bare modules to be
-  soldered or finished units to be plugged in decides footprint or connector: asked.)
+  to the recorder for PPK, its time pulse to the FPGA. (His are SparkFun modules: the digitizer
+  has a socket for one. Which pins bring out the time pulse and the serial port is to be
+  read off the module's own drawing.)
 - **IMU** sampled by the FPGA on the same timebase.
 - **Power**: 12 to 26 V in with reverse, surge and fault protection; switching converters
   kept out of the 50 kHz to 4 MHz IF band or filtered hard, then linear regulators.
@@ -311,6 +319,15 @@ Second board; its design starts once the head's interface has been exercised on 
   would cross its channel 900 times a second. On a radar flight: no 5.8 GHz video, the
   recorder's Wi-Fi on 2.4 GHz or off, control and telemetry at 2.4 GHz or 900 MHz, and the
   line flown by the autopilot (which a steady, straight track wants anyway).
+- **Video on a radar flight** (Jason has analog and DJI, both 5.8 GHz, and would buy
+  another). Recommendation: **none at first.** The autopilot flies the line, the pilot
+  watches the aircraft, and there is one transmitter fewer to explain in an image. When one
+  is wanted: ExpressLRS on 915 MHz and video at 2.4 GHz. The one checked so far is the open
+  [esp32-cam-fpv](https://github.com/RomanLut/hx-esp32-cam-fpv) on an ESP32-S3 board, which
+  its README lists at 2.4 GHz only, 100 mW, up to 1 km, 90 to 110 ms: good enough to look
+  where the aircraft is, not to race. OpenIPC and OpenHD units are sold for 5 GHz; whether
+  a given one runs at 2.4 GHz has to be read on its own page. **Not 1.2 or 1.3 GHz
+  analog**: it is beside GPS L2, which the ZED-F9P needs.
 
 ## 9. Authorization to transmit
 
@@ -367,9 +384,9 @@ Not legal advice; what is called "our reading" is to be confirmed by Jason as li
 
 | stage | what | done when |
 |---|---|---|
-| 0 | Arithmetic and system simulation: budget, sweeping-PLL model, level plan, raw data into torchbp | `docs/SYSTEM.md` has every number with its source, and a simulated image focuses |
-| 1 | Parts survey, data sheets read, interface written, mechanical concept | Jason has seen the bill of materials' price and the interface |
-| 2 | **DroneSAR-C rev A**: schematic, placement, routing, gates, outside reviews, release; bench adapter; antennas bought | Every gate passes on the file that ships; Jason orders |
+| 0 (image simulation left) | Arithmetic and system simulation: budget, sweeping-PLL model, level plan, raw data into torchbp | `docs/SYSTEM.md` has every number with its source, and a simulated image focuses |
+| 1 (head: done) | Parts survey, data sheets read, interface written, mechanical concept | Jason has seen the bill of materials' price and the interface |
+| 2 (schematic done) | **DroneSAR-C rev A**: schematic, placement, routing, gates, outside reviews, release; bench adapter; antennas bought | Every gate passes on the file that ships; Jason orders |
 | 3 | Head on the bench with ECP5-2ADC-2DAC rev A: tone, sweep linearity, a coax delay line as a target, noise floor, isolation | A delay line shows as one clean range peak at the predicted level |
 | 4 | **DroneSAR-D rev A** and the recorder software | Two receivers stream to disk with GNSS time on every sweep |
 | 5 | Ground SAR: a cart, a car or a rail, with RTK | A focused image with corner reflectors where they were put |
@@ -417,24 +434,22 @@ Answered on 2026-12-23 (Prompt 3 in [CLAUDE_CODE_CHAT.md](CLAUDE_CODE_CHAT.md)):
 GNSS modules, GPU, sites, licence, power, names. They are in section 2. Still open, none
 blocking the design:
 
-1. **The ZED-F9Ps**: bare modules to solder to the digitizer, or finished units (H-RTK and
-   the like) to plug in? If units, is the time pulse brought out?
-2. **Video and control on the small airframe**: what link would the 7-inch use? It cannot
-   be 5.8 GHz video on a radar flight.
-3. **Instruments at 6 GHz** on the bench: network analyser, spectrum analyser, signal
-   generator, power meter, anything for phase noise? (Assumed: as BenchRF assumes.)
-4. **How many**: one flying system and a spare (assumed), or more for a class later?
-5. **The Part 97 point** (section 9) before the first radiated test: Jason's to settle.
+1. **The Part 97 point** (section 9) before the first radiated test: Jason's to settle.
+2. **The bench jacks and the shield**: solder-down cans over the synthesizer, transmitter
+   and receivers are not in JLCPCB's catalogue as searched. Frames bought and soldered by
+   hand, or a milled lid?
+
+Answered in Prompt 4 (2026-12-23): SparkFun ZED-F9P modules; ExpressLRS, 915 MHz if need
+be; no committed video link; one system and a spare; instruments (a network analyser to
+6 GHz, a spectrum analyser to 7 GHz, a USRP X310, and the better ones in his bench's own
+inventory, among them an 8720ES to 20 GHz and an 8970B noise-figure meter).
 
 ## 15. First tasks for the design session
 
-1. Read `../ai-pcb-design/AGENTS.md` and what it lists for a first session, then this plan
-   and [docs/reference/FORSTEN_SCHEMATIC.md](docs/reference/FORSTEN_SCHEMATIC.md).
-2. Stage 0: extend `sim/system_budget.py` into the level plan; write the sweeping-PLL model;
-   simulate raw data into torchbp.
-3. Stage 1: the parts survey as a script (JLCPCB stock and a second distributor), then the
-   data sheets, read into part definitions before any block is drawn. Start from
-   CostasLink-FMC's definitions for the ADL5380 and BenchRF's for 6 GHz switches,
-   attenuators and detectors.
-4. Write `docs/HEAD_INTERFACE.md`, and settle the five open choices of section 5.
-5. Then the schematic of DroneSAR-C.
+Tasks 1 to 5 (stage 0's models, the survey, the interface, the schematic) were done on
+2026-12-23. Next, in order:
+
+1. Jason reads the schematic (`head/hardware/DroneSAR-C.kicad_sch`) and asks.
+2. Placement: the outline, the jacks, the sections in their shield cans, the heat.
+3. Routing on BenchRF's six-layer stack, with its solved line and launch; the gates.
+4. Raw data simulated into a focused image: what is left of stage 0.

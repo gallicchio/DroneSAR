@@ -5,18 +5,21 @@ DroneSAR is a synthetic aperture radar for a small drone, built to be taught fro
 (DroneSAR-D), with a Raspberry Pi as recorder. It follows Henrik Forstén's drone SAR in
 outline and is a new, open design.
 
-**Planning is done; nothing is designed (2026-12-23).** No part is chosen, no data sheet has
-been read, no price or stock checked. Jason has answered two rounds of questions; what he
-decided is in section 2 of the plan and what is still open in section 14. Start with [`PLAN.md`](PLAN.md): what is decided, the
-numbers, the stages, and section 15, the first tasks. The first session was planning by
-Claude Fable; the design sessions that follow are expected to be Claude Opus, with Jason
-going through each step himself.
+**The RF head (DroneSAR-C) has a checked circuit and a drawn schematic; it has no layout (2026-12-23).**
+Its parts are chosen, their data sheets read, stock and price surveyed. Nothing is built or
+measured. The digitizer (DroneSAR-D) is not started. What Jason decided is in section 2 of
+[`PLAN.md`](PLAN.md), what is open in section 14, what comes next in section 15. The first
+session was planning by Claude Fable; the design is by Claude Opus, with Jason going through
+each step himself.
 
 ## Read first
 
 | file | what it is |
 |---|---|
 | [`PLAN.md`](PLAN.md) | The plan: decisions, architecture, numbers, stages, risks, open questions |
+| [`docs/SYSTEM.md`](docs/SYSTEM.md) | The computed numbers and the choices they settled |
+| [`docs/HEAD_INTERFACE.md`](docs/HEAD_INTERFACE.md) | What crosses between head and digitizer, pin by pin; the bench use |
+| [`docs/PARTS.md`](docs/PARTS.md), [`docs/DATASHEETS.md`](docs/DATASHEETS.md) | Each part and why; what was read. [`head/docs/BOM.md`](head/docs/BOM.md) is the priced list |
 | [`docs/reference/FORSTEN_SCHEMATIC.md`](docs/reference/FORSTEN_SCHEMATIC.md) | His radar's schematic, transcribed from the PDF: every part, value and note. A summary, then all 20 sheets |
 | [`docs/reference/FORSTEN_BLOG.md`](docs/reference/FORSTEN_BLOG.md) | His 14 radar posts, digested: what he built, measured and got wrong |
 | [`docs/reference/PRIOR_ART.md`](docs/reference/PRIOR_ART.md) | Other drone SARs, software, data and courses, each marked with how far it was checked |
@@ -26,10 +29,16 @@ going through each step himself.
 
 ## Commands
 
-    python3 sim/system_budget.py     the plan's numbers, as Markdown tables (standard library only)
+    python3 head/build.py            the head, everything in order, each step with its check (10 s)
+    python3 head/gen/draw.py --only power        one sheet, as a picture to look at: head/build/sch_preview/power.png
+    python3 sim/system_budget.py     the plan's numbers (standard library only)
+    python3 sim/level_plan.py        levels, noise, leakage (standard library only)
+    python sim/pll_sweep.py --plot   the sweeping loop (numpy, scipy, matplotlib)
+    python3 tools/pick_passives.py   a JLCPCB code for every resistor, capacitor and inductor (network)
+    python3 tools/bom.py             the bill of materials with today's stock and price (network)
 
-There is no build yet. When there is, it is one command (`python3 build.py`) that makes
-everything in order with each step's check, as in `~/pcbs/BenchRF`.
+**The circuit is `head/gen/circuit.py`** (parts in `lib.py`, their pins from the data sheets); the KiCad files are written
+from it and are never edited by hand. `gen/model.py` and `gen/sch.py` are BenchRF's, with the changes noted in them.
 
 ## Ground rules
 
@@ -47,17 +56,15 @@ everything in order with each step's check, as in `~/pcbs/BenchRF`.
 - **Every number has its source** or is marked as an estimate. Computed is not measured:
   say which. The plan's numbers come from `sim/system_budget.py`; change the script, not
   the table.
-- **Read the data sheet of every part before designing its block.** The part numbers in
-  the plan are candidates read off Forstén's schematic or remembered: none is read. Data
-  sheets go in `datasheets/`, which git ignores; list each in `docs/DATASHEETS.md` with
+- **Read the data sheet of every part before designing its block**, and look at the drawing
+  before writing a footprint: a listing's "SMD" was an edge connector. Data sheets go in `datasheets/`, which git ignores; list each in `docs/DATASHEETS.md` with
   what was read in it.
 - **Survey stock and price with a script before the schematic names a part**
   (`~/pcbs/DroneChirp-TXR/tools/jlc_api.py` and `find_part.py` are the tools to copy).
 - **Simulate before drawing**: the system (raw data into an image), the sweeping PLL, the
   level and noise cascade, and each RF structure in the real stack-up.
 - **One cut and no more.** Two boards, stacked on one board-to-board connector with no
-  cable between them, joined by a written interface (`docs/HEAD_INTERFACE.md`, to be
-  written before either is drawn). Jason's words: "The more it's broken up, the more likely
+  cable between them, joined by a written interface (`docs/HEAD_INTERFACE.md`). Jason's words: "The more it's broken up, the more likely
   things are to cause problems on the drone". Section 3 of the plan has the reasons for the
   one cut; do not add a board, a cable or a connector without one as good.
 - **Nothing else on the airframe transmits in 5650 to 5925 MHz during a radar flight**: no

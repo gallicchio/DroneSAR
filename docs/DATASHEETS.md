@@ -1,0 +1,36 @@
+# Data sheets
+
+Vendors' documents are copyrighted and are **not in this repository**: they are kept in `datasheets/`, which git ignores.
+`tools/fetch_datasheet.py C5137198=name` gets one by its JLCPCB code; `tools/adi_datasheet.py` gets Analog Devices' own, because the
+distributor serves a stub for theirs. All read on 2026-12-23.
+
+## Parts on DroneSAR-C
+
+| part | file | what was read |
+|---|---|---|
+| LMX2491 | `lmx2491.pdf` | Pins, limits, electrical table, noise model, ramp generator's registers. Not: every register's detail |
+| HMC431LP4E | `hmc431.pdf` | All six pages: tuning curve over temperature, noise, pins, land |
+| QPL9503 | `qpl9503_C470924.pdf` | Table at 5.5 GHz, the 5 to 6 GHz board's parts, pins, land |
+| QPA9501 | `qpa9501_C2911573.pdf` | Table, limits, pins, the test board's parts, land. Current against power is not given: 0.85 A is an estimate |
+| PE43711 | `pe43711_C470929.pdf` | Serial port, state at power-up, limits, loss curves |
+| PE42442 | `pe42442_C470913.pdf` | Tables 1 to 5A, truth table, power limits, land |
+| SKY13351-378LF | `sky13351_C129189.pdf` | Tables 1 to 6, timing, land (its paddle is joined to pin 2) |
+| DEA165538BT-2263A1 | `dea165538-2263_C2835388.pdf` | All |
+| LFCN-6000+ | `lfcn-6000_C879870.pdf` | All (one page) |
+| HHM1907B1 | `hhm1907b1_C531388.pdf` | All |
+| ADL5380 | `adl5380.pdf` | 5.8 GHz table, curves for the ADJ pin and oscillator level, interfaces |
+| THS4541 | `ths4541_C2868716.pdf` | Pins of the 16-pin package, limits, noise, common-mode ranges |
+| OPA1611 | `opa1611_C86723.pdf` | Pins, limits, input range |
+| TPS7A47, TPS7A49, LP5907 | `tps7a47_C114839.pdf`, `tps7a49_C16430.pdf`, `lp5907_C182423.pdf` | Pins, limits, capacitors |
+| YXC YSO110TR 50 MHz | `ot2el_50m_C5203552.pdf` | Images only, looked at. **No phase noise in it** |
+| SN65LVDS1, ADS1115, TMP1075, 24AA025E48 | by name | Pins, limits, addresses |
+| Amphenol 132322 | in BenchRF | The drawing, there |
+| BWMMCX-KE, DL-MMCX-KE-180 | by name | Drawings: the same part from two makers; the second has the land |
+
+## Read and not used
+
+`adf4159`, `se5004l`, `sky65404`, `ltc5586`, `adl5611`, `hmc219b`, `gva-84`, `pma3-83ln`, `bfcn-5750`, `lfcn-5850`, `dea165150ht`,
+`dea165538-2236`, `hhm1752a2`, `tcm1-63ax`, `mtx2-73`, `pe42422`, `sky13317`, `sky13330`, `sky13370`, `bgs12p2`, `bgs12sn6`, `ad8317`,
+`opa1612`, `2541fv`, `bwmmcx-kef`, `mmcx-ke`: front pages and the tables that ruled each in or out.
+
+No PDF could be had for BGU7258X.

@@ -3,8 +3,9 @@
 A synthetic aperture radar that a small drone can carry, designed in the open as something
 to teach from.
 
-**Status (2026-12-23): planning. Nothing is designed, built or measured.** The plan is
-[PLAN.md](PLAN.md).
+**Status (2026-12-23): the RF head has a checked circuit and a schematic, and no layout yet.
+Nothing is built or measured.** The plan is [PLAN.md](PLAN.md); the head's numbers and choices are
+in [docs/SYSTEM.md](docs/SYSTEM.md), its schematic in `head/hardware/`.
 
 ## What it will be
 
