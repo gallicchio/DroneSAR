@@ -63,10 +63,10 @@ def sma():
 
 
 def mmcx():
-    """A vertical surface-mount MMCX jack, for the bench only."""
-    return PartType("MMCX", [Pin(1, "SIG", ANA), Pin(2, "GND", GND)], mpn="BWMMCX-KEF", lcsc="C5250057",
-                    footprint=LIB + ":MMCX_BWMMCX-KEF", prefix="J", provisional=False, cite="bwmmcx-kef_C5250057.pdf page 6",
-                    desc="MMCX jack, DC-6 GHz")
+    """A vertical through-hole MMCX jack, for the bench only. (BWMMCX-KEF, which JLCPCB lists as SMD, lies on the board's edge.)"""
+    return PartType("MMCX", [Pin(1, "SIG", ANA), Pin(2, "GND", GND)], mpn="BWMMCX-KE", lcsc="C5137198",
+                    footprint=LIB + ":MMCX_Vertical_THT_4Legs", prefix="J", provisional=False,
+                    cite="bwmmcx-ke_C5137198.pdf page 6; land: dl-mmcx-ke-180_C2894792.pdf", desc="MMCX jack, DC-6 GHz")
 
 
 # the head's connector: pin number -> (name, kind). docs/HEAD_INTERFACE.md is written from this table
@@ -262,7 +262,7 @@ def ads1115():
     ci = dict(vih=Level(frac=0.7), vil=Level(frac=0.3), abs_v=5.5, above_rail=1e9)
     pins = [Pin(1, "ADDR", ANA), Pin(2, "ALERT", NC), Pin(3, "GND", GND), Pin(4, "AIN0", ANA), Pin(5, "AIN1", ANA), Pin(6, "AIN2", ANA),
             Pin(7, "AIN3", ANA), Pin(8, "VDD", PWR), Pin(9, "SDA", OD, "VDD"), Pin(10, "SCL", IN, "VDD", **ci)]
-    return PartType("ADS1115", pins, mpn="ADS1115IDGSR", lcsc="C37593", footprint="Package_SO:VSSOP-10_3x3mm_P0.5mm",
+    return PartType("ADS1115", pins, mpn="ADS1115IDGSR", lcsc="C37593", footprint="Package_SO:MSOP-10_3x3mm_P0.5mm",
                     supplies={"VDD": dict(vmin=2.0, vmax=5.5, absmax=7.0, cite="ads1115 7.3")}, current={"VDD": 0.2}, provisional=False,
                     cite="ads1115_C2651328.pdf section 6, DGS", desc="four-channel 16-bit slow ADC")
 
