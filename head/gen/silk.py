@@ -364,7 +364,7 @@ def reserved():
     return [(1.8, 44.2, 14.3, 49.6), (6.8, 50.4, 26.2, 57.7), (14.8, 0.4, 22.8, 4.1), (32.8, 0.4, 40.8, 4.1), (93.0, 33.2, 99.8, 39.4), (39.8, 39.3, 45.4, 41.0)]
 
 
-WHAT = {"U1": "LMX2491 PLL", "U2": "HMC431 VCO", "U3": "loop filter", "U4": "buffer", "U11": "attenuator", "U12": "POWER AMP", "U13": "H/V switch",
+WHAT = {"U1": "LMX2491 PLL", "U2": "HMC431 VCO", "U3": "loop amp", "U4": "buffer", "U11": "attenuator", "U12": "POWER AMP", "U13": "H/V switch",
         "U14": "chopper", "U21": "LNA 1", "U31": "LNA 2", "U22": "I/Q mixer 1", "U32": "I/Q mixer 2", "U23": "I1", "U24": "Q1", "U33": "I2", "U34": "Q2",
         "U41": "5 V PA", "U42": "5 V", "U43": "9 V", "U44": "3.3 V", "U45": "3.0 V", "U46": "3.3 V", "U51": "ID", "U52": "temp", "U53": "ADC", "Y1": "50 MHz"}
 
@@ -401,9 +401,9 @@ def labels(S, fps, B):
         y = PL.P[ref][1]
         S.label_any(name, [(97.3 + e, y - 4.3 - d) for d in (0, 0.1, 0.2, 0.3) for e in (0, 0.3, -0.3, 0.6)], h=1.0, stroke=0.18)
     S.label_any("RX: IN", [(97.3, 34.3), (97.3, 34.6)], h=1.0, stroke=0.18)
-    S.label_any("+20 dBm MAX", [(96.7 + e, 35.9 + d) for d in (0, 0.3) for e in (0, -0.3, -0.6, 0.3)], h=0.8, w=0.6)
+    S.label_any("-10 dBm MAX", [(96.7 + e, 35.9 + d) for d in (0, 0.3) for e in (0, -0.3, -0.6, 0.3)], h=0.8, w=0.6)
     # the bench jacks
-    for ref, name in (("J5", "SWEEP"), ("J6", "CLOCK"), ("J7", "I1"), ("J8", "Q1"), ("J9", "I2"), ("J10", "Q2")):
+    for ref, name in (("J5", "SYN"), ("J6", "CLOCK"), ("J7", "I1"), ("J8", "Q1"), ("J9", "I2"), ("J10", "Q2")):
         x, y, _ = PL.P[ref]
         S.label_any(name, ([(x + 4.9 + e, y - 1.2 + d) for d in (0, 0.2, 0.4, -0.2) for e in (0, 0.3, -0.3)] if ref == "J5" else []) + [(x + e, y + s * (2.75 + d)) for d in (0, 0.2, 0.4) for s in ((1, -1) if ref in ("J5", "J6") else (1,)) for e in (0, 0.4, -0.4, 0.8, -0.8)],
                     h=1.0, stroke=0.18)
@@ -420,6 +420,7 @@ def labels(S, fps, B):
         half = {"SH1": 13.1, "SH2": 13.5, "SH3": 19.45}[ref]
         S.label_any(name, [(x + e, y + s * (half + 0.95 + d)) for s in (1, -1) for d in (0, 0.2, 0.4, 0.8) for e in [k * 0.5 * t for k in range(0, 21) for t in (1, -1)]],
                     h=1.0)
+    apply.lost = [p for p in S.problems if p.startswith("label")]        # a jack, a rail or a limit without its name: gen/board.py ends with an error
     n = len(S.problems)
     for ref, what in WHAT.items():                      # as room allows
         x, y, hx, hy = size(fps, ref, S)

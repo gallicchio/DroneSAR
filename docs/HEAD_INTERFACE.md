@@ -84,6 +84,7 @@ is also how its true frequency is known.
   amplifier is off, its input is at full attenuation and its output is on the dummy load. That is three things, any one enough.
 - **On the dummy load, transmit only at 31.75 dB of attenuation.** The load is two resistors of an eighth of a watt.
 - MISO, RAMP_FLAG and LOCK leave through 100 ohm.
+- **Nothing on the serial wires or the I2C while a sweep runs.** Their edges would be in the echoes.
 
 **Two chips on one pair of serial wires.** The synthesizer has no chip select: with PLL_LE low it takes every clock as its own, and after a
 full word it goes on writing into its next lower register. Its data sheet does not say what clocks do while PLL_LE is high. So an attenuator

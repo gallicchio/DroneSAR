@@ -360,6 +360,9 @@ def main():
         import silk
         seed("silk")
         silk.apply(board, fps, P, B)
+        if silk.apply.lost:
+            print("board: a name that has to be there found no room: %s" % "; ".join(silk.apply.lost))
+            failed = (failed or 0) + len(silk.apply.lost)
     tb = board.GetTitleBlock()
     tb.SetTitle(BI.TITLE)
     tb.SetRevision(BI.REV)

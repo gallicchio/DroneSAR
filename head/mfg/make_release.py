@@ -21,7 +21,7 @@ zones, the rule check is not clean, a part wants a hole that the board lacks, JL
 nobody has compared it by hand (READ_BY_HAND), a rating is below what the circuit asks (ratings()), or the Gerber job file has
 another stack-up than gen/stack.py. It orders nothing. After BenchRF's mfg/make_release.py.
 """
-import collections, csv, datetime, json, math, os, re, shutil, subprocess, sys, zipfile
+import collections, csv, datetime, hashlib, json, math, os, re, shutil, subprocess, sys, zipfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
@@ -544,6 +544,8 @@ def main(argv):
     job_file(os.path.join(OUT, "gerbers"))
     placement_checks(rows, unchecked, fits, moved)
     print("\n".join(notes(smt, by, fits, unchecked, moved, boards, assembled, refresh, drc, nf, fp_verdict, gfiles)))
+    with open(os.path.join(OUT, "made_from.txt"), "w") as f:              # head/build.py compares it with the board
+        f.write(hashlib.sha256(open(PCB, "rb").read()).hexdigest() + "\n")
     print("release in", os.path.relpath(OUT, ROOT))
     return 0
 

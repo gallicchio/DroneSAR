@@ -48,6 +48,7 @@ POURS = {
 # where a pour carries its whole current: no slow track on In3 may cut across (the first routing cut the receivers' 0.8 A in two)
 TRUNKS = [(26.0, 31.8, 45.0, 42.6), (14.7, 43.0, 46.2, 57.2), (14.7, 36.8, 20.7, 44.0), (32.4, 36.8, 38.7, 44.0), (8.6, 19.1, 28.6, 42.4),
           (42.0, 27.5, 72.0, 36.6), (61.2, 36.2, 64.8, 45.9)]
+LOOP = (43.6, 9.0, 57.0, 17.2)
 SUPPLIES = ("V6", "V12", "5V_PA", "5V_RX", "9V0", "3V3_PLL", "3V0_VCO", "3V3_D")
 
 
@@ -193,7 +194,7 @@ def pad_vias(R, fps, c):
             w, h = pcbnew.ToMM(b.GetWidth()), pcbnew.ToMM(b.GetHeight())
             if min(w, h) < 0.5:
                 continue                                # a fine pin: its via stands beside it (fanout)
-            pitch = 1.3 if ref in PL.CANS else 0.9 if ref == "U12" else 1.0
+            pitch = 1.3 if ref in PL.CANS else 0.9 if ref == "U12" else 0.72 if ref in ("U22", "U32") else 0.7 if ref[0] == "C" else 1.0     # nine under a demodulator, as its maker has
             nx, ny = max(1, int((w - 0.55) / pitch) + 1), max(1, int((h - 0.55) / pitch) + 1)
             if ref[0] in "RCL" and max(w, h) < 1.0:
                 nx = ny = 1
@@ -223,6 +224,44 @@ def to_paddle(R, fps):
             q = (min(max(x, cx - w / 2 + 0.2), cx + w / 2 - 0.2), min(max(y, cy - h / 2 + 0.2), cy + h / 2 - 0.2))
             if abs(q[0] - x) < 0.01 or abs(q[1] - y) < 0.01:                            # a corner pin has the pour's way
                 R.track("GND", F, (x, y), q, 0.15)
+
+
+def stubs(R):
+    """Each supply pin to its capacitor on the top, so that what the chip draws in a hurry never sees a via (review of 2026-12-24). The capacitors' own vias
+    then feed both. And the regulators' ins and outs, which carry most of an ampere, on wide copper."""
+    pin, pad = PL.pin, RP.pad
+    for u, y in (("22", 1), ("32", 1)):                 # the demodulators: three supply pins
+        a = pad("C%s21" % u, "5V_RX"), pad("C%s11" % u, "5V_RX")
+        b = pad("C%s22" % u, "5V_RX"), pad("C%s12" % u, "5V_RX")
+        for n, (near, far), s in (("6", a, -1), ("13", b, 1)):
+            p = pin("U" + u, n)
+            R.polyline("5V_RX", F, [p, (p[0], near[1] - 0.5 * s), near, far], 0.25)
+        p, q, r = pin("U" + u, "24"), pad("C%s23" % u, "5V_RX"), pad("C%s13" % u, "5V_RX")
+        R.polyline("5V_RX", F, [p, (q[0] - 0.45, p[1]), q, r], 0.25)
+    for u in ("23", "24", "33", "34"):                  # the baseband amplifiers: four pins in a row
+        q = pad("C%s22" % u, "5V_RX")
+        row = [pin("U" + u, n) for n in "5678"]
+        bar = row[0][1] + 0.45
+        for p in row:
+            R.polyline("5V_RX", F, [p, (p[0], bar)], 0.2)
+        R.polyline("5V_RX", F, [(row[0][0], bar), (row[3][0], bar)], 0.25)
+        R.polyline("5V_RX", F, [(q[0], bar), q], 0.4)
+    for u, rail in (("41", "5V_PA"), ("42", "5V_RX")):
+        U, ci = "U" + u, pad("C%s01" % u, "V6")
+        c2, c3 = pad("C%s02" % u, rail), pad("C%s03" % u, rail)
+        a, b = pin(U, "15"), pin(U, "16")
+        R.polyline("V6", F, [a, (a[0] + 0.45, a[1]), (ci[0] - 0.2, ci[1] + 0.35)], 0.5)
+        R.polyline("V6", F, [(b[0], ci[1]), ci], 0.3)
+        a, b = pin(U, "1"), pin(U, "20")
+        R.polyline(rail, F, [a, (a[0] - 0.6, a[1]), (c3[0] + 0.2, c3[1] - 0.4)], 0.5)
+        R.polyline(rail, F, [(b[0], c2[1]), c2], 0.3)
+        R.polyline(rail, F, [c2, c3], 0.8)
+    q = [pad(r, "5V_PA") for r in ("C1204", "C1205", "C1203")]
+    R.polyline("5V_PA", F, q, 0.4)                      # the amplifier's two supply groups, each capacitor with its own vias
+    R.polyline("5V_PA", F, [pad("C1207", "5V_PA"), pad("C1206", "5V_PA")], 0.4)
+    p, q = pin("U3", "7"), pad("C306", "9V0")           # past the op amp's empty pin 8
+    R.polyline("9V0", F, [p, (p[0] - 0.75, p[1] + 0.05), (p[0] - 1.37, p[1] + 0.67), (p[0] - 1.37, q[1] - 0.45), (q[0] - 0.2, q[1])], 0.2)
+    R.polyline("3V3_PLL", F, [pin("Y1", "4"), pad("C101", "3V3_PLL")], 0.3)
 
 
 def echoes(R):
@@ -687,13 +726,14 @@ def lay(board, fps, c, args):
     launches(R, board)
     windows(R, board)
     rf_blocks = ("synthesizer", "transmitter", "calibration", "receiver 1", "receiver 2")
-    lay.solid = {i.ref for i in c.parts.values() if i.block in rf_blocks} | {"J1", "J2", "J3", "J4"} | set(PL.CANS)
+    lay.solid = {i.ref for i in c.parts.values() if i.block in rf_blocks and i.ref[0] != "J"} | {i for i in c.parts if i[:3] in ("C41", "C42")} | {"J1", "J2", "J3", "J4"} | set(PL.CANS)
     in_pad.drills = [(it.shape[1], it.shape[2]) for it in R.items if it.what == "via"]
     echoes(R)
     escapes(R)
     round_the_outside(R)
     pad_vias(R, fps, c)
     to_paddle(R, fps)
+    stubs(R)
     print("planned: %d tracks, %d vias, %.0f s" % (R.n_tracks, R.n_vias, time.time() - t0))
     with lifted(R):
         via_rings(R)
@@ -710,6 +750,7 @@ def lay(board, fps, c, args):
         for n in local:
             route_one(R, n, widths(n), TOP, local=True)
         print("local nets: %d, %.0f s" % (len(local), time.time() - t0), flush=True)
+        R.keepout(*LOOP, [IN2], via=False)              # no line that comes from elsewhere under the oscillator, the op amp and the loop's filter
     for net in ("GND", *POURS):
         n = R.fanout(net, width=0.2, reach=1.8, skip=("U14.",))
         print("fan-out %s: %d vias" % (net, n))

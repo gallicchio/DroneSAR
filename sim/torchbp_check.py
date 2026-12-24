@@ -9,6 +9,7 @@ card set USE_CUDA=0). Tried with torch 2.16.0 on a processor and torchbp of 2026
 What had to be the same on both sides, and is the reason for this file:
   - axes: his x is the distance across the track and his y runs along it; sim/image.py has them the other way round
   - sign: his echo's phase falls with distance (exp -j), ours rises, so the range profiles are conjugated
+  - the autofocus's estimator: his default "pd" left this track as it was (5.0 mm before, 4.7 after); "wls", which weighs each target by how clean it is, mends it
   - the frequency the phase is counted from is that of the FIRST sample of a sweep, 5655 MHz, not the middle
 """
 import math
@@ -27,7 +28,7 @@ STEP = 0.15
 
 def profiles(data):
     w = np.hanning(I.N + 1)[:I.N]
-    return np.conj(np.fft.fft(np.pad(data * w, ((0, 0), (0, (PAD - 1) * I.N))), axis=1))[:, :PAD * I.N // 2] / w.sum()
+    return np.conj(np.fft.fft(np.pad(data * w, ((0, 0), (0, (PAD - 1) * I.N))), axis=1)) / w.sum()
 
 
 def main():
@@ -58,7 +59,7 @@ def main():
 
     good = form(track(np.zeros(n)))
     bad = form(track(wander))
-    mended, pos = torchbp.autofocus.gpga(None, data, track(wander), I.F0, res, grid, fcenter=I.FC, max_iters=10)
+    mended, phi = torchbp.autofocus.gpga(None, data, track(wander), I.F0, res, grid, fcenter=I.FC, max_iters=8, estimator="wls")
     shots = [("The track known exactly", good), ("The track wrong by 1 cm rms", bad), ("The same, after torchbp's autofocus", mended.squeeze())]
     shots = [(t, np.abs(i.detach().numpy())) for t, i in shots]
     top = shots[0][1].max()
@@ -68,7 +69,7 @@ def main():
     print("| his picture and ours, both with the true track: correlation | %.4f |" % np.corrcoef(a.ravel(), b.ravel())[0, 1])
     print("| brightest corner, track wrong by 1 cm rms | %.1f dB |" % (20 * math.log10(shots[1][1].max() / top)))
     print("| the same after autofocus | %.1f dB |" % (20 * math.log10(shots[2][1].max() / top)))
-    left = pos.detach().numpy()[:, 0]
+    left = wander + torchbp.util.phase_to_distance(phi, I.FC).numpy()     # his correction, added to where the track was believed to be; the truth is 0
     left = left - np.polyval(np.polyfit(along, left, 1), along)         # a steady slip only moves the picture: no autofocus can see it
     start = wander - np.polyval(np.polyfit(along, wander, 1), along)
     print("| track error across, its straight-line part taken out: before, after | %.1f mm, %.1f mm |" % (1e3 * start.std(), 1e3 * left.std()))

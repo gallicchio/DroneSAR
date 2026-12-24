@@ -77,13 +77,18 @@ after the first tests; the covers snap on and off.
   [`sim/can_modes.py`](../sim/can_modes.py), with the board in it: 6.7 GHz for the larger, 7.6 for the smaller. The next size up would ring in the band.
 - **The lines go under the wall.** The frame's foot is cut away every 6 mm; each notch is 3 mm wide and 0.5 mm high. RF lines cross there on the top. Slow lines cross on
   inner layers, so none needs a filter at the wall.
+- **Soldering the frames.** They stand 1.1 mm apart and no iron gets between them. Covers off; paste on the lands, the frame set down, hot air from inside, and the middle one (SH2) first. Or
+  an iron from inside, a corner first and then the opposite one. The nearest parts inside are 0.44 mm from a land (C3422, C3412). Point the SYN jack's cable south, away from the can.
+  No washers under the screws by the receivers' can.
 - **Both receivers share one can.** Two cans would part them by 20 dB more, but the wall between them would take 5 mm of board, and what they hear is the same scene.
 
 ## Ground, supplies, heat
 
 - **Vias stand in the pads**, filled and capped. A capacitor's ground is then 0.2 mm from its plane. JLCPCB does this at no charge on six layers.
-- **Each supply is an area on In3**, not a track. From a regulator to its farthest load 13 to 15 mV are lost ([`sim/supply_drop.py`](../sim/supply_drop.py)). The first
+- **Each supply is an area on In3**, not a track. From a regulator to its farthest load 9 to 10 mV are lost ([`sim/supply_drop.py`](../sim/supply_drop.py)). The first
   routing had cut the receivers' supply nearly in two with one slow track, and every rule check passed; the loss was 30 mV. Now the router keeps out of the areas' necks.
+- **A supply pin meets its capacitor on the top**, before any via. The first layout had each pin and each capacitor go down to the supply's area by a via of its own, and what a mixer draws at
+  5.8 GHz then went through both. The mixers have the nine vias under them that their maker's board has.
 - **The board makes 9.4 W and needs moving air** ([`sim/thermal.py`](../sim/thermal.py), rough). At 200 mW sent and 40 C around it, the amplifier's junction is at 154 C with a small
   fan and 142 in a propeller's wash. Its maker's limit for a long life is 170. In still air it would be 200. **Never run the amplifier on the bench without a fan.** The back under it
   is flat ground: a 20 mm heat sink taped there takes off some 18 degrees.
@@ -111,6 +116,7 @@ The supply and the clock of the calibration's chopper go round outside them. The
 
 - No RF number here is measured. The first board's first task is to compare the jacks and lines with them on the network analyzer.
 - The amplifier is specified to 5900 MHz; the sweep ends at 5925.
-- The notches in the cans' walls are estimated, not solved: the wall's foot stands 0.5 mm over a line of 0.32 mm and adds 0.03 pF at the very most, 32 dB of return
-  loss. By the usual rule for a slot a 3 mm notch shields 19 dB, so the two walls between transmitter and receivers are worth some 38 dB.
+- What the shields are worth. By the usual rule for a slot a 3 mm notch passes 19 dB less than an open wall, so the two walls between transmitter and receivers make
+  some 38 dB; the bench has the last word ([BRINGUP.md](BRINGUP.md), step 8). What a wall does to the line under it is computed and is nothing: 48.5 ohm for 0.2 mm,
+  54 dB of return loss (`sim/notch.py`).
 - The heat's largest unknown is the air.

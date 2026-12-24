@@ -166,8 +166,8 @@ def synthesizer():
     shunt("R303", "VTUNE", (48.95, 11.35), "D")
     shunt("C304", "VTUNE", (48.95, 10.45), "U")
     shunt("C306", "9V0", (49.95, 14.75), "D")
-    shunt("C201", "3V0_VCO", (48.95, 13.6), "D")
-    shunt("C202", "3V0_VCO", (47.75, 15.1), "D")
+    shunt("C201", "3V0_VCO", (48.6, 13.6), "D")          # room beside it for the op amp's supply
+    shunt("C202", "3V0_VCO", (47.6, 15.1), "D")
     shunt("C305", "LF_REF", (58.0, 11.2), "R")
     shunt("R304", "LF_REF", (58.0, 12.2), "R")
     shunt("R305", "LF_REF", (58.0, 10.2), "R")
@@ -223,8 +223,8 @@ def transmitter():
     shunt("R1402", "TX_LOAD", (22.3, 14.75), "R")
     shunt("R1403", "TX_LOAD", (21.6, 16.1), "D")
     shunt("C1401", "CAL_A", (21.6, 17.9), "D")
-    put("U52", 7.0, 28.0, 0)
-    shunt("C5201", "3V3_D", (11.0, 27.0), "R")
+    put("U52", 14.5, 28.6, 0)                           # 6 mm from the amplifier's edge, west of the line to the filter
+    shunt("C5201", "3V3_D", (16.61, 26.4), "U")
 
 
 def receiver(k):
@@ -323,7 +323,7 @@ def if_outputs():
 
 def clock():
     put("Y1", 55.6, 38.0, 0)
-    shunt("C101", "3V3_PLL", (58.6, 37.0), "D")
+    shunt("C101", "3V3_PLL", (53.1, 37.17), "L")        # beside pin 4
     shunt("R101", "XO", (58.6, 39.6), "R")
     shunt("R102", "XO_R", (60.4, 38.6), "U")
     shunt("R103", "REF_D", (61.4, 36.4), "D")

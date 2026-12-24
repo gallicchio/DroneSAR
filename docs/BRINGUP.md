@@ -11,7 +11,7 @@ sheets. **Nothing here is measured yet**: write what you find beside them.
 | do not | because |
 |---|---|
 | switch the amplifier on with a transmit jack open | it has no isolator. A 50 ohm load on both transmit jacks, always |
-| join a transmit jack to a receive jack without 40 dB between them | the receive jack takes +20 dBm at most, the transmitter gives up to 28 |
+| join a transmit jack to a receive jack without 40 dB between them | the receive jack takes -10 dBm at most: 19.6 dB of gain stand before a mixer that takes 15. The transmitter gives up to 28 |
 | run the amplifier for more than a minute without a fan | in still air its junction passes the maker's 170 C (201 C computed at 200 mW with 40 C air) |
 
 The spectrum analyzer wants its own 30 dB attenuator, good for 1 W, on the transmit side.
@@ -55,13 +55,16 @@ synthesizer multiplies it by 116 (41 dB).
 | 3 MHz | -129 |
 
 Worse by the same amount everywhere inside 300 kHz: the clock. A hump near 300 kHz: the loop's phase margin. Then 5655 and 5920 MHz, and both ends again with a hair drier on the
-oscillator: the monitor converter shows the tuning voltage, which must stay between 2.2 and 5.6 V.
+oscillator: the monitor converter shows a third of the tuning voltage, which must stay between 2.2 and 5.6 V. It is
+filtered; the live voltage is on the inner pad of R5311, with the cover off.
 
 **5. The sweep.** 5655 to 5920 MHz in 1 ms. On the analyzer a flat top 265 MHz wide, 0.6 dB or less from end to end.
 
 **6. The receivers, transmitter off.** The oscillator stands still at 5787.5 MHz; the X310 gives a line 1 MHz above it, -60 dBm at a receive jack through a 20 dB attenuator at the jack.
 
 - 1 MHz on I and Q, 90 degrees apart. **Which one leads tells the sign**: write it into HEAD_INTERFACE.md. The gain from jack to header is 53 dB.
+- **A 50 ohm analyzer on an echo jack reads 12 to 13 dB less than that**: 6 because the jack is one leg of two, 6.6 because its 50 ohm load a leg made for a high impedance. A
+  high-impedance probe reads 6 dB less.
 - Move the X310 to 1 MHz below: the other one leads. How well one side is suppressed is the I/Q balance; expect 30 dB before any correction, more after it.
 - **Look for a line at 600 to 900 MHz on every echo jack.** There should be none. If there is, the baseband amplifiers oscillate; a larger capacitor in place of the 10 pF across
   each one's inputs is the first cure (`sim/if_stability.py`).
@@ -77,7 +80,8 @@ high: about -4 dBm at H through the 30 dB attenuator. Then down in steps:
 | 8 dB | 20 dBm | 100 mW |
 | 4 dB | 24 dBm | 250 mW; the firmware stops here |
 
-- The second and third harmonics are above our analyzer: borrow one, before anything radiates.
+- The second and third harmonics, 11.6 and 17.4 GHz, are above the spectrum analyzer. The 8720ES (to 20 GHz) shows what the low-pass filter takes off there; the harmonics themselves need an
+  analyzer that reaches them, borrowed, before anything radiates.
 - Write down the current at each step: the simulation assumes 0.8 A.
 - V lies some 32 dB under H while H transmits, 27 at least: that is the switch's own figure at 6 GHz, and the limit of how pure a polarization this head can send. The thermometer inside the can tells the fan's story; watch it for ten minutes.
 

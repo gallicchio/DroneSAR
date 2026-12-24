@@ -47,6 +47,8 @@ each step himself.
     $EM sim/field/groups.py show     small pieces of the RF copper solved in 3D (run NAME: ten minutes and more each)
     python sim/pll_sweep.py --plot   the sweeping loop (numpy, scipy, matplotlib)
     python sim/image.py              raw data and the image it makes (numpy, matplotlib; 15 s)
+    python sim/torchbp_check.py      the same data through torchbp and its autofocus (its top says how to install it; 20 s)
+    python3 tools/render.py          the pictures in docs/images of the board as it is now
     python3 tools/pick_passives.py   a JLCPCB code for every resistor, capacitor and inductor (network)
     python3 tools/bom.py             the bill of materials with today's stock and price (network)
 

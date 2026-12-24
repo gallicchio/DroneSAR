@@ -86,8 +86,23 @@ of 0.1 m2, and focuses them by backprojection. Reading it is the shortest way to
 but every target smears for metres along the track. That is satellite positioning at its best, so autofocus is a part of this radar and not a
 refinement.
 
-It leaves out ground clutter, the antennas' pattern, phase noise, leakage and the filters' own phase. It uses a plain NumPy backprojection;
-the same samples have not been put through torchbp yet.
+**The same samples through torchbp**, Forstén's library, with its autofocus (`sim/torchbp_check.py`, 2026-12-24):
+
+![The same scene focused by torchbp: track known, track wrong, and mended by its autofocus](images/torchbp_sim.png)
+
+| | |
+|---|---|
+| his picture against ours, both with the true track | correlation 0.997 |
+| brightest corner reflector with 1 cm rms of track error | -1.3 dB |
+| the same after his autofocus | -0.1 dB |
+| the track's error, its straight-line part taken out | 5.0 mm before, 0.8 mm after |
+
+- **Everything has moved half a metre along the track in the third picture.** A track that slips steadily moves the whole scene and blurs nothing, so no autofocus can see it. Where things
+  *are* has to come from satellites; how sharp they are comes from the data.
+- **The estimator matters.** torchbp's default left this track as it was. With `estimator="wls"`, which weighs each target by how clean it is, it works.
+- It ran on a processor in seconds. The graphics card is for real flights: a strip of 250 m by 1 km at 0.3 m has 16 times the sweeps and 120 times the points.
+
+Both leave out ground clutter, the antennas' pattern, phase noise, leakage and the filters' own phase. Real ground has few such clean points, so this is the easy case.
 
 ## The choices of PLAN.md section 5, settled
 

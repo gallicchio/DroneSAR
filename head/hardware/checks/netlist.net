@@ -2,8 +2,12 @@
 	(version "E")
 	(design
 		(source "../DroneSAR-C.kicad_sch")
-		(date "2026-12-23")
+		(date "2026-12-24")
 		(tool "Eeschema 10.0.7")
+		(textvar
+			(name "DATE") "2026-12-24")
+		(textvar
+			(name "REV") "A")
 		(sheet
 			(number "1")
 			(name "/")
@@ -12,7 +16,7 @@
 				(title "DroneSAR-C: the block diagram")
 				(company "Jason Gallicchio with Claude")
 				(rev "A")
-				(date "2026-12-23")
+				(date "2026-12-24")
 				(source "DroneSAR-C.kicad_sch")
 				(comment
 					(number "1")
@@ -60,7 +64,7 @@
 				(title "DroneSAR-C: the clock and the sweeping synthesizer")
 				(company "Jason Gallicchio with Claude")
 				(rev "A")
-				(date "2026-12-23")
+				(date "2026-12-24")
 				(source "synthesizer.kicad_sch")
 				(comment
 					(number "1")
@@ -108,7 +112,7 @@
 				(title "DroneSAR-C: the sweep's buffer, filter and splitters")
 				(company "Jason Gallicchio with Claude")
 				(rev "A")
-				(date "2026-12-23")
+				(date "2026-12-24")
 				(source "oscillator.kicad_sch")
 				(comment
 					(number "1")
@@ -156,7 +160,7 @@
 				(title "DroneSAR-C: the transmitter")
 				(company "Jason Gallicchio with Claude")
 				(rev "A")
-				(date "2026-12-23")
+				(date "2026-12-24")
 				(source "transmitter.kicad_sch")
 				(comment
 					(number "1")
@@ -204,7 +208,7 @@
 				(title "DroneSAR-C: the calibration path")
 				(company "Jason Gallicchio with Claude")
 				(rev "A")
-				(date "2026-12-23")
+				(date "2026-12-24")
 				(source "calibration.kicad_sch")
 				(comment
 					(number "1")
@@ -252,7 +256,7 @@
 				(title "DroneSAR-C: receiver 1: filter, amplifier, I/Q mixer")
 				(company "Jason Gallicchio with Claude")
 				(rev "A")
-				(date "2026-12-23")
+				(date "2026-12-24")
 				(source "receiver_1.kicad_sch")
 				(comment
 					(number "1")
@@ -300,7 +304,7 @@
 				(title "DroneSAR-C: receiver 1: baseband amplifiers")
 				(company "Jason Gallicchio with Claude")
 				(rev "A")
-				(date "2026-12-23")
+				(date "2026-12-24")
 				(source "baseband_1.kicad_sch")
 				(comment
 					(number "1")
@@ -348,7 +352,7 @@
 				(title "DroneSAR-C: receiver 2: filter, amplifier, I/Q mixer")
 				(company "Jason Gallicchio with Claude")
 				(rev "A")
-				(date "2026-12-23")
+				(date "2026-12-24")
 				(source "receiver_2.kicad_sch")
 				(comment
 					(number "1")
@@ -396,7 +400,7 @@
 				(title "DroneSAR-C: receiver 2: baseband amplifiers")
 				(company "Jason Gallicchio with Claude")
 				(rev "A")
-				(date "2026-12-23")
+				(date "2026-12-24")
 				(source "baseband_2.kicad_sch")
 				(comment
 					(number "1")
@@ -444,7 +448,7 @@
 				(title "DroneSAR-C: the digitizer's connector and housekeeping")
 				(company "Jason Gallicchio with Claude")
 				(rev "A")
-				(date "2026-12-23")
+				(date "2026-12-24")
 				(source "connector.kicad_sch")
 				(comment
 					(number "1")
@@ -492,7 +496,7 @@
 				(title "DroneSAR-C: supplies")
 				(company "Jason Gallicchio with Claude")
 				(rev "A")
-				(date "2026-12-23")
+				(date "2026-12-24")
 				(source "power.kicad_sch")
 				(comment
 					(number "1")
@@ -23522,7 +23526,7 @@
 		(net
 			(code "1")
 			(name "3V0_VCO")
-			(class "Default")
+			(class "Power")
 			(node
 				(ref "C201")
 				(pin "1")
@@ -23560,7 +23564,7 @@
 		(net
 			(code "2")
 			(name "3V3_D")
-			(class "Default")
+			(class "Power")
 			(node
 				(ref "C1101")
 				(pin "1")
@@ -23702,7 +23706,7 @@
 		(net
 			(code "3")
 			(name "3V3_PLL")
-			(class "Default")
+			(class "Power")
 			(node
 				(ref "C101")
 				(pin "1")
@@ -23837,7 +23841,7 @@
 		(net
 			(code "5")
 			(name "5V_PA")
-			(class "Default")
+			(class "Power")
 			(node
 				(ref "C1203")
 				(pin "1")
@@ -23924,7 +23928,7 @@
 		(net
 			(code "6")
 			(name "5V_RX")
-			(class "Default")
+			(class "Power")
 			(node
 				(ref "C2103")
 				(pin "1")
@@ -24353,7 +24357,7 @@
 		(net
 			(code "7")
 			(name "9V0")
-			(class "Default")
+			(class "Power")
 			(node
 				(ref "C306")
 				(pin "1")
@@ -25249,7 +25253,7 @@
 		(net
 			(code "52")
 			(name "ANT_H")
-			(class "Default")
+			(class "RF50")
 			(node
 				(ref "C1303")
 				(pin "2")
@@ -25265,7 +25269,7 @@
 		(net
 			(code "53")
 			(name "ANT_R1")
-			(class "Default")
+			(class "RF50")
 			(node
 				(ref "D20")
 				(pin "1")
@@ -25293,7 +25297,7 @@
 		(net
 			(code "54")
 			(name "ANT_R2")
-			(class "Default")
+			(class "RF50")
 			(node
 				(ref "D30")
 				(pin "1")
@@ -25321,7 +25325,7 @@
 		(net
 			(code "55")
 			(name "ANT_V")
-			(class "Default")
+			(class "RF50")
 			(node
 				(ref "C1304")
 				(pin "2")
@@ -25374,7 +25378,7 @@
 		(net
 			(code "58")
 			(name "BUF_IN")
-			(class "Default")
+			(class "RF50")
 			(node
 				(ref "C402")
 				(pin "1")
@@ -25394,7 +25398,7 @@
 		(net
 			(code "59")
 			(name "BUF_OUT")
-			(class "Default")
+			(class "RF50")
 			(node
 				(ref "C406")
 				(pin "2")
@@ -25415,7 +25419,7 @@
 		(net
 			(code "60")
 			(name "CAL_1")
-			(class "Default")
+			(class "RF50")
 			(node
 				(ref "R1412")
 				(pin "2")
@@ -25435,7 +25439,7 @@
 		(net
 			(code "61")
 			(name "CAL_2")
-			(class "Default")
+			(class "RF50")
 			(node
 				(ref "R1413")
 				(pin "2")
@@ -25455,7 +25459,7 @@
 		(net
 			(code "62")
 			(name "CAL_A")
-			(class "Default")
+			(class "RF50")
 			(node
 				(ref "C1401")
 				(pin "1")
@@ -25470,7 +25474,7 @@
 		(net
 			(code "63")
 			(name "CAL_B")
-			(class "Default")
+			(class "RF50")
 			(node
 				(ref "C1401")
 				(pin "2")
@@ -25486,7 +25490,7 @@
 		(net
 			(code "64")
 			(name "CAL_C")
-			(class "Default")
+			(class "RF50")
 			(node
 				(ref "C1403")
 				(pin "1")
@@ -25539,7 +25543,7 @@
 		(net
 			(code "67")
 			(name "CAL_D")
-			(class "Default")
+			(class "RF50")
 			(node
 				(ref "C1403")
 				(pin "2")
@@ -25554,7 +25558,7 @@
 		(net
 			(code "68")
 			(name "CAL_P")
-			(class "Default")
+			(class "RF50")
 			(node
 				(ref "C1402")
 				(pin "1")
@@ -25570,7 +25574,7 @@
 		(net
 			(code "69")
 			(name "CAL_Q")
-			(class "Default")
+			(class "RF50")
 			(node
 				(ref "C1402")
 				(pin "2")
@@ -25748,7 +25752,7 @@
 		(net
 			(code "78")
 			(name "FIN")
-			(class "Default")
+			(class "RF50")
 			(node
 				(ref "C501")
 				(pin "2")
@@ -25795,7 +25799,7 @@
 		(net
 			(code "81")
 			(name "FIN_T")
-			(class "Default")
+			(class "RF50")
 			(node
 				(ref "C501")
 				(pin "1")
@@ -27976,7 +27980,7 @@
 		(net
 			(code "96")
 			(name "LNA4_I")
-			(class "Default")
+			(class "RF50")
 			(node
 				(ref "C401")
 				(pin "1")
@@ -27997,7 +28001,7 @@
 		(net
 			(code "97")
 			(name "LNA4_O")
-			(class "Default")
+			(class "RF50")
 			(node
 				(ref "C406")
 				(pin "1")
@@ -28035,7 +28039,7 @@
 		(net
 			(code "99")
 			(name "LNA21_I")
-			(class "Default")
+			(class "RF50")
 			(node
 				(ref "C2101")
 				(pin "1")
@@ -28056,7 +28060,7 @@
 		(net
 			(code "100")
 			(name "LNA21_O")
-			(class "Default")
+			(class "RF50")
 			(node
 				(ref "C2106")
 				(pin "1")
@@ -28094,7 +28098,7 @@
 		(net
 			(code "102")
 			(name "LNA31_I")
-			(class "Default")
+			(class "RF50")
 			(node
 				(ref "C3101")
 				(pin "1")
@@ -28115,7 +28119,7 @@
 		(net
 			(code "103")
 			(name "LNA31_O")
-			(class "Default")
+			(class "RF50")
 			(node
 				(ref "C3106")
 				(pin "1")
@@ -28137,7 +28141,7 @@
 		(net
 			(code "104")
 			(name "LO")
-			(class "Default")
+			(class "RF50")
 			(node
 				(ref "R413")
 				(pin "2")
@@ -28152,7 +28156,7 @@
 		(net
 			(code "105")
 			(name "LO1_BN")
-			(class "Default")
+			(class "RF50")
 			(node
 				(ref "C2204")
 				(pin "1")
@@ -28168,7 +28172,7 @@
 		(net
 			(code "106")
 			(name "LO1_BP")
-			(class "Default")
+			(class "RF50")
 			(node
 				(ref "C2203")
 				(pin "1")
@@ -28184,7 +28188,7 @@
 		(net
 			(code "107")
 			(name "LO1_N")
-			(class "Default")
+			(class "RF50")
 			(node
 				(ref "C2204")
 				(pin "2")
@@ -28200,7 +28204,7 @@
 		(net
 			(code "108")
 			(name "LO1_P")
-			(class "Default")
+			(class "RF50")
 			(node
 				(ref "C2203")
 				(pin "2")
@@ -28216,7 +28220,7 @@
 		(net
 			(code "109")
 			(name "LO2_BN")
-			(class "Default")
+			(class "RF50")
 			(node
 				(ref "C3204")
 				(pin "1")
@@ -28232,7 +28236,7 @@
 		(net
 			(code "110")
 			(name "LO2_BP")
-			(class "Default")
+			(class "RF50")
 			(node
 				(ref "C3203")
 				(pin "1")
@@ -28248,7 +28252,7 @@
 		(net
 			(code "111")
 			(name "LO2_N")
-			(class "Default")
+			(class "RF50")
 			(node
 				(ref "C3204")
 				(pin "2")
@@ -28264,7 +28268,7 @@
 		(net
 			(code "112")
 			(name "LO2_P")
-			(class "Default")
+			(class "RF50")
 			(node
 				(ref "C3203")
 				(pin "2")
@@ -28312,7 +28316,7 @@
 		(net
 			(code "115")
 			(name "LO_1")
-			(class "Default")
+			(class "RF50")
 			(node
 				(ref "R422")
 				(pin "2")
@@ -28328,7 +28332,7 @@
 		(net
 			(code "116")
 			(name "LO_2")
-			(class "Default")
+			(class "RF50")
 			(node
 				(ref "R423")
 				(pin "2")
@@ -28671,7 +28675,7 @@
 		(net
 			(code "134")
 			(name "PA_F")
-			(class "Default")
+			(class "RF50")
 			(node
 				(ref "C1209")
 				(pin "2")
@@ -28687,7 +28691,7 @@
 		(net
 			(code "135")
 			(name "PA_IN")
-			(class "Default")
+			(class "RF50")
 			(node
 				(ref "C1201")
 				(pin "2")
@@ -28703,7 +28707,7 @@
 		(net
 			(code "136")
 			(name "PA_OUT")
-			(class "Default")
+			(class "RF50")
 			(node
 				(ref "C1209")
 				(pin "1")
@@ -29057,7 +29061,7 @@
 		(net
 			(code "155")
 			(name "RX1_A")
-			(class "Default")
+			(class "RF50")
 			(node
 				(ref "C2106")
 				(pin "2")
@@ -29078,7 +29082,7 @@
 		(net
 			(code "156")
 			(name "RX1_BN")
-			(class "Default")
+			(class "RF50")
 			(node
 				(ref "C2202")
 				(pin "1")
@@ -29094,7 +29098,7 @@
 		(net
 			(code "157")
 			(name "RX1_BP")
-			(class "Default")
+			(class "RF50")
 			(node
 				(ref "C2201")
 				(pin "1")
@@ -29110,7 +29114,7 @@
 		(net
 			(code "158")
 			(name "RX1_F")
-			(class "Default")
+			(class "RF50")
 			(node
 				(ref "C2102")
 				(pin "1")
@@ -29126,7 +29130,7 @@
 		(net
 			(code "159")
 			(name "RX1_N")
-			(class "Default")
+			(class "RF50")
 			(node
 				(ref "C2202")
 				(pin "2")
@@ -29142,7 +29146,7 @@
 		(net
 			(code "160")
 			(name "RX1_P")
-			(class "Default")
+			(class "RF50")
 			(node
 				(ref "C2201")
 				(pin "2")
@@ -29158,7 +29162,7 @@
 		(net
 			(code "161")
 			(name "RX2_A")
-			(class "Default")
+			(class "RF50")
 			(node
 				(ref "C3106")
 				(pin "2")
@@ -29179,7 +29183,7 @@
 		(net
 			(code "162")
 			(name "RX2_BN")
-			(class "Default")
+			(class "RF50")
 			(node
 				(ref "C3202")
 				(pin "1")
@@ -29195,7 +29199,7 @@
 		(net
 			(code "163")
 			(name "RX2_BP")
-			(class "Default")
+			(class "RF50")
 			(node
 				(ref "C3201")
 				(pin "1")
@@ -29211,7 +29215,7 @@
 		(net
 			(code "164")
 			(name "RX2_F")
-			(class "Default")
+			(class "RF50")
 			(node
 				(ref "C3102")
 				(pin "1")
@@ -29227,7 +29231,7 @@
 		(net
 			(code "165")
 			(name "RX2_N")
-			(class "Default")
+			(class "RF50")
 			(node
 				(ref "C3202")
 				(pin "2")
@@ -29243,7 +29247,7 @@
 		(net
 			(code "166")
 			(name "RX2_P")
-			(class "Default")
+			(class "RF50")
 			(node
 				(ref "C3201")
 				(pin "2")
@@ -29370,7 +29374,7 @@
 		(net
 			(code "171")
 			(name "STAR_41")
-			(class "Default")
+			(class "RF50")
 			(node
 				(ref "R411")
 				(pin "2")
@@ -29390,7 +29394,7 @@
 		(net
 			(code "172")
 			(name "STAR_42")
-			(class "Default")
+			(class "RF50")
 			(node
 				(ref "R421")
 				(pin "2")
@@ -29410,7 +29414,7 @@
 		(net
 			(code "173")
 			(name "STAR_141")
-			(class "Default")
+			(class "RF50")
 			(node
 				(ref "R1411")
 				(pin "2")
@@ -29430,7 +29434,7 @@
 		(net
 			(code "174")
 			(name "SYN")
-			(class "Default")
+			(class "RF50")
 			(node
 				(ref "FL1")
 				(pin "3")
@@ -29456,7 +29460,7 @@
 		(net
 			(code "175")
 			(name "SYN_J")
-			(class "Default")
+			(class "RF50")
 			(node
 				(ref "J5")
 				(pin "1")
@@ -29472,7 +29476,7 @@
 		(net
 			(code "176")
 			(name "TX_A")
-			(class "Default")
+			(class "RF50")
 			(node
 				(ref "R1101")
 				(pin "1")
@@ -29492,7 +29496,7 @@
 		(net
 			(code "177")
 			(name "TX_B")
-			(class "Default")
+			(class "RF50")
 			(node
 				(ref "R1102")
 				(pin "2")
@@ -29513,7 +29517,7 @@
 		(net
 			(code "178")
 			(name "TX_C")
-			(class "Default")
+			(class "RF50")
 			(node
 				(ref "C1201")
 				(pin "1")
@@ -29529,7 +29533,7 @@
 		(net
 			(code "179")
 			(name "TX_H")
-			(class "Default")
+			(class "RF50")
 			(node
 				(ref "C1303")
 				(pin "1")
@@ -29545,7 +29549,7 @@
 		(net
 			(code "180")
 			(name "TX_LOAD")
-			(class "Default")
+			(class "RF50")
 			(node
 				(ref "R1401")
 				(pin "1")
@@ -29571,7 +29575,7 @@
 		(net
 			(code "181")
 			(name "TX_NC")
-			(class "Default")
+			(class "RF50")
 			(node
 				(ref "R1302")
 				(pin "1")
@@ -29661,7 +29665,7 @@
 		(net
 			(code "186")
 			(name "TX_SW")
-			(class "Default")
+			(class "RF50")
 			(node
 				(ref "FL2")
 				(pin "3")
@@ -29683,7 +29687,7 @@
 		(net
 			(code "187")
 			(name "TX_V")
-			(class "Default")
+			(class "RF50")
 			(node
 				(ref "C1304")
 				(pin "1")
@@ -29699,7 +29703,7 @@
 		(net
 			(code "188")
 			(name "V6")
-			(class "Default")
+			(class "Power")
 			(node
 				(ref "C4001")
 				(pin "1")
@@ -29795,7 +29799,7 @@
 		(net
 			(code "189")
 			(name "V12")
-			(class "Default")
+			(class "Power")
 			(node
 				(ref "C4003")
 				(pin "1")
@@ -29840,7 +29844,7 @@
 		(net
 			(code "190")
 			(name "VCO")
-			(class "Default")
+			(class "RF50")
 			(node
 				(ref "R201")
 				(pin "1")

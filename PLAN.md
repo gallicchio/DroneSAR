@@ -375,7 +375,7 @@ Not legal advice; what is called "our reading" is to be confirmed by Jason as li
 
 - **Before any board**: a raw-data simulator with this plan's geometry and waveform, run
   through torchbp with injected trajectory error and autofocus. It tests the sampling and
-  PRF choices, and it is the students' first notebook. torchbp needs an NVIDIA GPU.
+  PRF choices, and it is the students' first notebook. torchbp is made for an NVIDIA GPU; small scenes run on a processor (done, `sim/torchbp_check.py`).
 - A plain NumPy backprojection as well, slow and readable, for teaching.
 - No open raw drone-SAR data with its trajectory was found, so simulation is the test.
   BYU's microASAR sample (C-band FMCW) is the nearest real data, if it can be fetched.
@@ -386,7 +386,7 @@ Not legal advice; what is called "our reading" is to be confirmed by Jason as li
 
 | stage | what | done when |
 |---|---|---|
-| 0 (done but for torchbp) | Arithmetic and system simulation: budget, sweeping-PLL model, level plan, raw data into torchbp | `docs/SYSTEM.md` has every number with its source, and a simulated image focuses |
+| 0 (done, 2026-12-24) | Arithmetic and system simulation: budget, sweeping-PLL model, level plan, raw data into torchbp | `docs/SYSTEM.md` has every number with its source, and a simulated image focuses |
 | 1 (head: done) | Parts survey, data sheets read, interface written, mechanical concept | Jason has seen the bill of materials' price and the interface |
 | 2 (schematic and layout done, 2026-12-24) | **DroneSAR-C rev A**: schematic, placement, routing, gates, outside reviews, release; bench adapter; antennas bought | Every gate passes on the file that ships; Jason orders |
 | 3 | Head on the bench with ECP5-2ADC-2DAC rev A: tone, sweep linearity, a coax delay line as a target, noise floor, isolation | A delay line shows as one clean range peak at the predicted level |
@@ -455,5 +455,4 @@ Tasks 1 to 5 (stage 0's models, the survey, the interface, the schematic) were d
 1. Jason reads the schematic (`head/hardware/DroneSAR-C.kicad_sch`) and the layout with [docs/LAYOUT.md](docs/LAYOUT.md), and asks.
 2. The parts to consign are priced and bought ([docs/PARTS.md](docs/PARTS.md)); the release is built again on the day of the order.
 3. The digitizer, DroneSAR-D: the head's outline, holes and connector are fixed now.
-4. The simulated raw data of `sim/image.py` through torchbp and its autofocus, on the laptop
-   with the GPU: what is left of stage 0.
+4. The first head on the bench: [docs/BRINGUP.md](docs/BRINGUP.md).

@@ -432,3 +432,57 @@ milled lid?
 ## Prompt 5 (2026-12-24, 03:55)
 
 > I'm happy to buy commercial shield frames and solder them by hand. Start on the PCB and simulation and everything else. Take it as far as you can go.  The load on bell is high now, so nice your proceses.
+
+## Response 5 2026-12-24 03:55 - 05:20 Claude Opus 5.6
+
+**The RF head is laid out, routed and simulated, and the files to order it are made.** It is a six-layer board, 100 by 58 mm, with 334 footprints. KiCad reports no errors and nothing
+unconnected. Nothing is ordered, pushed, built or measured.
+
+Start with [docs/LAYOUT.md](docs/LAYOUT.md), which explains each layout choice and its trade-off. The board is `head/hardware/DroneSAR-C.kicad_pcb`.
+
+### The main layout choices
+
+- **Shields:** three Laird frames, over the transmitter, the synthesizer and both receivers. I chose the sizes so that none resonates in our band; the next size up would. RF lines pass
+  under the walls through notches the frames already have.
+- **Both receivers share one can.** Separate cans would isolate them about 20 dB better, but would cost 5 mm of board.
+- **Supplies are areas of copper on an inner layer.** At first one slow track nearly cut the receivers' supply in two, and every rule check still passed. A resistance calculation caught it.
+- **All parts are on top; only the connector is on the back.** You solder the frames and the connector by hand.
+
+### What the simulations changed
+
+- **Receive jacks:** the protection diode and calibration tap spoiled the match. An opening in the ground under them improves return loss from 11.9 to 27.9 dB at 5.8 GHz.
+- **Heat:** the board makes about 9.4 W and **needs a fan, even on the bench**. In still air the power amplifier would reach about 200 C; its limit is 170. With a small fan it is about 154 at 200 mW.
+- **Imaging:** Forstén's torchbp library focuses our simulated data, and its autofocus nearly removes the blur from a 1 cm track error.
+- **Baseband amplifier stability is still open.** I had wanted TI's SPICE model to settle it, but the model disagrees with TI's own data sheet curves at the frequency that matters. By the curves
+  the amplifiers are stable. Look for a line at 600 to 900 MHz on the first board.
+
+### What the independent review found
+
+It found no wrong pin or part. It made 12 points, and the fixes are in the board. The two that mattered:
+
+- **My label on the receive jacks was wrong.** It said +20 dBm, which could have destroyed a mixer. It now says -10 dBm.
+- **The order files were older than the board.** They are remade, and the build now warns when they don't match.
+
+### Before you order
+
+- **Cost:** about $1,050 for five boards with two assembled, including duty and shipping (an estimate). The shields add about $6 a board.
+- **Four parts are short at JLCPCB** and may have to be bought elsewhere and sent in: the SMA jacks (none in stock), the baluns (6 of the 10 needed), and the mixers and oscillator (just enough for this order).
+- **The shield frames stand only 1.1 mm apart**, so an iron won't fit between them. LAYOUT.md describes how to solder them from the inside.
+
+I also wrote [docs/BRINGUP.md](docs/BRINGUP.md), ten bench steps with the reading to expect at each. The digitizer board isn't started; the head's outline, holes and connector are now set for it.
+
+### Questions for you
+
+1. **Is this your own hobby or the College's project?** The amateur rules bar transmitting on behalf of an employer, with a narrow exception for teaching. If it is College work, it probably needs an experimental
+   licence before it radiates. That doesn't hold up ordering or bench tests into cables.
+2. **Will you read the layout before I start the digitizer?** I'd recommend it: changes to the head are cheap now, and the digitizer has to fit it.
+
+### Also done
+
+- The review and what was done about each point: [docs/reviews/2026-12-24-layout.md](docs/reviews/2026-12-24-layout.md).
+- `head/build.py` makes the head from nothing and checks it in 74 s; `tools/prove_checks.py` plants six faults and all six are found.
+- Lessons added to ai-pcb-design, committed there locally, not pushed.
+
+Sources: [Laird board level shields catalogue (TTI)](https://www.tti.com/content/dam/ttiinc/manufacturers/laird-performance-materials/doc/laird-board-level-shields-datasheet-specifications.pdf),
+[BMI-S-203-F at DigiKey](https://www.digikey.ca/en/products/detail/laird-technologies-emi/BMI-S-203-F/2175890), [BMI-S-205-F at Octopart](https://octopart.com/part/laird/BMI-S-205-F),
+[DigiKey's list of EMI shields](https://www.digikey.com/en/ptm/l/laird-technologies-emi/emi-board-level-shields), [THS4541 at TI](https://www.ti.com/product/THS4541), [torchbp](https://github.com/Ttl/torchbp).
