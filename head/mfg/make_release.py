@@ -211,6 +211,13 @@ def laid_down(smt, fits):
 FC_LAND_WARN = 0.50                                 # footprint_check.LAND_WARN: a drawing that fits worse than this decides nothing
 
 
+def seen(r):
+    """Has this part been read in a placement preview, with THIS code? A reading of its footprint on another board, with another
+    code, is not one: it is what called U45 "read right in a preview already" (2026-12-24)."""
+    by = jlc_rotation.JLC_ROTATION_BY_PART.get(r["lcsc"])
+    return jlc_rotation.symmetric(r["fp"]) or (by is not None and by[1] != "predicted")
+
+
 def write_cpl(smt, fits):
     unchecked = collections.OrderedDict()           # LCSC code -> its placements, never seen in a preview
     moved = []                                      # (row, dx, dy): placements moved to JLCPCB's origin
@@ -224,7 +231,7 @@ def write_cpl(smt, fits):
                 if corrected:
                     # a part on the back counts as unchecked even where its correction was read on
                     # top (rev A placed nothing on the back): there the mirror rule applies too
-                    if not jlc_rotation.checked(r["fp"], r["lcsc"]) or (
+                    if not seen(r) or (
                             r["side"] == "bottom" and not jlc_rotation.symmetric(r["fp"])):
                         unchecked.setdefault(r["lcsc"], []).append(r)
                     dx, dy = datum_shift(r, fits)
@@ -286,16 +293,15 @@ def placement_checks(rows, unchecked, fits, moved):
                      % (turn, fit["n"], fit["worst"],
                         "agrees" if by_pins == corr else "would say %d, see above" % by_pins))
         else:
-            L.append("      JLCPCB has no drawing of it: the preview shows no part. Fitted by hand; it goes on one way only, the")
-            L.append("      threaded end off the board (the assembly remark says so)")
+            L.append("      JLCPCB has no drawing of it: nothing was compared. Look at it in the preview")
         if fp in look:
             L.append("      look for: %s" % look[fp])
     if not unchecked:
         L.append("  (none: every polarized part's rotation has been read in a preview)")
     read = [r["ref"] for r in rows if r["cls"] == "smt" and not jlc_rotation.symmetric(r["fp"])
-            and jlc_rotation.checked(r["fp"], r["lcsc"]) and r["side"] != "bottom"]
-    L += ["", "Read right in a preview already: " + " ".join(sorted(read, key=lambda x: (re.sub(r"\d+", "", x),
-                                                                                       int(re.sub(r"\D", "", x) or 0)))),
+            and seen(r) and r["side"] != "bottom"]
+    L += ["", "Read right in a preview already, with this code: " + (" ".join(sorted(read, key=lambda x: (re.sub(r"\d+", "", x),
+                                                                                       int(re.sub(r"\D", "", x) or 0)))) or "none"),
           "No orientation to get wrong (two pads, or symmetric): " + ", ".join(
               sorted({r["fp"] for r in rows if r["cls"] == "smt" and jlc_rotation.symmetric(r["fp"])}))]
     open(os.path.join(OUT, "PLACEMENT_CHECKS.txt"), "w").write("\n".join(L) + "\n")

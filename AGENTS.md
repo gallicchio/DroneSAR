@@ -18,7 +18,10 @@ X-band panel and a coupon of that head's stack-up come before its schematic. Its
 [`gateware/`](gateware/README.md)); nothing of it has run on hardware.** **An outside review of the head by Kimi K3.1 Pro (2026-12-24,
 [`design_reviews/`](design_reviews/README.md)) said "do not order as it is" on four findings; each is answered there, three by proof, rule
 or check and none by a changed part. Jason's answer to the one choice it left (Prompt 12): the five lines that must stay low while the head has no power are kept
-low by rule, in the controller's logic; a buffer on the head is marked for a rev B.** The digitizer (DroneSAR-D) is not started; what it must do is in
+low by rule, in the controller's logic; a buffer on the head is marked for a rev B.** **The order's own files were then read by two reviewers who had nothing
+else (Kimi again, and Claude Opus): both found a regulator a quarter turn off its pads in the placement file. It is mended, with ten more findings, and the head
+is ready to submit: what is Jason's to do first is at the end of [`docs/reviews/2026-12-24-before-the-order.md`](docs/reviews/2026-12-24-before-the-order.md).
+The four edge jacks are now soldered by hand, like the frames and the header.** The digitizer (DroneSAR-D) is not started; what it must do is in
 `docs/HEAD_INTERFACE.md`. What Jason decided is in section 2 of
 [`PLAN.md`](PLAN.md), what is open in section 14, what comes next in section 15. The first
 session was planning by Claude Fable; the design is by Claude Opus, with Jason going through
@@ -36,7 +39,7 @@ each step himself.
 | [`docs/BRINGUP.md`](docs/BRINGUP.md) | The first head on the bench: ten steps, what each should show, what it means if it does not |
 | [`docs/ANTENNA.md`](docs/ANTENNA.md) | The antennas: what is asked, how many patches, how they are fed, what the field solver says so far |
 | [`docs/XBAND.md`](docs/XBAND.md) | The X-band head's plan: what changes at 10 GHz, which parts, what is not known. [`docs/reference/XBAND_PARTS.md`](docs/reference/XBAND_PARTS.md) and [`XBAND_RULES.md`](docs/reference/XBAND_RULES.md) are the surveys under it |
-| [`docs/reviews/`](docs/reviews/) | What outside readers found, and what was done about each |
+| [`docs/reviews/`](docs/reviews/) | What outside readers found, and what was done about each. **`2026-12-24-before-the-order.md`**: every gate with what it cannot see, the likeliest ways the first board fails, and the steps before paying |
 | [`design_reviews/`](design_reviews/README.md) | Reviews by other models, each run alone in its own directory: the brief, how one is started and capped, what each found and what was done |
 | [`docs/PARTS.md`](docs/PARTS.md), [`docs/DATASHEETS.md`](docs/DATASHEETS.md) | Each part and why; what was read. [`head/docs/BOM.md`](head/docs/BOM.md) is the priced list |
 | [`docs/reference/FORSTEN_SCHEMATIC.md`](docs/reference/FORSTEN_SCHEMATIC.md) | His radar's schematic, transcribed from the PDF: every part, value and note. A summary, then all 20 sheets |

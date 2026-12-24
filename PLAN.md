@@ -499,7 +499,10 @@ Tasks 1 to 5 (stage 0's models, the survey, the interface, the schematic) were d
    amplifier stays unless a better one is in stock at the build, and is marked for a rev B; open land first and a listen-only flight;
    our own antennas, started; an X-band head and its antennas, started; power from one XT60, 4S to 6S.
 1. Jason reads the schematic (`head/hardware/DroneSAR-C.kicad_sch`) and the layout with [docs/LAYOUT.md](docs/LAYOUT.md), and asks.
-2. The parts to consign are priced and bought ([docs/PARTS.md](docs/PARTS.md)); the release is built again on the day of the order.
+2. **The order of the head.** It is reviewed and ready to submit (2026-12-24): the six steps that are Jason's are at the end of
+   [docs/reviews/2026-12-24-before-the-order.md](docs/reviews/2026-12-24-before-the-order.md). In short: buy the three parts to consign and the
+   jacks, frames and header that are soldered by hand ([docs/PARTS.md](docs/PARTS.md)); build the release again on the day; read the placement
+   preview against `PLACEMENT_CHECKS.txt`; read the drilling charge off the cart; look for the filled holes in the production file.
 3. The digitizer, DroneSAR-D: the head's outline, holes and connector are fixed now, and
    [HEAD_INTERFACE.md](docs/HEAD_INTERFACE.md) lists what it must do: 50 MS/s, three more low-pass poles, the synthesizer's rules, a way out for the head's heat.
    Its power comes in on one XT60 from a 4S to 6S pack (12.0 to 25.2 V): a fuse and a suppressor there, one switching converter to
