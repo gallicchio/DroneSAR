@@ -93,10 +93,8 @@ def shunt(ref, net, at, way):
     hang(ref, net_pad(ref, net), at, way)
 
 
-# ---- the shield frames: name, centre, turn
-CANS = {"SH1": ("BMI-S-205-F", 19.85, 21.2, 0), "SH2": ("BMI-S-203-F", 53.1, 21.0, 0), "SH3": ("BMI-S-205-F", 80.0, 20.5, 90)}
-CAN_FP = {"BMI-S-205-F": "RF_Shielding:Laird_Technologies_BMI-S-205-F_38.10x25.40mm",
-          "BMI-S-203-F": "RF_Shielding:Laird_Technologies_BMI-S-203-F_26.21x26.21mm"}
+# ---- the shield frames: centre, turn. Their feet stand on lands 1 mm wide; the gaps between are where lines cross
+CANS = {"SH1": (19.85, 21.2, 0), "SH2": (53.1, 21.0, 0), "SH3": (80.0, 20.5, 90)}
 
 
 def jacks():
@@ -128,8 +126,8 @@ def synthesizer():
     shunt("R401", "LNA4_B", (47.45, 21.5), "R")
     shunt("C403", "5V_RX", (48.5, 22.5), "D")
     shunt("L401", "LNA4_O", (x, 24.2), "L")
-    shunt("C404", "5V_RX", (44.2, 24.7), "D")
-    shunt("C405", "5V_RX", (43.2, 24.7), "D")
+    shunt("C404", "5V_RX", (44.05, 24.8), "D")
+    shunt("C405", "5V_RX", (43.1, 24.8), "D")
     shunt("C406", "LNA4_O", (x, 25.1), "D")
     y = 26.9                                            # then east
     shunt("C407", "BUF_OUT", (x + 0.75, y + 0.35), "D")
@@ -152,19 +150,19 @@ def synthesizer():
     shunt("C102", "OSCIN", (57.0, 22.75), "D")
     shunt("C103", "OSCIN_N", (57.85, 22.75), "D")
     shunt("R104", "REF_N", (58.8, 23.7), "R")
-    shunt("C114", "3V3_PLL", (60.4, 18.0), "R")         # pin 18
+    shunt("C114", "3V3_PLL", (60.4, 17.85), "R")        # pin 18
     shunt("C115", "3V3_PLL", (59.1, 16.2), "U")         # pin 19
     shunt("C116", "3V3_PLL", (60.0, 16.2), "U")
-    shunt("C118", "5V_CP", (57.1, 16.2), "U")           # pin 22
-    shunt("C117", "5V_CP", (57.95, 16.2), "U")
+    shunt("C118", "5V_CP", (56.99, 16.2), "U")          # pin 22
+    shunt("C117", "5V_CP", (58.0, 15.65), "U")          # room below it for the vias of pins 20 and 21
     shunt("R112", "PLL_CE", (60.5, 21.2), "R")
     # the loop: charge pump, op amp, tuning voltage
     put("U3", 53.1, 11.75, 180)
-    shunt("R301", "CP", (56.2, 16.2), "U")
-    shunt("C301", "CP", (55.3, 17.0), "L")
-    shunt("R302", "LF_IN", (55.25, 15.15), "L")
-    shunt("C302", "LF_Z", (53.25, 15.25), "L")
-    shunt("C303", "LF_IN", (54.0, 16.35), "L")
+    shunt("R301", "CP", (56.2, 16.25), "U")
+    shunt("C301", "CP", (55.3, 16.35), "L")
+    shunt("R302", "LF_IN", (55.1, 15.0), "L")
+    shunt("C302", "LF_Z", (53.1, 15.15), "L")
+    shunt("C303", "LF_IN", (53.2, 16.5), "L")
     shunt("R303", "VTUNE", (48.95, 11.35), "D")
     shunt("C304", "VTUNE", (48.95, 10.45), "U")
     shunt("C306", "9V0", (49.95, 14.75), "D")
@@ -181,6 +179,10 @@ def synthesizer():
     put("U45", 55.6, 30.9, 0)
     shunt("C4501", "5V_RX", (53.0, 30.0), "D")
     shunt("C4502", "3V0_VCO", (58.0, 30.0), "D")
+
+
+def _monitor():
+    shunt("R5311", "LF_OUT", (51.3, 17.5), "L")
 
 
 def transmitter():
@@ -248,7 +250,7 @@ def receiver(k):
     shunt("R%d01" % u, "LNA%d_B" % u, (86.9, y + 1.35), "L")
     shunt("C%d03" % u, "5V_RX", (85.8, y + 2.3), "R")
     yc = y + 0.275
-    put("T%d" % n, 80.4, yc, 180)
+    put("T%d" % n, 80.45, yc, 180)
     shunt("C%d01" % m, "RX%d_BP" % k, (79.45, yc - 0.6), "L")
     shunt("C%d02" % m, "RX%d_BN" % k, (79.45, yc + 0.6), "L")
     put("U%d" % m, 75.6, yc, 270)
@@ -301,13 +303,13 @@ def calibration():
     shunt("R1413", "STAR_141", (94.0, y + 0.45), "D")
     shunt("C1402", "CAL_P", (96.75, y + 0.6), "D")
     shunt("R1404", "CAL_Q", (95.9, y + 1.55), "D")
-    shunt("C1405", "CHOP_N", (98.7, y - 1.4), "U")
+    shunt("C1405", "CHOP_N", (98.7, y - 1.35), "U")
     shunt("C1404", "CHOP", (98.7, y + 1.5), "D")
     for k, s in ((1, -1), (2, 1)):
         yk = 11.5 if k == 1 else 29.5
-        shunt("R%d" % (1420 + k), "CAL_%d" % k, (95.0, yk - 2.4 * s), "R" if k == 1 else "R")
-    put("U15", 97.9, 17.0, 0)
-    shunt("C1501", "3V3_D", (95.4, 16.4), "D")
+        shunt("R%d" % (1420 + k), "CAL_%d" % k, (93.95, yk - 2.5 * s), "R")
+    put("U15", 97.2, 16.6, 0)
+    shunt("C1501", "3V3_D", (99.05, 16.3), "D")         # beside pin 5
 
 
 def if_outputs():
@@ -325,16 +327,16 @@ def clock():
     shunt("R101", "XO", (58.6, 39.6), "R")
     shunt("R102", "XO_R", (60.4, 38.6), "U")
     shunt("R103", "REF_D", (61.4, 36.4), "D")
-    put("U6", 66.0, 42.6, 0)
-    shunt("C601", "3V3_D", (63.3, 41.4), "D")
+    put("U6", 65.6, 42.2, 0)
+    shunt("C601", "3V3_D", (62.9, 40.4), "D")
     put("U7", 51.2, 40.8, 180)
     shunt("C701", "3V3_D", (49.2, 42.4), "R")
-    shunt("R701", "CLK_Y", (49.0, 39.9), "U")
-    put("J6", 48.6, 36.6, 0)
-    put("J5", 42.8, 37.4, 0)
-    put("U46", 62.0, 44.6, 180)
-    shunt("C4601", "5V_RX", (64.6, 45.4), "D")
-    shunt("C4602", "3V3_D", (59.4, 45.4), "D")
+    shunt("R701", "CLK_Y", (48.8, 40.2), "U")
+    put("J6", 42.6, 37.4, 0)
+    put("J5", 48.85, 36.6, 0)
+    put("U46", 61.2, 43.9, 180)
+    shunt("C4601", "5V_RX", (63.8, 44.8), "D")
+    shunt("C4602", "3V3_D", (58.6, 44.4), "D")
 
 
 def digital():
@@ -355,10 +357,10 @@ def digital():
     put("U53", 42.6, 44.2, 0)
     shunt("C5301", "3V3_D", (46.2, 44.2), "R")
     for k, net in enumerate(("MON_TUNE", "MON_V6", "MON_9V")):
-        x = 37.8 - 2.2 * k
-        shunt("R53%d1" % (k + 1), net, (39.6 - 0.95 * k, 48.4), "D")
-        shunt("R53%d2" % (k + 1), net, (39.6 - 0.95 * k, 47.4), "U")
-        shunt("C53%d1" % (k + 1), net, (36.7 - 0.95 * k, 47.4), "U")
+        if k:                                           # R5311 stands at the op amp, so that what crosses the board is behind its resistance
+            shunt("R53%d1" % (k + 1), net, (39.0 - 1.15 * k, 47.9), "D")
+        shunt("R53%d2" % (k + 1), net, (39.0 - 1.15 * k, 46.9), "U")
+        shunt("C53%d1" % (k + 1), net, (35.55 - 1.15 * k, 46.9), "U")
 
 
 def power():
@@ -371,8 +373,8 @@ def power():
         shunt("C%s04" % n, "NR_" + n, (x + 3.7, y - 0.2), "R")
     put("D1", 35.0, 54.6, 0)
     put("D2", 35.0, 51.0, 180)
-    shunt("C4001", "V6", (28.6, 54.8), "L")
-    shunt("C4002", "V6", (28.6, 52.3), "L")
+    shunt("C4001", "V6", (29.6, 54.8), "L")
+    shunt("C4002", "V6", (29.6, 52.2), "L")
     shunt("C4003", "V12", (29.5, 50.0), "L")
     put("U43", 21.5, 47.8, 0)
     shunt("C4301", "V12", (25.8, 46.8), "R")
@@ -382,12 +384,15 @@ def power():
     shunt("R4301", "9V0", (16.4, 47.5), "D")
     shunt("R4302", "FB_9V", (16.4, 49.4), "D")
     for k in range(9):
-        put("TP%d" % (k + 1), 8.6 + 2.2 * k, 55.8, 0)
+        put("TP%d" % (k + 1), 8.2 + 2.1 * k, 55.9, 0)
 
 
 def everything():
+    for ref, at in CANS.items():
+        put(ref, *at)
     jacks()
     synthesizer()
+    _monitor()
     transmitter()
     receiver(1)
     receiver(2)

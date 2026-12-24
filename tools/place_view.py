@@ -38,14 +38,7 @@ def boxes(ref):
 
 
 def frame_pads(name):
-    kind, x, y, a = PL.CANS[name]
-    f = os.path.expanduser("~/.local/kicad10/AppDir/share/kicad/footprints/%s.pretty/%s.kicad_mod" % tuple(PL.CAN_FP[kind].split(":")))
-    out = []
-    for ax, ay, w, h in re.findall(r'\(pad "[^"]*" smd rect\s*\(at ([-\d.]+) ([-\d.]+)\)\s*\(size ([-\d.]+) ([-\d.]+)\)', open(f).read()):
-        p = PL.turn((float(ax), float(ay)), a)
-        w, h = (float(h), float(w)) if a % 180 else (float(w), float(h))
-        out.append((x + p[0] - w / 2, y + p[1] - h / 2, x + p[0] + w / 2, y + p[1] + h / 2))
-    return out
+    return [q for _, q, _ in boxes(name)[1]]
 
 
 def apart(a, b):
@@ -54,7 +47,7 @@ def apart(a, b):
 
 def close():
     out = []
-    B = {r: boxes(r)[0] for r in PL.P}
+    B = {r: boxes(r)[0] for r in PL.P if r not in PL.CANS}
     rs = sorted(B)
     for i, a in enumerate(rs):
         for b in rs[i + 1:]:
@@ -99,6 +92,8 @@ def draw(win, S, path):
     big = ImageFont.truetype(FONT, max(8, int(S * 0.42)))
     ends = {}
     for ref in PL.P:
+        if ref in PL.CANS:
+            continue
         b, pads = boxes(ref)
         back = ref in PL.BACK
         d.rectangle(R(b), outline="#94a3b8" if not back else "#c4b5fd", fill=None if back else "#f1f0ea")
@@ -123,6 +118,9 @@ def draw(win, S, path):
             d.line([Q(*a), Q(*b)], fill="#7c3aed" if net in rf else SUPPLY.get(net, "#2563eb"), width=2 if net in rf else 1)
     for ref in PL.P:
         b, _ = boxes(ref)
+        if ref in PL.CANS:
+            d.text(Q(b[0] + 5, b[3] - 0.5), ref, fill="#475569", font=big, anchor="mm")
+            continue
         d.text(Q((b[0] + b[2]) / 2, (b[1] + b[3]) / 2), ref, fill="black", font=big, anchor="mm", stroke_width=2, stroke_fill="#fbfaf7")
     for v in range(int(x0), int(x1) + 1, 5):
         d.text(Q(v, y0), str(v), fill="#b91c1c", font=big, anchor="ma")

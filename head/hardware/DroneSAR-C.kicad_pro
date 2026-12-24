@@ -5,12 +5,420 @@
   },
   "schematic": {
     "legacy_lib_dir": "",
-    "legacy_lib_list": []
+    "legacy_lib_list": [],
+    "meta": {
+      "version": 1
+    },
+    "erc": {
+      "rule_severities": {}
+    }
   },
   "libraries": {
     "pinned_footprint_libs": [],
     "pinned_symbol_libs": []
   },
   "sheets": [],
-  "text_variables": {}
+  "text_variables": {
+    "REV": "A",
+    "DATE": "2026-12-23"
+  },
+  "board": {
+    "design_settings": {
+      "defaults": {},
+      "rules": {
+        "min_clearance": 0.127,
+        "min_track_width": 0.127,
+        "min_via_diameter": 0.45,
+        "min_through_hole_diameter": 0.25,
+        "min_via_annular_width": 0.1,
+        "min_microvia_diameter": 0.3,
+        "min_microvia_drill": 0.1,
+        "min_hole_clearance": 0.2,
+        "min_hole_to_hole": 0.25,
+        "min_silk_clearance": 0.0,
+        "min_text_height": 0.8,
+        "min_text_thickness": 0.15,
+        "min_copper_edge_clearance": 0.3,
+        "min_connection": 0.127,
+        "solder_mask_clearance": 0.0,
+        "solder_mask_min_width": 0.0
+      },
+      "rule_severities": {
+        "silk_over_copper": "error",
+        "silk_overlap": "error",
+        "silk_edge_clearance": "error",
+        "text_height": "error",
+        "text_thickness": "error",
+        "copper_edge_clearance": "error",
+        "holes_co_located": "error",
+        "solder_mask_bridge": "error",
+        "duplicate_footprints": "error",
+        "missing_footprint": "error",
+        "extra_footprint": "error",
+        "unresolved_variable": "error",
+        "net_conflict": "error",
+        "invalid_outline": "error",
+        "malformed_outline": "error",
+        "through_hole_pad_without_hole": "error",
+        "courtyards_overlap": "ignore",
+        "lib_footprint_mismatch": "ignore",
+        "lib_footprint_issues": "ignore",
+        "footprint_symbol_mismatch": "ignore",
+        "footprint_type_mismatch": "ignore",
+        "padstack": "ignore",
+        "isolated_copper": "warning"
+      },
+      "drc_exclusions": []
+    }
+  },
+  "net_settings": {
+    "classes": [
+      {
+        "name": "Default",
+        "track_width": 0.15,
+        "clearance": 0.127,
+        "via_diameter": 0.45,
+        "via_drill": 0.25,
+        "diff_pair_width": 0.15,
+        "diff_pair_gap": 0.15,
+        "diff_pair_via_gap": 0.15,
+        "bus_width": 12,
+        "wire_width": 6,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 2147483647,
+        "tuning_profile": ""
+      },
+      {
+        "name": "Power",
+        "track_width": 0.3,
+        "clearance": 0.127,
+        "via_diameter": 0.45,
+        "via_drill": 0.25,
+        "diff_pair_width": 0.3,
+        "diff_pair_gap": 0.2,
+        "diff_pair_via_gap": 0.2,
+        "bus_width": 12,
+        "wire_width": 6,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 0,
+        "tuning_profile": ""
+      },
+      {
+        "name": "RF50",
+        "track_width": 0.32,
+        "clearance": 0.127,
+        "via_diameter": 0.45,
+        "via_drill": 0.25,
+        "diff_pair_width": 0.32,
+        "diff_pair_gap": 0.2,
+        "diff_pair_via_gap": 0.2,
+        "bus_width": 12,
+        "wire_width": 6,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 0,
+        "tuning_profile": ""
+      }
+    ],
+    "netclass_patterns": [
+      {
+        "netclass": "Power",
+        "pattern": "V6"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "V12"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "5V_PA"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "5V_RX"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "9V0"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "3V3_PLL"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "3V0_VCO"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "3V3_D"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "ANT_H"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "ANT_R1"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "ANT_R2"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "ANT_V"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "BUF_IN"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "BUF_OUT"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "CAL_1"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "CAL_2"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "CAL_A"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "CAL_B"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "CAL_C"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "CAL_D"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "CAL_P"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "CAL_Q"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "FIN"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "FIN_T"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "LNA21_I"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "LNA21_O"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "LNA31_I"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "LNA31_O"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "LNA4_I"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "LNA4_O"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "LO"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "LO1_BN"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "LO1_BP"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "LO1_N"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "LO1_P"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "LO2_BN"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "LO2_BP"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "LO2_N"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "LO2_P"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "LO_1"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "LO_2"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "PA_F"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "PA_IN"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "PA_OUT"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "RX1_A"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "RX1_BN"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "RX1_BP"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "RX1_F"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "RX1_N"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "RX1_P"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "RX2_A"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "RX2_BN"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "RX2_BP"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "RX2_F"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "RX2_N"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "RX2_P"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "STAR_141"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "STAR_41"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "STAR_42"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "SYN"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "SYN_J"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "TX_A"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "TX_B"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "TX_C"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "TX_H"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "TX_LOAD"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "TX_NC"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "TX_SW"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "TX_V"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "VCO"
+      }
+    ],
+    "meta": {
+      "version": 4
+    }
+  },
+  "pcbnew": {
+    "last_paths": {},
+    "page_layout_descr_file": ""
+  }
 }
