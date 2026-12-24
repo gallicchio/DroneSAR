@@ -43,7 +43,7 @@ Budget: a few thousand US dollars for a first working system (section 12).
 | Transmit power | **100 to 250 mW at first**, with the 1 W amplifier's place on the board as an option | Jason, 2026-12-23 | A tenth of a watt reaches a kilometre by the budget (section 4); less leakage, heat and interference |
 | The amplifier | **The QPA9501 as it is, unless a better one is in stock right before the build; a saturating amplifier is marked for a possible rev B** | Jason, 2026-12-24, after the review | It is a linear 1 W part that makes 2.3 to 2.8 W of heat for 0.1 to 0.25 W sent. `head/mfg/make_release.py` asks JLCPCB for the candidates each time it runs and prints what it finds under WATCH; [docs/PARTS.md](docs/PARTS.md), "For a second version" |
 | Power in | **One XT60 from a 4S to 6S battery, split off the flight battery**; a 12 V bench supply should work too | Jason, 2026-12-24 | 12.0 to 25.2 V. The digitizer makes 6 V from it with one converter; the head's other supply pin takes the battery as it is ([HEAD_INTERFACE.md](docs/HEAD_INTERFACE.md), "Supplies") |
-| Antennas | **Our own, to about 15 dBi: six dual-polarized patches, 3 along the track by 2 in elevation**; bought 5.8 GHz antennas for the bench only | Jason said yes to the review's figures and to starting, 2026-12-24 | The largest lever left on the image, 8 dB over 10 dBi antennas: [docs/ANTENNA.md](docs/ANTENNA.md) |
+| Antennas | **Our own: a panel of four dual-polarized patches, 2 by 2, about 13.5 dBi, under 90 mm square**; two such side by side as one panel of eight, 16 dBi, where the aircraft has room. Bought 5.8 GHz antennas for the bench only | Jason said yes to the review's figures and to starting, 2026-12-24 | The largest lever left on the image, 8 dB over 10 dBi antennas: [docs/ANTENNA.md](docs/ANTENNA.md) |
 | Second band | **A 10.0 to 10.5 GHz head, DroneSAR-X, started** as the answer for flying near buildings | Jason, 2026-12-24 | Wi-Fi is not there, and 500 MHz gives 0.3 m: [docs/XBAND.md](docs/XBAND.md) |
 | Airframes | The Tarot X6 or Jason's 650-class first. **A 7-inch quadcopter is the small target**: the pod is held to about 350 g. A 5-inch needs a merged, lighter revision | Jason named the airframes, 2026-12-23; the masses are estimates (section 8) | |
 | Navigation hardware | Jason's ZED-F9Ps, mostly **SparkFun modules**: one plugs into the digitizer as rover, one is his own base, raw data logged at both for PPK. The digitizer gets a socket, not a soldered module | Jason, 2026-12-23 | |
@@ -152,12 +152,12 @@ guesses and say so).
 | stream to the recorder | 24 MB/s for two receivers |
 | position error that costs 45° of phase | 3.2 mm |
 
-| slant range | grazing angle from 110 m | NESZ at 20 dBm, 10 dBi antennas | 24 dBm, 10 dBi | 28 dBm, 10 dBi | 24 dBm, 14 dBi | the ground itself, co- and cross-polarized (an estimate, ±5 dB) |
-|---|---|---|---|---|---|---|
-| 300 m | 21.5° | -44 dB | -46 dB | -48 dB | -54 dB | -19 and -28 dB |
-| 600 m | 10.6° | -35 dB | -37 dB | -38 dB | -45 dB | -22 and -31 dB |
-| 1000 m | 6.3° | -28 dB | -30 dB | -32 dB | -38 dB | -25 and -34 dB |
-| 1500 m | 4.2° | -23 dB | -25 dB | -26 dB | -33 dB | -26 and -35 dB |
+| slant range | grazing angle from 110 m | NESZ at 20 dBm, 10 dBi antennas | 24 dBm, 10 dBi | 28 dBm, 10 dBi | 24 dBm, 14 dBi (our panel of four patches) | 24 dBm, 16 dBi (of eight) | the ground itself, co- and cross-polarized (an estimate, ±5 dB) |
+|---|---|---|---|---|---|---|---|
+| 300 m | 21.5° | -44 dB | -46 dB | -48 dB | -54 dB | -58 dB | -19 and -28 dB |
+| 600 m | 10.6° | -35 dB | -37 dB | -38 dB | -45 dB | -49 dB | -22 and -31 dB |
+| 1000 m | 6.3° | -28 dB | -30 dB | -32 dB | -38 dB | -42 dB | -25 and -34 dB |
+| 1500 m | 4.2° | -23 dB | -25 dB | -26 dB | -33 dB | -37 dB | -26 and -35 dB |
 
 The noise figure in these rises with power (4.6, 6.3 and 8.8 dB), because the transmitter's leakage brings the synthesizer's noise into the
 receiver and makes the demodulator noisier: 50 dB between the antennas and 5 ns assumed (`sim/level_plan.py`).
@@ -299,7 +299,11 @@ Second board; its design starts once the head's interface has been exercised on 
   **What to ask of our own antenna, from the review of 2026-12-24**: about 14 dBi; 20 to 30° wide along the track (2 to 3
   wavelengths long, 10 to 15 cm), which is still five times what 0.3 m of azimuth resolution needs; some 35° in elevation, aimed 10 to
   15° below the horizon and 15 dB down straight below; cross-polarization 25 dB down; return loss 14 dB across the band, because
-  the amplifier has no isolator. (10 dBi and 50 by 60° were his horn's figures, carried over.) A vertical baseline of 0.2 m gives
+  the amplifier has no isolator. (10 dBi and 50 by 60° were his horn's figures, carried over.)
+  **Begun on 2026-12-24** ([docs/ANTENNA.md](docs/ANTENNA.md)): square patches over 3 mm of air, each fed through two slots in the
+  ground of a feed board behind it, one slot a polarization; four of them, 2 by 2, as a panel of about 13.5 dBi and 37 by 36°,
+  and eight, 4 by 2, as one of 16 dBi and 19 by 36° (`sim/antenna_plan.py`; one patch is being solved in `antenna/sim/element.py`,
+  the panel is not). A vertical baseline of 0.2 m gives
   heights good to a few metres only (the height of one fringe is 126 m at 500 m): single-pass interferometry is a demonstration,
   and repeat passes are the instrument.
 - **Navigation.** RTK or PPK from the payload's own receiver; the Cube Orange's log for
@@ -482,5 +486,12 @@ Tasks 1 to 5 (stage 0's models, the survey, the interface, the schematic) were d
 2. The parts to consign are priced and bought ([docs/PARTS.md](docs/PARTS.md)); the release is built again on the day of the order.
 3. The digitizer, DroneSAR-D: the head's outline, holes and connector are fixed now, and
    [HEAD_INTERFACE.md](docs/HEAD_INTERFACE.md) lists what it must do: 50 MS/s, three more low-pass poles, the synthesizer's rules, a way out for the head's heat.
-3b. The antenna, to the figures in section 8: the largest lever left on the image, and nothing is designed yet.
+   Its power comes in on one XT60 from a 4S to 6S pack (12.0 to 25.2 V): a fuse and a suppressor there, one switching converter to
+   6 V kept out of 50 kHz to 5.6 MHz, and the filtered battery passed to the head's V12 pin as it is.
+3b. The antennas ([docs/ANTENNA.md](docs/ANTENNA.md)), the largest lever left on the image. Begun: the plan's numbers and one patch in the
+   field solver. Next: the patch matched over the band, then the panel of four with its two feed networks, what it radiates
+   backwards, and two panels side by side for the isolation between them; then boards generated as the head's are.
+3c. The X-band head ([docs/XBAND.md](docs/XBAND.md)). Begun: the plan and the candidate parts. It waits on one data sheet nobody could
+   open, on the receiver chip's noise below 5 MHz, and on a way to measure at 10 GHz; and it is not drawn before the C-band head has
+   been on the bench.
 4. The first head on the bench: [docs/BRINGUP.md](docs/BRINGUP.md).

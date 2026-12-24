@@ -37,3 +37,21 @@ distributor serves a stub for theirs. All read on 2026-12-23.
 `opa1612`, `2541fv`, `bwmmcx-kef`, `mmcx-ke`: front pages and the tables that ruled each in or out.
 
 No PDF could be had for BGU7258X.
+
+## Fetched for the X-band head, 2026-12-24
+
+About ninety files, fetched by the two surveys in [reference/XBAND_PARTS.md](reference/XBAND_PARTS.md), which says for each figure
+what was read and where. No block has been designed from them. Read again by Claude Fable, tables and the pages named:
+
+| file | part | read |
+|---|---|---|
+| `lmx2492` | TI LMX2492, the LMX2491 to 14 GHz | pin table against LMX2491's (the same), input range |
+| `hmc530` | ADI HMC530LP5E oscillator, 9.5 to 10.8 GHz with a half-frequency output | table; page 2's curves: tuning, sensitivity, output, noise |
+| `hmc430` | ADI HMC430LP4E oscillator, 5.0 to 5.5 GHz | table |
+| `hmc1113` | ADI HMC1113LP5E, amplifier and I/Q mixer, 10 to 16 GHz | table, page 2's curves, the pin notes, the limits |
+| `hmc908a` | ADI HMC908A, the same kind for 9 to 12 GHz | table |
+| `hmc903`, `hmc1082`, `adrf5040`, `pe43610`, `5552f` | amplifiers, the four-way switch, the step attenuator, a mixer | first pages and tables |
+
+**Not had: `qpa0813`** ([TO_FETCH.md](TO_FETCH.md)). The others (oscillators, doublers, amplifiers, mixers, filters, switches, connectors
+that were ruled in or out) are named in the survey's own source lists.
+

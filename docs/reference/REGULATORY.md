@@ -192,3 +192,18 @@ Found by search (result text, not the full documents):
   <https://www.law.cornell.edu/cfr/text/47/part-5/subpart-B>,
   <https://www.federalregister.gov/documents/2013/04/29/2013-08528/radio-experimentation-and-market-trials-streamlining-rules>,
   <https://apps.fcc.gov/oetcf/els/misc/ELS>
+
+## Added 2026-12-24: the X-band survey, and two things it settles here
+
+[XBAND_RULES.md](XBAND_RULES.md) is the same reading for 10.0 to 10.5 GHz, from the eCFR's own text (issue of 2026-12-18). Two of its
+findings bear on this page:
+
+- **The whole of 97.305(b)**, which this page had only in part: "A station may transmit a test emission on any frequency authorized to
+  the control operator for brief periods for experimental purposes, except that no pulse modulation emission may be transmitted on
+  any frequency where pulse is not specifically authorized and no SS modulation emission may be transmitted on any frequency where SS
+  is not specifically authorized." "Brief periods" is in (b); the band rows of (c) list "test" without those words, at 5 cm and at
+  3 cm alike.
+- **The 5 cm row of 97.305(c) lists pulse; the 3 cm row does not**, and footnote US128 forbids pulsed emissions at 10 to 10.5 GHz to
+  all but the military. So the C-band head may switch its amplifier off between sweeps without a question, and an X-band head may not
+  until somebody with authority says that a sweep with gaps is not a pulse. No ruling either way was found.
+

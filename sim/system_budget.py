@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """DroneSAR system arithmetic: every number PLAN.md quotes comes from here.
 
-    python3 sim/system_budget.py            prints the tables as Markdown
+    python3 sim/system_budget.py            the C-band head's tables as Markdown
+    python3 sim/system_budget.py x          the same for the X-band head (10.0 to 10.5 GHz)
 
 Formulas and assumed inputs only: NOTHING HERE IS MEASURED. Each input says where it came
 from; those marked "guess" are placeholders until a data sheet or a measurement replaces
@@ -27,7 +28,9 @@ P = dict(
     # leakage adds at that power: the demodulator's own rise and the synthesizer's noise riding in, for 50 dB between the antennas
     # and 5 ns (sim/level_plan.py, "Which noise wins"). 10 dBi was TAKEN FROM Forsten's horn; 14 dBi is what the review of
     # 2026-12-24 asks of an antenna 2 to 3 wavelengths long, which nobody has designed yet.
-    cases=((20.0, 10.0, 4.6), (24.0, 10.0, 6.3), (28.0, 10.0, 8.8), (24.0, 14.0, 6.3)),
+    # The panels of sim/antenna_plan.py on a low-loss feed board (planned, not solved whole): four patches, 2 x 2, come to 13.5 dBi,
+    # which is the 14 dBi column near enough; eight, 4 x 2, to 16 dBi.
+    cases=((20.0, 10.0, 4.6), (24.0, 10.0, 6.3), (28.0, 10.0, 8.8), (24.0, 14.0, 6.3), (24.0, 16.0, 6.3)),
     gamma_db=-15.0,             # ESTIMATE, +-5 dB: ground reflectivity over the sine of the grazing angle, co-polarized, farmland
     cross_db=-9.0,              # ESTIMATE: cross-polarized against co-polarized
     loss_db=4.0,                # GUESS: window, pattern taper along the aperture, cables
@@ -36,6 +39,16 @@ P = dict(
     r_max=1500.0,               # m, the far edge the sampling is sized for
 )
 RANGES = (150.0, 300.0, 600.0, 1000.0, 1500.0, 2000.0)
+
+# The X-band head, DroneSAR-X: the same radar at 10.0 to 10.5 GHz (47 CFR 97.301), 5 MHz inside each edge. Same sweep time, so the same
+# digitizer: the beat frequencies are 1.85 times the C-band head's. Its receiver's noise figure is a GUESS until its parts are chosen
+# (docs/XBAND.md): 5 dB, with what leakage adds at 24 dBm taken to be as at C-band. 16 dBi is eight patches, 4 x 2, an aperture of
+# 80 by 42 mm with the beam of the C-band panel of eight; 18.5 dBi is sixteen, 4 x 4 or 8 x 2 (sim/antenna_plan.py x).
+# No gap: at 3 cm the amateur rules list no pulse emission, so the carrier stays on and the sweep goes up and down by turns
+# (docs/XBAND.md, "The rules"); both directions make image.
+X = dict(P, f_lo=10005e6, f_hi=10495e6, t_gap=0.0,
+         cases=((20.0, 16.0, 5.0), (24.0, 16.0, 6.5), (24.0, 18.5, 6.5)),
+         gamma_db=-13.0)        # ESTIMATE: rough ground reflects a little more at 3 cm than at 5 cm (+2 dB taken)
 
 
 def db(x):
@@ -46,8 +59,7 @@ def undb(x):
     return 10.0 ** (x / 10.0)
 
 
-def main():
-    p = P
+def main(p=P):
     bw = p["f_hi"] - p["f_lo"]
     fc = 0.5 * (p["f_hi"] + p["f_lo"])
     lam = C / fc
@@ -76,7 +88,10 @@ def main():
     print(f"| sweep | {p['f_lo']/1e6:.0f} to {p['f_hi']/1e6:.0f} MHz, {bw/1e6:.0f} MHz | amateur band less 5 MHz guards |")
     print(f"| wavelength at centre | {lam*1e3:.1f} mm | c / {fc/1e6:.1f} MHz |")
     print(f"| slant-range resolution | {d_r:.2f} m | c / 2B, before windowing |")
-    print(f"| sweep, gap | {p['t_sweep']*1e6:.0f} us, {p['t_gap']*1e6:.0f} us | choice; the gap holds the retrace (30 us), the settling and the switching |")
+    if p["t_gap"]:
+        print(f"| sweep, gap | {p['t_sweep']*1e6:.0f} us, {p['t_gap']*1e6:.0f} us | choice; the gap holds the retrace (30 us), the settling and the switching |")
+    else:
+        print(f"| sweep | {p['t_sweep']*1e6:.0f} us up, then {p['t_sweep']*1e6:.0f} us down, no gap | the carrier never goes off: no pulse emission is listed for this band |")
     print(f"| sweep rate | {rate:.0f} per second | 1 / (sweep + gap) |")
     print(f"| rate per transmit polarization | {prf_pol:.0f} Hz | {p['n_tx_pol']} polarizations alternate |")
     print(f"| rate needed at {p['v']:.0f} m/s | {prf_need:.0f} Hz | 2 v / wavelength, a tenth more for 10 degrees of squint, and v / 0.3 m for the image's own band |")
@@ -97,7 +112,7 @@ def main():
     head = "| slant range | grazing angle | ground resolution | beat frequency |"
     sep = "|---|---|---|---|"
     for pt, gd, nf in p["cases"]:
-        head += f" {pt:.0f} dBm, {gd:.0f} dBi (F {nf:.1f} dB) |"
+        head += f" {pt:.0f} dBm, {gd:g} dBi (F {nf:.1f} dB) |"
         sep += "---|"
     print(head + " ground, co- and cross-polarized (estimate) |")
     print(sep + "---|")
@@ -131,4 +146,5 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    main(X if "x" in sys.argv[1:] else P)

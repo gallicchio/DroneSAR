@@ -5,6 +5,7 @@
     nice -n 19 $PY antenna/sim/element.py run NAME [key=value ...]     ten minutes or so on two threads; EM_THREADS sets the threads
     $PY antenna/sim/element.py show [NAME ...]                         what each solved case gave
     $PY antenna/sim/element.py dry NAME [key=value ...]                the mesh and the cell count, no solve
+    EM_KEEP=1 ... run ...; $PY antenna/sim/element.py again NAME [the same key=value ...]    work up kept fields again, no solve
 
 What is modelled, from the back to the front (z up, mm; the ground plane is z = 0):
 
@@ -20,9 +21,12 @@ picks it up ("aperture coupling", Pozar 1985). No pins to solder, and the feed l
 into the beam.
 
 Two polarizations from one patch: port A's slot lies along y and drives the currents that run along x; port B's lies along x and
-drives those along y. Each slot is slid along its own length, away from the patch's centre, so the two do not cross ("L"
-arrangement). Sliding a slot along its own length does not change how strongly it couples, because the patch's field does not
-vary that way. The whole is symmetric about the diagonal x = y, so port B is port A mirrored: one solve gives both.
+drives those along y. A slot couples best on the patch's centre line, and both centre lines cross at the centre, so each slot is
+moved two ways to keep the pair apart: `off` along its own length (which costs nothing: the patch's field does not vary that way)
+and `side` across it (which costs the cosine of the angle pi side / L in field). **Both slots must stay under the patch**: the
+first arrangement here slid 11.5 mm slots 6.5 mm along themselves, 3 mm out from under an 18 mm patch, and the patch's size then
+changed nothing at all. To be short enough, each slot is a dog-bone: a bar with a cross-bar at each end, which couples like a
+plain slot half as long again. The whole is symmetric about the diagonal x = y, so port B is port A mirrored: one solve gives both.
 
 A case is the DEFAULT below with any `key=value` changed; its name is its file under antenna/sim/results/.
 """
@@ -46,15 +50,18 @@ DEFAULT = dict(
     w50=1.12,                                   # a 50 ohm line on it (sim/antenna_plan.py)
     gap=3.0,                                    # air under the patch
     tp=0.6, er_p=4.4, tand_p=0.02,              # the patch board: thin FR-4, the patch on its under side
-    L=20.8,                                     # the patch, square
-    ls=10.0, ws=0.8,                            # each slot: length, width
-    off=6.2,                                    # how far each slot is slid from the centre along its own length
-    lst=4.5, wst=2.5,                           # the stub past the slot: length from the slot's middle, width
+    L=18.2,                                     # the patch, square
+    ls=7.0, ws=0.8,                             # each slot's bar: length, width
+    lb=3.0, wb=0.8,                             # the cross-bar at each end of it: length, width (lb=0: a plain slot)
+    off=4.0, side=3.0,                          # each slot's centre from the patch's centre: along its own length, and across it
+    lst=3.0, wst=1.12,                          # the stub past the slot: length from the slot's middle, width. The two stubs' ends
+                                                #   must stay millimetres apart: at 0.45 mm they joined the ports at -15 dB
     feed=14.0,                                  # from the port to the slot along the line
     ground=64.0,                                # the ground plane and both boards, square
     back=0.0,                                   # a metal plate this far behind the feed board (0: none)
     fine=0.45, edge=0.15, coarse_div=18,        # mesh: near the patch and slots; at metal edges; cells per wavelength in air
-    air=22.0,                                   # air to the absorbing boundary
+    air=14.0,                                   # air between the boards and the absorbing layer: a quarter wavelength. The layer
+                                                #   is the outer 8 cells of the box, so the box is this and 8 coarse cells larger
     end=1e-4, max_steps=60000,
 )
 
@@ -119,32 +126,42 @@ def build(p, path):
     metal = csx.AddMetal("copper")
     metal.AddBox([-g, -g, 0], [g, g, 0], priority=10)                             # the ground plane
     hole = csx.AddMaterial("slot", epsilon=1.0)                                   # what is cut out of it: a higher priority wins
-    # port A: its slot along y at x = 0, slid to y = +off; its line along x at y = off, from the west
-    hole.AddBox([-ws, off - ls, 0], [ws, off + ls, 0], priority=20)
-    metal.AddBox([-p["feed"], off - w, -hf], [0, off + w, -hf], priority=10)
-    metal.AddBox([0, off - p["wst"] / 2, -hf], [p["lst"], off + p["wst"] / 2, -hf], priority=10)
-    # port B: the same, mirrored in the diagonal
-    hole.AddBox([off - ls, -ws, 0], [off + ls, ws, 0], priority=20)
-    metal.AddBox([off - w, -p["feed"], -hf], [off + w, 0, -hf], priority=10)
-    metal.AddBox([off - p["wst"] / 2, 0, -hf], [off + p["wst"] / 2, p["lst"], -hf], priority=10)
+    sd, lb, wb = p["side"], p["lb"] / 2, p["wb"] / 2
+
+    def both(box, x0, y0, x1, y1, z, **kw):
+        """A rectangle for port A, and its mirror in the diagonal for port B."""
+        box.AddBox([x0, y0, z], [x1, y1, z], **kw)
+        box.AddBox([y0, x0, z], [y1, x1, z], **kw)
+
+    # port A: its slot along y at x = -side, centred at y = off; its line along x at y = off, from the west, ending in a stub
+    both(hole, -sd - ws, off - ls, -sd + ws, off + ls, 0, priority=20)
+    if lb:
+        for ye in (off - ls, off + ls):
+            both(hole, -sd - lb, ye - wb, -sd + lb, ye + wb, 0, priority=20)
+    both(metal, -sd - p["feed"], off - w, -sd, off + w, -hf, priority=10)
+    both(metal, -sd, off - p["wst"] / 2, -sd + p["lst"], off + p["wst"] / 2, -hf, priority=10)
     metal.AddBox([-L, -L, gap], [L, L, gap], priority=10)                         # the patch
     if p["back"]:
         metal.AddBox([-g, -g, -hf - p["back"]], [g, g, -hf - p["back"]], priority=10)
 
-    ports = [fdtd.AddLumpedPort(1, 50, [-p["feed"], off - w, -hf], [-p["feed"], off + w, 0], "z", 1.0, priority=30),
-             fdtd.AddLumpedPort(2, 50, [off - w, -p["feed"], -hf], [off + w, -p["feed"], 0], "z", 0.0, priority=30)]
+    xp = -sd - p["feed"]
+    ports = [fdtd.AddLumpedPort(1, 50, [xp, off - w, -hf], [xp, off + w, 0], "z", 1.0, priority=30),
+             fdtd.AddLumpedPort(2, 50, [off - w, xp, -hf], [off + w, xp, 0], "z", 0.0, priority=30)]
 
     e, f = p["edge"], p["fine"]
-    xy = [(-g, 0), (g, 0), (-L, -1), (L, 1), (-ws, -1), (ws, 1), (off - ls, -1), (off + ls, 1), (-p["feed"], 0), (0.0, 0),
-          (p["lst"], 1), (off - w, -1), (off + w, 1), (off - p["wst"] / 2, -1), (off + p["wst"] / 2, 1)]
-    base = thin(lines(xy, e * 3, -g - p["air"], g + p["air"]), 1.2 * e)
-    inner = max(L, off + ls, p["feed"]) + 2.0
+    xy = [(-g, 0), (g, 0), (-L, -1), (L, 1), (-sd - ws, -1), (-sd + ws, 1), (off - ls, -1), (off + ls, 1), (xp, 0), (-sd, 0),
+          (-sd + p["lst"], 1), (off - w, -1), (off + w, 1), (off - p["wst"] / 2, -1), (off + p["wst"] / 2, 1)]
+    if lb:
+        xy += [(-sd - lb, -1), (-sd + lb, 1), (off - ls - wb, -1), (off + ls + wb, 1)]
+    far = p["air"] + 8 * coarse
+    base = thin(lines(xy, e * 3, -g - far, g + far), 1.2 * e)
+    inner = max(L, off + ls, -xp) + 2.0
     x = SmoothMeshLines(np.array(thin(sorted(set(base) | {-inner, inner}), 1.2 * e)), coarse, 1.35)
     mid = SmoothMeshLines(x[abs(x) <= inner + 1e-6], f, 1.3)
     x = SmoothMeshLines(np.array(thin(sorted(set(np.round(np.concatenate([x, mid]), 4))), 1.2 * e)), coarse, 1.35)
     nz = max(3, int(round(hf / 0.14)))
     z = list(np.linspace(-hf, 0, nz + 1)) + list(np.linspace(0, gap, max(5, int(round(gap / 0.5))) + 1)) + list(np.linspace(gap, gap + tp, 3))
-    z += [-hf - p["air"], gap + tp + p["air"]] + ([-hf - p["back"]] if p["back"] else [])
+    z += [-hf - far, gap + tp + far] + ([-hf - p["back"]] if p["back"] else [])
     z = SmoothMeshLines(np.array(sorted(set(np.round(z, 4)))), coarse, 1.35)
     mesh.AddLine("x", x)
     mesh.AddLine("y", x)
@@ -153,10 +170,12 @@ def build(p, path):
     return fdtd, csx, ports, nf, (x, z)
 
 
-def solve(name, p, dry=False):
+def solve(name, p, dry=False, again=False):
+    """`again`: the fields of an earlier solve are still in the scratch folder; only work them up."""
     path = os.path.join(TMP, name)
-    shutil.rmtree(path, ignore_errors=True)
-    os.makedirs(path)
+    if not again:
+        shutil.rmtree(path, ignore_errors=True)
+        os.makedirs(path)
     fdtd, csx, ports, nf, (x, z) = build(p, path)
     cells = len(x) ** 2 * len(z)
     print("%s: %d x %d x %d = %.2f M cells; smallest steps %.3f mm in the plane, %.3f mm through it" % (name, len(x), len(x), len(z), cells / 1e6, np.diff(x).min(), np.diff(z).min()),
@@ -164,7 +183,8 @@ def solve(name, p, dry=False):
     if dry:
         return
     t0 = time.time()
-    fdtd.Run(path, cleanup=True, verbose=0, numThreads=int(os.environ.get("EM_THREADS", "2")))
+    if not again:
+        fdtd.Run(path, cleanup=True, verbose=0, numThreads=int(os.environ.get("EM_THREADS", "2")))
     took = time.time() - t0
     f = np.linspace(p["f0"] - 0.9e9, p["f0"] + 0.9e9, 181)
     for q in ports:
@@ -176,22 +196,26 @@ def solve(name, p, dry=False):
                zin=[[v.real, v.imag] for v in zin], far={})
     th = np.arange(-180.0, 180.0, 2.0)
     ph = np.array([0.0, 45.0, 90.0, 135.0])
-    for fq in (p["flo"], p["f0"], p["fhi"]):
-        r = nf.CalcNF2FF(path, fq, th, ph, center=[0, 0, p["gap"]])
+    fqs = [p["flo"], p["f0"], p["fhi"]]
+    # all three at once: a second call would read the first's file. The centre is in METRES whatever the mesh's unit, and it is more
+    # than a phase reference: each face's outward side is told from it, so a centre outside the box turns a face's power negative.
+    r = nf.CalcNF2FF(path, fqs, th, ph, center=[0, 0, p["gap"] * 1e-3], read_cached=False)
+    for i, fq in enumerate(fqs):
         k = int(np.argmin(abs(f - fq)))
         pin = 0.5 * np.real(a.uf_tot[k] * np.conj(a.if_tot[k]))
         pinc = 0.5 * abs(a.uf_inc[k]) ** 2 / 50.0
-        et, ep = r.E_theta[0], r.E_phi[0]                                          # [theta, phi]
+        et, ep = r.E_theta[i], r.E_phi[i]                                          # [theta, phi]
         cph, sph = np.cos(np.radians(ph))[None, :], np.sin(np.radians(ph))[None, :]
         co, cx = et * cph - ep * sph, et * sph + ep * cph                          # Ludwig's third definition, for a field along x
-        norm = float(np.max(np.abs(r.E_norm[0])))
+        norm = float(np.max(np.abs(r.E_norm[i])))
         res["far"]["%.4f" % (fq / 1e9)] = dict(
-            dmax=float(r.Dmax[0]), eff=float(r.Prad[0] / pin), mismatch=float(pin / pinc),
+            dmax=float(r.Dmax[i]), eff=float(r.Prad[i] / pin), mismatch=float(pin / pinc),
             co=(20 * np.log10(np.abs(co) / norm + 1e-9)).round(2).tolist(), cx=(20 * np.log10(np.abs(cx) / norm + 1e-9)).round(2).tolist())
     res["theta"], res["phi"] = th.tolist(), ph.tolist()
     os.makedirs(OUT, exist_ok=True)
     json.dump(res, open(os.path.join(OUT, name + ".json"), "w"))
-    shutil.rmtree(path, ignore_errors=True)
+    if not os.environ.get("EM_KEEP"):
+        shutil.rmtree(path, ignore_errors=True)
     print(summary(res), flush=True)
 
 
@@ -233,7 +257,7 @@ def main(argv):
         for n in names:
             print(summary(json.load(open(os.path.join(OUT, n + ".json")))))
         return 0
-    solve(argv[1], case(argv[2:]), dry=argv[0] == "dry")
+    solve(argv[1], case(argv[2:]), dry=argv[0] == "dry", again=argv[0] == "again")
     return 0
 
 

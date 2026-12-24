@@ -22,10 +22,10 @@ C0 = 299792458.0
 BANDS = {
     "c": dict(name="C-band, 5650 to 5925 MHz", lo=5.650e9, hi=5.925e9, h=110.0,
               # (columns along the track, rows in elevation): what is compared
-              arrays=((1, 1), (3, 1), (4, 1), (2, 2), (3, 2), (4, 2), (4, 3)), chosen=(3, 2), dx=35.0, dy=37.0,
+              arrays=((1, 1), (3, 1), (4, 1), (2, 2), (3, 2), (4, 2), (4, 3)), chosen=((2, 2), (4, 2)), dx=35.0, dy=37.0,
               feeds=(("FR-4, 0.8 mm", 4.4, 0.020, 0.8), ("RO4350B, 0.508 mm", 3.66, 0.0037, 0.508))),
     "x": dict(name="X-band, 10.0 to 10.5 GHz", lo=10.0e9, hi=10.5e9, h=110.0,
-              arrays=((1, 1), (3, 2), (4, 2), (6, 2), (6, 3), (8, 3), (8, 4)), chosen=(6, 3), dx=20.0, dy=21.0,
+              arrays=((1, 1), (2, 2), (4, 2), (6, 2), (8, 2), (4, 4), (8, 4)), chosen=((4, 2), (8, 2), (4, 4)), dx=20.0, dy=21.0,
               feeds=(("FR-4, 0.8 mm", 4.4, 0.022, 0.8), ("RO4350B, 0.254 mm", 3.66, 0.0037, 0.254), ("RO4350B, 0.508 mm", 3.66, 0.0037, 0.508))),
 }
 PATCH = 0.46            # the patch's side over the wavelength: an air gap under it, thin FR-4 over it (an estimate; the solver sets it)
@@ -142,29 +142,32 @@ def band(key):
         el = [width(nx, ny, dxl, dyl, p, math.pi / 2) for p in "hv"]
         nad = [cut(nx, ny, dxl, dyl, p, math.pi / 2, 78.0) for p in "hv"]
         print("| %d x %d%s | %.1f and %.1f dBi | %.0f and %.0f deg | %.0f and %.0f deg | %.0f and %.0f dB | %.0f x %.0f mm |"
-              % (nx, ny, " **(chosen)**" if (nx, ny) == b["chosen"] else "", d[0], d[1], az[0], az[1], el[0], el[1], nad[0], nad[1],
+              % (nx, ny, " **(taken further)**" if (nx, ny) in b["chosen"] else "", d[0], d[1], az[0], az[1], el[0], el[1], nad[0], nad[1],
                  nx * b["dx"], ny * b["dy"]))
-    nx, ny = b["chosen"]
     print("\nH: the field along the track. V: across it. \"Straight below\" is 78 degrees off the beam when the panel leans 12 degrees down.")
+    print("Powers of two are taken further: a feed that only ever splits in two is the same length to every patch by symmetry, so it holds")
+    print("its balance over the whole band and its mirrored pairs cancel each other's cross-polarization. Three columns would need an")
+    print("unequal split and leave one column without a partner.")
 
     print("\n### What the feed lines cost\n")
-    print("| board under the feed lines | 50 ohm line | loss per cm: dielectric + copper | to the farthest patch (%.0f mm) | gain of the %d x %d |"
-          % (feed_length(nx, ny, b["dx"], b["dy"]), nx, ny))
-    print("|---|---|---|---|---|")
-    dmean = sum(db(directivity(nx, ny, dxl, dyl, p)) for p in "hv") / 2
+    print("| patches | board under the feed lines | 50 ohm line | loss per cm: dielectric + copper | to the farthest patch | gain |")
+    print("|---|---|---|---|---|---|")
     out = {}
-    for name, er, tand, h in b["feeds"]:
-        w, ee, ad, ac = line_loss(er, tand, h, f0)
-        loss = (ad + ac) * feed_length(nx, ny, b["dx"], b["dy"]) / 10
-        out[name] = dmean + db(EFF_PATCH) - loss - 0.3
-        print("| %s | %.2f mm wide | %.2f + %.2f = %.2f dB | %.1f dB | **%.1f dBi** |" % (name, w, ad, ac, ad + ac, loss, out[name]))
+    for nx, ny in b["chosen"]:
+        dmean = sum(db(directivity(nx, ny, dxl, dyl, p)) for p in "hv") / 2
+        for name, er, tand, h in b["feeds"]:
+            w, ee, ad, ac = line_loss(er, tand, h, f0)
+            loss = (ad + ac) * feed_length(nx, ny, b["dx"], b["dy"]) / 10
+            out[(nx, ny, name)] = dmean + db(EFF_PATCH) - loss - 0.3
+            print("| %d x %d | %s | %.2f mm wide | %.2f + %.2f = %.2f dB | %.0f mm: %.1f dB | **%.1f dBi** |"
+                  % (nx, ny, name, w, ad, ac, ad + ac, feed_length(nx, ny, b["dx"], b["dy"]), loss, out[(nx, ny, name)]))
     print("\nGain = directivity, less the feed's loss, less 0.2 dB in the patch and 0.3 dB for the jack, the splits and mismatch (estimates).")
     print("Every dB lost here is lost twice, once sending and once receiving.")
-
+    nx, ny = b["chosen"][0]
     print("\n### Where to point it\n")
     print("The panel looks sideways and leans down. An echo from ground at slant range R comes back as G^2 / R^3 (the R^3 is a synthetic")
     print("aperture's: one power of R is earned back by the longer aperture). The table is that product in dB, relative to the same")
-    print("panel's peak gain used at 1000 m, for the V port from %.0f m up.\n" % b["h"])
+    print("panel's peak gain used at 1000 m, for the V port from %.0f m up. Two rows (%d x %d).\n" % (b["h"], nx, ny))
     tilts = (6.0, 9.0, 12.0, 15.0, 20.0)
     print("| slant range | angle below the horizon |" + "".join(" leaning %.0f deg |" % t for t in tilts))
     print("|---|---|" + "---|" * len(tilts))
@@ -183,12 +186,14 @@ def band(key):
     print("says). Lean the panel so that the far end of the swath is not starved and the first row is not wasted.")
 
     print("\n### What the beam's width along the track means\n")
-    az = width(nx, ny, dxl, dyl, "h", 0.0)
-    res = 0.886 * lam * 1e-3 / (2 * math.radians(az))
-    print("- %.0f degrees could give %.0f mm of azimuth resolution; the radar asks for 300 mm, so one image can be made of %.0f independent"
-          % (az, res * 1e3, 0.3 / res))
-    print("  looks, or the aircraft may point %.0f degrees off its track and lose nothing." % (az / 2 - math.degrees(0.886 * lam * 1e-3 / (2 * 0.3)) / 2))
-    print("- The ground inside the beam spreads over %.0f Hz of Doppler at 5 m/s; the sweep rate per polarization is 455 Hz." % (2 * 5.0 / (lam * 1e-3) * math.radians(az)))
+    for nx, ny in b["chosen"]:
+        az = width(nx, ny, dxl, dyl, "h", 0.0)
+        res = 0.886 * lam * 1e-3 / (2 * math.radians(az))
+        print("- %d x %d, %.0f degrees: it could give %.0f mm of azimuth resolution where the radar asks 300, so an image can be the mean of %.0f"
+              % (nx, ny, az, res * 1e3, 0.3 / res))
+        print("  looks, or the aircraft may point %.0f degrees off its track and lose nothing. The ground in the beam spreads over %.0f Hz of"
+              % (az / 2 - math.degrees(0.886 * lam * 1e-3 / (2 * 0.3)) / 2, 2 * 5.0 / (lam * 1e-3) * math.radians(az)))
+        print("  Doppler at 5 m/s, against 455 sweeps a second per polarization.")
     return out
 
 

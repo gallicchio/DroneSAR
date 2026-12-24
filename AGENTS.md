@@ -9,7 +9,10 @@ outline and is a new, open design.
 Its parts are chosen, their data sheets read, stock and price surveyed; the release files are generated. Nothing is ordered, built or
 measured. **A review from first principles (2026-12-24, [`docs/reviews/`](docs/reviews/2026-12-24-first-principles.md)) found the
 architecture sound and four things taken from Forstén without a reason of our own: the amplifier's class, the flying site's Wi-Fi, the
-antenna figures and the synthesizer's boundary spurs.** The digitizer (DroneSAR-D) is not started; what it must do is in
+antenna figures and the synthesizer's boundary spurs.** Jason's answers (Prompt 7, the same day): the amplifier stays unless a better
+one is in stock at the build, and is marked for a rev B; power comes in on one XT60 from a 4S to 6S battery, so the head's V12 pin now
+takes 10.5 to 26 V. **Begun that day, and no further than begun: our own antennas (`docs/ANTENNA.md`: one patch solved, no panel yet)
+and an X-band head (`docs/XBAND.md`: a plan and candidate parts, no schematic).** The digitizer (DroneSAR-D) is not started; what it must do is in
 `docs/HEAD_INTERFACE.md`. What Jason decided is in section 2 of
 [`PLAN.md`](PLAN.md), what is open in section 14, what comes next in section 15. The first
 session was planning by Claude Fable; the design is by Claude Opus, with Jason going through
@@ -24,6 +27,8 @@ each step himself.
 | [`docs/LAYOUT.md`](docs/LAYOUT.md) | The head's layout, choice by choice, with what checks it |
 | [`docs/HEAD_INTERFACE.md`](docs/HEAD_INTERFACE.md) | What crosses between head and digitizer, pin by pin; the bench use |
 | [`docs/BRINGUP.md`](docs/BRINGUP.md) | The first head on the bench: ten steps, what each should show, what it means if it does not |
+| [`docs/ANTENNA.md`](docs/ANTENNA.md) | The antennas: what is asked, how many patches, how they are fed, what the field solver says so far |
+| [`docs/XBAND.md`](docs/XBAND.md) | The X-band head's plan: what changes at 10 GHz, which parts, what is not known. [`docs/reference/XBAND_PARTS.md`](docs/reference/XBAND_PARTS.md) and [`XBAND_RULES.md`](docs/reference/XBAND_RULES.md) are the surveys under it |
 | [`docs/reviews/`](docs/reviews/) | What outside readers found, and what was done about each |
 | [`docs/PARTS.md`](docs/PARTS.md), [`docs/DATASHEETS.md`](docs/DATASHEETS.md) | Each part and why; what was read. [`head/docs/BOM.md`](head/docs/BOM.md) is the priced list |
 | [`docs/reference/FORSTEN_SCHEMATIC.md`](docs/reference/FORSTEN_SCHEMATIC.md) | His radar's schematic, transcribed from the PDF: every part, value and note. A summary, then all 20 sheets |
@@ -50,6 +55,9 @@ each step himself.
     $EM tools/prove_checks.py        plants faults in copies of the board and sees that the checks find them
     $EM sim/field/groups.py show     small pieces of the RF copper solved in 3D (run NAME: ten minutes and more each)
     python sim/pll_sweep.py --plot   the sweeping loop (numpy, scipy, matplotlib)
+    python3 sim/system_budget.py x   the same numbers for the X-band head
+    python3 sim/antenna_plan.py      how many patches, what beam and gain, what the feed lines lose, where to point; x: for X-band (15 s)
+    nice -n 19 $EM antenna/sim/element.py run NAME [key=value ...]   one dual-polarized patch solved in 3D (15 min on two threads); show: the cases solved
     python sim/image.py              raw data and the image it makes (numpy, matplotlib; 15 s)
     python sim/torchbp_check.py      the same data through torchbp and its autofocus (its top says how to install it; 20 s)
     python3 tools/render.py          the pictures in docs/images of the board as it is now

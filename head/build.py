@@ -8,6 +8,7 @@
   stability    ../sim/if_stability.py: the baseband amplifiers do not oscillate, by the data sheet's method
   interface    docs/HEAD_INTERFACE.md's pin table is the connector of gen/lib.py
   footprints   gen/footprints.py: those KiCad's library does not have
+  geometry     ../tools/fp_geometry.py: every footprint in use, measured by KiCad, for the placement (a new part's size is not remembered)
   schematic    gen/draw.py: the sheets; KiCad's netlist of them against the model, ERC, text that overlaps
   lines        gen/rfplan.py: every RF line's planned copper against pads and other lines
   router       gen/router.py --selftest: the router's search on cases with a known answer
@@ -56,6 +57,7 @@ def script(*argv, py=sys.executable):
 
 
 STAGES = [[("circuit", script("circuit.py")), ("stability", script("../../sim/if_stability.py")), ("interface", interface), ("footprints", script("footprints.py"))],
+          [("geometry", script("../../tools/fp_geometry.py"))],
           [("schematic", script("draw.py")), ("lines", script("rfplan.py")), ("router", script("router.py", "--selftest"))],
           [("board", script("board.py"))],
           [("drc", script("../../tools/pcb_check.py")), ("ground", script("../../tools/ground_check.py", py=EM)), ("etch", script("../../tools/etch_check.py", py=EM)),
