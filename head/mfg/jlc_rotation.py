@@ -142,6 +142,11 @@ JLC_ROTATION["USB_C_Receptacle_HRO_TYPE-C-31-M-12"] = (
 #
 #   LCSC code: (correction, confidence, the part and why)
 JLC_ROTATION_BY_PART = {
+    # DroneSAR-C, 2026-12-24: found by a reviewer of the order's files who laid JLCPCB's drawings on the board's pads, and
+    # confirmed by mfg/footprint_check.py's own fit, which make_release.py now holds every chip's rotation to (laid_down()).
+    "C475492": (270, "predicted", "LP5907MFX-3.0, U45: JLCPCB draws this code lying down (their package name ends -BL, "
+                                  "pad 1 bottom left) where the LP5907-3.3, C80670, is drawn upright (-BR): the same "
+                                  "footprint and NOT the same correction. By pin number, worst pad 0.02 mm; not yet read in a preview"),
     "C41378174": (0, "read", "RP2354A, U1: all 61 pads line up by number; their pin-1 dot is at pin 1"),
     "C2671348": (0, "read", "SN75161B, U3: JLCPCB draws it upright, pin 1 top left, as KiCad does"),
     "C882412": (270, "read", "SN75160B, U2: JLCPCB draws it lying down (pin 1 bottom left), a quarter "

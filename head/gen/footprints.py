@@ -15,7 +15,8 @@
                                            agrees with Laird's drawing BMI-S-209-SALES in every dimension
 
 Copied unchanged from Jason's other boards, where their generators are:
-  SMA_EndLaunch_Amphenol_132322, pSemi_QFN-24-1EP_4x4mm_P0.5mm_EP2.75mm, Infineon_TSLP-2-20 (BenchRF, gen/footprints.py)
+  SMA_EndLaunch_Amphenol_132322, pSemi_QFN-24-1EP_4x4mm_P0.5mm_EP2.75mm, Infineon_TSLP-2-20 (BenchRF, gen/footprints.py; the jack
+  as of 2026-12-24, when its lands lost their paste: it goes on by hand)
   Balun_TDK_HHM1907B1 (CostasLink-FMC)
 """
 import os

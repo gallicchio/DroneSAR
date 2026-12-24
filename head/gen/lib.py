@@ -56,8 +56,11 @@ def FB():
 # ---- jacks and connectors -------------------------------------------------------------------------------------------
 def sma():
     """Amphenol RF 132322: an end-launch SMA jack, DC-18 GHz, for a 1.57 mm board. Pin 1 the centre, a pad at the board's
-    edge with no hole; pin 2 the four ground pads, two on each face. BenchRF's jack, footprint and solved launch."""
-    CONSIGN["132322"] = "1 in stock at JLCPCB on 2026-12-23"
+    edge with no hole; pin 2 the four ground pads, two on each face. BenchRF's jack, footprint and solved launch.
+    Soldered by hand (2026-12-24, after a review of the order's files): the jacks stand 9.5 mm past two adjacent edges, where
+    JLCPCB puts its rails on two opposite ones; they had 1 in stock, so it would have been bought and sent to them; and the
+    joints are five large lands a jack. Its lands therefore carry no paste: a dome of reflowed paste would not enter the slot."""
+    HAND["132322"] = "end-launch SMA jack: pushed on to the board's edge, soldered on both faces"
     return PartType("SMA", [Pin(1, "SIG", ANA), Pin(2, "GND", GND)], mpn="132322", lcsc="C42394535",
                     footprint=LIB + ":SMA_EndLaunch_Amphenol_132322", prefix="J", provisional=False,
                     cite="amphenol_132322_C42394535.pdf (BenchRF)", desc="SMA jack, end launch")

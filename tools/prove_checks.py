@@ -99,14 +99,28 @@ def supply_cut(t):
     return without(t, "via", lambda s: net(s, "5V_RX") and math.dist(num(s, "at"), (x, y)) < 7)
 
 
+def wide_mask(t):
+    """The chopper's mask openings grown by 0.08 mm instead of 0.03: its pins then stand in one opening."""
+    a, b = next((a, b) for a, b in blocks(t, "footprint") if '(property "Reference" "U14"' in t[a:b])
+    return t[:a] + t[a:b].replace("(solder_mask_margin 0.03)", "(solder_mask_margin 0.08)") + t[b:]
+
+
+def paste_back(t):
+    """Paste again on the lands of R4102, which is not fitted: bridged, it would make 6.6 V of the amplifier's 5 V."""
+    a, b = next((a, b) for a, b in blocks(t, "footprint") if '(property "Reference" "R4102"' in t[a:b])
+    return t[:a] + t[a:b].replace('(layers "F.Cu" "F.Mask")', '(layers "F.Cu" "F.Mask" "F.Paste")') + t[b:]
+
+
 EM = [sys.executable]
-GROUND, ETCH, DROP, DRC = "tools/ground_check.py", "tools/etch_check.py", "sim/supply_drop.py", "tools/pcb_check.py"
+GROUND, ETCH, DROP, DRC, MASK = "tools/ground_check.py", "tools/etch_check.py", "sim/supply_drop.py", "tools/pcb_check.py", "tools/mask_check.py"
 FAULTS = [("a receive jack's diode without its ground via", diode_via, GROUND, "D20: its ground via"),
           ("a line 17 mm long with no ground vias beside it", bare_line, GROUND, "TX_A: the ground beside it has no via"),
           ("a piece of an RF line missing", short_line, GROUND, "LO_1:"),
           ("a track that holds by 0.02 mm", touch, ETCH, "CAL_CHOP_R comes apart"),
           ("two pins of the LO bridged", bridge, ETCH, "touch on F.Cu"),
-          ("the receivers' regulator cut off from its pour", supply_cut, DROP, "NOT REACHED")]
+          ("the receivers' regulator cut off from its pour", supply_cut, DROP, "NOT REACHED"),
+          ("the chopper's mask openings 0.05 mm too large", wide_mask, MASK, "FAULT no strip of mask will be kept"),
+          ("paste on the lands of a resistor that is not fitted", paste_back, MASK, "FAULT paste where no part is placed: R4102")]
 
 
 def one(k):

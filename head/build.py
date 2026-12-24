@@ -16,6 +16,7 @@
   drc          ../tools/pcb_check.py: KiCad's design rules, unconnected items, parity with the schematic
   ground       ../tools/ground_check.py: loose ground, shunts' vias, ground beside and under each RF line, the launches, lines against the plan
   etch         ../tools/etch_check.py: no net held together by a touch, no two nets touching
+  mask         ../tools/mask_check.py: a strip of solder mask the fab will keep (0.10 mm) between every two pads of different nets
   supplies     ../sim/supply_drop.py: what each supply loses in its copper; every load reached
   as laid      ../sim/as_laid.py: levels along the RF paths with the lines' lengths on the board
 Steps that do not wait for each other run together. Those that need numpy, scipy or shapely run with EM_PYTHON (default: the "em" environment).
@@ -61,6 +62,7 @@ STAGES = [[("circuit", script("circuit.py")), ("stability", script("../../sim/if
           [("schematic", script("draw.py")), ("lines", script("rfplan.py")), ("router", script("router.py", "--selftest"))],
           [("board", script("board.py"))],
           [("drc", script("../../tools/pcb_check.py")), ("ground", script("../../tools/ground_check.py", py=EM)), ("etch", script("../../tools/etch_check.py", py=EM)),
+           ("mask", script("../../tools/mask_check.py", py=EM)),
            ("supplies", script("../../sim/supply_drop.py", py=EM)), ("as laid", script("../../sim/as_laid.py", py=EM))]]
 
 

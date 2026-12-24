@@ -178,6 +178,15 @@ def place_parts(board, c):
             fp.SetAttributes(fp.GetAttributes() | pcbnew.FP_EXCLUDE_FROM_POS_FILES)
         if inst.dnp:
             fp.SetDNP(True)
+        if inst.dnp or inst.type.mpn in lib.HAND:       # nothing stands here in the oven: no paste. Reflowed alone it is a dome on each
+            for pad in fp.Pads():                       # land, and across R4102's two lands a bridge would make 6.6 V of the amplifier's 5 V
+                ls = pad.GetLayerSet()
+                ls.RemoveLayer(pcbnew.F_Paste)
+                ls.RemoveLayer(pcbnew.B_Paste)
+                pad.SetLayerSet(ls)
+        for g in fp.GraphicalItems():                   # JLCPCB prints silkscreen strokes from 0.15 mm; KiCad's footprints draw 0.12 and ours 0.10
+            if g.GetLayer() in (pcbnew.F_SilkS, pcbnew.B_SilkS) and hasattr(g, "GetWidth") and 0 < g.GetWidth() < pcbnew.FromMM(0.15):
+                g.SetWidth(pcbnew.FromMM(0.15))
         for pad in fp.Pads():
             n = inst.net.get(pad.GetNumber())
             if n is None and pad.GetNumber() in ("SH", "S1", "MP"):

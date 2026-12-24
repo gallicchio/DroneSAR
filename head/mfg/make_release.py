@@ -44,9 +44,10 @@ NOT_PARTS = ("TP", "H")                        # bare pads and holes: nothing to
 # JLCPCB publishes no land pattern for these: what was compared instead, by a person or in a review
 READ_BY_HAND = {"C42394535": "the jack: gen/launch_geom.py's land is Amphenol's own drawing, 132322",
                 "C5153974": "FRC0402F5360TS, a 0402 resistor of the same series and land as the other FRC0402 of this board"}
-HAND = {r: lib.HAND[p.type.mpn] for r, p in CI.build().parts.items() if p.type.mpn in lib.HAND}     # the shields: soldered by hand after assembly
+CIRCUIT = CI.build()
+HAND = {r: lib.HAND[p.type.mpn] for r, p in CIRCUIT.parts.items() if p.type.mpn in lib.HAND}         # the shields and the edge jacks: by hand after assembly
 HAND["J20"] = "2x20 header, on the back: a second assembly side costs more than soldering it"
-DNP = {r for r, p in CI.build().parts.items() if p.dnp}
+DNP = {r for r, p in CIRCUIT.parts.items() if p.dnp}
 
 
 def run(args):
@@ -104,10 +105,55 @@ def write_bom(rows):
     with open(os.path.join(OUT, "hand_solder.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["Designator", "Value", "Footprint", "Why"])
+        listed = set()
         for r in rows:
             if r["cls"] == "hand":
                 w.writerow([r["ref"], r["value"], r["fp"], HAND[r["ref"]]])
+                listed.add(r["ref"])
+        # the board leaves a hand-soldered part out of KiCad's position file, which `rows` is read from: the three shield frames were
+        # in no list of the release until a reviewer of the order's files missed them (2026-12-24). The list is the circuit's.
+        for ref in sorted(set(HAND) - listed, key=lambda s: (re.sub(r"\d+", "", s), int(re.sub(r"\D", "", s) or 0))):
+            p = CIRCUIT.parts[ref]
+            w.writerow([ref, p.type.mpn or p.value, p.type.footprint.split(":")[-1], HAND[ref]])
     return smt, by
+
+
+def holes_in_pads():
+    """Plated holes that stand in a surface pad of a footprint, by diameter: {mm: holes}. The drill file calls them component holes,
+    not vias, so "fill the vias" does not name them, and paste is printed on to them."""
+    doc = parse(open(PCB, encoding="utf-8").read())[0]
+    out = collections.Counter()
+    for fp in kids(doc, "footprint"):
+        pads = kids(fp, "pad")
+        smd = {val(p, 1) for p in pads if val(p, 2) == "smd"}
+        for p in pads:
+            if val(p, 2) == "thru_hole" and val(p, 1) in smd:
+                d = kid(p, "drill")
+                out[min(float(v) for v in (val(d, i) for i in range(1, len(d))) if re.match(r"^[\d.]+$", str(v)))] += 1
+    return out
+
+
+PAGE = (150.0, 100.0)                               # gen/board.py's ORIGIN: where the board's corner is on KiCad's page
+
+
+def past_the_edge(smt):
+    """(mm, part): the placed part whose pad comes nearest the outline, and how near (a pad's half diagonal off its centre: an
+    under-estimate). At 0 or less the part stands on the edge or past it, and a rail cannot stand there."""
+    doc = parse(open(PCB, encoding="utf-8").read())[0]
+    placed, best = {r["ref"] for r in smt}, (1e9, "")
+    nums = lambda node: [float(val(node, i)) for i in range(1, len(node)) if re.match(r"^-?[\d.]+$", str(val(node, i)))]
+    for fp in kids(doc, "footprint"):
+        ref = next((val(p, 2) for p in kids(fp, "property") if val(p) == "Reference"), None)
+        if ref not in placed:
+            continue
+        at = nums(kid(fp, "at"))
+        a = math.radians(at[2] if len(at) > 2 else 0.0)
+        for p in kids(fp, "pad"):
+            q, size = nums(kid(p, "at")), nums(kid(p, "size"))
+            x = at[0] + q[0] * math.cos(a) + q[1] * math.sin(a) - PAGE[0]
+            y = at[1] - q[0] * math.sin(a) + q[1] * math.cos(a) - PAGE[1]
+            best = min(best, (min(x, y, RP.W - x, RP.H - y) - math.hypot(*size[:2]) / 2, ref))
+    return best
 
 
 def datum_shift(r, fits):
@@ -140,6 +186,29 @@ def correction(r, fits):
         return deg, conf
     fit = fits.get((r["lcsc"], False))
     return ((360 - fit["deg"]) % 360, "by pin number") if fit else (deg, "NOT KNOWN")
+
+
+def laid_down(smt, fits):
+    """Every placement's rotation as it will be uploaded, against JLCPCB's own drawing of that code laid on the board's pads pin
+    for pin. A reading kept per package is not enough: JLCPCB draws the LP5907-3.0 (C475492) lying down and the LP5907-3.3
+    (C80670) upright, both "SOT-23-5", and the package's reading of 180 put U45 a quarter turn off its pads until a reviewer of
+    the order's files laid the drawings down (2026-12-24). Parts of three pads or more whose drawing fits by pad number: the
+    number says which pad is which. Two-pad parts are left to PLACEMENT_CHECKS.txt: a number does not say where a diode's
+    cathode is. Returns the faults."""
+    bad = []
+    for r in smt:
+        fit = fits.get((r["lcsc"], r["side"] == "bottom"))
+        if not fit or fit.get("how") != "by name" or fit.get("n", 0) < 3 or fit["worst"] > FC_LAND_WARN:
+            continue
+        used, want = correction(r, fits)[0] % 360, (360 - fit["deg"]) % 360
+        if used != want:
+            bad.append("%s (%s, %s): the upload turns it by %d, and JLCPCB's own drawing of this code fits the board's pads at %d "
+                       "(%d pads by number, worst %.2f mm). Give the code its own line in jlc_rotation.JLC_ROTATION_BY_PART"
+                       % (r["ref"], r["lcsc"], r["fp"], used, want, fit["n"], fit["worst"]))
+    return bad
+
+
+FC_LAND_WARN = 0.50                                 # footprint_check.LAND_WARN: a drawing that fits worse than this decides nothing
 
 
 def write_cpl(smt, fits):
@@ -483,6 +552,13 @@ def notes(smt, by, fits, unchecked, moved, boards, assembled, refresh, drc, nf, 
         w.writerows(lines)
     holes = drilled(os.path.join(OUT, "gerbers"))
     vias = sum(holes.values())
+    inpad = holes_in_pads()
+    small = sum(n for (kind, d), n in holes.items() if kind == "PTH" and d <= max(inpad or [0]) + 1e-6)
+    sizes = " and ".join("%.2f" % d for d in sorted({d for (kind, d) in holes if kind == "PTH" and d <= max(inpad or [0]) + 1e-6}))
+    edge = past_the_edge(smt)
+    if edge[0] < 0.2:
+        raise SystemExit("FAILED: %s, which JLCPCB places, has a pad %.2f mm from the outline: say in the notes where the rails may stand" % (edge[1], edge[0]))
+    by_hand = sorted(HAND, key=lambda s: (re.sub(r"\d+", "", s), int(re.sub(r"\D", "", s) or 0)))
     per_m2 = vias / (RP.W * RP.H * 1e-6)
     N = ["%s rev %s: FABRICATION NOTES (written %s; design date %s)" % (NAME, BI.REV, datetime.date.today().isoformat(), BI.DATE), "",
          "BOARD: upload %s_gerbers.zip" % NAME,
@@ -491,22 +567,26 @@ def notes(smt, by, fits, unchecked, moved, boards, assembled, refresh, drc, nf, 
          "  top (reference: layer 2) and on the bottom (reference: layer 5).",
          "  Surface finish ENIG, 1 U\". Green mask, white silkscreen. Remove order number: yes.",
          "  Via covering: EPOXY FILLED & CAPPED (vias stand in pads; free on six layers). Smallest via 0.45 mm with a 0.25 mm hole.",
+         "  Remark to paste: 'Please fill and cap EVERY plated hole of %s mm, %d holes. %d of them stand in the centre pads of" % (sizes, small, sum(inpad.values())),
+         "  chips and in a filter's pads, under solder paste; the drill file lists those as component holes, not as vias.' Look for them",
+         "  among the filled holes in the production file before confirming it.",
          "  %d drilled holes, %.0f thousand a square metre: over 150 thousand JLCPCB adds a charge. Read it off the cart." % (vias, per_m2 / 1000),
          "  By tool, mm: " + ", ".join("%s %g x %d" % (k[0], k[1], n) for k, n in sorted(holes.items())) + ". Confirm production file: yes.",
          "  Pads that meet the board's edge are meant to: the four end-launch jacks'.",
          "  Remark to paste: 'Finished thickness at the edge, copper, mask and finish included, 1.45 to 1.70 mm: end-launch jacks with a",
          "  1.73 mm slot clamp it.' JLCPCB's own tolerance on 1.6 mm is 10 %, so 1.76 mm would be within it and not go in.", "",
-         "BEFORE ORDERING: buy the parts of lib.CONSIGN and send them to JLCPCB (Parts Manager, consigned parts), and wait until they show there:",
-         ] + ["    %-16s %s" % (m, w) for m, w in sorted(lib.CONSIGN.items())] + [
-         "  Ask JLCPCB in writing that they fit the SMA jacks to the board's edge and solder both sides under Standard PCBA, top side.", "",
+         "BEFORE ORDERING: buy the parts of lib.CONSIGN and send them to JLCPCB (Parts Manager, consigned parts), and wait until they show there",
+         "  (the figures are of the day named; today's are under THIN STOCK):",
+         ] + ["    %-16s %s" % (m, w) for m, w in sorted(lib.CONSIGN.items())] + ["",
          "ASSEMBLY: Standard PCBA, top side, %d of the %d boards" % (assembled, boards),
          "  Upload %s_bom.csv and %s_cpl_jlcpcb_upload.csv: %d placements, %d codes, %d of them Extended." % (NAME, NAME, len(smt), len(by), ext),
-         "  J20, the 2x20 header, stands on the BACK and is not in the placement file: it is soldered by hand (hand_solder.csv), as are the",
-         "  three shield frames, after the receivers and the synthesizer have been tested without their covers.",
-         "  Remark to paste: 'J1, J2 (north edge) and J3, J4 (east edge) are end-launch SMA jacks that clamp the board's edge and stand",
-         "  9.5 mm out. Please solder the centre pin and both ground legs on the top and both legs on the bottom. Rails on the south and",
-         "  west edges only.'",
-         "  Tick: Edge Rails/Fiducials 'Added by JLCPCB'; 'Depanel boards & edge rail before delivery'.",
+         "  Not in those files and soldered by hand afterwards (hand_solder.csv): %s." % ", ".join(by_hand),
+         "  The four end-launch jacks and the header go on first; the three shield frames after the receivers and the synthesizer have",
+         "  been tested without their covers. The frames' lands join the ground pour without spokes: hot air or a preheated board.",
+         "  Nothing that JLCPCB places stands on the outline or past it (the nearest pad is %s's, %.1f mm inside), so the rails may" % (edge[1], edge[0]),
+         "  stand on any two opposite edges:",
+         "  tick Edge Rails/Fiducials 'Added by JLCPCB' and 'Depanel boards & edge rail before delivery'. The board is %g mm deep," % RP.H,
+         "  under Standard PCBA's 70 x 70 mm: JLCPCB adds rails to such a board (their help pages, read 2026-12-24).",
          "  Look at every part in PLACEMENT_CHECKS.txt in the placement preview before paying.", ""]
     N += ["COST, US$, estimated for %d boards of which %d assembled" % (boards, assembled)]
     N += ["  %-46s %9.2f" % r for r in rows]
@@ -565,6 +645,9 @@ def main(argv):
     if bad or unasked:
         raise SystemExit("FAILED: LCSC codes that do not match the schematic, or were not answered for:\n  " + "\n  ".join(bad + unasked))
     fp_verdict, fits = footprint_check(refresh)          # before the CPL: it says where JLCPCB's origins are
+    wrong = laid_down(smt, fits)
+    if wrong:
+        raise SystemExit("FAILED: rotations that JLCPCB's own drawings contradict:\n  " + "\n  ".join(wrong))
     unchecked, moved = write_cpl(smt, fits)
     zpath, gfiles = export_gerbers()
     job_file(os.path.join(OUT, "gerbers"))

@@ -402,6 +402,135 @@ def ldo_caps(c):
     return out, bad
 
 
+# What each control pin must be at with the header open and the supplies up, by the pin and not by the net's name: a net of the
+# right name on the wrong pin passes every rule that reads names. Each line is a reading of a truth table or of a data sheet's
+# rule, made once here. (After tools/prove_circuit.py, 2026-12-24: the chopper's two lines exchanged, which the first review had
+# found by eye, passed this file's check, and so did the amplifier's enable tied to its supply.)
+AT_REST = [("U12", "PA_EN", 0, "the amplifier is off (QPA9501: enable low)"),
+           ("U14", "VCTL1", 1, "the calibration signal ends in its load (SKY13351: VCTL1 high and VCTL2 low is IN to OUT2)"),
+           ("U14", "VCTL2", 0, "the calibration signal ends in its load"),
+           ("U13", "V1", 0, "the transmitter is on the dummy load (PE42442: V1, V2, V3 low is RF4)"),
+           ("U13", "V2", 0, "the transmitter is on the dummy load"),
+           ("U13", "V3", 0, "the transmitter is on the dummy load"),
+           ("U11", "LE", 0, "no attenuator word is latched"),
+           ("U1", "LE", 0, "no synthesizer word is latched"),
+           ("U1", "TRIG1", 0, "no sweep is triggered"),
+           ("U1", "CE", 1, "the synthesizer can be programmed (LMX2491: CE high)")]
+STRAP_47 = {"6P4V2": 6.4, "6P4V1": 6.4, "3P2V": 3.2, "1P6V": 1.6, "0P8V": 0.8, "0P4V": 0.4, "0P2V": 0.2, "0P1V": 0.1}   # tps7a47, table 1
+VFB_49 = 1.185                                                                                                         # tps7a49, 6.5
+
+
+def _net(c, ref, name):
+    p = c.parts[ref]
+    return [p.net.get(str(q.num)) for q in p.type.pins if q.name == name]
+
+
+def _grounded(c, net):
+    """Ground, or joined to it by a fitted resistor of 10 ohm or less."""
+    if net == "GND":
+        return True
+    for ref, num in c.nets.get(net, []) if net else ():
+        p = c.parts[ref]
+        if p.type.prefix == "R" and not p.dnp and len(p.type.pins) == 2 and (model.ohms(p.value) or 0) <= 10 \
+                and [v for k, v in p.net.items() if k != num][0] == "GND":
+            return True
+    return False
+
+
+def _between(c, a, b):
+    """The fitted resistors that join two nets: ohms."""
+    return [model.ohms(p.value) for p in c.parts.values()
+            if p.type.prefix == "R" and not p.dnp and len(p.type.pins) == 2 and sorted(map(str, p.net.values())) == sorted((a, b))]
+
+
+def _volts(c, net, st):
+    """(lowest, highest) of a net that is a supply or ground, or None."""
+    if net == "GND":
+        return (0.0, 0.0)
+    return c.rail_range(net, st) if net in c.rails or net in c.derived else None
+
+
+def _rest(c, net, st, seen=()):
+    """0 or 1: what a net sits at with the header open, from resistors to supplies and ground and from the inverters. None: cannot tell."""
+    if net is None or net in seen:
+        return None
+    v = _volts(c, net, st)
+    if v is not None:
+        return 1 if v[0] > 1.0 else 0
+    for ref, num in c.nets.get(net, []):
+        p = c.parts[ref]
+        name = c.pin(ref, num).name
+        if p.type.value == "SN74LVC2G04" and name.endswith("Y"):
+            a = _rest(c, _net(c, ref, name[0] + "A")[0], st, seen + (net,))
+            return None if a is None else 1 - a
+    got = set()
+    for ref, num in c.nets.get(net, []):
+        p = c.parts[ref]
+        if p.type.prefix == "R" and not p.dnp and len(p.type.pins) == 2:
+            got.add(_rest(c, [v for k, v in p.net.items() if k != num][0], st, seen + (net,)))
+    got.discard(None)
+    return got.pop() if len(got) == 1 else None
+
+
+def settings(c):
+    """What the model takes on trust, proved from the netlist: each regulator's voltage from its own pins or divider, its enable,
+    which way round each diode is, that the header's pins carry the nets they are named for, the clock pair's sense, and
+    each control pin's level at rest. [(level, rule, text)]"""
+    bad = []
+    run = STATES[0]
+    say = lambda rule, text: bad.append(("error", rule, text))
+    for ref, p in c.parts.items():
+        v = p.type.value
+        if p.dnp:
+            continue
+        got = None
+        if v == "TPS7A4700":
+            got = 1.4 + sum(w for name, w in STRAP_47.items() if _grounded(c, _net(c, ref, name)[0]))
+        elif v == "TPS7A4901":
+            top, bottom = _between(c, _net(c, ref, "OUT")[0], _net(c, ref, "FB")[0]), _between(c, _net(c, ref, "FB")[0], "GND")
+            if len(top) != 1 or len(bottom) != 1:
+                say("regulator set", "%s: %d resistors from OUT to FB and %d from FB to ground: one of each is wanted" % (ref, len(top), len(bottom)))
+            else:
+                got = VFB_49 * (1 + top[0] / bottom[0])
+        elif v.startswith("LP5907-"):
+            got = float(v.split("-")[1])
+        if got is not None:
+            rail = _net(c, ref, "OUT")[0]
+            want = c.rails[rail].nom if rail in c.rails else None
+            if want is None or abs(got - want) > 0.015 * want:
+                say("regulator set", "%s: its pins and resistors make %.2f V on %s, which is declared as %s V" % (ref, got, rail, want))
+            en = _net(c, ref, "EN")[0]
+            lo = _volts(c, en, run)
+            vih = next(q for q in p.type.pins if q.name == "EN").spec["vih"].v
+            if lo is None or lo[0] < vih:
+                say("regulator set", "%s: its enable is on %s, which is not a supply above %.1f V: the regulator is off" % (ref, en, vih))
+        names = [q.name for q in p.type.pins]
+        if sorted(names) == ["A", "K"]:
+            for st in STATES:
+                a, k = _volts(c, _net(c, ref, "A")[0], st), _volts(c, _net(c, ref, "K")[0], st)
+                if a and k and a[0] > k[1] + 0.3:
+                    say("diode", "[%s] %s conducts forward from %s to %s" % (st["name"], ref, _net(c, ref, "A")[0], _net(c, ref, "K")[0]))
+                    break
+        if v == "2x20":
+            for q in p.type.pins:
+                net = p.net.get(str(q.num))
+                if net is not None and net != q.name:
+                    say("header", "%s pin %s is named %s and carries %s" % (ref, q.num, q.name, net))
+        if v == "SN65LVDS1":                                         # lib: Y is true, Z inverted
+            for name, pn, nn in c.pairs:
+                y, z = _net(c, ref, "Y")[0], _net(c, ref, "Z")[0]
+                if {y, z} == {pn, nn} and (y, z) != (pn, nn):
+                    say("pair polarity", "%s: %s drives %s from Y and %s from Z: the wrong way round" % (name, ref, y, z))
+    idle = next(s for s in STATES if s.get("configured") is False)
+    for ref, name, want, why in AT_REST:
+        for net in _net(c, ref, name):
+            got = _rest(c, net, idle)
+            if got != want:
+                say("at rest", "%s %s (on %s) rests %s, and must rest %s: %s"
+                    % (ref, name, net, {0: "low", 1: "high", None: "at a level this check cannot tell"}[got], "high" if want else "low", why))
+    return bad
+
+
 def build():
     c = model.Circuit("DroneSAR-C")
     for blk in (rails, power, clock, synthesizer, transmitter, calibration):
@@ -418,7 +547,7 @@ def main():
     c = build()
     found = list(c.check(STATES))
     caps, bad = ldo_caps(c)
-    found += bad
+    found += bad + settings(c)
     print("on each LP5907's output: " + ", ".join("%s %.1f uF" % k for k in caps))
     for f in found:
         print("%-8s %-16s %s" % f)

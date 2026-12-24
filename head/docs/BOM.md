@@ -3,7 +3,7 @@
 Written by `python3 tools/bom.py 2` on 2026-12-24 from the model and JLCPCB's stock and prices that day; do not edit.
 USD, parts alone: no attrition, feeder fees or assembly.
 
-**323 parts in 84 lines, 63 of them not in JLCPCB's basic set; $192 a board in parts.**
+**323 parts in 84 lines, 62 of them not in JLCPCB's basic set; $192 a board in parts.**
 
 | value | part | JLCPCB | a board | each | a board, USD | stock | |
 |---|---|---|---|---|---|---|---|
@@ -11,7 +11,7 @@ USD, parts alone: no attrition, feeder fees or assembly.
 | HMC431LP4E | HMC431LP4ETR | C661863 | 1 | 30.000 | 30.00 | 2 | **buy and consign**: 2 in stock at JLCPCB; Newark 37 and DigiKey on 2026-12-23; DigiKey 29.99, Newark about 25 to 31, 2026-12-23 |
 | THS4541 | THS4541QRGTRQ1 | C2868716 | 4 | 6.366 | 25.46 | 3231 |  |
 | QPL9503 | QPL9503TR7 | C470924 | 3 | 5.070 | 15.21 | 1053 |  |
-| SMA | 132322 | C42394535 | 4 | 3.764 | 15.06 | 1 | **buy and consign**: 1 in stock at JLCPCB on 2026-12-23; not priced elsewhere yet |
+| SMA | 132322 | none | 4 | 3.76 | 15.06 | | **buy, solder by hand**: end-launch SMA jack: pushed on to the board's edge, soldered on both faces; the price is LCSC's, where 1 was in stock on 2026-12-23: buy at a distributor, not priced there yet |
 | TPS7A4700 | TPS7A4700RGWR | C114839 | 2 | 5.588 | 11.18 | 5569 |  |
 | LMX2491 | LMX2491RTWR | C2651213 | 1 | 8.036 | 8.04 | 44 |  |
 | QPA9501 | QPA9501TR13 | C2911573 | 1 | 6.883 | 6.88 | 473 |  |

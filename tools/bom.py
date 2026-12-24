@@ -20,10 +20,11 @@ import parts_survey as S                                                # noqa: 
 
 # parts bought elsewhere: USD each, where, when
 BOUGHT = {"HMC431LP4ETR": (30.0, "DigiKey 29.99, Newark about 25 to 31, 2026-12-23"), "ADL5380ACPZ-R7": (None, "not priced elsewhere yet"),
-          "HHM1907B1": (None, "not priced elsewhere yet"), "132322": (None, "not priced elsewhere yet")}
+          "HHM1907B1": (None, "not priced elsewhere yet")}
 # soldered by hand: frame and cover together, USD, from listings a web search showed on 2026-12-24 (DigiKey, element14): to check when ordering
-HAND_USD = {"BMI-S-203-F": 1.35 + 0.72, "BMI-S-205-F": 1.24 + 0.66}
 HAND_NOTE = "DigiKey's list, thousands in stock; single frames up to 2.5 elsewhere; 2026-12-24"
+HAND_USD = {"BMI-S-203-F": (1.35 + 0.72, HAND_NOTE), "BMI-S-205-F": (1.24 + 0.66, HAND_NOTE),
+            "132322": (None, "the price is LCSC's, where 1 was in stock on 2026-12-23: buy at a distributor, not priced there yet")}
 
 
 def price_at(p, n):
@@ -53,10 +54,10 @@ def main():
         usd = price_at(p, need) if p else None
         where = ""
         if mpn in lib.HAND:
-            usd = HAND_USD[mpn]
+            usd = HAND_USD[mpn][0] or usd or 0.0
             total += usd * len(refs)
             rows.append((usd * len(refs), "| %s | %s | none | %d | %.2f | %.2f | | **buy, solder by hand**: %s; %s |" % (
-                value, mpn, len(refs), usd, usd * len(refs), lib.HAND[mpn], HAND_NOTE)))
+                value, mpn, len(refs), usd, usd * len(refs), lib.HAND[mpn], HAND_USD[mpn][1])))
             continue
         if mpn in lib.CONSIGN:
             other, note = BOUGHT[mpn]
