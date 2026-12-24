@@ -24,5 +24,13 @@ Each with why it matters and what waits on it. Papers and other people's files g
 
 ## Data sheets
 
-None fetched yet. The parts survey (PLAN.md, stage 1) will list which could not be
-downloaded by a script; those come here.
+[DATASHEETS.md](DATASHEETS.md) lists what was read. Not to be had by script:
+
+| what | why |
+|---|---|
+| YXC YSO110TR 50 MHz: its phase noise at 100 Hz to 1 MHz offset | Not in its data sheet. It counts as much as the synthesizer's own noise. Ask the maker, or measure the first one |
+| Qorvo QPA9501: supply current against output power | Only the current at full power could be judged; 0.85 A is an estimate that sizes a regulator and its copper |
+
+## To buy and send to JLCPCB
+
+The table is in [PARTS.md](PARTS.md). Prices for the ADL5380, the HHM1907B1 and the SMA jack are still to be had from a distributor.
