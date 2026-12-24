@@ -40,8 +40,10 @@ F_PD = 100e6                    # a 50 MHz oscillator, doubled in the part (limi
 # --- the op-amp in the loop: OPA1611/1612 (data sheet: 1.1 nV/rtHz, 1.7 pA/rtHz, 27 V/us, 40 MHz)
 OP_EN, OP_IN, OP_SLEW, OP_GBW = 1.1e-9, 1.7e-12, 27e6, 40e6
 
-# --- the reference oscillator: a 50 MHz CMOS crystal oscillator. ASSUMED, no data sheet read ----
-REF_F, REF_FLOOR, REF_10K = 50e6, -155.0, -145.0
+# --- the reference oscillator: YXC YSO110TR, 50 MHz. Its data sheet (page 1, a picture) gives one number: phase jitter 0.7 ps
+# at most, 12 kHz to 20 MHz. Spread evenly that is -149 dBc/Hz: (2 pi 50e6 0.7e-12)^2 / (2 x 20e6). A limit, not a typical figure,
+# and nothing is said closer in: the -145 at 10 kHz stays an ASSUMPTION.
+REF_F, REF_FLOOR, REF_10K = 50e6, -149.0, -145.0
 LDO_EN, PUSHING = 30e-9, 12e6   # V/rtHz assumed for the VCO's regulator; Hz/V from the VCO's table
 
 K_B, T0 = 1.380649e-23, 290.0
@@ -199,10 +201,10 @@ def main():
         print("| %s | %.2f V | %.2f V |" % (t, np.interp(F_LO, f, v), np.interp(F_HI, f, v)))
 
     print("\nIn time, second sweep of two (the first starts from rest):\n")
-    print("| retrace | settled to 10 kHz after the corner | rms error over the used sweep | largest | pump duty, sweep | pump duty, retrace | op-amp output |")
-    print("|---|---|---|---|---|---|---|")
+    print("| retrace | lowest frequency reached | settled to 10 kHz after the corner | rms error over the used sweep | largest | pump duty, sweep | pump duty, retrace | op-amp output |")
+    print("|---|---|---|---|---|---|---|---|")
     keep = None
-    for rt in (15e-6, 30e-6, 60e-6):
+    for rt in (1e-6, 15e-6, 30e-6, 60e-6):                  # 1 us: the jump back that clearing the ramp's accumulator makes
         t, fe, d, vo = run(loop, retrace=rt)
         n1 = int(round((T_SWEEP + T_GAP) * F_PD))
         ns = int(round(T_SWEEP * F_PD))
@@ -211,8 +213,9 @@ def main():
         bad = np.nonzero(np.abs(fe2m) > 10e3)[0]
         settle = (bad[-1] + 1) / F_PD if len(bad) else 0.0
         use = fe2m[int(20e-6 * F_PD):]
-        print("| %.0f us | %.1f us | %.2f kHz | %.2f kHz | %.2f %% | %.0f %% | %.2f to %.2f V |"
-              % (rt * 1e6, settle * 1e6, use.std() / 1e3, np.abs(use).max() / 1e3,
+        low = (target(t, rt) + fe)[n1 + ns:].min()          # the band ends at 5650 MHz
+        print("| %.0f us | %.1f MHz%s | %.1f us | %.2f kHz | %.2f kHz | %.2f %% | %.0f %% | %.2f to %.2f V |"
+              % (rt * 1e6, low / 1e6, " **out of the band**" if low < 5650e6 else "", settle * 1e6, use.std() / 1e3, np.abs(use).max() / 1e3,
                  100 * np.median(np.abs(d[n1:n1 + ns])), 100 * np.abs(d[n1 + ns:]).max(),
                  vo[n1:].min(), vo[n1:].max()))
         if rt == 30e-6:

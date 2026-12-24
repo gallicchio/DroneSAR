@@ -421,7 +421,7 @@ survey script's output.
 | ADL5380 stock at JLCPCB (ten on the shelf in November, per the CostasLink lesson) | Survey first; buy elsewhere and consign; the receiver falls back to a real mixer per channel |
 | PLL or VCO not purchasable or not at JLCPCB | Survey alternatives before the schematic; footprints chosen with the alternate in mind |
 | Antenna isolation short of 50 dB | Step attenuator, low-gain LNA mode, the IF high-pass; 20 dBm is still enough |
-| Sweep non-linearity and integer-boundary spurs | Model the sweeping loop; loop-filter footprints with room; choose the reference with the boundaries in view |
+| Sweep non-linearity and integer-boundary spurs | The sweeping loop is modelled (`sim/pll_sweep.py`). No reference of 200 MHz or less keeps every boundary out of a 265 MHz sweep, so the boundaries are disarmed in firmware: a start frequency at which the spur repeats exactly, and the mean sweep taken away (`sim/boundary_spurs.py`, added by the review of 2026-12-24). The spur's level is still to be measured |
 | A converter's switching frequency inside the IF band | Choose the frequency, filter, then regulate linearly; measure the IF noise floor on the bench with each rail's converter on and off |
 | A drone's vibration modulating the VCO | Loop bandwidth, mounting, and a bench shake test before flight |
 | A BGA board that will not route (DroneChirp-ECP5) | The digitizer is small and copies a proven escape and stack |

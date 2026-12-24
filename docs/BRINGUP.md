@@ -43,20 +43,29 @@ The 5 V regulator for the receivers carries 0.82 of its 1 A: **feel it, then mea
 
 **2. The I2C parts.** The identity chip, the thermometer (0x48) and the monitor converter (0x49) answer. The converter's readings of V6 and 9 V, each a third of the truth, agree with a voltmeter. This proves the header, the pull-ups and your bit shifting.
 
-**3. The clock.** 50 MHz at the CLK jack, 3.3 V behind 50 ohm, and LVDS on pins 17 and 18 with 100 ohm across them. **Measure its phase noise**: its data sheet gives none and the
-synthesizer multiplies it by 116 (41 dB).
+**3. The clock.** 50 MHz at the CLK jack, 3.3 V behind 50 ohm, and LVDS on pins 17 and 18 with 100 ohm across them. **Measure its phase noise**: its data sheet gives only a
+limit (0.7 ps from 12 kHz to 20 MHz, which is -149 dBc/Hz if it is flat) and the synthesizer multiplies it by 116 (41 dB). Measure its duty cycle too: the synthesizer's doubler
+wants 50 % and the oscillator promises 45 to 55.
 
-**4. The synthesizer, one frequency.** Read a register back first. Then 5787.5 MHz: LOCK high, one line at the SYN jack near 0 dBm.
+**4. The synthesizer, one frequency.** Write R2 (wake) and R39 = 0x3A (MUXout becomes the read-back pin) first: until then nothing answers, because the pin wakes tri-stated.
+Then read register 0: 0x18. Then 5787.5 MHz: LOCK high, one line at the SYN jack near 0 dBm. The rules the firmware needs are in
+[HEAD_INTERFACE.md](HEAD_INTERFACE.md), "The synthesizer: what the firmware must know".
 
-| offset | expected, dBc/Hz |
-|---|---|
-| 100 kHz | -105 |
-| 1 MHz | -117 |
-| 3 MHz | -129 |
+| offset | expected, dBc/Hz: clock as good as assumed (-155 dBc/Hz) | clock at its data sheet's limit (-149) |
+|---|---|---|
+| 100 kHz | -105 | -103 |
+| 1 MHz | -117 | -115 |
+| 3 MHz | -129 | -128 |
 
 Worse by the same amount everywhere inside 300 kHz: the clock. A hump near 300 kHz: the loop's phase margin. Then 5655 and 5920 MHz, and both ends again with a hair drier on the
 oscillator: the monitor converter shows a third of the tuning voltage, which must stay between 2.2 and 5.6 V. It is
 filtered; the live voltage is on the inner pad of R5311, with the cover off.
+
+**4b. The spur beside a boundary.** No data sheet gives this number and one check of the design waits for it. Set 5800 MHz plus 50 kHz, then plus 100, 200 and 500 kHz, 1 and 2 MHz,
+and at each read the line that stands that far from the carrier, in dBc. Then the same beside 5700 and 5900 MHz, and beside 5750 MHz (a harmonic of the 50 MHz clock that is not a
+multiple of the doubled one). Inside 300 kHz the lines should be equal and, by other parts of this kind, somewhere between -30 and -50 dBc: an estimate. Put the number into
+`sim/boundary_spurs.py`, which says what it does to an image: at -40 dBc, nothing in one sweep, and lines some 20 dB over the noise in the Doppler spectrum of a whole pass unless the
+start frequency is one of the quiet ones. Stronger than -30 dBc: halve the loop's width (three values: R302 300 ohm, C302 18 nF, C303 330 pF), which costs 9 us of settling.
 
 **5. The sweep.** 5655 to 5920 MHz in 1 ms. On the analyzer a flat top 265 MHz wide, 0.6 dB or less from end to end.
 
@@ -100,6 +109,12 @@ between them are estimated at 38 dB; the first number for that is this one.
 
 So sweep in 0.2 ms. The loop follows it: settled 11 us after the corner, 0.8 kHz rms of error (computed). One clean peak at the right place, and as wide as 265 MHz allows, closes stage 3 of the plan. The attenuators'
 and the cable's loss are known, so its height checks the whole level plan at once.
+
+**9b. The same cable, a thousand sweeps.** Keep the range profiles of a thousand sweeps and transform them across the sweeps, bin by bin: a Doppler spectrum of a thing that does not
+move. Everything belongs at 0 Hz. Lines elsewhere, the same at every range, are the synthesizer's boundary spurs coming round at a different phase in each sweep, and their place
+says by how much: at 0.378 of a turn a sweep (the start at 5655.000 MHz, by `sim/boundary_spurs.py`) they stand at 0.378 of the sweep rate. Move the start to a quiet one
+(5654.2160 or 5657.3410 MHz with a period of 1100 us) and they must fall onto 0 Hz. If they fall elsewhere the sum in that script counts the synthesizer's steps wrongly by one:
+correct it there until it predicts what is seen.
 
 **10. The calibration path.** TX_SEL 00, attenuator 31.75 dB, CAL_CHOP at 500 kHz: a line 500 kHz from the leakage in both receivers. It is worth nothing as a number, everything as a habit: the same
 number tomorrow means the same radar.

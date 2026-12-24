@@ -257,7 +257,8 @@ def xo50():
     pins = [Pin(1, "OE", ANA), Pin(2, "GND", GND), Pin(3, "OUT", OUT, "VDD", voh=Level(frac=0.9), vol=Level(frac=0.1)), Pin(4, "VDD", PWR)]
     return PartType("50 MHz", pins, mpn="OT2EL4C4JI-111OLP-50M", lcsc="C5203552", footprint="Oscillator:Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm",
                     supplies={"VDD": dict(vmin=1.62, vmax=3.63, absmax=4.0, cite="YSO110TR data sheet: 1.8 to 3.3 V, +-10 %; maximum not found")},
-                    current={"VDD": 5.0}, prefix="Y", provisional=False, cite="ot2el_50m_C5203552.pdf page 2 (an image)", desc="crystal oscillator")
+                    current={"VDD": 12.0}, prefix="Y", provisional=False, cite="ot2el_50m_C5203552.pdf page 1 (an image): 12 mA at most at 3.3 V, 41 to 54 MHz; "
+                    "duty cycle 45 to 55 %; edges 4 ns at most; jitter 0.7 ps at most, 12 kHz to 20 MHz", desc="crystal oscillator")
 
 
 def sn65lvds1():

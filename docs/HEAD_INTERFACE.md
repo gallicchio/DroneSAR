@@ -69,7 +69,8 @@ is also how its true frequency is known.
 
 ## Control lines
 
-3.3 V logic. A high is 2.0 V or more, a low 0.4 V or less, never over 3.6 V.
+3.3 V logic. Into the head a high is 2.0 V or more, a low 0.4 V or less, never over 3.6 V. Out of it the synthesizer gives 0.66 V or less
+for a low and 2.64 V or more for a high (0.2 and 0.8 of its supply, data sheet page 5), which a 3.3 V FPGA input reads correctly.
 
 | line | at rest | what it does |
 |---|---|---|
@@ -83,7 +84,8 @@ is also how its true frequency is known.
 - Each has 330 ohm in series and 10 k to ground on the head. **Unplugged, or with an FPGA that is not configured, nothing is sent**: the
   amplifier is off, its input is at full attenuation and its output is on the dummy load. That is three things, any one enough.
 - **On the dummy load, transmit only at 31.75 dB of attenuation.** The load is two resistors of an eighth of a watt.
-- MISO, RAMP_FLAG and LOCK leave through 100 ohm.
+- MISO, RAMP_FLAG and LOCK leave through 100 ohm. **They float until the synthesizer has been programmed** (its four multiplexed pins wake
+  tri-stated): give the FPGA's three inputs pull-downs, and do not believe LOCK before the registers are written.
 - **Nothing on the serial wires or the I2C while a sweep runs.** Their edges would be in the echoes.
 
 **Two chips on one pair of serial wires.** The synthesizer has no chip select: with PLL_LE low it takes every clock as its own, and after a
@@ -99,6 +101,43 @@ that, 32 dB down. In the 100 us from one sweep to the next:
 3. When the synthesizer is back at the start and settled, PA_EN high. 1 us later the attenuator to its setting.
 
 That is about 11 us in all.
+
+## The synthesizer: what the firmware must know
+
+Found by the review of 2026-12-24 ([reviews/2026-12-24-first-principles.md](reviews/2026-12-24-first-principles.md)), which has a whole
+register table, read from the data sheet and not yet tried on a part. None of this needs a change to the board.
+
+- **It wakes asleep and mute.** POWERDOWN is 0 at reset whatever CE says: write R2 first. Nothing reads back until R39 has made MUXout a
+  push-pull read-back pin (0x3A); then register 0 answers 0x18.
+- **Every register is written, none trusted.** The data sheet gives two different reset values for three of them.
+- **The loop's sign.** The op amp inverts: CPPOL = 1. At reset it is 0, and the loop would run to a rail.
+- **A 1 ms sweep is two phase-detector cycles a step.** One ramp segment counts 65,536 steps at most and 1 ms is 100,000 cycles of 100 MHz,
+  so RAMPx_DLY = 1: 50,000 steps of 20 ns. The step is a whole number, 889 of 2^24 parts of 100 MHz, so the sweep is **264.9426 MHz,
+  not 265**: the image is made with the slope the registers give (264.9426 GHz/s), or ranges are 0.2 m out at 1 km.
+- **The way back is a ramp of 30 us or more, never a jump.** The loop overshoots below the start by an amount that grows with the speed of
+  the return (`sim/pll_sweep.py`):
+
+  | retrace | lowest frequency reached, start at 5655 MHz |
+  |---|---|
+  | a jump (clearing the ramp) | 5639.3 MHz, out of the band |
+  | 15 us | 5647.7 MHz, out of the band |
+  | 30 us | 5651.4 MHz |
+  | 60 us | 5653.2 MHz |
+
+  PA_EN is low through all of it (below), so what leaves the antenna there is what leaks through a sleeping amplifier at 31.75 dB of
+  attenuation. The rule keeps even that inside the band.
+- **PA_EN is gated by LOCK in logic, not in software.** High only after LOCK has been high and the sweep settled; low at once if LOCK falls
+  while RAMP_FLAG is high. Nothing on the head does this: LOCK only goes to the header. LOCK falling during the retrace is normal.
+  Lock window 3 ns, not the 1.7 ns the table suggests for 100 MHz: the oscillator's duty cycle may be 45 to 55 %, which moves every
+  second edge of the doubled clock by up to 0.5 ns.
+- **The trigger is made from the head's clock**, at a period that is a whole number of 20 ns. It passes a synchronizer in the synthesizer,
+  so a trigger from any other clock would start each sweep up to 10 ns early or late: 6 degrees of phase at 1 km, different every sweep.
+- **The start frequency and the period are chosen together**, so that the synthesizer's integer-boundary spurs come at the same phase in
+  every sweep and the mean sweep removes them with the leakage: [SYSTEM.md](SYSTEM.md), "Spurs where the sweep crosses 5700, 5800 and
+  5900 MHz". With a period of 1100 us that is a start of 5654.2160 or 5657.3410 MHz, not 5655 (`sim/boundary_spurs.py`).
+- **An attenuator word is `0x80 0x00` and then the setting with its bits reversed**: a read of register 0, so MISO answers 0x18 each time,
+  a free check of the wires. 4 dB is 0x08, 31.75 dB is 0xFE. Pulse PLL_LE after every word. ATT_LE stays low while the synthesizer is
+  written, because the attenuator's shift register then holds whatever went by.
 
 **Never less than 4 dB in the attenuator.** It is the 250 mW this radar is meant to use at most. At 0 dB the amplifier could ask its regulator
 for the whole 1 A that is guaranteed. The digitizer's firmware enforces it.

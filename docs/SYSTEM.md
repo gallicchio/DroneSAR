@@ -27,7 +27,8 @@ The part is LMX2491 with an HMC431LP4E oscillator and an active loop filter ([im
 | settled to 10 kHz after the sweep's corner | 7 us |
 | error left in the used sweep | 0.03 kHz rms |
 | highest false echo that error makes | -77 dBc at 300 m, -63 dBc at 1500 m |
-| phase noise at 100 kHz, 1 MHz, 3 MHz | -105, -117, -129 dBc/Hz |
+| phase noise at 100 kHz, 1 MHz, 3 MHz | -103, -115, -128 dBc/Hz with the clock at its data sheet's limit (-105, -117, -129 with the clock first assumed) |
+| lowest frequency in the retrace, start at 5655 MHz | 5651.4 MHz if it takes 30 us; 5647.7, out of the band, if 15 us |
 | tuning voltage, -40 to +85 C | 2.27 to 5.49 V |
 
 **Why an op amp.** The last line is the reason: the oscillator needs 5.5 V hot, and the charge pump, on 5 V, stops short of that. The op amp
@@ -35,6 +36,36 @@ on 9 V makes the voltage, and the pump works into a node that never moves, which
 
 **Why a separate oscillator.** Synthesizers with the oscillator inside (LMX2594 and its kind) switch between dozens of narrow tuning bands.
 A 265 MHz sweep would cross several, each with a recalibration and a jump in phase in the middle of the sweep.
+
+## Spurs where the sweep crosses 5700, 5800 and 5900 MHz
+
+A fractional-N synthesizer makes a spur at the distance between its oscillator and the nearest whole multiple of its phase-detector
+frequency (100 MHz here). In a sweep that distance falls to zero and grows again at each crossing: a burst of phase modulation a few
+microseconds long, at the same three places in every sweep. Forstén met it with this same part: lines in his Doppler spectrum and a false
+target, cured with a loop of 60 kHz. Ours is 290 kHz, and until the review of 2026-12-24 nothing here had asked what that costs.
+`sim/boundary_spurs.py` does. **The spur's level inside the loop is assumed** (-40 dBc; the data sheet gives none; step 4b of
+[BRINGUP.md](BRINGUP.md) measures it), and every figure below moves dB for dB with it.
+
+| loop | bandwidth | settles after the corner | beside each echo, worst bin | on the leakage, one bin near 1 km | against one sweep's noise |
+|---|---|---|---|---|---|
+| as drawn | 287 kHz | 7 us | -77 dBc | -153 dBm | 14 dB under |
+| half as wide (R302 300 ohm, C302 18 nF, C303 330 pF) | 139 kHz | 16 us | -79 dBc | -162 dBm | 23 dB under |
+| a fifth as wide, his cure | 56 kHz | not within our 100 us | | | |
+
+- **Beside an echo it does not matter**: 54 dB less energy than the echo, spread over hundreds of metres.
+- **On the transmitter's own leakage it does**, though one sweep hides it. The leakage is some 100 dB stronger than an echo, the burst
+  is the same in every sweep, and so along a pass it adds up as an echo does (36 dB at 1 km) while noise does not: some 20 dB over the
+  image's noise, as lines at one Doppler frequency across every range. That is what he saw.
+- **Where the lines fall is arithmetic.** Locked, the oscillator's phase against the grid of 100 MHz multiples moves on each cycle by the
+  fraction then in the registers. Summed over one period from trigger to trigger, what is left over after whole turns is how far the
+  burst's phase has moved by the next sweep. With the start at 5655.000 MHz and a period of 1100 us it is 0.378 of a turn: lines at
+  111 Hz either side of zero in each polarization. **With the start at 5654.2160 or 5657.3410 MHz it is nothing or a half**, the burst
+  is identical in every sweep of one polarization, and it sits at 0 Hz with the leakage, where taking the mean sweep away removes both.
+- So the wide loop stays, the firmware chooses its start frequency by this sum, and the bench checks it (step 9b). The narrower loop
+  is three values on the board if the spur turns out stronger than -30 dBc. The trigger must come from the head's own clock, or none
+  of this holds.
+- The harmonics of the 50 MHz clock that reach the receivers by any other way (5750 and 5850 MHz too) keep the same phase rule, because
+  the period is an even number of cycles.
 
 ## The levels
 
@@ -125,12 +156,14 @@ Three more came up on the way:
 
 ## What is assumed
 
-- The crystal oscillator's phase noise (-155 dBc/Hz) is a guess: its data sheet gives none. It counts as much as the synthesizer's own
-  noise from 1 to 300 kHz, so it is the first thing to measure.
+- The crystal oscillator's phase noise. Its data sheet gives one number, on a page that is a picture and was misread as giving none:
+  0.7 ps of jitter at most, 12 kHz to 20 MHz, which is -149 dBc/Hz if it is flat. The loop model now uses that limit (it was -155, a
+  guess); -145 dBc/Hz at 10 kHz is still a guess. It counts for more than the synthesizer's own noise from 10 kHz to 3 MHz, so it is the
+  first thing to measure, and a quieter oscillator on the same pads is the first thing to change.
 - The synthesizer's best noise figure is quoted for clock edges of 3 V/ns. Ours may be as slow as 0.4 by the oscillator's limits. Measure with
   the clock doubler on and off.
 - The switches' losses at 5.8 GHz are read off curves, and so are the gain and phase in the stability check (about 1 dB, 3 degrees).
 - The 5 V receive supply carries 0.82 A typical of the 1 A its regulator guarantees, perhaps 0.9 at worst: measure it on the first board.
 - 50 dB between transmit and receive antennas is a target, not a finding.
 - **Harmonics of 50 MHz fall in the band** (5700, 5750, 5800, 5850, 5900 MHz). The sweep crosses each in microseconds: a short blip at five
-  known times in every sweep. The layout decides how large, and software can blank them.
+  known times in every sweep. How large is not known; what they do and how the firmware disarms them is the section above on spurs.
