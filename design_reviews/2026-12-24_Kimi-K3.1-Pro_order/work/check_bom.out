@@ -1,0 +1,22 @@
+BOM rows 319 codes 81 status Counter({'PASS': 319})
+BOM pad sum physical 1144 numbered unique groups 983
+JLC placement pad sum 1013 no cache ['R2341', 'R2342', 'R2441', 'R2442', 'R3341', 'R3342', 'R3441', 'R3442', 'J1', 'J2', 'J3', 'J4']
+omitted from BOM/CPL/hand 13
+{'ref': 'R4102', 'value': '0R', 'side': 'Top', 'attrs': 'smd dnp', 'reason': 'DNP'}
+{'ref': 'SH1', 'value': 'BMI-S-205-F', 'side': 'Top', 'attrs': 'smd exclude_from_pos_files', 'reason': 'Hand solder according to FABRICATION_NOTES, BUT MISSING from hand_solder.csv'}
+{'ref': 'SH2', 'value': 'BMI-S-203-F', 'side': 'Top', 'attrs': 'smd exclude_from_pos_files', 'reason': 'Hand solder according to FABRICATION_NOTES, BUT MISSING from hand_solder.csv'}
+{'ref': 'SH3', 'value': 'BMI-S-205-F', 'side': 'Top', 'attrs': 'smd exclude_from_pos_files', 'reason': 'Hand solder according to FABRICATION_NOTES, BUT MISSING from hand_solder.csv'}
+{'ref': 'TP1', 'value': 'TP', 'side': 'Top', 'attrs': 'exclude_from_pos_files exclude_from_bom', 'reason': 'Test point, exclude_from_bom/pos'}
+{'ref': 'TP2', 'value': 'TP', 'side': 'Top', 'attrs': 'exclude_from_pos_files exclude_from_bom', 'reason': 'Test point, exclude_from_bom/pos'}
+{'ref': 'TP3', 'value': 'TP', 'side': 'Top', 'attrs': 'exclude_from_pos_files exclude_from_bom', 'reason': 'Test point, exclude_from_bom/pos'}
+{'ref': 'TP4', 'value': 'TP', 'side': 'Top', 'attrs': 'exclude_from_pos_files exclude_from_bom', 'reason': 'Test point, exclude_from_bom/pos'}
+{'ref': 'TP5', 'value': 'TP', 'side': 'Top', 'attrs': 'exclude_from_pos_files exclude_from_bom', 'reason': 'Test point, exclude_from_bom/pos'}
+{'ref': 'TP6', 'value': 'TP', 'side': 'Top', 'attrs': 'exclude_from_pos_files exclude_from_bom', 'reason': 'Test point, exclude_from_bom/pos'}
+{'ref': 'TP7', 'value': 'TP', 'side': 'Top', 'attrs': 'exclude_from_pos_files exclude_from_bom', 'reason': 'Test point, exclude_from_bom/pos'}
+{'ref': 'TP8', 'value': 'TP', 'side': 'Top', 'attrs': 'exclude_from_pos_files exclude_from_bom', 'reason': 'Test point, exclude_from_bom/pos'}
+{'ref': 'TP9', 'value': 'TP', 'side': 'Top', 'attrs': 'exclude_from_pos_files exclude_from_bom', 'reason': 'Test point, exclude_from_bom/pos'}
+hand not board set() hand not netlist set() back placements [('J20', 240.2, 154.74)]
+list designators not board set() set()
+capacitor voltage status Counter({'PASS': 152})
+{'ref': 'C4003', 'value': '4u7 50V', 'code': 'C437557', 'nets': 'GND,V12F', 'assumed_max': 26.0, 'rated': 50, 'status': 'PASS'}
+{'ref': 'C4301', 'value': '2u2 50V', 'code': 'C913904', 'nets': 'GND,V12F', 'assumed_max': 26.0, 'rated': 50, 'status': 'PASS'}

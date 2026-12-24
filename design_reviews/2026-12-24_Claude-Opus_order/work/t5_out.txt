@@ -1,0 +1,44 @@
+J20 3 GND {'F_Cu': np.float64(0.18), 'In1_Cu': np.float64(0.18), 'In2_Cu': np.float64(0.18), 'In3_Cu': np.float64(0.18), 'In4_Cu': np.float64(0.18), 'B_Cu': np.float64(0.18)}
+J20 4 GND {'F_Cu': np.float64(0.18), 'In1_Cu': np.float64(0.18), 'In2_Cu': np.float64(0.18), 'In3_Cu': np.float64(0.18), 'In4_Cu': np.float64(0.18), 'B_Cu': np.float64(0.18)}
+J20 7 GND {'F_Cu': np.float64(0.18), 'In1_Cu': np.float64(0.18), 'In2_Cu': np.float64(0.18), 'In3_Cu': np.float64(0.18), 'In4_Cu': np.float64(0.18), 'B_Cu': np.float64(0.18)}
+J20 8 GND {'F_Cu': np.float64(0.18), 'In1_Cu': np.float64(0.18), 'In2_Cu': np.float64(0.17), 'In3_Cu': np.float64(0.18), 'In4_Cu': np.float64(0.18), 'B_Cu': np.float64(0.18)}
+J20 11 GND {'F_Cu': np.float64(0.18), 'In1_Cu': np.float64(0.18), 'In2_Cu': np.float64(0.18), 'In3_Cu': np.float64(0.18), 'In4_Cu': np.float64(0.18), 'B_Cu': np.float64(0.18)}
+J20 12 GND {'F_Cu': np.float64(0.18), 'In1_Cu': np.float64(0.18), 'In2_Cu': np.float64(0.17), 'In3_Cu': np.float64(0.18), 'In4_Cu': np.float64(0.18), 'B_Cu': np.float64(0.18)}
+J20 15 GND {'F_Cu': np.float64(0.18), 'In1_Cu': np.float64(0.18), 'In2_Cu': np.float64(0.18), 'In3_Cu': np.float64(0.18), 'In4_Cu': np.float64(0.18), 'B_Cu': np.float64(0.18)}
+J20 16 GND {'F_Cu': np.float64(0.18), 'In1_Cu': np.float64(0.18), 'In2_Cu': np.float64(0.21), 'In3_Cu': np.float64(0.18), 'In4_Cu': np.float64(0.18), 'B_Cu': np.float64(0.18)}
+J20 19 GND {'F_Cu': np.float64(0.18), 'In1_Cu': np.float64(0.18), 'In2_Cu': np.float64(0.18), 'In3_Cu': np.float64(0.18), 'In4_Cu': np.float64(0.18), 'B_Cu': np.float64(0.18)}
+J20 20 GND {'F_Cu': np.float64(0.18), 'In1_Cu': np.float64(0.18), 'In2_Cu': np.float64(0.23), 'In3_Cu': np.float64(0.18), 'In4_Cu': np.float64(0.18), 'B_Cu': np.float64(0.18)}
+J20 35 GND {'F_Cu': np.float64(0.18), 'In1_Cu': np.float64(0.18), 'In2_Cu': np.float64(0.18), 'In3_Cu': np.float64(0.09), 'In4_Cu': np.float64(0.18), 'B_Cu': np.float64(0.18)}
+J20 36 GND {'F_Cu': np.float64(0.13), 'In1_Cu': np.float64(0.18), 'In2_Cu': np.float64(0.18), 'In3_Cu': np.float64(0.09), 'In4_Cu': np.float64(0.18), 'B_Cu': np.float64(0.18)}
+J20 37 V6 {'F_Cu': np.float64(0.0), 'In1_Cu': np.float64(0.0), 'In2_Cu': np.float64(0.0), 'In3_Cu': np.float64(1.0), 'In4_Cu': np.float64(0.0), 'B_Cu': np.float64(0.0)}
+J20 38 V6 {'F_Cu': np.float64(0.0), 'In1_Cu': np.float64(0.0), 'In2_Cu': np.float64(0.0), 'In3_Cu': np.float64(1.0), 'In4_Cu': np.float64(0.0), 'B_Cu': np.float64(0.0)}
+J20 39 V6 {'F_Cu': np.float64(0.0), 'In1_Cu': np.float64(0.0), 'In2_Cu': np.float64(0.0), 'In3_Cu': np.float64(1.0), 'In4_Cu': np.float64(0.0), 'B_Cu': np.float64(0.0)}
+J5 1 SYN_J {'F_Cu': np.float64(0.0), 'In1_Cu': np.float64(0.0), 'In2_Cu': np.float64(0.0), 'In3_Cu': np.float64(0.0), 'In4_Cu': np.float64(0.0), 'B_Cu': np.float64(0.06)}
+J5 2 GND {'F_Cu': np.float64(0.17), 'In1_Cu': np.float64(0.17), 'In2_Cu': np.float64(0.17), 'In3_Cu': np.float64(0.0), 'In4_Cu': np.float64(0.17), 'B_Cu': np.float64(0.17)}
+J5 2 GND {'F_Cu': np.float64(0.17), 'In1_Cu': np.float64(0.17), 'In2_Cu': np.float64(0.17), 'In3_Cu': np.float64(0.17), 'In4_Cu': np.float64(0.17), 'B_Cu': np.float64(0.17)}
+J7 1 I1P {'F_Cu': np.float64(0.03), 'In1_Cu': np.float64(0.0), 'In2_Cu': np.float64(0.03), 'In3_Cu': np.float64(0.0), 'In4_Cu': np.float64(0.0), 'B_Cu': np.float64(0.0)}
+J7 2 GND {'F_Cu': np.float64(0.11), 'In1_Cu': np.float64(0.17), 'In2_Cu': np.float64(0.17), 'In3_Cu': np.float64(0.17), 'In4_Cu': np.float64(0.17), 'B_Cu': np.float64(0.17)}
+J7 2 GND {'F_Cu': np.float64(0.17), 'In1_Cu': np.float64(0.17), 'In2_Cu': np.float64(0.17), 'In3_Cu': np.float64(0.17), 'In4_Cu': np.float64(0.17), 'B_Cu': np.float64(0.17)}
+SH1 28 copper around pad F: min/max 0.75 1.0 [('1', 'GND', np.float64(0.75), 1), ('1', 'GND', np.float64(0.75), 1), ('1', 'GND', np.float64(0.75), 3), ('1', 'GND', np.float64(0.75), 3), ('1', 'GND', np.float64(0.75), 3), ('1', 'GND', np.float64(0.75), 1)] vias in pads 62
+   zone conn [[['zone_connect', '2']]] None
+SH2 24 copper around pad F: min/max 0.86 1.0 [('1', 'GND', np.float64(1.0), 1), ('1', 'GND', np.float64(1.0), 2), ('1', 'GND', np.float64(1.0), 3), ('1', 'GND', np.float64(1.0), 1), ('1', 'GND', np.float64(1.0), 3), ('1', 'GND', np.float64(0.86), 2)] vias in pads 52
+   zone conn [[['zone_connect', '2']]] None
+SH3 28 copper around pad F: min/max 1.0 1.0 [('1', 'GND', np.float64(1.0), 1), ('1', 'GND', np.float64(1.0), 0), ('1', 'GND', np.float64(1.0), 1), ('1', 'GND', np.float64(1.0), 1), ('1', 'GND', np.float64(1.0), 2), ('1', 'GND', np.float64(1.0), 0)] vias in pads 24
+   zone conn [[['zone_connect', '2']]] None
+J1 3 copper around pad F: min/max 0.2 0.5 [('1', 'ANT_H', np.float64(0.2), 0), ('2', 'GND', np.float64(0.5), 1), ('2', 'GND', np.float64(0.5), 1)] vias in pads 2
+   zone conn [[['zone_connect', '2']]] None
+J2 3 copper around pad F: min/max 0.2 0.5 [('1', 'ANT_V', np.float64(0.2), 0), ('2', 'GND', np.float64(0.5), 1), ('2', 'GND', np.float64(0.5), 1)] vias in pads 2
+   zone conn [[['zone_connect', '2']]] None
+J3 3 copper around pad F: min/max 0.2 0.5 [('1', 'ANT_R1', np.float64(0.2), 0), ('2', 'GND', np.float64(0.5), 3), ('2', 'GND', np.float64(0.5), 3)] vias in pads 6
+   zone conn [[['zone_connect', '2']]] None
+J4 3 copper around pad F: min/max 0.2 0.5 [('1', 'ANT_R2', np.float64(0.2), 0), ('2', 'GND', np.float64(0.5), 3), ('2', 'GND', np.float64(0.5), 3)] vias in pads 6
+   zone conn [[['zone_connect', '2']]] None
+pads: with F.Mask 1005 F.Paste&num 954 smd numbered 983 all numbered 1067
+uniq (n) + nonjacks 983
+sum per-part Counter({<class 'int'>: 1144})
+W [(6.1, 'J1'), (7.77, 'C4102'), (8.72, 'J1'), (9.67, 'C4103')]
+E [(0.0, 'J3'), (0.3, 'J3'), (0.3, 'J3'), (0.3, 'J4')]
+S [(2.15, 'D1'), (2.3, 'C4001'), (4.9, 'C4002'), (5.75, 'D2')]
+N [(0.0, 'J1'), (0.3, 'J1'), (0.3, 'J1'), (0.3, 'J2')]
+Counter({('F.Cu', '0.15'): 476, ('In2.Cu', '0.15'): 188, ('F.Cu', '0.2'): 183, ('F.Cu', '0.32'): 112, ('F.Cu', '0.3'): 93, ('In2.Cu', '0.3'): 87, ('In3.Cu', '0.15'): 52, ('B.Cu', '0.15'): 45, ('F.Cu', '0.25'): 25, ('F.Cu', '0.4'): 14, ('B.Cu', '0.3'): 10, ('In3.Cu', '0.3'): 9, ('F.Cu', '0.5'): 8, ('B.Cu', '0.32'): 8, ('In2.Cu', '0.2'): 6, ('In2.Cu', '0.4'): 4, ('F.Cu', '0.8'): 2})
+[('R4102', 14.6, 13.6), ('R4102', 15.62, 13.6)] ['R4102', 'R4102']

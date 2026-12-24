@@ -1,0 +1,28 @@
+holes drill 1091 board 1091 max mismatch 0.0007071067811936921 0.0007071067811936921
+edge ends ((98.196, 0.01), 2) (-0.05, -0.05, 100.05, 58.05)
+zones 58 {'F.Cu': 20, 'B.Cu': 3, 'In1.Cu': 1, 'In2.Cu': 22, 'In3.Cu': 15, 'In4.Cu': 1} unfilled [(['name', 'pour back J2'], ['layer', 'F.Cu']), (['name', 'pour back J3'], ['layer', 'F.Cu']), (['name', 'pour back J1'], ['layer', 'F.Cu']), (['name', 'pour back J4'], ['layer', 'F.Cu']), (['name', 'under C3106'], ['layer', 'In1.Cu']), (['name', 'under R422'], ['layer', 'In1.Cu']), (['name', 'under R423'], ['layer', 'In1.Cu']), (['name', 'under C2106'], ['layer', 'In1.Cu']), (['name', 'under C402'], ['layer', 'In1.Cu']), (['name', 'under C3202'], ['layer', 'In1.Cu']), (['name', 'under C1303'], ['layer', 'In1.Cu']), (['name', 'under D20 and R1431'], ['layer', 'In1.Cu']), (['name', 'under D30 and R1432'], ['layer', 'In1.Cu']), (['name', 'launch J1'], ['layer', 'In1.Cu']), (['name', 'under C406'], ['layer', 'In1.Cu']), (['name', 'under R411'], ['layer', 'In1.Cu']), (['name', 'under C2203'], ['layer', 'In1.Cu']), (['name', 'launch J4'], ['layer', 'In1.Cu']), (['name', 'under C3203'], ['layer', 'In1.Cu']), (['name', 'under C1209'], ['layer', 'In1.Cu']), (['name', 'under C3102'], ['layer', 'In1.Cu']), (['name', 'under C2202'], ['layer', 'In1.Cu']), (['name', 'launch J3'], ['layer', 'In1.Cu']), (['name', 'under R412'], ['layer', 'In1.Cu']), (['name', 'under C1304'], ['layer', 'In1.Cu']), (['name', 'under R1102'], ['layer', 'In1.Cu']), (['name', 'under C3204'], ['layer', 'In1.Cu']), (['name', 'under C2201'], ['layer', 'In1.Cu']), (['name', 'under C3201'], ['layer', 'In1.Cu']), (['name', 'under R413'], ['layer', 'In1.Cu']), (['name', 'under R421'], ['layer', 'In1.Cu']), (['name', 'under R202'], ['layer', 'In1.Cu']), (['name', 'under C2102'], ['layer', 'In1.Cu']), (['name', 'launch J2'], ['layer', 'In1.Cu']), (['name', 'under C2204'], ['layer', 'In1.Cu']), (['name', 'under C1201'], ['layer', 'In1.Cu']), (['name', 'launch J3'], ['layer', 'In2.Cu']), (['name', 'launch J4'], ['layer', 'In2.Cu']), (['name', 'launch J2'], ['layer', 'In2.Cu']), (['name', 'launch J1'], ['layer', 'In2.Cu']), (['name', 'launch J3'], ['layer', 'In3.Cu']), (['name', 'launch J2'], ['layer', 'In3.Cu']), (['name', 'launch J1'], ['layer', 'In3.Cu']), (['name', 'launch J4'], ['layer', 'In3.Cu']), (['name', 'launch J1'], ['layer', 'In4.Cu']), (['name', 'launch J3'], ['layer', 'In4.Cu']), (['name', 'launch J2'], ['layer', 'In4.Cu']), (['name', 'launch J4'], ['layer', 'In4.Cu'])]
+arcs 0 min track {'F.Cu': 0.15, 'In2.Cu': 0.15, 'B.Cu': 0.15, 'In3.Cu': 0.15}
+F_Cu 3090 extents [0.3, 0.3, 100.0, 58.0] Counter({'flash': 2153, 'draw': 913, 'region': 24})
+   board copper absent from gerber px 0 gerber not on board px 1160
+   <0.19 of edge objs: Counter({('flash', None): 4}) min edge dist other 0.0
+In1_Cu 888 extents [0.3, 0.3, 99.7, 57.7] Counter({'flash': 887, 'region': 1})
+   board copper absent from gerber px 0 gerber not on board px 0
+   <0.19 of edge objs: Counter() min edge dist other 0.3
+In2_Cu 1282 extents [0.3, 0.3, 99.7, 57.7] Counter({'flash': 975, 'draw': 285, 'region': 22})
+   board copper absent from gerber px 0 gerber not on board px 0
+   <0.19 of edge objs: Counter() min edge dist other 0.3
+In3_Cu 669 extents [0.3, 0.3, 99.7, 57.7] Counter({'flash': 593, 'draw': 61, 'region': 15})
+   board copper absent from gerber px 0 gerber not on board px 0
+   <0.19 of edge objs: Counter() min edge dist other 0.3
+In4_Cu 888 extents [0.3, 0.3, 99.7, 57.7] Counter({'flash': 887, 'region': 1})
+   board copper absent from gerber px 0 gerber not on board px 0
+   <0.19 of edge objs: Counter() min edge dist other 0.3
+B_Cu 1161 extents [0.3, 0.3, 99.7, 57.7] Counter({'flash': 1095, 'draw': 63, 'region': 3})
+   board copper absent from gerber px 0 gerber not on board px 0
+   <0.19 of edge objs: Counter() min edge dist other 0.3
+F_Mask 1140 extents [0.4, 1.6, 100.0, 58.0] Counter({'flash': 1140})
+B_Mask 82 extents [1.9, 1.9, 99.7, 57.7] Counter({'flash': 82})
+F_Paste 1032 extents [7.33, 2.3, 100.0, 58.0] Counter({'flash': 1032})
+B_Paste 8 extents [7.33, 24.98, 99.7, 57.7] Counter({'flash': 8})
+F_Silkscreen 4858 extents [0.4, 0.238, 100.0, 58.0] Counter({'draw': 3701, 'flash': 1140, 'region': 17})
+B_Silkscreen 4793 extents [1.9, 0.246, 99.7, 57.7] Counter({'draw': 4711, 'flash': 82})

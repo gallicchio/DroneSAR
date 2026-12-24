@@ -1,0 +1,9 @@
+DroneSAR-C_bom.csv lines 82 actual 4736 369e3f22aad4e67b CRLF 4818 31dbd4670896115e expected 4818 31dbd4670896115e CRLF_MATCH True
+DroneSAR-C_cpl_jlcpcb_upload.csv lines 320 actual 9777 47db16b581617a0a CRLF 10097 651bc5190543a11f expected 10097 651bc5190543a11f CRLF_MATCH True
+DroneSAR-C_cpl_kicad_native.csv lines 320 actual 9766 1dd54015503b1ad7 CRLF 10086 c34c69a1f38cd1ed expected 10086 c34c69a1f38cd1ed CRLF_MATCH True
+FABRICATION_NOTES.txt lines 64 actual 4914 01be2563e8ffc2f1 CRLF 4978 6a63dcf6004700c0 expected 4910 9443273eb3b64ec1 CRLF_MATCH False
+FOOTPRINT_CHECK.txt lines 113 actual 9609 37a899571c0040df CRLF 9722 99194b7efef03836 expected 9609 37a899571c0040df CRLF_MATCH False
+PLACEMENT_CHECKS.txt lines 99 actual 6497 5bf69443034e95d7 CRLF 6596 bfb7b1371b0516e1 expected 6486 cbb2cb04c5223bcd CRLF_MATCH False
+cost_estimate.csv lines 82 actual 6597 b7700136e60ebde0 CRLF 6679 a3b173ca1c55f175 expected 6679 a3b173ca1c55f175 CRLF_MATCH True
+hand_solder.csv lines 2 actual 152 e55df44903526059 CRLF 154 3dbb519fe8054f88 expected 154 3dbb519fe8054f88 CRLF_MATCH True
+made_from.txt lines 1 actual 65 15d5e796b9bd3c2e CRLF 66 95e595239bc4919e expected 65 15d5e796b9bd3c2e CRLF_MATCH False

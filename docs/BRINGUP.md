@@ -30,7 +30,15 @@ The spectrum analyzer wants its own 30 dB attenuator, good for 1 W, on the trans
 
 ## The steps
 
-**0. Before power.** Look at every shield, jack and chip under a microscope; leave the shield covers off. Ohms from each test point to GND, one lead each way: none near zero.
+**0. Before power.** The board comes without its four edge jacks, its header and its shield frames: those are yours to solder
+(`hand_solder.csv` in the release). Jacks first: push each on to the edge until its centre pin lies flat on its land (the lands have
+no paste, so the 1.6 mm edge enters the 1.73 mm slot; if it will not, the edge is over 1.70 mm and wants a few strokes of a file on
+the mask, not force). Solder the centre pin, then both legs on the top, then turn the board over and solder both legs on the back.
+Then the header, on the back. The frames wait until step 8.
+
+Look at every jack and chip under a microscope. JLCPCB's drawing of each chip was laid on its pads by the release script, but a
+diode has two pads and the script cannot tell them apart: **D1 and D2** (the supplies' suppressors, their cathode bars toward the
+supply), then U45, whose rotation was wrong in the first release and was mended. Leave the shield covers off. Ohms from each test point to GND, one lead each way: none near zero.
 
 **1. Supplies, header lines open.** Bring V6 up slowly with V12 off, then V12.
 

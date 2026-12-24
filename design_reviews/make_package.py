@@ -39,8 +39,8 @@ def clean(text):
 def put(src, dst):
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     if os.path.splitext(src)[1] in TEXT:
-        with open(src, errors="replace") as f, open(dst, "w") as g:
-            g.write(clean(f.read()))
+        with open(src, errors="replace", newline="") as f, open(dst, "w", newline="") as g:      # line ends as they are: the upload
+            g.write(clean(f.read()))                                                            # files end theirs with CR LF
     else:
         shutil.copy(src, dst)
 
@@ -61,7 +61,10 @@ def main():
         sys.exit("head/mfg/release was not made from this board file: run head/mfg/make_release.py first")
     put(os.path.join(ROOT, "design_reviews", brief), os.path.join(out, "DESIGN_REVIEW_PROMPT.md"))
     n = 0
-    listing = ["Every file of the release. This copy has the text ones; the archive and the drawings are binary and are left out of it.", ""]
+    listing = ["Every file of the release. This copy has the text ones; the archive and the drawings are binary and are left out of it.",
+               "Sizes and hashes are of the files AS THEY ARE IN THIS COPY, where the owner's and other boards' names were replaced in",
+               "text files: they differ from the owner's originals for that reason alone. made_from.txt holds the hash of the owner's",
+               "board file, not of board/DroneSAR-C.kicad_pcb here, which had the same replacement.", ""]
     for name in sorted(os.listdir(rel)):
         p = os.path.join(rel, name)
         if os.path.isdir(p):
@@ -69,12 +72,13 @@ def main():
                 put(os.path.join(p, g), os.path.join(out, "order", name, g)); n += 1
             continue
         text = name.endswith((".txt", ".csv"))
+        if text:
+            put(p, os.path.join(out, "order", name)); n += 1
+            p = os.path.join(out, "order", name)
         listing.append("%-44s %9d bytes  sha256 %s%s" % (name, os.path.getsize(p), hashlib.sha256(open(p, "rb").read()).hexdigest()[:16],
                                                          "" if text else "   (not in this copy)"))
         if name.endswith(".zip"):
             listing += ["    %-40s %9d bytes" % (i.filename, i.file_size) for i in zipfile.ZipFile(p).infolist()]
-        if text:
-            put(p, os.path.join(out, "order", name)); n += 1
     with open(os.path.join(out, "order", "RELEASE_FILES.txt"), "w") as g:
         g.write("\n".join(listing) + "\n")
     for src, dst in (("head/hardware/DroneSAR-C.kicad_pcb", "board/DroneSAR-C.kicad_pcb"), ("head/hardware/DroneSAR-C.kicad_dru", "board/DroneSAR-C.kicad_dru"),

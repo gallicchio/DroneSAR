@@ -1,0 +1,16 @@
+file,function,format,units,xmin,xmax,ymin,ymax,regions,flashes,draws
+DroneSAR-C-B_Cu.gbr,"%TF.FileFunction,Copper,L6,Bot*%",%FSLAX46Y46*%,%MOMM*%,0.3005,99.6995,0.3005,57.6995,3,1095,11867
+DroneSAR-C-B_Mask.gbr,"%TF.FileFunction,Soldermask,Bot*%",%FSLAX46Y46*%,%MOMM*%,3.5,97.725,3.26,55.725,0,82,0
+DroneSAR-C-B_Paste.gbr,"%TF.FileFunction,Paste,Bot*%",%FSLAX46Y46*%,%MOMM*%,8.08,97.725,25.73,55.725,0,8,0
+DroneSAR-C-B_Silkscreen.gbr,"%TF.FileFunction,Legend,Bot*%",%FSLAX46Y46*%,%MOMM*%,3.5,97.725,0.321039,56.419072,0,82,4711
+DroneSAR-C-Edge_Cuts.gbr,"%TF.FileFunction,Profile,NP*%",%FSLAX46Y46*%,%MOMM*%,0.0,100.0,0.0,58.0,0,0,8
+DroneSAR-C-F_Cu.gbr,"%TF.FileFunction,Copper,L1,Top*%",%FSLAX46Y46*%,%MOMM*%,0.3005,99.6995,0.3005,57.6995,24,2153,22837
+DroneSAR-C-F_Mask.gbr,"%TF.FileFunction,Soldermask,Top*%",%FSLAX46Y46*%,%MOMM*%,0.9,99.05,2.1,56.45,0,1140,0
+DroneSAR-C-F_Paste.gbr,"%TF.FileFunction,Paste,Top*%",%FSLAX46Y46*%,%MOMM*%,8.08,99.05,3.2,55.875,0,1032,0
+DroneSAR-C-F_Silkscreen.gbr,"%TF.FileFunction,Legend,Top*%",%FSLAX46Y46*%,%MOMM*%,0.9,99.571429,0.312705,57.319592,17,1140,2912
+DroneSAR-C-In1_Cu.gbr,"%TF.FileFunction,Copper,L2,Inr*%",%FSLAX46Y46*%,%MOMM*%,0.3005,99.6995,0.3005,57.6995,1,887,9795
+DroneSAR-C-In2_Cu.gbr,"%TF.FileFunction,Copper,L3,Inr*%",%FSLAX46Y46*%,%MOMM*%,0.3005,99.6995,0.3005,57.6995,22,975,10638
+DroneSAR-C-In3_Cu.gbr,"%TF.FileFunction,Copper,L4,Inr*%",%FSLAX46Y46*%,%MOMM*%,0.3005,99.6995,0.3005,57.6995,15,593,28125
+DroneSAR-C-In4_Cu.gbr,"%TF.FileFunction,Copper,L5,Inr*%",%FSLAX46Y46*%,%MOMM*%,0.3005,99.6995,0.3005,57.6995,1,887,9550
+DroneSAR-C-NPTH-drl_map.gbr,"%TF.FileFunction,Drillmap*%",%FSLAX45Y45*%,%MOMM*%,-2.05,100.0,-8.12674,58.0,0,0,451
+DroneSAR-C-PTH-drl_map.gbr,"%TF.FileFunction,Drillmap*%",%FSLAX45Y45*%,%MOMM*%,-1.05,100.0,-18.68674,58.0,0,0,3897

@@ -26,7 +26,7 @@ You are deliberately given nothing of the design's history and none of its reaso
 | `order/gerbers/` | The Gerber and drill files exactly as they are in the archive that is uploaded |
 | `order/FABRICATION_NOTES.txt` | What is to be chosen on the order form, the remarks to paste, the estimate |
 | `order/PLACEMENT_CHECKS.txt`, `order/FOOTPRINT_CHECK.txt`, `order/hand_solder.csv`, `order/cost_estimate.csv` | The release script's own lists |
-| `order/RELEASE_FILES.txt` | Every file of the release with size and hash; the archive and the PDF drawings are not in your copy |
+| `order/RELEASE_FILES.txt` | Every file of the release with size and hash, as it is in your copy; the archive and the PDF drawings are not in your copy |
 | `board/DroneSAR-C.kicad_pcb` | The board the Gerbers were plotted from (KiCad 10, text). `board/netlist.net`: its circuit. `board/DroneSAR-C.kicad_dru`, `board/drc.json`: the rules and the rule check's result. `board/stack.py`: the stack-up as the generator has it |
 | `jlc/jlc_footprint_cache.json` | JLCPCB's own drawing of each part, by its code, as fetched from their library: pads with numbers and positions. `jlc/jlc_rotation.py`: the rules by which the upload's rotations were made |
 | `pictures/` | Each layer as a small picture. Plot closer ones yourself if you can |
@@ -36,9 +36,17 @@ You are deliberately given nothing of the design's history and none of its reaso
 ## 3. The board, in a few lines
 
 100 x 58 mm, six layers, 1.6 mm, stack-up JLC06161H-7628, ENIG, vias 0.45 mm with 0.25 mm holes, some of them in pads. 333
-parts. JLCPCB fits 319 of them on the top (Standard PCBA), among them four SMA jacks that clamp the board's edge. A 2 x 20 pin
-header on the **back** and three shield frames on the top are soldered by hand afterwards. Two of five boards are assembled.
-Some parts are bought elsewhere and sent to JLCPCB (consigned).
+parts. JLCPCB fits 315 of them on the top (Standard PCBA). Four SMA jacks that clamp the board's edge, a 2 x 20 pin header on
+the **back** and three shield frames on the top are soldered by hand afterwards. Two of five boards are assembled. Some parts
+are bought elsewhere and sent to JLCPCB (consigned).
+
+Ways these files have been misread before, so that you do not spend your time on them:
+- The silkscreen Gerbers hold every mask opening as a flash **in clear polarity** (after `%LPC*%`): that takes ink away over the
+  pads, it does not print there. Read each object's polarity before you call it ink.
+- In the pictures the pads are drawn behind the silkscreen for reference. They are not on that layer.
+- KiCad writes a text's size as `(size height width)`. Narrow letters are not low letters.
+- Sizes and hashes in `order/RELEASE_FILES.txt` are of the files as they are in your copy; `order/made_from.txt` is the hash
+  of the owner's board file before names were replaced in the copy you have.
 
 ## 4. The claim to break
 

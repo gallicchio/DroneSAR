@@ -117,12 +117,15 @@ The supply and the clock of the calibration's chopper go round outside them. The
 ## What checks it
 
 `python3 head/build.py` runs all of these; `python3 tools/prove_checks.py` plants a fault for each in a copy and sees that it is found.
+`python3 tools/prove_circuit.py` does the same to the circuit's own check, in memory: a suppressor reversed, a regulator's enable on
+ground, a divider's value changed, the clock's pair or the chopper's lines exchanged. The first time it ran, eight of ten passed unseen.
 
 | check | asks |
 |---|---|
 | `pcb_check.py` | KiCad's rules, anything not joined, the board against the schematic |
 | `ground_check.py` | loose ground; a via at every part that shunts RF; ground beside and under each line; the launches; each line against its plan |
 | `etch_check.py` | does a net fall apart when 0.04 mm is etched off every edge? do two nets touch? |
+| `mask_check.py` | is a strip of mask kept between neighbouring pads of different nets (0.10 mm at JLCPCB)? is there paste where no part is placed? |
 | `supply_drop.py` | is every load reached, and what is lost on the way? |
 | `as_laid.py` | the levels along the RF paths, with the real lengths |
 

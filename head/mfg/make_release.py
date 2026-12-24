@@ -533,8 +533,8 @@ def money(smt, boards, assembled, refresh):
     smd = sum(pads.get(r["ref"], (2, 0))[0] for r in smt)
     tht = sum(pads.get(r["ref"], (2, 0))[1] for r in smt)
     F = FEES
-    rows += [("assembly: setup and stencil, one side", F["setup"] + F["stencil"]), ("parts for %d boards" % assembled, parts * F["markup"]),
-             ("feeders, %d Extended codes" % ext, ext * F["feeder"]),
+    rows += [("assembly: setup and stencil, one side", F["setup"] + F["stencil"]), ("parts for %d boards (the table's sum x %.4f)" % (assembled, F["markup"]), parts * F["markup"]),
+             ("feeders, %d Extended codes at %.4f" % (ext, F["feeder"]), ext * F["feeder"]),
              ("placing %d pads a board" % smd, (smd * F["smt_pad"] + F["smt_board"]) * assembled),
              ("hand work, X-ray, fixture, rails", F["hand_labour"] + tht * F["tht_joint"] * assembled + F["fixture"] + F["xray"] * assembled
               + F["small"] + F["depanel"])]
@@ -590,7 +590,8 @@ def notes(smt, by, fits, unchecked, moved, boards, assembled, refresh, drc, nf, 
          "  Look at every part in PLACEMENT_CHECKS.txt in the placement preview before paying.", ""]
     N += ["COST, US$, estimated for %d boards of which %d assembled" % (boards, assembled)]
     N += ["  %-46s %9.2f" % r for r in rows]
-    N += ["  a working board: %.0f" % (rows[-1][1] / assembled), "  Fees: a real cart for the same stack-up, 2026-10-09, scaled to this board's area. Not in it: the drilling charge.", ""]
+    N += ["  a working board: %.0f" % (rows[-1][1] / assembled), "  Fees: a real cart for the same stack-up, 2026-10-09, scaled to this board's area. Not in it: the drilling charge.",
+          "  The table is cost_estimate.csv; its sum is multiplied by what that cart added to its own parts.", ""]
     N += ["THIN STOCK (less than three times what this order buys):"] + (["  " + t for t in thin] or ["  none"]) + [""]
     N += ["WATCH (Jason, 2026-12-24: the amplifier stays as it is unless a better one is in stock right before the build):"] + watch(refresh) + [""]
     N += ["Checks passed: DRC clean (%s); %d filled zone polygons; every part has a code whose description matches its value and" % (drc, nf),

@@ -1,0 +1,54 @@
+EXPOSED PADS / PASTE WINDOWS / VIAS
+{'ref': 'U1', 'ep': '25', 'source_features': 1, 'paste_windows': 4, 'vias': 9, 'via_drills': '0.25', 'window_centres': '56.5250,39.2750;56.5250,37.9250;57.8750,39.2750;57.8750,37.9250'}
+{'ref': 'U2', 'ep': '25', 'source_features': 1, 'paste_windows': 4, 'vias': 9, 'via_drills': '0.25', 'window_centres': '46.2500,46.7500;44.9500,46.7500;46.2500,45.4500;44.9500,45.4500'}
+{'ref': 'U4', 'ep': '9', 'source_features': 4, 'paste_windows': 2, 'vias': 3, 'via_drills': '0.25', 'window_centres': '46.0000,35.6000;45.2000,35.6000'}
+{'ref': 'U11', 'ep': '25', 'source_features': 10, 'paste_windows': 9, 'vias': 9, 'via_drills': '0.25', 'window_centres': '32.6000,26.8500;32.6000,27.7500;32.6000,28.6500;31.7000,26.8500;31.7000,27.7500;31.7000,28.6500;30.8000,26.8500;30.8000,27.7500;30.8000,28.6500'}
+{'ref': 'U12', 'ep': '21', 'source_features': 26, 'paste_windows': 4, 'vias': 25, 'via_drills': '0.25', 'window_centres': '24.6000,32.8000;24.6000,34.0000;23.4000,32.8000;23.4000,34.0000'}
+{'ref': 'U13', 'ep': '25', 'source_features': 10, 'paste_windows': 9, 'vias': 9, 'via_drills': '0.25', 'window_centres': '19.3000,42.5000;19.3000,43.4000;19.3000,44.3000;18.4000,42.5000;18.4000,43.4000;18.4000,44.3000;17.5000,42.5000;17.5000,43.4000;17.5000,44.3000'}
+{'ref': 'U21', 'ep': '9', 'source_features': 4, 'paste_windows': 2, 'vias': 3, 'via_drills': '0.25', 'window_centres': '85.9000,46.3500;85.9000,47.1500'}
+{'ref': 'U22', 'ep': '25', 'source_features': 1, 'paste_windows': 4, 'vias': 9, 'via_drills': '0.25', 'window_centres': '76.1250,46.7500;75.0750,46.7500;76.1250,45.7000;75.0750,45.7000'}
+{'ref': 'U23', 'ep': '17', 'source_features': 1, 'paste_windows': 4, 'vias': 4, 'via_drills': '0.25', 'window_centres': '85.1800,52.6200;85.1800,51.7800;86.0200,52.6200;86.0200,51.7800'}
+{'ref': 'U24', 'ep': '17', 'source_features': 1, 'paste_windows': 4, 'vias': 4, 'via_drills': '0.25', 'window_centres': '85.1800,40.8200;85.1800,39.9800;86.0200,40.8200;86.0200,39.9800'}
+{'ref': 'U31', 'ep': '9', 'source_features': 4, 'paste_windows': 2, 'vias': 3, 'via_drills': '0.25', 'window_centres': '85.9000,28.3500;85.9000,29.1500'}
+{'ref': 'U32', 'ep': '25', 'source_features': 1, 'paste_windows': 4, 'vias': 9, 'via_drills': '0.25', 'window_centres': '76.1250,28.7500;75.0750,28.7500;76.1250,27.7000;75.0750,27.7000'}
+{'ref': 'U33', 'ep': '17', 'source_features': 1, 'paste_windows': 4, 'vias': 4, 'via_drills': '0.25', 'window_centres': '85.1800,34.6200;85.1800,33.7800;86.0200,34.6200;86.0200,33.7800'}
+{'ref': 'U34', 'ep': '17', 'source_features': 1, 'paste_windows': 4, 'vias': 4, 'via_drills': '0.25', 'window_centres': '85.1800,22.8200;85.1800,21.9800;86.0200,22.8200;86.0200,21.9800'}
+{'ref': 'U41', 'ep': '21', 'source_features': 1, 'paste_windows': 4, 'vias': 9, 'via_drills': '0.25', 'window_centres': '13.7100,17.7900;13.7100,16.2100;15.2900,17.7900;15.2900,16.2100'}
+{'ref': 'U42', 'ep': '21', 'source_features': 1, 'paste_windows': 4, 'vias': 9, 'via_drills': '0.25', 'window_centres': '31.2100,17.7900;31.2100,16.2100;32.7900,17.7900;32.7900,16.2100'}
+{'ref': 'U43', 'ep': '9', 'source_features': 1, 'paste_windows': 4, 'vias': 4, 'via_drills': '0.25', 'window_centres': '21.1100,10.6700;21.1100,9.7300;21.8900,10.6700;21.8900,9.7300'}
+
+PASTE AT NON-VIA HOLES
+[]
+
+HOLE TO HOLE
+0.25799999999999557 {'file': 'DroneSAR-C-PTH.drl', 'tool': '2', 'diameter': 0.25, 'x': 22.984, 'y': 34.416} {'file': 'DroneSAR-C-PTH.drl', 'tool': '2', 'diameter': 0.25, 'x': 22.984, 'y': 33.908}
+0.25799999999999557 {'file': 'DroneSAR-C-PTH.drl', 'tool': '2', 'diameter': 0.25, 'x': 22.984, 'y': 33.4} {'file': 'DroneSAR-C-PTH.drl', 'tool': '2', 'diameter': 0.25, 'x': 22.984, 'y': 32.892}
+0.25799999999999557 {'file': 'DroneSAR-C-PTH.drl', 'tool': '2', 'diameter': 0.25, 'x': 23.492, 'y': 34.416} {'file': 'DroneSAR-C-PTH.drl', 'tool': '2', 'diameter': 0.25, 'x': 23.492, 'y': 33.908}
+0.25799999999999557 {'file': 'DroneSAR-C-PTH.drl', 'tool': '2', 'diameter': 0.25, 'x': 23.492, 'y': 33.4} {'file': 'DroneSAR-C-PTH.drl', 'tool': '2', 'diameter': 0.25, 'x': 23.492, 'y': 32.892}
+0.25799999999999557 {'file': 'DroneSAR-C-PTH.drl', 'tool': '2', 'diameter': 0.25, 'x': 24.0, 'y': 34.416} {'file': 'DroneSAR-C-PTH.drl', 'tool': '2', 'diameter': 0.25, 'x': 24.0, 'y': 33.908}
+0.25799999999999557 {'file': 'DroneSAR-C-PTH.drl', 'tool': '2', 'diameter': 0.25, 'x': 24.0, 'y': 33.4} {'file': 'DroneSAR-C-PTH.drl', 'tool': '2', 'diameter': 0.25, 'x': 24.0, 'y': 32.892}
+0.25799999999999557 {'file': 'DroneSAR-C-PTH.drl', 'tool': '2', 'diameter': 0.25, 'x': 24.508, 'y': 34.416} {'file': 'DroneSAR-C-PTH.drl', 'tool': '2', 'diameter': 0.25, 'x': 24.508, 'y': 33.908}
+0.25799999999999557 {'file': 'DroneSAR-C-PTH.drl', 'tool': '2', 'diameter': 0.25, 'x': 24.508, 'y': 33.4} {'file': 'DroneSAR-C-PTH.drl', 'tool': '2', 'diameter': 0.25, 'x': 24.508, 'y': 32.892}
+0.25799999999999557 {'file': 'DroneSAR-C-PTH.drl', 'tool': '2', 'diameter': 0.25, 'x': 25.016, 'y': 34.416} {'file': 'DroneSAR-C-PTH.drl', 'tool': '2', 'diameter': 0.25, 'x': 25.016, 'y': 33.908}
+0.25799999999999557 {'file': 'DroneSAR-C-PTH.drl', 'tool': '2', 'diameter': 0.25, 'x': 25.016, 'y': 33.4} {'file': 'DroneSAR-C-PTH.drl', 'tool': '2', 'diameter': 0.25, 'x': 25.016, 'y': 32.892}
+
+COPPER TO EDGE (source vertices/endpoints, rounded corners excluded from corner candidates)
+F.Cu [(0.5080360000000042, 'zone', 249.491964, 120.880495), (0.5677499999999895, 'zone', 150.56775, 156.91417), (0.567750999999987, 'zone', 248.91417, 157.432249), (0.567750999999987, 'zone', 249.432249, 101.085829), (0.567750999999987, 'zone', 249.432249, 156.91417)]
+In1.Cu [(0.5395350000000008, 'zone', 249.460465, 120.300138), (0.5395350000000008, 'zone', 249.460465, 120.699862), (0.5499999999999972, 'zone', 159.35, 100.55), (0.5499999999999972, 'zone', 162.35, 100.55), (0.5499999999999972, 'zone', 177.35, 100.55)]
+In2.Cu [(0.5395350000000008, 'zone', 249.460465, 120.300138), (0.5395350000000008, 'zone', 249.460465, 120.699862), (0.5668949999999882, 'zone', 150.566895, 156.912604), (0.566896000000014, 'zone', 151.087395, 157.433104), (0.566896000000014, 'zone', 248.912604, 157.433104)]
+In3.Cu [(0.5244999999999891, 'zone', 249.4755, 116.243982), (0.5244999999999891, 'zone', 249.4755, 116.356018), (0.5395340000000033, 'zone', 249.460466, 120.30014), (0.5395350000000008, 'zone', 249.460465, 120.300138), (0.5395350000000008, 'zone', 249.460465, 120.699862)]
+In4.Cu [(0.5395350000000008, 'zone', 249.460465, 120.300138), (0.5395350000000008, 'zone', 249.460465, 120.699862), (0.5668949999999882, 'zone', 150.566895, 156.912604), (0.566896000000014, 'zone', 151.087395, 157.433104), (0.566896000000014, 'zone', 248.912604, 157.433104)]
+B.Cu [(0.5023309999999981, 'zone', 249.497669, 116.133536), (0.5069049999999891, 'zone', 249.493095, 116.116464), (0.5069049999999891, 'zone', 249.493095, 116.483536), (0.5080360000000042, 'zone', 249.491964, 120.880495), (0.5080370000000016, 'zone', 249.491963, 120.119504)]
+
+HEADER PIN 1
+pin1 {'number': '1', 'type': 'thru_hole', 'shape': 'rect', 'lx': 0.0, 'ly': 0.0, 'x': 240.2, 'y': 154.74, 'angle': 90.0, 'size': [1.7, 1.7], 'drill': [1.0], 'net': 'I1P', 'layers': [['layers', '*.Cu', '*.Mask']]} pin2 {'number': '2', 'type': 'thru_hole', 'shape': 'circle', 'lx': 2.54, 'ly': 0.0, 'x': 240.2, 'y': 152.20000000000002, 'angle': 90.0, 'size': [1.7, 1.7], 'drill': [1.0], 'net': 'I1N', 'layers': [['layers', '*.Cu', '*.Mask']]} east distance 9.800000000000011 south distance 3.259999999999991
+
+HAND-SOLDER SOLID-ZONE PADS
+SH1 Counter({'2': 28})
+SH2 Counter({'2': 24})
+SH3 Counter({'2': 28})
+J1 Counter({'2': 4})
+J2 Counter({'2': 4})
+J3 Counter({'2': 4})
+J4 Counter({'2': 4})
+J20 Counter({'default': 12})

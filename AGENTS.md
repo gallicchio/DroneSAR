@@ -60,7 +60,10 @@ each step himself.
     EM=~/.local/micromamba/envs/em/bin/python            numpy, scipy, shapely, openEMS; for the next lines
     $EM tools/ground_check.py; $EM tools/etch_check.py; $EM sim/supply_drop.py; $EM sim/as_laid.py; $EM sim/thermal.py
     $EM sim/boundary_spurs.py        the spurs where the sweep crosses 5700, 5800, 5900 MHz, and the start frequencies that hide them (7 s)
+    $EM tools/mask_check.py -v       the strip of mask between neighbouring pads, and paste where no part is placed
     $EM tools/prove_checks.py        plants faults in copies of the board and sees that the checks find them
+    python3 tools/prove_circuit.py   plants faults in the circuit and sees that its check finds them (20 s)
+    design_reviews/start_order_review.sh FOLDER MODEL NAME EFFORT CAP    one outside reviewer on a made copy of the order's files, outside the repository
     $EM sim/field/groups.py show     small pieces of the RF copper solved in 3D (run NAME: ten minutes and more each)
     python sim/pll_sweep.py --plot   the sweeping loop (numpy, scipy, matplotlib)
     python3 sim/system_budget.py x   the same numbers for the X-band head

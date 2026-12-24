@@ -33,16 +33,20 @@ $46 is the two mixers, $30 the oscillator and $25 the four baseband amplifiers. 
 For two boards with one spare set: 6 BMI-S-205-F, 6 BMI-S-205-C, 3 BMI-S-203-F, 3 BMI-S-203-C (DigiKey listed thousands of each at $0.66 to $1.35 on 2026-12-24;
 check on the day), and two 2x20 headers, 2.54 mm. The header stands on the back: a second side of assembly costs more than soldering it.
 
-## To buy and send to JLCPCB
+## To buy
 
-For two assembled boards, with one spare of each expensive part and a few of each small one:
+For two assembled boards, with one spare of each expensive part and a few of each small one. The first three are sent to JLCPCB (consigned), and
+the order waits until they show in the account there. The jacks, the frames and the header are soldered by hand and stay at home.
 
 | part | a board | buy | why not from JLCPCB | from |
 |---|---|---|---|---|
 | HMC431LP4E | 1 | 3 | 2 in stock | DigiKey, $29.99; Newark had 37 |
 | ADL5380ACPZ | 2 | 5 | 4 in stock | not priced yet |
 | HHM1907B1 | 4 | 12 | 7 in stock | not priced yet |
-| Amphenol 132322 | 4 | 10 | 1 in stock | not priced yet; can also be soldered by hand |
+| Amphenol 132322 | 4 | 10 | soldered by hand (2026-12-24): they stand past two adjacent edges, where JLCPCB rails two opposite ones, and they had 1 | not priced yet; JLCPCB's shop asked $3.76 |
+| Laird BMI-S-205-F and its cover -C | 2 | 5 | soldered by hand after the first tests | DigiKey, about $1.90 the pair |
+| Laird BMI-S-203-F and its cover -C | 1 | 3 | the same | DigiKey, about $2.07 the pair |
+| 2 x 20 header, 2.54 mm (PZ254V-12-40P or any like it) | 1 | 3 | on the back: a second assembly side costs more than soldering it | any |
 
 Watch: LMX2491 (44 in stock), LFCN-6000+ (18).
 

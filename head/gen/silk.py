@@ -114,8 +114,9 @@ class Silk:
                     self.placed[it.GetLayer()].append(self.box(t.GetBoundingBox(), GAP) + ("%s text" % fp.GetReference(),))
                     continue
                 if any(self.hit(bb, b) and " pad " in b[4] and not b[4].startswith(fp.GetReference() + " ") for b in self.blocked[it.GetLayer()]):
-                    if it.GetClass() == "PCB_SHAPE" and (it.IsSolidFill() or it.GetShape() in (pcbnew.SHAPE_T_POLY, pcbnew.SHAPE_T_CIRCLE)):
-                        lost.add(fp.GetReference())     # its pin 1 mark, over a neighbour's pad
+                    if it.GetClass() == "PCB_SHAPE" and (it.IsSolidFill() or it.GetShape() in (pcbnew.SHAPE_T_POLY, pcbnew.SHAPE_T_CIRCLE)
+                                                         or fp.GetReference().startswith("D")):
+                        lost.add(fp.GetReference())     # its pin 1 mark or its cathode's bar, over a neighbour's pad
                     fp.Remove(it)
                     continue
                 if name.startswith(PASSIVE_FOOTPRINTS):
@@ -124,6 +125,10 @@ class Silk:
                 if not it.IsSolidFill() and pcbnew.ToMM(it.GetWidth()) < STROKE:
                     it.SetWidth(mm(STROKE))
                 self.placed[it.GetLayer()].append(self.box(it.GetBoundingBox(), GAP) + ("%s outline" % fp.GetReference(),))
+        for ref, fp in fps.items():                     # and a part that has pins to tell apart and no silkscreen left at all (an
+            if ref[0] in "UDTQY" and not ref.startswith("TP") and not any(                # order's reviewer counted six, 2026-12-24)
+                    it.GetLayer() in (pcbnew.F_SilkS, pcbnew.B_SilkS) and it.GetClass() == "PCB_SHAPE" for it in fp.GraphicalItems()):
+                lost.add(ref)
         self.pin_ones(fps, lost)
 
     def pin_ones(self, fps, lost):
@@ -133,7 +138,8 @@ class Silk:
             x, y = next(q for n, q in pads if n == "1")
             cx, cy = self.B(fps[ref].GetPosition())
             spots = sorted((math.hypot(x + dx * r - cx, y + dy * r - cy) * -0.2 + r, x + dx * r, y + dy * r)
-                           for r in (0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0) for dx, dy in ((math.cos(k * math.pi / 8), math.sin(k * math.pi / 8)) for k in range(16)))
+                           for r in (0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.15, 1.3, 1.5)
+                           for dx, dy in ((math.cos(k * math.pi / 12), math.sin(k * math.pi / 12)) for k in range(24)))
             for _, u, v in spots:
                 near = min(pads, key=lambda q: math.dist(q[1], (u, v)))
                 if near[0] == "1" and self.dot(u, v, r=0.15) is None:

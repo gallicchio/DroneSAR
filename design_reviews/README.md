@@ -12,6 +12,9 @@ The three reviews by agents of the author's own maker (the schematic, the layout
 | `<YYYY-MM-DD>_<Model-Version>/` | one reviewer's directory: `RUN.md`, `REPORT.md`, `work/`, `patches/`. Its `project/` (a clone) and `work/big/` stay out of git |
 | [`start_reviewer.sh`](start_reviewer.sh) | starts one reviewer with GitHub's Copilot CLI, held to its own directory (BenchRF's script) |
 | [`watch_spend.py`](watch_spend.py) | stops a run paid through OpenRouter at a sum (Hertz to Heart's script) |
+| [`ORDER_REVIEW_PROMPT.md`](ORDER_REVIEW_PROMPT.md) | the brief for a review of the order's files alone: five tables, from which way round each part goes to the order form |
+| [`make_package.py`](make_package.py) | makes the copy such a reviewer is given, **outside the repository**: the release, the board, JLCPCB's drawings, the interface, the pictures and the data sheets, with no history, no chat log and no names |
+| [`start_order_review.sh`](start_order_review.sh) | makes that copy and starts one reviewer in it, with a watcher on what it spends |
 
 ## Starting a reviewer
 
@@ -22,6 +25,10 @@ The three reviews by agents of the author's own maker (the schematic, the layout
   Look for a running `copilot` first, and read the balance.
 - How the launcher, the sandbox and the key are set up, and what earlier runs cost: `guide/reviews/design-reviews.md` in
   [ai-pcb-design](https://github.com/gallicchio/ai-pcb-design).
+- **A review of the order's files** is started on a made copy instead: `design_reviews/start_order_review.sh <new folder outside the repository>
+  moonshotai/kimi-k3.1-pro:floor Kimi-K3.1-Pro high 8`. The first round here ran on a clone inside the repository, as BenchRF's launcher makes
+  one: the reviewer could then read the chat log (its brief let it, after its tables), and its tool outputs carried the home directory's full
+  path. Nothing of that is in what was committed; a made copy has neither to give.
 - **When it stops:** does `REPORT.md` exist, with a verdict? Before committing its directory take out data sheet text and page images, files over 300 kB, and full paths.
 
 ## Afterwards
@@ -34,6 +41,8 @@ Weigh each finding by its evidence, not by who raised it. Fix it in `head/gen/` 
 | Date | Reviewer | What was reviewed | Verdict |
 |---|---|---|---|
 | 2026-12-24 | [Kimi K3.1 Pro](2026-12-24_Kimi-K3.1-Pro/REPORT.md), effort max, 45 min | commit `61fc7ae`: the head's circuit, layout, release and documents | **"Do not order as it is"**: three major findings and one minor, below. Stopped at its spending cap after 40 minutes and written up on a resume; it says under each question what it did not reach (the X-band question, a second impedance solve, every Gerber line, the mating header) |
+| 2026-12-24 | [Claude Opus](2026-12-24_Claude-Opus_order/REPORT.md), a subagent with the made copy and nothing else, 7 min | the order's files of commit `b30b63c` | **"Upload after these changes to the files"**: one blocker (a regulator a quarter turn off its pads), one major, four minor. All acted on |
+| 2026-12-24 | [Kimi K3.1 Pro](2026-12-24_Kimi-K3.1-Pro_order/REPORT.md), effort high, 28 min, $3.95 | the same files, its own made copy | **"Upload after these changes to the files"**: two blockers, of which one is the same regulator and one is not so; five major, of which one is not so; two minor |
 
 ### What Kimi K3.1 Pro found (2026-12-24), and what was done
 
@@ -55,3 +64,31 @@ the estimate lacks; the 1.73 mm slot for the SMA jacks wants the board house's w
 What the run cost: the key paid $14.79 from its start to its end, **for this review and another board's together**: that one began two
 minutes after ours on the same deposit, so the two cannot be told apart. The cap was $10 for one run; it was reset once to keep that
 meaning, and the write-up on resume cost $0.87.
+
+### What the two reviewers of the order's files found (2026-12-24), and what was done
+
+Each was given the release folder, the board file, JLCPCB's own drawings of the parts, the interface, the layer pictures and the data sheets, and
+none of the design's history. O is Claude Opus, K is Kimi K3.1 Pro. Each finding was checked against the files before anything was changed.
+
+| | finding | is it so? | done |
+|---|---|---|---|
+| O F1, K F-01, blocker | U45 (LP5907-3.0, the oscillator's 3.0 V) is uploaded at 180 degrees; JLCPCB's drawing of its code fits the pads at 270. Every pad would sit on a wrong one, 2.1 mm off | **Yes, and both found it alone.** JLCPCB draws C475492 lying down and C80670 (the LP5907-3.3, same footprint) upright. `jlc_rotation.py` kept one correction for the package, read on another board with other codes, and so listed U45 as "read right in a preview already": the preview check would have passed over it. `mfg/footprint_check.py` had fitted the drawing at 270 all along; nothing compared the two | The code has its own correction, and `make_release.py` now lays JLCPCB's drawing of **every** code of three pads or more on the board's pads by pad number and stops if the upload's rotation differs (`laid_down()`). It stopped at U45 and at nothing else. U45 is back on the list to look at in the preview |
+| O F2, major | "Rails on the south and west edges only", for jacks that stand 9.5 mm past the north and east edges, on a board 58 mm deep, under Standard PCBA's 70 x 70 mm | **Yes.** JLCPCB's help pages (read 2026-12-24): rails of 5 mm on two opposite sides by default, added to a board under 70 x 70 mm. Two adjacent edges is a request outside the form, on the order's most unusual parts, which also had to be bought and sent there (1 in stock) | **The four jacks are soldered by hand**, as the header and the frames are: five large lands a jack, pushed on to the edge. They left the BOM and the placement file; their lands carry no paste (BenchRF's footprint of the same day, for the reason its review gave: a dome of solder keeps a 1.6 mm edge out of a 1.73 mm slot); the remark and the letter to JLCPCB are gone; the release stops if a placed part's pad comes within 0.2 mm of the outline |
+| O F3; K, order form | 52 holes of 0.25 mm and 2 of 0.30 mm stand in pads under paste and are labelled component holes in the drill file; "filled and capped vias" does not name them | **Yes as to the label.** Whether JLCPCB's engineers fill by label is not known | The notes carry a remark computed from the board: "fill and cap EVERY plated hole of 0.25 and 0.30 mm, 1017 holes; 54 stand in pads under paste", and say to look for them in the production file |
+| O F4, K F-03 | R4102, not fitted, has paste on both lands | **Yes, and worse than a bump**: R4102 chooses the amplifier's regulator's 1.6 V step, so a bridge of reflowed paste across it would make 6.6 V of 5.0 V | No paste on any part the assembler does not place: `gen/board.py` takes it off, `tools/mask_check.py` fails on it, `tools/prove_checks.py` plants it and sees it found |
+| O F5, K F-04 | The three shield frames are in no list: `hand_solder.csv` holds only the header | **Yes.** The list was made from KiCad's position file, which leaves hand-soldered parts out | The list is made from the circuit: J1 to J4, J20, SH1 to SH3 |
+| O F6, K F-05 | The frames' 80 lands join the ground pour without spokes, with 138 vias in them; an iron will not heat them | **Yes, and meant**: they are the shields' ground. `docs/LAYOUT.md` says how they are soldered | The release's notes say it too: hot air or a preheated board |
+| K F-02, blocker | "Both legend Gerbers contain every solder-mask pad opening": ink on every pad | **No.** The 1140 pad shapes in the top legend file all follow `%LPC*%`: clear polarity, which takes ink away where the mask is open (KiCad's `--subtract-soldermask`). ECP5-2ADC-2DAC rev A was plotted the same way and built by JLCPCB. Its reader counted flashes without their polarity, and the picture it cites draws the pads behind the legend for reference | The brief now says both things |
+| K F-06, major | No pin 1 mark at T20, T30, U14, U21, U31, and no cathode bar at D2 | **Yes, and at U13, D20 and D30 too.** The footprints' own marks lay over a neighbour's pad and were dropped; the dot that replaces one was tried only where a filled mark was lost, and only to 1 mm | `gen/silk.py` now tries a dot for every chip, diode and balun left with no mark, out to 1.5 mm, and takes a place only where pin 1 is the nearest pad. All nine have one |
+| K F-08, major | 91 legend texts are 0.60 to 0.75 mm high, under JLCPCB's 0.8 mm | **No.** KiCad writes `(size height width)`: those 91 are 0.8 mm high and 0.60 to 0.75 mm wide, with 0.15 mm strokes. No visible text is under 0.8 mm high | The brief now says how the size is written |
+| O F7, K F-07 | The hashes in the copy's file list and `made_from.txt` do not match the copy's files | **The copy's doing, not the release's**: names are replaced in its text files, and line ends were converted | `make_package.py` keeps line ends and lists the sizes and hashes of the copies it holds, with a sentence on why they differ from the originals |
+| K F-09, minor | The notes' parts line is $3.07 over the cost table's sum, the feeders' $0.04 | **Yes.** The line multiplies by 1.0066, what a real cart added on an earlier board, and did not say so | The two lines are labelled with their factors |
+| O F7, notes | Stock of two days in one file (132322: "1 in stock", "0 free"); no spare of the HMC431 (2 for 2) or the ADL5380 (4 for 4); silkscreen strokes of 0.10 and 0.12 mm; paste on the back under the jacks; TP4 has its net's name and no number | **Yes, each.** The thin strokes were the outlines of filled pin 1 marks | The consigned list says its figures are dated and points to today's; the strokes are 0.15 mm; the paste went with the jacks'. No spare: they are bought and sent to JLCPCB, so buy one more of each. TP4 is left |
+
+Not reached by either, and why it does not hold the order: JLCPCB has no drawing of the jack (now soldered by hand; its land is Amphenol's own drawing) nor of the
+eight 536 ohm resistors (0402, no polarity); neither could read JLCPCB's rules of the day or see its placement preview. Kimi lists what to ask before paying: whether
+Standard PCBA has a limit on holes a board (1091 here), and that the free filling covers every 0.25 mm hole. Both are in the pre-order list in
+[`../docs/reviews/`](../docs/reviews/).
+
+What the second round cost: **$3.95** for Kimi (28 minutes, 21.9 million tokens in, nearly all cached), under its cap of $8; the Opus reviewer ran as a subagent of the
+author's session. The key had $20.20 left of $100 afterwards.

@@ -1,0 +1,41 @@
+{'file': 'DroneSAR-C-B_Cu.gbr', 'function': '%TF.FileFunction,Copper,L6,Bot*%', 'format': '%FSLAX46Y46*%', 'units': '%MOMM*%', 'xmin': 0.3005, 'xmax': 99.6995, 'ymin': 0.3005, 'ymax': 57.6995, 'regions': 3, 'flashes': 1095, 'draws': 11867}
+{'file': 'DroneSAR-C-B_Mask.gbr', 'function': '%TF.FileFunction,Soldermask,Bot*%', 'format': '%FSLAX46Y46*%', 'units': '%MOMM*%', 'xmin': 3.5, 'xmax': 97.725, 'ymin': 3.26, 'ymax': 55.725, 'regions': 0, 'flashes': 82, 'draws': 0}
+{'file': 'DroneSAR-C-B_Paste.gbr', 'function': '%TF.FileFunction,Paste,Bot*%', 'format': '%FSLAX46Y46*%', 'units': '%MOMM*%', 'xmin': 8.08, 'xmax': 97.725, 'ymin': 25.73, 'ymax': 55.725, 'regions': 0, 'flashes': 8, 'draws': 0}
+{'file': 'DroneSAR-C-B_Silkscreen.gbr', 'function': '%TF.FileFunction,Legend,Bot*%', 'format': '%FSLAX46Y46*%', 'units': '%MOMM*%', 'xmin': 3.5, 'xmax': 97.725, 'ymin': 0.321039, 'ymax': 56.419072, 'regions': 0, 'flashes': 82, 'draws': 4711}
+{'file': 'DroneSAR-C-Edge_Cuts.gbr', 'function': '%TF.FileFunction,Profile,NP*%', 'format': '%FSLAX46Y46*%', 'units': '%MOMM*%', 'xmin': 0.0, 'xmax': 100.0, 'ymin': 0.0, 'ymax': 58.0, 'regions': 0, 'flashes': 0, 'draws': 8}
+{'file': 'DroneSAR-C-F_Cu.gbr', 'function': '%TF.FileFunction,Copper,L1,Top*%', 'format': '%FSLAX46Y46*%', 'units': '%MOMM*%', 'xmin': 0.3005, 'xmax': 99.6995, 'ymin': 0.3005, 'ymax': 57.6995, 'regions': 24, 'flashes': 2153, 'draws': 22837}
+{'file': 'DroneSAR-C-F_Mask.gbr', 'function': '%TF.FileFunction,Soldermask,Top*%', 'format': '%FSLAX46Y46*%', 'units': '%MOMM*%', 'xmin': 0.9, 'xmax': 99.05, 'ymin': 2.1, 'ymax': 56.45, 'regions': 0, 'flashes': 1140, 'draws': 0}
+{'file': 'DroneSAR-C-F_Paste.gbr', 'function': '%TF.FileFunction,Paste,Top*%', 'format': '%FSLAX46Y46*%', 'units': '%MOMM*%', 'xmin': 8.08, 'xmax': 99.05, 'ymin': 3.2, 'ymax': 55.875, 'regions': 0, 'flashes': 1032, 'draws': 0}
+{'file': 'DroneSAR-C-F_Silkscreen.gbr', 'function': '%TF.FileFunction,Legend,Top*%', 'format': '%FSLAX46Y46*%', 'units': '%MOMM*%', 'xmin': 0.9, 'xmax': 99.571429, 'ymin': 0.312705, 'ymax': 57.319592, 'regions': 17, 'flashes': 1140, 'draws': 2912}
+{'file': 'DroneSAR-C-In1_Cu.gbr', 'function': '%TF.FileFunction,Copper,L2,Inr*%', 'format': '%FSLAX46Y46*%', 'units': '%MOMM*%', 'xmin': 0.3005, 'xmax': 99.6995, 'ymin': 0.3005, 'ymax': 57.6995, 'regions': 1, 'flashes': 887, 'draws': 9795}
+{'file': 'DroneSAR-C-In2_Cu.gbr', 'function': '%TF.FileFunction,Copper,L3,Inr*%', 'format': '%FSLAX46Y46*%', 'units': '%MOMM*%', 'xmin': 0.3005, 'xmax': 99.6995, 'ymin': 0.3005, 'ymax': 57.6995, 'regions': 22, 'flashes': 975, 'draws': 10638}
+{'file': 'DroneSAR-C-In3_Cu.gbr', 'function': '%TF.FileFunction,Copper,L4,Inr*%', 'format': '%FSLAX46Y46*%', 'units': '%MOMM*%', 'xmin': 0.3005, 'xmax': 99.6995, 'ymin': 0.3005, 'ymax': 57.6995, 'regions': 15, 'flashes': 593, 'draws': 28125}
+{'file': 'DroneSAR-C-In4_Cu.gbr', 'function': '%TF.FileFunction,Copper,L5,Inr*%', 'format': '%FSLAX46Y46*%', 'units': '%MOMM*%', 'xmin': 0.3005, 'xmax': 99.6995, 'ymin': 0.3005, 'ymax': 57.6995, 'regions': 1, 'flashes': 887, 'draws': 9550}
+{'file': 'DroneSAR-C-NPTH-drl_map.gbr', 'function': '%TF.FileFunction,Drillmap*%', 'format': '%FSLAX45Y45*%', 'units': '%MOMM*%', 'xmin': -2.05, 'xmax': 100.0, 'ymin': -8.12674, 'ymax': 58.0, 'regions': 0, 'flashes': 0, 'draws': 451}
+{'file': 'DroneSAR-C-PTH-drl_map.gbr', 'function': '%TF.FileFunction,Drillmap*%', 'format': '%FSLAX45Y45*%', 'units': '%MOMM*%', 'xmin': -1.05, 'xmax': 100.0, 'ymin': -18.68674, 'ymax': 58.0, 'regions': 0, 'flashes': 0, 'draws': 3897}
+
+DRILLS
+DroneSAR-C-PTH.drl tools {'1': 0.25, '2': 0.25, '3': 0.3, '4': 0.84, '5': 1.0} counts Counter({'1': 963, '2': 52, '5': 46, '4': 24, '3': 2}) slots []
+DroneSAR-C-NPTH.drl tools {'1': 3.2} counts Counter({'1': 4}) slots []
+expected holes 1091 actual 1091 unmatched actual [] missing expected []
+
+MASK GAPS
+Top [(0.14999999999997726, 'U22', '14', 'U22', '15'), (0.14999999999997726, 'U22', '15', 'U22', '16'), (0.14999999999997726, 'U22', '16', 'U22', '17'), (0.14999999999997726, 'U22', '2', 'U22', '3'), (0.14999999999997726, 'U22', '3', 'U22', '4'), (0.14999999999997726, 'U22', '4', 'U22', '5'), (0.14999999999997726, 'U32', '10', 'U32', '11'), (0.14999999999997726, 'U32', '14', 'U32', '15'), (0.14999999999997726, 'U32', '15', 'U32', '16'), (0.14999999999997726, 'U32', '16', 'U32', '17'), (0.14999999999997726, 'U32', '2', 'U32', '3'), (0.14999999999997726, 'U32', '20', 'U32', '21'), (0.14999999999997726, 'U32', '21', 'U32', '22'), (0.14999999999997726, 'U32', '22', 'U32', '23'), (0.14999999999997726, 'U32', '3', 'U32', '4'), (0.14999999999997726, 'U32', '4', 'U32', '5'), (0.14999999999997726, 'U32', '8', 'U32', '9'), (0.14999999999997726, 'U32', '9', 'U32', '10'), (0.14999999999997726, 'U43', '2', 'U43', '3'), (0.14999999999997726, 'U43', '6', 'U43', '7')]
+Bottom [(0.39605122421385797, 'J10', '1', 'J10', '2'), (0.39605122421385797, 'J10', '1', 'J10', '2'), (0.39605122421385797, 'J10', '1', 'J10', '2'), (0.39605122421385797, 'J10', '1', 'J10', '2'), (0.39605122421385797, 'J5', '1', 'J5', '2'), (0.39605122421385797, 'J5', '1', 'J5', '2'), (0.39605122421385797, 'J5', '1', 'J5', '2'), (0.39605122421385797, 'J5', '1', 'J5', '2'), (0.39605122421385797, 'J6', '1', 'J6', '2'), (0.39605122421385797, 'J6', '1', 'J6', '2'), (0.39605122421385797, 'J6', '1', 'J6', '2'), (0.39605122421385797, 'J6', '1', 'J6', '2'), (0.39605122421385797, 'J7', '1', 'J7', '2'), (0.39605122421385797, 'J7', '1', 'J7', '2'), (0.39605122421385797, 'J7', '1', 'J7', '2'), (0.39605122421385797, 'J7', '1', 'J7', '2'), (0.39605122421385797, 'J8', '1', 'J8', '2'), (0.39605122421385797, 'J8', '1', 'J8', '2'), (0.39605122421385797, 'J8', '1', 'J8', '2'), (0.39605122421385797, 'J8', '1', 'J8', '2')]
+
+EDGE PADS
+J4 1 ANT_R2 bounds 245.75 250.0 128.75 130.25
+J3 1 ANT_R1 bounds 245.75 250.0 110.75 112.25
+J2 1 ANT_V bounds 178.1 179.6 100.0 104.25
+J1 1 ANT_H bounds 160.1 161.6 100.0 104.25
+
+RELEASE HASHES
+DroneSAR-C_bom.csv ('FAIL', 4736, '369e3f22aad4e67b')
+DroneSAR-C_cpl_jlcpcb_upload.csv ('FAIL', 9777, '47db16b581617a0a')
+DroneSAR-C_cpl_kicad_native.csv ('FAIL', 9766, '1dd54015503b1ad7')
+FABRICATION_NOTES.txt ('FAIL', 4914, '01be2563e8ffc2f1')
+FOOTPRINT_CHECK.txt PASS
+PLACEMENT_CHECKS.txt ('FAIL', 6497, '5bf69443034e95d7')
+cost_estimate.csv ('FAIL', 6597, 'b7700136e60ebde0')
+hand_solder.csv ('FAIL', 152, 'e55df44903526059')
+made_from.txt PASS
