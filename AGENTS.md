@@ -34,6 +34,7 @@ each step himself.
     python3 sim/system_budget.py     the plan's numbers (standard library only)
     python3 sim/level_plan.py        levels, noise, leakage (standard library only)
     python sim/pll_sweep.py --plot   the sweeping loop (numpy, scipy, matplotlib)
+    python sim/image.py              raw data and the image it makes (numpy, matplotlib; 15 s)
     python3 tools/pick_passives.py   a JLCPCB code for every resistor, capacitor and inductor (network)
     python3 tools/bom.py             the bill of materials with today's stock and price (network)
 

@@ -1,11 +1,12 @@
 # The system's numbers, and the choices they settled
 
-Everything here is **computed**, from data sheets' typical values, by two scripts that print the full tables:
+Everything here is **computed**, from data sheets' typical values, by three scripts that print the full tables:
 
     python3 sim/level_plan.py                                       levels, noise, leakage, the baseband's filters
     python sim/pll_sweep.py --plot                                  the sweeping loop (needs numpy, scipy, matplotlib)
+    python sim/image.py                                             raw data, and the image it makes (needs numpy, matplotlib)
 
-Nothing is measured. Change a script, not a number on this page. Still to come in stage 0: raw data simulated into a focused image.
+Nothing is measured. Change a script, not a number on this page.
 
 ## What the radar does with frequency
 
@@ -58,6 +59,26 @@ scale. The transmitter heard directly, 50 dB down across the gap between antenna
 - It brings the oscillator's phase noise with it. Sent and heard 5 ns apart, most of that noise cancels in the mixer; at 28 dBm what is left
   raises the floor by 3.6 dB, at 20 dBm by 0.8. Ten nanoseconds instead of five costs 4 dB more. **So: short antenna leads, and above about
   a quarter of a watt more power mostly buys more noise.**
+
+## From sweeps to an image
+
+`sim/image.py` makes the samples the radar would record over a small scene 300 m away, three corner reflectors and the letters SAR in points
+of 0.1 m2, and focuses them by backprojection. Reading it is the shortest way to see how the radar works.
+
+![The simulated image, with the track known exactly and with 1 cm of error](images/image_sim.png)
+
+| 133 mW, 10 dBi antennas, 16 m of track | simulated | by formula |
+|---|---|---|
+| resolution along the track | 0.69 m | 0.70 m |
+| resolution across, on the ground | 0.88 m | 0.88 m |
+| a 30 cm corner reflector over the noise | 64.3 dB | 64.0 dB |
+
+**The right half is the lesson**: the same samples, with the drone believed to be 1 cm rms from where it was. The peak falls by only 1.3 dB,
+but every target smears for metres along the track. That is satellite positioning at its best, so autofocus is a part of this radar and not a
+refinement.
+
+It leaves out ground clutter, the antennas' pattern, phase noise, leakage and the filters' own phase. It uses a plain NumPy backprojection;
+the same samples have not been put through torchbp yet.
 
 ## The choices of PLAN.md section 5, settled
 

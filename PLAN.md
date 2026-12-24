@@ -384,7 +384,7 @@ Not legal advice; what is called "our reading" is to be confirmed by Jason as li
 
 | stage | what | done when |
 |---|---|---|
-| 0 (image simulation left) | Arithmetic and system simulation: budget, sweeping-PLL model, level plan, raw data into torchbp | `docs/SYSTEM.md` has every number with its source, and a simulated image focuses |
+| 0 (done but for torchbp) | Arithmetic and system simulation: budget, sweeping-PLL model, level plan, raw data into torchbp | `docs/SYSTEM.md` has every number with its source, and a simulated image focuses |
 | 1 (head: done) | Parts survey, data sheets read, interface written, mechanical concept | Jason has seen the bill of materials' price and the interface |
 | 2 (schematic done) | **DroneSAR-C rev A**: schematic, placement, routing, gates, outside reviews, release; bench adapter; antennas bought | Every gate passes on the file that ships; Jason orders |
 | 3 | Head on the bench with ECP5-2ADC-2DAC rev A: tone, sweep linearity, a coax delay line as a target, noise floor, isolation | A delay line shows as one clean range peak at the predicted level |
@@ -452,4 +452,5 @@ Tasks 1 to 5 (stage 0's models, the survey, the interface, the schematic) were d
 1. Jason reads the schematic (`head/hardware/DroneSAR-C.kicad_sch`) and asks.
 2. Placement: the outline, the jacks, the sections in their shield cans, the heat.
 3. Routing on BenchRF's six-layer stack, with its solved line and launch; the gates.
-4. Raw data simulated into a focused image: what is left of stage 0.
+4. The simulated raw data of `sim/image.py` through torchbp and its autofocus, on the laptop
+   with the GPU: what is left of stage 0.
