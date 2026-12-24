@@ -977,3 +977,9 @@ Sources: JLCPCB's help pages on [assembly sizes](https://jlcpcb.com/capabilities
 [RS](https://uk.rs-online.com/web/p/surface-mount-inductors/1669792) and
 [Coilcraft's page of the 0402CS-18N](https://www.coilcraft.com/en-us/products/rf/ceramic-core-chip-inductors/0402-(1005)/0402cs/0402cs-18n);
 the data sheets in `datasheets/`; the two reviewers' reports and the walk in `design_reviews/`.
+
+## Prompt 14 (2026-12-24, 14:21)
+
+> Continue a Opus
+
+(A second message a moment later: "Continue as Opus".)
