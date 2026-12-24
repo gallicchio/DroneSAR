@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Choose a JLCPCB code for every resistor, capacitor and inductor of the head: the best-stocked row that is what is asked.
 
-    python3 tools/pick_passives.py      -> head/gen/passive_codes.json, and a table; exit 1 if any is missing or thin
+    python3 tools/pick_passives.py                -> head/gen/passive_codes.json, and a table; exit 1 if any is missing or thin
+    python3 tools/pick_passives.py digitizer      -> digitizer/gen/passive_codes.json, only the parts the head's list has not
 
 A key is kind|value|package as head/gen/circuit.py writes it. Basic parts are taken first, because they cost no feeder.
 """
@@ -25,6 +26,12 @@ BY_NUMBER = {       # where the dielectric, the Q or the voltage matters, the ma
     "C|22u 16V|1206": "CL31A226KOHNNNE", "L|18n|0402": "LQW15AN18NJ00D",
     "C|4u7 50V|0805": "GRM21BZ71H475KE15L", "C|2u2 50V|0603": "CL10A225KB8NNNC"}     # on the battery: 25.2 V of a 6S pack, X7R where there is one
 
+BY_NUMBER.update({  # the digitizer's
+    "C|82p 1%|0402": "CC0402FRNPO9BN820", "C|2p7 B|0402": "0402CG2R7B500NT", "C|22u 25V|1210": "CS3225X7R226K250NRL",
+    "C|4u7 50V|1206": "C513768", "C|100n 50V|0603": "CC0603KRX7R9BB104", "C|10u 10V|0603": "CL10A106KP8NNNC", "C|470n|0402": "CL05A474KA5NNNC",
+    "C|10p|0402": "0402CG100J500NT", "C|18p|0402": "0402CG180J500NT", "C|22p|0402": "0402CG220J500NT", "C|27p|0402": "0402CG270J500NT",
+    "C|2n2|0402": "0402B222K500NT", "C|3n3|0402": "0402B332K500NT", "C|4n7|0402": "0402B472K500NT"})
+
 
 def words(value):
     m = re.fullmatch(r"(\d+)([Rk])(\d*)", value)
@@ -33,11 +40,15 @@ def words(value):
 
 
 def main():
-    model = json.load(open(os.path.join(ROOT, "head", "build", "model.json")))
+    board = sys.argv[1] if len(sys.argv) > 1 else "head"
+    model = json.load(open(os.path.join(ROOT, board, "build", "model.json")))
+    known = {} if board == "head" else json.load(open(os.path.join(ROOT, "head", "gen", "passive_codes.json")))
     count = {}
     for ref, p in model["parts"].items():
         if ref[0] in "RCL":
             k = "%s|%s|%s" % (ref[0], p["value"], p["footprint"].split(":")[-1])
+            if k in known or (board != "head" and ":" in p["footprint"]):
+                continue                                                 # the head's choice, or a coil named in the circuit itself
             count[k] = count.get(k, 0) + 1
     ask = {k: BY_NUMBER.get(k) or "%s %s 1%%" % (words(k.split("|")[1]), k.split("|")[2]) for k in count}
     got = S.fetch(list(ask.values()), page=40)
@@ -49,7 +60,7 @@ def main():
         for p in got[ask[k]]:
             d = p.get("describe") or ""
             if k in BY_NUMBER:
-                ok = (p.get("componentModelEn") or "") == BY_NUMBER[k]
+                ok = BY_NUMBER[k] in (p.get("componentModelEn") or "", p.get("componentCode"))
             else:
                 w = words(val)
                 ok = (p.get("componentSpecificationEn") or "") == size and re.search(r"(?<![\d.])" + re.escape(w) + r"(?![\w])", d) \
@@ -65,7 +76,7 @@ def main():
         base, stock, p = good[0]
         out[k] = [p["componentCode"], p["componentModelEn"]]
         print("| %s | %d | %s | %s | %d | %s |" % (k, count[k], p["componentCode"], p["componentModelEn"], stock, "basic" if base else ""))
-    json.dump(out, open(os.path.join(ROOT, "head", "gen", "passive_codes.json"), "w"), indent=1, sort_keys=True)
+    json.dump(out, open(os.path.join(ROOT, board, "gen", "passive_codes.json"), "w"), indent=1, sort_keys=True)
     return 1 if bad else 0
 
 

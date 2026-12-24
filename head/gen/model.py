@@ -241,6 +241,7 @@ class Circuit:
     def check(self, states):
         self.findings = []
         self._connected()
+        self._grounds()
         for st in states:
             self._supplies(st)
             self._headroom(st)
@@ -327,6 +328,20 @@ class Circuit:
                         continue
                     self.say("error", "over a pin's maximum", "[%s] %s pin %s %s sits at %.2f V on its resistors (%s), "
                              "and is limited to %.2f V" % (st["name"], inst.ref, p.num, p.name, v, net, limit))
+
+    def _grounds(self):
+        """A ground pin is on ground and a supply pin is not. Found by exchanging neighbouring pins (tools/prove_digitizer.py sweep, 2026-12-24):
+        a supply pin on ground read as a part that is switched off, and a ground pin on a signal as nothing at all."""
+        for inst in self.parts.values():
+            if inst.dnp or len(inst.type.pins) <= 2:
+                continue
+            for p in inst.type.pins:
+                net = inst.net.get(p.num)
+                if p.kind == GND and net != "GND":
+                    self.say("error", "ground", "%s pin %s %s is a ground pin and is on %s" % (inst.ref, p.num, p.name, net))
+                if p.kind == PWR and net == "GND" and (inst.type.supplies.get(p.name) or {}).get("vmin", 1) not in (None, 0) \
+                        and ((inst.type.supplies.get(p.name) or {}).get("vmin") or 1) > 0:
+                    self.say("error", "ground", "%s pin %s %s is a supply pin and is on ground" % (inst.ref, p.num, p.name))
 
     def _supplies(self, st):
         made = {(g["ref"], g["pin"]) for g in self.regs.values()} | self.also_made
