@@ -6,7 +6,7 @@
 --boards is the number of bare boards ordered (JLCPCB's minimum, 5), --assembled how many of them JLCPCB fits parts to (their
 minimum, 2). Writes head/mfg/release/ (ignored by git: built again on the day of the order):
 
-    DroneSAR-C_gerbers.zip              Gerbers and drill files
+    DroneSAR-C_gerbers.zip              Gerbers and drill files, and IMPEDANCE_TABLE.txt
     DroneSAR-C_bom.csv                  one line per LCSC code
     DroneSAR-C_cpl_jlcpcb_upload.csv    the placements to upload: turned and moved to JLCPCB's own drawings of the parts
     DroneSAR-C_cpl_kicad_native.csv     the same as KiCad has them, for reference: not uploaded
@@ -14,12 +14,13 @@ minimum, 2). Writes head/mfg/release/ (ignored by git: built again on the day of
     FOOTPRINT_CHECK.txt              each part's land pattern at JLCPCB against the board's copper
     DroneSAR-C_assembly_*.pdf           every designator
     cost_estimate.csv                stock and price per code, with the time asked
-    FABRICATION_NOTES.txt            what to tick on the order form, and the total
+    FABRICATION_NOTES.txt            JLCPCB's order form line by line (order_form.py), then what to do before and after it, and the total
 
 It stops if a part has no code, a code's description disagrees with the schematic's value or package, the board has no filled
 zones, the rule check is not clean, a part wants a hole that the board lacks, JLCPCB's drawing of a part cannot be read and
-nobody has compared it by hand (READ_BY_HAND), a rating is below what the circuit asks (ratings()), or the Gerber job file has
-another stack-up than gen/stack.py. It orders nothing. After BenchRF's mfg/make_release.py.
+nobody has compared it by hand (READ_BY_HAND), a rating is below what the circuit asks (ratings()), the Gerber job file has
+another stack-up than gen/stack.py, or the notes do not follow JLCPCB's order form line by line with a remark of 200 characters at most
+(tools/check_order_notes.py; Jason, 2026-12-24). It orders nothing. After BenchRF's mfg/make_release.py.
 """
 import collections, csv, datetime, hashlib, json, math, os, re, shutil, subprocess, sys, zipfile
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -27,7 +28,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(os.path.dirname(ROOT), "tools"))
 sys.path.insert(0, os.path.join(ROOT, "gen"))
-import kienv, jlc_api, jlc_rotation  # noqa: E401
+import kienv, jlc_api, jlc_rotation, order_form, check_order_notes  # noqa: E401
 import circuit as CI
 import lib
 import board_info as BI
@@ -308,6 +309,26 @@ def placement_checks(rows, unchecked, fits, moved):
     return L
 
 
+def controlled():
+    """The finished board's 50 ohm track by layer, mm. It stops if any of it lies on an inner layer or if a line is mostly of another width."""
+    doc = parse(open(PCB, encoding="utf-8").read())[0]
+    names = {val(n, 1): val(n, 2) for n in kids(doc, "net")}
+    out, other = collections.Counter(), 0.0
+    for s in kids(doc, "segment"):
+        net = val(kid(s, "net"), 1)
+        if names.get(net, net) not in RP.RF:
+            continue
+        a, b = kid(s, "start"), kid(s, "end")
+        mm = math.hypot(float(val(a, 1)) - float(val(b, 1)), float(val(a, 2)) - float(val(b, 2)))
+        if abs(float(val(kid(s, "width"))) - ST.LINE_W) < 0.005:
+            out[val(kid(s, "layer"))] += mm
+        else:
+            other += mm
+    if set(out) - {"F.Cu", "B.Cu"} or other > 5.0:
+        raise SystemExit("FAILED: the 50 ohm lines are not as the impedance table says: %s, %.1f mm of other widths" % (dict(out), other))
+    return out
+
+
 def export_gerbers():
     gerb = os.path.join(OUT, "gerbers")
     if os.path.isdir(gerb):
@@ -318,6 +339,8 @@ def export_gerbers():
     run(["pcb", "export", "drill", "-o", gerb + os.sep, "--format", "excellon", "--drill-origin", "plot",
          "--excellon-units", "mm", "--excellon-zeros-format", "decimal", "--excellon-separate-th",
          "--generate-map", "--map-format", "gerberx2", PCB])
+    b = dict(name=NAME, rev=BI.REV, stackup=BI.STACKUP, line_w=ST.LINE_W, line_gap=ST.LINE_GAP, rf=controlled())
+    open(os.path.join(gerb, "IMPEDANCE_TABLE.txt"), "w").write("\n".join(order_form.impedance_table(b)) + "\n")
     zpath = os.path.join(OUT, NAME + "_gerbers.zip")
     with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
         for fn in sorted(os.listdir(gerb)):
@@ -566,34 +589,26 @@ def notes(smt, by, fits, unchecked, moved, boards, assembled, refresh, drc, nf, 
         raise SystemExit("FAILED: %s, which JLCPCB places, has a pad %.2f mm from the outline: say in the notes where the rails may stand" % (edge[1], edge[0]))
     by_hand = sorted(HAND, key=lambda s: (re.sub(r"\d+", "", s), int(re.sub(r"\D", "", s) or 0)))
     per_m2 = vias / (RP.W * RP.H * 1e-6)
+    plated = [d for (kind, d) in holes if kind == "PTH"]
+    b = dict(zip=NAME + "_gerbers.zip", bom=NAME + "_bom.csv", cpl=NAME + "_cpl_jlcpcb_upload.csv", w=RP.W, h=RP.H, boards=boards, assembled=assembled, stackup=BI.STACKUP,
+             thickness=ST.THICKNESS, min_hole=min(plated), via_pad=ST.VIA_D, sizes=sizes, in_pads=sum(inpad.values()))
     N = ["%s rev %s: FABRICATION NOTES (written %s; design date %s)" % (NAME, BI.REV, datetime.date.today().isoformat(), BI.DATE), "",
-         "BOARD: upload %s_gerbers.zip" % NAME,
-         "  Layers 6. %g x %g mm. Quantity %d. Thickness 1.6 mm: the edge jacks' slot is 1.73 mm, so no thicker." % (RP.W, RP.H, boards),
-         "  Specify stack-up: yes, %s. Impedance control: +-10 %%: 0.32 mm lines beside ground 0.25 mm away, 50 ohm, on the" % BI.STACKUP,
-         "  top (reference: layer 2) and on the bottom (reference: layer 5).",
-         "  Surface finish ENIG, 1 U\". Green mask, white silkscreen. Remove order number: yes.",
-         "  Via covering: EPOXY FILLED & CAPPED (vias stand in pads; free on six layers). Smallest via 0.45 mm with a 0.25 mm hole.",
-         "  Remark to paste: 'Please fill and cap EVERY plated hole of %s mm, %d holes. %d of them stand in the centre pads of" % (sizes, small, sum(inpad.values())),
-         "  chips and in a filter's pads, under solder paste; the drill file lists those as component holes, not as vias.' Look for them",
-         "  among the filled holes in the production file before confirming it.",
-         "  %d drilled holes, %.0f thousand a square metre: over 150 thousand JLCPCB adds a charge. Read it off the cart." % (vias, per_m2 / 1000),
-         "  By tool, mm: " + ", ".join("%s %g x %d" % (k[0], k[1], n) for k, n in sorted(holes.items())) + ". Confirm production file: yes.",
-         "  Pads that meet the board's edge are meant to: the four end-launch jacks'.",
-         "  Remark to paste: 'Finished thickness at the edge, copper, mask and finish included, 1.45 to 1.70 mm: end-launch jacks with a",
-         "  1.73 mm slot clamp it.' JLCPCB's own tolerance on 1.6 mm is 10 %, so 1.76 mm would be within it and not go in.", "",
-         "BEFORE ORDERING: buy the parts of lib.CONSIGN and send them to JLCPCB (Parts Manager, consigned parts), and wait until they show there",
+         "BEFORE THE FORM: buy these parts and send them to JLCPCB (Parts Manager, consigned parts), and wait until they show there",
          "  (the figures are of the day named; today's are under THIN STOCK):",
-         ] + ["    %-16s %s" % (m, w) for m, w in sorted(lib.CONSIGN.items())] + ["",
-         "ASSEMBLY: Standard PCBA, top side, %d of the %d boards" % (assembled, boards),
-         "  Upload %s_bom.csv and %s_cpl_jlcpcb_upload.csv: %d placements, %d codes, %d of them Extended." % (NAME, NAME, len(smt), len(by), ext),
-         "  Not in those files and soldered by hand afterwards (hand_solder.csv): %s." % ", ".join(by_hand),
-         "  The four end-launch jacks and the header go on first; the three shield frames after the receivers and the synthesizer have",
-         "  been tested without their covers. The frames' lands join the ground pour without spokes: hot air or a preheated board.",
-         "  Nothing that JLCPCB places stands on the outline or past it (the nearest pad is %s's, %.1f mm inside), so the rails may" % (edge[1], edge[0]),
-         "  stand on any two opposite edges:",
-         "  tick Edge Rails/Fiducials 'Added by JLCPCB' and 'Depanel boards & edge rail before delivery'. The board is %g mm deep," % RP.H,
-         "  under Standard PCBA's 70 x 70 mm: JLCPCB adds rails to such a board (their help pages, read 2026-12-24).",
-         "  Look at every part in PLACEMENT_CHECKS.txt in the placement preview before paying.", ""]
+         ] + ["    %-16s %s" % (m, w) for m, w in sorted(lib.CONSIGN.items())] + ["", "THE ORDER FORM, line by line", ""] + order_form.lines(b)
+    N += ["3. The parts page must say %d codes (%d of them Extended) for %d placements, all confirmed, no shortage." % (len(by), ext, len(smt)),
+          "   Not in those files and soldered by hand afterwards (hand_solder.csv): %s." % ", ".join(by_hand),
+          "4. The placement preview: hold every part in PLACEMENT_CHECKS.txt against it. Stop if a part stands off its pads or is turned.",
+          "5. The production file, when it comes: all %d plated holes of %s mm are filled and capped, the %d in pads among them." % (small, sizes, sum(inpad.values())),
+          "6. The cart: %d drilled holes, %.0f thousand a square metre. Over 150 thousand JLCPCB adds a charge: read it there." % (vias, per_m2 / 1000), "",
+          "IF JLCPCB ASKS",
+          "  Pads that meet the board's edge are meant to: the four end-launch jacks'.",
+          "  Rails may stand on any two opposite edges: nothing they place stands on the outline (the nearest pad is %s's, %.1f mm inside)." % (edge[1], edge[0]),
+          "  Their tolerance of 10 %% on %.2f mm reaches %.2f mm before the mask: the remark asks for 1.70 at most, because the jacks' slot is 1.73." % (ST.THICKNESS, 1.1 * ST.THICKNESS),
+          "  Holes by tool, mm: " + ", ".join("%s %g x %d" % (k[0], k[1], n) for k, n in sorted(holes.items())) + ".", "",
+          "BY HAND, AFTERWARDS",
+          "  The four end-launch jacks and the header go on first; the three shield frames after the receivers and the synthesizer have",
+          "  been tested without their covers. The frames' lands join the ground pour without spokes: hot air or a preheated board.", ""]
     N += ["COST, US$, estimated for %d boards of which %d assembled" % (boards, assembled)]
     N += ["  %-46s %9.2f" % r for r in rows]
     N += ["  a working board: %.0f" % (rows[-1][1] / assembled), "  Fees: a real cart for the same stack-up, 2026-10-09, scaled to this board's area. Not in it: the drilling charge.",
@@ -603,6 +618,9 @@ def notes(smt, by, fits, unchecked, moved, boards, assembled, refresh, drc, nf, 
     N += ["Checks passed: DRC clean (%s); %d filled zone polygons; every part has a code whose description matches its value and" % (drc, nf),
           "package. Land patterns: %s (FOOTPRINT_CHECK.txt)." % fp_verdict, "Files: " + ", ".join(gfiles)]
     open(os.path.join(OUT, "FABRICATION_NOTES.txt"), "w").write("\n".join(N) + "\n")
+    bad, open_ = check_order_notes.check("\n".join(N) + "\n")
+    if bad or open_:                                                    # a field left open is a fault here: this board's form shows them all
+        raise SystemExit("FAILED: FABRICATION_NOTES.txt does not follow JLCPCB's order form of %s:\n  " % check_order_notes.FORM_DATE + "\n  ".join(bad + open_))
     return N
 
 

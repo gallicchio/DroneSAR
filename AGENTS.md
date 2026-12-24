@@ -60,6 +60,7 @@ each step himself.
     python3 tools/pcb_check.py -v    KiCad's rules on the board, each finding with its place
     python3 tools/plot_layers.py     every layer as a picture: head/build/pdf/*.png; x0 y0 x1 y1 dpi for a closer look
     python3 head/mfg/make_release.py what JLCPCB is sent, with today's stock and cost (network; orders nothing)
+    python3 tools/check_order_notes.py head/mfg/release/FABRICATION_NOTES.txt    the notes against JLCPCB's order form, line by line; the release stops on a fault. --form: its fields
     python3 head/gen/draw.py --only power        one sheet, as a picture to look at: head/build/sch_preview/power.png
     python3 sim/system_budget.py     the plan's numbers (standard library only)
     python3 sim/level_plan.py        levels, noise, leakage (standard library only)
@@ -110,6 +111,9 @@ and what the router is told). `gen/route_first.json` holds the nets the router h
 - **Every number has its source** or is marked as an estimate. Computed is not measured:
   say which. The plan's numbers come from `sim/system_budget.py`; change the script, not
   the table.
+- **The order notes follow JLCPCB's form line by line, and a remark has 200 characters at most** (Jason, 2026-12-24: "Make both of these pass criteria").
+  The head's are written by `head/mfg/order_form.py`; the digitizer's release, when it has one, calls the same check. The checker is a copy of
+  ai-pcb-design's `tools/order_form/`: when the form changes, change it there first.
 - **Read the data sheet of every part before designing its block**, and look at the drawing
   before writing a footprint: a listing's "SMD" was an edge connector. Data sheets go in `datasheets/`, which git ignores; list each in `docs/DATASHEETS.md` with
   what was read in it.

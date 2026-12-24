@@ -24,7 +24,7 @@ You are deliberately given nothing of the design's history and none of its reaso
 | `order/DroneSAR-C_bom.csv`, `order/DroneSAR-C_cpl_jlcpcb_upload.csv` | The two lists that are uploaded for assembly |
 | `order/DroneSAR-C_cpl_kicad_native.csv` | The placements as KiCad has them, before they are turned and moved for JLCPCB: not uploaded |
 | `order/gerbers/` | The Gerber and drill files exactly as they are in the archive that is uploaded |
-| `order/FABRICATION_NOTES.txt` | What is to be chosen on the order form, the remarks to paste, the estimate |
+| `order/FABRICATION_NOTES.txt` | JLCPCB's order form line by line with what is to be chosen, the remark to paste (200 characters at most), the estimate |
 | `order/PLACEMENT_CHECKS.txt`, `order/FOOTPRINT_CHECK.txt`, `order/hand_solder.csv`, `order/cost_estimate.csv` | The release script's own lists |
 | `order/RELEASE_FILES.txt` | Every file of the release with size and hash, as it is in your copy; the archive and the PDF drawings are not in your copy |
 | `board/DroneSAR-C.kicad_pcb` | The board the Gerbers were plotted from (KiCad 10, text). `board/netlist.net`: its circuit. `board/DroneSAR-C.kicad_dru`, `board/drc.json`: the rules and the rule check's result. `board/stack.py`: the stack-up as the generator has it |

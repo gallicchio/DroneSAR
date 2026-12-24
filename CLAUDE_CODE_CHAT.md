@@ -1027,3 +1027,37 @@ supplies to the sweep.
 
 Sources: JLCPCB's catalogue through `tools/parts_survey.py`; the data sheets listed in `docs/DATASHEETS.md`; SparkFun's
 [hookup guide for the ZED-F9P board](https://learn.sparkfun.com/tutorials/gps-rtk2-hookup-guide/hardware-overview).
+
+## Relayed by another session (2026-12-24, about 15:15)
+
+Not typed here: another of Jason's Claude sessions passed on a request to every board's agent, with words it says he wrote today at JLCPCB's order form:
+
+> The FABRICATION_NOTES.txt file needs to be in the same order as the JLCPCB web site. It's current format is very error prone. If it goes line by line,
+> saying what should be selected, I'm less likely to mess it up. ... The Remark can only be 200 characters. Make both of these pass criteria. Tell the
+> other agents to enforce this.
+
+It named the checker in ai-pcb-design (commit `5697dc7`) and asked that each board's release call it and stop on a fault. Taken up on its merits: the head's
+notes failed that check, and its order is the next one to be placed.
+
+## Response 11 2026-12-24 15:15 - 15:19 Claude Opus 5.6
+
+The head's order notes now follow JLCPCB's form line by line, and the release stops if they don't. Another of your sessions passed on your request. Use the
+new `head/mfg/release/FABRICATION_NOTES.txt`, not a copy from before 15:19 today.
+
+What changes when you order the head:
+
+- **Go down the form and the file together.** Every field has its line, in the form's order, and `>>` marks each one that is not the form's default.
+- **There is one remark to paste, not two.** The old ones came to well over 200 characters together, so the box would have cut them. The new one is 191 and
+  asks for both things: every small hole filled and capped, and a board edge 1.45 to 1.70 mm thick for the jacks.
+- **The Gerber zip has a new file, `IMPEDANCE_TABLE.txt`.** Our notes chose +-10 % impedance control, which needs a table of the controlled lines, and the zip
+  had none. JLCPCB would probably have stopped the order to ask for it.
+
+The board has not changed: the copper, drill files, parts list, placements and the $1007 estimate are the same as this afternoon's. The check refused four
+spoiled versions of the notes, the old file among them. It cannot tell whether a value is right for the board, and the form's defaults come from other
+boards' orders, so if the form shows something the file does not have, stop and tell me.
+
+Your steps before paying are the same six, in `docs/reviews/2026-12-24-before-the-order.md`. The digitizer has no release yet; it will use the same check.
+Committed locally; nothing was ordered or pushed.
+
+Sources: ai-pcb-design's `tools/order_form/` and `guide/manufacturing/fab-package-and-order.md`; the order forms of wireless-white-rabbit and
+DroneChirp-TXR; JLCPCB's catalogue for the day's stock and prices.

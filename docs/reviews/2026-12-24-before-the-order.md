@@ -105,8 +105,10 @@ Before paying:
    132322 jacks, the three frames with covers, the header. Wait until the three show in JLCPCB's account.
 2. **Make the release again on the day**: `python3 head/build.py --checks`, then `python3 head/mfg/make_release.py` (stock and prices are the day's;
    it stops if anything no longer agrees). It orders nothing.
-3. **Upload** `DroneSAR-C_gerbers.zip`, `DroneSAR-C_bom.csv`, `DroneSAR-C_cpl_jlcpcb_upload.csv`, and choose what `FABRICATION_NOTES.txt` says, line by line.
-   Paste its two remarks (every small hole filled and capped; the edge's thickness).
+3. **Upload** `DroneSAR-C_gerbers.zip`, `DroneSAR-C_bom.csv`, `DroneSAR-C_cpl_jlcpcb_upload.csv`, and set the form from top to bottom as `FABRICATION_NOTES.txt`
+   says: it follows JLCPCB's form line by line, and `>>` marks what is not the form's default. Paste its one PCB Remark (every small hole filled and capped; the
+   edge's thickness). Until the afternoon of 2026-12-24 there were two remarks, too long together for the box, which takes 200 characters; the release now stops
+   on that, and on a field that is missing or out of order (`tools/check_order_notes.py`).
 4. **In the placement preview**, go through `PLACEMENT_CHECKS.txt`: U45 first, then D1 and D2, then the rest. Write down what is wrong and by how much;
    it goes into `mfg/jlc_rotation.py` and the release is made again.
 5. **Read the drilling charge off the cart**, and ask whether 1091 holes on a board is accepted under Standard PCBA.
