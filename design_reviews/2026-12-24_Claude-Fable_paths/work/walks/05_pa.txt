@@ -1,0 +1,20 @@
+WALK from U12.3[RFIN] QPA9501
+NODE PA_IN
+  start   U12.3[RFIN] QPA9501  (passive)
+  series  C1201 10p RF  (pin 2 here, pin 1 on TX_C)
+    NODE TX_C
+      pin     U11.14[RF2] PE43711  (passive)
+
+WALK from U12.13[RFOUT] QPA9501
+NODE PA_OUT
+  start   U12.13[RFOUT] QPA9501  (passive)
+  series  C1209 10p RF  (pin 1 here, pin 2 on PA_F)
+    NODE PA_F
+      pin     FL2.1[IN] LFCN-6000+  (passive)
+      through FL2 LFCN-6000+: pin FL2.2[GND] LFCN-6000+ is on GND
+      through FL2 LFCN-6000+: from pin 1 to pin FL2.3[OUT] LFCN-6000+ on TX_SW
+        NODE TX_SW
+          shunt   R1301 10k  (pin 1 here, pin 2 on GND)
+          pin     U13.22[RFC] PE42442  (passive)
+      through FL2 LFCN-6000+: pin FL2.4[GND] LFCN-6000+ is on GND
+

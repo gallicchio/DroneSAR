@@ -103,7 +103,7 @@ for a low and 2.64 V or more for a high (0.2 and 0.8 of its supply, data sheet p
 | ATT_LE | low | PE43711: the last 8 bits before ATT_LE rises, **lowest bit first**, at 10 MHz or slower. It wakes at 31.75 dB. How to share the wires: below |
 | RAMP_TRIG | low | rising edge starts the sweep the synthesizer has been loaded with |
 | PA_EN | low | high: the amplifier is on. When to change it: below |
-| TX_SEL1, TX_SEL0 | 00 | 01: H antenna. 10: V antenna. 00: the dummy load and the calibration path. 11: a spare throw, 50 ohm. Change them only with PA_EN low, at most 25,000 times a second |
+| TX_SEL1, TX_SEL0 | 00 | 01: H antenna. 10: V antenna. 00: the dummy load and the calibration path. 11: a spare throw, 50 ohm, **never with the amplifier on**: its resistor is one 0402, a sixteenth of a watt, and 8 dB would put a ninth of a watt into it (the controller's logic refuses). Change them only with PA_EN low, at most 25,000 times a second |
 | CAL_CHOP | low | some 500 kHz in a calibration sweep; else low, which is off |
 
 - Each has 330 ohm in series and 10 k to ground on the head. **Unplugged, or with an FPGA that is not configured, nothing is sent**: the
@@ -118,8 +118,13 @@ for a low and 2.64 V or more for a high (0.2 and 0.8 of its supply, data sheet p
   2026-12-24 it took the digitizer's outputs to be powered from the head's V6 and saw nothing. (An outside review that day, finding
   F-01, named the four; the corrected check found the fifth. A buffer on the head that tolerates a driven input without supply,
   one more part and a new layout of that corner, is the other answer: Jason took the rule alone on 2026-12-24, and the buffer is marked for a rev B.)
+  **SDA and SCL are open drain and have no pull-up on the controller's side**: the head's own 4.7 k to its 3.3 V are their only source, so they are low when
+  the head has no power. The memory on them may be 1 V over its supply at most; a bus held high from outside would pass that.
 - **On the dummy load: 8 dB of attenuation or more for as long as wanted, less only for single sweeps.** The load is two resistors of an eighth of a watt; at 8 dB it takes 0.11 W, at
-  4 dB all 0.25. (The first version said 31.75 dB only. But a calibration then sees the amplifier 24 dB under its working level and the attenuator in another state: calibrate at the
+  4 dB all 0.25. **Those are a typical amplifier's figures.** Its gain is 29.5 to 36 dB by its data sheet and its drive varies by some 8 dB more, so one
+  setting gives 15 to 30 dBm from board to board (the walk of every path, 2026-12-24): "4 dB is 250 mW" and "8 dB is safe on the load" hold only once step 7 of
+  the bring-up has measured this board. Until then: 14 dB or more on the load for anything longer than a sweep, and the attenuator is set from the analyzer
+  or the amplifier's detector, not from the table. (The first version said 31.75 dB only. But a calibration then sees the amplifier 24 dB under its working level and the attenuator in another state: calibrate at the
   setting that is flown.)
 - MISO, RAMP_FLAG and LOCK leave through 100 ohm. **They float until the synthesizer has been programmed** (its four multiplexed pins wake
   tri-stated): give the FPGA's three inputs pull-downs, and do not believe LOCK before the registers are written.
@@ -216,7 +221,10 @@ before any board. Each is a rule for whatever stands behind the head; none chang
 - **The dummy load's rule, as the logic keeps it**: with less than 8 dB one sweep in sixteen is sent and the rest are skipped
   and counted, so the load carries a sixteenth of what the same setting would put into it without a pause.
 - **The antenna follows the count of triggers**, A and B in turn, whether or not a sweep is sent.
-- I2C has its 4.7 k pull-ups on the head: 0x48 thermometer, 0x49 slow ADC, 0x50 serial number and 256 bytes for calibration.
+- I2C has its 4.7 k pull-ups on the head: 0x48 thermometer, 0x49 slow ADC, 0x50 serial number and **128 bytes** for calibration (addresses 0x00 to 0x7F;
+  the upper half of the memory is read-only and ends in the serial number: its data sheet, 6.3).
+- **The slow ADC is set to its +-4.096 V range and to single inputs against ground** before it is believed: it wakes at +-2.048 V measuring input 0 against
+  input 1, and two of its inputs (a third of the tuning voltage and a third of the 9 V rail) reach 3.0 V.
 
 ## Supplies
 

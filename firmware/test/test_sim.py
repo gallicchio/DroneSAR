@@ -151,6 +151,21 @@ def main():
         h.stop()
         check("no rule broken", new_breaches(), {})
 
+        step("the spare throw: the amplifier is never on there")
+        try:
+            h.start(att_db=8, antennas=("spare",))
+            check("the driver refuses to transmit into the spare throw", "accepted", "refused")
+        except HeadError:
+            pass
+        n0, k0 = h.status()["transmitted"], h.status()["skipped"]
+        bus.write(ctrl.ATT, 32)
+        bus.write(ctrl.CTRL, 0x33)                            # the same asked of the gateware directly: run, arm, antenna 3
+        bus.wait(4.5 * PERIOD)
+        st = h.status()
+        check("the gateware sends nothing there and counts what it skipped", (st["transmitted"] - n0, st["skipped"] - k0 >= 3), (0, True))
+        h.stop()
+        check("no rule broken", new_breaches(), {})
+
         step("LOCK lost in a sweep")
         h.start(att_db=8, antennas=("H",))
         bus.wait(2.4 * PERIOD)

@@ -21,6 +21,9 @@ module tb_smoke;
     always @(posedge att_le) begin att = sh[6:0]; $display("%0.2f us  attenuator %0d quarter dB%s", $realtime / 1000.0, sh[6:0], sh[7] ? "  D7 SET" : ""); end
     always @(pa_en)  $display("%0.2f us  PA_EN %b (attenuator %0d, TX_SEL %b)", $realtime / 1000.0, pa_en, att, tx_sel);
     always @(tx_sel) $display("%0.2f us  TX_SEL %b (PA_EN %b)", $realtime / 1000.0, tx_sel, pa_en);
+    reg spare_on = 0;                               // the amplifier on while the switch stands on its spare throw: a 1/16 W resistor
+    always @(posedge pa_en) if (tx_sel == 2'b11) spare_on = 1;
+    always @(tx_sel) if (pa_en && tx_sel == 2'b11) spare_on = 1;
     time t_trig = 0;
     always @(posedge ramp_trig) begin $display("%0.2f us  trigger, %0.2f us after the last", $realtime / 1000.0, ($time - t_trig) / 1000.0); t_trig = $time; end
     always @(ramp_flag) $display("%0.2f us  flag %b", $realtime / 1000.0, ramp_flag);
@@ -40,9 +43,18 @@ module tb_smoke;
         wr(8'h04, 0);
         #2500000;
         rd(8'h20); rd(8'h24); rd(8'h2C);
-        if (dut.fault !== 0 || dut.sweeps !== 5 || dut.pa_sweeps !== 4 || dut.skipped !== 0 || pa_en !== 0 || tx_sel !== 0 || att !== 127 || t_trig == 0)
-            $display("tb_smoke: FAILED");
-        else $display("tb_smoke: all ok (5 triggers 1100.00 us apart, 4 sweeps sent on H and V in turn, all at rest after the stop)");
+        if (dut.fault !== 0 || dut.sweeps !== 5 || dut.pa_sweeps !== 4 || dut.skipped !== 0 || pa_en !== 0 || tx_sel !== 0 || att !== 127 || t_trig == 0) begin
+            $display("tb_smoke: FAILED"); $finish;
+        end
+        // the spare throw (antenna 3): its 50 ohm is an 0402. Sweeps are asked for there, at 8 dB; none may be sent
+        wr(8'h04, 32'h0000_0033);                        // run, arm, antenna A = 3, no alternation
+        #4500000;
+        rd(8'h20); rd(8'h2C); rd(8'h30);
+        wr(8'h04, 0);
+        #2500000;
+        if (spare_on !== 0 || dut.pa_sweeps !== 4 || dut.skipped < 3 || dut.fault !== 0 || pa_en !== 0 || tx_sel !== 0 || att !== 127)
+            $display("tb_smoke: FAILED on the spare throw: amplifier on there %b, sweeps sent %0d, skipped %0d, fault %0d", spare_on, dut.pa_sweeps, dut.skipped, dut.fault);
+        else $display("tb_smoke: all ok (5 triggers 1100.00 us apart, 4 sweeps sent on H and V in turn, all at rest after the stop; on the spare throw %0d asked, none sent)", dut.skipped);
         $finish;
     end
 endmodule

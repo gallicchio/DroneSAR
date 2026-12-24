@@ -46,7 +46,7 @@ module models_selftest;
     defparam dut.u_pll.TRIG_LATCHED      = TRIG_LATCHED;
     defparam dut.u_pll.FAST              = FAST;
 
-    localparam integer NV = 25;
+    localparam integer NV = 26;
 
     wire       clk50;
     reg        sck, mosi, pll_le, att_le;
@@ -630,6 +630,11 @@ module models_selftest;
         pll_write(15'd105, 8'h03); pll_write(15'd104, 8'hE8);                               // 1000 steps
         trigger; wait (ramp_flag === 1'b1); wait (ramp_flag !== 1'b1);
         #20000; caught_p(25, 0);
+
+        // V26: the amplifier on with the switch on its spare throw, at 31.75 dB
+        idle; snap;
+        tx_sel = 2'b11; #1000; pa_up;
+        #100; caught_p(26, 0);
 
         // V9: a trigger 8 ns after the clock's edge (the two that leave the triggers' grid come last)
         idle; snap;

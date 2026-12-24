@@ -168,7 +168,10 @@ module head_ctrl #(
     wire       wrap      = (t == period - 24'd1);
     wire       host_spi  = bus_we & (bus_addr == 8'h3C);
     // may the amplifier be switched on for the next trigger's sweep?
-    wire       go        = run & arm & lock_ok & (fault == 6'd0) & (tx_sel == pol_want) & (sel_hold == 7'd0) & ~(load_low & (load_rest != 5'd0));
+    // never on the spare throw: its 50 ohm is one 0402, a sixteenth of a watt, and 8 dB puts a ninth of a watt into it (found by
+    // a walk of every path against the data sheets, 2026-12-24). Sweeps asked for there are skipped and counted
+    wire       spare     = (pol_want == 2'b11) | (tx_sel == 2'b11);
+    wire       go        = run & arm & lock_ok & (fault == 6'd0) & (tx_sel == pol_want) & (sel_hold == 7'd0) & ~(load_low & (load_rest != 5'd0)) & ~spare;
     wire       tidy      = (state == P_EMERG) | (state == P_EMERG_W) | (state == P_EMERG_ATT);
     wire       give      = running & wrap & ~tidy & (run | (state != P_OFF));        // a trigger, on this clock
     wire       period_ok = (period >= PERIOD_MIN) & (period > {8'd0, t_on});

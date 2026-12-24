@@ -1,0 +1,37 @@
+WALK from J20.40[V12] 2x20
+NODE V12
+  start   J20.40[V12] 2x20  (passive)
+  shunt   R4003 100R  (pin 1 here, pin 2 on V12F)
+
+WALK from U43.2[FB] TPS7A4901
+NODE FB_9V
+  shunt   C4304 10n  (pin 2 here, pin 1 on 9V0)
+  shunt   R4301 66k5  (pin 2 here, pin 1 on 9V0)
+  shunt   R4302 10k  (pin 1 here, pin 2 on GND)
+  start   U43.2[FB] TPS7A4901  (passive)
+
+WALK from U43.6[NR] TPS7A4901
+NODE NR_43
+  shunt   C4303 10n  (pin 1 here, pin 2 on GND)
+  start   U43.6[NR] TPS7A4901  (passive)
+
+WALK from U41.14[NR] TPS7A4700
+NODE NR_41
+  shunt   C4104 1u  (pin 1 here, pin 2 on GND)
+  start   U41.14[NR] TPS7A4700  (passive)
+
+WALK from U42.14[NR] TPS7A4700
+NODE NR_42
+  shunt   C4204 1u  (pin 1 here, pin 2 on GND)
+  start   U42.14[NR] TPS7A4700  (passive)
+
+WALK from U41.6[3P2V] TPS7A4700
+NODE SET32_41
+  shunt   R4101 0R  (pin 1 here, pin 2 on GND)
+  start   U41.6[3P2V] TPS7A4700  (passive)
+
+WALK from U41.8[1P6V] TPS7A4700
+NODE SET16_41
+  shunt   R4102 0R DNP  (pin 1 here, pin 2 on GND)
+  start   U41.8[1P6V] TPS7A4700  (passive)
+

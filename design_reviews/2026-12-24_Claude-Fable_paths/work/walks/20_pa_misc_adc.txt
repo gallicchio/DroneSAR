@@ -1,0 +1,72 @@
+WALK from U12.20[VCC1] QPA9501
+NODE PA_V1
+  shunt   C1202 100n  (pin 1 here, pin 2 on GND)
+  shunt   R1201 27R  (pin 2 here, pin 1 on 5V_PA)
+  start   U12.20[VCC1] QPA9501  (power_in)
+
+WALK from U12.10[DET] QPA9501
+NODE PA_DET
+  shunt   C1208 220p  (pin 1 here, pin 2 on GND)
+  shunt   R1204 27k4  (pin 1 here, pin 2 on GND)
+  start   U12.10[DET] QPA9501  (passive)
+  pin     U53.4[AIN0] ADS1115  (passive)
+
+WALK from U12.5[PA_EN] QPA9501
+NODE PA_EN_R
+  shunt   R2062 10k  (pin 1 here, pin 2 on GND)
+  start   U12.5[PA_EN] QPA9501  (input)
+  series  R2061 330R  (pin 2 here, pin 1 on PA_EN)
+    NODE PA_EN
+      pin     J20.29[PA_EN] 2x20  (tri_state)
+
+WALK from U12.7[DET_ALT] QPA9501
+NODE unconnected-(U12-DET_ALT-Pad7)
+  start   U12.7[DET_ALT] QPA9501  (no_connect)
+
+WALK from U53.4[AIN0] ADS1115
+NODE PA_DET
+  shunt   C1208 220p  (pin 1 here, pin 2 on GND)
+  shunt   R1204 27k4  (pin 1 here, pin 2 on GND)
+  pin     U12.10[DET] QPA9501  (passive)
+  start   U53.4[AIN0] ADS1115  (passive)
+
+WALK from U53.5[AIN1] ADS1115
+NODE MON_TUNE
+  shunt   C5311 100n  (pin 1 here, pin 2 on GND)
+  shunt   R5312 49k9  (pin 1 here, pin 2 on GND)
+  start   U53.5[AIN1] ADS1115  (passive)
+  series  R5311 100k  (pin 2 here, pin 1 on LF_OUT)
+    NODE LF_OUT
+      pin     U3.6[OUT] OPA1611  (passive)
+      series  C302 4n7 C0G  (pin 2 here, pin 1 on LF_Z)
+        NODE LF_Z
+          series  R302 620R  (pin 2 here, pin 1 on LF_IN)
+            NODE LF_IN
+              pin     U3.2[IN-] OPA1611  (passive)
+              series  C303 82p  (pin 1 here, pin 2 on LF_OUT)
+                NODE LF_OUT  (already listed above)
+              series  R301 49R9  (pin 2 here, pin 1 on CP)
+                NODE CP
+                  shunt   C301 100p  (pin 1 here, pin 2 on GND)
+                  pin     U1.24[CPout] LMX2491  (passive)
+      series  C303 82p  (pin 2 here, pin 1 on LF_IN)
+        NODE LF_IN  (already listed above)
+      series  R303 100R  (pin 1 here, pin 2 on VTUNE)
+        NODE VTUNE
+          shunt   C304 330p  (pin 1 here, pin 2 on GND)
+          pin     U2.22[VTUNE] HMC431LP4E  (passive)
+
+WALK from U53.6[AIN2] ADS1115
+NODE MON_V6
+  shunt   C5321 100n  (pin 1 here, pin 2 on GND)
+  shunt   R5321 100k  (pin 2 here, pin 1 on V6)
+  shunt   R5322 49k9  (pin 1 here, pin 2 on GND)
+  start   U53.6[AIN2] ADS1115  (passive)
+
+WALK from U53.7[AIN3] ADS1115
+NODE MON_9V
+  shunt   C5331 100n  (pin 1 here, pin 2 on GND)
+  shunt   R5331 100k  (pin 2 here, pin 1 on 9V0)
+  shunt   R5332 49k9  (pin 1 here, pin 2 on GND)
+  start   U53.7[AIN3] ADS1115  (passive)
+

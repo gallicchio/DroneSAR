@@ -59,6 +59,9 @@ The 5 V regulator for the receivers carries 0.82 of its 1 A: **feel it, then mea
 **3. The clock.** 50 MHz at the CLK jack, 3.3 V behind 50 ohm, and LVDS on pins 17 and 18 with 100 ohm across them. **Measure its phase noise**: its data sheet gives only a
 limit (0.7 ps from 12 kHz to 20 MHz, which is -149 dBc/Hz if it is flat) and the synthesizer multiplies it by 116 (41 dB). Measure its duty cycle too: the synthesizer's doubler
 wants 50 % and the oscillator promises 45 to 55.
+**The CLK jack carries DC** (the buffer's output through 39 ohm, no capacitor): a DC block or a 20 dB pad before a spectrum analyzer, and into 50 ohm the buffer
+gives 28 to 37 mA where its data sheet recommends 24, so for minutes, not for a day. With a probe, look at the oscillator's own high level on R101's far pad:
+it drives 483 ohm of resistors where its sheet names 15 pF, and the two gates behind it want 2.04 V. 2.8 V and more is expected.
 
 **4. The synthesizer, one frequency.** Write R2 (wake) and R39 = 0x3A (MUXout becomes the read-back pin) first: until then nothing answers, because the pin wakes tri-stated.
 Then read register 0: 0x18. Then 5787.5 MHz: LOCK high, one line at the SYN jack near 0 dBm. The rules the firmware needs are in
@@ -75,6 +78,9 @@ At 3 MHz the fractional divider's own noise (-128 dBc/Hz, third order) is the la
 Worse by the same amount everywhere inside 300 kHz: the clock. A hump near 300 kHz: the loop's phase margin. Then 5655 and 5920 MHz, and both ends again with a hair drier on the
 oscillator: the monitor converter shows a third of the tuning voltage, which must stay between 2.2 and 5.6 V. It is
 filtered; the live voltage is on the inner pad of R5311, with the cover off.
+**If lock depends on how the board was powered up**, and the tuning voltage sits at its upper rail when it fails (the converter reads 2.8 V and more), the
+synthesizer's RF input is starved: it asks -5 to +5 dBm and gets -0.1 typical, but -7 with the oscillator, the buffer and the filter all at their minimums,
+and less at the rail, where the buffer has less gain. R501 (115 ohm, beside the synthesizer) to 68 ohm gives 2.5 dB more there for 0.4 dB less elsewhere.
 
 **4b. The spur beside a boundary.** No data sheet gives this number and one check of the design waits for it. Set 5800 MHz plus 50 kHz, then plus 100, 200 and 500 kHz, 1 and 2 MHz,
 and at each read the line that stands that far from the carrier, in dBc. Then the same beside 5700 and 5900 MHz, and beside 5750 MHz (a harmonic of the 50 MHz clock that is not a
@@ -111,6 +117,12 @@ high: about -4 dBm at H through the 30 dB attenuator. Then down in steps:
 | 20 dB | 8 dBm | |
 | 8 dB | 20 dBm | 100 mW |
 | 4 dB | 24 dBm | 250 mW; the firmware stops here |
+
+**The table is a typical amplifier's.** Its gain is 29.5 to 36 dB by its data sheet, and the oscillator and buffer before it vary too: the same setting can give
+15 to 30 dBm. Go down by what the analyzer shows, a step at a time, and **write down the setting that gives 24 dBm on this board: that, not 4 dB, is where its
+firmware stops**, and 4 dB more than it is what the dummy load takes for long. The amplifier's own detector says the same without an analyzer: the monitor
+converter's input for it reads 0.68 V at 22 dBm and 0.97 V at 28 dBm at the amplifier's pin (its data sheet's curve). The controller's two limits (4 dB, and
+8 dB on the load) are fixed numbers today.
 
 - The second and third harmonics, 11.6 and 17.4 GHz, are above the spectrum analyzer. The 8720ES (to 20 GHz) shows what the low-pass filter takes off there; the harmonics themselves need an
   analyzer that reaches them, borrowed, before anything radiates.

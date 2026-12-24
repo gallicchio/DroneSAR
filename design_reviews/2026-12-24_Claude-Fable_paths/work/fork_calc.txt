@@ -1,0 +1,52 @@
+== regulators
+U41/U42 TPS7A4700 ANY-OUT (tps7a47 p13 eq.2, table 1): 1.4 + 3.2 (pin 6) + 0.4 (pin 10) = 5.0 V
+   U41 with R4102 fitted (pin 8, 1.6 V): 6.6 V  (R4102 is DNP)
+U43 TPS7A4901 (tps7a49 p14 eq.2) R1=66k5 R2=10k, VFB typ 1.185: Vout = 9.065 V
+U43 TPS7A4901 (tps7a49 p14 eq.2) R1=66k5 R2=10k, VREF min 1.176: Vout = 8.996 V
+U43 TPS7A4901 (tps7a49 p14 eq.2) R1=66k5 R2=10k, VREF typ 1.188: Vout = 9.088 V
+U43 TPS7A4901 (tps7a49 p14 eq.2) R1=66k5 R2=10k, VREF max 1.212: Vout = 9.272 V
+   divider current = 118.5 uA (>= 5 uA asked, p6 note 2); R2 = 10k <= 237k (p5)
+   soft start tSS = 1.4 ms/nF x 10 nF = 14 ms (p12 eq.1)
+== V12 input
+R4003 100R with 6.9 uF: corner 231 Hz
+R4003 100R with 3.0 uF: corner 531 Hz
+R4003 drop at 5 mA: 0.50 V; V12F at V12=10.5: 10.00 V; headroom over 9.07 V: 0.93 V
+R4003 drop at 6 mA: 0.60 V; V12F at V12=10.5: 9.90 V; headroom over 9.07 V: 0.83 V
+U43 dissipation at V12 = 26 V, 5 mA: 82 mW
+== V6 regulators: headroom and heat (estimates; currents from the interface document)
+V6=5.7 U41 5V_PA 0.7 A: headroom 0.70 V, P = 0.49 W, rise at RthJA 32.5 C/W (p6) = 16 C
+V6=5.7 U41 5V_PA 1.0 A: headroom 0.70 V, P = 0.70 W, rise at RthJA 32.5 C/W (p6) = 23 C
+V6=5.7 U42 5V_RX 0.8 A: headroom 0.70 V, P = 0.56 W, rise at RthJA 32.5 C/W (p6) = 18 C
+V6=6.0 U41 5V_PA 0.7 A: headroom 1.00 V, P = 0.70 W, rise at RthJA 32.5 C/W (p6) = 23 C
+V6=6.0 U41 5V_PA 1.0 A: headroom 1.00 V, P = 1.00 W, rise at RthJA 32.5 C/W (p6) = 32 C
+V6=6.0 U42 5V_RX 0.8 A: headroom 1.00 V, P = 0.80 W, rise at RthJA 32.5 C/W (p6) = 26 C
+V6=6.5 U41 5V_PA 0.7 A: headroom 1.50 V, P = 1.05 W, rise at RthJA 32.5 C/W (p6) = 34 C
+V6=6.5 U41 5V_PA 1.0 A: headroom 1.50 V, P = 1.50 W, rise at RthJA 32.5 C/W (p6) = 49 C
+V6=6.5 U42 5V_RX 0.8 A: headroom 1.50 V, P = 1.20 W, rise at RthJA 32.5 C/W (p6) = 39 C
+== ADS1115 dividers 100k / 49k9
+ratio = 0.3329, source resistance = 33.3 k
+   LF_OUT 9.07 V (op amp at its rail)   -> pin 3.02 V
+   LF_OUT 5.5 V (top of sweep, hot)     -> pin 1.83 V
+   V6 6.5 V                             -> pin 2.16 V
+   V6 5.7 V                             -> pin 1.90 V
+   V6 at D1's clamp 12.0 V              -> pin 3.99 V
+   9V0 9.07 V                           -> pin 3.02 V
+   9V0 = V12F 26 V (U43 shorted)        -> pin 8.66 V
+   corner of 33.3k with 100n: 48 Hz
+   FSR +-4.096: Zcm 6M || Zdiff 15.0M = 4.3M -> reads low by 0.77 %
+   FSR +-2.048: Zcm 6M || Zdiff 4.9M = 2.7M -> reads low by 1.22 %
+   FSR +-6.144: Zcm 10M || Zdiff 22.0M = 6.9M -> reads low by 0.48 %
+   with VDD = 0 and the source up: current into the pin's diode <= 91 uA (9.07 V / 100k), limit 10 mA (ads1115 p6)
+== Y1 load
+Voh 3.30 V: DC load 483 ohm -> 6.8 mA when high, 3.4 mA mean at 50 % duty; XO_R high = 3.07 V; REF_D high = 2.05 V
+Voh 2.97 V: DC load 483 ohm -> 6.1 mA when high, 3.1 mA mean at 50 % duty; XO_R high = 2.77 V; REF_D high = 1.84 V
+== U7 into J6
+50 ohm load at the cable's end, driver 0 ohm: 37 mA when high (19 mA mean), 1.85 Vpp at the load (11.4 dBm in the fundamental of a square wave)
+50 ohm load at the cable's end, driver 15 ohm: 32 mA when high (16 mA mean), 1.59 Vpp at the load (10.1 dBm in the fundamental of a square wave)
+50 ohm load at the cable's end, driver 29 ohm: 28 mA when high (14 mA mean), 1.40 Vpp at the load (9.0 dBm in the fundamental of a square wave)
+cable 1 m of 50 ohm coax (about 100 pF) into high impedance: C V f = 16.5 mA
+== I2C
+pull-up 4k7 to 3.3 V: 0.70 mA per line when low (TMP1075 asks <= 3 mA, tmp1075 p26; 24AA025E48 VOL at 3 mA, p3)
+rise time 0.8473 x 4k7 x Cb: 100 pF -> 398 ns, 200 pF -> 796 ns (limit 300 ns at 400 kHz, 24aa025e48 p4)
+== LP5907 output capacitance (limit 10 uF, lp5907 p7 table 6.6)
+3V3_PLL: 1u + 4u7 + 6 x 100n = 6.3 uF; 3V0_VCO: 1u + 4u7 + 10n = 5.71 uF; 3V3_D: 1u + 8 x 100n + 2 x 100p = 1.8 uF

@@ -1,0 +1,63 @@
+WALK from U14.5[IN] SKY13351
+NODE CAL_B
+  start   U14.5[IN] SKY13351  (passive)
+  series  C1401 10p RF  (pin 2 here, pin 1 on CAL_A)
+    NODE CAL_A
+      series  R1403 1k  (pin 2 here, pin 1 on TX_LOAD)
+        NODE TX_LOAD
+          shunt   R1401 100R  (pin 1 here, pin 2 on GND)
+          shunt   R1402 100R  (pin 1 here, pin 2 on GND)
+          pin     U13.5[RF4] PE42442  (passive)
+
+WALK from U14.1[OUT1] SKY13351
+NODE CAL_C
+  start   U14.1[OUT1] SKY13351  (passive)
+  series  C1403 10p RF  (pin 1 here, pin 2 on CAL_D)
+    NODE CAL_D
+      series  R1411 16R5  (pin 1 here, pin 2 on STAR_141)
+        NODE STAR_141
+          series  R1412 16R5  (pin 1 here, pin 2 on CAL_1)
+            NODE CAL_1
+              shunt   R1421 49R9  (pin 1 here, pin 2 on GND)
+              series  R1431 1k  (pin 1 here, pin 2 on ANT_R1)
+                NODE ANT_R1
+                  shunt   D20 ESD103-B1  (pin 1 here, pin 2 on GND)
+                  pin     FL20.1[IN] BPF 5.5GHz  (passive)
+                  pin     J3.1[In] SMA  (passive)
+          series  R1413 16R5  (pin 1 here, pin 2 on CAL_2)
+            NODE CAL_2
+              shunt   R1422 49R9  (pin 1 here, pin 2 on GND)
+              series  R1432 1k  (pin 1 here, pin 2 on ANT_R2)
+                NODE ANT_R2
+                  shunt   D30 ESD103-B1  (pin 1 here, pin 2 on GND)
+                  pin     FL30.1[IN] BPF 5.5GHz  (passive)
+                  pin     J4.1[In] SMA  (passive)
+
+WALK from U14.3[OUT2] SKY13351
+NODE CAL_P
+  start   U14.3[OUT2] SKY13351  (passive)
+  series  C1402 10p RF  (pin 1 here, pin 2 on CAL_Q)
+    NODE CAL_Q
+      shunt   R1404 49R9  (pin 1 here, pin 2 on GND)
+
+WALK from U14.4[VCTL2] SKY13351
+NODE CHOP
+  shunt   C1404 100p  (pin 1 here, pin 2 on GND)
+  start   U14.4[VCTL2] SKY13351  (input)
+  pin     U15.4[2Y] SN74LVC2G04  (output)
+
+WALK from U14.6[VCTL1] SKY13351
+NODE CHOP_N
+  shunt   C1405 100p  (pin 1 here, pin 2 on GND)
+  start   U14.6[VCTL1] SKY13351  (input)
+  pin     U15.3[2A] SN74LVC2G04  (input)
+  pin     U15.6[1Y] SN74LVC2G04  (output)
+
+WALK from U15.1[1A] SN74LVC2G04
+NODE CAL_CHOP_R
+  shunt   R2072 10k  (pin 1 here, pin 2 on GND)
+  start   U15.1[1A] SN74LVC2G04  (input)
+  series  R2071 330R  (pin 2 here, pin 1 on CAL_CHOP)
+    NODE CAL_CHOP
+      pin     J20.30[CAL_CHOP] 2x20  (tri_state)
+

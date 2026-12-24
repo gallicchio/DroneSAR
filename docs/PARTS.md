@@ -58,7 +58,9 @@ parts, so before the order it is worth a pass to merge odd resistor values.
 Marked by Jason on 2026-12-24: **the amplifier stays as it is for the first boards, unless a better one is in stock right before the
 build**, and a change of amplifier is the first item of a possible rev B. The second (2026-12-24, after the outside review): a buffer
 that tolerates a driven input without supply, between the header and the five lines that must not be high while the head has no power
-(SCK, MOSI, PLL_LE, RAMP_TRIG, PA_EN); the first boards keep that as a rule of the interface.
+(SCK, MOSI, PLL_LE, RAMP_TRIG, PA_EN); the first boards keep that as a rule of the interface. From the walk of every path (2026-12-24):
+a path to ground for DC at each transmit jack (10 k, or a diode as on the receive jacks: a charged antenna now meets a 10 pF capacitor and
+the switch's pin); a capacitor in series with the CLK jack; an 0805 for the spare throw's resistor, or none and the throw left unused.
 
 | what | why | what would be wanted | what it costs |
 |---|---|---|---|

@@ -230,7 +230,7 @@ def transmitter(c):
           RFC="TX_SW", RF1="TX_H", RF2="TX_V", RF3="TX_NC", RF4="TX_LOAD")
     c.two("C1301", C("100n"), "3V3_D", "GND")
     c.two("C1302", C("100p"), "3V3_D", "GND")
-    c.two("R1302", R("49R9"), "TX_NC", "GND")
+    c.two("R1302", R("49R9"), "TX_NC", "GND")               # an 0402, a sixteenth of a watt: the amplifier is never on with the switch here (HEAD_INTERFACE.md)
     c.two("C1303", C("10p RF"), "TX_H", "ANT_H")
     c.two("C1304", C("10p RF"), "TX_V", "ANT_V")
     c.add("J1", lib.sma(), SIG="ANT_H", GND="GND")
@@ -277,6 +277,9 @@ def receiver(c, k):
     # of Q together, in both receivers alike, and an image does not know it.
     d = "U%d" % (n + 2)
     m = n + 2
+    # 1.5 pF where the demodulator's data sheet draws 100 pF: CostasLink-FMC's value, and until measured it is theirs. The reason it can
+    # have: with the half nanohenry of an 0402 (an estimate) 1.5 pF is in series resonance near 5.8 GHz and is the smallest impedance a
+    # capacitor of that size can be there; 100 pF is 18 ohm of inductance. As an ideal capacitor it would be 18.8 ohm and cost 0.3 dB.
     c.two("C%d01" % m, C("1p5 RF"), "RX%d_BP" % k, "RX%d_P" % k)
     c.two("C%d02" % m, C("1p5 RF"), "RX%d_BN" % k, "RX%d_N" % k)
     c.two("C%d03" % m, C("10p RF"), "LO%d_BP" % k, "LO%d_P" % k)

@@ -1,0 +1,21 @@
+WALK from U15.1[1A] SN74LVC2G04
+NODE CAL_CHOP_R
+  shunt   R2072 10k  (pin 1 here, pin 2 on GND)
+  start   U15.1[1A] SN74LVC2G04  (input)
+  series  R2071 330R  (pin 2 here, pin 1 on CAL_CHOP)
+    NODE CAL_CHOP
+      pin     J20.30[CAL_CHOP] 2x20  (tri_state)
+
+WALK from U15.6[1Y] SN74LVC2G04
+NODE CHOP_N
+  shunt   C1405 100p  (pin 1 here, pin 2 on GND)
+  pin     U14.6[VCTL1] SKY13351  (input)
+  pin     U15.3[2A] SN74LVC2G04  (input)
+  start   U15.6[1Y] SN74LVC2G04  (output)
+
+WALK from U15.4[2Y] SN74LVC2G04
+NODE CHOP
+  shunt   C1404 100p  (pin 1 here, pin 2 on GND)
+  pin     U14.4[VCTL2] SKY13351  (input)
+  start   U15.4[2Y] SN74LVC2G04  (output)
+

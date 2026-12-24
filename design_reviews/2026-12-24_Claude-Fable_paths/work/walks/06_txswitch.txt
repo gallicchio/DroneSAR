@@ -1,0 +1,36 @@
+WALK from U13.22[RFC] PE42442
+NODE TX_SW
+  pin     FL2.3[OUT] LFCN-6000+  (passive)
+  shunt   R1301 10k  (pin 1 here, pin 2 on GND)
+  start   U13.22[RFC] PE42442  (passive)
+
+WALK from U13.14[RF1] PE42442
+NODE TX_H
+  start   U13.14[RF1] PE42442  (passive)
+  series  C1303 10p RF  (pin 1 here, pin 2 on ANT_H)
+    NODE ANT_H
+      pin     J1.1[In] SMA  (passive)
+
+WALK from U13.11[RF2] PE42442
+NODE TX_V
+  start   U13.11[RF2] PE42442  (passive)
+  series  C1304 10p RF  (pin 1 here, pin 2 on ANT_V)
+    NODE ANT_V
+      pin     J2.1[In] SMA  (passive)
+
+WALK from U13.8[RF3] PE42442
+NODE TX_NC
+  shunt   R1302 49R9  (pin 1 here, pin 2 on GND)
+  start   U13.8[RF3] PE42442  (passive)
+
+WALK from U13.5[RF4] PE42442
+NODE TX_LOAD
+  shunt   R1401 100R  (pin 1 here, pin 2 on GND)
+  shunt   R1402 100R  (pin 1 here, pin 2 on GND)
+  start   U13.5[RF4] PE42442  (passive)
+  series  R1403 1k  (pin 1 here, pin 2 on CAL_A)
+    NODE CAL_A
+      series  C1401 10p RF  (pin 1 here, pin 2 on CAL_B)
+        NODE CAL_B
+          pin     U14.5[IN] SKY13351  (passive)
+

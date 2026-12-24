@@ -1,0 +1,52 @@
+WALK from Y1.3[OUT] 50 MHz
+NODE XO
+  start   Y1.3[OUT] 50 MHz  (output)
+  series  R101 33R  (pin 1 here, pin 2 on XO_R)
+    NODE XO_R
+      pin     U6.5[D] SN65LVDS1  (input)
+      pin     U7.2[A] SN74LVC1G17-Q1  (input)
+      series  R102 150R  (pin 1 here, pin 2 on REF_D)
+        NODE REF_D
+          shunt   R103 300R  (pin 1 here, pin 2 on GND)
+          series  C102 100n  (pin 1 here, pin 2 on OSCIN)
+            NODE OSCIN
+              pin     U1.9[OSCin] LMX2491  (passive)
+
+WALK from U1.9[OSCin] LMX2491
+NODE OSCIN
+  start   U1.9[OSCin] LMX2491  (passive)
+  series  C102 100n  (pin 2 here, pin 1 on REF_D)
+    NODE REF_D
+      shunt   R103 300R  (pin 1 here, pin 2 on GND)
+      series  R102 150R  (pin 2 here, pin 1 on XO_R)
+        NODE XO_R
+          pin     U6.5[D] SN65LVDS1  (input)
+          pin     U7.2[A] SN74LVC1G17-Q1  (input)
+          series  R101 33R  (pin 2 here, pin 1 on XO)
+            NODE XO
+              pin     Y1.3[OUT] 50 MHz  (output)
+
+WALK from U1.10[OSCin*] LMX2491
+NODE OSCIN_N
+  start   U1.10[OSCin*] LMX2491  (passive)
+  series  C103 100n  (pin 1 here, pin 2 on REF_N)
+    NODE REF_N
+      shunt   R104 100R  (pin 1 here, pin 2 on GND)
+
+WALK from U6.4[Y] SN65LVDS1
+NODE CLKP
+  pin     J20.17[CLKP] 2x20  (passive)
+  start   U6.4[Y] SN65LVDS1  (passive)
+
+WALK from U6.3[Z] SN65LVDS1
+NODE CLKN
+  pin     J20.18[CLKN] 2x20  (passive)
+  start   U6.3[Z] SN65LVDS1  (passive)
+
+WALK from U7.4[Y] SN74LVC1G17-Q1
+NODE CLK_Y
+  start   U7.4[Y] SN74LVC1G17-Q1  (output)
+  series  R701 39R  (pin 1 here, pin 2 on CLK_J)
+    NODE CLK_J
+      pin     J6.1[In] MMCX  (passive)
+

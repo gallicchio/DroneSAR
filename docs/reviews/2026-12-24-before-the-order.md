@@ -59,11 +59,13 @@ A gate that has never failed proves nothing. Each was given the fault it exists 
 | 12-24 | six Claude agents | the design from first principles | the architecture sound; six things taken from Forstén without a reason ([2026-12-24-first-principles.md](2026-12-24-first-principles.md)) |
 | 12-24 | Kimi K3.1 Pro, effort max | circuit, layout, release, documents | "do not order as it is" on four findings; each answered, none by a changed part ([design_reviews](../../design_reviews/README.md)) |
 | 12-24 | Claude Opus, and Kimi K3.1 Pro at effort high | **the order's files alone**, each on its own copy | both: "upload after these changes". One blocker both found (U45), one that is not so, ten more: [design_reviews](../../design_reviews/README.md) has each |
-| 12-24 | Claude Fable | every signal path from the netlist, hop by hop, against the data sheets' application circuits | [PATHS.md](../PATHS.md) |
+| 12-24 | Claude Fable, with the netlist and the data sheets alone | every signal path hop by hop and every port of every chip against the data sheets' application circuits: 60 paths, 487 pins | **no wiring error**; 433 pins agree, 24 differ, 30 cannot be told. 25 differences, five with a consequence: [the walk](../../design_reviews/2026-12-24_Claude-Fable_paths/PATHS.md), [its answers](../../design_reviews/README.md) |
 
 What changed on the board after the order's review: U45's rotation in the upload; the four edge jacks are soldered by hand, like
 the frames and the header, and their lands lost their paste; R4102 (not fitted) lost its paste; nine parts gained a pin 1 dot;
-thin silkscreen strokes are 0.15 mm. No net, no part and no copper changed.
+thin silkscreen strokes are 0.15 mm. No net, no part and no copper changed. After the walk of the paths nothing on the board changed:
+one rule went into the controller's logic (the amplifier is never on with the switch on its spare throw, whose resistor is a sixteenth of a
+watt), and five into the interface and the bring-up.
 
 Not run: GPT-6.3 Astra, which the shared guide names first among outside reviewers. It is paid from Copilot's plan, which
 Jason has not offered for this board.
@@ -77,12 +79,13 @@ In the order I would bet on them, with what stands against each. None is known t
 | 1 | **A part turned at JLCPCB.** The upload's rotations are predictions from JLCPCB's drawings; none of this board's codes has been seen in a preview | The release stops unless every chip agrees with its own drawing. The preview is still the authority: `PLACEMENT_CHECKS.txt` lists all 30 groups of parts that can be turned wrong. Look hardest at D1 and D2: a suppressor reversed is a short across a supply |
 | 2 | **Holes under the chips left open.** 54 of the 1017 small holes stand in pads under paste and are labelled component holes; open, they drink the solder from under the power amplifier | The remark names them by size and count. Look for them among the filled holes in the production file before confirming |
 | 3 | **The chopper (SKY13351), 1 x 1 mm at 0.35 mm pitch**, bridged or open | 0.13 mm of mask between its pads; JLCPCB's X-ray is in the estimate. The radar's own path does not pass through it: it switches the calibration signal (step 10 of the bring-up) |
-| 4 | **The synthesizer does not lock, or not over the whole sweep.** The loop is simulated (`sim/pll_sweep.py`), not measured; the VCO's tuning curve is its data sheet's | Step 4 of [BRINGUP.md](../BRINGUP.md) tunes one frequency first. The loop filter's parts are 0402 and 0603 on the top: changeable |
+| 4 | **The synthesizer does not lock, or not over the whole sweep.** The loop is simulated (`sim/pll_sweep.py`), not measured; the VCO's tuning curve is its data sheet's; its RF input has -0.1 dBm typical in a window of -5 to +5 but -7 with three parts at their minimums together (the walk of the paths) | Step 4 of [BRINGUP.md](../BRINGUP.md) tunes one frequency first, and says what a starved input looks like and which resistor cures it. The loop filter's parts are 0402 and 0603 on the top: changeable |
 | 5 | **The amplifier's heat.** 186 C at the junction when the head is stacked on the digitizer with air on its top face only (`sim/thermal.py`, rough) | Moving air on both faces or a plate against the back is part of the build ([LAYOUT.md](../LAYOUT.md), "Ground, supplies, heat"); the bench never runs it without a fan; the amplifier stays off until step 7, and LOCK low switches it off in logic |
 | 6 | **The edge too thick for the jacks.** JLCPCB's tolerance on 1.6 mm allows 1.76 mm; the slot is 1.73 mm | The remark asks for 1.45 to 1.70 mm at the edge. The jacks go on by hand, so a tight edge costs a few strokes of a file, not a board |
 | 7 | **A consigned reel mixed up or late.** Three parts are sent to JLCPCB | Order only when all three show in the account; one spare of each |
 | 8 | **A header line driven while the head has no power** | A rule in the controller, simulated; step 1 of the bring-up powers the head with the header open |
-| 9 | **A level off by several dB** somewhere along 30 parts at 5.8 GHz | Each stage can be measured alone: MMCX jacks at the synthesizer, the clock and the four baseband outputs, a test pad on every supply |
+| 9 | **A level off by several dB.** The amplifier's gain alone is 29.5 to 36 dB by its data sheet: one attenuator setting gives 15 to 30 dBm from board to board | Step 7 sets each board's power from the analyzer or the amplifier's own detector, not from a table |
+| 10 | **Something else off by a few dB** somewhere along 30 parts at 5.8 GHz | Each stage can be measured alone: MMCX jacks at the synthesizer, the clock and the four baseband outputs, a test pad on every supply |
 
 ## Not verified
 

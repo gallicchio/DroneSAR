@@ -151,6 +151,8 @@ class Head:
             raise HeadError("one antenna, or two in turn")
         if cal and a != [0]:
             raise HeadError("the calibration path is behind the load's throw")
+        if armed and 3 in a:
+            raise HeadError("the spare throw ends in a sixteenth of a watt: nothing is transmitted into it (armed=False moves the switch there)")
         f = self.bus.read(FAULT)
         if f:
             raise HeadError("faults stand: %s. clear_faults() once they are understood" % self.faults(f))

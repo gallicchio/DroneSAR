@@ -1,0 +1,12 @@
+WALK from U2.16[RFOUT] HMC431LP4E
+NODE VCO
+  shunt   R201 150R  (pin 1 here, pin 2 on GND)
+  start   U2.16[RFOUT] HMC431LP4E  (passive)
+  series  R202 37R4  (pin 1 here, pin 2 on BUF_IN)
+    NODE BUF_IN
+      shunt   R203 150R  (pin 1 here, pin 2 on GND)
+      series  C402 10p RF  (pin 1 here, pin 2 on LNA4_I)
+        NODE LNA4_I
+          shunt   C401 0p2 RF  (pin 1 here, pin 2 on GND)
+          pin     U4.2[RFIN] QPL9503  (passive)
+

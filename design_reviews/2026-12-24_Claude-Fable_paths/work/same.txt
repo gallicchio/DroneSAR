@@ -1,0 +1,92 @@
+J3.1     vs J4.1    : SAME
+U21.7    vs U31.7   : SAME
+U21.1    vs U31.1   : SAME
+U21.2    vs U31.2   : SAME
+U22.9    vs U32.9   : SAME
+U22.10   vs U32.10  : SAME
+U22.3    vs U32.3   : SAME
+U22.4    vs U32.4   : SAME
+U22.15   vs U32.15  : SAME
+U22.16   vs U32.16  : SAME
+U22.3    vs U22.16  : DIFFERENT
+      -                      pin     X.4[ILO] ADL5380  (passive)
+      +                      pin     X.15[QLO] ADL5380  (passive)
+      -  start   X.3[IHI] ADL5380  (passive)
+      +  start   X.16[QHI] ADL5380  (passive)
+U22.4    vs U22.15  : DIFFERENT
+      -                      pin     X.3[IHI] ADL5380  (passive)
+      +                      pin     X.16[QHI] ADL5380  (passive)
+      -  start   X.4[ILO] ADL5380  (passive)
+      +  start   X.15[QLO] ADL5380  (passive)
+U23.10   vs U33.10  : DIFFERENT
+      -          pin     X.1[I1P] 2x20  (passive)
+      +          pin     X.9[I2P] 2x20  (passive)
+U23.11   vs U33.11  : DIFFERENT
+      -          pin     X.2[I1N] 2x20  (passive)
+      +          pin     X.10[I2N] 2x20  (passive)
+U24.10   vs U34.10  : DIFFERENT
+      +          pin     X.13[Q2P] 2x20  (passive)
+      -          pin     X.5[Q1P] 2x20  (passive)
+U24.11   vs U34.11  : DIFFERENT
+      -          pin     X.6[Q1N] 2x20  (passive)
+      +          pin     X.14[Q2N] 2x20  (passive)
+U23.10   vs U24.10  : DIFFERENT
+      -          pin     X.1[I1P] 2x20  (passive)
+      +          pin     X.5[Q1P] 2x20  (passive)
+U23.11   vs U24.11  : DIFFERENT
+      -          pin     X.2[I1N] 2x20  (passive)
+      +          pin     X.6[Q1N] 2x20  (passive)
+U23.9    vs U24.9   : SAME
+U23.9    vs U33.9   : SAME
+U23.9    vs U34.9   : SAME
+U4.7     vs U21.7   : DIFFERENT
+      -      pin     X.1[IN] BPF 5.5GHz  (passive)
+      +      pin     X.1[UNBAL] HHM1907B1  (passive)
+U4.1     vs U21.1   : SAME
+J20.21   vs J20.22  : DIFFERENT
+      -      pin     X.14[CLK] LMX2491  (input)
+      -      pin     X.17[CLK] PE43711  (input)
+      +      pin     X.15[DATA] LMX2491  (input)
+      +      pin     X.18[SI] PE43711  (input)
+      -  start   X.21[SCK] 2x20  (tri_state)
+      +  start   X.22[MOSI] 2x20  (tri_state)
+J20.24   vs J20.25  : DIFFERENT
+      -      pin     X.16[LE] LMX2491  (input)
+      +      pin     X.16[LE] PE43711  (input)
+      -  start   X.24[PLL_LE] 2x20  (tri_state)
+      +  start   X.25[ATT_LE] 2x20  (tri_state)
+J20.24   vs J20.26  : DIFFERENT
+      -      pin     X.16[LE] LMX2491  (input)
+      +      pin     X.20[TRIG1] LMX2491  (input)
+      -  start   X.24[PLL_LE] 2x20  (tri_state)
+      +  start   X.26[RAMP_TRIG] 2x20  (tri_state)
+J20.24   vs J20.29  : DIFFERENT
+      -      pin     X.16[LE] LMX2491  (input)
+      +      pin     X.5[PA_EN] QPA9501  (input)
+      -  start   X.24[PLL_LE] 2x20  (tri_state)
+      +  start   X.29[PA_EN] 2x20  (tri_state)
+J20.24   vs J20.30  : DIFFERENT
+      -      pin     X.16[LE] LMX2491  (input)
+      +      pin     X.1[1A] SN74LVC2G04  (input)
+      -  start   X.24[PLL_LE] 2x20  (tri_state)
+      +  start   X.30[CAL_CHOP] 2x20  (tri_state)
+J20.24   vs J20.31  : DIFFERENT
+      -      pin     X.16[LE] LMX2491  (input)
+      +      pin     X.17[V1] PE42442  (input)
+      -  start   X.24[PLL_LE] 2x20  (tri_state)
+      +  start   X.31[TX_SEL0] 2x20  (tri_state)
+J20.24   vs J20.32  : DIFFERENT
+      -      pin     X.16[LE] LMX2491  (input)
+      +      pin     X.18[V2] PE42442  (input)
+      -  start   X.24[PLL_LE] 2x20  (tri_state)
+      +  start   X.32[TX_SEL1] 2x20  (tri_state)
+U1.12    vs U1.17   : DIFFERENT
+      -      pin     X.27[RAMP_FLAG] 2x20  (input)
+      +      pin     X.23[MISO] 2x20  (input)
+      -  start   X.12[MOD] LMX2491  (output)
+      +  start   X.17[MUXout] LMX2491  (output)
+U1.12    vs U1.21   : DIFFERENT
+      -      pin     X.27[RAMP_FLAG] 2x20  (input)
+      +      pin     X.28[LOCK] 2x20  (input)
+      -  start   X.12[MOD] LMX2491  (output)
+      +  start   X.21[TRIG2] LMX2491  (output)

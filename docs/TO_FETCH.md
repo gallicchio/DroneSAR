@@ -30,6 +30,8 @@ Each with why it matters and what waits on it. Papers and other people's files g
 | what | why |
 |---|---|
 | YXC YSO110TR 50 MHz: its phase noise at 100 Hz to 1 MHz offset | Not in its data sheet. It counts as much as the synthesizer's own noise. Ask the maker, or measure the first one |
+| Murata LQW15AN18NJ00D (the 18 nH choke on each QPL9503): its data sheet, for its self-resonance | Qorvo's circuit names Coilcraft 0402CS-18NXJL. Both are wire-wound. Listings give 4.5 GHz for the Murata and Coilcraft's page 3.1 GHz typical: above either the choke is a small capacitance across the line, 0.03 pF against 0.10 pF by those figures (an estimate; nothing read from a maker's sheet) |
+| The bias curves of the two capacitors at the 9 V regulator's input (4.7 uF and 2.2 uF, 50 V) | The regulator asks 2.2 uF; some 2.5 uF are left at a full 6S pack by typical curves, which is an estimate |
 | YXC YSO110TR: how far over 3.3 V its supply may be, and its absolute maximum | Its sheet says "1.8 V ~ 3.3 V" and no more. Its regulator is 3.3 V within 2 %, so up to 3.37 V: 66 mV over a literal reading. Nearly every oscillator of this kind allows 10 %, but that is not this maker's word (an outside review, 2026-12-24) |
 | ~~Qorvo QPA9501: supply current against output power~~ | Found on 2026-12-24 in the data sheet we had: the efficiency curve on page 5 gives it (0.35 A idle, 0.50 A at 100 mW, 0.66 A at 250 mW at our jack). **Still wanted from Qorvo: any curve at 3.3 V**, which the data sheet allows and does not show |
 

@@ -1,0 +1,29 @@
+U43: lib=Package_SO:HVSSOP-8-1EP_3x3mm_P0.65mm_EP1.57x1.89mm value=TPS7A4901 layer=F.Cu at=['171.5', '147.8'] attr=['smd'] dnp_token=False
+   LCSC=C16430
+   pad     smd        net=-                              fn=
+   pad     smd        net=-                              fn=
+   pad     smd        net=-                              fn=
+   pad     smd        net=-                              fn=
+   pad   1 smd        net=9V0                            fn=
+   pad   2 smd        net=FB_9V                          fn=
+   pad   3 smd        net=unconnected-(U43-NC-Pad3)      fn=
+   pad   4 smd        net=GND                            fn=
+   pad   5 smd        net=V12F                           fn=
+   pad   6 smd        net=NR_43                          fn=
+   pad   7 smd        net=unconnected-(U43-DNC-Pad7)     fn=
+   pad   8 smd        net=V12F                           fn=
+   pad   9 smd        net=GND                            fn=
+R4102: lib=Resistor_SMD:R_0402_1005Metric value=0R layer=F.Cu at=['165.11', '144.4'] attr=['smd', 'dnp'] dnp_token=False
+   LCSC=C17168
+   pad   1 smd        net=SET16_41                       fn=
+   pad   2 smd        net=GND                            fn=
+R4101: lib=Resistor_SMD:R_0402_1005Metric value=0R layer=F.Cu at=['162.49', '144.4', '180'] attr=['smd'] dnp_token=False
+   LCSC=C17168
+   pad   1 smd        net=SET32_41                       fn=
+   pad   2 smd        net=GND                            fn=
+Y1: lib=Oscillator:Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm value=50 MHz layer=F.Cu at=['205.6', '138'] attr=['smd'] dnp_token=False
+   LCSC=C5203552
+   pad   1 smd        net=3V3_PLL                        fn=
+   pad   2 smd        net=GND                            fn=
+   pad   3 smd        net=XO                             fn=
+   pad   4 smd        net=3V3_PLL                        fn=

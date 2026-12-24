@@ -1,0 +1,76 @@
+WALK from J3.1[In] SMA
+NODE ANT_R1
+  shunt   D20 ESD103-B1  (pin 1 here, pin 2 on GND)
+  pin     FL20.1[IN] BPF 5.5GHz  (passive)
+  start   J3.1[In] SMA  (passive)
+  series  R1431 1k  (pin 2 here, pin 1 on CAL_1)
+    NODE CAL_1
+      shunt   R1421 49R9  (pin 1 here, pin 2 on GND)
+      series  R1412 16R5  (pin 2 here, pin 1 on STAR_141)
+        NODE STAR_141
+          series  R1411 16R5  (pin 2 here, pin 1 on CAL_D)
+            NODE CAL_D
+              series  C1403 10p RF  (pin 2 here, pin 1 on CAL_C)
+                NODE CAL_C
+                  pin     U14.1[OUT1] SKY13351  (passive)
+          series  R1413 16R5  (pin 1 here, pin 2 on CAL_2)
+            NODE CAL_2
+              shunt   R1422 49R9  (pin 1 here, pin 2 on GND)
+              series  R1432 1k  (pin 1 here, pin 2 on ANT_R2)
+                NODE ANT_R2
+                  shunt   D30 ESD103-B1  (pin 1 here, pin 2 on GND)
+                  pin     FL30.1[IN] BPF 5.5GHz  (passive)
+                  pin     J4.1[In] SMA  (passive)
+                  through FL30 BPF 5.5GHz: pin FL30.2[GND] BPF 5.5GHz is on GND
+                  through FL30 BPF 5.5GHz: from pin 1 to pin FL30.3[OUT] BPF 5.5GHz on RX2_F
+                    NODE RX2_F
+                      series  C3102 10p RF  (pin 1 here, pin 2 on LNA31_I)
+                        NODE LNA31_I
+                          shunt   C3101 0p2 RF  (pin 1 here, pin 2 on GND)
+                          pin     U31.2[RFIN] QPL9503  (passive)
+  through FL20 BPF 5.5GHz: pin FL20.2[GND] BPF 5.5GHz is on GND
+  through FL20 BPF 5.5GHz: from pin 1 to pin FL20.3[OUT] BPF 5.5GHz on RX1_F
+    NODE RX1_F
+      series  C2102 10p RF  (pin 1 here, pin 2 on LNA21_I)
+        NODE LNA21_I
+          shunt   C2101 0p2 RF  (pin 1 here, pin 2 on GND)
+          pin     U21.2[RFIN] QPL9503  (passive)
+
+WALK from J4.1[In] SMA
+NODE ANT_R2
+  shunt   D30 ESD103-B1  (pin 1 here, pin 2 on GND)
+  pin     FL30.1[IN] BPF 5.5GHz  (passive)
+  start   J4.1[In] SMA  (passive)
+  series  R1432 1k  (pin 2 here, pin 1 on CAL_2)
+    NODE CAL_2
+      shunt   R1422 49R9  (pin 1 here, pin 2 on GND)
+      series  R1413 16R5  (pin 2 here, pin 1 on STAR_141)
+        NODE STAR_141
+          series  R1411 16R5  (pin 2 here, pin 1 on CAL_D)
+            NODE CAL_D
+              series  C1403 10p RF  (pin 2 here, pin 1 on CAL_C)
+                NODE CAL_C
+                  pin     U14.1[OUT1] SKY13351  (passive)
+          series  R1412 16R5  (pin 1 here, pin 2 on CAL_1)
+            NODE CAL_1
+              shunt   R1421 49R9  (pin 1 here, pin 2 on GND)
+              series  R1431 1k  (pin 1 here, pin 2 on ANT_R1)
+                NODE ANT_R1
+                  shunt   D20 ESD103-B1  (pin 1 here, pin 2 on GND)
+                  pin     FL20.1[IN] BPF 5.5GHz  (passive)
+                  pin     J3.1[In] SMA  (passive)
+                  through FL20 BPF 5.5GHz: pin FL20.2[GND] BPF 5.5GHz is on GND
+                  through FL20 BPF 5.5GHz: from pin 1 to pin FL20.3[OUT] BPF 5.5GHz on RX1_F
+                    NODE RX1_F
+                      series  C2102 10p RF  (pin 1 here, pin 2 on LNA21_I)
+                        NODE LNA21_I
+                          shunt   C2101 0p2 RF  (pin 1 here, pin 2 on GND)
+                          pin     U21.2[RFIN] QPL9503  (passive)
+  through FL30 BPF 5.5GHz: pin FL30.2[GND] BPF 5.5GHz is on GND
+  through FL30 BPF 5.5GHz: from pin 1 to pin FL30.3[OUT] BPF 5.5GHz on RX2_F
+    NODE RX2_F
+      series  C3102 10p RF  (pin 1 here, pin 2 on LNA31_I)
+        NODE LNA31_I
+          shunt   C3101 0p2 RF  (pin 1 here, pin 2 on GND)
+          pin     U31.2[RFIN] QPL9503  (passive)
+

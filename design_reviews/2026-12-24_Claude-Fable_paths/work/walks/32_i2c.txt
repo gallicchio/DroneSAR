@@ -1,0 +1,16 @@
+WALK from J20.33[SDA] 2x20
+NODE SDA
+  start   J20.33[SDA] 2x20  (open_collector)
+  shunt   R5101 4k7  (pin 2 here, pin 1 on 3V3_D)
+  pin     U51.3[SDA] 24AA025E48  (open_collector)
+  pin     U52.1[SDA] TMP1075  (open_collector)
+  pin     U53.9[SDA] ADS1115  (open_collector)
+
+WALK from J20.34[SCL] 2x20
+NODE SCL
+  start   J20.34[SCL] 2x20  (open_collector)
+  shunt   R5102 4k7  (pin 2 here, pin 1 on 3V3_D)
+  pin     U51.1[SCL] 24AA025E48  (input)
+  pin     U52.2[SCL] TMP1075  (input)
+  pin     U53.10[SCL] ADS1115  (input)
+

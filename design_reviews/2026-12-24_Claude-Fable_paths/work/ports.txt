@@ -1,0 +1,539 @@
+== D1 SMAJ7.0A (Diode_SMD:D_SMA) sheet /power/
+     1 K          passive      V6                           
+     2 A          passive      GND                          
+== D2 SMAJ26A (Diode_SMD:D_SMA) sheet /power/
+     1 K          passive      V12F                         
+     2 A          passive      GND                          
+== D20 ESD103-B1 (DroneSAR-C:Infineon_TSLP-2-20) sheet /receiver_1/
+     1 A1         passive      ANT_R1                       FL20.1(BPF 5.5GHz) J3.1(SMA) R1431.2(1k)
+     2 A2         passive      GND                          
+== D30 ESD103-B1 (DroneSAR-C:Infineon_TSLP-2-20) sheet /receiver_2/
+     1 A1         passive      ANT_R2                       FL30.1(BPF 5.5GHz) J4.1(SMA) R1432.2(1k)
+     2 A2         passive      GND                          
+== FL1 BPF 5.5GHz (DroneSAR-C:TDK_DEA165538BT-2263A1) sheet /oscillator/
+     1 IN         passive      BUF_OUT                      C406.2(5p6 RF) C407.1(0p4 RF)
+     2 GND        power_in     GND                          
+     3 OUT        passive      SYN                          R411.1(16R5) R501.1(115R) R503.1(270R)
+== FL2 LFCN-6000+ (DroneSAR-C:MiniCircuits_FV1206) sheet /transmitter/
+     1 IN         passive      PA_F                         C1209.2(10p RF)
+     2 GND        power_in     GND                          
+     3 OUT        passive      TX_SW                        R1301.1(10k) U13.22(PE42442)
+     4 GND        power_in     GND                          
+== FL20 BPF 5.5GHz (DroneSAR-C:TDK_DEA165538BT-2263A1) sheet /receiver_1/
+     1 IN         passive      ANT_R1                       D20.1(ESD103-B1) J3.1(SMA) R1431.2(1k)
+     2 GND        power_in     GND                          
+     3 OUT        passive      RX1_F                        C2102.1(10p RF)
+== FL30 BPF 5.5GHz (DroneSAR-C:TDK_DEA165538BT-2263A1) sheet /receiver_2/
+     1 IN         passive      ANT_R2                       D30.1(ESD103-B1) J4.1(SMA) R1432.2(1k)
+     2 GND        power_in     GND                          
+     3 OUT        passive      RX2_F                        C3102.1(10p RF)
+== J1 SMA (DroneSAR-C:SMA_EndLaunch_Amphenol_132322) sheet /transmitter/
+     1 In         passive      ANT_H                        C1303.2(10p RF)
+     2 Ext        passive      GND                          
+== J2 SMA (DroneSAR-C:SMA_EndLaunch_Amphenol_132322) sheet /transmitter/
+     1 In         passive      ANT_V                        C1304.2(10p RF)
+     2 Ext        passive      GND                          
+== J3 SMA (DroneSAR-C:SMA_EndLaunch_Amphenol_132322) sheet /receiver_1/
+     1 In         passive      ANT_R1                       D20.1(ESD103-B1) FL20.1(BPF 5.5GHz) R1431.2(1k)
+     2 Ext        passive      GND                          
+== J4 SMA (DroneSAR-C:SMA_EndLaunch_Amphenol_132322) sheet /receiver_2/
+     1 In         passive      ANT_R2                       D30.1(ESD103-B1) FL30.1(BPF 5.5GHz) R1432.2(1k)
+     2 Ext        passive      GND                          
+== J5 MMCX (DroneSAR-C:MMCX_Vertical_THT_4Legs) sheet /oscillator/
+     1 In         passive      SYN_J                        R503.2(270R)
+     2 Ext        passive      GND                          
+== J6 MMCX (DroneSAR-C:MMCX_Vertical_THT_4Legs) sheet /synthesizer/
+     1 In         passive      CLK_J                        R701.2(39R)
+     2 Ext        passive      GND                          
+== J7 MMCX (DroneSAR-C:MMCX_Vertical_THT_4Legs) sheet /baseband_1/
+     1 In         passive      I1P                          C2331.2(3n3 C0G) J20.1(2x20) R2341.1(536R)
+     2 Ext        passive      GND                          
+== J8 MMCX (DroneSAR-C:MMCX_Vertical_THT_4Legs) sheet /baseband_1/
+     1 In         passive      Q1P                          C2431.2(3n3 C0G) J20.5(2x20) R2441.1(536R)
+     2 Ext        passive      GND                          
+== J9 MMCX (DroneSAR-C:MMCX_Vertical_THT_4Legs) sheet /baseband_2/
+     1 In         passive      I2P                          C3331.2(3n3 C0G) J20.9(2x20) R3341.1(536R)
+     2 Ext        passive      GND                          
+== J10 MMCX (DroneSAR-C:MMCX_Vertical_THT_4Legs) sheet /baseband_2/
+     1 In         passive      Q2P                          C3431.2(3n3 C0G) J20.13(2x20) R3441.1(536R)
+     2 Ext        passive      GND                          
+== J20 2x20 (Connector_PinHeader_2.54mm:PinHeader_2x20_P2.54mm_Vertical) sheet /connector/
+     1 I1P        passive      I1P                          C2331.2(3n3 C0G) J7.1(MMCX) R2341.1(536R)
+     2 I1N        passive      I1N                          C2332.2(3n3 C0G) R2342.1(536R)
+     3 GND        power_in     GND                          
+     4 GND        power_in     GND                          
+     5 Q1P        passive      Q1P                          C2431.2(3n3 C0G) J8.1(MMCX) R2441.1(536R)
+     6 Q1N        passive      Q1N                          C2432.2(3n3 C0G) R2442.1(536R)
+     7 GND        power_in     GND                          
+     8 GND        power_in     GND                          
+     9 I2P        passive      I2P                          C3331.2(3n3 C0G) J9.1(MMCX) R3341.1(536R)
+    10 I2N        passive      I2N                          C3332.2(3n3 C0G) R3342.1(536R)
+    11 GND        power_in     GND                          
+    12 GND        power_in     GND                          
+    13 Q2P        passive      Q2P                          C3431.2(3n3 C0G) J10.1(MMCX) R3441.1(536R)
+    14 Q2N        passive      Q2N                          C3432.2(3n3 C0G) R3442.1(536R)
+    15 GND        power_in     GND                          
+    16 GND        power_in     GND                          
+    17 CLKP       passive      CLKP                         U6.4(SN65LVDS1)
+    18 CLKN       passive      CLKN                         U6.3(SN65LVDS1)
+    19 GND        power_in     GND                          
+    20 GND        power_in     GND                          
+    21 SCK        tri_state    SCK                          R2011.1(330R)
+    22 MOSI       tri_state    MOSI                         R2021.1(330R)
+    23 MISO       input        MISO                         R2111.2(100R)
+    24 PLL_LE     tri_state    PLL_LE                       R2031.1(330R)
+    25 ATT_LE     tri_state    ATT_LE                       R2041.1(330R)
+    26 RAMP_TRIG  tri_state    RAMP_TRIG                    R2051.1(330R)
+    27 RAMP_FLAG  input        RAMP_FLAG                    R2121.2(100R)
+    28 LOCK       input        LOCK                         R2131.2(100R)
+    29 PA_EN      tri_state    PA_EN                        R2061.1(330R)
+    30 CAL_CHOP   tri_state    CAL_CHOP                     R2071.1(330R)
+    31 TX_SEL0    tri_state    TX_SEL0                      R2081.1(330R)
+    32 TX_SEL1    tri_state    TX_SEL1                      R2091.1(330R)
+    33 SDA        open_collector SDA                          R5101.2(4k7) U51.3(24AA025E48) U52.1(TMP1075) U53.9(ADS1115)
+    34 SCL        open_collector SCL                          R5102.2(4k7) U51.1(24AA025E48) U52.2(TMP1075) U53.10(ADS1115)
+    35 GND        power_in     GND                          
+    36 GND        power_in     GND                          
+    37 V6         passive      V6                           
+    38 V6         passive      V6                           
+    39 V6         passive      V6                           
+    40 V12        passive      V12                          R4003.1(100R)
+== T20 HHM1907B1 (DroneSAR-C:Balun_TDK_HHM1907B1) sheet /receiver_1/
+     1 UNBAL      passive      RX1_A                        C2106.2(5p6 RF) C2107.1(0p4 RF)
+     2 BAL1       passive      RX1_BP                       C2201.1(1p5 RF)
+     3 BAL2       passive      RX1_BN                       C2202.1(1p5 RF)
+     4 GND        power_in     GND                          
+== T21 HHM1907B1 (DroneSAR-C:Balun_TDK_HHM1907B1) sheet /receiver_1/
+     1 UNBAL      passive      LO_1                         R422.2(16R5)
+     2 BAL1       passive      LO1_BP                       C2203.1(10p RF)
+     3 BAL2       passive      LO1_BN                       C2204.1(10p RF)
+     4 GND        power_in     GND                          
+== T30 HHM1907B1 (DroneSAR-C:Balun_TDK_HHM1907B1) sheet /receiver_2/
+     1 UNBAL      passive      RX2_A                        C3106.2(5p6 RF) C3107.1(0p4 RF)
+     2 BAL1       passive      RX2_BP                       C3201.1(1p5 RF)
+     3 BAL2       passive      RX2_BN                       C3202.1(1p5 RF)
+     4 GND        power_in     GND                          
+== T31 HHM1907B1 (DroneSAR-C:Balun_TDK_HHM1907B1) sheet /receiver_2/
+     1 UNBAL      passive      LO_2                         R423.2(16R5)
+     2 BAL1       passive      LO2_BP                       C3203.1(10p RF)
+     3 BAL2       passive      LO2_BN                       C3204.1(10p RF)
+     4 GND        power_in     GND                          
+== U1 LMX2491 (Package_DFN_QFN:Texas_RTW_WQFN-24-1EP_4x4mm_P0.5mm_EP2.7x2.7mm) sheet /synthesizer/
+     1 GND        power_in     GND                          
+     2 GND        power_in     GND                          
+     3 GND        power_in     GND                          
+     4 Fin        passive      FIN                          C501.2(100p)
+     5 Fin*       passive      FIN_N                        C502.1(100p)
+     6 Vcc        power_in     3V3_PLL                      
+     7 Vcc        power_in     3V3_PLL                      
+     8 Vcc        power_in     3V3_PLL                      
+     9 OSCin      passive      OSCIN                        C102.2(100n)
+    10 OSCin*     passive      OSCIN_N                      C103.1(100n)
+    11 GND        power_in     GND                          
+    12 MOD        output       RAMP_FLAG_R                  R2121.1(100R)
+    13 CE         input        PLL_CE                       R112.2(10k)
+    14 CLK        input        SCK_R                        R2011.2(330R) R2012.1(10k) U11.17(PE43711)
+    15 DATA       input        MOSI_R                       R2021.2(330R) R2022.1(10k) U11.18(PE43711)
+    16 LE         input        PLL_LE_R                     R2031.2(330R) R2032.1(10k)
+    17 MUXout     output       MISO_R                       R2111.1(100R)
+    18 Vcc        power_in     3V3_PLL                      
+    19 Vcc        power_in     3V3_PLL                      
+    20 TRIG1      input        RAMP_TRIG_R                  R2051.2(330R) R2052.1(10k)
+    21 TRIG2      output       LOCK_R                       R2131.1(100R)
+    22 Vcp        power_in     5V_CP                        
+    23 Rset       no_connect   unconnected-(U1-Rset-Pad23)  
+    24 CPout      passive      CP                           C301.1(100p) R301.1(49R9)
+    25 DAP        power_in     GND                          
+== U2 HMC431LP4E (Package_DFN_QFN:QFN-24-1EP_4x4mm_P0.5mm_EP2.6x2.6mm) sheet /synthesizer/
+     1 NC         power_in     GND                          
+     2 NC         passive      GND                          
+     3 NC         passive      GND                          
+     4 NC         passive      GND                          
+     5 NC         passive      GND                          
+     6 NC         passive      GND                          
+     7 NC         passive      GND                          
+     8 NC         passive      GND                          
+     9 NC         passive      GND                          
+    10 NC         passive      GND                          
+    11 NC         passive      GND                          
+    12 NC         passive      GND                          
+    13 NC         passive      GND                          
+    14 NC         passive      GND                          
+    15 GND        power_in     GND                          
+    16 RFOUT      passive      VCO                          R201.1(150R) R202.1(37R4)
+    17 NC         passive      GND                          
+    18 NC         passive      GND                          
+    19 NC         passive      GND                          
+    20 VCC        power_in     3V0_VCO                      
+    21 NC         passive      GND                          
+    22 VTUNE      passive      VTUNE                        C304.1(330p) R303.2(100R)
+    23 NC         passive      GND                          
+    24 NC         passive      GND                          
+    25 EP         power_in     GND                          
+== U3 OPA1611 (Package_SO:SOIC-8_3.9x4.9mm_P1.27mm) sheet /synthesizer/
+     1 NC         no_connect   unconnected-(U3-NC-Pad1)     
+     2 IN-        passive      LF_IN                        C303.1(82p) R301.2(49R9) R302.1(620R)
+     3 IN+        passive      LF_REF                       C305.1(1u) R304.2(10k) R305.1(10k)
+     4 V-         power_in     GND                          
+     5 NC         no_connect   unconnected-(U3-NC-Pad5)     
+     6 OUT        passive      LF_OUT                       C302.2(4n7 C0G) C303.2(82p) R303.1(100R) R5311.1(100k)
+     7 V+         power_in     9V0                          
+     8 NC         no_connect   unconnected-(U3-NC-Pad8)     
+== U4 QPL9503 (DroneSAR-C:Qorvo_DFN-8-1EP_2x2mm_P0.5mm_QPL9503) sheet /oscillator/
+     1 Vbias      passive      LNA4_B                       R401.2(4k3)
+     2 RFIN       passive      LNA4_I                       C401.1(0p2 RF) C402.2(10p RF)
+     3 NC         power_in     GND                          
+     4 GND        power_in     GND                          
+     5 SD         passive      GND                          
+     6 GND        power_in     GND                          
+     7 RFOUT      passive      LNA4_O                       C406.1(5p6 RF) L401.2(18n)
+     8 NC         power_in     GND                          
+     9 EP         power_in     GND                          
+== U6 SN65LVDS1 (Package_TO_SOT_SMD:SOT-23-5) sheet /synthesizer/
+     1 VCC        power_in     3V3_D                        
+     2 GND        power_in     GND                          
+     3 Z          passive      CLKN                         J20.18(2x20)
+     4 Y          passive      CLKP                         J20.17(2x20)
+     5 D          input        XO_R                         R101.2(33R) R102.1(150R) U7.2(SN74LVC1G17-Q1)
+== U7 SN74LVC1G17-Q1 (Package_TO_SOT_SMD:SOT-353_SC-70-5) sheet /synthesizer/
+     1 NC         no_connect   unconnected-(U7-NC-Pad1)     
+     2 A          input        XO_R                         R101.2(33R) R102.1(150R) U6.5(SN65LVDS1)
+     3 GND        power_in     GND                          
+     4 Y          output       CLK_Y                        R701.1(39R)
+     5 VCC        power_in     3V3_D                        
+== U11 PE43711 (DroneSAR-C:pSemi_QFN-24-1EP_4x4mm_P0.5mm_EP2.75mm) sheet /transmitter/
+     1 C0.25      input        GND                          
+     2 VDD        power_in     3V3_D                        
+     3 P/S        input        3V3_D                        
+     4 GND        power_in     GND                          
+     5 RF1        passive      TX_B                         R1102.2(52R3) R1103.1(115R)
+     6 GND        power_in     GND                          
+     7 GND        power_in     GND                          
+     8 GND        power_in     GND                          
+     9 GND        power_in     GND                          
+    10 GND        power_in     GND                          
+    11 GND        power_in     GND                          
+    12 GND        power_in     GND                          
+    13 GND        power_in     GND                          
+    14 RF2        passive      TX_C                         C1201.1(10p RF)
+    15 GND        power_in     GND                          
+    16 LE         input        ATT_LE_R                     R2041.2(330R) R2042.1(10k)
+    17 CLK        input        SCK_R                        R2011.2(330R) R2012.1(10k) U1.14(LMX2491)
+    18 SI         input        MOSI_R                       R2021.2(330R) R2022.1(10k) U1.15(LMX2491)
+    19 C16        input        GND                          
+    20 C8         input        GND                          
+    21 C4         input        GND                          
+    22 C2         input        GND                          
+    23 C1         input        GND                          
+    24 C0.5       input        GND                          
+    25 GND        power_in     GND                          
+== U12 QPA9501 (DroneSAR-C:Qorvo_QFN-20-1EP_4x4mm_P0.5mm_QPA9501) sheet /transmitter/
+     1 NC         power_in     GND                          
+     2 GND        power_in     GND                          
+     3 RFIN       passive      PA_IN                        C1201.2(10p RF)
+     4 GND        power_in     GND                          
+     5 PA_EN      input        PA_EN_R                      R2061.2(330R) R2062.1(10k)
+     6 NC         power_in     GND                          
+     7 DET_ALT    no_connect   unconnected-(U12-DET_ALT-Pad7) 
+     8 NC         power_in     GND                          
+     9 VCC3       power_in     5V_PA                        
+    10 DET        passive      PA_DET                       C1208.1(220p) R1204.1(27k4) U53.4(ADS1115)
+    11 GND        power_in     GND                          
+    12 GND        power_in     GND                          
+    13 RFOUT      passive      PA_OUT                       C1209.1(10p RF)
+    14 GND        power_in     GND                          
+    15 GND        power_in     GND                          
+    16 GND        power_in     GND                          
+    17 GND        power_in     GND                          
+    18 VCC3       power_in     5V_PA                        
+    19 VCC2       power_in     5V_PA                        
+    20 VCC1       power_in     PA_V1                        C1202.1(100n) R1201.2(27R)
+    21 EP         power_in     GND                          
+== U13 PE42442 (DroneSAR-C:pSemi_QFN-24-1EP_4x4mm_P0.5mm_EP2.75mm) sheet /transmitter/
+     1 GND        power_in     GND                          
+     2 GND        passive      GND                          
+     3 GND        passive      GND                          
+     4 GND        passive      GND                          
+     5 RF4        passive      TX_LOAD                      R1401.1(100R) R1402.1(100R) R1403.1(1k)
+     6 GND        passive      GND                          
+     7 GND        passive      GND                          
+     8 RF3        passive      TX_NC                        R1302.1(49R9)
+     9 GND        passive      GND                          
+    10 GND        passive      GND                          
+    11 RF2        passive      TX_V                         C1304.1(10p RF)
+    12 GND        passive      GND                          
+    13 GND        passive      GND                          
+    14 RF1        passive      TX_H                         C1303.1(10p RF)
+    15 GND        passive      GND                          
+    16 VDD        power_in     3V3_D                        
+    17 V1         input        TX_SEL0_R                    R2081.2(330R) R2082.1(10k)
+    18 V2         input        TX_SEL1_R                    R2091.2(330R) R2092.1(10k)
+    19 V3         power_in     GND                          
+    20 VSS_EXT    power_in     GND                          
+    21 GND        passive      GND                          
+    22 RFC        passive      TX_SW                        FL2.3(LFCN-6000+) R1301.1(10k)
+    23 GND        passive      GND                          
+    24 GND        passive      GND                          
+    25 EP         power_in     GND                          
+== U14 SKY13351 (DroneSAR-C:Skyworks_MLPD-6_1x1mm_P0.35mm) sheet /calibration/
+     1 OUT1       passive      CAL_C                        C1403.1(10p RF)
+     2 GND        power_in     GND                          
+     3 OUT2       passive      CAL_P                        C1402.1(10p RF)
+     4 VCTL2      input        CHOP                         C1404.1(100p) U15.4(SN74LVC2G04)
+     5 IN         passive      CAL_B                        C1401.2(10p RF)
+     6 VCTL1      input        CHOP_N                       C1405.1(100p) U15.3(SN74LVC2G04) U15.6(SN74LVC2G04)
+== U15 SN74LVC2G04 (Package_TO_SOT_SMD:SOT-363_SC-70-6) sheet /calibration/
+     1 1A         input        CAL_CHOP_R                   R2071.2(330R) R2072.1(10k)
+     2 GND        power_in     GND                          
+     3 2A         input        CHOP_N                       C1405.1(100p) U14.6(SKY13351)
+     4 2Y         output       CHOP                         C1404.1(100p) U14.4(SKY13351)
+     5 VCC        power_in     3V3_D                        
+     6 1Y         output       CHOP_N                       C1405.1(100p) U14.6(SKY13351)
+== U21 QPL9503 (DroneSAR-C:Qorvo_DFN-8-1EP_2x2mm_P0.5mm_QPL9503) sheet /receiver_1/
+     1 Vbias      passive      LNA21_B                      R2101.2(4k3)
+     2 RFIN       passive      LNA21_I                      C2101.1(0p2 RF) C2102.2(10p RF)
+     3 NC         power_in     GND                          
+     4 GND        power_in     GND                          
+     5 SD         passive      GND                          
+     6 GND        power_in     GND                          
+     7 RFOUT      passive      LNA21_O                      C2106.1(5p6 RF) L2101.2(18n)
+     8 NC         power_in     GND                          
+     9 EP         power_in     GND                          
+== U22 ADL5380 (Package_DFN_QFN:TQFN-24-1EP_4x4mm_P0.5mm_EP2.1x2.1mm) sheet /receiver_1/
+     1 GND3       power_in     GND                          
+     2 GND1       power_in     GND                          
+     3 IHI        passive      I1_HI                        C2301.1(10n C0G)
+     4 ILO        passive      I1_LO                        C2302.1(10n C0G)
+     5 GND1       power_in     GND                          
+     6 VCC1       power_in     5V_RX                        
+     7 ENBL       input        GND                          
+     8 GND4       power_in     GND                          
+     9 LOIP       passive      LO1_N                        C2204.2(10p RF)
+    10 LOIN       passive      LO1_P                        C2203.2(10p RF)
+    11 GND4       power_in     GND                          
+    12 NC         no_connect   unconnected-(U22-NC-Pad12)   
+    13 VCC2       power_in     5V_RX                        
+    14 GND2       power_in     GND                          
+    15 QLO        passive      Q1_LO                        C2402.1(10n C0G)
+    16 QHI        passive      Q1_HI                        C2401.1(10n C0G)
+    17 GND2       power_in     GND                          
+    18 GND3       power_in     GND                          
+    19 ADJ        passive+no_connect unconnected-(U22-ADJ-Pad19)  
+    20 GND3       power_in     GND                          
+    21 RFIN       passive      RX1_N                        C2202.2(1p5 RF)
+    22 RFIP       passive      RX1_P                        C2201.2(1p5 RF)
+    23 GND3       power_in     GND                          
+    24 VCC3       power_in     5V_RX                        
+    25 EP         power_in     GND                          
+== U23 THS4541 (Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm) sheet /baseband_1/
+     1 FB-        passive      A23_FN                       C2311.1(5p6 RF) R2311.1(5k1)
+     2 IN+        passive      A23_IP                       C2311.2(5p6 RF) C2324.1(10p RF) R2301.2(150R) R2311.2(5k1)
+     3 IN-        passive      A23_IN                       C2312.2(5p6 RF) C2324.2(10p RF) R2302.2(150R) R2312.2(5k1)
+     4 FB+        passive      A23_FP                       C2312.1(5p6 RF) R2312.1(5k1)
+     5 Vs+        power_in     5V_RX                        
+     6 Vs+        power_in     5V_RX                        
+     7 Vs+        power_in     5V_RX                        
+     8 Vs+        power_in     5V_RX                        
+     9 Vocm       passive      A23_CM                       C2321.1(100n)
+    10 OUT+       passive      A23_OP                       R2331.1(49R9)
+    11 OUT-       passive      A23_ON                       R2332.1(49R9)
+    12 PD         input        5V_RX                        
+    13 Vs-        power_in     GND                          
+    14 Vs-        power_in     GND                          
+    15 Vs-        power_in     GND                          
+    16 Vs-        power_in     GND                          
+    17 EP         power_in     GND                          
+== U24 THS4541 (Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm) sheet /baseband_1/
+     1 FB-        passive      A24_FN                       C2411.1(5p6 RF) R2411.1(5k1)
+     2 IN+        passive      A24_IP                       C2411.2(5p6 RF) C2424.1(10p RF) R2401.2(150R) R2411.2(5k1)
+     3 IN-        passive      A24_IN                       C2412.2(5p6 RF) C2424.2(10p RF) R2402.2(150R) R2412.2(5k1)
+     4 FB+        passive      A24_FP                       C2412.1(5p6 RF) R2412.1(5k1)
+     5 Vs+        power_in     5V_RX                        
+     6 Vs+        power_in     5V_RX                        
+     7 Vs+        power_in     5V_RX                        
+     8 Vs+        power_in     5V_RX                        
+     9 Vocm       passive      A24_CM                       C2421.1(100n)
+    10 OUT+       passive      A24_OP                       R2431.1(49R9)
+    11 OUT-       passive      A24_ON                       R2432.1(49R9)
+    12 PD         input        5V_RX                        
+    13 Vs-        power_in     GND                          
+    14 Vs-        power_in     GND                          
+    15 Vs-        power_in     GND                          
+    16 Vs-        power_in     GND                          
+    17 EP         power_in     GND                          
+== U31 QPL9503 (DroneSAR-C:Qorvo_DFN-8-1EP_2x2mm_P0.5mm_QPL9503) sheet /receiver_2/
+     1 Vbias      passive      LNA31_B                      R3101.2(4k3)
+     2 RFIN       passive      LNA31_I                      C3101.1(0p2 RF) C3102.2(10p RF)
+     3 NC         power_in     GND                          
+     4 GND        power_in     GND                          
+     5 SD         passive      GND                          
+     6 GND        power_in     GND                          
+     7 RFOUT      passive      LNA31_O                      C3106.1(5p6 RF) L3101.2(18n)
+     8 NC         power_in     GND                          
+     9 EP         power_in     GND                          
+== U32 ADL5380 (Package_DFN_QFN:TQFN-24-1EP_4x4mm_P0.5mm_EP2.1x2.1mm) sheet /receiver_2/
+     1 GND3       power_in     GND                          
+     2 GND1       power_in     GND                          
+     3 IHI        passive      I2_HI                        C3301.1(10n C0G)
+     4 ILO        passive      I2_LO                        C3302.1(10n C0G)
+     5 GND1       power_in     GND                          
+     6 VCC1       power_in     5V_RX                        
+     7 ENBL       input        GND                          
+     8 GND4       power_in     GND                          
+     9 LOIP       passive      LO2_N                        C3204.2(10p RF)
+    10 LOIN       passive      LO2_P                        C3203.2(10p RF)
+    11 GND4       power_in     GND                          
+    12 NC         no_connect   unconnected-(U32-NC-Pad12)   
+    13 VCC2       power_in     5V_RX                        
+    14 GND2       power_in     GND                          
+    15 QLO        passive      Q2_LO                        C3402.1(10n C0G)
+    16 QHI        passive      Q2_HI                        C3401.1(10n C0G)
+    17 GND2       power_in     GND                          
+    18 GND3       power_in     GND                          
+    19 ADJ        passive+no_connect unconnected-(U32-ADJ-Pad19)  
+    20 GND3       power_in     GND                          
+    21 RFIN       passive      RX2_N                        C3202.2(1p5 RF)
+    22 RFIP       passive      RX2_P                        C3201.2(1p5 RF)
+    23 GND3       power_in     GND                          
+    24 VCC3       power_in     5V_RX                        
+    25 EP         power_in     GND                          
+== U33 THS4541 (Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm) sheet /baseband_2/
+     1 FB-        passive      A33_FN                       C3311.1(5p6 RF) R3311.1(5k1)
+     2 IN+        passive      A33_IP                       C3311.2(5p6 RF) C3324.1(10p RF) R3301.2(150R) R3311.2(5k1)
+     3 IN-        passive      A33_IN                       C3312.2(5p6 RF) C3324.2(10p RF) R3302.2(150R) R3312.2(5k1)
+     4 FB+        passive      A33_FP                       C3312.1(5p6 RF) R3312.1(5k1)
+     5 Vs+        power_in     5V_RX                        
+     6 Vs+        power_in     5V_RX                        
+     7 Vs+        power_in     5V_RX                        
+     8 Vs+        power_in     5V_RX                        
+     9 Vocm       passive      A33_CM                       C3321.1(100n)
+    10 OUT+       passive      A33_OP                       R3331.1(49R9)
+    11 OUT-       passive      A33_ON                       R3332.1(49R9)
+    12 PD         input        5V_RX                        
+    13 Vs-        power_in     GND                          
+    14 Vs-        power_in     GND                          
+    15 Vs-        power_in     GND                          
+    16 Vs-        power_in     GND                          
+    17 EP         power_in     GND                          
+== U34 THS4541 (Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm) sheet /baseband_2/
+     1 FB-        passive      A34_FN                       C3411.1(5p6 RF) R3411.1(5k1)
+     2 IN+        passive      A34_IP                       C3411.2(5p6 RF) C3424.1(10p RF) R3401.2(150R) R3411.2(5k1)
+     3 IN-        passive      A34_IN                       C3412.2(5p6 RF) C3424.2(10p RF) R3402.2(150R) R3412.2(5k1)
+     4 FB+        passive      A34_FP                       C3412.1(5p6 RF) R3412.1(5k1)
+     5 Vs+        power_in     5V_RX                        
+     6 Vs+        power_in     5V_RX                        
+     7 Vs+        power_in     5V_RX                        
+     8 Vs+        power_in     5V_RX                        
+     9 Vocm       passive      A34_CM                       C3421.1(100n)
+    10 OUT+       passive      A34_OP                       R3431.1(49R9)
+    11 OUT-       passive      A34_ON                       R3432.1(49R9)
+    12 PD         input        5V_RX                        
+    13 Vs-        power_in     GND                          
+    14 Vs-        power_in     GND                          
+    15 Vs-        power_in     GND                          
+    16 Vs-        power_in     GND                          
+    17 EP         power_in     GND                          
+== U41 TPS7A4700 (Package_DFN_QFN:Texas_RGW0020A_VQFN-20-1EP_5x5mm_P0.65mm_EP3.15x3.15mm) sheet /power/
+     1 OUT        power_out    5V_PA                        
+     2 NC         no_connect   unconnected-(U41-NC-Pad2)    
+     3 SENSE      passive      5V_PA                        
+     4 6P4V2      passive+no_connect unconnected-(U41-6P4V2-Pad4) 
+     5 6P4V1      passive+no_connect unconnected-(U41-6P4V1-Pad5) 
+     6 3P2V       passive      SET32_41                     R4101.1(0R)
+     7 GND        power_in     GND                          
+     8 1P6V       passive      SET16_41                     R4102.1(0R DNP)
+     9 0P8V       passive+no_connect unconnected-(U41-0P8V-Pad9)  
+    10 0P4V       passive      GND                          
+    11 0P2V       passive+no_connect unconnected-(U41-0P2V-Pad11) 
+    12 0P1V       passive+no_connect unconnected-(U41-0P1V-Pad12) 
+    13 EN         input        V6                           
+    14 NR         passive      NR_41                        C4104.1(1u)
+    15 IN         power_in     V6                           
+    16 IN         power_in     V6                           
+    17 NC         no_connect   unconnected-(U41-NC-Pad17)   
+    18 NC         no_connect   unconnected-(U41-NC-Pad18)   
+    19 NC         no_connect   unconnected-(U41-NC-Pad19)   
+    20 OUT        passive      5V_PA                        
+    21 EP         power_in     GND                          
+== U42 TPS7A4700 (Package_DFN_QFN:Texas_RGW0020A_VQFN-20-1EP_5x5mm_P0.65mm_EP3.15x3.15mm) sheet /power/
+     1 OUT        power_out    5V_RX                        
+     2 NC         no_connect   unconnected-(U42-NC-Pad2)    
+     3 SENSE      passive      5V_RX                        
+     4 6P4V2      passive+no_connect unconnected-(U42-6P4V2-Pad4) 
+     5 6P4V1      passive+no_connect unconnected-(U42-6P4V1-Pad5) 
+     6 3P2V       passive      GND                          
+     7 GND        power_in     GND                          
+     8 1P6V       passive+no_connect unconnected-(U42-1P6V-Pad8)  
+     9 0P8V       passive+no_connect unconnected-(U42-0P8V-Pad9)  
+    10 0P4V       passive      GND                          
+    11 0P2V       passive+no_connect unconnected-(U42-0P2V-Pad11) 
+    12 0P1V       passive+no_connect unconnected-(U42-0P1V-Pad12) 
+    13 EN         input        V6                           
+    14 NR         passive      NR_42                        C4204.1(1u)
+    15 IN         power_in     V6                           
+    16 IN         power_in     V6                           
+    17 NC         no_connect   unconnected-(U42-NC-Pad17)   
+    18 NC         no_connect   unconnected-(U42-NC-Pad18)   
+    19 NC         no_connect   unconnected-(U42-NC-Pad19)   
+    20 OUT        passive      5V_RX                        
+    21 EP         power_in     GND                          
+== U43 TPS7A4901 (Package_SO:HVSSOP-8-1EP_3x3mm_P0.65mm_EP1.57x1.89mm) sheet /power/
+     1 OUT        power_out    9V0                          
+     2 FB         passive      FB_9V                        C4304.2(10n) R4301.2(66k5) R4302.1(10k)
+     3 NC         no_connect   unconnected-(U43-NC-Pad3)    
+     4 GND        power_in     GND                          
+     5 EN         input        V12F                         
+     6 NR         passive      NR_43                        C4303.1(10n)
+     7 DNC        no_connect   unconnected-(U43-DNC-Pad7)   
+     8 IN         power_in     V12F                         
+     9 EP         power_in     GND                          
+== U44 LP5907-3.3 (Package_TO_SOT_SMD:SOT-23-5) sheet /power/
+     1 IN         power_in     5V_RX                        
+     2 GND        power_in     GND                          
+     3 EN         input        5V_RX                        
+     4 NC         no_connect   unconnected-(U44-NC-Pad4)    
+     5 OUT        power_out    3V3_PLL                      
+== U45 LP5907-3.0 (Package_TO_SOT_SMD:SOT-23-5) sheet /power/
+     1 IN         power_in     5V_RX                        
+     2 GND        power_in     GND                          
+     3 EN         input        5V_RX                        
+     4 NC         no_connect   unconnected-(U45-NC-Pad4)    
+     5 OUT        power_out    3V0_VCO                      
+== U46 LP5907-3.3 (Package_TO_SOT_SMD:SOT-23-5) sheet /power/
+     1 IN         power_in     5V_RX                        
+     2 GND        power_in     GND                          
+     3 EN         input        5V_RX                        
+     4 NC         no_connect   unconnected-(U46-NC-Pad4)    
+     5 OUT        power_out    3V3_D                        
+== U51 24AA025E48 (Package_TO_SOT_SMD:SOT-23-6) sheet /connector/
+     1 SCL        input        SCL                          J20.34(2x20) R5102.2(4k7) U52.2(TMP1075) U53.10(ADS1115)
+     2 VSS        power_in     GND                          
+     3 SDA        open_collector SDA                          J20.33(2x20) R5101.2(4k7) U52.1(TMP1075) U53.9(ADS1115)
+     4 A1         passive      GND                          
+     5 A0         passive      GND                          
+     6 VCC        power_in     3V3_D                        
+== U52 TMP1075 (Package_SO:VSSOP-8_3x3mm_P0.65mm) sheet /connector/
+     1 SDA        open_collector SDA                          J20.33(2x20) R5101.2(4k7) U51.3(24AA025E48) U53.9(ADS1115)
+     2 SCL        input        SCL                          J20.34(2x20) R5102.2(4k7) U51.1(24AA025E48) U53.10(ADS1115)
+     3 ALERT      open_collector+no_connect unconnected-(U52-ALERT-Pad3) 
+     4 GND        power_in     GND                          
+     5 A2         input        GND                          
+     6 A1         input        GND                          
+     7 A0         input        GND                          
+     8 V+         power_in     3V3_D                        
+== U53 ADS1115 (Package_SO:MSOP-10_3x3mm_P0.5mm) sheet /connector/
+     1 ADDR       passive      3V3_D                        
+     2 ALERT      no_connect   unconnected-(U53-ALERT-Pad2) 
+     3 GND        power_in     GND                          
+     4 AIN0       passive      PA_DET                       C1208.1(220p) R1204.1(27k4) U12.10(QPA9501)
+     5 AIN1       passive      MON_TUNE                     C5311.1(100n) R5311.2(100k) R5312.1(49k9)
+     6 AIN2       passive      MON_V6                       C5321.1(100n) R5321.2(100k) R5322.1(49k9)
+     7 AIN3       passive      MON_9V                       C5331.1(100n) R5331.2(100k) R5332.1(49k9)
+     8 VDD        power_in     3V3_D                        
+     9 SDA        open_collector SDA                          J20.33(2x20) R5101.2(4k7) U51.3(24AA025E48) U52.1(TMP1075)
+    10 SCL        input        SCL                          J20.34(2x20) R5102.2(4k7) U51.1(24AA025E48) U52.2(TMP1075)
+== Y1 50 MHz (Oscillator:Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm) sheet /synthesizer/
+     1 OE         passive      3V3_PLL                      
+     2 GND        power_in     GND                          
+     3 OUT        output       XO                           R101.1(33R)
+     4 VDD        power_in     3V3_PLL                      

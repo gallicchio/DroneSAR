@@ -1,0 +1,43 @@
+WALK from U21.1[Vbias] QPL9503
+NODE LNA21_B
+  shunt   R2101 4k3  (pin 2 here, pin 1 on 5V_RX)
+  start   U21.1[Vbias] QPL9503  (passive)
+
+WALK from U21.2[RFIN] QPL9503
+NODE LNA21_I
+  shunt   C2101 0p2 RF  (pin 1 here, pin 2 on GND)
+  start   U21.2[RFIN] QPL9503  (passive)
+  series  C2102 10p RF  (pin 2 here, pin 1 on RX1_F)
+    NODE RX1_F
+      pin     FL20.3[OUT] BPF 5.5GHz  (passive)
+
+WALK from U31.1[Vbias] QPL9503
+NODE LNA31_B
+  shunt   R3101 4k3  (pin 2 here, pin 1 on 5V_RX)
+  start   U31.1[Vbias] QPL9503  (passive)
+
+WALK from U31.2[RFIN] QPL9503
+NODE LNA31_I
+  shunt   C3101 0p2 RF  (pin 1 here, pin 2 on GND)
+  start   U31.2[RFIN] QPL9503  (passive)
+  series  C3102 10p RF  (pin 2 here, pin 1 on RX2_F)
+    NODE RX2_F
+      pin     FL30.3[OUT] BPF 5.5GHz  (passive)
+
+WALK from U4.1[Vbias] QPL9503
+NODE LNA4_B
+  shunt   R401 4k3  (pin 2 here, pin 1 on 5V_RX)
+  start   U4.1[Vbias] QPL9503  (passive)
+
+WALK from U4.2[RFIN] QPL9503
+NODE LNA4_I
+  shunt   C401 0p2 RF  (pin 1 here, pin 2 on GND)
+  start   U4.2[RFIN] QPL9503  (passive)
+  series  C402 10p RF  (pin 2 here, pin 1 on BUF_IN)
+    NODE BUF_IN
+      shunt   R203 150R  (pin 1 here, pin 2 on GND)
+      series  R202 37R4  (pin 2 here, pin 1 on VCO)
+        NODE VCO
+          shunt   R201 150R  (pin 1 here, pin 2 on GND)
+          pin     U2.16[RFOUT] HMC431LP4E  (passive)
+

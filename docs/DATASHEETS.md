@@ -11,6 +11,7 @@ distributor serves a stub for theirs. All read on 2026-12-23.
 | LMX2491 | `lmx2491.pdf` | Pins, limits, electrical table, noise model, ramp generator's registers. Not: every register's detail |
 | HMC431LP4E | `hmc431.pdf` | All six pages: tuning curve over temperature, noise, pins, land |
 | QPL9503 | `qpl9503_C470924.pdf` | Table at 5.5 GHz, the 5 to 6 GHz board's parts, pins, land |
+| Infineon ESD103-B1-02EL, the diode on each receive jack | `esd103_C535146.pdf` (BenchRF's copy, brought here on 2026-12-24 when a walk of every path found no sheet for it) | Bidirectional; works to +-15 V; 0.13 pF typical and 0.2 pF at most at 1 MHz, 0.09 pF at 1 GHz: 0.2 pF across a 50 ohm line costs 0.1 dB at 5.8 GHz. Not in it: large-signal RF |
 | QPA9501 | `qpa9501_C2911573.pdf` | Table, limits, pins, the test board's parts, land. Current against power **is** given, as efficiency against power on page 5 (read 2026-12-24): 0.35 A idle, 0.50 A at 100 mW at our jack, 0.66 A at 250 mW, about 0.88 A at 600 mW. Supply 3.15 to 5.5 V, curves at 5 V only |
 | PE43711 | `pe43711_C470929.pdf` | Serial port, state at power-up, limits, loss curves |
 | PE42442 | `pe42442_C470913.pdf` | Tables 1 to 5A, truth table, power limits, land |
@@ -26,7 +27,7 @@ distributor serves a stub for theirs. All read on 2026-12-23.
 | YXC YSO110TR 50 MHz | `ot2el_50m_C5203552.pdf` | Images only, so text search finds nothing in it. Page 1, read 2026-12-24: jitter 0.7 ps at most (12 kHz to 20 MHz), duty cycle 45 to 55 %, edges 4 ns at most, 12 mA at most at 3.3 V. No phase noise curve. **Supply: "VDD 1.8 V ~ 3.3 V" and nothing more**: no tolerance and no absolute maximum (seen again 2026-12-24, after an outside review). The circuit's model took 10 % each way and 4.0 V; those are assumptions and are now marked so |
 | SN74LVC1G17-Q1 (SCES663E), SN74LVC2G04 (SCES195O) | [1G17](https://www.ti.com/lit/ds/symlink/sn74lvc1g17-q1.pdf), [2G04](https://www.ti.com/lit/ds/symlink/sn74lvc2g04.pdf) | Pin tables, against `head/gen/parts/` (2026-12-24): agree |
 | SN65LVDS1, ADS1115, TMP1075, 24AA025E48 | by name | Pins, limits, addresses |
-| Amphenol 132322 | in BenchRF | The drawing, there |
+| Amphenol 132322 | `amphenol_132322_C42394535.pdf` (BenchRF's copy, brought here on 2026-12-24: two reviewers of this board's folder found no drawing of the jack in it) | The drawing: the slot of 1.73 mm, the lands, the 9.5 mm it stands out. Read for BenchRF, whose footprint and solved launch this board uses |
 | BWMMCX-KE, DL-MMCX-KE-180 | by name | Drawings: the same part from two makers; the second has the land |
 
 | Laird BMI-S-203-F, BMI-S-205-F | `laird_3196380.pdf` (BMI-S-209, the same family), `laird_3196379.pdf`, `laird_bls_catalog.pdf` | The foot's lands, the notches between them, the heights. The lands on the board are KiCad's, compared with the drawing of BMI-S-209 |

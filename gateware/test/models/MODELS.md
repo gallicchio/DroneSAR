@@ -13,7 +13,7 @@ two things, a parameter picks the reading and the list [below](#what-the-data-sh
 |---|---|
 | `lmx2491_model.v` | The synthesizer: serial port with read-back, registers, pins, phase detector clock, ramp engine, an ideal lock detector |
 | `pe43711_model.v` | The attenuator: shift register, transparent latch, timing checks |
-| `head_model.v` | The header's control pins, the two chips, the switches' states, and rules V1 to V25 |
+| `head_model.v` | The header's control pins, the two chips, the switches' states, and rules V1 to V26 |
 | `models_selftest.v` | No controller: a clean sequence of three sweeps, then one planted breach for each rule |
 | `models_unit.v` | The two chip models alone, on what the self-test does not reach (65 checks) |
 | `review_table.v` | The review's register table run for one sweep, under both readings of the ramp limits |
@@ -51,7 +51,7 @@ What the self-test shows, and what it does not:
 
 - **MISO, RAMP_FLAG and LOCK are `z` until the synthesizer's pin registers are written** (they are tri-state at reset, and the head has
   no pull-downs on them). A bench without pull-downs reads X; HEAD_INTERFACE asks the FPGA for pull-downs.
-- **Counts**: `head.n_viol`, `head.viol[k]` for k = 1 to 25 (the array is longer than the 16 first asked for), `head.report` prints them.
+- **Counts**: `head.n_viol`, `head.viol[k]` for k = 1 to 26 (the array is longer than the 16 first asked for), `head.report` prints them.
   A breach prints `VIOLATION V<k> at <time> ns: <what>`; after `MAX_PRINT` (50) lines of one rule the rest are counted, not printed.
   `RULE_EN[k] = 0` switches a rule off.
 - **State**: `head.tx_throw` (0 dummy load and calibration path, 1 H, 2 V, 3 the spare throw; -1 without power), `head.chop_to_rx`,
@@ -172,7 +172,7 @@ the supplies beyond one `power` input, and the pin fight if TRIG1 is programmed 
 
 ## The rules
 
-V1 to V14 are the interface's, as the lead listed them. V15 to V25 are added here; the last column says why.
+V1 to V14 are the interface's, as the lead listed them. V15 to V26 are added here; the last column says why.
 
 | rule | counted when | source, parameter |
 |---|---|---|
@@ -201,6 +201,7 @@ V1 to V14 are the interface's, as the lead listed them. V15 to V25 are added her
 | **V23** | on the dummy load with less than 8 dB for more than 10 ms in all within 100 ms | HEAD_INTERFACE: "less only for single sweeps". V11 alone passes any number of sweeps one after another; `V23_ON_NS`, `V23_WINDOW_NS`, both this file's guess at what was meant |
 | **V24** | a control input is X while the head has power | a bench matter: an output the controller never drove |
 | **V25** | a ramp segment moves the frequency faster than 265 MHz in 30 us, or a segment's reset or a register write makes it jump by more than that rate allows in one cycle, while the ramp runs | HEAD_INTERFACE: the way back is a ramp of 30 us or more, never a jump; `V25_SPAN_HZ`, `V25_MIN_NS` |
+| **V26** | PA_EN high with the transmit switch on its spare throw (TX_SEL 11) | HEAD_INTERFACE since 2026-12-24: that throw ends in one 0402 resistor, a sixteenth of a watt, and 8 dB puts a ninth of a watt into it. Found by a walk of every path of the netlist against the data sheets; no rule had named the state |
 
 ## What the data sheets do not say
 

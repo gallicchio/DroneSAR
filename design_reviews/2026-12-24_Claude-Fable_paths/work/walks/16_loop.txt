@@ -1,0 +1,85 @@
+WALK from U1.24[CPout] LMX2491
+NODE CP
+  shunt   C301 100p  (pin 1 here, pin 2 on GND)
+  start   U1.24[CPout] LMX2491  (passive)
+  series  R301 49R9  (pin 1 here, pin 2 on LF_IN)
+    NODE LF_IN
+      pin     U3.2[IN-] OPA1611  (passive)
+      series  C303 82p  (pin 1 here, pin 2 on LF_OUT)
+        NODE LF_OUT
+          pin     U3.6[OUT] OPA1611  (passive)
+          series  C302 4n7 C0G  (pin 2 here, pin 1 on LF_Z)
+            NODE LF_Z
+              series  R302 620R  (pin 2 here, pin 1 on LF_IN)
+                NODE LF_IN  (already listed above)
+          series  R303 100R  (pin 1 here, pin 2 on VTUNE)
+            NODE VTUNE
+              shunt   C304 330p  (pin 1 here, pin 2 on GND)
+              pin     U2.22[VTUNE] HMC431LP4E  (passive)
+          series  R5311 100k  (pin 1 here, pin 2 on MON_TUNE)
+            NODE MON_TUNE
+              shunt   C5311 100n  (pin 1 here, pin 2 on GND)
+              shunt   R5312 49k9  (pin 1 here, pin 2 on GND)
+              pin     U53.5[AIN1] ADS1115  (passive)
+      series  R302 620R  (pin 1 here, pin 2 on LF_Z)
+        NODE LF_Z  (already listed above)
+
+WALK from U3.3[IN+] OPA1611
+NODE LF_REF
+  shunt   C305 1u  (pin 1 here, pin 2 on GND)
+  shunt   R304 10k  (pin 2 here, pin 1 on 5V_CP)
+  shunt   R305 10k  (pin 1 here, pin 2 on GND)
+  start   U3.3[IN+] OPA1611  (passive)
+
+WALK from U3.6[OUT] OPA1611
+NODE LF_OUT
+  start   U3.6[OUT] OPA1611  (passive)
+  series  C302 4n7 C0G  (pin 2 here, pin 1 on LF_Z)
+    NODE LF_Z
+      series  R302 620R  (pin 2 here, pin 1 on LF_IN)
+        NODE LF_IN
+          pin     U3.2[IN-] OPA1611  (passive)
+          series  C303 82p  (pin 1 here, pin 2 on LF_OUT)
+            NODE LF_OUT  (already listed above)
+          series  R301 49R9  (pin 2 here, pin 1 on CP)
+            NODE CP
+              shunt   C301 100p  (pin 1 here, pin 2 on GND)
+              pin     U1.24[CPout] LMX2491  (passive)
+  series  C303 82p  (pin 2 here, pin 1 on LF_IN)
+    NODE LF_IN  (already listed above)
+  series  R303 100R  (pin 1 here, pin 2 on VTUNE)
+    NODE VTUNE
+      shunt   C304 330p  (pin 1 here, pin 2 on GND)
+      pin     U2.22[VTUNE] HMC431LP4E  (passive)
+  series  R5311 100k  (pin 1 here, pin 2 on MON_TUNE)
+    NODE MON_TUNE
+      shunt   C5311 100n  (pin 1 here, pin 2 on GND)
+      shunt   R5312 49k9  (pin 1 here, pin 2 on GND)
+      pin     U53.5[AIN1] ADS1115  (passive)
+
+WALK from U2.22[VTUNE] HMC431LP4E
+NODE VTUNE
+  shunt   C304 330p  (pin 1 here, pin 2 on GND)
+  start   U2.22[VTUNE] HMC431LP4E  (passive)
+  series  R303 100R  (pin 2 here, pin 1 on LF_OUT)
+    NODE LF_OUT
+      pin     U3.6[OUT] OPA1611  (passive)
+      series  C302 4n7 C0G  (pin 2 here, pin 1 on LF_Z)
+        NODE LF_Z
+          series  R302 620R  (pin 2 here, pin 1 on LF_IN)
+            NODE LF_IN
+              pin     U3.2[IN-] OPA1611  (passive)
+              series  C303 82p  (pin 1 here, pin 2 on LF_OUT)
+                NODE LF_OUT  (already listed above)
+              series  R301 49R9  (pin 2 here, pin 1 on CP)
+                NODE CP
+                  shunt   C301 100p  (pin 1 here, pin 2 on GND)
+                  pin     U1.24[CPout] LMX2491  (passive)
+      series  C303 82p  (pin 2 here, pin 1 on LF_IN)
+        NODE LF_IN  (already listed above)
+      series  R5311 100k  (pin 1 here, pin 2 on MON_TUNE)
+        NODE MON_TUNE
+          shunt   C5311 100n  (pin 1 here, pin 2 on GND)
+          shunt   R5312 49k9  (pin 1 here, pin 2 on GND)
+          pin     U53.5[AIN1] ADS1115  (passive)
+

@@ -50,7 +50,8 @@ The choices in it, each with what it costs:
   The controller only measures what comes back: T_RISE and T_FALL are the flag's times in clocks, and FLAG_BY is how long it waits
   for the flag before it calls the synthesizer dead.
 - **What it refuses**, whatever is written: under 4 dB with the amplifier on; under 8 dB on the dummy load more than one sweep
-  in sixteen; a move of the switch with the amplifier on; a word on the serial wires during a flag; a word of the host's while
+  in sixteen; the amplifier on the switch's spare throw at all (its resistor is a sixteenth of a watt; sweeps asked for there are
+  counted in SKIPPED); a move of the switch with the amplifier on; a word on the serial wires during a flag; a word of the host's while
   sweeps run; to go on when the host is quiet for WDOG sweeps.
 
 ## What writing and simulating it found
@@ -92,9 +93,9 @@ In the controller itself (each found by a test, and fixed):
 | `firmware/test/test_lmx2491.py` | The register calculator against the table a reviewer derived from the data sheet (every byte), against `sim/boundary_spurs.py`'s closed form and its quiet start frequencies, and against its own decoder |
 | `test/models/run_selftest.sh` | The models' own: each rule is broken on purpose and must be caught |
 | `test/tb_uart.v` | The serial bridge: what is typed and what must come back, wrong lines refused |
-| `test/tb_smoke.v` | The controller alone with the least head there can be; prints the timeline above |
+| `test/tb_smoke.v` | The controller alone with the least head there can be; prints the timeline above. Then sweeps are asked for on the switch's spare throw and none may be sent |
 | `test/tb_reset.v` | **A reset at every one of the 2400 clocks of a shortened period**: on the next clock every line is low, the one word that follows comes with the flag down, every register reads as at power-on |
-| `firmware/test/test_sim.py` | **The host's own Python against the design and the models**, through the lines a serial port would carry: wires and registers, sweeps on H and V, a burst, the 4 dB floor, the load's rule, the chopper, LOCK lost in a sweep and between sweeps, a quiet host, refused writes, a synthesizer that does not sweep, the head's supply cut in the middle of a sweep. The models count four kinds of breach in the whole run, each expected and checked to be only that: the amplifier taken off at once when LOCK fell (V1), the instant the supply went (V13, V19), and the triggers the test itself sent to a synthesizer it had disabled (V21) |
+| `firmware/test/test_sim.py` | **The host's own Python against the design and the models**, through the lines a serial port would carry: wires and registers, sweeps on H and V, a burst, the 4 dB floor, the load's rule, the chopper, the spare throw, LOCK lost in a sweep and between sweeps, a quiet host, refused writes, a synthesizer that does not sweep, the head's supply cut in the middle of a sweep. The models count four kinds of breach in the whole run, each expected and checked to be only that: the amplifier taken off at once when LOCK fell (V1), the instant the supply went (V13, V19), and the triggers the test itself sent to a synthesizer it had disabled (V21) |
 | the same with `ALT` | The models told to read their data sheets the other way wherever those leave it open: read-back on the other edge and lowest bit first, clocks ignored while PLL_LE is high, the last byte acting at its eighth clock, a later and remembered trigger, the ramp started by RAMP_EN |
 
 ## On the bench
@@ -136,11 +137,15 @@ What it reported, filed here the same hour; the first four were checked again in
 - **A trap in Icarus Verilog**: a task with arguments that is not `automatic`, called from several `always` blocks on the same
   edge, runs for each with the last caller's arguments (counts of 3, 0, 0 where 1, 1, 1 were due). The models use
   `task automatic`; the benches here call their tasks from one block each.
-- Its self-test breaks each of its 25 rules on purpose and sees each caught (`test/models/run_selftest.sh`), and it reports
+- Its self-test breaks each of its 26 rules on purpose and sees each caught (`test/models/run_selftest.sh`), and it reports
   having disabled one monitor on a copy to see the script say so. Not exercised in its models: cycle slip reduction, triggers
   B and C, most of the pin multiplexer. Not modelled: the loop, the lock window, RF levels.
 
 ## Not here yet
+
+- **The two limits as settings of the board.** 4 dB and 8 dB are fixed numbers, right for a typical amplifier. Its gain varies by
+  6.5 dB from part to part, so each board's own limits come from its bring-up (step 7) and belong in two registers that the
+  driver writes from the board's calibration memory.
 
 - **The I2C to the head's thermometer, slow ADC and serial-number memory.** On the bench a USB adapter or the Raspberry Pi
   reads them. The rule that nothing moves on I2C during a sweep will be the controller's to keep when it is added.

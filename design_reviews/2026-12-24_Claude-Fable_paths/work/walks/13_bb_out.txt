@@ -1,0 +1,84 @@
+WALK from U23.10[OUT+] THS4541
+NODE A23_OP
+  start   U23.10[OUT+] THS4541  (passive)
+  series  R2331 49R9  (pin 1 here, pin 2 on A23_HP)
+    NODE A23_HP
+      series  C2331 3n3 C0G  (pin 1 here, pin 2 on I1P)
+        NODE I1P
+          pin     J7.1[In] MMCX  (passive)
+          pin     J20.1[I1P] 2x20  (passive)
+          shunt   R2341 536R  (pin 1 here, pin 2 on GND)
+
+WALK from U23.11[OUT-] THS4541
+NODE A23_ON
+  start   U23.11[OUT-] THS4541  (passive)
+  series  R2332 49R9  (pin 1 here, pin 2 on A23_HN)
+    NODE A23_HN
+      series  C2332 3n3 C0G  (pin 1 here, pin 2 on I1N)
+        NODE I1N
+          pin     J20.2[I1N] 2x20  (passive)
+          shunt   R2342 536R  (pin 1 here, pin 2 on GND)
+
+WALK from U24.10[OUT+] THS4541
+NODE A24_OP
+  start   U24.10[OUT+] THS4541  (passive)
+  series  R2431 49R9  (pin 1 here, pin 2 on A24_HP)
+    NODE A24_HP
+      series  C2431 3n3 C0G  (pin 1 here, pin 2 on Q1P)
+        NODE Q1P
+          pin     J8.1[In] MMCX  (passive)
+          pin     J20.5[Q1P] 2x20  (passive)
+          shunt   R2441 536R  (pin 1 here, pin 2 on GND)
+
+WALK from U24.11[OUT-] THS4541
+NODE A24_ON
+  start   U24.11[OUT-] THS4541  (passive)
+  series  R2432 49R9  (pin 1 here, pin 2 on A24_HN)
+    NODE A24_HN
+      series  C2432 3n3 C0G  (pin 1 here, pin 2 on Q1N)
+        NODE Q1N
+          pin     J20.6[Q1N] 2x20  (passive)
+          shunt   R2442 536R  (pin 1 here, pin 2 on GND)
+
+WALK from U33.10[OUT+] THS4541
+NODE A33_OP
+  start   U33.10[OUT+] THS4541  (passive)
+  series  R3331 49R9  (pin 1 here, pin 2 on A33_HP)
+    NODE A33_HP
+      series  C3331 3n3 C0G  (pin 1 here, pin 2 on I2P)
+        NODE I2P
+          pin     J9.1[In] MMCX  (passive)
+          pin     J20.9[I2P] 2x20  (passive)
+          shunt   R3341 536R  (pin 1 here, pin 2 on GND)
+
+WALK from U33.11[OUT-] THS4541
+NODE A33_ON
+  start   U33.11[OUT-] THS4541  (passive)
+  series  R3332 49R9  (pin 1 here, pin 2 on A33_HN)
+    NODE A33_HN
+      series  C3332 3n3 C0G  (pin 1 here, pin 2 on I2N)
+        NODE I2N
+          pin     J20.10[I2N] 2x20  (passive)
+          shunt   R3342 536R  (pin 1 here, pin 2 on GND)
+
+WALK from U34.10[OUT+] THS4541
+NODE A34_OP
+  start   U34.10[OUT+] THS4541  (passive)
+  series  R3431 49R9  (pin 1 here, pin 2 on A34_HP)
+    NODE A34_HP
+      series  C3431 3n3 C0G  (pin 1 here, pin 2 on Q2P)
+        NODE Q2P
+          pin     J10.1[In] MMCX  (passive)
+          pin     J20.13[Q2P] 2x20  (passive)
+          shunt   R3441 536R  (pin 1 here, pin 2 on GND)
+
+WALK from U34.11[OUT-] THS4541
+NODE A34_ON
+  start   U34.11[OUT-] THS4541  (passive)
+  series  R3432 49R9  (pin 1 here, pin 2 on A34_HN)
+    NODE A34_HN
+      series  C3432 3n3 C0G  (pin 1 here, pin 2 on Q2N)
+        NODE Q2N
+          pin     J20.14[Q2N] 2x20  (passive)
+          shunt   R3442 536R  (pin 1 here, pin 2 on GND)
+

@@ -55,6 +55,11 @@ tracks are promised within 20 %. And mirrored pairs cancel each other's cross-po
 
 ## How a patch is fed: through a slot, over air
 
+**Each feed line needs a path to ground for DC on the feed board** (10 k at the jack, or a shorted quarter-wave stub). A line that ends open under a slot
+has none, and neither have the head's transmit jacks: behind each stands a 10 pF capacitor and then the switch. A patch in dry wind or under a rotor
+charges, and that charge would have nowhere to go but through them. The receive jacks have a diode and a return of their own. (Found by the walk of every
+path of the head, 2026-12-24.)
+
 ```
           patch board, 0.6 mm FR-4      ───────────────────────────────
           the patch, on its under side        ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀

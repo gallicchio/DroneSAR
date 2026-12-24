@@ -1,0 +1,74 @@
+WALK from J20.21[SCK] 2x20
+NODE SCK
+  start   J20.21[SCK] 2x20  (tri_state)
+  series  R2011 330R  (pin 1 here, pin 2 on SCK_R)
+    NODE SCK_R
+      shunt   R2012 10k  (pin 1 here, pin 2 on GND)
+      pin     U1.14[CLK] LMX2491  (input)
+      pin     U11.17[CLK] PE43711  (input)
+
+WALK from J20.22[MOSI] 2x20
+NODE MOSI
+  start   J20.22[MOSI] 2x20  (tri_state)
+  series  R2021 330R  (pin 1 here, pin 2 on MOSI_R)
+    NODE MOSI_R
+      shunt   R2022 10k  (pin 1 here, pin 2 on GND)
+      pin     U1.15[DATA] LMX2491  (input)
+      pin     U11.18[SI] PE43711  (input)
+
+WALK from J20.24[PLL_LE] 2x20
+NODE PLL_LE
+  start   J20.24[PLL_LE] 2x20  (tri_state)
+  series  R2031 330R  (pin 1 here, pin 2 on PLL_LE_R)
+    NODE PLL_LE_R
+      shunt   R2032 10k  (pin 1 here, pin 2 on GND)
+      pin     U1.16[LE] LMX2491  (input)
+
+WALK from J20.25[ATT_LE] 2x20
+NODE ATT_LE
+  start   J20.25[ATT_LE] 2x20  (tri_state)
+  series  R2041 330R  (pin 1 here, pin 2 on ATT_LE_R)
+    NODE ATT_LE_R
+      shunt   R2042 10k  (pin 1 here, pin 2 on GND)
+      pin     U11.16[LE] PE43711  (input)
+
+WALK from J20.26[RAMP_TRIG] 2x20
+NODE RAMP_TRIG
+  start   J20.26[RAMP_TRIG] 2x20  (tri_state)
+  series  R2051 330R  (pin 1 here, pin 2 on RAMP_TRIG_R)
+    NODE RAMP_TRIG_R
+      shunt   R2052 10k  (pin 1 here, pin 2 on GND)
+      pin     U1.20[TRIG1] LMX2491  (input)
+
+WALK from J20.29[PA_EN] 2x20
+NODE PA_EN
+  start   J20.29[PA_EN] 2x20  (tri_state)
+  series  R2061 330R  (pin 1 here, pin 2 on PA_EN_R)
+    NODE PA_EN_R
+      shunt   R2062 10k  (pin 1 here, pin 2 on GND)
+      pin     U12.5[PA_EN] QPA9501  (input)
+
+WALK from J20.30[CAL_CHOP] 2x20
+NODE CAL_CHOP
+  start   J20.30[CAL_CHOP] 2x20  (tri_state)
+  series  R2071 330R  (pin 1 here, pin 2 on CAL_CHOP_R)
+    NODE CAL_CHOP_R
+      shunt   R2072 10k  (pin 1 here, pin 2 on GND)
+      pin     U15.1[1A] SN74LVC2G04  (input)
+
+WALK from J20.31[TX_SEL0] 2x20
+NODE TX_SEL0
+  start   J20.31[TX_SEL0] 2x20  (tri_state)
+  series  R2081 330R  (pin 1 here, pin 2 on TX_SEL0_R)
+    NODE TX_SEL0_R
+      shunt   R2082 10k  (pin 1 here, pin 2 on GND)
+      pin     U13.17[V1] PE42442  (input)
+
+WALK from J20.32[TX_SEL1] 2x20
+NODE TX_SEL1
+  start   J20.32[TX_SEL1] 2x20  (tri_state)
+  series  R2091 330R  (pin 1 here, pin 2 on TX_SEL1_R)
+    NODE TX_SEL1_R
+      shunt   R2092 10k  (pin 1 here, pin 2 on GND)
+      pin     U13.18[V2] PE42442  (input)
+

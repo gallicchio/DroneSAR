@@ -52,7 +52,7 @@ module head_model #(
     parameter real    V25_SPAN_HZ     = 265.0e6,  // V25: the frequency may move no faster than this span ...
     parameter real    V25_MIN_NS      = 30000.0,  //      ... in this time (HEAD_INTERFACE: the way back is 30 us or more)
 
-    parameter [25:1]  RULE_EN         = {25{1'b1}}, // bit n: rule Vn is checked
+    parameter [26:1]  RULE_EN         = {26{1'b1}}, // bit n: rule Vn is checked
     parameter integer MAX_PRINT       = 50          // lines printed for one rule; breaches beyond are counted only
 ) (
     output wire       clk50,       // the head's own 50 MHz clock, as the controller receives it (CLKP)
@@ -65,12 +65,12 @@ module head_model #(
     input  wire       power        // 1: the head's supplies are up
 );
 
-    localparam integer NV  = 25;
+    localparam integer NV  = 26;
     localparam real    EPS = 0.0005;
 
     // ------------------------------------------------------------------ what a test bench may look at
     integer n_viol;                // all breaches
-    integer viol [1:NV];           // by rule (V1 to V14 as asked; V15 to V25 added, so the array is longer than 16)
+    integer viol [1:NV];           // by rule (V1 to V14 as asked; V15 to V26 added, so the array is longer than 16)
     integer tx_throw;              // 0 dummy load and calibration path, 1 H, 2 V, 3 spare (49.9 ohm); -1 without power or with an X
     reg     chop_to_rx;            // 1: the chopper passes the calibration signal to the receivers; 0: into its 49.9 ohm
     wire    pa_on;                 // the amplifier is enabled
@@ -531,6 +531,12 @@ module head_model #(
             breach(23, "on the dummy load with less than 8 dB for more in all than the time allowed within the window");
         end
     end
+
+    // V26: PA_EN high with the transmit switch on its spare throw. That throw's 49.9 ohm is one 0402, a sixteenth of a watt,
+    // and the amplifier puts a ninth of a watt into it at 8 dB (HEAD_INTERFACE; found by the walk of every path, 2026-12-24).
+    wire c26 = pa_on && (txsel_r === 2'b11);
+    always @(posedge c26)
+        breach(26, "PA_EN high with the transmit switch on its spare throw: its resistor is a sixteenth of a watt");
 
     // V24: a control input is X while the head has power: the controller drives it and has not said what.
     wire [8:0] x24 = {tx_sel[1] === 1'bx, tx_sel[0] === 1'bx, cal_chop === 1'bx, pa_en === 1'bx, ramp_trig === 1'bx,

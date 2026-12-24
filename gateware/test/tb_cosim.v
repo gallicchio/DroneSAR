@@ -76,7 +76,7 @@ module tb_cosim;
                 else if ($sscanf(line, "!power %d", arg) == 1) begin power = arg[0]; $fwrite(fout, "!\n"); end
                 else if (line[8 * (code - 2) +: 8] == "v") begin
                     $fwrite(fout, "%0d", head.n_viol);
-                    for (k = 1; k <= 25; k = k + 1) $fwrite(fout, " %0d", head.viol[k]);
+                    for (k = 1; k <= 26; k = k + 1) $fwrite(fout, " %0d", head.viol[k]);
                     $fwrite(fout, "\n");
                 end
                 else if (line[8 * (code - 2) +: 8] == "p")

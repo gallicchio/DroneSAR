@@ -1,0 +1,268 @@
+WALK from U23.1[FB-] THS4541
+NODE A23_FN
+  start   U23.1[FB-] THS4541  (passive)
+  series  C2311 5p6 RF  (pin 1 here, pin 2 on A23_IP)
+    NODE A23_IP
+      pin     U23.2[IN+] THS4541  (passive)
+      series  C2324 10p RF  (pin 1 here, pin 2 on A23_IN)
+        NODE A23_IN
+          pin     U23.3[IN-] THS4541  (passive)
+          series  C2312 5p6 RF  (pin 2 here, pin 1 on A23_FP)
+            NODE A23_FP
+              pin     U23.4[FB+] THS4541  (passive)
+              series  R2312 5k1  (pin 1 here, pin 2 on A23_IN)
+                NODE A23_IN  (already listed above)
+          series  R2302 150R  (pin 2 here, pin 1 on A23_C2)
+            NODE A23_C2
+              series  C2302 10n C0G  (pin 2 here, pin 1 on I1_LO)
+                NODE I1_LO
+                  pin     U22.4[ILO] ADL5380  (passive)
+          series  R2312 5k1  (pin 2 here, pin 1 on A23_FP)
+            NODE A23_FP  (already listed above)
+      series  R2301 150R  (pin 2 here, pin 1 on A23_C1)
+        NODE A23_C1
+          series  C2301 10n C0G  (pin 2 here, pin 1 on I1_HI)
+            NODE I1_HI
+              pin     U22.3[IHI] ADL5380  (passive)
+      series  R2311 5k1  (pin 2 here, pin 1 on A23_FN)
+        NODE A23_FN  (already listed above)
+  series  R2311 5k1  (pin 1 here, pin 2 on A23_IP)
+    NODE A23_IP  (already listed above)
+
+WALK from U23.4[FB+] THS4541
+NODE A23_FP
+  start   U23.4[FB+] THS4541  (passive)
+  series  C2312 5p6 RF  (pin 1 here, pin 2 on A23_IN)
+    NODE A23_IN
+      pin     U23.3[IN-] THS4541  (passive)
+      series  C2324 10p RF  (pin 2 here, pin 1 on A23_IP)
+        NODE A23_IP
+          pin     U23.2[IN+] THS4541  (passive)
+          series  C2311 5p6 RF  (pin 2 here, pin 1 on A23_FN)
+            NODE A23_FN
+              pin     U23.1[FB-] THS4541  (passive)
+              series  R2311 5k1  (pin 1 here, pin 2 on A23_IP)
+                NODE A23_IP  (already listed above)
+          series  R2301 150R  (pin 2 here, pin 1 on A23_C1)
+            NODE A23_C1
+              series  C2301 10n C0G  (pin 2 here, pin 1 on I1_HI)
+                NODE I1_HI
+                  pin     U22.3[IHI] ADL5380  (passive)
+          series  R2311 5k1  (pin 2 here, pin 1 on A23_FN)
+            NODE A23_FN  (already listed above)
+      series  R2302 150R  (pin 2 here, pin 1 on A23_C2)
+        NODE A23_C2
+          series  C2302 10n C0G  (pin 2 here, pin 1 on I1_LO)
+            NODE I1_LO
+              pin     U22.4[ILO] ADL5380  (passive)
+      series  R2312 5k1  (pin 2 here, pin 1 on A23_FP)
+        NODE A23_FP  (already listed above)
+  series  R2312 5k1  (pin 1 here, pin 2 on A23_IN)
+    NODE A23_IN  (already listed above)
+
+WALK from U23.9[Vocm] THS4541
+NODE A23_CM
+  shunt   C2321 100n  (pin 1 here, pin 2 on GND)
+  start   U23.9[Vocm] THS4541  (passive)
+
+WALK from U24.1[FB-] THS4541
+NODE A24_FN
+  start   U24.1[FB-] THS4541  (passive)
+  series  C2411 5p6 RF  (pin 1 here, pin 2 on A24_IP)
+    NODE A24_IP
+      pin     U24.2[IN+] THS4541  (passive)
+      series  C2424 10p RF  (pin 1 here, pin 2 on A24_IN)
+        NODE A24_IN
+          pin     U24.3[IN-] THS4541  (passive)
+          series  C2412 5p6 RF  (pin 2 here, pin 1 on A24_FP)
+            NODE A24_FP
+              pin     U24.4[FB+] THS4541  (passive)
+              series  R2412 5k1  (pin 1 here, pin 2 on A24_IN)
+                NODE A24_IN  (already listed above)
+          series  R2402 150R  (pin 2 here, pin 1 on A24_C2)
+            NODE A24_C2
+              series  C2402 10n C0G  (pin 2 here, pin 1 on Q1_LO)
+                NODE Q1_LO
+                  pin     U22.15[QLO] ADL5380  (passive)
+          series  R2412 5k1  (pin 2 here, pin 1 on A24_FP)
+            NODE A24_FP  (already listed above)
+      series  R2401 150R  (pin 2 here, pin 1 on A24_C1)
+        NODE A24_C1
+          series  C2401 10n C0G  (pin 2 here, pin 1 on Q1_HI)
+            NODE Q1_HI
+              pin     U22.16[QHI] ADL5380  (passive)
+      series  R2411 5k1  (pin 2 here, pin 1 on A24_FN)
+        NODE A24_FN  (already listed above)
+  series  R2411 5k1  (pin 1 here, pin 2 on A24_IP)
+    NODE A24_IP  (already listed above)
+
+WALK from U24.4[FB+] THS4541
+NODE A24_FP
+  start   U24.4[FB+] THS4541  (passive)
+  series  C2412 5p6 RF  (pin 1 here, pin 2 on A24_IN)
+    NODE A24_IN
+      pin     U24.3[IN-] THS4541  (passive)
+      series  C2424 10p RF  (pin 2 here, pin 1 on A24_IP)
+        NODE A24_IP
+          pin     U24.2[IN+] THS4541  (passive)
+          series  C2411 5p6 RF  (pin 2 here, pin 1 on A24_FN)
+            NODE A24_FN
+              pin     U24.1[FB-] THS4541  (passive)
+              series  R2411 5k1  (pin 1 here, pin 2 on A24_IP)
+                NODE A24_IP  (already listed above)
+          series  R2401 150R  (pin 2 here, pin 1 on A24_C1)
+            NODE A24_C1
+              series  C2401 10n C0G  (pin 2 here, pin 1 on Q1_HI)
+                NODE Q1_HI
+                  pin     U22.16[QHI] ADL5380  (passive)
+          series  R2411 5k1  (pin 2 here, pin 1 on A24_FN)
+            NODE A24_FN  (already listed above)
+      series  R2402 150R  (pin 2 here, pin 1 on A24_C2)
+        NODE A24_C2
+          series  C2402 10n C0G  (pin 2 here, pin 1 on Q1_LO)
+            NODE Q1_LO
+              pin     U22.15[QLO] ADL5380  (passive)
+      series  R2412 5k1  (pin 2 here, pin 1 on A24_FP)
+        NODE A24_FP  (already listed above)
+  series  R2412 5k1  (pin 1 here, pin 2 on A24_IN)
+    NODE A24_IN  (already listed above)
+
+WALK from U24.9[Vocm] THS4541
+NODE A24_CM
+  shunt   C2421 100n  (pin 1 here, pin 2 on GND)
+  start   U24.9[Vocm] THS4541  (passive)
+
+WALK from U33.1[FB-] THS4541
+NODE A33_FN
+  start   U33.1[FB-] THS4541  (passive)
+  series  C3311 5p6 RF  (pin 1 here, pin 2 on A33_IP)
+    NODE A33_IP
+      pin     U33.2[IN+] THS4541  (passive)
+      series  C3324 10p RF  (pin 1 here, pin 2 on A33_IN)
+        NODE A33_IN
+          pin     U33.3[IN-] THS4541  (passive)
+          series  C3312 5p6 RF  (pin 2 here, pin 1 on A33_FP)
+            NODE A33_FP
+              pin     U33.4[FB+] THS4541  (passive)
+              series  R3312 5k1  (pin 1 here, pin 2 on A33_IN)
+                NODE A33_IN  (already listed above)
+          series  R3302 150R  (pin 2 here, pin 1 on A33_C2)
+            NODE A33_C2
+              series  C3302 10n C0G  (pin 2 here, pin 1 on I2_LO)
+                NODE I2_LO
+                  pin     U32.4[ILO] ADL5380  (passive)
+          series  R3312 5k1  (pin 2 here, pin 1 on A33_FP)
+            NODE A33_FP  (already listed above)
+      series  R3301 150R  (pin 2 here, pin 1 on A33_C1)
+        NODE A33_C1
+          series  C3301 10n C0G  (pin 2 here, pin 1 on I2_HI)
+            NODE I2_HI
+              pin     U32.3[IHI] ADL5380  (passive)
+      series  R3311 5k1  (pin 2 here, pin 1 on A33_FN)
+        NODE A33_FN  (already listed above)
+  series  R3311 5k1  (pin 1 here, pin 2 on A33_IP)
+    NODE A33_IP  (already listed above)
+
+WALK from U33.4[FB+] THS4541
+NODE A33_FP
+  start   U33.4[FB+] THS4541  (passive)
+  series  C3312 5p6 RF  (pin 1 here, pin 2 on A33_IN)
+    NODE A33_IN
+      pin     U33.3[IN-] THS4541  (passive)
+      series  C3324 10p RF  (pin 2 here, pin 1 on A33_IP)
+        NODE A33_IP
+          pin     U33.2[IN+] THS4541  (passive)
+          series  C3311 5p6 RF  (pin 2 here, pin 1 on A33_FN)
+            NODE A33_FN
+              pin     U33.1[FB-] THS4541  (passive)
+              series  R3311 5k1  (pin 1 here, pin 2 on A33_IP)
+                NODE A33_IP  (already listed above)
+          series  R3301 150R  (pin 2 here, pin 1 on A33_C1)
+            NODE A33_C1
+              series  C3301 10n C0G  (pin 2 here, pin 1 on I2_HI)
+                NODE I2_HI
+                  pin     U32.3[IHI] ADL5380  (passive)
+          series  R3311 5k1  (pin 2 here, pin 1 on A33_FN)
+            NODE A33_FN  (already listed above)
+      series  R3302 150R  (pin 2 here, pin 1 on A33_C2)
+        NODE A33_C2
+          series  C3302 10n C0G  (pin 2 here, pin 1 on I2_LO)
+            NODE I2_LO
+              pin     U32.4[ILO] ADL5380  (passive)
+      series  R3312 5k1  (pin 2 here, pin 1 on A33_FP)
+        NODE A33_FP  (already listed above)
+  series  R3312 5k1  (pin 1 here, pin 2 on A33_IN)
+    NODE A33_IN  (already listed above)
+
+WALK from U33.9[Vocm] THS4541
+NODE A33_CM
+  shunt   C3321 100n  (pin 1 here, pin 2 on GND)
+  start   U33.9[Vocm] THS4541  (passive)
+
+WALK from U34.1[FB-] THS4541
+NODE A34_FN
+  start   U34.1[FB-] THS4541  (passive)
+  series  C3411 5p6 RF  (pin 1 here, pin 2 on A34_IP)
+    NODE A34_IP
+      pin     U34.2[IN+] THS4541  (passive)
+      series  C3424 10p RF  (pin 1 here, pin 2 on A34_IN)
+        NODE A34_IN
+          pin     U34.3[IN-] THS4541  (passive)
+          series  C3412 5p6 RF  (pin 2 here, pin 1 on A34_FP)
+            NODE A34_FP
+              pin     U34.4[FB+] THS4541  (passive)
+              series  R3412 5k1  (pin 1 here, pin 2 on A34_IN)
+                NODE A34_IN  (already listed above)
+          series  R3402 150R  (pin 2 here, pin 1 on A34_C2)
+            NODE A34_C2
+              series  C3402 10n C0G  (pin 2 here, pin 1 on Q2_LO)
+                NODE Q2_LO
+                  pin     U32.15[QLO] ADL5380  (passive)
+          series  R3412 5k1  (pin 2 here, pin 1 on A34_FP)
+            NODE A34_FP  (already listed above)
+      series  R3401 150R  (pin 2 here, pin 1 on A34_C1)
+        NODE A34_C1
+          series  C3401 10n C0G  (pin 2 here, pin 1 on Q2_HI)
+            NODE Q2_HI
+              pin     U32.16[QHI] ADL5380  (passive)
+      series  R3411 5k1  (pin 2 here, pin 1 on A34_FN)
+        NODE A34_FN  (already listed above)
+  series  R3411 5k1  (pin 1 here, pin 2 on A34_IP)
+    NODE A34_IP  (already listed above)
+
+WALK from U34.4[FB+] THS4541
+NODE A34_FP
+  start   U34.4[FB+] THS4541  (passive)
+  series  C3412 5p6 RF  (pin 1 here, pin 2 on A34_IN)
+    NODE A34_IN
+      pin     U34.3[IN-] THS4541  (passive)
+      series  C3424 10p RF  (pin 2 here, pin 1 on A34_IP)
+        NODE A34_IP
+          pin     U34.2[IN+] THS4541  (passive)
+          series  C3411 5p6 RF  (pin 2 here, pin 1 on A34_FN)
+            NODE A34_FN
+              pin     U34.1[FB-] THS4541  (passive)
+              series  R3411 5k1  (pin 1 here, pin 2 on A34_IP)
+                NODE A34_IP  (already listed above)
+          series  R3401 150R  (pin 2 here, pin 1 on A34_C1)
+            NODE A34_C1
+              series  C3401 10n C0G  (pin 2 here, pin 1 on Q2_HI)
+                NODE Q2_HI
+                  pin     U32.16[QHI] ADL5380  (passive)
+          series  R3411 5k1  (pin 2 here, pin 1 on A34_FN)
+            NODE A34_FN  (already listed above)
+      series  R3402 150R  (pin 2 here, pin 1 on A34_C2)
+        NODE A34_C2
+          series  C3402 10n C0G  (pin 2 here, pin 1 on Q2_LO)
+            NODE Q2_LO
+              pin     U32.15[QLO] ADL5380  (passive)
+      series  R3412 5k1  (pin 2 here, pin 1 on A34_FP)
+        NODE A34_FP  (already listed above)
+  series  R3412 5k1  (pin 1 here, pin 2 on A34_IN)
+    NODE A34_IN  (already listed above)
+
+WALK from U34.9[Vocm] THS4541
+NODE A34_CM
+  shunt   C3421 100n  (pin 1 here, pin 2 on GND)
+  start   U34.9[Vocm] THS4541  (passive)
+

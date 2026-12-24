@@ -1,0 +1,62 @@
+WALK from U4.7[RFOUT] QPL9503
+NODE LNA4_O
+  shunt   L401 18n  (pin 2 here, pin 1 on 5V_RX)
+  start   U4.7[RFOUT] QPL9503  (passive)
+  series  C406 5p6 RF  (pin 1 here, pin 2 on BUF_OUT)
+    NODE BUF_OUT
+      shunt   C407 0p4 RF  (pin 1 here, pin 2 on GND)
+      pin     FL1.1[IN] BPF 5.5GHz  (passive)
+      through FL1 BPF 5.5GHz: pin FL1.2[GND] BPF 5.5GHz is on GND
+      through FL1 BPF 5.5GHz: from pin 1 to pin FL1.3[OUT] BPF 5.5GHz on SYN
+        NODE SYN
+          series  R411 16R5  (pin 1 here, pin 2 on STAR_41)
+            NODE STAR_41
+              series  R412 16R5  (pin 1 here, pin 2 on TX_A)
+                NODE TX_A
+                  shunt   R1101 115R  (pin 1 here, pin 2 on GND)
+                  series  R1102 52R3  (pin 1 here, pin 2 on TX_B)
+                    NODE TX_B
+                      shunt   R1103 115R  (pin 1 here, pin 2 on GND)
+                      pin     U11.5[RF1] PE43711  (passive)
+              series  R413 16R5  (pin 1 here, pin 2 on LO)
+                NODE LO
+                  series  R421 16R5  (pin 1 here, pin 2 on STAR_42)
+                    NODE STAR_42
+                      series  R422 16R5  (pin 1 here, pin 2 on LO_1)
+                        NODE LO_1
+                          pin     T21.1[UNBAL] HHM1907B1  (passive)
+                          through T21 HHM1907B1: from pin 1 to pin T21.2[BAL1] HHM1907B1 on LO1_BP
+                            NODE LO1_BP
+                              series  C2203 10p RF  (pin 1 here, pin 2 on LO1_P)
+                                NODE LO1_P
+                                  pin     U22.10[LOIN] ADL5380  (passive)
+                          through T21 HHM1907B1: from pin 1 to pin T21.3[BAL2] HHM1907B1 on LO1_BN
+                            NODE LO1_BN
+                              series  C2204 10p RF  (pin 1 here, pin 2 on LO1_N)
+                                NODE LO1_N
+                                  pin     U22.9[LOIP] ADL5380  (passive)
+                          through T21 HHM1907B1: pin T21.4[GND] HHM1907B1 is on GND
+                      series  R423 16R5  (pin 1 here, pin 2 on LO_2)
+                        NODE LO_2
+                          pin     T31.1[UNBAL] HHM1907B1  (passive)
+                          through T31 HHM1907B1: from pin 1 to pin T31.2[BAL1] HHM1907B1 on LO2_BP
+                            NODE LO2_BP
+                              series  C3203 10p RF  (pin 1 here, pin 2 on LO2_P)
+                                NODE LO2_P
+                                  pin     U32.10[LOIN] ADL5380  (passive)
+                          through T31 HHM1907B1: from pin 1 to pin T31.3[BAL2] HHM1907B1 on LO2_BN
+                            NODE LO2_BN
+                              series  C3204 10p RF  (pin 1 here, pin 2 on LO2_N)
+                                NODE LO2_N
+                                  pin     U32.9[LOIP] ADL5380  (passive)
+                          through T31 HHM1907B1: pin T31.4[GND] HHM1907B1 is on GND
+          series  R501 115R  (pin 1 here, pin 2 on FIN_T)
+            NODE FIN_T
+              shunt   R502 49R9  (pin 1 here, pin 2 on GND)
+              series  C501 100p  (pin 1 here, pin 2 on FIN)
+                NODE FIN
+                  pin     U1.4[Fin] LMX2491  (passive)
+          series  R503 270R  (pin 1 here, pin 2 on SYN_J)
+            NODE SYN_J
+              pin     J5.1[In] MMCX  (passive)
+

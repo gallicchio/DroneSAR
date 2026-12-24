@@ -1,0 +1,53 @@
+== sweep distribution, 5.8 GHz, resistors ideal ==
+typ: VCO +2 dBm, pad 6 dB, buffer 21.6 dB, FL1 0.63 dB; available from FL1 +17.0 dBm; J5 open
+   SYN +15.7  TX_A +9.7  TX_B +1.7  LO +9.7  LO_1 +3.7  LO_2 +3.7  FIN_T +5.3  FIN +5.3  SYN_J +15.7   (dBm re 50 ohm at each node)
+typ: VCO +2 dBm, pad 6 dB, buffer 21.6 dB, FL1 0.63 dB; available from FL1 +17.0 dBm; J5 50 ohm
+   SYN +15.1  TX_A +9.1  TX_B +1.2  LO +9.1  LO_1 +3.2  LO_2 +3.2  FIN_T +4.8  FIN +4.8  SYN_J -1.0   (dBm re 50 ohm at each node)
+low: VCO -1 dBm, pad 6 dB, buffer 18.5 dB, FL1 1.0 dB; available from FL1 +10.5 dBm; J5 open
+   SYN +9.2  TX_A +3.2  TX_B -4.7  LO +3.2  LO_1 -2.7  LO_2 -2.7  FIN_T -1.1  FIN -1.1  SYN_J +9.2   (dBm re 50 ohm at each node)
+low: VCO -1 dBm, pad 6 dB, buffer 18.5 dB, FL1 1.0 dB; available from FL1 +10.5 dBm; J5 50 ohm
+   SYN +8.7  TX_A +2.7  TX_B -5.3  LO +2.7  LO_1 -3.3  LO_2 -3.3  FIN_T -1.7  FIN -1.7  SYN_J -7.4   (dBm re 50 ohm at each node)
+high: buffer saturated near +20 dBm, FL1 0.63 dB; available from FL1 +19.4 dBm; J5 open
+   SYN +18.1  TX_A +12.1  TX_B +4.1  LO +12.1  LO_1 +6.1  LO_2 +6.1  FIN_T +7.7  FIN +7.7  SYN_J +18.1   (dBm re 50 ohm at each node)
+high: buffer saturated near +20 dBm, FL1 0.63 dB; available from FL1 +19.4 dBm; J5 50 ohm
+   SYN +17.5  TX_A +11.5  TX_B +3.6  LO +11.5  LO_1 +5.6  LO_2 +5.6  FIN_T +7.2  FIN +7.2  SYN_J +1.4   (dBm re 50 ohm at each node)
+losses from the power available at FL1.3 (dB): {'SYN': 1.26, 'TX_A': 7.27, 'TX_B': 15.23, 'LO': 7.26, 'LO_1': 13.24, 'LO_2': 13.24, 'FIN_T': 11.64, 'FIN': 11.64, 'SYN_J': 1.26}
+same with the Fin pin taken as 50 ohm: {'SYN': 1.46, 'TX_A': 7.47, 'TX_B': 15.43, 'LO': 7.46, 'LO_1': 13.44, 'LO_2': 13.44, 'FIN_T': 16.43, 'FIN': 16.43, 'SYN_J': 1.46}
+
+== pads alone ==
+VCO pad R201/R202/R203: loss 6.01 dB, input resistance 50.0 ohm
+TX pad R1101/R1102/R1103: loss 8.00 dB, input resistance 49.6 ohm
+
+== calibration path, 5.8 GHz ==
+jack in 50 ohm: load to U14.5 -26.6 dB; to CAL_1 -33.5 dB; to the receive filter's input -65.7 dB (re power into the load)
+jack open: load to U14.5 -26.6 dB; to CAL_1 -33.5 dB; to the receive filter's input -59.9 dB (re power into the load)
+
+== reactances ==
+  10 pF at 5650 MHz: 2.82 ohm
+  10 pF at 5925 MHz: 2.69 ohm
+  5.6 pF at 5650 MHz: 5.03 ohm
+  1.5 pF at 5650 MHz: 18.8 ohm
+  1.5 pF at 5925 MHz: 17.9 ohm
+  0.2 pF at 5800 MHz: 137 ohm
+  0.4 pF at 5800 MHz: 68.6 ohm
+  100 pF at 5650 MHz: 0.282 ohm
+  220 pF at 5650 MHz: 0.128 ohm
+  100 nF at 50 MHz: 0.0318 ohm
+  10 nF at 0.05 MHz: 318 ohm
+  3.3 nF at 0.05 MHz: 965 ohm
+  100 pF at 0.5 MHz: 3.18e+03 ohm
+  330 pF at 5 MHz: 96.5 ohm
+  18 nH at 5650 MHz: 639 ohm (if below its self-resonance)
+== corners ==
+  10 nF with 150 + 25 ohm: 90.9 kHz
+  3.3 nF with 49.9 + 536 ohm: 82.3 kHz
+  5.6 pF with 5.1 k: 5.57 MHz
+  gain 5100/(150+25) = 29.14 = 29.3 dB; output divider 536/(536+49.9) = -0.77 dB
+  100 nF with 100 ohm (OSCin*): 15.9 kHz
+  loop filter zero 620 ohm, 4.7 nF: 54.6 kHz; pole with 82 pF: 3.13 MHz; 100 ohm, 330 pF: 4.82 MHz; 49.9 ohm, 100 pF: 31.9 MHz
+  XO 3.3 V swing, source 0 ohm: XO_R 3.07 Vpp, REF_D 2.05 Vpp (dc load 483 ohm: 3.4 mA mean)
+  XO 3.3 V swing, source 25 ohm: XO_R 2.92 Vpp, REF_D 1.95 Vpp (dc load 483 ohm: 3.2 mA mean)
+  XO 3.3 V swing, source 50 ohm: XO_R 2.79 Vpp, REF_D 1.86 Vpp (dc load 483 ohm: 3.1 mA mean)
+  ADL5380 RF port 90 ohm (fig. 78) behind 2 x 1.5 pF from 50 ohm: return loss 8.5 dB, mismatch loss 0.66 dB
+  ADL5380 RF port 90 ohm (fig. 78) behind 2 x 10 pF from 50 ohm: return loss 10.8 dB, mismatch loss 0.38 dB
+  ADL5380 RF port 90 ohm (fig. 78) behind 2 x 100 pF from 50 ohm: return loss 10.9 dB, mismatch loss 0.37 dB

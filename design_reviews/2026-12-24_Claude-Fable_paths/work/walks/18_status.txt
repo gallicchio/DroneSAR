@@ -1,0 +1,30 @@
+WALK from U1.12[MOD] LMX2491
+NODE RAMP_FLAG_R
+  start   U1.12[MOD] LMX2491  (output)
+  series  R2121 100R  (pin 1 here, pin 2 on RAMP_FLAG)
+    NODE RAMP_FLAG
+      pin     J20.27[RAMP_FLAG] 2x20  (input)
+
+WALK from U1.17[MUXout] LMX2491
+NODE MISO_R
+  start   U1.17[MUXout] LMX2491  (output)
+  series  R2111 100R  (pin 1 here, pin 2 on MISO)
+    NODE MISO
+      pin     J20.23[MISO] 2x20  (input)
+
+WALK from U1.21[TRIG2] LMX2491
+NODE LOCK_R
+  start   U1.21[TRIG2] LMX2491  (output)
+  series  R2131 100R  (pin 1 here, pin 2 on LOCK)
+    NODE LOCK
+      pin     J20.28[LOCK] 2x20  (input)
+
+WALK from U1.13[CE] LMX2491
+NODE PLL_CE
+  shunt   R112 10k  (pin 2 here, pin 1 on 3V3_PLL)
+  start   U1.13[CE] LMX2491  (input)
+
+WALK from U1.23[Rset] LMX2491
+NODE unconnected-(U1-Rset-Pad23)
+  start   U1.23[Rset] LMX2491  (no_connect)
+

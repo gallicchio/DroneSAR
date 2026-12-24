@@ -1,0 +1,40 @@
+WALK from U21.7[RFOUT] QPL9503
+NODE LNA21_O
+  shunt   L2101 18n  (pin 2 here, pin 1 on 5V_RX)
+  start   U21.7[RFOUT] QPL9503  (passive)
+  series  C2106 5p6 RF  (pin 1 here, pin 2 on RX1_A)
+    NODE RX1_A
+      shunt   C2107 0p4 RF  (pin 1 here, pin 2 on GND)
+      pin     T20.1[UNBAL] HHM1907B1  (passive)
+      through T20 HHM1907B1: from pin 1 to pin T20.2[BAL1] HHM1907B1 on RX1_BP
+        NODE RX1_BP
+          series  C2201 1p5 RF  (pin 1 here, pin 2 on RX1_P)
+            NODE RX1_P
+              pin     U22.22[RFIP] ADL5380  (passive)
+      through T20 HHM1907B1: from pin 1 to pin T20.3[BAL2] HHM1907B1 on RX1_BN
+        NODE RX1_BN
+          series  C2202 1p5 RF  (pin 1 here, pin 2 on RX1_N)
+            NODE RX1_N
+              pin     U22.21[RFIN] ADL5380  (passive)
+      through T20 HHM1907B1: pin T20.4[GND] HHM1907B1 is on GND
+
+WALK from U31.7[RFOUT] QPL9503
+NODE LNA31_O
+  shunt   L3101 18n  (pin 2 here, pin 1 on 5V_RX)
+  start   U31.7[RFOUT] QPL9503  (passive)
+  series  C3106 5p6 RF  (pin 1 here, pin 2 on RX2_A)
+    NODE RX2_A
+      shunt   C3107 0p4 RF  (pin 1 here, pin 2 on GND)
+      pin     T30.1[UNBAL] HHM1907B1  (passive)
+      through T30 HHM1907B1: from pin 1 to pin T30.2[BAL1] HHM1907B1 on RX2_BP
+        NODE RX2_BP
+          series  C3201 1p5 RF  (pin 1 here, pin 2 on RX2_P)
+            NODE RX2_P
+              pin     U32.22[RFIP] ADL5380  (passive)
+      through T30 HHM1907B1: from pin 1 to pin T30.3[BAL2] HHM1907B1 on RX2_BN
+        NODE RX2_BN
+          series  C3202 1p5 RF  (pin 1 here, pin 2 on RX2_N)
+            NODE RX2_N
+              pin     U32.21[RFIN] ADL5380  (passive)
+      through T30 HHM1907B1: pin T30.4[GND] HHM1907B1 is on GND
+

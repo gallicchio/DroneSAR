@@ -1,0 +1,39 @@
+== load on 5V_RX (U42, TPS7A4700, 1 A)
+  U22, U32 ADL5380, ADJ open, 5.8 GHz       440.0  464.0 mA   adl5380 p14 fig. 39, read from the plot at VADJ 2.4 V: 220 mA at 25 C, 232 at 85 C
+  U4, U21, U31 QPL9503                      168.0  270.0 mA   qpl9503 p2: IDD 56 typ, 90 max
+  U23, U24, U33, U34 THS4541                 40.4   44.0 mA   ths4541 p7: 10.1 typ, 11 max
+  U1 LMX2491 Vcc (through U44)               50.0   55.0 mA   lmx2491 p5: 50 mA at fPD 100 MHz (typ), 55 at 200 MHz
+  U1 LMX2491 Vcp (through R111)              19.0   19.0 mA   lmx2491 p5: 19 mA at 3.1 mA charge pump
+  Y1 and its resistors (through U44)         15.4   15.4 mA   second pass: 12 mA max + 3.4 mA into the resistors
+  U2 HMC431 (through U45)                    27.0   27.0 mA   hmc431 p1: 27 mA typ (no max given)
+  3V3_D loads (through U46)                  15.0   35.0 mA   second pass: 10 to 35 mA
+  R304 + R305                                 0.2    0.2 mA   5 V / 20 k
+  sum                                         775    930 mA   of 1000 mA
+  U42 dissipation at V6 = 5.7: 0.54 W typ, 0.65 W max
+  U42 dissipation at V6 = 6.5: 1.16 W typ, 1.39 W max
+== transmit power at a jack, attenuator at 4 dB
+  low   attenuator in  -4.7 dBm, PA gain 29.5 dB: PA out +18.0 dBm (held to +18.0), jack +15.4 dBm =    35 mW
+  typ   attenuator in  +1.7 dBm, PA gain 32.0 dB: PA out +27.3 dBm (held to +27.3), jack +24.7 dBm =   295 mW
+  high  attenuator in  +4.1 dBm, PA gain 36.0 dB: PA out +33.7 dBm (held to +33.0), jack +30.4 dBm =  1096 mW
+  attenuation that gives +24.0 dBm at the jack:
+    low    -4.6 dB
+    typ     4.7 dB
+    high   11.1 dB
+== power in the 0402 on the spare throw (state 11), typ parts
+   4 dB: +24.7 dBm =  295 mW
+   8 dB: +20.7 dBm =  117 mW
+  12 dB: +16.7 dBm =   47 mW
+  16 dB: +12.7 dBm =   19 mW
+== Fin (as a 50 ohm generator's setting, pin high impedance) 
+  typ mid-band                                                                available at FL1 +17.0 dBm, generator-equivalent  -0.7 dBm  (needs -5 to +5)
+  typ, loop at its upper rail (6.2 GHz: buffer gain 19 dB, qpl9503 p4 plot)   available at FL1 +14.3 dBm, generator-equivalent  -3.4 dBm  (needs -5 to +5)
+  all three at minimum, mid-band                                              available at FL1 +10.5 dBm, generator-equivalent  -7.2 dBm  (needs -5 to +5)
+  all three at minimum, upper rail                                            available at FL1  +7.9 dBm, generator-equivalent  -9.8 dBm  (needs -5 to +5)
+== tuning voltage, hmc431 p2 plots (read by eye, +-0.3 V)
+  5.65 GHz: 2.2 V at -40 C, 2.6 V at 25 C, 3.0 V at 85 C; MON_TUNE 0.73 to 1.00 V
+  5.925 GHz: 4.7 V at -40 C, 5.3 V at 25 C, 5.9 V at 85 C; MON_TUNE 1.56 to 1.96 V
+== loop crossover: f = Icp * Kvco * R302*C302/(C302+C303) / (2 pi N)
+  Icp 3.1 mA, Kvco 130 MHz/V:   674 kHz, phase margin about 64 deg (op amp taken as ideal)
+  Icp 3.1 mA, Kvco 85 MHz/V:   441 kHz, phase margin about 69 deg (op amp taken as ideal)
+  Icp 1.6 mA, Kvco 130 MHz/V:   348 kHz, phase margin about 70 deg (op amp taken as ideal)
+  Icp 1.6 mA, Kvco 85 MHz/V:   227 kHz, phase margin about 69 deg (op amp taken as ideal)

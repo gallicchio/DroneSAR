@@ -43,6 +43,7 @@ Weigh each finding by its evidence, not by who raised it. Fix it in `head/gen/` 
 | 2026-12-24 | [Kimi K3.1 Pro](2026-12-24_Kimi-K3.1-Pro/REPORT.md), effort max, 45 min | commit `61fc7ae`: the head's circuit, layout, release and documents | **"Do not order as it is"**: three major findings and one minor, below. Stopped at its spending cap after 40 minutes and written up on a resume; it says under each question what it did not reach (the X-band question, a second impedance solve, every Gerber line, the mating header) |
 | 2026-12-24 | [Claude Opus](2026-12-24_Claude-Opus_order/REPORT.md), a subagent with the made copy and nothing else, 7 min | the order's files of commit `b30b63c` | **"Upload after these changes to the files"**: one blocker (a regulator a quarter turn off its pads), one major, four minor. All acted on |
 | 2026-12-24 | [Kimi K3.1 Pro](2026-12-24_Kimi-K3.1-Pro_order/REPORT.md), effort high, 28 min, $3.95 | the same files, its own made copy | **"Upload after these changes to the files"**: two blockers, of which one is the same regulator and one is not so; five major, of which one is not so; two minor |
+| 2026-12-24 | [Claude Fable](2026-12-24_Claude-Fable_paths/PATHS.md), a subagent with a made copy (netlist, board, interface, data sheets), 40 min | **every signal path hop by hop and every port of every chip**, against the data sheets' application circuits: 60 paths, 487 pins | **No wiring error.** 433 pins agree, 24 differ, 30 cannot be told; 25 differences listed, five with a consequence |
 
 ### What Kimi K3.1 Pro found (2026-12-24), and what was done
 
@@ -92,3 +93,27 @@ Standard PCBA has a limit on holes a board (1091 here), and that the free fillin
 
 What the second round cost: **$3.95** for Kimi (28 minutes, 21.9 million tokens in, nearly all cached), under its cap of $8; the Opus reviewer ran as a subagent of the
 author's session. The key had $20.20 left of $100 afterwards.
+
+### What the walk of every path found (2026-12-24), and what was done
+
+The walker reads the netlist and follows each signal from pin to pin; each hop was then compared with the maker's application circuit. It found no pin
+strapped wrong, no enable of the wrong sense, no missing DC block or bias feed. Its 25 differences are in its report; those that asked for something:
+
+| | difference | is it so? | done |
+|---|---|---|---|
+| D11 | The transmit switch's fourth throw ends in one 0402 resistor; with the amplifier on it takes 0.12 W at 8 dB and 0.30 W at 4 dB, and no rule forbids the state | **Yes.** An 0402 is a sixteenth of a watt | The controller's logic never switches the amplifier on there (`head_ctrl.v`, `spare`); a test asked for sweeps on that throw and got eight before the change, none after. The interface says so; an 0805 is on the rev B list |
+| D12 | "4 dB is 250 mW" is a typical amplifier's: its gain is 29.5 to 36 dB, the drive varies too, so one setting gives 15 to 30 dBm | **Yes.** At the high end the dummy load takes four times its rating at 4 dB and the regulator its limit | The interface and the bring-up's step 7 now say that each board's setting comes from the analyzer or the amplifier's detector, and 14 dB on the load until then. The controller's two limits are still fixed numbers: `gateware/README.md`, "Not here yet" |
+| D4 | The synthesizer's RF input gets -0.7 dBm typical where it asks -5 to +5, but -7 dBm with oscillator, buffer and filter at their minimums together, and less with the loop at its upper rail | **Yes as a corner.** Our own plan says -0.1 typical and -3.1 with the oscillator alone at its minimum; three minimums at once had not been summed | Left as it is: the typical level is in the middle of the window, and raising it trades this corner for the opposite one. The bring-up's step 4 has the sign (lock that depends on power-up, tuning voltage at the upper rail) and the cure (R501 115 to 68 ohm, 2.5 dB) |
+| D9 | The 18 nH chokes on the three QPL9503 are "LCSC C82917"; Qorvo's circuit names a wire-wound Coilcraft, and near self-resonance the kind of part decides | **The kind is the same**: C82917 is Murata LQW15AN18NJ00D, wire-wound. Its self-resonance is 4.5 GHz by distributors' listings against 3.1 GHz typical on Coilcraft's page: across the line that is 0.03 pF against 0.10 pF | An estimate from listings, not from a maker's sheet: the Murata sheet is on the fetch list |
+| D1 | 1.5 pF in each leg of the demodulators' RF input where the data sheet draws 100 pF: 0.3 dB as ideal capacitors | **The value is CostasLink-FMC's and had no reason written here.** One it can have: an 0402 of 1.5 pF is in series resonance near 5.8 GHz with its own half nanohenry, where 100 pF is 18 ohm of inductance | Marked in the circuit as theirs until measured, with that reason as an estimate |
+| the receive jacks' diode | No data sheet for the ESD103-B1 in the folder: capacitance and polarity unchecked | **Yes, it was missing here** (the part came from BenchRF with its figures) | The sheet is brought over and read: bidirectional, +-15 V, 0.2 pF at most, 0.1 dB at 5.8 GHz |
+| D13 | The transmit jacks have no path to ground for DC: a charged antenna meets a 10 pF capacitor and the switch's pin | **Yes.** The patches are fed through slots and are open for DC too | `docs/ANTENNA.md`: each feed line gets 10 k or a shorted stub on the feed board. On the head: rev B list |
+| D18, D17 | The CLK jack carries DC and the buffer gives 28 to 37 mA into 50 ohm, over its recommended 24; the oscillator drives 483 ohm where its sheet names 15 pF | **Yes, both** | The bring-up's step 3: a DC block or pad at the analyzer, minutes not a day, and the oscillator's high level to look at. A capacitor at the jack: rev B list |
+| D22 | SDA and SCL reach the memory directly; held high from outside with the head unpowered they pass its 1 V over supply | **Yes, if a controller had pull-ups of its own** | The interface: open drain, no pull-up on the controller's side |
+| D23 | "256 bytes for calibration": the memory's upper half is read-only | **Yes**: 128 | Corrected |
+| D24 | The slow converter wakes at +-2.048 V, differential; two inputs reach 3.0 V | **Yes** | The interface: +-4.096 V and single inputs before it is believed |
+| D20 | The 9 V regulator's input capacitors at a full 6S pack: bias curves not in the folder | **Known as an estimate** (2.5 uF left, 2.2 asked) | The curves are on the fetch list |
+| beside the tables | The shield frames in no order file; 5V_RX at 0.78 A of 1 A; R4102 fitted would make 6.6 V | **Yes, each**; the first was also found by both reviewers of the order's files | The frames are in `hand_solder.csv`; the other two were known and are in the bring-up |
+
+The rest (D2, D3, D5 to D8, D10, D14 to D16, D19, D21, D25) are values or parts other than the application circuit's from which nothing follows, or places
+where the sheet is silent; D5 and D14 are rules the interface already had (the charge pump's sign, the lock pin before the registers are written).

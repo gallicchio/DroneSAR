@@ -1,0 +1,39 @@
+WALK from U1.4[Fin] LMX2491
+NODE FIN
+  start   U1.4[Fin] LMX2491  (passive)
+  series  C501 100p  (pin 2 here, pin 1 on FIN_T)
+    NODE FIN_T
+      shunt   R502 49R9  (pin 1 here, pin 2 on GND)
+      series  R501 115R  (pin 2 here, pin 1 on SYN)
+        NODE SYN
+          pin     FL1.3[OUT] BPF 5.5GHz  (passive)
+          series  R411 16R5  (pin 1 here, pin 2 on STAR_41)
+            NODE STAR_41
+              series  R412 16R5  (pin 1 here, pin 2 on TX_A)
+                NODE TX_A
+                  shunt   R1101 115R  (pin 1 here, pin 2 on GND)
+                  series  R1102 52R3  (pin 1 here, pin 2 on TX_B)
+                    NODE TX_B
+                      shunt   R1103 115R  (pin 1 here, pin 2 on GND)
+                      pin     U11.5[RF1] PE43711  (passive)
+              series  R413 16R5  (pin 1 here, pin 2 on LO)
+                NODE LO
+                  series  R421 16R5  (pin 1 here, pin 2 on STAR_42)
+                    NODE STAR_42
+                      series  R422 16R5  (pin 1 here, pin 2 on LO_1)
+                        NODE LO_1
+                          pin     T21.1[UNBAL] HHM1907B1  (passive)
+                      series  R423 16R5  (pin 1 here, pin 2 on LO_2)
+                        NODE LO_2
+                          pin     T31.1[UNBAL] HHM1907B1  (passive)
+          series  R503 270R  (pin 1 here, pin 2 on SYN_J)
+            NODE SYN_J
+              pin     J5.1[In] MMCX  (passive)
+
+WALK from U1.5[Fin*] LMX2491
+NODE FIN_N
+  start   U1.5[Fin*] LMX2491  (passive)
+  series  C502 100p  (pin 1 here, pin 2 on FIN_R)
+    NODE FIN_R
+      shunt   R504 49R9  (pin 1 here, pin 2 on GND)
+
