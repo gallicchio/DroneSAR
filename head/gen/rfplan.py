@@ -230,6 +230,25 @@ def check():
     return bad
 
 
+# In1 is opened under each 0402 that stands in one of these lines: its pads, twice the line's width, would load it. BenchRF solved the size
+IN_LINE = ("R202", "C402", "C406", "R411", "R412", "R413", "R1102", "C1201", "C1209", "C1303", "C1304", "R421", "R422", "R423", "C2102", "C2106", "C3102",
+           "C3106", "C2201", "C2202", "C2203", "C2204", "C3201", "C3202", "C3203", "C3204")
+WINDOW = (0.70, 1.60)                                   # across the line, along it
+# the parts that hang on a receive jack's line, diode and calibration tap: (name, box on the board). Sized in sim/field/groups.py
+GROUPS = ()
+
+
+def openings():
+    """[(name, (x0, y0, x1, y1))]: where In1 is open on purpose, besides the launches."""
+    out = []
+    for ref in IN_LINE:
+        (x0, y0), (x1, y1) = PL.pin(ref, "1"), PL.pin(ref, "2")
+        x, y = (x0 + x1) / 2, (y0 + y1) / 2
+        w, h = (WINDOW[1], WINDOW[0]) if abs(x1 - x0) > abs(y1 - y0) else WINDOW
+        out.append((ref, (x - w / 2, y - h / 2, x + w / 2, y + h / 2)))
+    return out + list(GROUPS)
+
+
 if __name__ == "__main__":
     drawn = {ln[0] for ln in LINES}
     for net in sorted(drawn, key=length, reverse=True)[:14]:

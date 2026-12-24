@@ -1,14 +1,23 @@
 #!/usr/bin/env python3
 """Make DroneSAR-C from its source, each step with its check, and stop at the first that fails.
 
-    python3 head/build.py
+    python3 head/build.py               everything (nice -n 19 on a machine with other work); about two minutes
+    python3 head/build.py --checks      all but drawing the schematic and routing the board again
 
   circuit      gen/circuit.py: the netlist as a typed model; supplies, logic levels, resting states, loads
   stability    ../sim/if_stability.py: the baseband amplifiers do not oscillate, by the data sheet's method
   interface    docs/HEAD_INTERFACE.md's pin table is the connector of gen/lib.py
   footprints   gen/footprints.py: those KiCad's library does not have
   schematic    gen/draw.py: the sheets; KiCad's netlist of them against the model, ERC, text that overlaps
-There is no board yet: placement and routing come next. Steps that do not wait for each other run together.
+  lines        gen/rfplan.py: every RF line's planned copper against pads and other lines
+  router       gen/router.py --selftest: the router's search on cases with a known answer
+  board        gen/board.py: placement, planned copper, routing, pours, silkscreen -> hardware/DroneSAR-C.kicad_pcb
+  drc          ../tools/pcb_check.py: KiCad's design rules, unconnected items, parity with the schematic
+  ground       ../tools/ground_check.py: loose ground, shunts' vias, ground beside and under each RF line, the launches, lines against the plan
+  etch         ../tools/etch_check.py: no net held together by a touch, no two nets touching
+  supplies     ../sim/supply_drop.py: what each supply loses in its copper; every load reached
+  as laid      ../sim/as_laid.py: levels along the RF paths with the lines' lengths on the board
+Steps that do not wait for each other run together. Those that need numpy, scipy or shapely run with EM_PYTHON (default: the "em" environment).
 """
 import concurrent.futures as cf
 import os
@@ -35,20 +44,31 @@ def interface():
     return (1 if bad else 0), "\n".join(bad) or "%d pins agree" % len(got)
 
 
-def script(*argv):
+EM = os.environ.get("EM_PYTHON") or os.path.expanduser("~/.local/micromamba/envs/em/bin/python")
+
+
+def script(*argv, py=sys.executable):
     def run():
-        p = subprocess.run([sys.executable] + [os.path.join(HERE, "gen", argv[0])] + list(argv[1:]), capture_output=True, text=True)
+        p = subprocess.run([py] + [os.path.join(HERE, "gen", argv[0])] + list(argv[1:]), capture_output=True, text=True)
         return p.returncode, (p.stdout + p.stderr).strip()
     return run
 
 
 STAGES = [[("circuit", script("circuit.py")), ("stability", script("../../sim/if_stability.py")), ("interface", interface), ("footprints", script("footprints.py"))],
-          [("schematic", script("draw.py"))]]
+          [("schematic", script("draw.py")), ("lines", script("rfplan.py")), ("router", script("router.py", "--selftest"))],
+          [("board", script("board.py"))],
+          [("drc", script("../../tools/pcb_check.py")), ("ground", script("../../tools/ground_check.py", py=EM)), ("etch", script("../../tools/etch_check.py", py=EM)),
+           ("supplies", script("../../sim/supply_drop.py", py=EM)), ("as laid", script("../../sim/as_laid.py", py=EM))]]
 
 
 def main():
     t0 = time.time()
+    os.environ.setdefault("OMP_NUM_THREADS", "2")
     for stage in STAGES:
+        if "--checks" in sys.argv:
+            stage = [s for s in stage if s[0] not in ("schematic", "board")]
+            if not stage:
+                continue
         with cf.ThreadPoolExecutor() as ex:
             done = [(name, ex.submit(f)) for name, f in stage]
         bad = False

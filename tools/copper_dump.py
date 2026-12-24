@@ -17,7 +17,7 @@ ORIGIN = (150.0, 100.0)                                 # gen/board.py
 
 def main():
     net, out = sys.argv[1:3]
-    board = pcbnew.LoadBoard(BI.PCB)
+    board = pcbnew.LoadBoard(os.environ.get("EM_BOARD") or BI.PCB)
     mm = lambda v: pcbnew.ToMM(v)                       # noqa: E731
     xy = lambda p: [round(mm(p.x) - ORIGIN[0], 4), round(mm(p.y) - ORIGIN[1], 4)]          # noqa: E731
     shapes, vias, pads = [], [], []

@@ -50,11 +50,6 @@ TRUNKS = [(26.0, 31.8, 45.0, 42.6), (14.7, 43.0, 46.2, 57.2), (14.7, 36.8, 20.7,
           (42.0, 27.5, 72.0, 36.6), (61.2, 36.2, 64.8, 45.9)]
 SUPPLIES = ("V6", "V12", "5V_PA", "5V_RX", "9V0", "3V3_PLL", "3V0_VCO", "3V3_D")
 
-# In1 is opened under each 0402 that stands in one of these lines: its pads, twice the line's width, would load it. BenchRF solved the size
-IN_LINE = ("R202", "C402", "C406", "R411", "R412", "R413", "R1102", "C1201", "C1209", "C1303", "C1304", "R421", "R422", "R423", "C2102", "C2106", "C3102",
-           "C3106", "C2201", "C2202", "C2203", "C2204", "C3201", "C3202", "C3203", "C3204")
-WINDOW = (0.70, 1.60)                                   # across the line, along it
-
 
 def bump(k, n=1):
     COUNT[k] = COUNT.get(k, 0) + n
@@ -152,12 +147,8 @@ def launches(R, board):
 
 
 def windows(R, board):
-    for ref in IN_LINE:
-        (x0, y0), (x1, y1) = PL.pin(ref, "1"), PL.pin(ref, "2")
-        x, y = (x0 + x1) / 2, (y0 + y1) / 2
-        w, h = (WINDOW[1], WINDOW[0]) if abs(x1 - x0) > abs(y1 - y0) else WINDOW
-        b = (x - w / 2, y - h / 2, x + w / 2, y + h / 2)
-        rule_area(board, ["In1.Cu"], rect(b), name="under " + ref)
+    for name, b in RP.openings():
+        rule_area(board, ["In1.Cu"], rect(b), name="under " + name)
         R.keepout(b[0] - 0.2, b[1] - 0.2, b[2] + 0.2, b[3] + 0.2, [IN2], via=True)
         OPENINGS.append(b)
 

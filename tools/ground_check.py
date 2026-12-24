@@ -11,6 +11,8 @@
    a strip under the zone's least width is left out of the fill without a word.
 6. That ground hangs on vias of its own: from any place beside a line, on each side, one within OWN along the copper that stands there. A via across
    the line does not count: such a strip rang at 4.1 GHz with 19 mm between its vias (sim/field/NOTES.md).
+7. Every RF line is on the board at the length of the plan, no thin track hangs on it, and the plane under it (In1 for the top, In4 for the bottom) is
+   whole but for the openings gen/copper.py makes on purpose: at least COVER of a strip 1 mm wide.
 From the reviews of 2026-12-23 (Astra 24, 26, 35, 36; Kimi LAY-01, LAY-02).
 """
 import collections
@@ -35,6 +37,7 @@ AREA, SINGLE = 1.0, 30                                  # mm2; how many pieces m
 REACH = {"R": 0.35, "C": 0.35, "D": 0.60}               # mm from the ground pad's middle to its via's: in the pad, or beside a diode's
 BARE = 3.0                                              # mm: a sixteenth of a wave at 6 GHz is 1.8, an eighth 3.5
 CRUMB = 0.3                                             # mm2: a scrap of pour against a ground pin's own track is no strip that could ring
+COVER = 0.90
 OWN = 4.0                                               # mm: 8 between two vias are half a wave at 9.7 GHz
 RF = {ln[0] for ln in RP.LINES}
 JACKS = ("J1", "J2", "J3", "J4")
@@ -118,6 +121,34 @@ def strips(B):
                     yield "%s: %s has ground from %s mm at the edge, %s wanted" % (ref, l, got, want)
 
 
+def lines(B):
+    """(faults, the least covered lines): each RF net's tracks against the plan, and the plane under them."""
+    planes = {l: unary_union([g for (L, n, g) in B.items["fills"] if L == l and n == "GND"]) for l in ("In1.Cu", "In4.Cu")}
+    meant = [span(ref, -1, -LG.VOID_W / 2 - 0.01, LG.VOID_LEN + 0.02, LG.VOID_W / 2 + 0.01) for ref in JACKS]
+    # a web between two openings that is thinner than the pour's least width goes with them
+    meant += [unary_union([box(*b) for _, b in RP.openings()]).buffer(0.13, join_style=2).buffer(-0.12, join_style=2)]
+    meant += [Point(v[0], v[1]).buffer(0.62) for v in B.items["vias"] if v[4] in RF]               # a line's own via: its antipad
+    # solved with their part in BenchRF: a plated leg of a jack through the plane
+    meant += [p[4].buffer(0.45) for p in B.items["pads"] if p[2] in RF and p[5]]
+    meant, bad, low = unary_union(meant), [], []
+    for net in sorted(RF):
+        plan = [ln for ln in RP.LINES if ln[0] == net]
+        tr = [t for t in B.items["tracks"] if t[1] == net]
+        want = sum(math.dist(a, b) for ln in plan for a, b in zip(ln[2], ln[2][1:]))
+        got = sum(math.hypot(t[4] - t[2], t[5] - t[3]) for t in tr)
+        if abs(want - got) > 0.05:
+            bad.append("%s: %.2f mm of track on the board, %.2f in the plan" % (net, got, want))
+        foot = [LineString([(t[2], t[3]), (t[4], t[5])]).buffer(0.5, cap_style=2).difference(meant) for t in tr if t[0] == "F.Cu"]
+        for l, f in (("In1.Cu", unary_union(foot)),
+                     ("In4.Cu", unary_union([LineString([(t[2], t[3]), (t[4], t[5])]).buffer(0.5, cap_style=2).difference(meant) for t in tr if t[0] == "B.Cu"]))):
+            if f.area > 0.05:
+                c = f.intersection(planes[l]).area / f.area
+                low.append((round(c, 3), net))
+                if c < COVER:
+                    bad.append("%s: %.0f %% of %s under it" % (net, 100 * c, l))
+    return bad, sorted(low)
+
+
 def own_vias(B, far=6.5):
     """[(mm to the nearest ground via on the ground's own copper, at most `far`, net, layer, place)]: the worst place on each side of each RF line."""
     vias = [Point(v[0], v[1]) for v in B.items["vias"] if v[4] == "GND"] + [Point(p[7]) for p in B.items["pads"] if p[2] == "GND" and p[5]]
@@ -176,6 +207,9 @@ def main(argv):
     own = own_vias(B)
     print("the ground beside the lines is farthest from a via of its own: %s" % "; ".join("%s %.1f mm %s at %s" % (n, m, l, at) for m, n, l, at in own[:5]))
     bad += ["%s: the ground beside it has no via of its own within %.1f mm, %s, at %s" % (n, m, l, at) for m, n, l, at in own if m > OWN]
+    b, low = lines(B)
+    bad += b
+    print("lines against the plan: %d nets; the plane is thinnest under %s" % (len(RF), ", ".join("%s %.0f %%" % (n, 100 * c) for c, n in low[:4])))
     odd = list(strips(B))
     print("launches: %d faults at the mouths of %d jacks" % (len(odd), len(JACKS)))
     bad += odd
