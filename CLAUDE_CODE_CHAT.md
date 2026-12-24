@@ -1,0 +1,196 @@
+# Chat with Claude about DroneSAR, a synthetic aperture radar for a small drone
+
+Every prompt is recorded here as it was typed, followed by the response. Times are US Pacific.
+
+The first session (Claude Fable 5.2, in Claude Code) is planning only: reading Henrik
+Forstén's blog and schematic, the regulatory position, and a plan. Jason has said he will
+switch to Claude Opus for the design work that follows.
+
+## Prompt 1 (2026-12-23, 21:16)
+
+> I want to design my own Synthetic Aperture Radar demo to fly on my Tarot X6 (or preferably smaller) drone. This is primarily for educational purposes and might get incorporated into a class or a senior project.  The closest thing I've seen is what this person did on their blog: https://hforsten.com/ under the various Synthetic aperture radar entries. Let me know if you can read all relevant posts. If not, I'll get them for you. At the end, I want to go through the process of this myself (with you, Claude), starting with the schematic and PCB, which will be most of the focus here.
+>
+> Start by reading the relevant parts of ~/pcbs/ai-pcb-design, where my lessons on circuit, schematic, and PCB design live. Feel free to modify or add to this as you learn new things.
+>
+> I don't know what price point would be reasonable for this project, but I'd be willing to spend a few thousand dollars if it ended up being a high-quality system, both in terms of its output and its educational value.
+>
+> Log all prompts and responses in a CLAUDE_CODE_CHAT.md file, like from the other repos. Try to make the response that I see in chat as similar as is reasonable to what's logged.
+>
+> Feel free to ask me questions to make a plan. Once we're ready to go, I'll switch from Fable to Opus for the bulk of the design work.
+
+## Prompt 2 (2026-12-23, 21:32, while Response 1 was in progress)
+
+> I'd be open to going to other frequencies if FCC rules require it.
+
+## Questions asked during Response 1, and Jason's answers (about 21:43)
+
+| question | options offered | Jason's answer |
+|---|---|---|
+| A radar with useful range needs an FCC licence in any band. Which authorization should the design assume? | I hold a ham licence; I'll get a ham licence; an experimental licence via HMC; unlicensed only (60 to 64 GHz) | **I hold a ham licence** |
+| Which band should the first RF design target? | C-band now, X-band head later (recommended); C-band only, one board; X-band, 10.0 to 10.5 GHz | **C-band now, X-band head later** |
+| How should the radar digitize, time and record? | ECP5 + Raspberry Pi recorder (recommended); Kria K26 carrier; Zynq-7020 on the board | **ECP5 + Raspberry Pi recorder** |
+| How many RF channels should the first radar have? | 1 TX (H/V switched) + 2 RX (recommended); the same as Forstén, 1 TX + 1 RX; single-pol; 2 RX with I/Q mixers | **2 RX with I/Q mixers** |
+
+## Response 1 and 2 2026-12-23 21:16 - 21:58 Claude Fable 5.2
+
+**Yes, I could read everything relevant, and the plan is written: [PLAN.md](PLAN.md).**
+Nothing is designed yet. One thing needs your attention before the radar ever radiates
+(the Part 97 point below); nothing blocks starting the design with Opus.
+
+### What I read
+
+- **All 14 radar posts** on hforsten.com: the three drone-SAR posts, backprojection and
+  autofocus, and his earlier FMCW and pulse radars. Digest in
+  `docs/reference/FORSTEN_BLOG.md`. The ends of two long posts reached me as a machine
+  summary and are marked so.
+- **His 20-sheet schematic.** The PDF's text is outlines, so nothing could extract it. I
+  rendered it and had four agents transcribe it from images:
+  `docs/reference/FORSTEN_SCHEMATIC.md`, 2,100 lines with every part, value and note,
+  under a summary.
+- **You do not need to fetch any posts.** `docs/TO_FETCH.md` lists a few papers and one
+  data set that would help.
+- **His radar's design files are not published**, only the schematic PDF; his processing
+  library, torchbp, is MIT. So this is a new design that learns from his.
+- **Prior art** (`docs/reference/PRIOR_ART.md`): I found no complete open-hardware drone
+  SAR. The three low-cost systems with good images are all C-band FMCW at 23 to 30 dBm,
+  and a Swedish group built his earlier board unchanged and flew it.
+- From `~/pcbs/ai-pcb-design`: the entry page, working with you, planning, and the RF,
+  parts and teaching indexes. I added three lessons there (below).
+
+### What is decided
+
+| decision | chosen |
+|---|---|
+| Authorization | Amateur radio, your licence |
+| Band | 5650 to 5925 MHz first; a 10 GHz head possible later |
+| Partition | An RF head (everything that belongs to the band) and a digitizer (everything that does not), joined by a written interface |
+| Back end | ECP5 with gigabit Ethernet, copied from your working ECP5-2ADC-2DAC blocks; a Raspberry Pi records |
+| Channels | 1 transmitter switched H/V, 2 receivers, each I/Q |
+| First bench back end | Your existing ECP5-2ADC-2DAC rev A, so the head is the only new board at first |
+
+Your choice of I/Q has two consequences. The digitizer needs four ADC channels (two dual
+converters). And the rev A board, with two, can take one receiver's I and Q at a time on
+the bench, which is enough for bring-up.
+
+### Frequency and the FCC
+
+**The rules do not force a move off 5.8 GHz, but one point in the amateur rules is open.**
+
+- Unlicensed rules do not fit: 30 MHz at 75 mW near 5.8 GHz, no ultra-wideband on aircraft,
+  or 60 to 64 GHz at 20 dBm with tens of metres of range.
+- The amateur 5 cm band lists "test" and "pulse" emissions, and a sweep carrying no
+  information is a test emission as I read the definition.
+- **The open point**: a radar is a one-way transmission, and Part 97 allows those only
+  where it says so. Radar is not on the list in 97.111(b). Its footing is 97.305(b), test
+  emissions "for brief periods for experimental purposes". A few minutes of imaging by you
+  is arguably that; a scheduled class exercise is harder to call brief.
+- I found this only after you had answered, when I fetched the rule text itself. It does
+  not change the hardware. `docs/reference/REGULATORY.md` has two questions worded for
+  ARRL's regulatory desk.
+- The other route is a Part 5 experimental licence through the College. It would also let
+  unlicensed students operate it. Same band, same boards.
+
+This is my reading, not legal advice.
+
+### The numbers
+
+From `sim/system_budget.py`; arithmetic, not measurement.
+
+| quantity | value |
+|---|---|
+| Sweep | 5655 to 5920 MHz, 265 MHz: 0.57 m range resolution |
+| Sweeps | 1 ms long, 909 a second; 455 Hz per polarization against 386 Hz needed at 5 m/s |
+| Beat frequency at 1.5 km | 2.65 MHz |
+| Data to the recorder | 24 MB/s for two I/Q receivers, after decimation in the FPGA |
+| Noise-equivalent sigma-zero at 1 km | -40 dB at 1 W, -30 dB at 100 mW |
+| Position error that costs 45° of phase | 3.2 mm |
+
+- **Transmit power is not the limit.** A tenth of a watt reaches a kilometre, so the PA can
+  be smaller than Forstén's, which helps leakage, heat and the neighbours.
+- **Navigation is the limit.** RTK gives centimetres and the phase needs millimetres, so
+  autofocus is part of the system, as it was for him.
+
+### What changes from Forstén's design, on purpose
+
+- Two receivers sampled together, with I/Q demodulators (ADL5380, which you used on
+  CostasLink), in place of one switched receiver with a real mixer.
+- A band-pass at each receive jack and a low-pass after the PA. He has neither.
+- An IF high-pass that equalizes range and blocks antenna leakage before the IF gain.
+- GNSS and IMU on the radar's own clock, with every sweep time-tagged in the FPGA.
+- A calibration loop from transmit output to both receivers, and a jack at every test
+  point.
+- Two small boards and a bought computer, in place of one board with a Zynq, DDR3 and eMMC.
+- An open toolchain and published design files.
+
+### Stages
+
+0. Arithmetic and system simulation, ending in a simulated image focused by torchbp.
+1. Parts survey, data sheets read, the head's interface written.
+2. DroneSAR-C rev A: the RF head.
+3. The head on the bench with your ECP5 board and a coax delay line as a target.
+4. DroneSAR-D rev A: the digitizer, and the recorder software.
+5. SAR from a cart or a car with RTK.
+6. Flight on the X6.
+7. Polarimetric calibration, interferometry, our own antennas, a smaller airframe, X-band.
+
+Stages 3 and 5 are each a lab for a class. A first system is about $2,000 to $2,900 and a
+respin of both boards $1,300 to $1,700: rough figures from memory, to be replaced by a
+parts survey.
+
+### What is in the repository
+
+Committed locally on `main`; there is no remote and nothing is pushed.
+
+| file | what |
+|---|---|
+| `PLAN.md` | The plan: decisions, architecture, numbers, stages, budget, risks, first tasks |
+| `AGENTS.md`, `CLAUDE.md` | Instructions for the design sessions |
+| `README.md`, `LICENSE`, `LICENSE-HARDWARE.txt` | Showcase stub; CERN-OHL-P-2.0 and MIT |
+| `sim/system_budget.py` | The plan's numbers |
+| `docs/reference/` | Forstén's blog and schematic, prior art, the regulatory position |
+| `docs/TO_FETCH.md` | What only a person can fetch or settle |
+| `QUESTIONS.md` | The questions below (git ignores it) |
+
+In `~/pcbs/ai-pcb-design` I added three lessons and its check passes: how to read a
+schematic PDF whose text is outlines; marking a research agent's facts as opened, snippet
+or memory; and finding the rule that authorizes a transmitter before choosing its band. I
+did not commit there, because that repository holds uncommitted work from other sessions.
+
+Not verified: every part number in the plan is a candidate from his schematic or from
+memory. No data sheet has been read and no stock or price checked. That is stage 1.
+
+### Questions
+
+None blocks the design; the plan's assumption is in brackets.
+
+1. Which smaller drone, and what payload mass? [400 g, antennas apart]
+2. One system, or kits for a class? [one system, two boards of each kind assembled]
+3. What can measure at 6 GHz on your bench? [VNA and spectrum analyser]
+4. Your own RTK base, or a correction service? [your own, with PPK afterwards]
+5. Which machine has an NVIDIA GPU for torchbp?
+6. Where would it fly, and would the College support a Part 5 application?
+7. Start the PA at 100 to 250 mW with 1 W as an option? [yes]
+8. Will you put the two Part 97 questions to ARRL?
+9. Names: DroneSAR-C (head), -D (digitizer), -X (later X-band head), -A (antennas)?
+
+### Next
+
+When you switch to Opus, point it at `AGENTS.md`. Its first tasks are section 15 of the
+plan: the system simulation, then the parts survey and data sheets, then the head's
+interface, then the schematic of the RF head.
+
+Sources:
+- [Henrik Forstén's blog](https://hforsten.com/)
+- [Homemade polarimetric synthetic aperture radar drone](https://hforsten.com/homemade-polarimetric-synthetic-aperture-radar-drone.html)
+- [Synthetic aperture radar autofocus and calibration](https://hforsten.com/synthetic-aperture-radar-autofocus-and-calibration.html)
+- [Interferometric synthetic aperture radar drone](https://hforsten.com/interferometric-synthetic-aperture-radar-drone.html)
+- [His schematic PDF](https://hforsten.com/img/sar_fmcw/sar_fmcw.pdf)
+- [47 CFR 15.245 (Cornell)](https://www.law.cornell.edu/cfr/text/47/15.245)
+- [47 CFR Part 15 subpart F, ultra-wideband (eCFR)](https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-15/subpart-F)
+- [FCC empowers short-range radars in the 60 GHz band (Federal Register)](https://www.federalregister.gov/documents/2023/07/24/2023-15367/fcc-empowers-short-range-radars-in-the-60-ghz-band)
+- [New 60 GHz rules (Wiley)](https://www.wiley.law/alert-New-60-GHz-Rules-Offer-Flexibility-for-Radar-and-WiGig-Innovation)
+- [47 CFR 97.3](https://www.law.cornell.edu/cfr/text/47/97.3), [97.111](https://www.law.cornell.edu/cfr/text/47/97.111), [97.113](https://www.law.cornell.edu/cfr/text/47/97.113), [97.305](https://www.law.cornell.edu/cfr/text/47/97.305) (Cornell)
+- [Part 97 text (ARRL)](https://www.arrl.org/part-97-text)
+- [47 CFR Part 5 (eCFR)](https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-5)
+- [Svedin and others, FOI's drone SAR](https://doi.org/10.1017/S1759078721000416)
+- The full lists are in `docs/reference/REGULATORY.md` and `docs/reference/PRIOR_ART.md`.
