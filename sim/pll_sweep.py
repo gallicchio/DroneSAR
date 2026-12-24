@@ -54,11 +54,27 @@ class Loop:
     def __init__(self, icp=1.6e-3, r2=620.0, c2=4.7e-9, c1=82e-12, r3=100.0, c3=330e-12):
         self.icp, self.r2, self.c2, self.c1, self.r3, self.c3 = icp, r2, c2, c1, r3, c3
 
-    def z(self, s):
-        """Transimpedance from pump current to tuning voltage, sign dropped, op-amp's own pole in."""
+    def z(self, s, rin=49.9, cin=100e-12):
+        """Transimpedance from pump current to tuning voltage, sign dropped, of the network as drawn (head/gen/circuit.py):
+        the pump's node with `cin` to ground, `rin` into the op amp's inverting input, the feedback, and an op amp of finite
+        gain-bandwidth, so that its virtual ground is not one."""
         zs = self.r2 + 1 / (s * self.c2)
-        zf = zs / (1 + s * self.c1 * zs)
-        return zf / (1 + s * self.r3 * self.c3) / (1 + s / (2 * math.pi * OP_GBW))
+        yf = 1 / zs + s * self.c1
+        a = 2 * math.pi * OP_GBW / s
+        # node p: I = Vp s cin + (Vp - Vm)/rin; node m: (Vp - Vm)/rin = (Vm - Vo) yf; Vo = -a Vm
+        # so Vp = Vm (1 + rin yf (1 + a)), and Vo/I follows
+        k = 1 + rin * yf * (1 + a)
+        return a / (s * cin * k + yf * (1 + a)) / (1 + s * self.r3 * self.c3)
+
+    def opamp_margin(self, rin=49.9, cin=100e-12, cpar=10e-12):
+        """Phase margin of the op amp's own loop, in degrees: its gain times the feedback divider."""
+        f = np.logspace(4, 9, 20000)
+        s = 2j * math.pi * f
+        yf = 1 / (self.r2 + 1 / (s * self.c2)) + s * self.c1
+        yin = 1 / (rin + 1 / (s * cin)) + s * cpar
+        t = 2 * math.pi * OP_GBW / s * yf / (yf + yin)
+        i = int(np.argmax(np.abs(t) < 1))
+        return 180 + math.degrees(np.unwrap(np.angle(t))[i]), f[i]
 
     def open(self, f, kv, n):
         s = 2j * math.pi * f
@@ -175,6 +191,8 @@ def main():
         kv, n, bw, pm, pk = linear(loop, g)
         print("| %.3f GHz | %.0f MHz/V | %.1f | %.0f kHz | %.0f deg | %.1f dB |" % (g, kv / 1e6, n, bw / 1e3, pm, pk))
 
+    print("\nThe op amp's own loop, with the pump's 100 pF behind 50 ohm at its input: %.0f degrees at %.0f MHz."
+          % (loop.opamp_margin()[0], loop.opamp_margin()[1] / 1e6))
     print("\nTuning voltage the sweep needs:\n\n| temperature | at %.0f MHz | at %.0f MHz |\n|---|---|---|" % (F_LO / 1e6, F_HI / 1e6))
     for t in FV:
         v, f, _ = tuning(t)

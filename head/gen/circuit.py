@@ -1,0 +1,373 @@
+#!/usr/bin/env python3
+"""DroneSAR-C, block by block, on the typed model of gen/model.py.
+
+    python3 head/gen/circuit.py         check it, print the power tree, write head/build/model.json
+
+The levels are sim/level_plan.py's and the loop filter is sim/pll_sweep.py's: change them there first.
+
+References. A part that serves one chip carries its number: C1101 and R1102 are U11's.
+  U1 the synthesizer, U2 the oscillator, U3 the loop's op amp, U4 the buffer; Y1 the clock, U6 its pair, U7 its jack
+  U11 step attenuator, U12 power amplifier, U13 the H/V switch, U14 the calibration chopper, U15 its inverters
+  receiver 1: U21 LNA, U22 demodulator, U23 I amplifier, U24 Q amplifier; receiver 2: U31 to U34
+  U41 to U46 regulators; U51 EEPROM, U52 thermometer, U53 slow ADC
+  J1 H, J2 V, J3 receiver 1, J4 receiver 2 (SMA); J5 synthesizer, J6 clock, J7 to J10 I1 Q1 I2 Q2 (MMCX); J20 the digitizer
+"""
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import lib                                                              # noqa: E402
+import model                                                            # noqa: E402
+from lib import C, R, L                                                 # noqa: E402
+
+
+def rails(c):
+    c.rail("V6", 6.0, lo=5.7, hi=6.5, source="the digitizer, or the bench: 2 A")
+    c.rail("V12", 12.0, lo=10.5, hi=13.0, source="the digitizer, or the bench: 20 mA")
+
+
+def supply_47(c, ref, rail):
+    """A TPS7A4700 set to 5.0 V by its pins: 1.4 V, plus 3.2 and 0.4 where a pin is grounded."""
+    n = ref[1:]
+    c.add(ref, lib.tps7a47(), IN="V6", OUT=rail, SENSE=rail, EN="V6", NR="NR_" + n, GND="GND", EP="GND", NC=None,
+          **{"3P2V": "GND", "0P4V": "GND", "6P4V2": None, "6P4V1": None, "1P6V": None, "0P8V": None, "0P2V": None, "0P1V": None})
+    c.regulator(ref, "OUT", rail, 5.0, 0.025, "V6", dropout=0.45, imax=1000)
+    c.two("C%s01" % n, C("10u 16V", "0805"), "V6", "GND")
+    c.two("C%s02" % n, C("22u 10V", "0805"), rail, "GND")
+    c.two("C%s03" % n, C("22u 10V", "0805"), rail, "GND")
+    c.two("C%s04" % n, C("1u"), "NR_" + n, "GND")
+
+
+def supply_59(c, ref, rail, volts):
+    n = ref[1:]
+    c.add(ref, lib.lp5907(volts), IN="5V_RX", GND="GND", EN="5V_RX", NC=None, OUT=rail)
+    c.regulator(ref, "OUT", rail, float(volts), 0.02, "5V_RX", dropout=0.25, imax=250)
+    c.two("C%s01" % n, C("1u"), "5V_RX", "GND")
+    c.two("C%s02" % n, C("1u"), rail, "GND")
+
+
+def power(c):
+    """Two supplies come in and nothing on this board switches: every regulator is linear, so no converter can put a line in the
+    50 kHz to 4 MHz where the echoes are. The amplifier has a 5 V of its own, because its current steps when it is keyed.
+    12 V is for the VCO's tuning voltage only."""
+    c.block = "power"
+    c.add("D1", lib.tvs("SMAJ7.0A"), K="V6", A="GND")
+    c.add("D2", lib.tvs("SMAJ13A"), K="V12", A="GND")
+    c.two("C4001", C("22u 16V", "1206"), "V6", "GND")
+    c.two("C4002", C("22u 16V", "1206"), "V6", "GND")
+    c.two("C4003", C("10u 25V", "0805"), "V12", "GND")
+    supply_47(c, "U41", "5V_PA")
+    supply_47(c, "U42", "5V_RX")
+    c.add("U43", lib.tps7a49(), IN="V12", EN="V12", OUT="9V0", FB="FB_9V", NR="NR_43", GND="GND", EP="GND", NC=None, DNC=None)
+    c.regulator("U43", "OUT", "9V0", 9.06, 0.035, "V12", dropout=0.6, imax=150)
+    c.two("C4301", C("1u 25V", "0603"), "V12", "GND")
+    c.two("C4302", C("10u 16V", "0805"), "9V0", "GND")
+    c.two("C4303", C("10n"), "NR_43", "GND")
+    c.two("C4304", C("10n"), "9V0", "FB_9V")
+    c.two("R4301", R("66k5"), "9V0", "FB_9V")
+    c.two("R4302", R("10k"), "FB_9V", "GND")
+    supply_59(c, "U44", "3V3_PLL", "3.3")
+    supply_59(c, "U45", "3V0_VCO", "3.0")
+    supply_59(c, "U46", "3V3_D", "3.3")
+    for k, net in enumerate(("V6", "V12", "5V_PA", "5V_RX", "9V0", "3V3_PLL", "3V0_VCO", "3V3_D", "GND")):
+        c.add("TP%d" % (k + 1), lib.test_pad(), **{"1": net})
+
+
+def clock(c):
+    """The clock lives on the head, beside the synthesizer, because its noise is multiplied by 116 on the way to 5.8 GHz and by
+    nothing on the way to the converters. 50 MHz: doubled in the synthesizer to a 100 MHz phase detector; sent to the digitizer
+    as LVDS for its converters and FPGA; and on a jack for the bench."""
+    c.block = "clock"
+    c.add("Y1", lib.xo50(), VDD="3V3_PLL", OE="3V3_PLL", GND="GND", OUT="XO")
+    c.two("C101", C("100n"), "3V3_PLL", "GND")
+    c.two("R101", R("33R"), "XO", "XO_R")
+    c.two("R102", R("150R"), "XO_R", "REF_D")               # 2.1 V peak to peak at the synthesizer: 2.8 allowed, faster is better
+    c.two("R103", R("300R"), "REF_D", "GND")
+    c.two("C102", C("100n"), "REF_D", "OSCIN")
+    c.two("C103", C("100n"), "OSCIN_N", "REF_N")
+    c.two("R104", R("100R"), "REF_N", "GND")
+    c.add("U6", lib.sn65lvds1(), VCC="3V3_D", GND="GND", D="XO_R", Y="CLKP", Z="CLKN")
+    c.two("C601", C("100n"), "3V3_D", "GND")
+    c.pair("clock", "CLKP", "CLKN")
+    c.add("U7", lib.lvc1g17(), VCC="3V3_D", GND="GND", A="XO_R", Y="CLK_Y", NC=None)
+    c.two("C701", C("100n"), "3V3_D", "GND")
+    c.two("R701", R("39R"), "CLK_Y", "CLK_J")
+    c.add("J6", lib.mmcx(), SIG="CLK_J", GND="GND")
+
+
+def pad(c, n, a, b, shunt, series):
+    """A pi pad between two lines."""
+    c.two("R%d1" % n, R(shunt), a, "GND")
+    c.two("R%d2" % n, R(series), a, b)
+    c.two("R%d3" % n, R(shunt), b, "GND")
+
+
+def star(c, n, common, a, b):
+    """A resistive splitter: 16.5 ohm in each arm keeps all three lines at 50 ohm and costs 6 dB."""
+    mid = "STAR_%d" % n
+    c.two("R%d1" % n, R("16R5"), common, mid)
+    c.two("R%d2" % n, R("16R5"), mid, a)
+    c.two("R%d3" % n, R("16R5"), mid, b)
+
+
+def amplifier(c, ref, vin, vout, rail="5V_RX"):
+    """A QPL9503 as its data sheet's 5 to 6 GHz board has it: 4.3 k sets 56 to 65 mA, 18 nH feeds the output, 0.2 and 0.4 pF
+    match the two ends. `vin` and `vout` are outside the blocking capacitors."""
+    n = ref[1:]
+    i, o = "LNA%s_I" % n, "LNA%s_O" % n
+    c.add(ref, lib.qpl9503(), Vbias="LNA%s_B" % n, RFIN=i, NC="GND", GND="GND", SD="GND", RFOUT=o, EP="GND")
+    c.two("C%s01" % n, C("0p2 RF"), vin, "GND")
+    c.two("C%s02" % n, C("10p RF"), vin, i)
+    c.two("R%s01" % n, R("4k3"), rail, "LNA%s_B" % n)
+    c.two("C%s03" % n, C("100p"), "LNA%s_B" % n, "GND")
+    c.two("L%s01" % n, L("18n"), rail, o)
+    c.two("C%s04" % n, C("100p"), rail, "GND")
+    c.two("C%s05" % n, C("1u"), rail, "GND")
+    c.two("C%s06" % n, C("5p6 RF"), o, vout)
+    c.two("C%s07" % n, C("0p4 RF"), vout, "GND")
+
+
+def synthesizer(c):
+    """A 5.5 to 6.1 GHz oscillator locked to the clock by a synthesizer that ramps by itself. The oscillator's tuning pin wants up to
+    5.5 V when hot and the charge pump stops short of 5, so an op amp on 9 V is the loop filter's integrator: the pump then works into
+    a node that never moves. The op amp inverts, so the pump's polarity bit is set to negative (CPPOL = 1).
+    Loop: 250 to 330 kHz wide, 68 degrees (sim/pll_sweep.py)."""
+    c.block = "synthesizer"
+    c.add("U1", lib.lmx2491(), GND="GND", DAP="GND", Fin="FIN", **{"Fin*": "FIN_N", "OSCin": "OSCIN", "OSCin*": "OSCIN_N"},
+          Vcc="3V3_PLL", Vcp="5V_CP", CE="PLL_CE", CLK="SCK_R", DATA="MOSI_R", LE="PLL_LE_R", TRIG1="RAMP_TRIG_R", TRIG2="LOCK_R",
+          MOD="RAMP_FLAG_R", MUXout="MISO_R", Rset=None, CPout="CP")
+    for k in range(5):
+        c.two("C11%d" % (k + 1), C("100n"), "3V3_PLL", "GND")
+    c.two("C116", C("10u 16V", "0805"), "3V3_PLL", "GND")
+    c.two("R111", R("10R"), "5V_RX", "5V_CP")
+    c.filtered("5V_CP", "5V_RX", 0.2)
+    c.two("C117", C("1u"), "5V_CP", "GND")
+    c.two("C118", C("100n"), "5V_CP", "GND")
+    c.two("R112", R("10k"), "3V3_PLL", "PLL_CE")
+    # the loop filter
+    c.two("C301", C("100p"), "CP", "GND")                   # takes the pump's nanosecond pulses, which the op amp cannot
+    c.two("R301", R("49R9"), "CP", "LF_IN")
+    c.two("R302", R("620R"), "LF_IN", "LF_Z")
+    c.two("C302", C("4n7 C0G", "0603"), "LF_Z", "LF_OUT")
+    c.two("C303", C("82p"), "LF_IN", "LF_OUT")
+    c.two("R303", R("100R"), "LF_OUT", "VTUNE")
+    c.two("C304", C("330p"), "VTUNE", "GND")
+    c.two("R304", R("10k"), "5V_CP", "LF_REF")
+    c.two("R305", R("10k"), "LF_REF", "GND")
+    c.two("C305", C("1u"), "LF_REF", "GND")
+    c.add("U3", lib.opa1611(), **{"IN-": "LF_IN", "IN+": "LF_REF", "OUT": "LF_OUT", "V+": "9V0", "V-": "GND", "NC": None})
+    c.two("C306", C("100n"), "9V0", "GND")
+    c.add("U2", lib.hmc431(), VCC="3V0_VCO", GND="GND", NC="GND", EP="GND", VTUNE="VTUNE", RFOUT="VCO")
+    c.two("C201", C("10n"), "3V0_VCO", "GND")
+    c.two("C202", C("4u7"), "3V0_VCO", "GND")
+    # 6 dB, then the buffer: what the lines do beyond it cannot pull the oscillator
+    pad(c, 20, "VCO", "BUF_IN", "150R", "37R4")
+    amplifier(c, "U4", "BUF_IN", "BUF_OUT")
+    c.add("FL1", lib.bpf(), IN="BUF_OUT", GND="GND", OUT="SYN")
+    c.two("R501", R("270R"), "SYN", "FIN_T")                # 16 dB down: +1 dBm to the synthesizer, which takes -5 to +5
+    c.two("R502", R("49R9"), "FIN_T", "GND")
+    c.two("C501", C("100p"), "FIN_T", "FIN")
+    c.two("C502", C("100p"), "FIN_N", "GND")
+    c.two("R503", R("270R"), "SYN", "SYN_J")
+    c.add("J5", lib.mmcx(), SIG="SYN_J", GND="GND")
+    star(c, 41, "SYN", "TX_A", "LO")
+    star(c, 42, "LO", "LO_1", "LO_2")
+
+
+def transmitter(c):
+    """The local oscillator is tapped before all of this, so the receivers have it with the transmitter off, and the attenuator sets the
+    transmitted power without starving the mixers. The 8 dB pad keeps the amplifier's input under its +5 dBm limit whatever the attenuator
+    is told. The attenuator wakes at 31.75 dB, the amplifier is off until it is told, and the switch rests on the dummy load."""
+    c.block = "transmitter"
+    pad(c, 110, "TX_A", "TX_B", "115R", "52R3")
+    par = {k: "GND" for k in ("C0.25", "C0.5", "C1", "C2", "C4", "C8", "C16")}
+    c.add("U11", lib.pe43711(), VDD="3V3_D", GND="GND", RF1="TX_B", RF2="TX_C", LE="ATT_LE_R", CLK="SCK_R", SI="MOSI_R", **{"P/S": "3V3_D"}, **par)
+    c.two("C1101", C("100n"), "3V3_D", "GND")
+    c.two("C1102", C("100p"), "3V3_D", "GND")
+    c.two("C1201", C("10p RF"), "TX_C", "PA_IN")
+    c.add("U12", lib.qpa9501(), RFIN="PA_IN", RFOUT="PA_OUT", PA_EN="PA_EN_R", DET="PA_DET", DET_ALT=None, NC="GND", GND="GND", EP="GND",
+          VCC1="PA_V1", VCC2="5V_PA", VCC3="5V_PA")
+    c.two("R1201", R("27R"), "5V_PA", "PA_V1")              # the data sheet's, for a 5 V supply
+    c.filtered("PA_V1", "5V_PA", 1.2)
+    c.two("C1202", C("100n"), "PA_V1", "GND")
+    c.two("C1203", C("100n"), "5V_PA", "GND")
+    for k, (a, b) in enumerate((("C1204", "R1202"), ("C1206", "R1203"))):       # at pin 18, at pin 9: 10 uF, and 220 pF damped by 2 ohm
+        c.two(a, C("10u 16V", "0805"), "5V_PA", "GND")
+        c.two("C%d" % (int(a[1:]) + 1), C("220p"), "5V_PA", "PA_D%d" % (k + 1))
+        c.two(b, R("2R"), "PA_D%d" % (k + 1), "GND")
+    c.two("R1204", R("27k4"), "PA_DET", "GND")
+    c.two("C1208", C("220p"), "PA_DET", "GND")
+    c.two("C1209", C("10p RF"), "PA_OUT", "PA_F")
+    c.add("FL2", lib.lpf(), IN="PA_F", GND="GND", OUT="TX_SW")
+    c.two("R1301", R("10k"), "TX_SW", "GND")                # the switch wants 0 V on its RF pins
+    c.add("U13", lib.pe42442(), VDD="3V3_D", V1="TX_SEL0_R", V2="TX_SEL1_R", V3="GND", VSS_EXT="GND", GND="GND", EP="GND",
+          RFC="TX_SW", RF1="TX_H", RF2="TX_V", RF3="TX_NC", RF4="TX_LOAD")
+    c.two("C1301", C("100n"), "3V3_D", "GND")
+    c.two("C1302", C("100p"), "3V3_D", "GND")
+    c.two("R1302", R("49R9"), "TX_NC", "GND")
+    c.two("C1303", C("10p RF"), "TX_H", "ANT_H")
+    c.two("C1304", C("10p RF"), "TX_V", "ANT_V")
+    c.add("J1", lib.sma(), SIG="ANT_H", GND="GND")
+    c.add("J2", lib.sma(), SIG="ANT_V", GND="GND")
+
+
+def calibration(c):
+    """The switch's fourth way is the dummy load, and a sample of it goes to both receivers' inputs. The path is 2 ns long, so its echo
+    beats at 500 Hz and the IF's high-pass would remove it: the sample is therefore chopped at some 500 kHz, and comes out of the
+    receivers as a line there, with the amplitude and phase of the whole chain across the sweep. A switch that takes 0.1 us does it."""
+    c.block = "calibration"
+    c.two("R1401", R("100R", "0805"), "TX_LOAD", "GND")     # two 1/8 W parts: 24 dBm at most into this throw
+    c.two("R1402", R("100R", "0805"), "TX_LOAD", "GND")
+    c.two("R1403", R("1k"), "TX_LOAD", "CAL_A")             # about 25 dB down
+    c.two("C1401", C("10p RF"), "CAL_A", "CAL_B")
+    c.add("U14", lib.sky13351(), IN="CAL_B", OUT1="CAL_C", OUT2="CAL_P", GND="GND", VCTL1="CHOP", VCTL2="CHOP_N")
+    c.two("C1402", C("10p RF"), "CAL_P", "CAL_Q")
+    c.two("R1404", R("49R9"), "CAL_Q", "GND")
+    c.two("C1403", C("10p RF"), "CAL_C", "CAL_D")
+    c.two("C1404", C("100p"), "CHOP", "GND")
+    c.two("C1405", C("100p"), "CHOP_N", "GND")
+    star(c, 141, "CAL_D", "CAL_1", "CAL_2")
+    for k in (1, 2):
+        c.two("R%d" % (1420 + k), R("49R9"), "CAL_%d" % k, "GND")
+        c.two("R%d" % (1430 + k), R("1k"), "CAL_%d" % k, "ANT_R%d" % k)
+    c.add("U15", lib.lvc2g04(), VCC="3V3_D", GND="GND", **{"1A": "CAL_CHOP_R", "1Y": "CHOP_N", "2A": "CHOP_N", "2Y": "CHOP"})
+    c.two("C1501", C("100n"), "3V3_D", "GND")
+
+
+def receiver(c, k):
+    """One receiver: a filter that keeps Wi-Fi and the control link out of the amplifier, one low-noise amplifier (a second would only bring
+    the transmitter's own leakage nearer the mixer's limit), and an I/Q mixer whose oscillator is the transmitted sweep."""
+    c.block = "receiver %d" % k
+    n = 10 * (k + 1)
+    ant = "ANT_R%d" % k
+    c.add("J%d" % (k + 2), lib.sma(), SIG=ant, GND="GND")
+    c.two("D%d" % n, lib.esd_rf(), ant, "GND")
+    c.add("FL%d" % n, lib.bpf(), IN=ant, GND="GND", OUT="RX%d_F" % k)
+    amplifier(c, "U%d" % (n + 1), "RX%d_F" % k, "RX%d_A" % k)
+    c.add("T%d" % n, lib.balun(), UNBAL="RX%d_A" % k, BAL1="RX%d_BP" % k, BAL2="RX%d_BN" % k, GND="GND")
+    c.add("T%d" % (n + 1), lib.balun(), UNBAL="LO_%d" % k, BAL1="LO%d_BP" % k, BAL2="LO%d_BN" % k, GND="GND")
+    d = "U%d" % (n + 2)
+    m = n + 2
+    c.two("C%d01" % m, C("1p5 RF"), "RX%d_BP" % k, "RX%d_P" % k)
+    c.two("C%d02" % m, C("1p5 RF"), "RX%d_BN" % k, "RX%d_N" % k)
+    c.two("C%d03" % m, C("10p RF"), "LO%d_BP" % k, "LO%d_P" % k)
+    c.two("C%d04" % m, C("10p RF"), "LO%d_BN" % k, "LO%d_N" % k)
+    c.add(d, lib.adl5380(), GND1="GND", GND2="GND", GND3="GND", GND4="GND", EP="GND", VCC1="5V_RX", VCC2="5V_RX", VCC3="5V_RX", ENBL="GND",
+          ADJ=None, NC=None, RFIP="RX%d_P" % k, RFIN="RX%d_N" % k, LOIP="LO%d_P" % k, LOIN="LO%d_N" % k,
+          IHI="I%d_HI" % k, ILO="I%d_LO" % k, QHI="Q%d_HI" % k, QLO="Q%d_LO" % k)
+    for j in range(3):
+        c.two("C%d1%d" % (m, j + 1), C("100n"), "5V_RX", "GND")
+        c.two("C%d2%d" % (m, j + 1), C("100p"), "5V_RX", "GND")
+    if_amplifier(c, "U%d" % (n + 3), "I%d" % k)
+    if_amplifier(c, "U%d" % (n + 4), "Q%d" % k)
+
+
+def if_amplifier(c, ref, name):
+    """From the mixer to the connector: two high-pass poles at 90 kHz, which take the leakage (a few kHz) down by 70 dB and flatten the near
+    ground's extra strength; 29 dB of gain; a low-pass pole at 5.6 MHz. C0G throughout, because X7R capacitors are microphones. Out: 0 V
+    in the middle, +-1 V between the legs at full scale, 50 ohm in each."""
+    n = ref[1:]
+    a = "A%s" % n
+    for leg, k, inp, out in (("HI", 1, "P", "N"), ("LO", 2, "N", "P")):       # the feedback crosses: IN+ to OUT-
+        c.two("C%s0%d" % (n, k), C("10n C0G", "0603"), "%s_%s" % (name, leg), "%s_C%d" % (a, k))
+        c.two("R%s0%d" % (n, k), R("150R"), "%s_C%d" % (a, k), "%s_I%s" % (a, inp))
+        c.two("R%s1%d" % (n, k), R("5k1"), "%s_F%s" % (a, out), "%s_I%s" % (a, inp))
+        c.two("C%s1%d" % (n, k), C("5p6 RF"), "%s_F%s" % (a, out), "%s_I%s" % (a, inp))
+    c.add(ref, lib.ths4541(), **{"IN+": a + "_IP", "IN-": a + "_IN", "FB-": a + "_FN", "FB+": a + "_FP", "OUT+": a + "_OP", "OUT-": a + "_ON",
+                                "Vocm": a + "_CM", "PD": "5V_RX", "Vs+": "5V_RX", "Vs-": "GND", "EP": "GND"})
+    c.two("C%s21" % n, C("100n"), a + "_CM", "GND")
+    c.two("C%s22" % n, C("100n"), "5V_RX", "GND")
+    c.two("C%s23" % n, C("1u"), "5V_RX", "GND")
+    for k, leg in ((1, "P"), (2, "N")):
+        c.two("R%s3%d" % (n, k), R("49R9"), "%s_O%s" % (a, leg), "%s_H%s" % (a, leg))
+        c.two("C%s3%d" % (n, k), C("3n3 C0G", "0603"), "%s_H%s" % (a, leg), name + leg)
+        c.two("R%s4%d" % (n, k), R("536R"), name + leg, "GND")
+    c.pair(name, name + "P", name + "N")
+    jack = {"I1": "J7", "Q1": "J8", "I2": "J9", "Q2": "J10"}[name]
+    c.add(jack, lib.mmcx(), SIG=name + "P", GND="GND")      # one leg, for the bench: half the pair's voltage
+
+
+def housekeeping(c):
+    """What the digitizer reads to know which head it has and how it is: a serial number and calibration, the temperature beside the amplifier,
+    the amplifier's own power detector, the tuning voltage (the loop's whole health in one number) and two supplies."""
+    c.block = "housekeeping"
+    c.add("U51", lib.eui48(), VCC="3V3_D", VSS="GND", A0="GND", A1="GND", SCL="SCL", SDA="SDA")             # 0x50
+    c.two("C5101", C("100n"), "3V3_D", "GND")
+    c.add("U52", lib.tmp1075(), **{"V+": "3V3_D", "GND": "GND", "A0": "GND", "A1": "GND", "A2": "GND", "SCL": "SCL", "SDA": "SDA", "ALERT": None})   # 0x48
+    c.two("C5201", C("100n"), "3V3_D", "GND")
+    c.add("U53", lib.ads1115(), VDD="3V3_D", GND="GND", ADDR="3V3_D", ALERT=None, SCL="SCL", SDA="SDA", AIN0="PA_DET", AIN1="MON_TUNE",
+          AIN2="MON_V6", AIN3="MON_9V")                                                                                     # 0x49
+    c.two("C5301", C("100n"), "3V3_D", "GND")
+    for k, (src, node) in enumerate((("LF_OUT", "MON_TUNE"), ("V6", "MON_V6"), ("9V0", "MON_9V"))):         # each divided by three
+        c.two("R53%d1" % (k + 1), R("100k"), src, node)
+        c.two("R53%d2" % (k + 1), R("49k9"), node, "GND")
+        c.two("C53%d1" % (k + 1), C("100n"), node, "GND")
+    c.two("R5101", R("4k7"), "3V3_D", "SDA")
+    c.two("R5102", R("4k7"), "3V3_D", "SCL")
+
+
+REST = ("SCK", "MOSI", "PLL_LE", "ATT_LE", "RAMP_TRIG", "PA_EN", "CAL_CHOP", "TX_SEL0", "TX_SEL1")
+
+
+def connector(c):
+    """Forty pins at 2.54 mm: a bench cable of loose leads fits it as well as the digitizer does. 330 ohm in every line that comes in: a line
+    held high while this board has no supply can push 8 mA and no more. 10 k to ground behind it: with no digitizer, or one not yet configured,
+    the transmitter is off, on its dummy load, at full attenuation."""
+    c.block = "connector"
+    conn = {n: n for n in set(lib.HEADER.values())}
+    c.add("J20", lib.header(), **conn)
+    for k, net in enumerate(REST):
+        c.two("R20%d1" % (k + 1), R("330R"), net, net + "_R")
+        c.two("R20%d2" % (k + 1), R("10k"), net + "_R", "GND")
+        c.must_rest_low(net + "_R", "nothing drives it until the digitizer is configured")
+    for k, net in enumerate(("MISO", "RAMP_FLAG", "LOCK")):
+        c.two("R21%d1" % (k + 1), R("100R"), net + "_R", net)
+
+
+STATES = [dict(name="running"), dict(name="digitizer not configured", configured=False),
+          dict(name="head unpowered", off=("V6", "V12"))]
+
+
+# loads that reach their part through a choke, not a supply pin: qpl9503, 56 mA typical and 90 at most, each
+EXTRA = {"5V_RX": [("three QPL9503", 3 * 65.0)]}
+
+
+def build():
+    c = model.Circuit("DroneSAR-C")
+    for blk in (rails, power, clock, synthesizer, transmitter, calibration):
+        blk(c)
+    receiver(c, 1)
+    receiver(c, 2)
+    housekeeping(c)
+    connector(c)
+    return c
+
+
+def main():
+    c = build()
+    found = c.check(STATES)
+    for f in found:
+        print("%-8s %-16s %s" % f)
+    print("\nrail      volts          what it carries, mA (typical)")
+    for k, v in c.tree(EXTRA).items():
+        r = c.rails.get(k)
+        print("  %-8s %s %s" % (k, "%.2f to %.2f" % (r.lo, r.hi) if r else "", {
+            a: (round(b, 1) if isinstance(b, float) else b) for a, b in v.items() if not isinstance(b, (list, dict))}))
+    blocks = {}
+    for p in c.parts.values():
+        blocks[p.block] = blocks.get(p.block, 0) + 1
+    print("\n" + ", ".join("%s %d" % kv for kv in blocks.items()))
+    missing = sorted({"%s|%s|%s" % (p.type.prefix, p.type.value, p.type.footprint) for p in c.parts.values()
+                      if p.type.prefix in "RCL" and not p.type.lcsc})
+    if missing:
+        print("no JLCPCB code yet: " + ", ".join(missing))
+    errors = sum(f[0] == "error" for f in found)
+    print("%d parts, %d nets, %d errors, %d other findings" % (len(c.parts), len(c.nets), errors, len(found) - errors))
+    os.makedirs(os.path.join(os.path.dirname(HERE), "build"), exist_ok=True)
+    c.dump(os.path.join(os.path.dirname(HERE), "build", "model.json"))
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
