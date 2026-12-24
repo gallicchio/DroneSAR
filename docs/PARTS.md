@@ -8,12 +8,12 @@ $46 is the two mixers, $30 the oscillator and $25 the four baseband amplifiers. 
 | Synthesizer | LMX2491 | Ramps by itself from its registers; a trigger pin and a flag pin | ADF4159: does the same, in stock, the second choice |
 | Oscillator | HMC431LP4E | 5.5 to 6.1 GHz in one tuning band, quiet, used by Forstén | synthesizers with the oscillator inside: a sweep this wide crosses their bands |
 | Loop op amp | OPA1611 | 1.1 nV/rtHz, 27 V/us, 9 V | |
-| Clock | YXC 50 MHz, 3225 | In stock by the hundred thousand | its phase noise is not in its data sheet: measure it |
+| Clock | YXC 50 MHz, 3225 | In stock by the hundred thousand | its data sheet gives a jitter limit only (0.7 ps, 12 kHz to 20 MHz: -149 dBc/Hz if flat): measure it. A 100 MHz part on the same pads (C7425458) would leave one boundary in the sweep where 50 MHz leaves three, and 15 dB less modulator noise: a bench trial, and it changes the clock the digitizer is given |
 | Buffer, low-noise amplifiers | QPL9503 | 0.9 dB, 21.6 dB, 5 V, needs little around it; one part for three places | Forstén's BGU7258: no data sheet to be had |
 | Band-pass filters | TDK DEA165538BT-2263A1 | 5150 to 5925 MHz, 0.6 dB, 17 cents | Wi-Fi filters that end at 5850 |
 | Step attenuator | PE43711 | 0.25 dB steps, wakes at full attenuation; on BenchRF | |
-| Power amplifier | QPA9501 | 32 dB, 33 dBm, 5 V, its own detector, $7, 473 in stock | SE5004L (Forstén): more current |
-| Harmonic filter | LFCN-6000 | 9 W; 30 dB at the second and third harmonics | only 18 in stock |
+| Power amplifier | QPA9501 | 32 dB, 33 dBm, 5 V, its own detector, $7, 473 in stock | SE5004L (Forstén). **Both are linear Wi-Fi amplifiers of 1 W, and that class was taken over from him without asking what a steady 0.1 to 0.25 W needs**: this one idles at 0.35 A and turns 2.3 to 2.8 W into heat to send them (review of 2026-12-24). "More current" was no reason: his draws 0.30 A idle. A saturating 0.3 to 0.5 W stage would make about 0.5 W of heat; none is in stock at JLCPCB, so it is a second version's part. Meanwhile its supply can be set to 3.4 V |
+| Harmonic filter | LFCN-6000 | 9 W; about 33 dB at the second harmonic and 22 dB at the third (its typical table: 30.8 dB at 12 GHz, 27.4 at 15, 21.3 at 18) | only 18 in stock |
 | Transmit switch | PE42442 | 33 dBm at 6 GHz, four throws: H, V, dummy load, spare | |
 | Chopper | SKY13351 | 0.1 us | SKY13330 and BGS12P2: over 1 us |
 | Mixers | ADL5380 | I and Q to 6 GHz; on CostasLink, whose lessons apply | LTC5586: more to set up |

@@ -29,16 +29,21 @@ def rails(c):
     c.rail("V12", 12.0, lo=10.5, hi=13.0, source="the digitizer, or the bench: 20 mA")
 
 
-def supply_47(c, ref, rail):
-    """A TPS7A4700 set to 5.0 V by its pins: 1.4 V, plus 3.2 and 0.4 where a pin is grounded."""
+def supply_47(c, ref, rail, choose=False):
+    """A TPS7A4700 set by its pins: 1.4 V, plus what each grounded pin is named for. 3.2 and 0.4 make 5.0 V.
+    `choose`: the 3.2 V and 1.6 V pins reach ground through resistors, and which one is fitted decides between 5.0 V and 3.4 V."""
     n = ref[1:]
+    hi, lo = ("SET32_" + n, "SET16_" + n) if choose else ("GND", None)
     c.add(ref, lib.tps7a47(), IN="V6", OUT=rail, SENSE=rail, EN="V6", NR="NR_" + n, GND="GND", EP="GND", NC=None,
-          **{"3P2V": "GND", "0P4V": "GND", "6P4V2": None, "6P4V1": None, "1P6V": None, "0P8V": None, "0P2V": None, "0P1V": None})
+          **{"3P2V": hi, "0P4V": "GND", "6P4V2": None, "6P4V1": None, "1P6V": lo, "0P8V": None, "0P2V": None, "0P1V": None})
     c.regulator(ref, "OUT", rail, 5.0, 0.025, "V6", dropout=0.45, imax=1000)
     c.two("C%s01" % n, C("10u 16V", "0805"), "V6", "GND")
     c.two("C%s02" % n, C("22u 10V", "0805"), rail, "GND")
     c.two("C%s03" % n, C("22u 10V", "0805"), rail, "GND")
     c.two("C%s04" % n, C("1u"), "NR_" + n, "GND")
+    if choose:
+        c.two("R%s01" % n, R("0R"), hi, "GND")              # fitted: 5.0 V
+        c.two("R%s02" % n, R("0R"), lo, "GND", dnp=True)    # fit this one and not the other: 3.4 V
 
 
 def supply_59(c, ref, rail, volts):
@@ -59,7 +64,10 @@ def power(c):
     c.two("C4001", C("22u 16V", "1206"), "V6", "GND")
     c.two("C4002", C("22u 16V", "1206"), "V6", "GND")
     c.two("C4003", C("10u 25V", "0805"), "V12", "GND")
-    supply_47(c, "U41", "5V_PA")
+    # The amplifier is a linear one that idles at 0.35 A whatever it sends, and its junction is the hottest thing on the board
+    # (sim/thermal.py). Its maker allows 3.15 to 5.5 V and gives curves at 5 V only. So 5 V is fitted, and one resistor moved makes 3.4 V,
+    # to be tried on the bench: about 3 dB less power to be had, and by an estimate half the heat (docs/BRINGUP.md, step 8b).
+    supply_47(c, "U41", "5V_PA", choose=True)
     supply_47(c, "U42", "5V_RX")
     c.add("U43", lib.tps7a49(), IN="V12", EN="V12", OUT="9V0", FB="FB_9V", NR="NR_43", GND="GND", EP="GND", NC=None, DNC=None)
     c.regulator("U43", "OUT", "9V0", 9.06, 0.035, "V12", dropout=0.6, imax=150)
@@ -270,8 +278,9 @@ def receiver(c, k):
 
 
 def if_amplifier(c, ref, name):
-    """From the mixer to the connector: two high-pass poles at 90 kHz, which take the leakage (a few kHz) down by 70 dB and flatten the near
-    ground's extra strength; 29 dB of gain; a low-pass pole at 5.6 MHz. C0G throughout, because X7R capacitors are microphones. Out: 0 V
+    """From the mixer to the connector: two high-pass poles near 90 kHz, which take the leakage (a few kHz) down by 73 dB and leave the ground
+    alone (straight below from 110 m it beats at 194 kHz and loses 1.7 dB); 29 dB of gain; one low-pass pole at 5.6 MHz, which is not an
+    anti-alias filter: the digitizer adds three more. C0G throughout, because X7R capacitors are microphones. Out: 0 V
     in the middle, +-1 V between the legs at full scale, 50 ohm in each."""
     n = ref[1:]
     a = "A%s" % n

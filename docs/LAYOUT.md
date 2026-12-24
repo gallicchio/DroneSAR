@@ -89,9 +89,23 @@ after the first tests; the covers snap on and off.
   routing had cut the receivers' supply nearly in two with one slow track, and every rule check passed; the loss was 30 mV. Now the router keeps out of the areas' necks.
 - **A supply pin meets its capacitor on the top**, before any via. The first layout had each pin and each capacitor go down to the supply's area by a via of its own, and what a mixer draws at
   5.8 GHz then went through both. The mixers have the nine vias under them that their maker's board has.
-- **The board makes 9.4 W and needs moving air** ([`sim/thermal.py`](../sim/thermal.py), rough). At 200 mW sent and 40 C around it, the amplifier's junction is at 154 C with a small
-  fan and 142 in a propeller's wash. Its maker's limit for a long life is 170. In still air it would be 200. **Never run the amplifier on the bench without a fan.** The back under it
-  is flat ground: a 20 mm heat sink taped there takes off some 18 degrees.
+- **The board makes 8.4 W at 250 mW sent and needs moving air on both faces, or a plate** ([`sim/thermal.py`](../sim/thermal.py), rough; corrected by the review of 2026-12-24).
+  The amplifier is a linear one that idles at 0.35 A, so 2.8 W of that is in it at 250 mW and 2.3 W at 100 mW; its junction's limit for a long life is 170 C. With 40 C around it:
+
+  | case | amplifier's junction | board, mean |
+  |---|---|---|
+  | a small fan on both faces, 250 mW | 156 C | 69 C |
+  | the same, 100 mW | 137 C | 67 C |
+  | the same, an amplifier at the top of its data sheet's current | **186 C** | 72 C |
+  | **stacked on the digitizer, the fan reaching the top face only** | **186 C** | 98 C |
+  | the same with a plate in the gap against the back | 128 C | 67 C |
+  | still air, 250 mW | **200 C** | 113 C |
+  | still air, amplifier asleep | 74 C; 128 C in the low-noise amplifiers | 83 C |
+  | stacked, top face only, the amplifier on 3.4 V (its current there is a guess) | 110 C | 87 C |
+
+  So: **never run the board without a fan**, amplifier on or off. In the stack the back needs its own way out: the back under the amplifier and the regulators is flat ground, bare of
+  parts, for a plate on a thermal pad (the header sets the gap). And the amplifier's supply can be moved from 5.0 to 3.4 V by moving one resistor (R4101 to R4102, beside U41), which by
+  an estimate halves its heat and costs some 3 dB of the power to be had: its data sheet allows 3.15 to 5.5 V and gives curves at 5 V only, so it is a bench trial (BRINGUP.md, step 8b).
 
 ## The echoes
 

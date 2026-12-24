@@ -7,7 +7,10 @@ outline and is a new, open design.
 
 **The RF head (DroneSAR-C) has a checked circuit, a drawn schematic and a routed board that passes every gate (2026-12-24).**
 Its parts are chosen, their data sheets read, stock and price surveyed; the release files are generated. Nothing is ordered, built or
-measured. The digitizer (DroneSAR-D) is not started. What Jason decided is in section 2 of
+measured. **A review from first principles (2026-12-24, [`docs/reviews/`](docs/reviews/2026-12-24-first-principles.md)) found the
+architecture sound and four things taken from Forstén without a reason of our own: the amplifier's class, the flying site's Wi-Fi, the
+antenna figures and the synthesizer's boundary spurs.** The digitizer (DroneSAR-D) is not started; what it must do is in
+`docs/HEAD_INTERFACE.md`. What Jason decided is in section 2 of
 [`PLAN.md`](PLAN.md), what is open in section 14, what comes next in section 15. The first
 session was planning by Claude Fable; the design is by Claude Opus, with Jason going through
 each step himself.
@@ -41,8 +44,9 @@ each step himself.
     python3 sim/system_budget.py     the plan's numbers (standard library only)
     python3 sim/level_plan.py        levels, noise, leakage (standard library only)
     python3 sim/if_stability.py      do the baseband amplifiers oscillate? (standard library only)
-    EM=~/.local/micromamba/envs/em/bin/python            numpy, scipy, shapely, openEMS; for the next five
+    EM=~/.local/micromamba/envs/em/bin/python            numpy, scipy, shapely, openEMS; for the next lines
     $EM tools/ground_check.py; $EM tools/etch_check.py; $EM sim/supply_drop.py; $EM sim/as_laid.py; $EM sim/thermal.py
+    $EM sim/boundary_spurs.py        the spurs where the sweep crosses 5700, 5800, 5900 MHz, and the start frequencies that hide them (7 s)
     $EM tools/prove_checks.py        plants faults in copies of the board and sees that the checks find them
     $EM sim/field/groups.py show     small pieces of the RF copper solved in 3D (run NAME: ten minutes and more each)
     python sim/pll_sweep.py --plot   the sweeping loop (numpy, scipy, matplotlib)
@@ -90,6 +94,9 @@ and what the router is told). `gen/route_first.json` holds the nets the router h
 - **Nothing radiates until section 9 of the plan is settled.** Bench work goes into cables,
   attenuators and loads. Never put a call sign, a site or a person's details in the source:
   they are settings.
+- **A number or a part that came from Forstén is marked as his until it has a reason of its own.** The review of 2026-12-24 found six
+  that had none (10 dBi, 50 dB, 110 m, 5 m/s, the quarter-wavelength rule, a 1 W linear amplifier). Ask of each: what would the
+  requirement alone have chosen?
 - **Forstén's hardware is not open.** Learn from the schematic; do not copy his drawing or
   layout. torchbp and `fmcw3` are licensed for reuse (MIT, Apache-2.0); `ckflight/FMCW3` is
   GPL: read, do not copy.

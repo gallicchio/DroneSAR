@@ -48,8 +48,8 @@ standoffs have to make that impossible, not a label.
 | antenna jacks | transmit H and V on the north edge at 10.85 and 28.85 from the west; receivers 1 and 2 on the east edge at 11.5 and 29.5 from the north. They stand out 9.5 |
 | height over the head's top | the shield covers: 6.0 over the transmitter and receivers, 5.1 over the synthesizer (Laird's catalogue) |
 
-The digitizer lies under the head, parts facing down or away from the head's flat back. Between them air has to pass: the head makes 9.4 W
-([LAYOUT.md](LAYOUT.md)). Two boards with the same header and different pins must not fit each other: the holes at 93 by 51 are no Raspberry Pi's (58 by 49).
+The digitizer lies under the head, parts facing down or away from the head's flat back. Between them air has to pass, **or a plate has to lie against the head's bare back**: the head makes 8.4 W, and with air on its top face
+only the amplifier passes its limit ([LAYOUT.md](LAYOUT.md)). The digitizer's mechanical design owns that gap. Two boards with the same header and different pins must not fit each other: the holes at 93 by 51 are no Raspberry Pi's (58 by 49).
 
 ## Echoes
 
@@ -57,8 +57,33 @@ The digitizer lies under the head, parts facing down or away from the head's fla
 - Full scale: 2 V peak to peak between the legs.
 - **The receiving end must be high impedance.** The 536 ohm and the 3.3 nF are the second high-pass filter, near 85 kHz. A 50 ohm
   input on each leg would move it to 500 kHz and halve what is left.
-- Band: 50 kHz to 5.6 MHz. Range is 1.77 kHz a metre with the standard sweep.
+- Band: 135 kHz to 5.6 MHz at 3 dB down (two high-pass poles at 91 and 82 kHz; 50 kHz is 12 dB down). Range is 1.77 kHz a metre with the standard sweep, so the ground
+  straight below from 110 m, at 194 kHz, loses 1.7 dB and everything farther nearly nothing: the high-pass removes the leakage and does not level the ranges.
+- Noise with a load on the receive jack: 495 nV/rtHz across a pair. Gain from jack to pair: 54.8 dB.
 - An echo farther away has a higher frequency. Which sign it has in I + jQ is settled on the bench with a cable of known length.
+
+## What the digitizer must do with the four pairs
+
+From the review of 2026-12-24. The head has one low-pass pole at 5.6 MHz and no more; the rest is the digitizer's.
+
+1. **Each leg sees 10 k or more and 20 pF or less** (that keeps the 82 kHz pole within 5 %), and survives +-2.3 V a leg.
+2. **Sample at 50 MS/s, straight from the head's clock.** Not 20 to 40: every Wi-Fi channel that is a multiple of the sample rate away from
+   the sweep folds onto the echoes, and the slower the converter the nearer and the more of them.
+3. **Three more low-pass poles, near 6 to 10 MHz, before each converter**: 60 dB or more from 46 MHz up with the head's own, flat to
+   0.5 dB from 0.15 to 3.6 MHz, the four channels alike to 0.1 dB and 1 degree or calibrated by the chopper. Without them a strong burst
+   cannot be cut out of a sweep: one pole leaves its folds only 14 dB down. With them, cutting a -57 dBm burst leaves 0.5 to 2.3 dB of
+   loss where it left 16 to 18.
+4. **Full scale 4 V peak to peak between the legs** if the converter allows, not 2: thermal noise is 21 dB over a 12-bit converter's own, and
+   6 dB of it is better spent as room for interference. Twelve bits are enough.
+5. **Decimate one-sided**: the echoes are all on one side of zero, so shift by half the output band and then low-pass (60 dB), which is what
+   makes 3.3 MS/s enough. Keep the other side's power, and the power 3 to 6 MHz out, as a few numbers per sweep: nothing but noise and
+   interference ever lands there, so they are the interference detector.
+6. **Drop the first 20 us of each sweep**; make every trigger from the head's clock (see the synthesizer's rules below).
+7. **V6**: any line of its converter inside 50 kHz to 5.6 MHz under about 10 mV, or locked to the sweep. An estimate; the head's regulators take
+   off 45 to 60 dB.
+
+**Two receivers on two channels.** I1 and I2 alone are a complete two-receiver radar with real mixers: 3 dB more noise, and both
+polarizations at once. So ECP5-2ADC-2DAC rev A, with two channels, can record quad-pol or two antennas before the digitizer exists.
 
 ## Clock
 
@@ -83,7 +108,9 @@ for a low and 2.64 V or more for a high (0.2 and 0.8 of its supply, data sheet p
 
 - Each has 330 ohm in series and 10 k to ground on the head. **Unplugged, or with an FPGA that is not configured, nothing is sent**: the
   amplifier is off, its input is at full attenuation and its output is on the dummy load. That is three things, any one enough.
-- **On the dummy load, transmit only at 31.75 dB of attenuation.** The load is two resistors of an eighth of a watt.
+- **On the dummy load: 8 dB of attenuation or more for as long as wanted, less only for single sweeps.** The load is two resistors of an eighth of a watt; at 8 dB it takes 0.11 W, at
+  4 dB all 0.25. (The first version said 31.75 dB only. But a calibration then sees the amplifier 24 dB under its working level and the attenuator in another state: calibrate at the
+  setting that is flown.)
 - MISO, RAMP_FLAG and LOCK leave through 100 ohm. **They float until the synthesizer has been programmed** (its four multiplexed pins wake
   tri-stated): give the FPGA's three inputs pull-downs, and do not believe LOCK before the registers are written.
 - **Nothing on the serial wires or the I2C while a sweep runs.** Their edges would be in the echoes.
@@ -147,7 +174,7 @@ for the whole 1 A that is guaranteed. The digitizer's firmware enforces it.
 
 | pin | volts | at most | what for |
 |---|---|---|---|
-| V6 | 5.7 to 6.5 | 1.7 A typical with the amplifier at 0.85 A, an estimate for full power; allow 2 A | two 5 V regulators |
+| V6 | 5.7 to 6.5 | 0.8 A with the amplifier asleep, 1.2 A with it awake and silent, 1.5 A at 250 mW, 1.7 A at full power (from its efficiency curve); allow 2 A. It steps by 0.5 to 0.7 A in 0.4 us each time PA_EN changes, 909 times a second | two 5 V regulators |
 | V12 | 10.5 to 13 | 10 mA | the oscillator's tuning voltage |
 
 All the head's regulators are linear. The digitizer's switching converter that makes V6 has to stay out of 50 kHz to 5.6 MHz or be
@@ -158,7 +185,7 @@ filtered; how far down is a number for the digitizer's design. No order is asked
 Step by step, with the values to expect: [BRINGUP.md](BRINGUP.md). In short:
 
 - A lab supply on V6 and V12 with its current limit at 2 A and 50 mA.
-- **A fan.** In still air the amplifier passes its maker's 170 C limit (computed, `sim/thermal.py`).
+- **A fan, whenever the board has power.** In still air the amplifier passes its maker's 170 C limit, and with it asleep the board still settles near 83 C (computed, `sim/thermal.py`).
 - Loose leads from any 3.3 V FPGA board or microcontroller to the control lines.
 - Six MMCX jacks: SYN (the sweep, about 0 dBm), CLK (50 MHz), and one leg each of I1, Q1, I2 and Q2. One leg is half of the pair's voltage.
 - ECP5-2ADC-2DAC rev A takes two of the four at a time, **with its inputs set to high impedance**, and runs from CLK.

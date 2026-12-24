@@ -50,7 +50,7 @@ Budget: a few thousand US dollars for a first working system (section 12).
 | Shields | **Bought frames, soldered by hand**: Laird BMI-S-205 over the transmitter and the receivers, BMI-S-203 over the synthesizer | Jason, 2026-12-24; the sizes by their cavity resonance, `sim/can_modes.py` | None is in JLCPCB's catalogue. About $6 a board with their covers |
 | The head's outline | **100 by 58 mm**, not the Raspberry Pi's 85 by 56 | Opus, 2026-12-24: [docs/LAYOUT.md](docs/LAYOUT.md) | Three cans, four jacks and the connector do not fit on 85 mm. The digitizer takes the head's outline and holes |
 | Processing | Jason's laptop with an NVIDIA GPU for torchbp; his Jetson Orin for the field, or as recorder on the larger airframes | Jason, 2026-12-23 | |
-| Flying sites | Near campus and in public parks | Jason, 2026-12-23 | Wi-Fi is close by: one more reason for low power and for the receive filters |
+| Flying sites | Near campus and in public parks | Jason, 2026-12-23 | **Wi-Fi shares 240 of the sweep's 265 MHz** and no filter can help in band. By the review of 2026-12-24 it raises the image's noise by 2 to 7 dB over a suburb and up to 13 on a campus (computed from others' measurements, not ours): first flights over open land, a listen-only flight to measure it, bursts cut out in software ([reviews](docs/reviews/2026-12-24-first-principles.md)) |
 
 Names (accepted by Jason, 2026-12-23): **DroneSAR-C** the C-band head, **DroneSAR-D** the
 digitizer, **DroneSAR-X** a later X-band head, **DroneSAR-A** antennas.
@@ -142,29 +142,37 @@ guesses and say so).
 | wavelength | 51.8 mm |
 | slant-range resolution | 0.57 m before windowing |
 | sweep and gap | 1000 µs and 100 µs: 909 sweeps a second |
-| rate per transmit polarization | 455 Hz, against 386 Hz needed at 5 m/s (limit 5.9 m/s) |
+| rate per transmit polarization | 455 Hz, against 243 Hz needed at 5 m/s for an image to one side: good to 9.3 m/s. (386 Hz and 5.9 m/s, first written here, are the rule that nothing in any direction aliases, taken from Forstén and stricter than an image needs) |
 | beat frequency at 1500 m | 2.65 MHz |
 | complex sample rate per receiver | 3.3 MS/s (3,315 I/Q pairs a sweep) |
 | stream to the recorder | 24 MB/s for two receivers |
 | position error that costs 45° of phase | 3.2 mm |
 
-| slant range | grazing angle from 110 m | NESZ at 30 dBm | NESZ at 20 dBm |
-|---|---|---|---|
-| 300 m | 21.5° | -56 dB | -46 dB |
-| 600 m | 10.6° | -46 dB | -36 dB |
-| 1000 m | 6.3° | -40 dB | -30 dB |
-| 1500 m | 4.2° | -34 dB | -24 dB |
+| slant range | grazing angle from 110 m | NESZ at 20 dBm, 10 dBi antennas | 24 dBm, 10 dBi | 28 dBm, 10 dBi | 24 dBm, 14 dBi | the ground itself, co- and cross-polarized (an estimate, ±5 dB) |
+|---|---|---|---|---|---|---|
+| 300 m | 21.5° | -44 dB | -46 dB | -48 dB | -54 dB | -19 and -28 dB |
+| 600 m | 10.6° | -35 dB | -37 dB | -38 dB | -45 dB | -22 and -31 dB |
+| 1000 m | 6.3° | -28 dB | -30 dB | -32 dB | -38 dB | -25 and -34 dB |
+| 1500 m | 4.2° | -23 dB | -25 dB | -26 dB | -33 dB | -26 and -35 dB |
+
+The noise figure in these rises with power (4.6, 6.3 and 8.8 dB), because the transmitter's leakage brings the synthesizer's noise into the
+receiver and makes the demodulator noisier: 50 dB between the antennas and 5 ns assumed (`sim/level_plan.py`).
 
 What they say:
 
-- **Transmit power is not the limit.** A tenth of a watt still leaves -30 dB at a kilometre.
-  The far swath is limited by grazing angle (shadow, and terrain that reflects little at
-  4°), not by noise. So the PA can be backed off for the sake of leakage, heat and
-  neighbours, and "1 W" is a ceiling, not a requirement.
+- **To 600 m, power is not the limit; at a kilometre it is, and more power is the weakest cure.** (Corrected by the review of
+  2026-12-24: the first version of this line said a tenth of a watt was enough everywhere.) With 10 dBi antennas the ground at 1 km is
+  some 3 to 5 dB over the noise co-polarized and under it cross-polarized, so the quad-pol picture ends near 600 to 700 m. Four times
+  the power buys only 4 dB, because the leakage's noise rises with it. **Antennas of 14 dBi buy 8 dB**, and better isolation buys
+  back what the leakage took. Both are free today: no antenna has been designed.
+- **The amplifier's heat hardly follows its power**: 1.75 W idle, 2.3 W at 100 mW, 2.8 W at 250 mW (its data sheet's efficiency
+  curve). Backing it off helps the neighbours and the leakage, not the heat.
 - **The data rate is small** once the FPGA decimates: 24 MB/s, against Forstén's 75 MB/s of
-  undecimated samples that forced compression on him. The ADCs can run at 20 to 40 MS/s and
-  be filtered down by 6 to 12, which also eases the analog anti-alias filter and adds a bit
-  or more of resolution.
+  undecimated samples that forced compression on him. The ADCs run at 50 MS/s straight from the
+  head's clock and are filtered down by about 15, which adds bits. (The first version said 20 to 40 MS/s
+  and that this eases the analog filter. It does not ease it enough: Wi-Fi a multiple of the sample rate away
+  from the sweep folds onto the echoes, and the head's one pole leaves it 14 dB down. The digitizer needs
+  three more poles: [HEAD_INTERFACE.md](docs/HEAD_INTERFACE.md).)
 - **Samples per sweep depend on bandwidth and range only** (4 B R / c for real samples, half
   that complex), not on sweep time. A longer sweep lowers the IF but not the data.
 - **Leakage sets the receiver's gain plan.** With 50 dB between the antennas and 30 dBm out,
@@ -282,7 +290,14 @@ Second board; its design starts once the head's interface has been exercised on 
   interferometry. **Bought 5.8 GHz antennas first**, so the radar's bring-up does not wait
   on an antenna design. Our own (a slot-fed stacked patch like Forstén's, or a small array,
   solved in openEMS with the real stack) is a parallel sub-project and a good student one.
-  Isolation between transmit and receive antennas is a design number: 50 dB at least.
+  Isolation between transmit and receive antennas is a design number: **the power in dBm plus 32 dB** (52 dB at 100 mW, 56 at
+  250 mW), with leads so short that the leakage is under 5 ns late. (50 dB, first written here, was Forstén's.)
+  **What to ask of our own antenna, from the review of 2026-12-24**: about 14 dBi; 20 to 30° wide along the track (2 to 3
+  wavelengths long, 10 to 15 cm), which is still five times what 0.3 m of azimuth resolution needs; some 35° in elevation, aimed 10 to
+  15° below the horizon and 15 dB down straight below; cross-polarization 25 dB down; return loss 14 dB across the band, because
+  the amplifier has no isolator. (10 dBi and 50 by 60° were his horn's figures, carried over.) A vertical baseline of 0.2 m gives
+  heights good to a few metres only (the height of one fringe is 126 m at 500 m): single-pass interferometry is a demonstration,
+  and repeat passes are the instrument.
 - **Navigation.** RTK or PPK from the payload's own receiver; the Cube Orange's log for
   attitude; every sweep and every IMU sample stamped by one counter that also latches the
   GNSS second. (The ZED-F9P's own time-mark input reports one edge per epoch, so it cannot
@@ -428,7 +443,9 @@ survey script's output.
 | Rev A's back end has two ADC channels and mirrored Pmods | One receiver at a time through the adapter; it is a bench tool |
 | A 5.8 GHz video link or 5 GHz Wi-Fi on the same airframe | None on a radar flight (section 8); the receive band-pass does not help in band |
 | The board-to-board connector under vibration | Standoffs beside it; a shake test on the bench before flight; the merged board if it proves a weakness |
-| Wi-Fi users near campus hear the sweep | Low power, antenna pointed away, short runs; the 5650 to 5725 MHz part of the band is outside Wi-Fi's upper channels if a narrower sweep is ever needed there |
+| Wi-Fi users near campus hear the sweep | Low power, antenna pointed away, short runs. Indoor devices are under their own detection threshold everywhere; outdoor ones within 160 to 260 m in the beam are not. **Not 5650 to 5725 MHz as a refuge** (first written here): those are Wi-Fi channels 132 to 144, where an access point that takes the sweep for a radar leaves its channel for half an hour. A sweep from 5735 MHz (160 MHz, 0.94 m) avoids them; one that stops at 5895 MHz stays off the vehicle links |
+| **Wi-Fi in the image** (new, 2026-12-24) | The larger half of the same problem: see "Flying sites" in section 2. Open land first; a listen-only flight; 14 dBi antennas (echoes rise, a field of emitters does not); the digitizer's filter and 50 MS/s; a burst detector in the stream; an X-band head as the answer for flying near buildings |
+| **Heat** (new, 2026-12-24) | The amplifier is a linear Wi-Fi part idling at 0.35 A; in the stack, with air on one face, its junction is over its limit (`sim/thermal.py`). A plate in the gap against the board's bare back; the amplifier's supply selectable to 3.4 V (R4101, R4102); a saturating amplifier on a second version |
 
 ## 14. Open questions for Jason
 
@@ -454,7 +471,12 @@ inventory, among them an 8720ES to 20 GHz and an 8970B noise-figure meter).
 Tasks 1 to 5 (stage 0's models, the survey, the interface, the schematic) were done on
 2026-12-23, the head's layout on 2026-12-24. Next, in order:
 
+0. **Jason reads [the review from first principles](docs/reviews/2026-12-24-first-principles.md)** and decides what it leaves to him: a
+   second version's amplifier, the order of flights (open land and a listen-only flight first), the antenna's figures, and with the
+   digitizer whether the 12 V comes from the battery.
 1. Jason reads the schematic (`head/hardware/DroneSAR-C.kicad_sch`) and the layout with [docs/LAYOUT.md](docs/LAYOUT.md), and asks.
 2. The parts to consign are priced and bought ([docs/PARTS.md](docs/PARTS.md)); the release is built again on the day of the order.
-3. The digitizer, DroneSAR-D: the head's outline, holes and connector are fixed now.
+3. The digitizer, DroneSAR-D: the head's outline, holes and connector are fixed now, and
+   [HEAD_INTERFACE.md](docs/HEAD_INTERFACE.md) lists what it must do: 50 MS/s, three more low-pass poles, the synthesizer's rules, a way out for the head's heat.
+3b. The antenna, to the figures in section 8: the largest lever left on the image, and nothing is designed yet.
 4. The first head on the bench: [docs/BRINGUP.md](docs/BRINGUP.md).

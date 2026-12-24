@@ -371,6 +371,8 @@ def power():
         shunt("C%s02" % n, rail, (x - 4.1, y - 2.6), "L")
         shunt("C%s03" % n, rail, (x - 4.1, y - 0.4), "L")
         shunt("C%s04" % n, "NR_" + n, (x + 3.7, y - 0.2), "R")
+    shunt("R4101", "SET32_41", (13.0, 44.4), "L")      # under the regulator's south row: the two that choose the amplifier's 5.0 or 3.4 V
+    shunt("R4102", "SET16_41", (14.6, 44.4), "R")
     put("D1", 35.0, 54.6, 0)
     put("D2", 35.0, 51.0, 180)
     shunt("C4001", "V6", (29.6, 54.8), "L")

@@ -334,8 +334,10 @@ def ratings(smt, C=None, ask=None):
         d = done.setdefault(r["lcsc"], (ask(r["lcsc"]) or {}).get("describe") or "")
         want, got = asked(r["value"]), stated(d, kind)
         say = lambda t: bad.append("%s %s (%s): %s; JLCPCB says %s" % (r["ref"], r["value"], r["lcsc"], t, d[:90]))        # noqa: E731,B023
-        if want is None or got is None or abs(got / want - 1) > 1e-6:
+        if want is None or got is None or abs(got - want) > 1e-6 * abs(want):
             say("the value reads %s, the schematic asks %s" % (got, want))
+            continue
+        if want == 0:                                   # a link: it has no tolerance, and nothing here asks it for power
             continue
         tol = re.search("\u00b1([\\d.]+)%", d)
         most = 0.1 if "0.1%" in r["value"] else 5.0 if r["fp"].startswith("R_Array") else 1.0 if kind == "ohm" else 20.0

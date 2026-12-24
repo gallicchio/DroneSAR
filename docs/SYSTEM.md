@@ -27,7 +27,7 @@ The part is LMX2491 with an HMC431LP4E oscillator and an active loop filter ([im
 | settled to 10 kHz after the sweep's corner | 7 us |
 | error left in the used sweep | 0.03 kHz rms |
 | highest false echo that error makes | -77 dBc at 300 m, -63 dBc at 1500 m |
-| phase noise at 100 kHz, 1 MHz, 3 MHz | -103, -115, -128 dBc/Hz with the clock at its data sheet's limit (-105, -117, -129 with the clock first assumed) |
+| phase noise at 100 kHz, 1 MHz, 3 MHz | -103, -115, -125 dBc/Hz with the clock at its data sheet's limit (-105, -117, -125 with the clock first assumed). At 3 MHz the fractional modulator's own noise, -128, is the largest part; it joined the model on 2026-12-24 |
 | lowest frequency in the retrace, start at 5655 MHz | 5651.4 MHz if it takes 30 us; 5647.7, out of the band, if 15 us |
 | tuning voltage, -40 to +85 C | 2.27 to 5.49 V |
 
@@ -89,9 +89,23 @@ scale. The transmitter heard directly, 50 dB down across the gap between antenna
 
 - It must not overload the mixer. With 28 dBm sent it is 11 dB under, and the isolation could fall to 42 dB before it came within 3 dB.
 - It must not reach the baseband gain. It beats at about 1 kHz, and two high-pass filters at 90 kHz take 74 dB off it.
-- It brings the oscillator's phase noise with it. Sent and heard 5 ns apart, most of that noise cancels in the mixer; at 28 dBm what is left
-  raises the floor by 3.6 dB, at 20 dBm by 0.8. Ten nanoseconds instead of five costs 4 dB more. **So: short antenna leads, and above about
-  a quarter of a watt more power mostly buys more noise.**
+- It raises the noise, in two ways that both grow with power: the demodulator is noisier beside a strong signal (its data sheet's figure 40),
+  and the leakage brings the oscillator's phase noise with it. Sent and heard 5 ns apart, most of that noise cancels in the mixer. What is left
+  (`sim/level_plan.py`, corrected by the review of 2026-12-24):
+
+  | at the transmit jack | receiver alone | with the leakage's noise, 3 ns late | 5 ns | 10 ns |
+  |---|---|---|---|---|
+  | 20 dBm | 3.2 dB | 3.7 dB | 4.6 dB | 7.2 dB |
+  | 24 dBm | 3.6 dB | 4.8 dB | 6.3 dB | 10.1 dB |
+  | 28 dBm | 4.2 dB | 6.5 dB | 8.8 dB | 13.5 dB |
+
+  **So: short antenna leads; isolation of the power in dBm plus 32 dB, not a flat 50; and from 24 to 28 dBm the 4 dB of power buy 1.5 dB of
+  image.** The noise that matters is 0.3 to 3 MHz from the carrier, weighted by the square of that distance, which argues for a narrower loop
+  than the one drawn: 110 kHz (R302 240 ohm, C302 33 nF, C303 680 pF, C304 1 nF) gives -122 dBc/Hz at 1 MHz against -115 and settles in
+  35 us, a reviewer's figures from this model, to be decided on the bench with the spur measurement of step 4b.
+- **One of I or Q carries the noise of both sidebands**, 3 dB more than the single-sideband sum that the first version of the level plan
+  printed: 495 nV/rtHz across a pair at the header, not 324. Together, as I + jQ, the two sidebands separate again, which is why this
+  receiver has no image noise. The gain from jack to header is 54.8 dB (the demodulator's 5.8 dB is into 450 ohm; here it is nearly unloaded).
 
 ## The baseband amplifiers' stability
 

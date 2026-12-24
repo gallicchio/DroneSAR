@@ -1,9 +1,9 @@
 # DroneSAR-C: bill of materials
 
-Written by `python3 tools/bom.py 2` on 2026-12-23 from the model and JLCPCB's stock and prices that day; do not edit.
+Written by `python3 tools/bom.py 2` on 2026-12-24 from the model and JLCPCB's stock and prices that day; do not edit.
 USD, parts alone: no attrition, feeder fees or assembly.
 
-**321 parts in 81 lines, 62 of them not in JLCPCB's basic set; $192 a board in parts.**
+**322 parts in 82 lines, 62 of them not in JLCPCB's basic set; $192 a board in parts.**
 
 | value | part | JLCPCB | a board | each | a board, USD | stock | |
 |---|---|---|---|---|---|---|---|
@@ -83,6 +83,7 @@ USD, parts alone: no attrition, feeder fees or assembly.
 | 300R | 0402WGF3000TCE | C25102 | 1 | 0.001 | 0.00 | 502202 |  |
 | 10R | 0402WGF100JTCE | C25077 | 1 | 0.001 | 0.00 | 2229604 | basic |
 | 620R | FRC0402F6200TS | C2909374 | 1 | 0.001 | 0.00 | 114032 |  |
+| 0R | 0402WGF0000TCE | C17168 | 1 | 0.001 | 0.00 | 12611192 | basic |
 | 66k5 | FRC0402F6652TS | C2998095 | 1 | 0.001 | 0.00 | 164171 |  |
 | 33R | 0402WGF330JTCE | C25105 | 1 | 0.001 | 0.00 | 3820191 | basic |
 | 39R | FRC0402F39R0TS | C2909354 | 1 | 0.001 | 0.00 | 97950 |  |

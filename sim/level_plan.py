@@ -68,7 +68,22 @@ RX = [
     ("line and balun, HHM1907B1", -1.0, 1.0, None, "0.8 dB balun, 0.2 dB line"),
     ("demodulator, ADL5380", 5.8, 15.5, 8.2 + 5.8, "data sheet, 5.8 GHz table; 18.9 dB beside a -5 dBm blocker"),
 ]
-IF_GAIN_DB = 28.5                   # 5.1 k over 150 + 25 ohm is 29.3 dB; 49.9 into 536 ohm at the output takes 0.8
+IF_GAIN_DB = 28.5                   # from the demodulator's open-circuit voltage: 5.1 k over 150 + 25 ohm is 29.3 dB; 49.9 into 536 ohm at the output takes 0.8
+MIX_OPEN = 20 * math.log10(500.0 / 450.0)   # its 5.8 dB is measured into 450 ohm behind its own 50 (data sheet page 4, conditions): open circuit is 0.9 dB more
+# its noise figure beside a strong signal: data sheet figure 40 (5800 MHz), read off the curve; the -5 dBm point is also in the table
+MIX_NF = ((-30.0, 15.5), (-17.0, 15.5), (-13.0, 16.0), (-10.0, 16.7), (-7.0, 17.8), (-5.0, 18.9), (-3.0, 19.7))
+PLL_1MHZ = -115.0                   # dBc/Hz, sim/pll_sweep.py with the clock at its data sheet's limit (-117 with the clock first assumed)
+
+
+def mix_nf(p):
+    """The demodulator's noise figure with `p` dBm of leakage at its input."""
+    pts = MIX_NF
+    if p <= pts[0][0]:
+        return pts[0][1]
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        if p <= x1:
+            return y0 + (y1 - y0) * (p - x0) / (x1 - x0)
+    return pts[-1][1] + (p - pts[-1][0]) * 0.4
 AMP_EN = 3.6e-9                     # V/rtHz at the IF amplifier's input: THS4541 2.2, its 150 ohm resistors 2.2, current
 ADC_FS_PK, ADC_SNR, ADC_FS = 1.0, 70.0, 50e6      # +-1 V, 12-bit class, 50 MS/s
 
@@ -130,13 +145,16 @@ def main():
     nf, g = cascade(RX)
     blk = [s if "ADL5380" not in s[0] else (s[0], s[1], 18.9, s[3], s[4]) for s in RX]
     nfb, _ = cascade(blk)
-    vn = math.sqrt(undb(K_T + nf + g) * 1e-3 * 50) * 1e9
-    print("| **to the demodulator's outputs** | **%+.1f** | **%.1f** (%.1f beside strong leakage) | noise there %.1f nV/rtHz |" % (g, nf, nfb, vn))
+    # Each of I and Q carries the noise of BOTH sidebands, so twice the power that one sideband's kT F G would give. (I + jQ puts the two
+    # sidebands back on opposite sides of zero, which is why an I/Q receiver has no image noise; one output alone has it.)
+    vn = math.sqrt(2 * undb(K_T + nf + g + MIX_OPEN) * 1e-3 * 50) * 1e9
+    print("| **to the demodulator's outputs** | **%+.1f** (%+.1f unloaded) | **%.1f** (%.1f with -5 dBm of leakage at the demodulator) | noise on I or on Q, "
+          "unloaded: %.1f nV/rtHz |" % (g, g + MIX_OPEN, nf, nfb, vn))
     nf_amp = db(1 + (AMP_EN * 1e9 / vn) ** 2)
-    print("\nThe IF amplifier adds %.2f dB. After %.0f dB of IF gain the noise is %.0f nV/rtHz; the converter's own is "
-          "%.0f nV/rtHz, so it adds %.2f dB." % (
+    print("\nThe IF amplifier adds %.2f dB. After %.1f dB of IF gain the noise is **%.0f nV/rtHz across a pair at the header** (half on a bench "
+          "jack, which has one leg); the converter's own is %.0f nV/rtHz, so it adds %.2f dB.\nJack to header: **%.1f dB**." % (
               nf_amp, IF_GAIN_DB, math.hypot(vn, AMP_EN * 1e9) * 10 ** (IF_GAIN_DB / 20), adc_noise(),
-              db(1 + (adc_noise() / (math.hypot(vn, AMP_EN * 1e9) * 10 ** (IF_GAIN_DB / 20))) ** 2)))
+              db(1 + (adc_noise() / (math.hypot(vn, AMP_EN * 1e9) * 10 ** (IF_GAIN_DB / 20))) ** 2), g + MIX_OPEN + IF_GAIN_DB))
 
     print("\n**Leakage**: the transmitter heard directly by a receive antenna, 50 dB down.\n\n"
           "| at the transmit jack | at the receive jack | LNA output (P1dB %.1f) | demodulator input (P1dB 8.2) | its output, peak (limit about 1 V) |\n|---|---|---|---|---|" % LNA_P1)
@@ -149,15 +167,20 @@ def main():
     print("\nIsolation at which the demodulator is 3 dB under compression with 28 dBm transmitted: %.0f dB."
           % (28 + sum(s[1] for s in RX[:4]) - (8.2 - 3)))
 
-    floor = K_T + nfb
-    print("\n**Which noise wins** (receiver floor %.1f dBm/Hz; loop noise from `sim/pll_sweep.py`: -117 dBc/Hz at 1 MHz):\n" % floor)
-    print("| at the transmit jack | leakage 3 ns late | 5 ns | 10 ns |\n|---|---|---|---|")
+    print("\n**Which noise wins.** Two things rise with the transmitter's power: the demodulator's own noise beside the leakage (its figure 40), "
+          "and the synthesizer's noise carried in on the leakage (%.0f dBc/Hz at 1 MHz, `sim/pll_sweep.py`), less what cancels because both "
+          "mixer inputs carry it: 4 sin^2(pi f tau). Leakage 50 dB down:\n" % PLL_1MHZ)
+    print("| at the transmit jack | at the demodulator | its noise figure | receiver | with the leakage's noise, 3 ns late | 5 ns | 10 ns |\n|---|---|---|---|---|---|---|")
     for ptx in (28, 24, 20):
+        pm = ptx - 50.0 + sum(s[1] for s in RX[:4])
+        f = cascade([s if "ADL5380" not in s[0] else (s[0], s[1], mix_nf(pm), s[3], s[4]) for s in RX])[0]
         c = []
         for tau in (3e-9, 5e-9, 10e-9):
-            n = ptx - 50 - 117 + db(4 * math.sin(math.pi * 1e6 * tau) ** 2)
-            c.append("%.0f dBm/Hz: floor up %.1f dB" % (n, db(1 + undb(n - floor))))
-        print("| %d dBm | %s |" % (ptx, " | ".join(c)))
+            n = ptx - 50 + PLL_1MHZ + db(4 * math.sin(math.pi * 1e6 * tau) ** 2)
+            c.append("%.1f dB" % (f + db(1 + undb(n - (K_T + f)))))
+        print("| %d dBm | %.1f dBm | %.1f dB | %.1f dB | %s |" % (ptx, pm, mix_nf(pm), f, " | ".join(c)))
+    print("\nSo the isolation to ask of the antennas is not one number: **the power in dBm plus 32 dB** keeps the leakage's noise 6 dB under the "
+          "receiver's own at 5 ns and the demodulator on the flat part of its curve.")
 
     print("\n**The IF band.** Beat frequency is 265 Hz for each ns of delay, 1.77 kHz for each metre.\n\n"
           "| echo | beat | high-pass (two poles at 90 kHz) | low-pass (one pole at 5.6 MHz) |\n|---|---|---|---|")
@@ -167,7 +190,7 @@ def main():
         lp = -db(1 + (fb / 5.57e6) ** 2)
         print("| %s | %.1f kHz | %.1f dB | %.1f dB |" % (nme, fb / 1e3, hp, lp))
 
-    print("\n**Strong echoes at the converter** (28 dBm, 10 dBi antennas, %.0f dB from jack to converter):\n" % (g + IF_GAIN_DB))
+    print("\n**Strong echoes at the converter** (28 dBm, 10 dBi antennas, %.1f dB from jack to converter):\n" % (g + MIX_OPEN + IF_GAIN_DB))
     print("| target | at the receive jack | at the converter, peak | of full scale |\n|---|---|---|---|")
     lam = 299792458.0 / 5.7875e9
     for nme, r, sig in (("ground, -10 dB, 130 m by 100 m of it", 150, 1300.0), ("30 cm corner, 12.6 m2", 300, 12.6),
@@ -175,7 +198,7 @@ def main():
         pr = db(undb(28) * 100 * lam ** 2 * sig / ((4 * math.pi) ** 3 * r ** 4))
         f = 1.77e3 * r
         h = 2 * db((f / 90e3) ** 2 / (1 + (f / 90e3) ** 2))
-        v = math.sqrt(undb(pr + g + IF_GAIN_DB + h) * 1e-3 * 50 * 2)
+        v = math.sqrt(undb(pr + g + MIX_OPEN + IF_GAIN_DB + h) * 1e-3 * 50 * 2)
         print("| %s at %d m | %.0f dBm | %.0f mV | %.0f dB |" % (nme, r, pr, v * 1e3, 20 * math.log10(v / ADC_FS_PK)))
 
 

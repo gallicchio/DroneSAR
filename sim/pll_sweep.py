@@ -36,6 +36,7 @@ VCO_PN = {1e4: -78.0, 1e5: -102.0, 1e6: -124.0, 1e7: -143.0}   # dBc/Hz, same pa
 # --- LMX2491, SNAS711A section 6.5 -----------------------------------------------------------
 PN1HZ, PN10K = -227.0, -120.0
 F_PD = 100e6                    # a 50 MHz oscillator, doubled in the part (limit 200 MHz)
+FRAC_ORDER = 3                  # the fractional modulator's order (register R18)
 
 # --- the op-amp in the loop: OPA1611/1612 (data sheet: 1.1 nV/rtHz, 1.7 pA/rtHz, 27 V/us, 40 MHz)
 OP_EN, OP_IN, OP_SLEW, OP_GBW = 1.1e-9, 1.7e-12, 27e6, 40e6
@@ -177,6 +178,9 @@ def noise(loop, foff, fc=5.7875e9, temp="+25 C"):
            + (OP_IN * np.abs(loop.z(s))) ** 2) * rc3 + 4 * K_B * T0 * loop.r3
     parts["op-amp and resistors"] = hp * en2 * (kv / foff) ** 2 / 2
     parts["VCO supply"] = hp * (LDO_EN * PUSHING / foff) ** 2 / 2
+    # the fractional divider's own noise: a delta-sigma modulator of order m pushes its rounding up in frequency, and the loop's
+    # low-pass has to take it off again (Riley 1993). Second order would be 15 to 20 dB worse at 1 to 3 MHz: never use it here.
+    parts["modulator"] = lp * (2 * math.pi) ** 2 / (12 * F_PD) * (2 * np.sin(math.pi * foff / F_PD)) ** (2 * (FRAC_ORDER - 1))
     parts["total"] = sum(parts.values())
     return {a: 10 * np.log10(b) for a, b in parts.items()}
 

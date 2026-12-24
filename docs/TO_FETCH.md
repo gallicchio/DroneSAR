@@ -30,7 +30,7 @@ Each with why it matters and what waits on it. Papers and other people's files g
 | what | why |
 |---|---|
 | YXC YSO110TR 50 MHz: its phase noise at 100 Hz to 1 MHz offset | Not in its data sheet. It counts as much as the synthesizer's own noise. Ask the maker, or measure the first one |
-| Qorvo QPA9501: supply current against output power | Only the current at full power could be judged; 0.85 A is an estimate that sizes a regulator and its copper |
+| ~~Qorvo QPA9501: supply current against output power~~ | Found on 2026-12-24 in the data sheet we had: the efficiency curve on page 5 gives it (0.35 A idle, 0.50 A at 100 mW, 0.66 A at 250 mW at our jack). **Still wanted from Qorvo: any curve at 3.3 V**, which the data sheet allows and does not show |
 
 ## To buy and send to JLCPCB
 

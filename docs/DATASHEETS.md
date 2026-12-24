@@ -11,7 +11,7 @@ distributor serves a stub for theirs. All read on 2026-12-23.
 | LMX2491 | `lmx2491.pdf` | Pins, limits, electrical table, noise model, ramp generator's registers. Not: every register's detail |
 | HMC431LP4E | `hmc431.pdf` | All six pages: tuning curve over temperature, noise, pins, land |
 | QPL9503 | `qpl9503_C470924.pdf` | Table at 5.5 GHz, the 5 to 6 GHz board's parts, pins, land |
-| QPA9501 | `qpa9501_C2911573.pdf` | Table, limits, pins, the test board's parts, land. Current against power is not given: 0.85 A is an estimate |
+| QPA9501 | `qpa9501_C2911573.pdf` | Table, limits, pins, the test board's parts, land. Current against power **is** given, as efficiency against power on page 5 (read 2026-12-24): 0.35 A idle, 0.50 A at 100 mW at our jack, 0.66 A at 250 mW, about 0.88 A at 600 mW. Supply 3.15 to 5.5 V, curves at 5 V only |
 | PE43711 | `pe43711_C470929.pdf` | Serial port, state at power-up, limits, loss curves |
 | PE42442 | `pe42442_C470913.pdf` | Tables 1 to 5A, truth table, power limits, land |
 | SKY13351-378LF | `sky13351_C129189.pdf` | Tables 1 to 6, timing, land (its paddle is joined to pin 2) |
@@ -22,7 +22,7 @@ distributor serves a stub for theirs. All read on 2026-12-23.
 | THS4541 | `ths4541_C2868716.pdf` | Pins of the 16-pin package, limits, noise, common-mode ranges |
 | OPA1611 | `opa1611_C86723.pdf` | Pins, limits, input range |
 | TPS7A47, TPS7A49, LP5907 | `tps7a47_C114839.pdf`, `tps7a49_C16430.pdf`, `lp5907_C182423.pdf` | Pins, limits, capacitors |
-| YXC YSO110TR 50 MHz | `ot2el_50m_C5203552.pdf` | Images only, looked at. **No phase noise in it** |
+| YXC YSO110TR 50 MHz | `ot2el_50m_C5203552.pdf` | Images only, so text search finds nothing in it. Page 1, read 2026-12-24: jitter 0.7 ps at most (12 kHz to 20 MHz), duty cycle 45 to 55 %, edges 4 ns at most, 12 mA at most at 3.3 V. No phase noise curve |
 | SN74LVC1G17-Q1 (SCES663E), SN74LVC2G04 (SCES195O) | [1G17](https://www.ti.com/lit/ds/symlink/sn74lvc1g17-q1.pdf), [2G04](https://www.ti.com/lit/ds/symlink/sn74lvc2g04.pdf) | Pin tables, against `head/gen/parts/` (2026-12-24): agree |
 | SN65LVDS1, ADS1115, TMP1075, 24AA025E48 | by name | Pins, limits, addresses |
 | Amphenol 132322 | in BenchRF | The drawing, there |

@@ -19,6 +19,10 @@ still a reading, and nobody has asked the FCC or ARRL.** Nothing radiates until 
    teacher as a part of classroom instruction". So Jason's own experiments may use his amateur licence; funded research or a student project
    run for the College probably may not, and needs an experimental licence (Part 5) from its first radiated test.
    **Jason, 2026-12-24: it is his own hobby, and there is no current plan to make it part of anything at the College.** So his own licence is the footing.
+   Two points the review of 2026-12-24 adds, both to be read in the rule's own text before relying on them: a station flown and commanded from the ground is under
+   telecommand, and 97.213(b) wants its transmission to end within three minutes if the control link fails, which a timer in the firmware does; and in 5650 to 5725 MHz
+   the sweep looks, pulse for pulse, like the long-pulse radar that Wi-Fi access points are tested against (channels 132 to 144), so an outdoor access point within some 160 to
+   330 m in the beam may leave its channel for half an hour. Part 15 devices must accept that (15.5(b)); neighbours need not like it. A sweep that starts at 5735 MHz avoids it.
 2. **"Brief periods" is probably not the limit in this band.** 97.305(b) allows a test emission for brief periods on *any* amateur frequency;
    97.305(c) lists test and pulse among the 5 cm band's own emissions, with no such words.
 3. **A beacon may be a better footing for a one-way signal**: a station "transmitting communications for the purposes of observation of

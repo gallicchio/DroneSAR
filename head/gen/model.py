@@ -4,7 +4,8 @@
 docs/METHOD.md sections 2.1 and 2.2. The blocks of the board (gen/blocks.py) add parts and connect their pins by
 name; nothing here draws. From a Circuit come the checks, the KiCad netlist, the bill of materials and the budget.
 Added for DroneSAR: a pin's `out_max`, the most a driver on the far side of a connector puts out, whatever supply
-the connector carries. Copied otherwise unchanged from BenchRF, 2026-12-23.
+the connector carries; and a net that only a not-fitted part completes is an option, not a one-pin net (2026-12-24).
+Copied otherwise unchanged from BenchRF, 2026-12-23.
 Standard library only (and numpy for one small linear solve), so KiCad's own Python can import the tables.
 
 A part type says, for each pin: its number, its name, its kind, and which of the part's supply pins powers it.
@@ -265,6 +266,8 @@ class Circuit:
             if net in self.rails or net == "GND" or net in self.derived:
                 continue
             if len(live) == 1:
+                if len(nodes) > 1:                      # DroneSAR: the rest of it is parts that are not fitted, an option held open on purpose
+                    continue
                 if net in self.expected:
                     self.say("waiting", "one-pin net", "%s reaches only %s pin %s; to come: %s"
                              % (net, live[0][0], live[0][1], self.expected[net]))

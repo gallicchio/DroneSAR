@@ -17,16 +17,19 @@ T0 = 290.0                 # K
 P = dict(
     f_lo=5655e6, f_hi=5920e6,   # sweep kept 5 MHz inside the 5650-5925 MHz amateur band (47 CFR 97.301)
     t_sweep=1.0e-3,             # s. A choice: long enough for a low IF, short enough for the PRF below
-    t_gap=100e-6,               # s between sweeps (retrace, PLL settling, PA blanked). GUESS:
-                                #   Forsten quotes 20-30 us at his first loop bandwidth, longer after his retune
-    v=5.0,                      # m/s imaging speed (Forsten's flights)
-    h=110.0,                    # m above ground (his flights; under the 400 ft limit)
+    t_gap=100e-6,               # s between sweeps. Our own loop needs 30 us of retrace and 7 to settle (sim/pll_sweep.py), the
+                                #   switching 11 (docs/HEAD_INTERFACE.md): 100 leaves room for a narrower loop (16 to 35 us)
+    v=5.0,                      # m/s imaging speed. TAKEN FROM Forsten's flights, not derived: the sweep rate allows 9 (below)
+    h=110.0,                    # m above ground. TAKEN FROM his flights; the rule is 122 m (400 ft) at most
     n_tx_pol=2,                 # H and V transmitted on alternate sweeps, both received at once
     n_rx=2,                     # receivers, each I/Q
-    p_tx_dbm=(30.0, 20.0),      # at the antenna jack. 30 dBm is Forsten's design figure
-    g_dbi=10.0,                 # each antenna (his simulated stacked-patch horn)
-    nf_db=3.0,                  # GUESS: 1.6 dB LNA (the note on his sheet for the BGU7258) + 1.4 dB of
-                                #   loss ahead of it. I/Q receiver, so no image-noise penalty
+    # (dBm at the antenna jack, dBi of each antenna, receiver noise figure dB). The noise figure is the receiver's 2.9 dB with what the
+    # leakage adds at that power: the demodulator's own rise and the synthesizer's noise riding in, for 50 dB between the antennas
+    # and 5 ns (sim/level_plan.py, "Which noise wins"). 10 dBi was TAKEN FROM Forsten's horn; 14 dBi is what the review of
+    # 2026-12-24 asks of an antenna 2 to 3 wavelengths long, which nobody has designed yet.
+    cases=((20.0, 10.0, 4.6), (24.0, 10.0, 6.3), (28.0, 10.0, 8.8), (24.0, 14.0, 6.3)),
+    gamma_db=-15.0,             # ESTIMATE, +-5 dB: ground reflectivity over the sine of the grazing angle, co-polarized, farmland
+    cross_db=-9.0,              # ESTIMATE: cross-polarized against co-polarized
     loss_db=4.0,                # GUESS: window, pattern taper along the aperture, cables
     oversample=1.25,            # complex sample rate over the highest beat frequency
     bytes_per_sample=2,
@@ -52,8 +55,13 @@ def main():
     pri = p["t_sweep"] + p["t_gap"]
     rate = 1.0 / pri
     prf_pol = rate / p["n_tx_pol"]
-    prf_need = 4.0 * p["v"] / lam          # one sample per quarter wavelength of travel
-    v_max = prf_pol * lam / 4.0
+    prf_all = 4.0 * p["v"] / lam           # one sample per quarter wavelength of travel: no direction at all aliases (Forsten's rule)
+    # What an image to one side needs is less. Echoes span +-2v/lambda in Doppler, dead ahead to dead astern. The image is made from a
+    # band v/d_az wide about the look direction; it is clean if no real direction lands in that band shifted by the sweep rate.
+    squint, d_az = math.radians(10.0), 0.3
+    need = lambda v: 2.0 * v / lam * (1.0 + math.sin(squint)) + v / d_az     # noqa: E731
+    prf_need = need(p["v"])
+    v_max = prf_pol / need(1.0)
 
     def beat(r):
         return 2.0 * bw * r / (C * p["t_sweep"])
@@ -68,11 +76,12 @@ def main():
     print(f"| sweep | {p['f_lo']/1e6:.0f} to {p['f_hi']/1e6:.0f} MHz, {bw/1e6:.0f} MHz | amateur band less 5 MHz guards |")
     print(f"| wavelength at centre | {lam*1e3:.1f} mm | c / {fc/1e6:.1f} MHz |")
     print(f"| slant-range resolution | {d_r:.2f} m | c / 2B, before windowing |")
-    print(f"| sweep, gap | {p['t_sweep']*1e6:.0f} us, {p['t_gap']*1e6:.0f} us | choice; the gap is a guess |")
+    print(f"| sweep, gap | {p['t_sweep']*1e6:.0f} us, {p['t_gap']*1e6:.0f} us | choice; the gap holds the retrace (30 us), the settling and the switching |")
     print(f"| sweep rate | {rate:.0f} per second | 1 / (sweep + gap) |")
     print(f"| rate per transmit polarization | {prf_pol:.0f} Hz | {p['n_tx_pol']} polarizations alternate |")
-    print(f"| rate needed at {p['v']:.0f} m/s | {prf_need:.0f} Hz | 4 v / wavelength |")
-    print(f"| fastest speed at this rate | {v_max:.1f} m/s | rate x wavelength / 4 |")
+    print(f"| rate needed at {p['v']:.0f} m/s | {prf_need:.0f} Hz | 2 v / wavelength, a tenth more for 10 degrees of squint, and v / 0.3 m for the image's own band |")
+    print(f"| rate at which no direction at all aliases | {prf_all:.0f} Hz | 4 v / wavelength: the rule first taken, stricter than an image needs |")
+    print(f"| fastest speed at this rate | {v_max:.1f} m/s | the same, turned round |")
     print(f"| beat frequency at {p['r_max']:.0f} m | {beat(p['r_max'])/1e6:.2f} MHz | 2 B R / (c T) |")
     print(f"| complex sample rate per receiver | {fs/1e6:.2f} MS/s | {p['oversample']} x the beat frequency |")
     print(f"| samples per sweep per receiver | {n_per_sweep:.0f} I/Q pairs | rate x sweep |")
@@ -81,37 +90,37 @@ def main():
 
     # noise-equivalent sigma-zero, stripmap, whole aperture integrated:
     #   NESZ = 2 (4 pi)^3 R^3 v k T F L / (Pavg G^2 lambda^3 d_ground)
-    g = undb(p["g_dbi"])
-    f = undb(p["nf_db"])
     loss = undb(p["loss_db"])
     print("\n### Sensitivity (noise-equivalent sigma-zero)\n")
     print("Stripmap, whole synthetic aperture integrated, one transmit polarization:")
-    print("NESZ = 2 (4 pi)^3 R^3 v k T F L / (Pavg G^2 lambda^3 d_ground).\n")
+    print("NESZ = 2 (4 pi)^3 R^3 v k T F L / (Pavg G^2 lambda^3 d_ground). The noise figure F rises with power, because the leakage does.\n")
     head = "| slant range | grazing angle | ground resolution | beat frequency |"
     sep = "|---|---|---|---|"
-    for pt in p["p_tx_dbm"]:
-        head += f" NESZ at {pt:.0f} dBm |"
+    for pt, gd, nf in p["cases"]:
+        head += f" {pt:.0f} dBm, {gd:.0f} dBi (F {nf:.1f} dB) |"
         sep += "---|"
-    print(head)
-    print(sep)
+    print(head + " ground, co- and cross-polarized (estimate) |")
+    print(sep + "---|")
     for r in RANGES:
         if r <= p["h"]:
             continue
         graz = math.asin(p["h"] / r)
         d_g = d_r / math.cos(graz)
         row = f"| {r:.0f} m | {math.degrees(graz):.1f} deg | {d_g:.2f} m | {beat(r)/1e6:.2f} MHz |"
-        for pt in p["p_tx_dbm"]:
+        for pt, gd, nf in p["cases"]:
             pavg = undb(pt) * 1e-3 * (p["t_sweep"] / pri) / p["n_tx_pol"]
-            nesz = (2.0 * (4 * math.pi) ** 3 * r ** 3 * p["v"] * K * T0 * f * loss
-                    / (pavg * g * g * lam ** 3 * d_g))
+            nesz = (2.0 * (4 * math.pi) ** 3 * r ** 3 * p["v"] * K * T0 * undb(nf) * loss
+                    / (pavg * undb(gd) ** 2 * lam ** 3 * d_g))
             row += f" {db(nesz):.0f} dB |"
-        print(row)
+        s0 = p["gamma_db"] + db(math.sin(graz))
+        print(row + f" {s0:.0f} and {s0 + p['cross_db']:.0f} dB |")
 
     print("\n### Leakage into the first LNA\n")
-    print("| antenna isolation |" + "".join(f" at {pt:.0f} dBm out |" for pt in p["p_tx_dbm"]))
-    print("|---|" + "---|" * len(p["p_tx_dbm"]))
+    powers = sorted({c[0] for c in p["cases"]})
+    print("| antenna isolation |" + "".join(f" at {pt:.0f} dBm out |" for pt in powers))
+    print("|---|" + "---|" * len(powers))
     for iso in (40, 50, 60, 70):
-        print(f"| {iso} dB |" + "".join(f" {pt - iso:.0f} dBm |" for pt in p["p_tx_dbm"]))
+        print(f"| {iso} dB |" + "".join(f" {pt - iso:.0f} dBm |" for pt in powers))
 
     print("\n### Trihedral corner reflectors (calibration targets)\n")
     print("| inner edge | peak RCS | from |")

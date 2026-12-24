@@ -412,7 +412,7 @@ def labels(S, fps, B):
         n = 0.8 * 0.95 * len(name) / 2
         S.label_any(name, [(x + e, y - 0.85 - n - d, 90) for d in (0, 0.2, 0.5, 1.0) for e in (0, 0.2, -0.2)], h=0.8, w=0.75)
     # who and what
-    for text, x, y, h, st in ((BI.TITLE, 8.0, 45.2, 1.35, 0.25), ("Jason Gallicchio", 8.0, 47.2, 0.9, 0.15), (BI.DATE, 8.0, 48.8, 0.9, 0.15)):
+    for text, x, y, h, st in ((BI.TITLE, 8.0, 45.9, 1.35, 0.25), ("Jason Gallicchio", 8.0, 47.9, 0.9, 0.15), (BI.DATE, 8.0, 49.5, 0.9, 0.15)):
         S.label_any(text, [(x + e, y + d) for d in (0, 0.3, -0.3, 0.6) for e in (0, 0.3, -0.3)], h=h, stroke=st)
     S.label_any("RECEIVERS", [(96.4 + e, 38.6 + d) for d in (0, 0.4, -0.4) for e in (0, 0.2, -0.2)], h=0.8, w=0.7)
     for ref, name in (("SH1", "TRANSMITTER"), ("SH2", "SYNTHESIZER")):

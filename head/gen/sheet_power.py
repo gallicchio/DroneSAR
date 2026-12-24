@@ -29,6 +29,12 @@ def big(ref, rail, x, y, says):
     tag(q[0] + 0.5 * G, q[1], "NR_" + n, size=0.8, up=False)
     W(q, (q[0] + 4 * G, q[1]))
     down("C%s04" % n, q[0] + 4 * G, q[1])
+    if "R%s01" % n in sch.M.parts:                      # the two resistors that choose the voltage, drawn beside the chip under their nets' names
+        for k, (net, r) in enumerate((("SET32_" + n, "R%s01" % n), ("SET16_" + n, "R%s02" % n))):
+            xx, yy = x - (14 - 5 * k) * G, y + 11 * G
+            W((xx - 3 * G, yy), (xx, yy))
+            tag(xx - 3 * G, yy, net, size=0.8)
+            down(r, xx, yy)
     finish(u, stub=G)
     about(u, says, cols=46, dx=-6 * G)
 
@@ -65,8 +71,9 @@ def draw(c):
             last = p
     note(38.1, 86.0, "V6 is 5.7 to 6.5 V, up to 2 A; V12 is 10.5 to 13 V, a few mA; both from the digitizer or a bench supply. The suppressors also catch a reversed supply: they "
          "conduct, and the supply's current limit does the rest.", cols=62)
-    big("U41", "5V_PA", 68.58, 129.54, "TPS7A4700, 5 V for the power amplifier alone, whose current steps by 0.8 A when it is keyed. The pins 3P2V and 0P4V, grounded, add 3.2 and 0.4 V "
-                                       "to 1.4 V.")
+    big("U41", "5V_PA", 68.58, 129.54, "TPS7A4700, 5 V for the power amplifier alone, whose current steps when it is keyed. Each pin that is grounded adds its name to 1.4 V: 0P4V always, "
+                                       "3P2V through R4101, so 5.0 V. Move that resistor to R4102 and it is 3.4 V: the amplifier idles at 0.35 A whatever it sends, and a "
+                                       "lower supply is the cheap way to halve its heat. Its maker allows 3.15 to 5.5 V; try it on the bench (BRINGUP.md, step 8b).")
     big("U42", "5V_RX", 205.74, 129.54, "TPS7A4700, 5 V for everything else: 0.8 A. 4 uV of noise.")
     # 9 V
     x, y = 330.2, 63.5

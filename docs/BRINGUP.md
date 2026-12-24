@@ -12,7 +12,7 @@ sheets. **Nothing here is measured yet**: write what you find beside them.
 |---|---|
 | switch the amplifier on with a transmit jack open | it has no isolator. A 50 ohm load on both transmit jacks, always |
 | join a transmit jack to a receive jack without 40 dB between them | the receive jack takes -10 dBm at most: 19.6 dB of gain stand before a mixer that takes 15. The transmitter gives up to 28 |
-| run the amplifier for more than a minute without a fan | in still air its junction passes the maker's 170 C (201 C computed at 200 mW with 40 C air) |
+| run the board for more than a few minutes without a fan, amplifier on or off | with the amplifier on, its junction passes the maker's 170 C in still air (200 C computed at 250 mW with 40 C air); with it off the board still makes 5 W and settles near 83 C, 128 C in the low-noise amplifiers |
 
 The spectrum analyzer wants its own 30 dB attenuator, good for 1 W, on the transmit side.
 
@@ -38,7 +38,7 @@ The spectrum analyzer wants its own 30 dB attenuator, good for 1 W, on the trans
 | TP6 3V3 PLL, TP8 3V3 D | 3.3 | |
 | TP7 3V VCO | 3.0 | |
 
-About 0.85 A from V6 with the amplifier off (its typical values added up). Much more: something is in backwards or shorted. Much less: a receiver chip is not soldered under its middle.
+About 0.8 A from V6 with the amplifier off (its typical values added up). Much more: something is in backwards or shorted. Much less: a receiver chip is not soldered under its middle.
 The 5 V regulator for the receivers carries 0.82 of its 1 A: **feel it, then measure its drop and its temperature** with the fan off and on.
 
 **2. The I2C parts.** The identity chip, the thermometer (0x48) and the monitor converter (0x49) answer. The converter's readings of V6 and 9 V, each a third of the truth, agree with a voltmeter. This proves the header, the pull-ups and your bit shifting.
@@ -55,7 +55,9 @@ Then read register 0: 0x18. Then 5787.5 MHz: LOCK high, one line at the SYN jack
 |---|---|---|
 | 100 kHz | -105 | -103 |
 | 1 MHz | -117 | -115 |
-| 3 MHz | -129 | -128 |
+| 3 MHz | -125 | -125 |
+
+At 3 MHz the fractional divider's own noise (-128 dBc/Hz, third order) is the largest part: it was left out of the first version of this table.
 
 Worse by the same amount everywhere inside 300 kHz: the clock. A hump near 300 kHz: the loop's phase margin. Then 5655 and 5920 MHz, and both ends again with a hair drier on the
 oscillator: the monitor converter shows a third of the tuning voltage, which must stay between 2.2 and 5.6 V. It is
@@ -71,13 +73,15 @@ start frequency is one of the quiet ones. Stronger than -30 dBc: halve the loop'
 
 **6. The receivers, transmitter off.** The oscillator stands still at 5787.5 MHz; the X310 gives a line 1 MHz above it, -60 dBm at a receive jack through a 20 dB attenuator at the jack.
 
-- 1 MHz on I and Q, 90 degrees apart. **Which one leads tells the sign**: write it into HEAD_INTERFACE.md. The gain from jack to header is 53 dB.
+- 1 MHz on I and Q, 90 degrees apart. **Which one leads tells the sign**: write it into HEAD_INTERFACE.md. The gain from jack to header is 54.8 dB (the pair; a bench jack has one leg, 6 dB less).
 - **A 50 ohm analyzer on an echo jack reads 12 to 13 dB less than that**: 6 because the jack is one leg of two, 6.6 because its 50 ohm load a leg made for a high impedance. A
   high-impedance probe reads 6 dB less.
 - Move the X310 to 1 MHz below: the other one leads. How well one side is suppressed is the I/Q balance; expect 30 dB before any correction, more after it.
 - **Look for a line at 600 to 900 MHz on every echo jack.** There should be none. If there is, the baseband amplifiers oscillate; a larger capacitor in place of the 10 pF across
   each one's inputs is the first cure (`sim/if_stability.py`).
-- Load on the jack: noise of 324 nV/rtHz at the header around 1 MHz. That is the 2.9 dB noise figure.
+- Load on the jack: noise of **495 nV/rtHz across a pair at the header** around 1 MHz, 248 on a bench jack. That is the 2.9 dB noise figure. (The first version said 324: it counted one
+  sideband, and each of I and Q carries both. A healthy board would have read as 6.6 dB.)
+- **Signal into receive jack 1, read receiver 2**: both live in one can. 40 dB down or better.
 - Covers on: do it again. Anything that changes is worth a note.
 
 **7. The transmitter.** Loads on both jacks, fan on, V6's limit to 2 A. TX_SEL 00 (the dummy load), attenuator 31.75 dB, PA_EN high: the current steps up. PA_EN low, TX_SEL 01, PA_EN
@@ -91,11 +95,17 @@ high: about -4 dBm at H through the 30 dB attenuator. Then down in steps:
 
 - The second and third harmonics, 11.6 and 17.4 GHz, are above the spectrum analyzer. The 8720ES (to 20 GHz) shows what the low-pass filter takes off there; the harmonics themselves need an
   analyzer that reaches them, borrowed, before anything radiates.
-- Write down the current at each step: the simulation assumes 0.8 A.
+- Write down the current at each step. The data sheet's efficiency curve gives 0.35 A awake with nothing sent (0.25 to 0.45), 0.50 A at 100 mW at the jack, 0.66 A at 250 mW and about
+  0.88 A at 600 mW. A part that idles near 0.45 A will run 30 C hotter than the model's typical one: note it on the board.
 - V lies some 32 dB under H while H transmits, 27 at least: that is the switch's own figure at 6 GHz, and the limit of how pure a polarization this head can send. The thermometer inside the can tells the fan's story; watch it for ten minutes.
 
 **8. Can the transmitter be heard in the receivers?** Loads on all four jacks, 24 dBm, the sweep running. Whatever is above the noise of step 6 leaks inside the head. The covers and the walls
 between them are estimated at 38 dB; the first number for that is this one.
+
+**8b. The amplifier on 3.4 V.** Only after steps 7 and 8 have their numbers at 5 V. Power off; move the link from R4101 to R4102 (beside U41: grounding the 1.6 V pin in place of the 3.2 V
+pin), and change R1201 from 27 ohm to 0 (the amplifier's data sheet has 0 to 27 ohm there by supply). TP3 must read 3.4 V. Then repeat step 7: the current asleep, awake, and at each
+attenuator setting; the power at the jack; the second harmonic. What is hoped for, none of it in the data sheet: 250 mW still to be had, about 0.4 A where 5 V took 0.66, and the
+thermometer some 10 C lower. If so it flies on 3.4 V.
 
 **9. A cable as the only target.** H, 50 dB of attenuators, the long coax, receive jack 1.
 
@@ -118,6 +128,8 @@ correct it there until it predicts what is seen.
 
 **10. The calibration path.** TX_SEL 00, attenuator 31.75 dB, CAL_CHOP at 500 kHz: a line 500 kHz from the leakage in both receivers. It is worth nothing as a number, everything as a habit: the same
 number tomorrow means the same radar.
+Then the same with PA_EN low: a line that stays is the chopper's own edge leaking, not the path. And the chop frequency is a variable (0.1 to 3 MHz): a square wave's odd harmonics
+give three points of the baseband response at once.
 
 ## What the first board has to answer
 
