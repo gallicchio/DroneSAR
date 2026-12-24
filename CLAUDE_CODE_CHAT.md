@@ -984,7 +984,7 @@ the data sheets in `datasheets/`; the two reviewers' reports and the walk in `de
 
 (A second message a moment later: "Continue as Opus".)
 
-## Response 10 2026-12-24 14:21 - 14:57 Claude Opus 5.6
+## Response 10 2026-12-24 14:21 - 14:55 Claude Opus 5.6
 
 The digitizer, DroneSAR-D, now has a complete circuit that passes its checks: 431 parts, $149 of them a board at today's JLCPCB prices. It has no
 drawn schematic, layout or FPGA design yet. Everything is computed or from data sheets, nothing is measured, and nothing was ordered or pushed.
