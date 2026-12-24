@@ -194,3 +194,124 @@ Sources:
 - [47 CFR Part 5 (eCFR)](https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-5)
 - [Svedin and others, FOI's drone SAR](https://doi.org/10.1017/S1759078721000416)
 - The full lists are in `docs/reference/REGULATORY.md` and `docs/reference/PRIOR_ART.md`.
+
+## Prompt 3 (2026-12-23, 22:19)
+
+> There are some newer projects that need more ADC channels, like [a private project], which you can look into. This one might not become public by itself, but lessons from it are fine to use. A smaller drone would be a typical 7-inch or even 5-inch FPV drone, if this would fit and fly. I also have a 650 class drone if necessary. I wasn't sure what you meant by "one system or a kit for a class" Where would you break up the "one board"? The more it's broken up, the more likely things are to cause problems on the drone, and the more expensive the connectors become, etc. But I'm not opposed to reasonable modularity if it makes sense. I have several ZED-F9P modules for RTK base and rover. I have an MSI laptop with an NVIDIA GPU and a Jetson Orin. I'd fly it near campus or in public parks. The college might support a Part 5 for a class, but at this stage, I'll use my own Expert Class License. Yes, set the PA with those options. I'll think about asking ARRL later. Those name suggestions are fine.
+
+(The prompt gave the path of a private board where "[a private project]" stands. The path
+is left out because this repository is to be public.)
+
+## Response 3 2026-12-23 22:19 - 22:27 Claude Fable 5.2
+
+**I would make exactly one cut, between the analog half and the digital half, and stack the
+two boards into one brick with no cable between them.** Your answers are in the plan, and
+one of them turned up a conflict: the radar's band is the FPV video band.
+
+### Where the cut is, and why only there
+
+What crosses it, all on one board-to-board connector:
+
+| signal | kind |
+|---|---|
+| I and Q of two receivers | four differential pairs, DC to about 5 MHz |
+| reference clock | one differential pair, tens of MHz |
+| SPI, I2C, trigger, PA enable, H/V, calibration select | about 14 slow logic lines |
+| one supply for the head, and ground | |
+| nothing at microwave frequency | no coax and no RF connector between the boards |
+
+- **In the air it is one unit**: two boards of one outline on four standoffs, the way your
+  Cube sits on its carrier.
+- **What the cut buys**:
+  1. The RF head is proven on the ECP5-2ADC-2DAC you already have, so the first range
+     profile needs one new board, not two.
+  2. A second try at the RF, which rev A is likely to need, is a second head only. As one
+     board, every try carries the FPGA, the converters and the GNSS module with it.
+  3. The FPGA, Ethernet and switching converters sit on another board from a receiver whose
+     IF is 50 kHz to 4 MHz.
+  4. Another band is another head.
+- **What it costs**: one connector pair, four standoffs, about 10 g and 8 to 10 mm of
+  height (estimates), and a connector that must survive vibration.
+- **What I would not split off**: the amplifier, the GNSS or the power. Each half stays
+  whole.
+- **Separate because they must be**: the antennas (four coax leads of about 10 cm), the
+  GNSS antenna, and the recorder on an Ethernet lead.
+
+**One board instead is a real option.** The private board you pointed to shows your
+generator can route RF, converters and an ECP5 on one 198 by 119 mm board; its draft order
+is about $1,960 for five with two assembled. That is also the price of every RF retry on a
+single board, against an estimated $600 to $800 for the head alone. So: two boards for
+rev A, and a merged board as rev B if the mass is wanted.
+
+"One system or kits for a class" meant only how many copies to build: one flying radar and
+a spare, or a set for student teams. I have assumed one and a spare.
+
+### What I took from the board you pointed to
+
+- **Four ADC channels can be one quad converter with serial LVDS outputs**: six pairs
+  against about 50 lines for two parallel-output parts. That board joins LVDS converters to
+  an ECP5 with the FPGA's own termination and gearboxes, and firmware that trains each lane
+  at start. It is designed and checked, not built, so I left the choice for when the
+  digitizer is designed.
+- **It was generated from ECP5-2ADC-2DAC's generator as a base.** The digitizer will be
+  made the same way.
+- **Its notes say the microSD socket on ECP5-2ADC-2DAC has never answered a card.** Our
+  digitizer has none; samples leave by Ethernet.
+- **Privacy**: its name and its project are on ai-pcb-design's deny list. The repository
+  calls it "a private RF-and-FPGA board", and in the log I replaced the path in your prompt
+  with "[a private project]". Say if you want it as typed.
+
+### Airframes
+
+Mass is estimated from memory, to be replaced by weighed parts.
+
+| item | estimate |
+|---|---|
+| Two boards, standoffs, cover | 100 g |
+| Two dual-polarized antennas and four coax leads | 85 g |
+| GNSS antenna | 30 g |
+| Raspberry Pi 5 with NVMe, Ethernet lead | 100 g |
+| 5 V converter, wiring, mount | 40 g |
+| **Pod** | **about 350 g** |
+
+- **Tarot X6 or the 650**: plenty of margin. First flights here.
+- **7-inch**: these carry 300 to 500 g, so it fits, with flight time to be measured. I made
+  it the small target.
+- **5-inch**: 350 g is too much. It would take the merged board with the recorder on it and
+  lighter antennas, about 200 g, as a later revision.
+- **The radar's band is the FPV video band.** Analog and digital FPV video and Wi-Fi
+  channels 149 to 165 lie inside 5650 to 5925 MHz. A video transmitter on the same airframe
+  would swamp the receivers, and the sweep would cross its channel 900 times a second. So
+  on a radar flight: no 5.8 GHz video, the recorder's Wi-Fi on 2.4 GHz or off, and the
+  autopilot flies the line. This is from the band plans as I remember them.
+
+### Also recorded
+
+- **ZED-F9P**: one on the digitizer as rover, one as your own base, raw data at both for PPK.
+- **Computers**: the laptop for torchbp. The recorder is any computer with gigabit
+  Ethernet, so the Jetson Orin can take the Pi's place on the larger airframes when you
+  want an image in the field.
+- **Sites**: near campus means Wi-Fi nearby, one more reason to start at low power.
+- **Licence**: your own at this stage; Part 5 through the College if a class comes of it.
+  The Part 97 point stays open in section 9, yours to settle before the first radiated test.
+- **PA**: 100 to 250 mW first, with the 1 W part's place on the board as an option.
+- **Names**: DroneSAR-C, -D, -X, -A.
+
+### Still open
+
+None blocks the design.
+
+1. Are the ZED-F9Ps bare modules to solder, or finished units to plug in? If units, is the
+   time pulse brought out?
+2. What video and control link would the 7-inch use on a radar flight?
+3. What can measure at 6 GHz on your bench?
+
+### Files
+
+- `PLAN.md`: sections 2 (decisions), 3 (the cut), 6 (interface), 7 (ADC options), 8
+  (airframes and mass), 13 (risks) and 14 (open questions).
+- `AGENTS.md` and `docs/reference/REGULATORY.md` follow. Committed locally.
+- `~/pcbs/ai-pcb-design`: three more lessons (each cut between boards with its reason;
+  what else transmits on the airframe; a private name in a public log), with the earlier
+  one on transmitter rules, committed locally as `efa61cd`. Another session's `INBOX.md`
+  changes there are untouched. Nothing is pushed anywhere.

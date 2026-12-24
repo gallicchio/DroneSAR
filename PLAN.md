@@ -4,8 +4,8 @@ A synthetic aperture radar that a small drone can carry, designed in the open as
 system: a C-band FMCW radar in two boards and a recorder, flown first on a Tarot X6 and
 small enough for something lighter.
 
-**Status, 2026-12-23: planning. Nothing is designed, no data sheet has been read, no price
-or stock has been checked.** Every part number below is a candidate. The numbers are
+**Status, 2026-12-23: planning, with Jason's answers to two rounds of questions folded in.
+Nothing is designed, no data sheet has been read, no price or stock has been checked.** Every part number below is a candidate. The numbers are
 arithmetic from `sim/system_budget.py`, not measurements.
 
 Where it comes from: Henrik Forstén's drone SAR (<https://hforsten.com/>), whose posts and
@@ -33,16 +33,21 @@ Budget: a few thousand US dollars for a first working system (section 12).
 
 | decision | chosen | by | why |
 |---|---|---|---|
-| Authorization | Amateur radio (Part 97); Jason holds a licence. One point to confirm before radiating (section 9) | Jason, 2026-12-23 | No unlicensed rule gives useful bandwidth and range |
+| Authorization | Amateur radio (Part 97), on Jason's own licence at this stage; a Part 5 licence through the College if a class comes of it. One point is still open (section 9); Jason will consider asking ARRL later | Jason, 2026-12-23 | No unlicensed rule gives useful bandwidth and range |
 | Band | **5650 to 5925 MHz** (the 5 cm amateur band) first; a 10.0 to 10.5 GHz head possible later | Jason, 2026-12-23 | Cheap Wi-Fi parts, FR4 is adequate, and it reuses the 5 to 6 GHz lessons of CostasLink and BenchRF |
-| Partition | An **RF head** and a band-independent **digitizer**, joined by a defined interface | Jason, 2026-12-23 | A new band is a new head, not a new radar; two small boards instead of one large one |
+| Partition | **One cut, at the IF**: an RF head and a band-independent digitizer, stacked rigidly on one board-to-board connector with no cables between them. Nothing else is split off. A merged single board is the later option for a 5-inch airframe | Jason accepted the split, 2026-12-23, and then asked where and why: section 3 | The RF is where rev A is most likely to need a second try, and the head can be proven on a board Jason already has |
 | Digital back end | **ECP5 + gigabit Ethernet** on the digitizer, a **Raspberry Pi** as recorder | Jason, 2026-12-23 | Open toolchain; blocks already proven on ECP5-2ADC-2DAC; Linux, Wi-Fi and Python where students can reach them |
 | Channels | **1 transmitter switched H/V, 2 receivers, each I/Q** | Jason, 2026-12-23 | Quad-pol with no receive switch; single-pass interferometry; 3 dB better noise than a real mixer; complex samples to teach with |
 | Waveform | FMCW, deramp on receive, sweep from a fractional-N PLL | Fable, from Forstén | The IF is a few MHz, so the ADCs and the storage are easy |
 | First back end for the bench | The existing ECP5-2ADC-2DAC rev A | Jason, 2026-12-23 | The head is then the only new board at first. It has two ADC channels: one receiver's I and Q at a time |
+| Transmit power | **100 to 250 mW at first**, with the 1 W amplifier's place on the board as an option | Jason, 2026-12-23 | A tenth of a watt reaches a kilometre by the budget (section 4); less leakage, heat and interference |
+| Airframes | The Tarot X6 or Jason's 650-class first. **A 7-inch quadcopter is the small target**: the pod is held to about 350 g. A 5-inch needs a merged, lighter revision | Jason named the airframes, 2026-12-23; the masses are estimates (section 8) | |
+| Navigation hardware | Jason's ZED-F9P modules: one on the digitizer as rover, one as his own base, raw data logged at both for PPK | Jason, 2026-12-23 | |
+| Processing | Jason's laptop with an NVIDIA GPU for torchbp; his Jetson Orin for the field, or as recorder on the larger airframes | Jason, 2026-12-23 | |
+| Flying sites | Near campus and in public parks | Jason, 2026-12-23 | Wi-Fi is close by: one more reason for low power and for the receive filters |
 
-Names proposed (one letter each, as the tiles are named): **DroneSAR-C** the C-band head,
-**DroneSAR-D** the digitizer, **DroneSAR-X** a later X-band head, **DroneSAR-A** antennas.
+Names (accepted by Jason, 2026-12-23): **DroneSAR-C** the C-band head, **DroneSAR-D** the
+digitizer, **DroneSAR-X** a later X-band head, **DroneSAR-A** antennas.
 
 ## 3. The system
 
@@ -56,13 +61,13 @@ Names proposed (one letter each, as the tiles are named): **DroneSAR-C** the C-b
   |   -> PA -> coupler -> H/V switch          |<-------|                                  |
   |        \-> LO split -> 2 x I/Q demodulator| trig,  | ECP5: sweep timer, capture,      |
   | RX jack -> filter -> LNA -> LNA -> demod  | SPI    |   decimate, time-tag, UDP        |
-  | 4 x IF: high-pass, gain, low-pass         |<-------| 2 x dual ADC   gigabit PHY       |
+  | 4 x IF: high-pass, gain, low-pass         |<-------| 4 ADC channels gigabit PHY       |
   | ID EEPROM, thermometer, power detector    | 4 x IF | GNSS (PPS, raw data)   IMU       |
   |                                           |------->| input 12-26 V, rails for the head|
   +-------------------------------------------+        +-------+----------------+---------+
                                                                | Ethernet       | UART, listen only
-                                                        Raspberry Pi 5      autopilot
-                                                        NVMe, Wi-Fi         (Cube Orange)
+                                                        recorder            autopilot
+                                                        (Pi 5, Jetson)      (Cube Orange)
 ```
 
 - **The head** holds everything that depends on the band. It takes a reference clock, a
@@ -76,6 +81,50 @@ Names proposed (one letter each, as the tiles are named): **DroneSAR-C** the C-b
 - **The payload is self-contained**: its own GNSS receiver, antenna and IMU, one power lead
   to the battery, and a listen-only serial line from the autopilot. Nothing the aircraft
   needs to fly passes through it. The same pod works on a cart, a car roof or a rail.
+
+### Where it is cut, and why only there
+
+Jason, 2026-12-23: "The more it's broken up, the more likely things are to cause problems
+on the drone, and the more expensive the connectors become, etc. But I'm not opposed to
+reasonable modularity if it makes sense." So: **one cut, placed where it is cheapest.**
+
+What crosses it, all on one board-to-board connector:
+
+| signal | kind |
+|---|---|
+| I and Q of two receivers | four differential pairs, DC to about 5 MHz |
+| reference clock | one differential pair, tens of MHz |
+| SPI, I2C, sweep trigger, PA enable, H/V, calibration select, lock | about 14 slow logic lines |
+| one supply for the head, and ground | |
+| **nothing at microwave frequency** | no coax, no RF connector between the boards |
+
+- **In the air it is one brick**: two boards of one outline on four standoffs, as a flight
+  controller sits on its carrier. No cable joins them.
+- **What the cut buys.**
+  1. The head is proven on the bench with the ECP5-2ADC-2DAC that already works, before a
+     digitizer exists: the first range profile needs one new board, not two.
+  2. A second try at the RF, which rev A is likely to need (loop filter, amplifier
+     stability, gain plan, isolation), is a second head only. As one board, every try
+     carries the FPGA, the converters and the GNSS module with it: a private board of
+     Jason's with comparable content on one 198 by 119 mm board has a draft order of about
+     $1,960 for five with two assembled (December 2026), against the 600 to 800 estimated
+     for the head alone.
+  3. The FPGA, the Ethernet PHY and the switching converters are on another board, behind
+     ground planes, from a receiver whose IF band is 50 kHz to 4 MHz.
+  4. Another band is another head.
+- **What it costs**: one connector pair and four standoffs (a few dollars and about 10 g,
+  estimated), 8 to 10 mm of height, and a connector that has to survive vibration, which
+  the standoffs beside it are for.
+- **What is not cut.** The synthesizer, the amplifier, the receivers and the IF stay on one
+  board. The converters, the FPGA, the GNSS module, the IMU and the power stay on the
+  other. No separate amplifier, GNSS or power board.
+- **What is separate because it has to be**: the antennas, which face sideways from the
+  airframe (four coax leads of about 10 cm), the GNSS antenna, and the recorder, a bought
+  computer on an Ethernet lead.
+- **One board instead** is a real option, and that same private board shows the generator
+  can route one. It is the lightest, and it is what a 5-inch airframe would need. It is
+  the wrong first board: it gives up points 1 and 2. Once both halves are measured, merging
+  two proven, script-generated designs is a rev B, if the mass is wanted.
 
 ## 4. The numbers
 
@@ -160,19 +209,23 @@ not an opinion):
 ## 6. The head interface
 
 To be written as `docs/HEAD_INTERFACE.md` before either board is drawn, because it is what
-lets a second head exist. First sketch:
+lets a second head exist. First sketch (the table in section 3 is what crosses):
 
-- **Reference clock** to the head on coax (MMCX), one frequency for PLL and ADCs.
+- **One board-to-board connector** carries everything: no coax between the boards. Its
+  family, height and pin count come from the parts survey, its orientation from a board a
+  fab has already built (a lesson of the FMC boards).
+- **Reference clock** to the head as a differential pair, one frequency for PLL and ADCs.
 - **Trigger and timing**: sweep trigger, PA enable, H/V select, calibration-loop select, on
   lines the FPGA times to a clock cycle.
 - **SPI** for the PLL, attenuator and detector; **I2C** for the ID EEPROM and thermometer.
-- **Four differential IF pairs**, DC to about 10 MHz, at the ADC's full scale.
+- **Four differential IF pairs**, DC to about 5 MHz, at the ADC's full scale.
 - **Power**: one filtered supply from the digitizer; the head makes its own quiet rails.
-- For the bench, the same signals on test jacks, so the head runs from the ECP5-2ADC-2DAC
-  rev A and a bench supply through a small adapter. (Rev A's Pmod sockets are mirrored.)
-
-Whether the two boards stack on a mezzanine connector or sit side by side with short cables
-is a mechanical question for the first design session, with the airframe in view.
+- **For the bench, the head stands alone**: each IF also on a single-ended 50 Ω monitor jack,
+  a jack for the reference, a header for SPI and the timing lines, and a supply input. The
+  ECP5-2ADC-2DAC rev A takes these as it is: its inputs are DC-coupled, ±1 V, 50 Ω or high
+  impedance, with gain 1, 10 or 100 (its README; measured there: about 10.5 effective bits,
+  and large signals distort above about 2 MHz, which the head's level plan must respect).
+  Its Pmod sockets are mirrored, so the header's cable is made for it.
 
 ## 7. DroneSAR-D, the digitizer
 
@@ -180,22 +233,40 @@ Second board; its design starts once the head's interface has been exercised on 
 
 - **ECP5** (LFE5U-25F in the 256-ball package, whose escape is proven on ECP5-2ADC-2DAC),
   with that board's configuration flash, FT2232H (with rev B's fixes) and gigabit PHY.
-- **Four ADC channels**: two dual converters of the family that board uses (AD9238, 12 bits;
-  its 14-bit sibling AD9248 if it is pin-compatible and in stock: to read).
+- **Four ADC channels.** Two candidates, to survey and read:
+  - two dual converters with parallel outputs, as on that board (AD9238, 12 bits; its
+    14-bit sibling if it is pin-compatible and in stock): proven on the bench, about 50
+    data lines;
+  - one quad converter with serial LVDS outputs: six pairs, and less board. A newer
+    private board of Jason's (December 2026; designed and checked, not built) joins two
+    fast LVDS converters to an ECP5 this way: a 2.5 V bank with the FPGA's own
+    termination, the pins' own gearboxes, firmware that trains each lane's delay at every
+    start, and balls chosen by a script for uncrossed lines. Its timing closes in
+    simulation; real pins wait for its bring-up.
+  Decide in stage 4, with stock and whatever that board's first article has shown.
+- **Generated, not drawn afresh**: that newer board was made from ECP5-2ADC-2DAC's
+  generator as a base, with its own blocks added. The digitizer is made the same way.
 - **One TCXO**, fanned out to the head's PLL, the ADCs and the FPGA. The ADCs are clocked
   from the fan-out, never through the FPGA's PLL.
-- **GNSS**: a ZED-F9P as on the DroneChirp boards (or whichever multi-band RTK module the
-  survey favours), raw data to the recorder for PPK, its time pulse to the FPGA.
+- **GNSS**: a ZED-F9P, of which Jason has several, as on the DroneChirp boards: raw data
+  to the recorder for PPK, its time pulse to the FPGA. (Whether his are bare modules to be
+  soldered or finished units to be plugged in decides footprint or connector: asked.)
 - **IMU** sampled by the FPGA on the same timebase.
 - **Power**: 12 to 26 V in with reverse, surge and fault protection; switching converters
   kept out of the 50 kHz to 4 MHz IF band or filtered hard, then linear regulators.
-- No DDR, no eMMC, no SD: samples leave by Ethernet as they are made.
+- No DDR, no eMMC, no SD: samples leave by Ethernet as they are made. (The microSD socket
+  of ECP5-2ADC-2DAC rev A has never answered a card, by the newer board's notes: one more
+  reason.)
 
 ## 8. Recorder, antennas, navigation
 
-- **Recorder.** A Raspberry Pi 5 or CM5 with NVMe (any Linux board with gigabit Ethernet
-  and 50 MB/s of storage will do), on its own 5 V converter. Software: capture, autopilot
-  log over MAVLink, start and stop from the mission, a range-compressed quick look, Wi-Fi.
+- **Recorder.** Any Linux computer with gigabit Ethernet and 50 MB/s of storage, on its own
+  5 V converter: a laptop on the bench and the cart, a Raspberry Pi 5 with NVMe on the small
+  airframe, Jason's Jetson Orin on the large ones when an image in the field is wanted (the
+  Swedish group formed theirs on a Jetson Nano in flight). Software: capture, autopilot log
+  over MAVLink, start and stop from the mission, a range-compressed quick look. A compute
+  module on the digitizer itself, with no Ethernet lead, is the lighter form to weigh when
+  the digitizer is designed.
 - **Antennas.** Two dual-polarized antennas give quad-pol (H and V transmitted in turn, both
   received at once); a third allows two receivers on a vertical baseline for single-pass
   interferometry. **Bought 5.8 GHz antennas first**, so the radar's bring-up does not wait
@@ -206,8 +277,40 @@ Second board; its design starts once the head's interface has been exercised on 
   attitude; every sweep and every IMU sample stamped by one counter that also latches the
   GNSS second. (The ZED-F9P's own time-mark input reports one edge per epoch, so it cannot
   stamp a kilohertz of sweeps: the count has to be in the FPGA. Published RTK tracks on
-  drones are good to several centimetres, a wavelength, so autofocus is part of the plan.) The GNSS antenna goes as nearly above the radar antennas as the frame allows.
+  drones are good to several centimetres, a wavelength, so autofocus is part of the plan.)
+  The GNSS antenna goes as nearly above the radar antennas as the frame allows.
 - **Calibration targets.** Trihedral corner reflectors: a 30 cm one is 12.6 m² (11 dBsm).
+
+### Airframes and mass
+
+**All masses here are estimates from memory, to be replaced by weighed parts.**
+
+| item | estimate |
+|---|---|
+| RF head: six layers, about 85 by 56 mm, shield cans, four SMA jacks | 40 g |
+| Digitizer: the same outline, GNSS module, Ethernet jack | 40 g |
+| Standoffs, connector, a thin cover | 20 g |
+| Two dual-polarized antennas on PCB | 60 g |
+| Four coax leads of 10 cm | 25 g |
+| GNSS antenna, multi-band helical | 30 g |
+| Recorder: Raspberry Pi 5, NVMe board and drive, Ethernet lead | 100 g |
+| 5 V converter, wiring, mount | 40 g |
+| **Pod** | **about 350 g** |
+
+- The 85 by 56 mm outline is the Raspberry Pi's, so that head, digitizer and recorder could
+  share one set of standoffs. A target to test in stage 1's mechanical concept, not a finding.
+- **Tarot X6 and the 650-class**: kilograms to spare. First flights here.
+- **7-inch**: such airframes carry 300 to 500 g; the pod fits, with flight time to be
+  measured. The small target.
+- **5-inch**: carries an action camera of about 150 g comfortably; 350 g is too much. It
+  would take the merged single board, the recorder on it, and lighter antennas: about
+  200 g, as a later revision.
+- **The radar's band is the FPV video band.** Analog and digital FPV video links, and
+  Wi-Fi channels 149 to 165, lie inside 5650 to 5925 MHz. A video transmitter on the same
+  airframe would sit in the receivers' passband at tens of centimetres, and the sweep
+  would cross its channel 900 times a second. On a radar flight: no 5.8 GHz video, the
+  recorder's Wi-Fi on 2.4 GHz or off, control and telemetry at 2.4 GHz or 900 MHz, and the
+  line flown by the autopilot (which a steady, straight track wants anyway).
 
 ## 9. Authorization to transmit
 
@@ -304,23 +407,24 @@ survey script's output.
 | A drone's vibration modulating the VCO | Loop bandwidth, mounting, and a bench shake test before flight |
 | A BGA board that will not route (DroneChirp-ECP5) | The digitizer is small and copies a proven escape and stack |
 | Rev A's back end has two ADC channels and mirrored Pmods | One receiver at a time through the adapter; it is a bench tool |
+| A 5.8 GHz video link or 5 GHz Wi-Fi on the same airframe | None on a radar flight (section 8); the receive band-pass does not help in band |
+| The board-to-board connector under vibration | Standoffs beside it; a shake test on the bench before flight; the merged board if it proves a weakness |
+| Wi-Fi users near campus hear the sweep | Low power, antenna pointed away, short runs; the 5650 to 5725 MHz part of the band is outside Wi-Fi's upper channels if a narrower sweep is ever needed there |
 
 ## 14. Open questions for Jason
 
-Not blocking the design; answers change details. From Response 1 in
-[CLAUDE_CODE_CHAT.md](CLAUDE_CODE_CHAT.md):
+Answered on 2026-12-23 (Prompt 3 in [CLAUDE_CODE_CHAT.md](CLAUDE_CODE_CHAT.md)): airframes,
+GNSS modules, GPU, sites, licence, power, names. They are in section 2. Still open, none
+blocking the design:
 
-1. **Airframe and mass.** What is the smaller drone, and what payload mass and size should
-   the pod be held to? (Assumed: 400 g and about 12 by 12 by 6 cm without antennas.)
-2. **How it will be used**: one system for demonstrations, or several kits for a class?
-   It sets how many boards to assemble and how much to spend on bring-up fixtures.
-3. **Instruments**: what can measure at 6 GHz on the bench (network analyser, spectrum
-   analyser, signal generator, power meter), and is there anything for phase noise?
-4. **RTK base**: a base station of your own, or a correction service at the site?
-5. **A GPU** for torchbp (NVIDIA): which machine?
-6. **Where it would fly**, and whether the College would support a Part 5 application.
-7. **The PA**: are you content to start at 100 to 250 mW, with the 1 W part's footprint as
-   an option, or do you want Forstén's full watt from the start?
+1. **The ZED-F9Ps**: bare modules to solder to the digitizer, or finished units (H-RTK and
+   the like) to plug in? If units, is the time pulse brought out?
+2. **Video and control on the small airframe**: what link would the 7-inch use? It cannot
+   be 5.8 GHz video on a radar flight.
+3. **Instruments at 6 GHz** on the bench: network analyser, spectrum analyser, signal
+   generator, power meter, anything for phase noise? (Assumed: as BenchRF assumes.)
+4. **How many**: one flying system and a spare (assumed), or more for a class later?
+5. **The Part 97 point** (section 9) before the first radiated test: Jason's to settle.
 
 ## 15. First tasks for the design session
 

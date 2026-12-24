@@ -6,7 +6,8 @@ DroneSAR is a synthetic aperture radar for a small drone, built to be taught fro
 outline and is a new, open design.
 
 **Planning is done; nothing is designed (2026-12-23).** No part is chosen, no data sheet has
-been read, no price or stock checked. Start with [`PLAN.md`](PLAN.md): what is decided, the
+been read, no price or stock checked. Jason has answered two rounds of questions; what he
+decided is in section 2 of the plan and what is still open in section 14. Start with [`PLAN.md`](PLAN.md): what is decided, the
 numbers, the stages, and section 15, the first tasks. The first session was planning by
 Claude Fable; the design sessions that follow are expected to be Claude Opus, with Jason
 going through each step himself.
@@ -54,9 +55,13 @@ everything in order with each step's check, as in `~/pcbs/BenchRF`.
   (`~/pcbs/DroneChirp-TXR/tools/jlc_api.py` and `find_part.py` are the tools to copy).
 - **Simulate before drawing**: the system (raw data into an image), the sweeping PLL, the
   level and noise cascade, and each RF structure in the real stack-up.
-- **Small boards.** Two boards joined by a written interface
-  (`docs/HEAD_INTERFACE.md`, to be written before either is drawn). DroneChirp-ECP5, one
-  large board, did not finish routing.
+- **One cut and no more.** Two boards, stacked on one board-to-board connector with no
+  cable between them, joined by a written interface (`docs/HEAD_INTERFACE.md`, to be
+  written before either is drawn). Jason's words: "The more it's broken up, the more likely
+  things are to cause problems on the drone". Section 3 of the plan has the reasons for the
+  one cut; do not add a board, a cable or a connector without one as good.
+- **Nothing else on the airframe transmits in 5650 to 5925 MHz during a radar flight**: no
+  5.8 GHz video, no 5 GHz Wi-Fi.
 - **Nothing the aircraft needs to fly passes through the payload.** One power lead and a
   listen-only serial line.
 - **Nothing radiates until section 9 of the plan is settled.** Bench work goes into cables,
@@ -78,6 +83,11 @@ everything in order with each step's check, as in `~/pcbs/BenchRF`.
   - `BenchRF`: 6 GHz switches, step attenuator, detector, the field-solved line and end
     launch, the build and check scripts' pattern, and the newest version of every tool.
   - `DroneChirp-TXR`: ZED-F9P with its time pulse into an FPGA; the JLCPCB survey tools.
+  - A newer private board of Jason's (December 2026) that joins LVDS converters to an ECP5
+    and is generated from ECP5-2ADC-2DAC's generator as a base. Its lessons may be used;
+    its name, its purpose and whose project it is may not be written in this repository or
+    in ai-pcb-design. Cite it as "a private RF-and-FPGA board, 2026-12". Ask Jason where it
+    is if your own notes do not say.
 - **`~/pcbs/ai-pcb-design` is public.** Its `MAINTAINING.md` has the privacy rules.
 
 ## Git
