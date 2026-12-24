@@ -561,3 +561,157 @@ Sources: [NTIA TR-20-544](https://its.ntia.gov/publications/download/TR-20-544.p
 ## Prompt 7 (2026-12-24, 07:07)
 
 > My decisions: amplifier as is unless another comes in stock right before I build. Mark this for possible rev B. Yes on flight. Yes on antennas. Start that design now. Start the X band design and antennas too. I don't fully understand "12 V from the battery". I want this to take an XT60 from a 4S to 6S  battery (split off from the drone battery). If you're asking if i also want to run it on 12 V (less thab 4S's lower limit), it would be convenient, but not necessary.
+
+## Response 7 2026-12-24 07:07 - 10:03 Claude Fable 5.2
+
+Your decisions are recorded, the head now takes the battery itself on what was its "12 V" pin and still passes every gate, and
+both new designs are begun. One antenna patch is solved: in the model its two polarization ports are 44 to 48 dB
+apart and its match is as wide as the band, but where that match falls is not settled, because my mesh moves it by 1 to 2 %.
+There is no panel yet. The X-band head has a plan with a part chosen for every block, and no schematic. Nothing
+is ordered, built or measured: every antenna and X-band number below is computed, or read from a data sheet.
+
+### "12 V from the battery"
+
+That was my wording for a question about one pin, and it was not clear. The head has two supply pins. V6 carries all the power:
+about 6 V at up to 2 A. The other was called "12 V" and feeds one small 9 V regulator, for the op-amp that tunes the oscillator. It
+draws about 5 mA. I had specified it as 10.5 to 13 V, which would have made the digitizer manufacture 12 V. From a 4S pack, which
+is itself at 12 to 13 V when low, that takes a step-up converter beside a receiver, for 5 mA.
+
+So the pin now takes the battery as it is: **10.5 to 26 V**, which is 4S to 6S with margin (6S full is 25.2 V). The digitizer will
+have the XT60, a fuse and one step-down converter to 6 V, and passes the filtered battery to that pin. A 12 V bench supply also
+works, because it is above 10.5 V; your "convenient, but not necessary" comes free.
+
+On the head it changed four parts: 100 ohm in series (R4003), a 26 V suppressor after it (D2), and two capacitors now rated 50 V.
+The resistor stands before the suppressor so that it, not the suppressor, takes a ringing lead. The board was rebuilt and passes all
+its checks, and the planted-fault test still finds 6 of 6.
+
+Doing this showed a fault in my own release check. Its table of rail voltages had "V9" where the net is "9V0", so the 9 V rail's
+capacitors had been tested against 5.25 V, and a 10 uF 16 V part passed that should not have. The table is corrected and the part is
+now 25 V.
+
+### Your decisions, recorded
+
+- **Amplifier.** The QPA9501 stays for rev A. `docs/PARTS.md` has what a saturating amplifier for a rev B must do and four
+  candidates, whose data sheets I have not read. `head/mfg/make_release.py` now prints their stock at JLCPCB each time it runs:
+  today none is in stock.
+- **Flights.** Open land first, and a listen-only flight before imaging near houses (PLAN.md, section 2).
+- **Power.** One XT60 from a 4S to 6S pack, split from the flight battery: now a requirement of the digitizer (PLAN.md, section 15).
+
+### The C-band antenna: begun
+
+`docs/ANTENNA.md` has what the radar asks of it: 14 dB of return loss over 5650 to 5925 MHz, 30 dB between the two polarizations'
+ports, cross-polarization 25 dB down, and 56 dB between the transmit panel and the receive panel at 24 dBm.
+
+**How many patches** (`sim/antenna_plan.py`; textbook models, gain on a low-loss feed board):
+
+| patches | size | beam | gain | yaw it tolerates |
+|---|---|---|---|---|
+| 2 x 2 | 70 x 74 mm | 37 x 36 degrees | 13.5 dBi | 16 degrees |
+| 3 x 2 | 105 x 74 mm | 25 x 36 degrees | 15.0 dBi | 10 degrees |
+| 4 x 2 | 140 x 74 mm | 19 x 36 degrees | 16.0 dBi | 7 degrees |
+
+I took **2 x 2 as the panel, and 4 x 2 as two of them on one board** for when more gain is wanted. Three columns is the 25 degree
+beam the review asked for, but its feed must split one to three, which needs a 0.22 mm line and is equal only by arithmetic. Two and
+four split in two each time, equal by symmetry. This choice is yours to overrule.
+
+**How it is built.** Each patch is fed through a slot in a ground plane, with no pin: a feed board of RO4350B (0.51 mm) with the
+lines on its back, 3 mm of air, and the patch on the under side of thin FR-4. On FR-4 the feed lines alone would cost 1.3 dB
+(four patches) to 2.2 dB (eight), each counted twice in a radar; on RO4350B 0.4 to 0.8 dB.
+
+**One patch in the field solver** (`antenna/sim/element.py`, openEMS, about 15 minutes a case; 23 solves in ten series, a to j):
+
+- **Series a and b found my mistakes.** Two were in the model: the absorbing boundary stood 5 mm from the boards, and the far-field
+  step wants its centre in metres and returned negative radiated power when given millimetres. One was in the design: my slots
+  reached 3 mm out from under the patch, and the patch's size then changed nothing at all.
+- **Series c and d**, with shorter dog-bone slots kept under the patch, behaved as a patch should. But the two ports stayed joined at
+  -20 dB whatever I tuned, and moving the slots apart changed that by 0.5 dB.
+- **Series e changed the arrangement** to a "T": one slot along the patch's centre line, the other across that line. Copper and
+  slots are then mirror images of themselves, and the mirror forbids the coupling. The ports parted to -44 dB at the first solve.
+- **Series f to j tried to centre the match, and did not finish.** One solve was lost to a shortcut of mine that had a stub's
+  effect backwards. Then series i, which misplaced the patch board by 0.2 mm to test the assembly, moved the match 90 MHz, which
+  0.2 mm cannot do: the mesher had been treating the patch's edges differently from case to case. I corrected that, and the
+  corrected solve (series j) sits 80 MHz high on one port and 150 MHz high on the other. So the last 1 to 2 % of frequency had been
+  the mesh's all along, and I stopped tuning. The next solve is the same case on a finer mesh.
+
+Where one patch stands (series e to j; computed, nothing built):
+
+| | asked | one patch in the model |
+|---|---|---|
+| between the two polarizations' ports | 30 dB | 44 to 48 dB |
+| cross-polarization | 25 dB down | 23 to 29 dB down |
+| return loss of 14 dB or better | over the band, 4.8 % | over 4.7 to 4.8 %, on a port whose stub is in tune |
+| that match centred on the band | | **not yet**: 40 to 60 MHz low in one solve, 80 to 150 MHz high in the next |
+| radiated, of the power accepted | | 93 to 95 % |
+| gain of one patch | | 10.1 dBi |
+
+Two cautions beside the frequency. **The match is exactly as wide as the band**, so nothing is left for tolerance; at 10 dB of
+return loss it is 8 % wide. More air or a stacked patch would widen it, and that choice is better made with the panel solved.
+**The isolation rests on the two boards' alignment**, though not delicately: 0.2 mm cost 1.4 dB, and by proportion I estimate
+-39 dB at 0.5 mm.
+
+Still to do, in order: this patch on a finer mesh, the panel of four with its feed, what radiates backwards toward the aircraft,
+two panels side by side (the 56 dB, which I expect to be the hard number: one paper measured 27 dB between patch boards side by
+side), boards from a generator, measurement. At C-band your bench can measure all of it.
+
+### The X-band head: begun
+
+`docs/XBAND.md` is the plan. The points that shape it:
+
+- **The rules change the waveform.** I read 97.305(c) in the saved text: the 5 cm row lists "pulse" and the 3 cm row does not, and
+  footnote US128 forbids pulsed emissions at 10 to 10.5 GHz to all but the military. The C-band head blanks its amplifier for 0.1 ms
+  between sweeps. The X-band head will not: the carrier stays on and the sweep goes up for 1 ms and down for 1 ms. Whether switching
+  between the H and V antennas each millisecond counts as a pulse, no ruling says, so until ARRL answers it is one polarization a pass.
+- **What stays the same:** the digitizer, the connector, the software and the synthesizer chip. The beat at 1500 m is 4.9 MHz, inside
+  what the interface already carries.
+- **The source** is a 10 GHz oscillator (HMC530LP5E) locked through its own half-frequency output into the same LMX2491. The loop
+  model says its quietness shows only if the loop is made three times narrower: then 7 dB better than the C-band head at 1 MHz
+  and 10 to 13 dB at 3 to 5 MHz. With the C-band loop it is 3 dB worse at 1 MHz, because the reference's noise rises with the
+  frequency multiplied to. It costs 1.75 W.
+- **The amplifier** is a QPA0813 (0.7 W saturated, 50 % efficient) on its product page's figures alone. **Nobody could open its data
+  sheet**: Qorvo's site refused every fetch. The block waits for it.
+- **The receivers** are one HMC1113LP5E each (amplifier and I/Q mixer in one package). Its noise between 100 kHz and 5 MHz, where our
+  signal is, is in no data sheet. That is the plan's largest unknown, and only a measurement settles it.
+- **What it buys and costs** (`sim/system_budget.py x`): no Wi-Fi in the band, 0.31 to 0.35 m resolution and antennas 1.8 times
+  smaller, for about 10 dB less sensitivity at the same power and beam (-32 against -42 dB at 1000 m).
+- **Its antenna** is the same construction scaled: 4 x 2 patches in 80 x 42 mm, about 16 dBi. Not solved yet.
+- **Your bench stops at 6 and 7 GHz.** The inventory lists an 8720ES to 20 GHz; whether it works is in `docs/TO_FETCH.md`.
+
+Three surveys by subagents (parts for the transmitter and the receiver, and the rules with prior art) are filed as handed back in
+`docs/reference/XBAND_PARTS.md`, `XBAND_RULES.md` and `XBAND_PRIOR_ART.md`, each with what I read again myself.
+
+### What was checked, and what was not
+
+Checked: the head's full build and the planted-fault test after the supply change; the rule texts quoted above, in the saved
+eCFR files; eleven data-sheet claims of the parts surveys, all confirmed (the list is at the top of `XBAND_PARTS.md`); the
+interference estimate's script, run again with the same output. Not checked: prices and stock in the surveys; the QPA0813's figures;
+most of the rules survey's web sources; the four rev B amplifier candidates. The antenna model's copper has no loss or
+thickness, and one patch on a 64 mm ground is not a patch among neighbours.
+
+Committed locally in DroneSAR and in ai-pcb-design (twelve rules, among them the far-field centre in metres, a mirror plane
+for two slots under one patch, and a check's table of names that matched nothing). Nothing pushed, nothing ordered.
+
+### Yours to decide or fetch
+
+1. **Panel size**: 2 x 2 and 4 x 2 as taken, or 3 x 2 for the 25 degree beam with its harder feed?
+2. **Feed board**: RO4350B as taken, once JLCPCB's price is known (their 2023 notice said from about $100 for five, and prices changed in 2026), or a first
+   panel all in FR-4 for about $10 to learn the construction?
+3. **The QPA0813 data sheet**, saved as `datasheets/qpa0813.pdf`.
+4. **An HMC1113 evaluation board**, to measure its noise below 5 MHz before the X-band receiver is drawn.
+5. **Two questions for ARRL**: is a sweep with gaps a pulse at 10 GHz, and is switching polarization each millisecond one?
+6. **The 8720ES**: does it work, and may it be used?
+
+Next I would solve the patch on a finer mesh and then the panel of four at C-band, since everything after depends on the panel.
+
+Sources: [47 CFR 97.305](https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-97/subpart-D/section-97.305),
+[47 CFR 2.106, footnote US128](https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-2/subpart-B/section-2.106),
+[FCC's table of allocations](https://transition.fcc.gov/oet/spectrum/table/fcctable.pdf),
+[TI LMX2492](https://www.ti.com/lit/ds/symlink/lmx2492.pdf),
+[ADI HMC530LP5E](https://www.analog.com/media/en/technical-documentation/data-sheets/hmc530.pdf),
+[ADI HMC1113LP5E](https://www.analog.com/media/en/technical-documentation/data-sheets/hmc1113.pdf),
+[Qorvo QPA0813](https://www.qorvo.com/products/p/QPA0813),
+[JLCPCB on Rogers boards](https://jlcpcb.com/news/rogers-ptfe-high-frequency-pcb-available),
+[UPC ARBRES](https://www.mdpi.com/1424-8220/13/3/3204),
+[TU Delft's FMCW SAR](https://pure.tudelft.nl/ws/files/53665942/ARSI_2014_Hoogeboom_etal.pdf),
+[an amateur's 10 GHz FM-CW radar (S53MV)](https://antena.fe.uni-lj.si/literatura/S53MV/wxradar/rfhead.html),
+[isolation between patch boards at 24 GHz](https://www.mdpi.com/1424-8220/22/22/8972);
+the full lists are in the three survey files.

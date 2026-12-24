@@ -57,7 +57,7 @@ each step himself.
     python sim/pll_sweep.py --plot   the sweeping loop (numpy, scipy, matplotlib)
     python3 sim/system_budget.py x   the same numbers for the X-band head
     python3 sim/antenna_plan.py      how many patches, what beam and gain, what the feed lines lose, where to point; x: for X-band (15 s)
-    nice -n 19 $EM antenna/sim/element.py run NAME [key=value ...]   one dual-polarized patch solved in 3D (15 min on two threads); show: the cases solved
+    nice -n 19 $EM antenna/sim/element.py run NAME [key=value ...]   one dual-polarized patch solved in 3D (15 min on two threads; drive=2: its other port); show: the cases solved; draw F.png: its copper
     python sim/image.py              raw data and the image it makes (numpy, matplotlib; 15 s)
     python sim/torchbp_check.py      the same data through torchbp and its autofocus (its top says how to install it; 20 s)
     python3 tools/render.py          the pictures in docs/images of the board as it is now

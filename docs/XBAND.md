@@ -73,8 +73,9 @@ The same listen-only flight that the C-band review asked for settles the occupan
 
 **The digitizer, the header and the software.** DroneSAR-X plugs into the same 2 x 20 header with the same pins
 ([HEAD_INTERFACE.md](HEAD_INTERFACE.md)): 6 V and the battery in, four differential pairs of I and Q out, the same serial lines to a
-synthesizer, an attenuator and a switch, the same trigger, the same identity memory to say which head is fitted. Same sweep time, same
-gap, one transmitter switched between H and V, two receivers, a chopped calibration sample. The reason is the rule of one cut: a head is
+synthesizer, an attenuator and a switch, the same trigger, the same identity memory to say which head is fitted. Same sweep time, one
+transmitter that can be switched between H and V, two receivers, a chopped calibration sample. (The sweep's shape differs, and that
+is a setting of the same synthesizer: the rules, below.) The reason is the rule of one cut: a head is
 the only thing that differs between bands, and a class can swap it with four screws.
 
 So the questions for this head are only those the frequency changes: where the sweep comes from, what amplifies it, what converts the

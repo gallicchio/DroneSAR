@@ -302,8 +302,8 @@ Second board; its design starts once the head's interface has been exercised on 
   the amplifier has no isolator. (10 dBi and 50 by 60° were his horn's figures, carried over.)
   **Begun on 2026-12-24** ([docs/ANTENNA.md](docs/ANTENNA.md)): square patches over 3 mm of air, each fed through two slots in the
   ground of a feed board behind it, one slot a polarization; four of them, 2 by 2, as a panel of about 13.5 dBi and 37 by 36°,
-  and eight, 4 by 2, as one of 16 dBi and 19 by 36° (`sim/antenna_plan.py`; one patch is being solved in `antenna/sim/element.py`,
-  the panel is not). A vertical baseline of 0.2 m gives
+  and eight, 4 by 2, as one of 16 dBi and 19 by 36° (`sim/antenna_plan.py`; one patch is solved in `antenna/sim/element.py`, with its two ports 45 dB
+  apart and a match as wide as the band, not yet centred on it; the panel is not). A vertical baseline of 0.2 m gives
   heights good to a few metres only (the height of one fringe is 126 m at 500 m): single-pass interferometry is a demonstration,
   and repeat passes are the instrument.
 - **Navigation.** RTK or PPK from the payload's own receiver; the Cube Orange's log for
@@ -489,7 +489,8 @@ Tasks 1 to 5 (stage 0's models, the survey, the interface, the schematic) were d
    Its power comes in on one XT60 from a 4S to 6S pack (12.0 to 25.2 V): a fuse and a suppressor there, one switching converter to
    6 V kept out of 50 kHz to 5.6 MHz, and the filtered battery passed to the head's V12 pin as it is.
 3b. The antennas ([docs/ANTENNA.md](docs/ANTENNA.md)), the largest lever left on the image. Begun: the plan's numbers and one patch in the
-   field solver. Next: the patch matched over the band, then the panel of four with its two feed networks, what it radiates
+   field solver, its two ports 45 dB apart and its match as wide as the band (a model; the match is not yet centred, and the mesh
+   sets its frequency to 1 or 2 %). Next: a finer mesh for the patch, then the panel of four with its two feed networks, what it radiates
    backwards, and two panels side by side for the isolation between them; then boards generated as the head's are.
 3c. The X-band head ([docs/XBAND.md](docs/XBAND.md)). Begun: the plan and the candidate parts. It waits on one data sheet nobody could
    open, on the receiver chip's noise below 5 MHz, and on a way to measure at 10 GHz; and it is not drawn before the C-band head has

@@ -74,10 +74,13 @@ panel that carry the mechanical load of a vibrating aircraft. Instead each line 
 slot lets the line's field through, and the patch above picks it up (Pozar's aperture coupling, 1985). The two boards touch only at
 their spacers. The feed lines are behind the ground, so what they radiate goes backwards, not into the beam.
 
-**Two slots, one a polarization.** A slot drives the patch's currents across itself. One slot lies along y and makes the H port, the
-other along x and makes the V port. Each is slid along its own length away from the patch's centre, which does not change how
-strongly it couples (the patch's field is uniform that way) and keeps the two from crossing: an "L". The arrangement is the
-same seen from either port, mirrored in the diagonal.
+**Two slots, one a polarization, in a "T".** A slot drives the patch's currents across itself. One slot lies along y, on the
+patch's centre line, and makes the H port; the other lies along x, across the same line and below the first, and makes the V
+port. Copper and slots are then mirror images of themselves in that line, and the mirror keeps the two ports apart: the V
+port's fields are even in it, the field in the H port's slot is odd, and an even field cannot drive an odd one. The first
+arrangement tried, each slot slid along itself and the pair mirrored in the diagonal (an "L"), has no such plane, and joined the
+ports at -20 dB whatever was tuned (the solver's story, below). Each slot is a dog-bone, a bar with a cross-bar at each end,
+because two plain slots long enough to couple do not fit under one patch.
 
 **The patch faces down**, on the under side of thin FR-4 that is its own radome. The field is in the air under it, so the FR-4's loss
 hardly counts.
@@ -115,21 +118,67 @@ the generator will take the laminate as a setting: the slots and stubs have to b
 loss, and gives each port's match, the coupling between the two ports, the pattern in both polarizations, and what fraction of the
 power is radiated. One solve is 15 minutes on two threads. **It is a model: nothing is built.**
 
+![One patch as the solver has it](images/antenna_element.png)
+
+*The patch of series e to j, drawn from the solver's own copper (`element.py draw`). The H port's line comes from the left and
+its slot stands on the centre line; the V port's line comes from below along that line, and its stub is wide and short to stay
+clear of the other slot. Each stub's length sets where its port's match falls.*
+
 What the solves have taught so far, in the order they were run on 2026-12-24:
 
 | series | what was solved | what it showed |
 |---|---|---|
 | a | patch 20.8 mm; plain slots 9, 10, 11 mm long, slid 6 mm along themselves; wide stubs | **Two faults of the model, not of the antenna.** The absorbing layer stood 5 mm from the boards (it is the outer 8 cells *inside* the box, which the air margin had not counted), and the far-field step was given its centre in millimetres where it wants metres, which turned the radiated power negative. Also: the two stubs' ends were 0.45 mm apart, and joined the ports at -15 dB. The dip was at 5.15 GHz: the patch was too large |
 | b | patch 18.0 and 18.6 mm; slots 11.5 and 12.5 mm; narrow stubs 3 mm long | **The match is as wide as is needed**: 14 dB or better over 4.8 to 5.0 % (5.47 to 5.76 GHz), 92 % of the accepted power radiated, 10.3 dBi. But centred 170 MHz low, the ports joined at -16 to -20 dB, cross-polarization only 17 dB down, and **the patch's size changed nothing at all**: 18.0 and 18.6 mm gave the same curves to an ohm. The slots, 11.5 mm long and slid 6.5 mm, reached 3 mm out from under the patch, and their ends were 1 mm from each other: they were radiating by themselves and into each other |
-| c | **dog-bone slots** 7 to 8 mm long with 3 mm cross-bars, moved 4 mm along and 3 mm across, both wholly under the patch | running as this is written |
+| c | **dog-bone slots** (a bar with a cross-bar at each end) 7 and 8 mm long, moved 4 to 4.5 mm along themselves and 3 mm across, both wholly under the patch; patches 18.2 and 17.4 mm | **Now it is a patch.** 18.2 mm matches at 5.61 GHz and 17.4 mm at 5.92 GHz, 390 MHz for each millimetre, so 17.75 mm should sit on 5.79. With the 8 mm slot: 14 dB or better over 4.8 to 5.0 % (the band is 4.8 %), 92 to 94 % radiated, 10.3 to 10.6 dBi, 16 to 17 dB less backwards. The 7 mm slot couples too little (4.0 %). **Still short**: the ports are joined at -18 to -20 dB and cross-polarization is 19 to 21 dB down, where 25 to 30 are wanted |
+| d | the patch at 17.75 mm; the same with the slots 4 mm across; and 3.5 mm of air with an 8.5 mm slot | The 17.75 mm patch matches at 5.74 GHz, 50 MHz under the straight-line estimate: 14 dB or better from 5.59 to 5.87 GHz (4.8 %), 11.8 dB at the band's top edge, so one more step of about 0.1 mm. **Moving the slots 1 mm farther apart changed the coupling between the ports by 0.5 dB** (-20.6): it does not come from their nearness. More air with a larger slot was narrower (4.0 %), but its stub was not tuned again, so that is no verdict on the air |
+| e | **the "T"**: the H slot (7.5 mm, bars 3.25) on the centre line, slid 3 mm up it; the V slot (8.3 mm, bars 3.75) across the line, 4.5 mm below the centre; patch 17.7 mm; each port solved by itself | **The ports part: -44 dB or better across the band, where the "L" gave -20**, and the two solves agree on it to 0.2 dB, as reciprocity says they must. Cross-polarization 23 to 27 dB down (was 19 to 21). Both ports alike at the first try: best match at 5.81 and 5.82 GHz, but only 16 dB deep and 12.8 dB at the band's low edge, each stub a little short |
+| f | the same with the stubs lengthened (3.0 to 3.5 mm, and 1.9 to 2.15 mm) and the patch at 17.6 mm, as circuit arithmetic on series e's curves says | Deeper, wider, and **160 MHz too high**: best match at 5.95 and 5.97 GHz, 34 and 25 dB deep, 14 dB or better over 4.8 and 4.3 %; the ports at -45 dB; cross-polarization 25 to 29 dB down. The arithmetic had said 5.65 to 5.92 GHz. It moved the solved impedance from the port to the slot along 14 mm of line, nearly half a wavelength, with a guessed permittivity, and so had the stub's effect backwards: a longer stub moves the match *up*, about 180 MHz per mm of the narrow one. Back to one change at a time, in the solver |
+| g | the same with only the patch enlarged, to 18.0 mm | Too far the other way: 5.69 and 5.71 GHz. In the "T" the patch's size moves the match 650 MHz per mm, not the 390 of the "L". Both ports now 14 dB or better over 4.7 %, 24 and 34 dB deep, within 20 MHz of each other; the ports at -48 dB. Series f and g stand on either side of the band, and a straight line between them says 17.86 mm |
+| h | the patch at 17.86 mm | 5.73 and 5.75 GHz: 50 MHz under the straight line, as series d's patch had been. Both ports 14 dB or better over 4.7 to 4.8 %, 26 and 39 dB deep; the ports at -48 dB; cross-polarization 23 to 26 dB down; 93 % radiated; 10.1 dBi |
+| i | series h with the patch board misplaced 0.2 mm across the mirror plane (the H port driven) | **The isolation holds: -47 dB**, 1.4 dB worse. **But the match moved up 90 MHz, which 0.2 mm cannot do to a patch.** The mesh had done it: in some cases the smoothing had put a line between the two lines that belong to a patch edge, and in others not, and with one there the metal is in effect a little larger. That is the 50 MHz of series d and h. The mesher now takes such a line out (`keep_edges`) |
+| j | 17.92 mm, with the mesh corrected | Higher again: the H port at 5.87 GHz (52 dB deep; 14 dB or better from 5.73 to 6.01 GHz, 4.8 %), the V port at 5.94 GHz and only 17 dB deep, its short wide stub now out of tune. The ports at -45 dB; cross-polarization 24 to 28 dB down. **So the mesh, not the copper, has been setting the last 1 to 2 % of frequency all day**, and more tuning on this mesh is not worth its fifteen minutes: the next solve is this case on a finer one |
 
 The second lesson is the one worth keeping: *an aperture-coupled patch needs a slot about a fifth of a wavelength long to couple
 through 3 mm of air, a patch is under half a wavelength, and two such slots at right angles do not fit under it side by side.* That
 is why published dual-polarized patches use crossed or dog-bone slots, and why the first sketch here did not work.
 
+**What joined the two ports, and what parted them.** In a square patch the two polarizations are two separate resonances, and a
+slot along x cannot drive, through the magnetic field, the one whose magnetic field lies along y. What is left is the slot's
+coupling through the patch's *electric* field, which the other resonance has everywhere but on its own centre line. In the "L"
+both slots were 4.5 mm off that line, and series d showed that moving them apart did nothing: the coupling was each slot's own
+position, not the pair's nearness. In the "T" the mirror plane forbids it. What is left at -44 dB is what the H port's line,
+the one thing not mirrored, picks up from the V slot behind the ground.
+
+**The mirror is only as good as the boards' alignment, and that is good enough.** The patch board is held over the feed board by
+spacers, and if it sits to one side the plane is broken by that much. Series i misplaced it by 0.2 mm and lost 1.4 dB of the 48.
+If the leak grows as the offset does, from the "L"'s -20 dB at 4.5 mm, it is about -39 dB at 0.5 mm and -33 dB at 1 mm: one solved
+point and a rule of proportion, so an estimate. Boards located on their spacers' holes to a few tenths of a mm keep the 30 dB
+with room. The other remedy, mirroring neighbours in the panel so that what leaks cancels, is still to be had on top of this one.
+
 What is believed and what is not: the solver's numbers are of a model with the laminates' loss right at one frequency and copper
 without loss or thickness; the mesh has not yet been refined to see what moves; one patch on a 64 mm ground is not a patch among
-neighbours. The targets of the table at the top are for the panel, and none of them is met yet.
+neighbours. The targets of the table at the top are for the panel. For one patch in the model, over series e to j:
+
+| | asked | one patch, solved |
+|---|---|---|
+| between the two polarizations' ports | 30 dB | 44 to 48 dB |
+| cross-polarization within 30 degrees of straight ahead | 25 dB down | 23 to 29 dB down |
+| return loss of 14 dB or better | over the band, 4.8 % | over 4.7 to 4.8 %, on a port whose stub is in tune |
+| that match centred on the band | | **not yet**: within 60 MHz in series h, 80 and 150 MHz high in series j, the same copper to 0.06 mm |
+| radiated, of the power accepted | | 93 to 95 % |
+| gain of one patch on its 64 mm ground | | 10.1 dBi |
+| backwards, against forwards | | 15 to 18 dB down |
+
+**Not settled: the patch's size and the stubs' lengths to better than 1 to 2 %.** That is 60 to 120 MHz, the mesh moves the match
+by as much, and the band has 10 MHz to spare. A finer mesh will narrow it; a first board on the network analyzer and a second
+board will finish it, as for any patch antenna.
+
+**The match is as wide as the band and no wider.** 4.7 to 5.0 % at 14 dB is 270 to 290 MHz, and the band is 275. Nothing is left for
+the air gap's tolerance (0.1 mm in 3 mm moves the resonance by tens of MHz, an estimate) or for the etch. At 10 dB of return loss,
+which costs 0.3 dB more than 14 dB does, the same patch is good over about 8 %. So either the target is the wrong one for the edges
+of the band, or the patch needs more width: more air with the slot and stub tuned again, or a second patch stacked over the first.
+That is a choice to make with the panel's solve in hand, not before.
 
 ## Where to point it
 
@@ -149,17 +198,23 @@ that needs the gain. The mount should allow 10 to 20 degrees, because the first 
 
 ## Not done, in the order it will be
 
-1. **The patch matched over the whole band**, both ports, with the coupling between them and the cross-polarization at their
-   targets. (Under way: the table above.)
+1. **The patch's size and its stubs settled on a finer mesh.** The rest of one patch is at its target in the model: the table
+   above.
 2. **The panel of four**: two feed networks on one layer, each splitting twice, with the pairs mirrored. Solved whole: about 4
    million cells, an hour or two.
 3. **What goes backwards.** A slot radiates both ways, and the feed lines are bare on the back: the back of the panel faces the
    aircraft, its GNSS antenna and the other panel. If the solved panel shows more than a few percent, a plate a quarter wavelength
    behind (13 mm) turns it round, at the cost of depth and of modes between the plates that have to be looked for.
 4. **Two panels side by side**: the 56 dB. Patches end to end couple far more than patches side by side; which way the panels sit, how
-   far apart, and whether a fence between them is needed are one solve each.
+   far apart, and whether a fence between them is needed are one solve each. What others report says that this is the hard number:
+   a 24 GHz paper measured about 27 dB between patch boards side by side in one plane and 55 dB back to back, and nobody found states
+   a measured figure for a drone's radar at C or X band ([XBAND_PRIOR_ART.md](reference/XBAND_PRIOR_ART.md); the paper was opened
+   by the survey's agent, not by me). If the panels cannot reach it, the transmit power comes down dB for dB, which the head's
+   attenuator already allows.
 5. **Boards from a generator**, as the head's are: the same numbers that were solved, written as KiCad files, with the solver reading
-   the generated copper back (`sim/field/groups.py` does this for the head).
+   the generated copper back (`sim/field/groups.py` does this for the head). To settle there: whether the feed lines lie under
+   solder mask or bare. Mask adds a lossy layer on the line; bare lines are plated, and ENIG's nickel sits at the line's edges,
+   where the current is densest. Neither is in the model or the loss table yet (both are tenths of a dB over a panel, an estimate).
 6. **Measurement.** At C-band the bench can do all of it: return loss and port-to-port coupling on the network analyzer (to 6 GHz),
    panel-to-panel coupling the same way, the pattern roughly with the head itself and a corner reflector.
 
