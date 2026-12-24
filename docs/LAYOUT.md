@@ -1,0 +1,104 @@
+# The head's layout, choice by choice
+
+DroneSAR-C rev A, 100 by 58 mm, six layers, parts on the top only but for the connector. **Everything here is computed; nothing is built or measured.**
+The board is written by `python3 head/gen/board.py` from three plans that a person can read: [`place.py`](../head/gen/place.py) says where each part stands,
+[`rfplan.py`](../head/gen/rfplan.py) draws every 50 ohm line, [`copper.py`](../head/gen/copper.py) does the rest and hands the slow lines to a router.
+Coordinates below are millimetres from the north-west corner, y to the south.
+
+![the top copper](images/head_top.png)
+
+## Where things stand
+
+- **The signal goes round the board once.** Oscillator in the middle; west of it the attenuator, amplifier and switch, to the two transmit jacks on the
+  north edge; east of it the two receivers, to their jacks on the east edge. So the strongest place (the transmit jacks, 24 dBm) and the weakest (the receive
+  jacks, -100 dBm) are on different edges and 70 mm apart, with the synthesizer between.
+- **The two receivers are one drawing, twice, 18 mm apart.** Their difference is what interferometry measures, so nothing about them may differ but the
+  place. The two LO lines from the splitter are 8.5 and 10.5 mm: a fixed phase of some 25 degrees, the same in every sweep, taken out by calibration.
+- **Supplies and digital lines stay south.** The connector is on the south edge, on the back, where the digitizer will be.
+
+## The six layers
+
+| layer | what is on it |
+|---|---|
+| F.Cu | the parts, every 50 ohm line but two, ground |
+| In1 | ground, whole, but for small openings under parts that stand in a line |
+| In2 | control lines; receiver 1's echoes; ground |
+| In3 | the supplies as areas; receiver 2's echoes; ground |
+| In4 | ground, whole |
+| B.Cu | ground; the calibration line; the bench jack of the synthesizer |
+
+*The trade.* Four layers would cost some $40 less for five boards. They would put supplies and control lines in the plane under the RF lines, and the 50 ohm
+line and the jack's launch would have to be solved again. BenchRF has both for this stack-up, solved to 6 GHz.
+
+## The lines
+
+0.32 mm wide with ground 0.25 mm away on both sides, over In1: 50.6 ohm, 0.027 dB/mm at 6 GHz. Ground vias stand beside each line at most 3 mm apart: a tenth of a
+wave. Ground beside a line with no via of its own for a long way rings: on BenchRF 19 mm of it rang at 4.1 GHz.
+
+| line | mm | dB at 5.8 GHz |
+|---|---|---|
+| calibration, transmit switch to the receivers, on the back | 83 | 2.2 |
+| oscillator to the receivers' splitter | 17.5 | 0.47 |
+| switch to the V jack, to the H jack | 16.7, 12.6 | 0.44, 0.33 |
+| splitter to the attenuator | 15.9 | 0.42 |
+
+**An 0402 part is wider than the line**, so its pads are a small capacitor to ground. Where a part stands in a line, In1 is open under it (0.7 by 1.6 mm) and the
+ground it sees is In2, three times as far. BenchRF solved that in 3D: 10 dB of return loss without the opening, more than 25 with it.
+
+@RXGROUP@
+
+[`sim/as_laid.py`](../sim/as_laid.py) solves each RF path with these lengths and with the chips' reflections at their data sheets' size and any phase:
+
+| at | computed | window |
+|---|---|---|
+| the demodulators' LO pins | -1 to +2 dBm | -6 to +6 |
+| the synthesizer's Fin | 0 to +3.5 dBm | -5 to +5 |
+| the amplifier's input, attenuator at 0 dB | -3 to -1 dBm | under +5 |
+
+The level over the 275 MHz of a sweep changes by 0.3 dB, 0.6 at worst. That matters: a ripple of 0.5 dB from crest to trough makes a false echo on each side of the true one, 37 dB under it.
+
+## Shields
+
+Three bought frames, Laird BMI-S-205 (38 by 25 mm) over the transmitter and over the receivers, BMI-S-203 (26 by 26 mm) over the synthesizer. Jason solders them
+after the first tests; the covers snap on and off.
+
+- **A can is a cavity, and a cavity rings.** The first resonance has to lie over 5.925 GHz, or the can couples what it should part. Computed in
+  [`sim/can_modes.py`](../sim/can_modes.py), with the board in it: 6.7 GHz for the larger, 7.6 for the smaller. The next size up would ring in the band.
+- **The lines go under the wall.** The frame's foot is cut away every 6 mm; each notch is 3 mm wide and 0.5 mm high. RF lines cross there on the top. Slow lines cross on
+  inner layers, so none needs a filter at the wall.
+- **Both receivers share one can.** Two cans would part them by 20 dB more, but the wall between them would take 5 mm of board, and what they hear is the same scene.
+
+## Ground, supplies, heat
+
+- **Vias stand in the pads**, filled and capped. A capacitor's ground is then 0.2 mm from its plane. JLCPCB does this at no charge on six layers.
+- **Each supply is an area on In3**, not a track. From a regulator to its farthest load 13 to 15 mV are lost ([`sim/supply_drop.py`](../sim/supply_drop.py)). The first
+  routing had cut the receivers' supply nearly in two with one slow track, and every rule check passed; the loss was 30 mV. Now the router keeps out of the areas' necks.
+- **The board makes 9.4 W and needs moving air** ([`sim/thermal.py`](../sim/thermal.py), rough). At 200 mW sent and 40 C around it, the amplifier's junction is at 154 C with a small
+  fan and 142 in a propeller's wash. Its maker's limit for a long life is 170. In still air it would be 200. **Never run the amplifier on the bench without a fan.** The back under it
+  is flat ground: a 20 mm heat sink taped there takes off some 18 degrees.
+
+## The echoes
+
+Four balanced pairs from the amplifiers to the connector. None crosses another. Receiver 1's are on In2 and receiver 2's on In3, one above the other with their own ground on
+both sides, going round the receivers' can on its east and south. They carry under 6 MHz: their impedance does not matter, only that both legs of a pair see the same things.
+
+The supply and the clock of the calibration's chopper go round outside them. The chopper runs at 500 kHz, in the middle of the echoes' band.
+
+## What checks it
+
+`python3 head/build.py` runs all of these; `python3 tools/prove_checks.py` plants a fault for each in a copy and sees that it is found.
+
+| check | asks |
+|---|---|
+| `pcb_check.py` | KiCad's rules, anything not joined, the board against the schematic |
+| `ground_check.py` | loose ground; a via at every part that shunts RF; ground beside and under each line; the launches; each line against its plan |
+| `etch_check.py` | does a net fall apart when 0.04 mm is etched off every edge? do two nets touch? |
+| `supply_drop.py` | is every load reached, and what is lost on the way? |
+| `as_laid.py` | the levels along the RF paths, with the real lengths |
+
+## What is not known
+
+- No RF number here is measured. The first board's first task is to compare the jacks and lines with them on the network analyzer.
+- The amplifier is specified to 5900 MHz; the sweep ends at 5925.
+- The notches in the cans' walls, with a line under them, are not solved yet.
+- The heat's largest unknown is the air.

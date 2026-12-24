@@ -21,6 +21,9 @@ import parts_survey as S                                                # noqa: 
 # parts bought elsewhere: USD each, where, when
 BOUGHT = {"HMC431LP4ETR": (30.0, "DigiKey 29.99, Newark about 25 to 31, 2026-12-23"), "ADL5380ACPZ-R7": (None, "not priced elsewhere yet"),
           "HHM1907B1": (None, "not priced elsewhere yet"), "132322": (None, "not priced elsewhere yet")}
+# soldered by hand: frame and cover together, USD, from listings a web search showed on 2026-12-24 (DigiKey, element14): to check when ordering
+HAND_USD = {"BMI-S-203-F": 1.35 + 0.72, "BMI-S-205-F": 1.24 + 0.66}
+HAND_NOTE = "DigiKey's list, thousands in stock; single frames up to 2.5 elsewhere; 2026-12-24"
 
 
 def price_at(p, n):
@@ -40,7 +43,7 @@ def main():
         if inst.type.prefix == "TP" or inst.dnp:
             continue
         lines.setdefault((inst.type.value, inst.type.mpn, inst.type.lcsc), []).append(ref)
-    codes = sorted({k[2] for k in lines if k[2]})
+    codes = sorted({k[2] for k in lines if k[2]})       # a public shop's part codes: nothing of the design goes out
     got = S.fetch(codes, page=5)
     rows, total, bad, ext = [], 0.0, [], 0
     for (value, mpn, code), refs in lines.items():
@@ -49,6 +52,12 @@ def main():
         stock = (p or {}).get("stockCount") or 0
         usd = price_at(p, need) if p else None
         where = ""
+        if mpn in lib.HAND:
+            usd = HAND_USD[mpn]
+            total += usd * len(refs)
+            rows.append((usd * len(refs), "| %s | %s | none | %d | %.2f | %.2f | | **buy, solder by hand**: %s; %s |" % (
+                value, mpn, len(refs), usd, usd * len(refs), lib.HAND[mpn], HAND_NOTE)))
+            continue
         if mpn in lib.CONSIGN:
             other, note = BOUGHT[mpn]
             usd = other or usd

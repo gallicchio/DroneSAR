@@ -3,7 +3,7 @@
 Written by `python3 tools/bom.py 2` on 2026-12-23 from the model and JLCPCB's stock and prices that day; do not edit.
 USD, parts alone: no attrition, feeder fees or assembly.
 
-**318 parts in 79 lines, 62 of them not in JLCPCB's basic set; $186 a board in parts.**
+**321 parts in 81 lines, 62 of them not in JLCPCB's basic set; $192 a board in parts.**
 
 | value | part | JLCPCB | a board | each | a board, USD | stock | |
 |---|---|---|---|---|---|---|---|
@@ -17,8 +17,10 @@ USD, parts alone: no attrition, feeder fees or assembly.
 | QPA9501 | QPA9501TR13 | C2911573 | 1 | 6.883 | 6.88 | 473 |  |
 | PE42442 | PE42442A-Z | C470913 | 1 | 5.093 | 5.09 | 314 |  |
 | PE43711 | PE43711B-Z | C470929 | 1 | 4.093 | 4.09 | 1038 |  |
+| BMI-S-205-F | BMI-S-205-F | none | 2 | 1.90 | 3.80 | | **buy, solder by hand**: shield frame, with its cover BMI-S-205-C; DigiKey's list, thousands in stock; single frames up to 2.5 elsewhere; 2026-12-24 |
 | LFCN-6000+ | LFCN-6000+ | C879870 | 1 | 3.113 | 3.11 | 18 |  |
 | MMCX | BWMMCX-KE | C5137198 | 6 | 0.456 | 2.74 | 36292 |  |
+| BMI-S-203-F | BMI-S-203-F | none | 1 | 2.07 | 2.07 | | **buy, solder by hand**: shield frame, with its cover BMI-S-203-C; DigiKey's list, thousands in stock; single frames up to 2.5 elsewhere; 2026-12-24 |
 | TPS7A4901 | TPS7A4901DGNR | C16430 | 1 | 1.589 | 1.59 | 28895 |  |
 | OPA1611 | OPA1611AIDR | C86723 | 1 | 1.576 | 1.58 | 13466 |  |
 | ADS1115 | ADS1115IDGSR | C37593 | 1 | 1.177 | 1.18 | 37794 |  |

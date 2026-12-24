@@ -13,8 +13,8 @@
 
 # JLCPCB's parts data, cached by the tools: theirs, and fetched again when stale.
 /tools/jlc_cache.json
-/mfg/jlc_footprint_cache.json
-/mfg/release/
+/head/mfg/jlc_footprint_cache.json
+/head/mfg/release/
 
 # Simulation scratch (field dumps and raw-data cubes are large; scripts and small result
 # summaries are committed).
