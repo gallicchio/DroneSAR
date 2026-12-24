@@ -43,8 +43,9 @@ Budget: a few thousand US dollars for a first working system (section 12).
 | Transmit power | **100 to 250 mW at first**, with the 1 W amplifier's place on the board as an option | Jason, 2026-12-23 | A tenth of a watt reaches a kilometre by the budget (section 4); less leakage, heat and interference |
 | The amplifier | **The QPA9501 as it is, unless a better one is in stock right before the build; a saturating amplifier is marked for a possible rev B** | Jason, 2026-12-24, after the review | It is a linear 1 W part that makes 2.3 to 2.8 W of heat for 0.1 to 0.25 W sent. `head/mfg/make_release.py` asks JLCPCB for the candidates each time it runs and prints what it finds under WATCH; [docs/PARTS.md](docs/PARTS.md), "For a second version" |
 | Power in | **One XT60 from a 4S to 6S battery, split off the flight battery**; a 12 V bench supply should work too | Jason, 2026-12-24 | 12.0 to 25.2 V. The digitizer makes 6 V from it with one converter; the head's other supply pin takes the battery as it is ([HEAD_INTERFACE.md](docs/HEAD_INTERFACE.md), "Supplies") |
-| Antennas | **Our own: a panel of four dual-polarized patches, 2 by 2, about 13.5 dBi, under 90 mm square**; two such side by side as one panel of eight, 16 dBi, where the aircraft has room. Bought 5.8 GHz antennas for the bench only | Jason said yes to the review's figures and to starting, 2026-12-24 | The largest lever left on the image, 8 dB over 10 dBi antennas: [docs/ANTENNA.md](docs/ANTENNA.md) |
-| Second band | **A 10.0 to 10.5 GHz head, DroneSAR-X, started** as the answer for flying near buildings | Jason, 2026-12-24 | Wi-Fi is not there, and 500 MHz gives 0.3 m: [docs/XBAND.md](docs/XBAND.md) |
+| Antennas | **Our own: a panel of four dual-polarized patches, 2 by 2, about 13.5 dBi, under 90 mm square**; two such side by side as one panel of eight, 16 dBi, where the aircraft has room. Bought 5.8 GHz antennas for the bench only. **The feed board is RO4350B** | Jason said yes to the review's figures and to starting, 2026-12-24; "the easier panel" and "RO4350B is fine" the same day (Prompt 8) | The largest lever left on the image, 8 dB over 10 dBi antennas: [docs/ANTENNA.md](docs/ANTENNA.md) |
+| Second band | **A 10.0 to 10.5 GHz head, DroneSAR-X, started** as the answer for flying near buildings. **Its receiver chip (HMC1113) is taken without an evaluation board**: its noise below 5 MHz is in no data sheet, and the first board measures it | Jason, 2026-12-24 ("I'll risk it", Prompt 8) | Wi-Fi is not there, and 500 MHz gives 0.3 m: [docs/XBAND.md](docs/XBAND.md). What the risk could cost, and the three things that hold it in, are in its section "The risk taken" |
+| 10 GHz on the bench | **The 8720ES network analyzer (to 20 GHz) works and is Jason's until May 2027.** So the X-band hardware that only it can measure, the antenna panel and a coupon of the head's stack-up, is made first. **A shared FieldFox N9918B (to 26.5 GHz) can be used for bring-up** | Jason, 2026-12-24 (Prompts 8 and 10) | [docs/XBAND.md](docs/XBAND.md), "The bench at 10 GHz" |
 | Airframes | The Tarot X6 or Jason's 650-class first. **A 7-inch quadcopter is the small target**: the pod is held to about 350 g. A 5-inch needs a merged, lighter revision | Jason named the airframes, 2026-12-23; the masses are estimates (section 8) | |
 | Navigation hardware | Jason's ZED-F9Ps, mostly **SparkFun modules**: one plugs into the digitizer as rover, one is his own base, raw data logged at both for PPK. The digitizer gets a socket, not a soldered module | Jason, 2026-12-23 | |
 | How many | One flying system and a spare | Jason, 2026-12-23 | |
@@ -467,6 +468,10 @@ Answered in Prompt 6 (2026-12-24): **his own hobby**, with no current plan to ma
 station whose operator is paid for it, does not stand in the way, and his own licence is the footing. If a class ever comes of it the question opens again
 ([REGULATORY.md](docs/reference/REGULATORY.md)).
 
+Answered in Prompt 8 (2026-12-24): the panel of four with the simple feed; RO4350B for the feed board; no evaluation board for the X-band
+receiver chip, the risk taken; the 8720ES works and is his until May 2027. He fetched the QPA0813's data sheet within the hour (Prompt 9), and said the shared
+FieldFox N9918B can be used for bring-up (Prompt 10).
+
 Answered in Prompt 5 (2026-12-24): shield frames bought and soldered by hand.
 
 Answered in Prompt 4 (2026-12-23): SparkFun ZED-F9P modules; ExpressLRS, 915 MHz if need
@@ -492,7 +497,8 @@ Tasks 1 to 5 (stage 0's models, the survey, the interface, the schematic) were d
    field solver, its two ports 45 dB apart and its match as wide as the band (a model; the match is not yet centred, and the mesh
    sets its frequency to 1 or 2 %). Next: a finer mesh for the patch, then the panel of four with its two feed networks, what it radiates
    backwards, and two panels side by side for the isolation between them; then boards generated as the head's are.
-3c. The X-band head ([docs/XBAND.md](docs/XBAND.md)). Begun: the plan and the candidate parts. It waits on one data sheet nobody could
-   open, on the receiver chip's noise below 5 MHz, and on a way to measure at 10 GHz; and it is not drawn before the C-band head has
-   been on the bench.
+3c. The X-band head ([docs/XBAND.md](docs/XBAND.md)). Begun: the plan and the candidate parts. **First its passive hardware, for the
+   8720ES while Jason has it (until May 2027): the X-band panel, and a coupon of the head's six layers with a line, two launches, the
+   divider and the filters' lands.** The head's schematic waits on one data sheet nobody could open; its receiver chip is taken at
+   Jason's risk, with pads and rails that take the HMC908A too. The C-band head is still built first.
 4. The first head on the bench: [docs/BRINGUP.md](docs/BRINGUP.md).

@@ -25,8 +25,7 @@ search result only; M or [M] from memory; C, [C] or "calc" the writer's own arit
 | LTC5552: IF from DC to 6 GHz, 8 dB loss at 10 GHz | first page: so |
 
 Not checked again: every price and stock figure, every figure marked as read off a curve other than the two above, and everything
-marked S or M. **The QPA0813's data sheet was opened by nobody**: its maker's site refused the survey's tools
-([../TO_FETCH.md](../TO_FETCH.md)).
+marked S or M. **The QPA0813's data sheet was opened by nobody during the surveys**: its maker's site refused their tools. (Jason fetched it later the same day and it was read whole: the figures quoted from its page hold, with the qualification that every saturated one is pulsed at 10 %, and it needs -5 V. [../XBAND.md](../XBAND.md), "The transmitter".)
 
 ---
 

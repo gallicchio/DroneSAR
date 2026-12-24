@@ -49,9 +49,10 @@ what was read and where. No block has been designed from them. Read again by Cla
 | `hmc530` | ADI HMC530LP5E oscillator, 9.5 to 10.8 GHz with a half-frequency output | table; page 2's curves: tuning, sensitivity, output, noise |
 | `hmc430` | ADI HMC430LP4E oscillator, 5.0 to 5.5 GHz | table |
 | `hmc1113` | ADI HMC1113LP5E, amplifier and I/Q mixer, 10 to 16 GHz | table, page 2's curves, the pin notes, the limits |
-| `hmc908a` | ADI HMC908A, the same kind for 9 to 12 GHz | table |
+| `hmc908a` | ADI HMC908A, the same kind for 9 to 12 GHz | table; **its pin table against the HMC1113's (the same 32 terminals at the same numbers)**, its package (ceramic, 4.9 mm) and supplies (3 V, and 5 V where the HMC1113 has 4 V) |
+| `qpa0813` | Qorvo QPA0813 amplifier, 8 to 11 GHz, Rev. C of July 2026 (fetched by Jason 2026-12-24, with a preliminary Rev. A of 2025 that has the same typical figures) | **all 16 pages**: limits, both tables, the thermal table (the only row for a carrier that stays on), pins, the order of supplies, the evaluation board's parts; curves looked at on pages 3 to 8 (gain and match, power and current against frequency, drive and drain voltage, the enable's edges, harmonics). Not yet: the land pattern on page 11, for when the footprint is drawn |
 | `hmc903`, `hmc1082`, `adrf5040`, `pe43610`, `5552f` | amplifiers, the four-way switch, the step attenuator, a mixer | first pages and tables |
 
-**Not had: `qpa0813`** ([TO_FETCH.md](TO_FETCH.md)). The others (oscillators, doublers, amplifiers, mixers, filters, switches, connectors
+**`qpa0813` came on 2026-12-24** (the row above). The others (oscillators, doublers, amplifiers, mixers, filters, switches, connectors
 that were ruled in or out) are named in the survey's own source lists.
 

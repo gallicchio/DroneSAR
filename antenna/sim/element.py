@@ -62,7 +62,8 @@ DEFAULT = dict(
     w50=1.12,                                   # a 50 ohm line on it (sim/antenna_plan.py)
     gap=3.0,                                    # air under the patch
     tp=0.6, er_p=4.4, tand_p=0.02,              # the patch board: thin FR-4, the patch on its under side
-    L=17.92,                                    # the patch, square. Not settled: series j, with this, matched 80 MHz high
+    L=17.92,                                    # the patch along x, which is the side port A's resonance follows. Series k (fine mesh): 65 MHz high
+    Ly=0.0,                                     # its side along y, port B's; 0: square. Series k: port B 125 MHz high, so it wants the longer side
     ls=7.5, ws=0.8,                             # slot A's bar: length, width
     lb=3.25, wb=0.8,                            # the cross-bar at each end of it: length, width (lb=0: a plain slot)
     off=3.0, side=0.0,                          # slot A's centre from the patch's centre: along its own length, and across it (in
@@ -161,7 +162,8 @@ def build(p, path):
     metal.AddBox([-g, -g, 0], [g, g, 0], priority=10)                             # the ground plane
     hole = csx.AddMaterial("slot", epsilon=1.0)                                   # what is cut out of it: a higher priority wins
     px, py = p["px"], p["py"]
-    hints = {"x": [(-g, 0), (g, 0), (-L + px, -1), (L + px, 1)], "y": [(-g, 0), (g, 0), (-L + py, -1), (L + py, 1)]}
+    Ly = (p["Ly"] or p["L"]) / 2
+    hints = {"x": [(-g, 0), (g, 0), (-L + px, -1), (L + px, 1)], "y": [(-g, 0), (g, 0), (-Ly + py, -1), (Ly + py, 1)]}
     ports = []
 
     def fed(n, cu, cv, swap, ls, lb, lst, wst):
@@ -195,7 +197,7 @@ def build(p, path):
         assert int(p["drive"]) == 1, "mirrored in the diagonal, port B is port A: drive=1"
         fed(1, -p["side"], p["off"], False, *A)
         fed(2, -p["side"], p["off"], True, *A)
-    metal.AddBox([-L + px, -L + py, gap], [L + px, L + py, gap], priority=10)     # the patch
+    metal.AddBox([-L + px, -Ly + py, gap], [L + px, Ly + py, gap], priority=10)     # the patch
     if p["back"]:
         metal.AddBox([-g, -g, -hf - p["back"]], [g, g, -hf - p["back"]], priority=10)
 

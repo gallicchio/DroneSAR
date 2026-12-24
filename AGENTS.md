@@ -12,7 +12,9 @@ architecture sound and four things taken from Forstén without a reason of our o
 antenna figures and the synthesizer's boundary spurs.** Jason's answers (Prompt 7, the same day): the amplifier stays unless a better
 one is in stock at the build, and is marked for a rev B; power comes in on one XT60 from a 4S to 6S battery, so the head's V12 pin now
 takes 10.5 to 26 V. **Begun that day, and no further than begun: our own antennas (`docs/ANTENNA.md`: one patch solved, no panel yet)
-and an X-band head (`docs/XBAND.md`: a plan and candidate parts, no schematic).** The digitizer (DroneSAR-D) is not started; what it must do is in
+and an X-band head (`docs/XBAND.md`: a plan and candidate parts, no schematic).** Jason in Prompt 8: the panel is 2 by 2 on RO4350B; the
+X-band receiver chip is taken without an evaluation board; **the 8720ES network analyzer (to 20 GHz) is his until May 2027**, so the
+X-band panel and a coupon of that head's stack-up come before its schematic. Its amplifier's data sheet is read (it needs -5 V and an order of supplies); a shared FieldFox to 26.5 GHz may be used for bring-up. The digitizer (DroneSAR-D) is not started; what it must do is in
 `docs/HEAD_INTERFACE.md`. What Jason decided is in section 2 of
 [`PLAN.md`](PLAN.md), what is open in section 14, what comes next in section 15. The first
 session was planning by Claude Fable; the design is by Claude Opus, with Jason going through

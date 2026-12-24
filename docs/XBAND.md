@@ -1,7 +1,9 @@
 # DroneSAR-X: the X-band head, begun
 
 **A plan, begun 2026-12-24 on Jason's word ("Start the X band design and antennas too"). No part is chosen for good, no schematic is
-drawn, nothing is ordered.** Every number is computed or read from a data sheet, and says which; nothing is measured. What two surveys
+drawn, nothing is ordered.** Jason the same day: the receiver chip is taken without an evaluation board ("I'll risk it"); the
+20 GHz network analyzer is his until May 2027, which puts the antenna and a coupon first; a shared 26.5 GHz handheld analyzer can be
+used for bring-up; and the amplifier's data sheet is in and read. Every number is computed or read from a data sheet, and says which; nothing is measured. What two surveys
 found about parts is in [reference/XBAND_PARTS.md](reference/XBAND_PARTS.md), what a third found about the rules and the band's other
 users in [reference/XBAND_RULES.md](reference/XBAND_RULES.md). This page is what was made of them.
 
@@ -154,23 +156,44 @@ Levels, from the data sheets' typical figures (an estimate; `sim/level_plan.py` 
 | the second split, at each mixer | **+4 dBm** | the same | the receiver chip asks +2 to +6 dBm and has its own amplifier: **no amplifier is needed in the oscillator's path to the mixers** |
 | a band-pass | +7 dBm | BFCN-1052+: 9.7 to 11.95 GHz, 1.3 dB, 53 dB at 5 GHz; 24 at JLCPCB | the oscillator's main output carries its half frequency 30 dB down, and the driver amplifies 5 GHz too |
 | the step attenuator | +4.5 dBm at 0 dB | PE43610: to 13 GHz, 2.5 dB loss, one positive supply, wakes at full attenuation | the C-band head's PE43711 in its 13 GHz form; DigiKey only (3246), so it is consigned |
-| the driver | to +18 dBm | AVA-183A+: 14 dB, 5 V 131 mA, 253 at JLCPCB at $8 | single supply, bias tee inside; it also isolates the oscillator from the amplifier's switching |
-| the amplifier | 22 to 26 dBm | **QPA0813, if its data sheet bears out its page**: 8 to 11 GHz, saturates at 28.5 dBm with 50 % efficiency, 5 V 140 mA at rest, an enable pin | see below |
+| the driver | +7 to +10 dBm wanted, +18 dBm to be had | AVA-183A+: 14 dB, 5 V 131 mA, 253 at JLCPCB at $8 | single supply, bias tee inside; it also isolates the oscillator from the amplifier. **It has 9 to 12 dB more than the amplifier asks, for 0.65 W**: a smaller one is worth a search when the schematic begins |
+| the amplifier | **26 dBm, carrier always on** | **QPA0813** (data sheet Rev. C read 2026-12-24): 8 to 11 GHz, 19.5 dB of gain at 10 to 10.5 GHz, 5 V 140 mA at rest and 215 to 265 mA at this level | see below |
 | the low-pass | -0.4 dB | LFCW-143+: 36 to 38 dB at 20 to 21 GHz | a saturated amplifier's second harmonic is only 20 dB down |
 | the switch | -1.2 dB | ADRF5040: four ways, to 12 GHz, 27 dBm switched hot, 613 at JLCPCB | the only four-way switch found with the power; it wants -3.3 V at 0.02 mA |
-| the jack | **20 to 24 dBm** | | as the C-band head |
+| the jack | **20 to 24 dBm** | | as the C-band head; the amplifier's 26 dBm less 0.4, 1.2 and the lines |
 
 **The amplifier is chosen by the review's rule, not by habit.** A sweep has a constant envelope, so the amplifier may saturate, and a
 saturated one wastes half its supply where a linear one wastes nine tenths. The C-band head got a linear 1 W part because Forstén's
-had one, and pays 2.3 to 2.8 W of heat for 0.1 to 0.25 W. The QPA0813's page says 28.5 dBm at 50 %: about 1.3 W in at full power,
-and at 24 dBm perhaps 1 W (its curves are needed). **Nobody has opened its data sheet**: the maker's site refused the survey's tools, and
-the sheet is marked preliminary ([TO_FETCH.md](TO_FETCH.md)). Unknown until then: whether it needs a negative gate voltage, how fast
-its enable is, its land. The fallback that is documented is the HMC1082LP4E: 26 dBm saturated at 26 %, 5 V 220 mA, a negative gate,
-$104 at DigiKey (474) and 4 at JLCPCB.
+had one, and pays 2.3 to 2.8 W of heat for 0.1 to 0.25 W.
 
-**A negative supply.** The switch needs -3.3 V at 20 uA, and so will the calibration chopper and perhaps the amplifier's gate. The C-band
-head has none. The current is so small that a charge pump followed by 10 kohm and 10 uF (a 1.6 Hz corner) leaves nothing of its
-switching, but it is one more thing that switches on a receiver's board, and its clock has to stay out of 50 kHz to 5.6 MHz.
+**The QPA0813's data sheet, read on 2026-12-24** (Rev. C, July 2026, the production sheet; Jason fetched it, and an older preliminary
+one of June 2025 with the same typical figures and no limits). Its page's figures hold, and four things in the sheet change the
+design. Figures marked "curve" were read by eye off its plots, at 10.0 to 10.5 GHz and 25 °C.
+
+| | the sheet says | what follows |
+|---|---|---|
+| Saturated | 28.5 dBm typical, 26 dBm at least at 10.5 GHz, 50 % efficient (35 % at least), at 16 dBm in. Curve: 29.3 to 30 dBm in our band, 300 to 370 mA | **All of it measured in pulses of 0.1 ms at 10 %.** Our carrier never goes off |
+| **Carrier always on** | one row of the thermal table: 26.4 dBm at 10 dBm in, 260 mA, 0.89 W of heat, the channel 36 °C over the package's base (40 °C/W), at 9 GHz | **This is the point the head is planned at**: 26 dBm at the amplifier is 24 dBm at the jack, which is what the level plan asks. About a third of the supply becomes signal, not half (0.44 W of 1.3 W) |
+| At 10.5 GHz against drive (curve, pulsed) | 5 dBm in: 24.5 dBm out, 200 mA. 7 dBm in: 26.5 dBm. 10 dBm in: 28 dBm, 265 mA, 46 % | In our band it reaches 26 dBm with less drive than at 9 GHz. Heat at 26 dBm: about 0.7 W, a quarter of the C-band amplifier's |
+| Against the drain voltage (curve, pulsed, saturated) | 5.0 V: 29.3 to 30 dBm. 4.5 V: 28.4 to 29.2. 4.0 V: 27.4 to 28.4, and still 50 % | **Power can be set by the drain voltage with the efficiency kept.** A drain supply settable from 4 to 5 V is on the sheet; lower is not, and would be found on the bench, as the C-band head's 3.4 V is |
+| **Supplies** | **-5 V on its bias network (VSS)**, which then sets the 140 mA by itself; or a gate voltage of -1.5 to 0 V set by hand. Limits: 6.5 V on the drain, 20 mA into VSS | The head gets a -5 V rail. What VSS draws is not stated: to measure |
+| **Enable** | **-5 V is on, 0 V is off** (VEN, 3.5 mA at most); the signal follows within 40 ns up and 15 ns down (curve) | A level shifter from the 3.3 V logic, and its sense is inverted. At X-band it is used to turn the transmitter off, not to blank each sweep |
+| **Order of the supplies** | up: bias network and enable, then the drain; down: signal off, drain to 0 V, then the enable | The drain needs a switch that closes only when -5 V is there and opens first. The C-band amplifier needs none |
+| Second harmonic | 23 to 25 dB down saturated, about 30 dB down at 5 to 10 dBm in (curve); third 37 dB down | 0 to +3 dBm at 20 to 21 GHz ahead of the low-pass filter, -33 to -36 dBm after it |
+| Match and gain | input 25 dB, output 17 to 22 dB (curves); gain falls 0.016 dB per °C | no matching parts; nothing to isolate it from the filter |
+| Package | 3 mm QFN, 16 leads and a paddle; RF in on 2, out on 10, both blocked for DC; moisture level 3; ESD class 1A | the paddle carries the heat: vias under it, as the C-band amplifier's. The land is on the sheet's page 11, to be drawn from when the footprint is |
+| Input limit | 23 dBm (pulsed) | the driver's +18 dBm cannot harm it |
+
+So it stays, and for reasons that are now its own: a third of its supply into the antenna where the C-band part manages under a tenth,
+0.7 to 0.9 W of heat, and no matching. What it costs is the negative rail, the order of the supplies and an inverted enable. **Not in
+the sheet: the saturated figures with the carrier always on.** They may well hold (1 W of heat is within its limits by the thermal
+table), but the plan does not lean on it. The fallback, the HMC1082LP4E (26 dBm saturated at 26 %, 5 V 220 mA, a negative gate,
+$104), is worse on every count and stays a fallback.
+
+**A negative supply, now certain.** -5 V for the amplifier's bias network and its enable, and from it -3.3 V at 20 uA for the switch
+and the calibration chopper. The C-band head has none. A charge pump from the 5 V rail makes it, and three things are asked of it:
+its clock stays out of 50 kHz to 5.6 MHz; its ripple is kept off the amplifier's gate, where it would become sidebands on the
+leakage (the evaluation board has 5.1 ohm and 10 uF there, which is a 3 kHz corner: more is needed); and the drain switch watches it.
 
 ## The receivers: one chip each
 
@@ -193,13 +216,44 @@ What is not known, and decides whether this stands:
 
 - **Its noise at 100 kHz to 5 MHz.** No data sheet read gives a mixer's noise below 5 MHz, and gallium arsenide is the noisy
   technology at low frequencies. The amplifier ahead of the mixer inside the chip covers the mixer's noise by its gain, so there is reason to
-  expect it to be fine, and no number. **An evaluation board on the bench, its output looked at from 50 kHz to 5 MHz, settles it before
-  a board is laid out.**
+  expect it to be fine, and no number. An evaluation board on the bench would have settled it before a board is laid out.
+  **Jason, 2026-12-24 (Prompt 8): no evaluation board; "I'll risk it."** What the risk is and what holds it in is the next section.
 - **10.0 GHz is the bottom of its band.** Its curves begin there, with 11 to 12 dB of gain and 23 to 25 dB of image rejection, and show
   no cliff; below 10.0 GHz there is no curve at all. The HMC908A (9 to 12 GHz, the same kind of part, and the only one whose sheet shows
   the outputs flat from 1 Hz) would sit in the middle of its band, and has no stock anywhere before April 2027.
 - **Its outputs are single-ended and must not carry more than 3 mA of DC**, so the first baseband stage differs from the C-band
   head's: capacitors, then a single-ended amplifier that makes the pair.
+
+### The risk taken on the receiver's noise, and what holds it in
+
+**What a noisy receiver would cost** (`sim/system_budget.py x`, its last sensitivity table; 24 dBm, 16 dBi). Flicker noise is taken
+as the flat figure times (1 + corner / frequency). A near echo has a low beat frequency, where that is worst, and is strong, where it
+matters least:
+
+| slant range | beat frequency | sensitivity, flat | corner at 0.3 MHz | 1 MHz | 3 MHz | 10 MHz | cross-polarized ground (estimate) |
+|---|---|---|---|---|---|---|---|
+| 300 m | 0.98 MHz | -48 dB | -47 dB | -45 dB | -42 dB | -38 dB | -26 dB |
+| 600 m | 1.96 MHz | -39 dB | -38 dB | -37 dB | -35 dB | -31 dB | -29 dB |
+| 1000 m | 3.27 MHz | -32 dB | -32 dB | -31 dB | -30 dB | -26 dB | -32 dB |
+| 1500 m | 4.90 MHz | -27 dB | -27 dB | -26 dB | -25 dB | -22 dB | -33 dB |
+
+So a corner up to 1 MHz costs 1 dB where the image has nothing to spare, one at 3 MHz costs 2 dB, and only a corner near 10 MHz
+(6 dB at 1 km) would change what the head can do. Out to 600 m there is room for any of them. That is the size of the bet.
+
+**Three things hold it in, and the design keeps all three:**
+
+1. **The first board measures it by itself.** With the transmitter's switch on its load, the digitizer records each receiver's
+   noise from 50 kHz to 5 MHz, and the calibration sample gives the gain to refer it to the input. No instrument above 6 GHz is
+   needed, and it is the first step of the X-band head's bring-up.
+2. **The HMC908A fits the same pads.** Read in both data sheets on 2026-12-24: the two chips have the same 32 terminals in a 5 mm
+   square, with RF on 3, the oscillator on 11, the outputs on 18 and 20, the supplies on 6, 28 and 29 and ground on the same seven
+   pins. The HMC908A is the one whose sheet shows its outputs flat from 1 Hz, and it sits in the middle of its band at 10 GHz. It
+   differs in three ways the board must allow for: a ceramic package (4.9 mm) where the HMC1113 is plastic (5.0 mm), so the land
+   pattern is drawn from both drawings; 5 V on pin 6 where the HMC1113 takes 4 V, so that regulator's voltage is set by a resistor;
+   and its outputs may carry 5 mA where the HMC1113's may carry 3. The survey found no stock of it before April 2027 (not checked
+   again).
+3. **The sweep time is a setting.** Beat frequencies go as one over the sweep time: at 0.5 ms each is doubled and the flicker
+   counts half as much, at the price of the 5.6 MHz the interface carries being reached at 860 m, not 1700 m.
 
 **The filter ahead of each receiver** has less to keep out than at C-band, and one thing more: marine radars at 9.3 to 9.5 GHz, a megawatt
 of pulses near any coast. No chip filter found has a specified rejection there. Two candidates: BFHK-9901+ (8.6 to 10.9 GHz, 3 dB, 89 dB
@@ -241,13 +295,28 @@ playing card. Sixteen patches would give 2.5 dB more each way, and pay for it ei
 aircraft cannot hold on its track, or one 18 degrees high, which lights only half the swath from 110 m. **At 10 GHz the feed board has to
 be the low-loss one**: on FR-4 the lines to eight patches lose 2.6 dB, and the panel is no better than four patches.
 
-## What the bench cannot yet do
+## The bench at 10 GHz: a network analyzer, until May 2027
 
-The vector network analyzer stops at 6 GHz, the spectrum analyzer at 7 GHz, the software radios at 6 GHz. An X-band head needs, to be
-brought up as the C-band one is: something that shows a spectrum at 10 to 10.5 GHz and at 20 to 21 GHz, a power reading at 10 GHz, and a
-return-loss measurement of the antennas. `~/lab-instrument-control` lists an 8720ES network analyzer to 20 GHz, which would do the
-antennas, the filters and the lines if it is at hand. The synthesizer can be watched at half frequency, on the oscillator's own
-second output, with what the bench has now. A list for Jason is in [TO_FETCH.md](TO_FETCH.md).
+The bench's own network analyzer stops at 6 GHz, its spectrum analyzer at 7.5 GHz and the software radios at 6 GHz. From
+`~/lab-instrument-control/inventory.csv` and `hp/hp.md` (read 2026-12-24) and Jason's word the same day:
+
+| instrument | reaches | what it does for this head | at hand? |
+|---|---|---|---|
+| **HP 8720ES network analyzer** | 50 MHz to 20.05 GHz, two ports | Return loss and port-to-port coupling of the antennas, coupling between two panels, and the lines, launches, dividers and filters of the board. A full two-port calibration with the 3.5 mm kit (85052B/D) was made on it on 2026-10-19 with `hp/hp_87xxES.py` and `vna_measure.py`, which write Touchstone files. A good load then read 41 and 46 dB down on its two ports from 8 to 20 GHz (medians; the load was the calibration's own, so that reads kindly) | **Jason: it works, and he has it until May** |
+| HP 8719ES network analyzer | 50 MHz to 13.51 GHz | The same, and enough for 10.5 GHz | named in the inventory with no room: to ask |
+| **Keysight FieldFox N9918B** | 30 kHz to 26.5 GHz | With its spectrum mode, the one instrument listed that shows the head's own output at 10 GHz and its harmonic at 20 to 21 GHz. Which modes this one has is to be looked at on it | **Jason: shared, and it can be used for bring-up** |
+| The bench's spectrum analyzer and software radios | 7.5 and 6 GHz | The synthesizer, watched on the oscillator's half-frequency output at 5.0 to 5.25 GHz: the lock, the sweep's shape, the spurs and the noise (6 dB under what they are at 10 GHz) | yes |
+| The head with the digitizer | | The receivers' noise and gain, as above | when built |
+
+**A network analyzer measures what it drives: it does not show the head's own spectrum or power.** (Its option 089, frequency
+offset, may allow more; that is to be read in its manual, not assumed.) For those there is the FieldFox for the bring-up, since it is shared and not to be counted on from day to day; and for every day, the transmitter's power
+from a detector on the head itself (the C-band head reads its amplifier's own; whether the QPA0813 has one is in the data sheet
+nobody has opened), and its harmonic taken on the low-pass filter's data sheet.
+
+**What "until May" asks.** The parts of this head that only the 8720ES can measure are passive, cheap and quick to make, and none
+of them needs the head: the lines and launches of its stack-up, its divider and filter lands, and the antenna panel. So they go
+first, as two boards: a coupon on the head's own six layers, and the X-band panel on RO4350B. A board ordered at JLCPCB is on the
+bench in two to three weeks (my estimate, not a quote), so both can be measured in February or March, with time for a second try. The head itself should be on the bench in April to have the analyzer on its ports. [TO_FETCH.md](TO_FETCH.md) has the rest.
 
 ## What others built
 
@@ -271,15 +340,22 @@ triangular sweep, an octocopter at 50 to 150 m: this plan with a quarter of the 
 
 ## What comes next, in order
 
-1. **Jason opens the QPA0813's data sheet** and puts it in `datasheets/`: the amplifier's block waits for it.
-2. The two questions for ARRL, and a licence search at the flying site ([TO_FETCH.md](TO_FETCH.md)).
-3. An HMC1113 evaluation board, or two chips on a scrap board, for the noise below 5 MHz. Without it the receiver is a hope.
-4. `sim/pll_sweep.py` and `sim/level_plan.py` given X-band tables properly (today's figures come from the C-band scripts with numbers
-   swapped in a session), then the loop's values, the retrace and the levels.
-5. The field solves: line, launch, divider, filter lands.
-6. Stock and price by script for every part named here, on the day the schematic begins.
-7. Only then `xhead/gen/circuit.py`, begun from the C-band head's: the header, power, clock, housekeeping and baseband blocks carry over nearly
-   whole.
+Changed on 2026-12-24 by two things Jason said (Prompt 8): no evaluation board, and the 8720ES only until May.
 
-**The C-band head is built and measured first.** Its bring-up answers four things this plan guesses at: the reference's real noise, the
-leakage between two real antennas, how well the loop model predicts, and whether the stack sheds its heat.
+1. **The X-band panel and a coupon of the head's stack-up, for the 8720ES while it is here.** The panel is the C-band one scaled
+   ([ANTENNA.md](ANTENNA.md)), so it follows the C-band panel's solve by days. The coupon carries what the field solves design:
+   a line, a pair of launches, the divider, the lands of both filters. Both are passive, and need no part whose data sheet is missing.
+2. ~~Jason opens the QPA0813's data sheet~~ Done 2026-12-24, and read: the transmitter section above. It adds a -5 V rail, a drain
+   switch and an inverted enable to the schematic.
+3. `sim/pll_sweep.py` and `sim/level_plan.py` given X-band tables properly (today's figures come from the C-band scripts with numbers
+   swapped in a session), then the loop's values, the retrace and the levels.
+4. The field solves: line, launch, divider, filter lands. They are what the coupon is made from.
+5. Stock and price by script for every part named here, on the day the schematic begins.
+6. `xhead/gen/circuit.py`, begun from the C-band head's: the header, power, clock, housekeeping and baseband blocks carry over nearly
+   whole. The receiver's pads and rails take either chip (above), and its noise is the first thing the first board measures.
+7. The two questions for ARRL, and a licence search at the flying site ([TO_FETCH.md](TO_FETCH.md)): before anything radiates, not
+   before the design.
+
+**The C-band head is still built first**: it is laid out and passes its gates, and its bring-up answers four things this plan
+guesses at: the reference's real noise, the leakage between two real antennas, how well the loop model predicts, and whether the
+stack sheds its heat. What moved ahead is only the passive X-band hardware, because of the analyzer.

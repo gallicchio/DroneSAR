@@ -51,7 +51,7 @@ patch by the same length, by symmetry, so the patches stay in step over the whol
 to be. Three columns need a split of one part to two, which wants a line of about 106 ohm, 0.22 mm wide, on a board whose
 tracks are promised within 20 %. And mirrored pairs cancel each other's cross-polarization; a third column has no partner. The 20 to
 30 degrees was a round figure for "gain without losing the heading": 37 and 19 degrees stand either side of it for the same reasons.
-**This is Jason's to overrule**: if 15 dBi in 105 mm matters more than the simpler feed, the unequal split can be drawn and solved.
+**Jason, 2026-12-24 (Prompt 8): "lets stick with the easier panel."** So 2 x 2 it is, with the feed that splits in two.
 
 ## How a patch is fed: through a slot, over air
 
@@ -106,7 +106,7 @@ The lines that join the patches lose power on the way, and they lose it twice, s
 | 4 x 2 | FR-4, 0.8 mm | 0.20 dB | 109 mm: 2.2 dB | 14.5 dBi |
 | 4 x 2 | **RO4350B, 0.51 mm** | 0.07 dB | 0.8 dB | **16.0 dBi** |
 
-**Taken: RO4350B, 0.51 mm, two layers, which JLCPCB makes.** For four patches it buys 0.8 dB an antenna, 1.6 dB in the image, and for
+**Taken, and confirmed by Jason on 2026-12-24 ("RO4350B is fine"): RO4350B, 0.51 mm, two layers, which JLCPCB makes.** For four patches it buys 0.8 dB an antenna, 1.6 dB in the image, and for
 eight 3 dB; its permittivity is also held where FR-4's is not, and the slots' tuning depends on it. What it costs is not yet known:
 JLCPCB's notice of 2023 said from $99.50 for five boards of 100 x 100 mm, and prices changed in 2026 ([TO_FETCH.md](TO_FETCH.md)). The
 patch board stays FR-4 at a few dollars. **A first panel on FR-4 throughout is a fair way to learn the construction for $10**, and
@@ -138,6 +138,8 @@ What the solves have taught so far, in the order they were run on 2026-12-24:
 | h | the patch at 17.86 mm | 5.73 and 5.75 GHz: 50 MHz under the straight line, as series d's patch had been. Both ports 14 dB or better over 4.7 to 4.8 %, 26 and 39 dB deep; the ports at -48 dB; cross-polarization 23 to 26 dB down; 93 % radiated; 10.1 dBi |
 | i | series h with the patch board misplaced 0.2 mm across the mirror plane (the H port driven) | **The isolation holds: -47 dB**, 1.4 dB worse. **But the match moved up 90 MHz, which 0.2 mm cannot do to a patch.** The mesh had done it: in some cases the smoothing had put a line between the two lines that belong to a patch edge, and in others not, and with one there the metal is in effect a little larger. That is the 50 MHz of series d and h. The mesher now takes such a line out (`keep_edges`) |
 | j | 17.92 mm, with the mesh corrected | Higher again: the H port at 5.87 GHz (52 dB deep; 14 dB or better from 5.73 to 6.01 GHz, 4.8 %), the V port at 5.94 GHz and only 17 dB deep, its short wide stub now out of tune. The ports at -45 dB; cross-polarization 24 to 28 dB down. **So the mesh, not the copper, has been setting the last 1 to 2 % of frequency all day**, and more tuning on this mesh is not worth its fifteen minutes: the next solve is this case on a finer one |
+| k | series j on a mesh one and a half times finer in the plane (0.13 mm at the edges where j had 0.2; 2.0 million cells, 23 minutes a port) | **The corrected mesh was right to 10 and 20 MHz**: the H port at 5.86 GHz (14 dB or better from 5.72 to 5.99 GHz, 4.7 %), the V port at 5.92 GHz (5.78 to 6.05 GHz, 4.7 %) and now 29 dB deep, so its stub was not out of tune: series j's mesh had been too coarse for a stub 2 mm wide. The ports at -44 dB; cross-polarization 24 to 29 dB down; 93 %. **The two ports sit 60 MHz apart and both too high**, by 65 and 125 MHz at the middle of their 14 dB widths |
+| l | **the patch no longer square**: 18.02 mm along x, which the H port's resonance follows, and 18.11 mm along y for the V port; the finer mesh | running as this is written |
 
 The second lesson is the one worth keeping: *an aperture-coupled patch needs a slot about a fifth of a wavelength long to couple
 through 3 mm of air, a patch is under half a wavelength, and two such slots at right angles do not fit under it side by side.* That
@@ -170,15 +172,50 @@ neighbours. The targets of the table at the top are for the panel. For one patch
 | gain of one patch on its 64 mm ground | | 10.1 dBi |
 | backwards, against forwards | | 15 to 18 dB down |
 
-**Not settled: the patch's size and the stubs' lengths to better than 1 to 2 %.** That is 60 to 120 MHz, the mesh moves the match
-by as much, and the band has 10 MHz to spare. A finer mesh will narrow it; a first board on the network analyzer and a second
-board will finish it, as for any patch antenna.
+**Settled to about 20 MHz in the model, and not yet centred.** A mesh one and a half times finer (series k) moved the two matches
+by 10 and 20 MHz, so the model's own error is now a third of a percent, where the uncorrected mesh had been wrong by 1 to 2 %. What
+is left is to centre them: each port's resonance follows the patch's side that its current runs along, so the two sides differ by
+0.09 mm (series l). **The model is one thing and the board another**: the FR-4 above the patch (4.4 assumed) and the 3 mm of air
+move a real patch by more than 20 MHz, and the band has 10 MHz to spare. A first panel on the network analyzer and a second
+panel will finish it, as for any patch antenna.
 
 **The match is as wide as the band and no wider.** 4.7 to 5.0 % at 14 dB is 270 to 290 MHz, and the band is 275. Nothing is left for
 the air gap's tolerance (0.1 mm in 3 mm moves the resonance by tens of MHz, an estimate) or for the etch. At 10 dB of return loss,
 which costs 0.3 dB more than 14 dB does, the same patch is good over about 8 %. So either the target is the wrong one for the edges
 of the band, or the patch needs more width: more air with the slot and stub tuned again, or a second patch stacked over the first.
 That is a choice to make with the panel's solve in hand, not before.
+
+## The panel's feed: two networks on one layer, on paper
+
+Not drawn in copper and not solved: the plan that the panel's solve will test. Both feed networks lie on the back of the feed
+board and may not cross. With the "T" patch each line comes to its slot from one fixed side, and a patch may be mirrored to choose
+which. Mirroring a patch left to right turns its H port over (its neighbour must then be fed half a wavelength of line later, 15 mm);
+mirroring it top to bottom does the same to its V port.
+
+```
+              ┌───────── V ──────────┐
+              │                      │          The four patches are mirrored in both directions about the
+           ┌──┴───┐              ┌───┴──┐       panel's centre, each with its V slot outwards.
+           │  ·   │              │   ·  │
+           │ ─────┼──────┬───────┼───── │       H: the inner network. A bar joins each row's two patches, a
+           └──────┘      │       └──────┘       trunk joins the bars, and its jack stands on the trunk, between
+                         H ◄── H jack                  the rows.
+           ┌──────┐      │       ┌──────┐
+           │ ─────┼──────┴───────┼───── │       V: the outer network. A bar above the top row and one below
+           │  ·   │              │   ·  │       the bottom row, joined down one side of the board, with its
+           └──┬───┘              └───┬──┘       jack on that side.
+              │                      │
+              └───────── V ──────────┴─── round the side to the upper bar; V jack
+```
+
+Why this and not something simpler: if both networks are fed from the middle they cross at the middle, and if each is fed from an
+edge they cross in a corner. One inside the other does not cross. The mirrored pairs are also what cancels the leak between the
+two polarizations and the cross-polarized field at the beam's centre, on top of what the "T" does in each patch.
+
+What it costs: the V network's lines are longer, about 90 mm to a patch against 70 for H (0.6 and 0.5 dB on RO4350B, where the
+table above took 0.4 dB), and a half-wavelength section is right at one frequency only: at the band's edges it is 4 degrees out,
+which the panel's solve will show as cross-polarization rising off centre frequency. Jacks that stand on the back of the board,
+not at its edge, shorten both networks and point the cables at the aircraft.
 
 ## Where to point it
 
@@ -198,7 +235,7 @@ that needs the gain. The mount should allow 10 to 20 degrees, because the first 
 
 ## Not done, in the order it will be
 
-1. **The patch's size and its stubs settled on a finer mesh.** The rest of one patch is at its target in the model: the table
+1. **The patch centred** (series l, on the finer mesh). The rest of one patch is at its target in the model: the table
    above.
 2. **The panel of four**: two feed networks on one layer, each splitting twice, with the pairs mirrored. Solved whole: about 4
    million cells, an hour or two.

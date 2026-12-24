@@ -48,7 +48,8 @@ RANGES = (150.0, 300.0, 600.0, 1000.0, 1500.0, 2000.0)
 # (docs/XBAND.md, "The rules"); both directions make image.
 X = dict(P, f_lo=10005e6, f_hi=10495e6, t_gap=0.0,
          cases=((20.0, 16.0, 5.0), (24.0, 16.0, 6.5), (24.0, 18.5, 6.5)),
-         gamma_db=-13.0)        # ESTIMATE: rough ground reflects a little more at 3 cm than at 5 cm (+2 dB taken)
+         gamma_db=-13.0,        # ESTIMATE: rough ground reflects a little more at 3 cm than at 5 cm (+2 dB taken)
+         corners=(0.3e6, 1e6, 3e6, 10e6))   # receiver noise corners to try: its chip's noise below 5 MHz is in no data sheet
 
 
 def db(x):
@@ -129,6 +130,29 @@ def main(p=P):
             row += f" {db(nesz):.0f} dB |"
         s0 = p["gamma_db"] + db(math.sin(graz))
         print(row + f" {s0:.0f} and {s0 + p['cross_db']:.0f} dB |")
+
+    if p.get("corners"):
+        # A receiver whose noise is not flat: power density (1 + fc / f) times the flat figure, the usual shape of flicker noise.
+        # A near echo has a low beat frequency, where that is worst, and is strong, where it matters least.
+        pt, gd, nf = p["cases"][1]
+        print("\n### If the receiver's noise rises at low frequencies\n")
+        print(f"The sensitivity at {pt:.0f} dBm and {gd:g} dBi again, with the receiver's noise taken as (1 + corner / beat frequency) times")
+        print("its flat figure, and what is left over the cross-polarized ground, the weaker of the two echoes (an estimate):\n")
+        print("| slant range | beat frequency | flat |" + "".join(f" corner at {fc/1e6:g} MHz |" for fc in p["corners"]) + " cross-polarized ground |")
+        print("|---|---|---|" + "---|" * len(p["corners"]) + "---|")
+        for r in RANGES:
+            if r <= p["h"]:
+                continue
+            graz = math.asin(p["h"] / r)
+            d_g = d_r / math.cos(graz)
+            pavg = undb(pt) * 1e-3 * (p["t_sweep"] / pri) / p["n_tx_pol"]
+            flat = db(2.0 * (4 * math.pi) ** 3 * r ** 3 * p["v"] * K * T0 * undb(nf) * loss / (pavg * undb(gd) ** 2 * lam ** 3 * d_g))
+            cross = p["gamma_db"] + db(math.sin(graz)) + p["cross_db"]
+            row = f"| {r:.0f} m | {beat(r)/1e6:.2f} MHz | {flat:.0f} dB |"
+            for fc in p["corners"]:
+                n = flat + db(1.0 + fc / beat(r))
+                row += f" {n:.0f} dB ({cross - n:+.0f}) |"
+            print(row + f" {cross:.0f} dB |")
 
     print("\n### Leakage into the first LNA\n")
     powers = sorted({c[0] for c in p["cases"]})

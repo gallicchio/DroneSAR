@@ -715,3 +715,21 @@ Sources: [47 CFR 97.305](https://www.ecfr.gov/current/title-47/chapter-I/subchap
 [an amateur's 10 GHz FM-CW radar (S53MV)](https://antena.fe.uni-lj.si/literatura/S53MV/wxradar/rfhead.html),
 [isolation between patch boards at 24 GHz](https://www.mdpi.com/1424-8220/22/22/8972);
 the full lists are in the three survey files.
+
+## Prompt 8 (2026-12-24, 10:15)
+
+> Yes 8720ES works, but I only have it until May. Look at lab-instrument-control or something like that for the inventory.
+>
+> As for decision, lets stick with the easier panel. RO4350B is fine. I'll fetch the data sheets as soon as I can. I don't want to buy a HMC1113 eval board. I'll risk it.
+
+## Prompt 9 (2026-12-24, 10:21, while Prompt 8 was being answered)
+
+> Data sheets are in.
+
+## Prompt 10 (2026-12-24, 10:24, the same)
+
+> FieldFox N9918B is shared, but can be used for bring up.
+
+## Prompt 11 (2026-12-24, 10:38, the same)
+
+> OpenRouter has more credits now, and Kimi can be run as a reviewer.
