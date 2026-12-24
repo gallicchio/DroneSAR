@@ -860,6 +860,6 @@ Sources: the data sheets in `datasheets/` (LMX2491, PE43711, QPA9501, QPA0813, S
 
 > I have no strong opinion on the things to decide. Your Defaults sound good.
 
-## Prompt 13 (2026-12-24, 12:58, while Prompt 12 was being answered)
+## Prompt 13 (2026-12-24, 12:56, while Prompt 12 was being answered)
 
 > Keep going to get a reviewed board ready to submit.
