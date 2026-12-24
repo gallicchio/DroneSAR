@@ -1,0 +1,113 @@
+# The first head on the bench
+
+What to do with the first DroneSAR-C, in an order in which each step only trusts what the step before has shown. Each has what to expect, and what it
+means if something else comes. Expected values are computed (`sim/level_plan.py`, `sim/pll_sweep.py`, `sim/supply_drop.py`, `sim/thermal.py`) or typical values from data
+sheets. **Nothing here is measured yet**: write what you find beside them.
+
+**Nothing radiates.** Every jack goes into a cable, an attenuator or a load. That needs no licence; an antenna does ([PLAN.md](../PLAN.md) section 9).
+
+## Three ways to break it
+
+| do not | because |
+|---|---|
+| switch the amplifier on with a transmit jack open | it has no isolator. A 50 ohm load on both transmit jacks, always |
+| join a transmit jack to a receive jack without 40 dB between them | the receive jack takes +20 dBm at most, the transmitter gives up to 28 |
+| run the amplifier for more than a minute without a fan | in still air its junction passes the maker's 170 C (201 C computed at 200 mW with 40 C air) |
+
+The spectrum analyzer wants its own 30 dB attenuator, good for 1 W, on the transmit side.
+
+## What is needed
+
+- Two supplies: 6.0 V with its limit at 1.2 A to begin with, 12 V with its limit at 50 mA. A fan.
+- Any 3.3 V board that can shift bits on the header's control lines ([HEAD_INTERFACE.md](HEAD_INTERFACE.md) has pins and rules).
+- The spectrum analyzer (to 7 GHz), an oscilloscope of 100 MHz or more, the VNA (to 6 GHz).
+- A signal at 5.8 GHz a megahertz from the oscillator's: the X310 with a UBX board, whose clock is not the head's.
+- Two 50 ohm loads, attenuators of 30, 20 and 10 dB, two MMCX cables, 20 to 30 m of low-loss coax.
+
+## The steps
+
+**0. Before power.** Look at every shield, jack and chip under a microscope; leave the shield covers off. Ohms from each test point to GND, one lead each way: none near zero.
+
+**1. Supplies, header lines open.** Bring V6 up slowly with V12 off, then V12.
+
+| test point | volts | |
+|---|---|---|
+| TP1 V6, TP2 V12 | as supplied | their protection diodes stand across them, not in series: a supply the wrong way round is short-circuited, and its current limit does the rest |
+| TP3 5V PA, TP4 5V RX | 5.0 | |
+| TP5 9V | 9.0 | needs V12 |
+| TP6 3V3 PLL, TP8 3V3 D | 3.3 | |
+| TP7 3V VCO | 3.0 | |
+
+About 0.85 A from V6 with the amplifier off (its typical values added up). Much more: something is in backwards or shorted. Much less: a receiver chip is not soldered under its middle.
+The 5 V regulator for the receivers carries 0.82 of its 1 A: **feel it, then measure its drop and its temperature** with the fan off and on.
+
+**2. The I2C parts.** The identity chip, the thermometer (0x48) and the monitor converter (0x49) answer. The converter's readings of V6 and 9 V, each a third of the truth, agree with a voltmeter. This proves the header, the pull-ups and your bit shifting.
+
+**3. The clock.** 50 MHz at the CLK jack, 3.3 V behind 50 ohm, and LVDS on pins 17 and 18 with 100 ohm across them. **Measure its phase noise**: its data sheet gives none and the
+synthesizer multiplies it by 116 (41 dB).
+
+**4. The synthesizer, one frequency.** Read a register back first. Then 5787.5 MHz: LOCK high, one line at the SYN jack near 0 dBm.
+
+| offset | expected, dBc/Hz |
+|---|---|
+| 100 kHz | -105 |
+| 1 MHz | -117 |
+| 3 MHz | -129 |
+
+Worse by the same amount everywhere inside 300 kHz: the clock. A hump near 300 kHz: the loop's phase margin. Then 5655 and 5920 MHz, and both ends again with a hair drier on the
+oscillator: the monitor converter shows the tuning voltage, which must stay between 2.2 and 5.6 V.
+
+**5. The sweep.** 5655 to 5920 MHz in 1 ms. On the analyzer a flat top 265 MHz wide, 0.6 dB or less from end to end.
+
+**6. The receivers, transmitter off.** The oscillator stands still at 5787.5 MHz; the X310 gives a line 1 MHz above it, -60 dBm at a receive jack through a 20 dB attenuator at the jack.
+
+- 1 MHz on I and Q, 90 degrees apart. **Which one leads tells the sign**: write it into HEAD_INTERFACE.md. The gain from jack to header is 53 dB.
+- Move the X310 to 1 MHz below: the other one leads. How well one side is suppressed is the I/Q balance; expect 30 dB before any correction, more after it.
+- **Look for a line at 600 to 900 MHz on every echo jack.** There should be none. If there is, the baseband amplifiers oscillate; a larger capacitor in place of the 10 pF across
+  each one's inputs is the first cure (`sim/if_stability.py`).
+- Load on the jack: noise of 324 nV/rtHz at the header around 1 MHz. That is the 2.9 dB noise figure.
+- Covers on: do it again. Anything that changes is worth a note.
+
+**7. The transmitter.** Loads on both jacks, fan on, V6's limit to 2 A. TX_SEL 00 (the dummy load), attenuator 31.75 dB, PA_EN high: the current steps up. PA_EN low, TX_SEL 01, PA_EN
+high: about -4 dBm at H through the 30 dB attenuator. Then down in steps:
+
+| attenuator | at the jack | |
+|---|---|---|
+| 20 dB | 8 dBm | |
+| 8 dB | 20 dBm | 100 mW |
+| 4 dB | 24 dBm | 250 mW; the firmware stops here |
+
+- The second and third harmonics are above our analyzer: borrow one, before anything radiates.
+- Write down the current at each step: the simulation assumes 0.8 A.
+- V lies some 32 dB under H while H transmits, 27 at least: that is the switch's own figure at 6 GHz, and the limit of how pure a polarization this head can send. The thermometer inside the can tells the fan's story; watch it for ten minutes.
+
+**8. Can the transmitter be heard in the receivers?** Loads on all four jacks, 24 dBm, the sweep running. Whatever is above the noise of step 6 leaks inside the head. The covers and the walls
+between them are estimated at 38 dB; the first number for that is this one.
+
+**9. A cable as the only target.** H, 50 dB of attenuators, the long coax, receive jack 1.
+
+**The standard sweep hides a cable.** Its beat is 265 Hz for each ns, and the receivers' high-pass filter near 90 kHz is made to silence exactly such near things:
+
+| cable (0.85 c) | delay | beat, 1 ms sweep | through the filter | beat, 0.2 ms sweep | through the filter |
+|---|---|---|---|---|---|
+| 10 m | 39 ns | 10 kHz | -38 dB | 52 kHz | -12 dB |
+| 20 m | 78 ns | 21 kHz | -26 dB | 104 kHz | -5 dB |
+| 30 m | 118 ns | 31 kHz | -19 dB | 156 kHz | -2 dB |
+
+So sweep in 0.2 ms. The loop follows it: settled 11 us after the corner, 0.8 kHz rms of error (computed). One clean peak at the right place, and as wide as 265 MHz allows, closes stage 3 of the plan. The attenuators'
+and the cable's loss are known, so its height checks the whole level plan at once.
+
+**10. The calibration path.** TX_SEL 00, attenuator 31.75 dB, CAL_CHOP at 500 kHz: a line 500 kHz from the leakage in both receivers. It is worth nothing as a number, everything as a habit: the same
+number tomorrow means the same radar.
+
+## What the first board has to answer
+
+| question | step |
+|---|---|
+| Is the clock quiet enough? | 3, 4 |
+| Do the baseband amplifiers oscillate? | 6 |
+| What does the power amplifier draw, and how hot does it get? | 7 |
+| Does the amplifier hold its gain to 5920 MHz? It is specified to 5900 | 7 |
+| Does the receivers' regulator stay in its limits? | 1 |
+| How much leaks from transmitter to receivers inside the head? | 8 |
+| Which sign has an echo in I + jQ? | 6 |

@@ -20,6 +20,7 @@ each step himself.
 | [`docs/SYSTEM.md`](docs/SYSTEM.md) | The computed numbers and the choices they settled |
 | [`docs/LAYOUT.md`](docs/LAYOUT.md) | The head's layout, choice by choice, with what checks it |
 | [`docs/HEAD_INTERFACE.md`](docs/HEAD_INTERFACE.md) | What crosses between head and digitizer, pin by pin; the bench use |
+| [`docs/BRINGUP.md`](docs/BRINGUP.md) | The first head on the bench: ten steps, what each should show, what it means if it does not |
 | [`docs/reviews/`](docs/reviews/) | What outside readers found, and what was done about each |
 | [`docs/PARTS.md`](docs/PARTS.md), [`docs/DATASHEETS.md`](docs/DATASHEETS.md) | Each part and why; what was read. [`head/docs/BOM.md`](head/docs/BOM.md) is the priced list |
 | [`docs/reference/FORSTEN_SCHEMATIC.md`](docs/reference/FORSTEN_SCHEMATIC.md) | His radar's schematic, transcribed from the PDF: every part, value and note. A summary, then all 20 sheets |

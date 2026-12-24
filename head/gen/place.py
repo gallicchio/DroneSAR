@@ -384,7 +384,7 @@ def power():
     shunt("R4301", "9V0", (16.4, 47.5), "D")
     shunt("R4302", "FB_9V", (16.4, 49.4), "D")
     for k in range(9):
-        put("TP%d" % (k + 1), 8.2 + 2.1 * k, 55.9, 0)
+        put("TP%d" % (k + 1), 7.7 + 2.2 * k, 55.9, 0)
 
 
 def feet(ref):

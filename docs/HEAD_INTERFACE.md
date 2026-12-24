@@ -115,6 +115,8 @@ filtered; how far down is a number for the digitizer's design. No order is asked
 
 ## On the bench, before there is a digitizer
 
+Step by step, with the values to expect: [BRINGUP.md](BRINGUP.md). In short:
+
 - A lab supply on V6 and V12 with its current limit at 2 A and 50 mA.
 - **A fan.** In still air the amplifier passes its maker's 170 C limit (computed, `sim/thermal.py`).
 - Loose leads from any 3.3 V FPGA board or microcontroller to the control lines.
