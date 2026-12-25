@@ -14,6 +14,7 @@ The three reviews by agents of the author's own maker (the schematic, the layout
 | [`watch_spend.py`](watch_spend.py) | stops a run paid through OpenRouter at a sum (Hertz to Heart's script) |
 | [`ORDER_REVIEW_PROMPT.md`](ORDER_REVIEW_PROMPT.md) | the brief for a review of the order's files alone: five tables, from which way round each part goes to the order form |
 | [`make_package.py`](make_package.py) | makes the copy such a reviewer is given, **outside the repository**: the release, the board, JLCPCB's drawings, the interface, the pictures and the data sheets, with no history, no chat log and no names |
+| [`DIGITIZER_REVIEW_PROMPT.md`](DIGITIZER_REVIEW_PROMPT.md), [`make_package_d.py`](make_package_d.py) | the brief for the second board, and what makes its copy: the board, the sheets, the netlist, the interface, pictures plotted from the cleaned copy; the author's reasons lie in a folder to be read last |
 | [`start_order_review.sh`](start_order_review.sh) | makes that copy and starts one reviewer in it, with a watcher on what it spends |
 
 ## Starting a reviewer

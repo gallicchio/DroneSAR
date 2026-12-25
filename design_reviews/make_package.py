@@ -108,4 +108,5 @@ def main():
     print("%d files and %d data sheets in %s" % (n, len(os.listdir(os.path.join(out, "datasheets"))), out))
 
 
-main()
+if __name__ == "__main__":
+    main()
