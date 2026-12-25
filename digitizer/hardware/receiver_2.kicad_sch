@@ -2190,9 +2190,9 @@
 					)
 				)
 				(pin tri_state line
-					(at 25.4 7.62 180)
+					(at 25.4 30.48 180)
 					(length 5.08)
-					(name "LED4"
+					(name "LED1"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -2217,24 +2217,6 @@
 							)
 						)
 					)
-					(number "M14"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-				)
-				(pin tri_state line
-					(at 25.4 22.86 180)
-					(length 5.08)
-					(name "LED2"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
 					(number "N13"
 						(effects
 							(font
@@ -2244,88 +2226,16 @@
 					)
 				)
 				(pin tri_state line
-					(at 25.4 30.48 180)
+					(at 25.4 7.62 180)
 					(length 5.08)
-					(name "LED1"
+					(name "LED4"
 						(effects
 							(font
 								(size 1.02 1.02)
 							)
 						)
 					)
-					(number "N14"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at 25.4 -30.48 180)
-					(length 5.08)
-					(name "IO7"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-					(number "P14"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at 25.4 0 180)
-					(length 5.08)
-					(name "IO1"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-					(number "P15"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at 25.4 -35.56 180)
-					(length 5.08)
-					(name "IO8"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-					(number "R13"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at 25.4 -25.4 180)
-					(length 5.08)
-					(name "IO6"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-					(number "R14"
+					(number "P13"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -2343,6 +2253,78 @@
 							)
 						)
 					)
+					(number "P14"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 25.4 -35.56 180)
+					(length 5.08)
+					(name "IO8"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "R12"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 25.4 -25.4 180)
+					(length 5.08)
+					(name "IO6"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "R13"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 25.4 -15.24 180)
+					(length 5.08)
+					(name "IO4"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "R14"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin tri_state line
+					(at 25.4 22.86 180)
+					(length 5.08)
+					(name "LED2"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
 					(number "R15"
 						(effects
 							(font
@@ -2352,9 +2334,9 @@
 					)
 				)
 				(pin bidirectional line
-					(at 25.4 -5.08 180)
+					(at 25.4 0 180)
 					(length 5.08)
-					(name "IO2"
+					(name "IO1"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -2362,6 +2344,24 @@
 						)
 					)
 					(number "R16"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 25.4 -30.48 180)
+					(length 5.08)
+					(name "IO7"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "T13"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -2388,9 +2388,9 @@
 					)
 				)
 				(pin bidirectional line
-					(at 25.4 -15.24 180)
+					(at 25.4 -5.08 180)
 					(length 5.08)
-					(name "IO4"
+					(name "IO2"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -4973,9 +4973,9 @@
 					)
 				)
 				(pin input line
-					(at -20.32 35.56 0)
+					(at -20.32 10.16 0)
 					(length 5.08)
-					(name "ADA_D0"
+					(name "ADA_D5"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -5009,9 +5009,9 @@
 					)
 				)
 				(pin input line
-					(at -20.32 30.48 0)
+					(at -20.32 -5.08 0)
 					(length 5.08)
-					(name "ADA_D1"
+					(name "ADA_D8"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -5019,78 +5019,6 @@
 						)
 					)
 					(number "C1"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -20.32 0 0)
-					(length 5.08)
-					(name "ADA_D7"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-					(number "C2"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -20.32 -25.4 0)
-					(length 5.08)
-					(name "ADA_D12"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-					(number "C3"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -20.32 25.4 0)
-					(length 5.08)
-					(name "ADA_D2"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-					(number "D1"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -20.32 -30.48 0)
-					(length 5.08)
-					(name "ADA_D13"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-					(number "D3"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -5108,7 +5036,7 @@
 							)
 						)
 					)
-					(number "E1"
+					(number "C2"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -5117,52 +5045,16 @@
 					)
 				)
 				(pin input line
-					(at -20.32 -5.08 0)
+					(at -20.32 0 0)
 					(length 5.08)
-					(name "ADA_D8"
+					(name "ADA_D7"
 						(effects
 							(font
 								(size 1.02 1.02)
 							)
 						)
 					)
-					(number "E2"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -20.32 -35.56 0)
-					(length 5.08)
-					(name "ADA_OR"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-					(number "E3"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -20.32 15.24 0)
-					(length 5.08)
-					(name "ADA_D4"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-					(number "F1"
+					(number "C3"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -5180,7 +5072,7 @@
 							)
 						)
 					)
-					(number "F2"
+					(number "D1"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -5189,16 +5081,88 @@
 					)
 				)
 				(pin input line
-					(at -20.32 10.16 0)
+					(at -20.32 15.24 0)
 					(length 5.08)
-					(name "ADA_D5"
+					(name "ADA_D4"
 						(effects
 							(font
 								(size 1.02 1.02)
 							)
 						)
 					)
-					(number "G1"
+					(number "D3"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -20.32 35.56 0)
+					(length 5.08)
+					(name "ADA_D0"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "E1"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -20.32 30.48 0)
+					(length 5.08)
+					(name "ADA_D1"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "E2"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -20.32 25.4 0)
+					(length 5.08)
+					(name "ADA_D2"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "E3"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -20.32 -20.32 0)
+					(length 5.08)
+					(name "ADA_D11"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "F1"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -5216,6 +5180,42 @@
 							)
 						)
 					)
+					(number "F2"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -20.32 -35.56 0)
+					(length 5.08)
+					(name "ADA_OR"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "G1"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -20.32 -25.4 0)
+					(length 5.08)
+					(name "ADA_D12"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
 					(number "G2"
 						(effects
 							(font
@@ -5225,9 +5225,9 @@
 					)
 				)
 				(pin input line
-					(at -20.32 -20.32 0)
+					(at -20.32 -30.48 0)
 					(length 5.08)
-					(name "ADA_D11"
+					(name "ADA_D13"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -5290,9 +5290,9 @@
 					)
 				)
 				(pin input line
-					(at -20.32 35.56 0)
+					(at -20.32 -35.56 0)
 					(length 5.08)
-					(name "ADB_D0"
+					(name "ADB_OR"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -5308,9 +5308,9 @@
 					)
 				)
 				(pin input line
-					(at -20.32 15.24 0)
+					(at -20.32 -30.48 0)
 					(length 5.08)
-					(name "ADB_D4"
+					(name "ADB_D13"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -5326,9 +5326,9 @@
 					)
 				)
 				(pin input line
-					(at -20.32 -10.16 0)
+					(at -20.32 -20.32 0)
 					(length 5.08)
-					(name "ADB_D9"
+					(name "ADB_D11"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -5362,9 +5362,9 @@
 					)
 				)
 				(pin input line
-					(at -20.32 10.16 0)
+					(at -20.32 -25.4 0)
 					(length 5.08)
-					(name "ADB_D5"
+					(name "ADB_D12"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -5398,9 +5398,9 @@
 					)
 				)
 				(pin input line
-					(at -20.32 30.48 0)
+					(at -20.32 -10.16 0)
 					(length 5.08)
-					(name "ADB_D1"
+					(name "ADB_D9"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -5408,132 +5408,6 @@
 						)
 					)
 					(number "N1"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -20.32 -20.32 0)
-					(length 5.08)
-					(name "ADB_D11"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-					(number "N3"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -20.32 25.4 0)
-					(length 5.08)
-					(name "ADB_D2"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-					(number "P1"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -20.32 5.08 0)
-					(length 5.08)
-					(name "ADB_D6"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-					(number "P2"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -20.32 -25.4 0)
-					(length 5.08)
-					(name "ADB_D12"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-					(number "P3"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -20.32 20.32 0)
-					(length 5.08)
-					(name "ADB_D3"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-					(number "R1"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -20.32 0 0)
-					(length 5.08)
-					(name "ADB_D7"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-					(number "R2"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -20.32 -30.48 0)
-					(length 5.08)
-					(name "ADB_D13"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-					(number "R3"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -5551,6 +5425,132 @@
 							)
 						)
 					)
+					(number "N3"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -20.32 0 0)
+					(length 5.08)
+					(name "ADB_D7"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "P1"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -20.32 10.16 0)
+					(length 5.08)
+					(name "ADB_D5"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "P2"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -20.32 15.24 0)
+					(length 5.08)
+					(name "ADB_D4"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "P3"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -20.32 5.08 0)
+					(length 5.08)
+					(name "ADB_D6"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "R1"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -20.32 20.32 0)
+					(length 5.08)
+					(name "ADB_D3"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "R2"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -20.32 30.48 0)
+					(length 5.08)
+					(name "ADB_D1"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "R3"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -20.32 25.4 0)
+					(length 5.08)
+					(name "ADB_D2"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
 					(number "T2"
 						(effects
 							(font
@@ -5560,9 +5560,9 @@
 					)
 				)
 				(pin input line
-					(at -20.32 -35.56 0)
+					(at -20.32 35.56 0)
 					(length 5.08)
-					(name "ADB_OR"
+					(name "ADB_D0"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -5607,24 +5607,6 @@
 					)
 				)
 				(pin tri_state line
-					(at -25.4 -7.62 0)
-					(length 5.08)
-					(name "TEST_CLK"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-					(number "A7"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-				)
-				(pin tri_state line
 					(at 25.4 -20.32 180)
 					(length 5.08)
 					(name "DRV_EN"
@@ -5634,7 +5616,25 @@
 							)
 						)
 					)
-					(number "D6"
+					(number "A2"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin tri_state line
+					(at -25.4 -7.62 0)
+					(length 5.08)
+					(name "TEST_CLK"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "A3"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -5652,7 +5652,7 @@
 							)
 						)
 					)
-					(number "D7"
+					(number "C4"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -5661,9 +5661,9 @@
 					)
 				)
 				(pin tri_state line
-					(at 25.4 15.24 180)
+					(at 25.4 5.08 180)
 					(length 5.08)
-					(name "ADC_SCLK"
+					(name "ADC_CSA"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -5678,10 +5678,10 @@
 						)
 					)
 				)
-				(pin bidirectional line
-					(at 25.4 10.16 180)
+				(pin tri_state line
+					(at 25.4 0 180)
 					(length 5.08)
-					(name "ADC_SDIO"
+					(name "ADC_CSB"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -5697,9 +5697,9 @@
 					)
 				)
 				(pin tri_state line
-					(at 25.4 5.08 180)
+					(at 25.4 15.24 180)
 					(length 5.08)
-					(name "ADC_CSA"
+					(name "ADC_SCLK"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -5750,10 +5750,10 @@
 						)
 					)
 				)
-				(pin tri_state line
-					(at 25.4 0 180)
+				(pin bidirectional line
+					(at 25.4 10.16 180)
 					(length 5.08)
-					(name "ADC_CSB"
+					(name "ADC_SDIO"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -5789,101 +5789,11 @@
 						)
 					)
 				)
-				(text "bank 0: 3.3 V"
+				(text "banks 0, 1: 3.3 V"
 					(at 0 43.49 0)
 					(effects
 						(font
 							(size 1 1)
-						)
-					)
-				)
-				(pin tri_state line
-					(at 25.4 39.37 180)
-					(length 5.08)
-					(name "SCK"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-					(number "A2"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-				)
-				(pin tri_state line
-					(at 25.4 34.29 180)
-					(length 5.08)
-					(name "MOSI"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-					(number "A3"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at 25.4 -16.51 180)
-					(length 5.08)
-					(name "MISO"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-					(number "A4"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at 25.4 -29.21 180)
-					(length 5.08)
-					(name "RAMP_FLAG"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-					(number "A5"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-				)
-				(pin tri_state line
-					(at 25.4 8.89 180)
-					(length 5.08)
-					(name "CAL_CHOP"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-					(number "A6"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
 						)
 					)
 				)
@@ -5897,43 +5807,7 @@
 							)
 						)
 					)
-					(number "B3"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-				)
-				(pin tri_state line
-					(at 25.4 24.13 180)
-					(length 5.08)
-					(name "ATT_LE"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-					(number "B4"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at 25.4 -41.91 180)
-					(length 5.08)
-					(name "LOCK"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-					(number "B5"
+					(number "A4"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -5951,6 +5825,114 @@
 							)
 						)
 					)
+					(number "A6"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -25.4 29.21 0)
+					(length 5.08)
+					(name "HEAD_FLT"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "A7"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin tri_state line
+					(at -25.4 39.37 0)
+					(length 5.08)
+					(name "HEAD_EN"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "A9"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin tri_state line
+					(at 25.4 34.29 180)
+					(length 5.08)
+					(name "MOSI"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "B3"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 25.4 -16.51 180)
+					(length 5.08)
+					(name "MISO"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "B4"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 25.4 -29.21 180)
+					(length 5.08)
+					(name "RAMP_FLAG"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "B5"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin tri_state line
+					(at 25.4 8.89 180)
+					(length 5.08)
+					(name "CAL_CHOP"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
 					(number "B6"
 						(effects
 							(font
@@ -5960,9 +5942,9 @@
 					)
 				)
 				(pin open_collector line
-					(at 25.4 -6.35 180)
+					(at 25.4 -11.43 180)
 					(length 5.08)
-					(name "SDA"
+					(name "SCL"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -5987,7 +5969,7 @@
 							)
 						)
 					)
-					(number "C4"
+					(number "C5"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -6005,7 +5987,79 @@
 							)
 						)
 					)
-					(number "C5"
+					(number "C6"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin open_collector line
+					(at 25.4 -6.35 180)
+					(length 5.08)
+					(name "SDA"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "C7"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin tri_state line
+					(at 25.4 39.37 180)
+					(length 5.08)
+					(name "SCK"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "D4"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin tri_state line
+					(at 25.4 24.13 180)
+					(length 5.08)
+					(name "ATT_LE"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "D5"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 25.4 -41.91 180)
+					(length 5.08)
+					(name "LOCK"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "D6"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -6023,61 +6077,7 @@
 							)
 						)
 					)
-					(number "C6"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-				)
-				(pin open_collector line
-					(at 25.4 -11.43 180)
-					(length 5.08)
-					(name "SCL"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-					(number "C7"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-				)
-				(pin tri_state line
-					(at -25.4 39.37 0)
-					(length 5.08)
-					(name "HEAD_EN"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-					(number "D4"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -25.4 29.21 0)
-					(length 5.08)
-					(name "HEAD_FLT"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-					(number "D5"
+					(number "D7"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -6150,168 +6150,6 @@
 						)
 					)
 				)
-				(pin tri_state line
-					(at 20.32 27.94 180)
-					(length 5.08)
-					(name "ETH_TXD3"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-					(number "C15"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-				)
-				(pin tri_state line
-					(at 20.32 43.18 180)
-					(length 5.08)
-					(name "ETH_TXD0"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-					(number "C16"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-				)
-				(pin open_collector line
-					(at 20.32 -58.42 180)
-					(length 5.08)
-					(name "ETH_RST"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-					(number "D14"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-				)
-				(pin tri_state line
-					(at 20.32 53.34 180)
-					(length 5.08)
-					(name "ETH_TXC"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-					(number "D16"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-				)
-				(pin open_collector line
-					(at 20.32 -27.94 180)
-					(length 5.08)
-					(name "ETH_MDIO"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-					(number "E14"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-				)
-				(pin tri_state line
-					(at 20.32 48.26 180)
-					(length 5.08)
-					(name "ETH_TXCTL"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-					(number "E15"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at 20.32 15.24 180)
-					(length 5.08)
-					(name "ETH_RXCTL"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-					(number "E16"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at 20.32 -43.18 180)
-					(length 5.08)
-					(name "ETH_INT"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-					(number "F14"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-				)
-				(pin tri_state line
-					(at 20.32 -12.7 180)
-					(length 5.08)
-					(name "ETH_MDC"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-					(number "F15"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-				)
 				(pin input line
 					(at 20.32 -5.08 180)
 					(length 5.08)
@@ -6322,25 +6160,7 @@
 							)
 						)
 					)
-					(number "F16"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at 20.32 0 180)
-					(length 5.08)
-					(name "ETH_RXD2"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-					(number "G15"
+					(number "C15"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -6358,7 +6178,115 @@
 							)
 						)
 					)
-					(number "G16"
+					(number "C16"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin tri_state line
+					(at 20.32 43.18 180)
+					(length 5.08)
+					(name "ETH_TXD0"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "D14"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 20.32 0 180)
+					(length 5.08)
+					(name "ETH_RXD2"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "D16"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin tri_state line
+					(at 20.32 27.94 180)
+					(length 5.08)
+					(name "ETH_TXD3"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "E14"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin open_collector line
+					(at 20.32 -58.42 180)
+					(length 5.08)
+					(name "ETH_RST"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "E15"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin tri_state line
+					(at 20.32 53.34 180)
+					(length 5.08)
+					(name "ETH_TXC"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "E16"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin open_collector line
+					(at 20.32 -27.94 180)
+					(length 5.08)
+					(name "ETH_MDIO"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "F14"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -6370,6 +6298,78 @@
 					(at 20.32 10.16 180)
 					(length 5.08)
 					(name "ETH_RXD0"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "F15"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin tri_state line
+					(at 20.32 48.26 180)
+					(length 5.08)
+					(name "ETH_TXCTL"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "F16"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin tri_state line
+					(at 20.32 -12.7 180)
+					(length 5.08)
+					(name "ETH_MDC"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "G15"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 20.32 15.24 180)
+					(length 5.08)
+					(name "ETH_RXCTL"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "G16"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 20.32 -43.18 180)
+					(length 5.08)
+					(name "ETH_INT"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -6431,24 +6431,6 @@
 						)
 					)
 				)
-				(pin input line
-					(at -20.32 2.54 0)
-					(length 5.08)
-					(name "UART_TXD"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-					(number "P13"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-				)
 				(pin tri_state line
 					(at -20.32 -2.54 0)
 					(length 5.08)
@@ -6459,7 +6441,7 @@
 							)
 						)
 					)
-					(number "R12"
+					(number "M14"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -6477,7 +6459,25 @@
 							)
 						)
 					)
-					(number "T13"
+					(number "N14"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -20.32 2.54 0)
+					(length 5.08)
+					(name "UART_TXD"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "P15"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -6524,7 +6524,25 @@
 							)
 						)
 					)
-					(number "A12"
+					(number "A10"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin tri_state line
+					(at -20.32 22.86 0)
+					(length 5.08)
+					(name "GNSS_MARK"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "A11"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -6542,7 +6560,7 @@
 							)
 						)
 					)
-					(number "A13"
+					(number "B9"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -6587,27 +6605,9 @@
 					)
 				)
 				(pin tri_state line
-					(at -20.32 22.86 0)
+					(at -20.32 -45.72 0)
 					(length 5.08)
-					(name "GNSS_MARK"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-					(number "C12"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-				)
-				(pin tri_state line
-					(at -20.32 -55.88 0)
-					(length 5.08)
-					(name "IMU_SDI"
+					(name "IMU_CS"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -6615,6 +6615,24 @@
 						)
 					)
 					(number "L15"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -20.32 -71.12 0)
+					(length 5.08)
+					(name "IMU_INT2"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "L16"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -6632,7 +6650,25 @@
 							)
 						)
 					)
-					(number "L16"
+					(number "M15"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin tri_state line
+					(at -20.32 -55.88 0)
+					(length 5.08)
+					(name "IMU_SDI"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "M16"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -6650,25 +6686,7 @@
 							)
 						)
 					)
-					(number "M15"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-				)
-				(pin tri_state line
-					(at -20.32 -45.72 0)
-					(length 5.08)
-					(name "IMU_CS"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-					(number "M16"
+					(number "N16"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -6680,24 +6698,6 @@
 					(at -20.32 -66.04 0)
 					(length 5.08)
 					(name "IMU_INT1"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-					(number "N16"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -20.32 -71.12 0)
-					(length 5.08)
-					(name "IMU_INT2"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -6751,7 +6751,7 @@
 							)
 						)
 					)
-					(number "A9"
+					(number "A13"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -6769,7 +6769,7 @@
 							)
 						)
 					)
-					(number "A10"
+					(number "B10"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -6787,7 +6787,7 @@
 							)
 						)
 					)
-					(number "B9"
+					(number "C12"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -6816,29 +6816,11 @@
 						)
 					)
 				)
-				(text "bank 1: 3.3 V"
+				(text "banks 0, 1: 3.3 V"
 					(at 0 5.39 0)
 					(effects
 						(font
 							(size 1 1)
-						)
-					)
-				)
-				(pin open_collector line
-					(at 20.32 1.27 180)
-					(length 5.08)
-					(name "MON_SCL"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
-						)
-					)
-					(number "A11"
-						(effects
-							(font
-								(size 1.02 1.02)
-							)
 						)
 					)
 				)
@@ -6852,7 +6834,25 @@
 							)
 						)
 					)
-					(number "B10"
+					(number "A5"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+				)
+				(pin open_collector line
+					(at 20.32 1.27 180)
+					(length 5.08)
+					(name "MON_SCL"
+						(effects
+							(font
+								(size 1.02 1.02)
+							)
+						)
+					)
+					(number "A12"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -18646,41 +18646,41 @@
 		(pin "C8"
 			(uuid "5e61c7b4-d31c-4979-7ae5-10cf05911ef5")
 		)
-		(pin "N14"
-			(uuid "26d98248-fca5-1c5c-c0fc-f998dbc9933a")
-		)
-		(pin "N13"
-			(uuid "70030bb3-7b70-cee0-b923-f0cf7eaaa3c1")
-		)
-		(pin "M14"
-			(uuid "d717f0b0-b1e2-ffa5-9fed-30d032552130")
-		)
 		(pin "M13"
-			(uuid "a6ec2f9e-558d-bd52-533b-facff33b1680")
-		)
-		(pin "P15"
-			(uuid "d15707ac-f9b8-62df-fd54-d7842334cda7")
-		)
-		(pin "R16"
-			(uuid "86b1c43a-2851-a64b-a9f0-89339dcce343")
+			(uuid "26b0c111-6ae4-0609-1936-c783e9c39cfa")
 		)
 		(pin "R15"
-			(uuid "307850c7-16dd-f4b2-58b0-474f29f6a35f")
+			(uuid "5cf78077-618f-92e6-dba9-1a6b061d08d3")
+		)
+		(pin "N13"
+			(uuid "4798fbef-878c-7859-18f9-c3bbeec03672")
+		)
+		(pin "P13"
+			(uuid "234f49f9-be58-273c-c599-b1c49690298a")
+		)
+		(pin "R16"
+			(uuid "bacf8180-1178-ba0d-f5c0-56f97aaa3267")
 		)
 		(pin "T15"
-			(uuid "1f0a86d9-aaab-d3a6-1442-d016358b0ece")
+			(uuid "c3adc77a-821d-fa98-71fe-e7e2ad641fbf")
+		)
+		(pin "P14"
+			(uuid "ec438f29-ce28-3aea-5ebf-bf2fe9c5d5e3")
+		)
+		(pin "R14"
+			(uuid "694895ce-a762-20ba-84ad-388273ffc222")
 		)
 		(pin "T14"
 			(uuid "aa743aa8-1873-7d98-2538-280739a9915a")
 		)
-		(pin "R14"
-			(uuid "c6e2a560-3d7f-e3db-dda6-e754c2ed6844")
-		)
-		(pin "P14"
-			(uuid "52d7aae5-8d64-92e8-307c-0b999fce743b")
-		)
 		(pin "R13"
-			(uuid "d03cb884-a682-b57a-cc41-e7681896c5aa")
+			(uuid "f134d825-e3aa-74c5-96e3-7ffe97046b8f")
+		)
+		(pin "T13"
+			(uuid "abf597d5-f0f9-23a4-4336-ac930f5618c3")
+		)
+		(pin "R12"
+			(uuid "1b34fe98-df29-5785-659a-7a2ca3859255")
 		)
 		(pin "G6"
 			(uuid "e8f35072-c071-b852-8676-7f4d29b55800")
@@ -19087,98 +19087,98 @@
 		(pin "T6"
 			(uuid "a99fc9ef-628e-c931-39da-c1fefece56d7")
 		)
-		(pin "B1"
-			(uuid "622cf9e2-597c-f01d-e0c4-7f3077867bf3")
-		)
-		(pin "C1"
-			(uuid "1bde5e09-6cf6-d775-8eeb-f77ea3764f84")
-		)
-		(pin "D1"
-			(uuid "478e7a17-aff0-bd8e-1b4d-f5a98bad91fd")
-		)
 		(pin "E1"
-			(uuid "2a382421-18d0-6b89-2c88-ea1f93a8627c")
+			(uuid "7f1b059d-637f-9f89-a1eb-43345db3a066")
 		)
-		(pin "F1"
-			(uuid "7f42477d-4c28-3d5f-1b85-25e20d679010")
+		(pin "E2"
+			(uuid "4cf84321-08cb-93e3-3f88-de81f07c8e37")
 		)
-		(pin "G1"
-			(uuid "b81dd89d-3602-c9b4-3634-ae1a04a0d9b1")
+		(pin "E3"
+			(uuid "ecc07173-4308-4f6f-5112-6bfa408c7cab")
+		)
+		(pin "C2"
+			(uuid "ad2e199e-0323-9106-0f51-9f2d05876795")
+		)
+		(pin "D3"
+			(uuid "05aa02fe-40f5-483a-9df2-afe2b0d8127d")
+		)
+		(pin "B1"
+			(uuid "96fa4fe8-9260-0026-57e0-4e93ede3d6fa")
 		)
 		(pin "B2"
 			(uuid "8e19192e-4091-5170-97a8-a7c18878abe1")
 		)
-		(pin "C2"
-			(uuid "568d7903-7b1f-97cc-1ae2-0729f93d365f")
+		(pin "C3"
+			(uuid "d645802f-584f-9a9c-4d9a-1f73ca4bf8ec")
 		)
-		(pin "E2"
-			(uuid "bc6bbdf6-cda1-7de4-f98d-9df11d8efc6f")
+		(pin "C1"
+			(uuid "04714fa6-c818-ca8a-f89a-a4b48e5ac17d")
+		)
+		(pin "D1"
+			(uuid "7af942f2-282d-4590-ce81-81cab75fd41a")
 		)
 		(pin "F2"
-			(uuid "32575ce6-9770-18ea-17ca-e7fb390be207")
+			(uuid "43f39e17-d85a-6fc0-3bd5-9397f3dbb466")
+		)
+		(pin "F1"
+			(uuid "2a4bf6aa-8ef2-aadb-9bb2-ce90686e19b5")
 		)
 		(pin "G2"
-			(uuid "ef959862-25ee-9f32-a50b-1abc0e5b5185")
+			(uuid "6a5dcaae-49b9-a19c-e2a5-81963bcf1ed2")
 		)
 		(pin "H2"
-			(uuid "49cd13a8-65cd-09f0-b215-8379f23c7752")
+			(uuid "0c687d94-59be-c9f0-da39-a61952316f87")
 		)
-		(pin "C3"
-			(uuid "bb3bdd2d-a8d1-5812-6066-a259fccc1e77")
-		)
-		(pin "D3"
-			(uuid "4192e06e-5f1c-2c9a-b851-a8d508ef3923")
-		)
-		(pin "E3"
-			(uuid "e0b87847-044f-1c24-634d-3871f63814ee")
+		(pin "G1"
+			(uuid "2c8dc409-7a96-5271-cefe-8d59a6c727a2")
 		)
 		(pin "J1"
 			(uuid "752eff0c-4fe7-8edf-240f-4fad69a11708")
 		)
-		(pin "L1"
-			(uuid "4525859b-11af-c9a8-2407-c2f4a5e7c9e2")
+		(pin "T3"
+			(uuid "d411a650-dc28-be8b-bdc1-2b65249d0863")
 		)
-		(pin "N1"
-			(uuid "0753acff-8586-3754-b440-3d35795a0de9")
-		)
-		(pin "P1"
-			(uuid "bbf94ca0-2ce8-fb65-da77-4e44571abaa9")
-		)
-		(pin "R1"
-			(uuid "98b9ac0c-917a-809b-368f-2857dac91a13")
-		)
-		(pin "L2"
-			(uuid "94ab7575-d297-93df-b92f-f25f41363f78")
-		)
-		(pin "M2"
-			(uuid "c30dfe95-c051-201e-42bf-33460e5c5c15")
-		)
-		(pin "P2"
-			(uuid "ad282f2f-0985-754a-db85-a2abf309b256")
-		)
-		(pin "R2"
-			(uuid "6a6e62f3-e0a4-18b7-e7ad-e4986b8b1fe8")
+		(pin "R3"
+			(uuid "513980b3-878c-7526-332f-a53b63a5e524")
 		)
 		(pin "T2"
-			(uuid "081213fb-80ae-f93d-3711-adc087302355")
+			(uuid "7262510a-a48f-8d54-388a-70c6727a36d6")
 		)
-		(pin "L3"
-			(uuid "da9c004d-cf0b-0fe5-e73d-6550016e488a")
+		(pin "R2"
+			(uuid "b6923427-a928-6580-77ea-e027213880b5")
+		)
+		(pin "P3"
+			(uuid "ba85c54c-511e-7af1-bf15-197890dd85aa")
+		)
+		(pin "P2"
+			(uuid "e5cc7cc1-0e17-21de-129c-76359fcdd4a4")
+		)
+		(pin "R1"
+			(uuid "810da597-abef-8052-11e9-51f6b49404a1")
+		)
+		(pin "P1"
+			(uuid "2b1eaf30-5fb0-f87b-0184-bc12bbcab17e")
+		)
+		(pin "N3"
+			(uuid "6fceac8f-c4f0-acdb-34b9-1dcbb8610aae")
+		)
+		(pin "N1"
+			(uuid "83bab88d-62ae-2a36-6ee9-78823c4d54bb")
 		)
 		(pin "M3"
 			(uuid "0b9e21ad-73ed-821f-37d9-cc2e0d871bf2")
 		)
-		(pin "N3"
-			(uuid "a6459a07-2f9e-23a8-43b8-0bfffa9c38be")
+		(pin "L3"
+			(uuid "98c6f3b0-b9a4-765b-2491-059d6bad710a")
 		)
-		(pin "P3"
-			(uuid "b01cf76e-876a-4ae1-b9f2-9578b89f0c3d")
+		(pin "M2"
+			(uuid "8dd911b0-63a2-6e1c-5598-230977a95992")
 		)
-		(pin "R3"
-			(uuid "7b06b7b2-d857-e816-ab96-187497b956b1")
+		(pin "L2"
+			(uuid "e92c5a68-f892-aacf-1115-1de64c2c8da8")
 		)
-		(pin "T3"
-			(uuid "6dc48aca-9e02-3909-81c5-e28744b16e9d")
+		(pin "L1"
+			(uuid "54297fbf-c957-eb77-fbc6-ae832e6598da")
 		)
 		(pin "M1"
 			(uuid "0bd11ade-2df3-f007-67b3-903ac061df1e")
@@ -19189,83 +19189,83 @@
 		(pin "K2"
 			(uuid "82935f56-bd42-0c4b-32d4-94b28275aec6")
 		)
-		(pin "A7"
-			(uuid "dcb8e979-90bf-2156-27dd-a164b0a0942b")
-		)
-		(pin "D7"
-			(uuid "e494084e-ffd4-6b17-4535-786a673b4399")
-		)
-		(pin "H5"
-			(uuid "da02e68b-e665-0775-0587-98716561c43c")
-		)
-		(pin "J4"
-			(uuid "fb3dd73b-23f7-846b-803a-4210bc59da65")
-		)
-		(pin "J5"
-			(uuid "d320e12f-a1d5-9adb-90d9-10bacb9e74d2")
-		)
-		(pin "K4"
-			(uuid "399ca906-1ed8-b993-91a8-23b661350da6")
-		)
-		(pin "D6"
-			(uuid "c40eb752-994a-cee3-0e71-af3d7070108d")
-		)
-		(pin "D4"
-			(uuid "ce9afc4c-0251-877a-35ed-659b04122f86")
-		)
-		(pin "D5"
-			(uuid "46cecf78-5cfc-bc31-9985-b0b7783caa80")
-		)
-		(pin "A2"
-			(uuid "03808ca4-5976-aa8b-a981-30ae90e68c5c")
-		)
 		(pin "A3"
-			(uuid "9db05b4d-7b57-de2a-edf4-98d6d68e3378")
-		)
-		(pin "B3"
-			(uuid "e6c35958-b3d9-2e20-18f1-0b0c84b7920a")
-		)
-		(pin "B4"
-			(uuid "16546826-914e-d161-5025-a8a8b9f49eda")
+			(uuid "74b79ebf-da5e-26a9-0aab-989120ae9eb8")
 		)
 		(pin "C4"
-			(uuid "49d4e49e-d753-afa1-3030-63407c89b9f5")
+			(uuid "e5c6ca98-8ef1-54fa-a117-37332498ef1b")
 		)
-		(pin "C5"
-			(uuid "174b37a2-6f53-9c93-94d9-edd07043b174")
+		(pin "J5"
+			(uuid "83361f35-0fef-4cad-b54a-680e599f5665")
 		)
-		(pin "A6"
-			(uuid "7841a423-9cad-aafd-edb3-ee9dcd7b39fc")
+		(pin "K4"
+			(uuid "c6bc1b7a-2e89-aec0-f683-6f2befc53dba")
 		)
-		(pin "B6"
-			(uuid "6c63c83c-67dd-ea47-f868-ca72ad885620")
+		(pin "H5"
+			(uuid "21054182-5f92-ad41-6668-4292639a2a9f")
 		)
-		(pin "C6"
-			(uuid "51253a04-133e-9872-f676-5bd97718aed9")
+		(pin "J4"
+			(uuid "5f008c0d-851d-3a35-ef70-9c13459dac56")
 		)
-		(pin "B7"
-			(uuid "092b4bef-871f-e43e-1fd8-4555568fdd4a")
+		(pin "A2"
+			(uuid "188c3332-e5a0-7362-0404-874d83a1ceb4")
 		)
-		(pin "C7"
-			(uuid "a5c1f246-e2f6-84a3-17ac-ddc992a5a200")
+		(pin "A9"
+			(uuid "18eb3866-ee35-b5ba-04d1-2061fba5c6c9")
+		)
+		(pin "A7"
+			(uuid "e9bb5030-9d8f-f7d3-efb7-02dbf562947c")
+		)
+		(pin "D4"
+			(uuid "c05dcffe-e1b5-be6e-ec93-42943b3c019d")
+		)
+		(pin "B3"
+			(uuid "08e9808e-999e-916b-2048-6d7799a6e397")
 		)
 		(pin "A4"
-			(uuid "afee17a8-66ea-e796-6d9c-d265c18f0ce1")
+			(uuid "8f96e979-1168-f5df-0fdb-37a210734e50")
 		)
-		(pin "A5"
-			(uuid "79868770-a45e-ba3f-aad4-da5246a427ae")
+		(pin "D5"
+			(uuid "8851eb2d-4146-ed9b-aad4-9efc4aedae5b")
+		)
+		(pin "C5"
+			(uuid "b62e5522-b6b3-5a8e-7f91-12338ec8eddc")
+		)
+		(pin "C6"
+			(uuid "a58f698f-6cf0-25c9-b136-4c6a39e5b499")
+		)
+		(pin "B6"
+			(uuid "deebb43c-b1cc-d5ce-d307-08fd40baadcb")
+		)
+		(pin "A6"
+			(uuid "d971c7d8-b5f7-36e3-e530-41d244930028")
+		)
+		(pin "D7"
+			(uuid "b7a536b4-5e1b-b4da-8eac-ea746deb51c1")
+		)
+		(pin "C7"
+			(uuid "498380fb-e750-c0bf-a315-21d8d3784852")
+		)
+		(pin "B7"
+			(uuid "6d4a72bd-b335-3db8-3c79-03e46982870b")
+		)
+		(pin "B4"
+			(uuid "011e5355-52b1-6ab7-1b26-37a890c9fb05")
 		)
 		(pin "B5"
-			(uuid "a51631dc-d543-ae95-d7d4-45e9c33af546")
+			(uuid "1077e17c-495f-5b93-5f02-d77c1fd2607a")
 		)
-		(pin "D16"
-			(uuid "8db4bf0b-785e-2093-1938-882303756180")
+		(pin "D6"
+			(uuid "e374352c-e806-4e56-5199-d0192b34a572")
 		)
-		(pin "E15"
-			(uuid "51abc96b-6fb4-1748-97a3-214db727f4bf")
+		(pin "E16"
+			(uuid "f3d85285-e493-e1a4-460f-c37af6d4f598")
 		)
-		(pin "C16"
-			(uuid "768f49d5-4489-9657-fb54-39c4059e4077")
+		(pin "F16"
+			(uuid "4dfbec93-91d2-b291-4c52-172740d1109c")
+		)
+		(pin "D14"
+			(uuid "3dfa6a1d-052f-d1ab-1c81-5db938d8b083")
 		)
 		(pin "B16"
 			(uuid "05e6130e-cd9a-4904-b435-23ab8b12244a")
@@ -19273,95 +19273,95 @@
 		(pin "B15"
 			(uuid "fb5c31de-8493-87b0-6e65-3aa7a9fe81d7")
 		)
-		(pin "C15"
-			(uuid "6ba80317-537d-b704-923c-fbf74f8a63eb")
+		(pin "E14"
+			(uuid "46687b87-e53a-4f92-e7b6-635769f3e59f")
 		)
 		(pin "K16"
 			(uuid "0044eb7e-0c36-8287-aa6b-b088018b364c")
 		)
-		(pin "E16"
-			(uuid "eb14dbb2-3a5c-92cc-e57f-777e3a47a91d")
-		)
-		(pin "H15"
-			(uuid "1f0b5568-daf0-ee03-34a3-1624d81677e5")
-		)
 		(pin "G16"
-			(uuid "854731c2-bc07-64d7-a2c4-d6aade1fecb5")
-		)
-		(pin "G15"
-			(uuid "87932100-f4ab-65c7-d32e-6521fbeb9d43")
-		)
-		(pin "F16"
-			(uuid "9310ae58-1cf8-fbec-9eaf-5a710bf54e59")
+			(uuid "c8fcdc3c-b468-6269-14b5-eb3e097c121b")
 		)
 		(pin "F15"
-			(uuid "3fda8dea-f325-1c52-beb6-56093846130b")
+			(uuid "a400c9c5-8fa8-4dfa-e88b-75eeb93a0b9a")
 		)
-		(pin "E14"
-			(uuid "a8ede53a-438c-d8cb-5a7e-a4587c5c5980")
+		(pin "C16"
+			(uuid "90d46e15-7cfd-7d41-838d-087ca8687ae0")
+		)
+		(pin "D16"
+			(uuid "cf308534-ada1-5dfa-45fb-4633ab65f422")
+		)
+		(pin "C15"
+			(uuid "138992b2-76ab-1632-faaf-f190c78c7d5e")
+		)
+		(pin "G15"
+			(uuid "3b78a085-8cef-d06f-2ace-ac42f1cb5571")
 		)
 		(pin "F14"
-			(uuid "fe7849e2-ee94-fd81-32be-f0ba44f29890")
+			(uuid "7d09333f-997d-9df2-262c-0fd528ace4e7")
 		)
-		(pin "D14"
-			(uuid "5718ea22-0e95-901e-5760-166ee745c858")
+		(pin "H15"
+			(uuid "f3fdce66-2d75-fbd1-d4ae-558c1262dab6")
 		)
-		(pin "P13"
-			(uuid "3de0208d-16a9-6402-462f-9a1ae5caafed")
+		(pin "E15"
+			(uuid "5fe46355-5315-aa03-74ab-80de29a256d9")
 		)
-		(pin "R12"
-			(uuid "eabeabcc-0789-f3c6-f55e-12a8557ea38b")
+		(pin "P15"
+			(uuid "f5201371-bfa4-d7d8-ac2d-7d13e706394e")
 		)
-		(pin "T13"
-			(uuid "14cf221d-e53b-f807-c141-69f653e246fe")
+		(pin "M14"
+			(uuid "882c6f5a-9fff-9570-a469-296b78ded378")
+		)
+		(pin "N14"
+			(uuid "35d59bc3-01fa-3fc7-73e0-7f81f46eeba7")
 		)
 		(pin "B11"
 			(uuid "4fa98ba1-1b89-2c95-9b06-132b78cf58c7")
 		)
-		(pin "A12"
-			(uuid "1041d9f3-3589-4046-fae6-c15e2d17f6bf")
+		(pin "A10"
+			(uuid "c280fd6a-9d09-4920-0dd9-2a68d07bd976")
 		)
 		(pin "B12"
 			(uuid "7b8ee08b-6ed5-6caf-cd37-7683d6c24011")
 		)
-		(pin "C12"
-			(uuid "e7949860-9b7f-7381-1e4c-46f53bab9b99")
-		)
-		(pin "A13"
-			(uuid "c3d85ed3-e1b6-f293-3870-8f63700935fc")
-		)
-		(pin "M16"
-			(uuid "f9c91c75-f362-228e-bcf2-10d35e0414a1")
-		)
-		(pin "L16"
-			(uuid "4145e115-c521-3747-d567-2e8f9dd938d7")
-		)
-		(pin "L15"
-			(uuid "dcb7e623-d97d-5c31-b633-d893cb6e6c7b")
-		)
-		(pin "M15"
-			(uuid "2a256f94-0eca-77d2-9443-fae69fb3cf14")
-		)
-		(pin "N16"
-			(uuid "e6b3b94b-e714-0f2f-4bc8-cf10236eff5c")
-		)
-		(pin "P16"
-			(uuid "e60a3fff-df94-93c3-5222-2bb83601be40")
-		)
-		(pin "A9"
-			(uuid "96c0a798-b5ac-5a92-1073-fad1c563f46f")
+		(pin "A11"
+			(uuid "a3c77b30-bd0d-2e24-9ed6-9c15a44f73c6")
 		)
 		(pin "B9"
-			(uuid "9092519a-d929-e2a3-757c-eabe9b1a1316")
+			(uuid "19f8f52f-b301-aadb-8140-d45e2945fe6e")
 		)
-		(pin "A10"
-			(uuid "1d200a49-24e2-5298-004e-d3ea04cd48d5")
+		(pin "L15"
+			(uuid "591eaeb6-7a67-5faa-abb0-649f8174dd98")
 		)
-		(pin "A11"
-			(uuid "9631b932-0615-46c1-c958-9ab5044bfbeb")
+		(pin "M15"
+			(uuid "2930ad1f-af89-384d-9f0d-ff3c9f7e7833")
+		)
+		(pin "M16"
+			(uuid "ae2c05de-426c-8026-285b-c5ea529172df")
+		)
+		(pin "N16"
+			(uuid "5261bcc7-9cf3-35a8-7450-ae6f4dccbc0d")
+		)
+		(pin "P16"
+			(uuid "580019f8-056a-8da8-b996-ff7c752522c8")
+		)
+		(pin "L16"
+			(uuid "9cb8514b-144f-9f1f-e483-359ea99036b1")
+		)
+		(pin "A13"
+			(uuid "e1a591c1-7f0e-7b7c-371d-878ff96910e5")
+		)
+		(pin "C12"
+			(uuid "91ef35ad-6c25-17a0-1e06-974a28dde9b8")
 		)
 		(pin "B10"
-			(uuid "d864b135-6e4b-80ba-624f-8f6846edf47f")
+			(uuid "a3db1a23-bc3e-416f-81f3-2651b973cb3f")
+		)
+		(pin "A12"
+			(uuid "c9d1079e-82c7-0703-233a-d71aca2b1864")
+		)
+		(pin "A5"
+			(uuid "99a68cfd-5070-ebaf-6751-09279fc889a7")
 		)
 		(instances
 			(project "DroneSAR-D"
