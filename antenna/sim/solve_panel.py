@@ -5,6 +5,7 @@
     nice -n 19 $PY antenna/sim/solve_panel.py coax  NAME [key=value ...]        the jack's own port and coax alone (a minute): is it 50 ohm?
     nice -n 19 $PY antenna/sim/solve_panel.py launch NAME [...]           a jack, its coplanar line, its via and 9 mm of 50 ohm line (2 minutes)
     nice -n 19 $PY antenna/sim/solve_panel.py pair  NAME pair_x=150 [fence=20]   two whole panels, the first one driven
+    nice -n 19 $PY antenna/sim/solve_panel.py quad  NAME [drive=2]        the panel's four patches, each slot with a port of its own and no network: what neighbours do
     nice -n 19 $PY antenna/sim/solve_panel.py patch NAME [drive=2]        one patch on a board of its own, 60 mm square: what the patch is tuned with (5 minutes)
     nice -n 19 $PY antenna/sim/solve_panel.py one   NAME [drive=2]        one patch alone on the panel's own mesh, a straight line to each slot
     nice -n 19 $PY antenna/sim/solve_panel.py bar   NAME drive=2          the upper V bar with its transformer alone; arm: and the line round to the jack
@@ -46,8 +47,12 @@ S = dict(
     back=0.0,                                           # a metal plate this far behind the feed board, 0: none
     metal_posts=1,
     slot_fine=0.0,                                      # cells no wider than this around the slots, mm; 0: as everywhere. 0.35 is what a patch's match needs
+    ends=0,                                             # `feed`: 1: driven from the four slots' places together, as the patches do when they receive
+    px=0.0, py=0.0,                                     # the patch board misplaced by this much over the feed board
     pair_x=0.0, pair_y=0.0,                             # `pair`: the second panel's centre from the first's
     fence=0.0,                                          # `pair`: a metal sheet half way between them, this far out past the patch boards
+    fence_t=0.0, fence_z=0.0,                           # its thickness (0: none); how far behind the feed board's ground it reaches (0: as far as the jacks)
+    fence_hole=0.0, hole_y=32.0, hole_z=-11.0,          # two holes in it for the pod's tubes: across, at y = +- and z
 )
 
 
@@ -241,9 +246,13 @@ def build(mode, s, p):
     grid.SetDeltaUnit(1e-3)
     kap = lambda er, td: 2 * np.pi * f0 * 1e9 * EPS0 * er * td                    # noqa: E731
     pair = mode == "pair"
-    one = mode == "one"
+    quad = mode == "quad"
+    one = mode == "one" or quad
     whole = mode in ("whole", "patch") or pair or one
     G = [shifted(geometry("whole" if pair or one else mode, p), 0.0, 0.0)]
+    if s["px"] or s["py"]:
+        from shapely.affinity import translate
+        G[0]["patches"] = [translate(q, s["px"], s["py"]) for q in G[0]["patches"]]
     if pair:
         G.append(shifted(G[0], s["pair_x"], s["pair_y"]))
     hf, gap, tp, half = p["h"], p["gap"], p["tp"], p["size"] / 2
@@ -309,7 +318,8 @@ def build(mode, s, p):
             M.line(o - half), M.line(o + half)
     if s["fence"]:
         fx, fy = s["pair_x"] / 2, s["pair_y"] / 2
-        (X if fx else Y).line(fx or fy)
+        for v in (0,) if not s["fence_t"] else (-s["fence_t"] / 2, 0, s["fence_t"] / 2):
+            (X if fx else Y).line((fx or fy) + v)
 
     far = s["air"] + 8 * coarse
     lo = [min(g["at"][k] for g in G) - half for k in (0, 1)]
@@ -340,7 +350,23 @@ def build(mode, s, p):
             M, c = (X, u) if n == "H" else (Y, v)
             at = snap(x if n == "H" else y, c)
             single.append((n, at, v, way + (u - at), p["w50"] / 2) if n == "H" else (n, u, at, way + (at - v), p["w50"] / 2))
-    if one:                                                                         # the panel's mesh, and on it one patch with a straight line 14 mm long to each slot
+    if quad:                                                                        # the panel's four patches without the networks: a straight line and a port to each slot
+        from shapely.affinity import scale
+        g = G[0]
+        X0, Y0 = p["dx"] / 2, p["dy"] / 2
+        yh, yv = Y0 - p["off"], Y0 + p["tee"]
+        H1 = g["back"]["H"].intersection(gen.rect(X0 - 2, yh - 2, X0 + 12, yh + 2))
+        V1 = g["back"]["V"].intersection(gen.rect(X0 - 2, yv - 12, X0 + 2, yv + 2))
+        H, V = [], []
+        for sx in (1, -1):
+            for sy in (1, -1):
+                xe, ye = snap(x, sx * (X0 - 14.0)), snap(y, sy * (yv + 14.0))
+                H.append(scale(H1, sx, sy, origin=(0, 0)).union(gen.seg((xe, sy * yh), (sx * X0, sy * yh), p["w50"])))
+                V.append(scale(V1, sx, sy, origin=(0, 0)).union(gen.seg((sx * X0, sy * yv), (sx * X0, ye), p["w50"])))
+                single += [("H", xe, sy * yh, abs(sx * X0 - xe), p["w50"] / 2, sx, sy), ("V", sx * X0, ye, abs(ye - sy * yv), p["w50"] / 2, sx, sy)]
+        from shapely.geometry import MultiPolygon
+        g["back"] = {"H": MultiPolygon(H), "V": MultiPolygon(V)}
+    elif one:                                                                       # the panel's mesh, and on it one patch with a straight line 14 mm long to each slot
         g = G[0]
         X0, Y0 = p["dx"] / 2, p["dy"] / 2
         near = Point(X0, Y0).buffer(16)
@@ -370,7 +396,7 @@ def build(mode, s, p):
                 flat(hole, q, 0.0, 20)
         for n in nets:
             flat(metal, g["back"][n], -hf, 30)
-        jb = {n: (g["jacks"][n], q) for n, q in zip("HV", g["back_gnd"]) if n in nets and mode not in ("one", "patch", "bar", "arm")}
+        jb = {n: (g["jacks"][n], q) for n, q in zip("HV", g["back_gnd"]) if n in nets and mode not in ("one", "quad", "patch", "bar", "arm")}
         for part in getattr(g["front_sig"], "geoms", [g["front_sig"]]):
             if any(part.distance(Point(jb[n][0])) < 0.1 for n in jb):
                 flat(metal, part, 0.0, 30)
@@ -389,7 +415,7 @@ def build(mode, s, p):
             lx = [snap(x, jx + a), snap(x, jx + b)]
             ly = [y[np.searchsorted(y, jy - a)], y[np.searchsorted(y, jy + a) - 1]]
             ports[n + "2" * k0] = fdtd.AddLumpedPort("HV".index(n) + 1 + 2 * k0, 50, [lx[1], ly[0], zp], [lx[0], ly[1], zp], "x",
-                                                     1.0 if n == drive and not k0 else 0.0, priority=50)
+                                                     1.0 if n == drive and not k0 and not s["ends"] else 0.0, priority=50)
             for i1 in (-1, 1):
                 for j1 in (-1, 1):
                     u, v = jx + i1 * p["leg"], jy + j1 * p["leg"]
@@ -415,9 +441,15 @@ def build(mode, s, p):
                     a, b = [snap(x, ex), ey - w, -hf], [snap(x, ex), ey + w, 0]
                 else:
                     a, b = [ex - w, snap(y, ey), -hf], [ex + w, snap(y, ey), 0]
-                ends.append(((sx, sy), fdtd.AddLumpedPort(11 + k, 50, a, b, "z", 0.0, priority=60)))
+                ends.append(((sx, sy), fdtd.AddLumpedPort(11 + k, 50, a, b, "z", float((sx, sy)["HV".index(n)]) * s["ends"], priority=60)))
 
-    for n, u, v, way, w in single:                                                     # way: the port's distance from the slot's middle, as the mesh has it
+    for k, (n, u, v, way, w, *at) in enumerate(single):                                # way: the port's distance from the slot's middle, as the mesh has it
+        if at:                                                                      # quad: mirrored patches are driven in opposite sense, as the half wave of line does
+            a, b = ([u, v - w, -hf], [u, v + w, 0]) if n == "H" else ([u - w, v, -hf], [u + w, v, 0])
+            key = n + "%+d%+d" % tuple(at)
+            ports[key] = fdtd.AddLumpedPort(k + 1, 50, a, b, "z", float(at["HV".index(n)]) if n == drive else 0.0, priority=60)
+            ports[key].way = way
+            continue
         a, b = ([u, v - w, -hf], [u, v + w, 0]) if n == "H" else ([u - w, v, -hf], [u + w, v, 0])
         ports[n] = fdtd.AddLumpedPort("HV".index(n) + 1, 50, a, b, "z", 1.0 if n == drive else 0.0, priority=60)
         ports[n].way = way
@@ -429,14 +461,20 @@ def build(mode, s, p):
     if s["back"]:
         z += [-hf - s["back"]]
     if s["fence"]:                                                                  # a sheet of metal half way between the two, as deep as the jacks
-        z += [top + s["fence"]]
-        a, b = [fx, lo[1], jackz], [fx, hi[1], top + s["fence"]]
+        behind = -s["fence_z"] or jackz
+        z += [top + s["fence"], behind]
+        a, b = [fx, lo[1], behind], [fx, hi[1], top + s["fence"]]
         if fy:
-            a, b = [lo[0], fy, jackz], [hi[0], fy, top + s["fence"]]
-        ax = x if fx else y
-        a[0 if fx else 1] = b[0 if fx else 1] = snap(ax, fx or fy)
+            a, b = [lo[0], fy, behind], [hi[0], fy, top + s["fence"]]
+        ax, i = (x, 0) if fx else (y, 1)
+        a[i], b[i] = snap(ax, (fx or fy) - s["fence_t"] / 2), snap(ax, (fx or fy) + s["fence_t"] / 2)
         metal.AddBox(a, b, priority=20)
-    zb, zt = min(jackz, -hf - s["back"]), top + s["fence"]
+        if s["fence_hole"]:
+            assert fx and not fy, "holes only in a fence between panels side by side"
+            z += [s["hole_z"] + k * s["fence_hole"] / 4 for k in range(-2, 3)]
+            for hy in (-s["hole_y"], s["hole_y"]):
+                hole.AddCylinder([a[0] - 0.1, hy, s["hole_z"]], [b[0] + 0.1, hy, s["hole_z"]], s["fence_hole"] / 2, priority=21)
+    zb, zt = min(jackz, -hf - s["back"], -s["fence_z"]), top + s["fence"]
     air = far if whole else far - s["air"] / 2
     z += [zb - air, zt + air]
     z = SmoothMeshLines(np.array(sorted(set(np.round(z, 4)))), coarse, 1.4)
@@ -444,9 +482,9 @@ def build(mode, s, p):
     grid.AddLine("y", y)
     grid.AddLine("z", z)
     nf = None
-    if mode == "whole":
+    if mode == "whole" or pair:
         m = 5.0
-        nf = fdtd.CreateNF2FFBox(name="nf", start=[-half - m, -half - m, zb - m], stop=[half + m, half + m, top + m], frequency=FREQS,
+        nf = fdtd.CreateNF2FFBox(name="nf", start=[lo[0] - m, lo[1] - m, zb - m], stop=[hi[0] + m, hi[1] + m, zt + m], frequency=FREQS,
                                  opt_resolution=[2.0] * 3)
     return fdtd, csx, ports, ends, nf, (x, y, z), (X.moved, Y.moved)
 
@@ -532,7 +570,7 @@ def solve(mode, name, s, p, dry=False):
         print("  x:", *sorted(moved[0]), "\n  y:", *sorted(moved[1]))
     g = geometry(mode, p)
     for n, v in zip("HV", g["sig_vias"]):
-        if n in ports and mode not in ("one", "patch", "bar", "arm"):
+        if n in ports and mode not in ("one", "quad", "patch", "bar", "arm"):
             got = shorts(csx, x, y, 0.0, [v], {"pin": g["jacks"][n], "ground": (p["size"] / 2 - 2, 2 - p["size"] / 2)})
             if got != {"pin"}:
                 raise SystemExit("the %s jack's line on the front reaches %s in the mesh: wants the pin and nothing else" % (n, sorted(got) or "nothing"))
@@ -548,20 +586,28 @@ def solve(mode, name, s, p, dry=False):
     took = time.time() - t0
     f = np.linspace(4.8e9, 6.8e9, 201)
     n = "HV"[int(s["drive"]) - 1]
-    d = ports[n]
+    d = ports[n if mode != "quad" else n + "+1+1"]
     for q in list(ports.values()) + [q for _, q in ends]:
         q.CalcPort(path, f)
-    inc, ref = (d.uf_inc, d.uf_ref) if mode in ("one", "patch", "bar", "arm") else waves(d, f, s["port_l"])
+    if s["ends"]:                                                                   # what comes back at each slot's place, and what comes out of the jack for one unit into each
+        ref0 = ends[0][1].uf_inc
+        res = dict(name=name, mode="feed_back", s=s, p=p, cells=cells, seconds=round(took), f=f.tolist(), jack=[[float(v.real), float(v.imag)] for v in waves(d, f, s["port_l"])[1] / ref0],
+                   each=[dict(at=at, a=[[float(v.real), float(v.imag)] for v in q.uf_inc / ref0], b=[[float(v.real), float(v.imag)] for v in q.uf_ref / ref0]) for at, q in ends])
+        json.dump(res, open(os.path.join(OUT, name + ".json"), "w"))
+        return shutil.rmtree(path, ignore_errors=True)
+    inc, ref = (d.uf_inc, d.uf_ref) if mode in ("one", "quad", "patch", "bar", "arm") else waves(d, f, s["port_l"])
     cj = lambda v: [[float(a.real), float(a.imag)] for a in v]                    # noqa: E731
     res = dict(name=name, mode=mode, s=s, p=p, cells=cells, seconds=round(took), f=f.tolist(), s11=cj(ref / inc))
     if mode in ("feed", "launch", "bar", "arm"):
         res["ends"] = [dict(at=at, s=cj(q.uf_ref / inc)) for at, q in ends]
+    elif mode == "quad":                                                            # each driven port's own reflection, all four driven together
+        res["way"], res["each"] = d.way, {k: cj(q.uf_ref / q.uf_inc) for k, q in ports.items() if k[0] == n}
     elif mode in ("one", "patch"):
         o = ports["HV"[1 - "HV".index(n)]]
         res["s21"], res["way"] = cj(o.uf_ref / inc), d.way
     elif mode == "pair":                                                            # what comes out of the other three jacks: X the same panel's, H2 and V2 the second's
         res["out"] = {k: cj(waves(q, f, s["port_l"])[1] / inc) for k, q in ports.items() if k != n}
-    else:
+    if mode in ("whole", "pair"):
         o = ports["HV"[1 - "HV".index(n)]]
         out2 = waves(o, f, s["port_l"])[1]
         res["s21"] = cj(out2 / inc)
@@ -584,7 +630,8 @@ def solve(mode, name, s, p, dry=False):
             del k
         os.makedirs(OUT, exist_ok=True)
         np.savez_compressed(os.path.join(OUT, name + "_far.npz"), **keep)
-        fields(path, name, inc, f)
+        if mode == "whole":
+            fields(path, name, inc, f)
     os.makedirs(OUT, exist_ok=True)
     json.dump(res, open(os.path.join(OUT, name + ".json"), "w"))
     if not os.environ.get("EM_KEEP"):
@@ -650,12 +697,17 @@ def summary(r):
         return "\n".join(out)
     if r["mode"] in ("one", "patch"):
         return "\n".join(out + ["  slot to slot in the band: %.1f dB at worst; the port %.2f mm from the slot's middle" % (db(c(r["s21"]))[band].max(), r["way"])])
+    if r["mode"] == "quad":
+        for k, v in r["each"].items():
+            out.append("  patch %s, all four driven: %.1f dB at worst in the band" % (k[1:], -db(c(v))[band].max()))
+        return "\n".join(out)
     if r["mode"] == "pair":
         for k in ("H2", "V2"):
             s = db(c(r["out"][k]))
             out.append("  %s jack to the second panel's %s jack, %.0f mm along and %.0f mm up, fence %.0f mm: %.1f dB at worst in the band; at 5.65, 5.7875, 5.925 GHz: %s"
                        % (n, k[0], r["s"]["pair_x"], r["s"]["pair_y"], r["s"]["fence"], s[band].max(), ", ".join("%.1f" % np.interp(q, f, s) for q in (5.65, 5.7875, 5.925))))
-        return "\n".join(out)
+        if "far" not in r:
+            return "\n".join(out)
     s21 = db(c(r["s21"]))
     out.append("  H jack to V jack in the band: %.1f dB at worst" % s21[band].max())
     far = np.load(os.path.join(OUT, r["name"] + "_far.npz"))
@@ -666,7 +718,7 @@ def summary(r):
         P = 10 * np.log10(np.abs(et) ** 2 + np.abs(ep) ** 2 + 1e-9)
         co, cx = db(co), db(cx)
         at = lambda a, t, f1: a[int(np.argmin(abs(th - t))), int(np.argmin(abs(ph - f1)))]      # noqa: E731
-        wid = []
+        wid, mid = [], []
         for a, b in ((0, 180), (90, 270)):
             cut = np.concatenate([co[::-1, int(np.argmin(abs(ph - b)))], co[1:, int(np.argmin(abs(ph - a)))]])
             t = np.concatenate([-th[::-1], th[1:]])
@@ -674,9 +726,10 @@ def summary(r):
             w = [np.interp(0, *zip(*sorted(((cut[j] - c0 + 3), t[j]) for j in idx))) for idx in
                  ([j for j in range(len(t)) if -60 <= t[j] <= 0 and cut[j] - c0 > -14], [j for j in range(len(t)) if 0 <= t[j] <= 60 and cut[j] - c0 > -14])]
             wid.append(w[1] - w[0])
+            mid.append((w[0] + w[1]) / 2)                                           # the beam's middle: half way between its -3 dB points
         fr = th <= 21
-        out.append("  %s GHz: ahead %.1f dBi (radiated/accepted %.0f %%, match %.2f dB); beam %.0f x %.0f deg; crossed %.0f dB ahead, %.0f within 20 deg; "
-                   "back %.0f dBi, most in the rear 60 deg %.0f" % (fq, at(co, 0, 0), 100 * d["eff"], 10 * np.log10(d["mismatch"]), wid[0], wid[1],
+        out.append("  %s GHz: ahead %.1f dBi (radiated/accepted %.0f %%, match %.2f dB); beam %.0f x %.0f deg, its middle at %+.1f, %+.1f; crossed %.0f dB ahead, %.0f within 20 deg; "
+                   "back %.0f dBi, most in the rear 60 deg %.0f" % (fq, at(co, 0, 0), 100 * d["eff"], 10 * np.log10(d["mismatch"]), wid[0], wid[1], mid[0], mid[1],
                                                                    at(cx, 0, 0) - at(co, 0, 0), cx[fr].max() - at(co, 0, 0), at(P, 180, 0), P[th >= 120].max()))
         if i in (0, 2, 4):
             row = []

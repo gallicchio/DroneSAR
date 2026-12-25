@@ -107,7 +107,7 @@ def networks(p, f, loads=None):
     zb = through(zp["V"], p["w50"], arm, p, f) / 2
     zb = through(zb, p["w35"], p["q35"] - SHIFT, p, f)
     ls = [p["yout"] - p["ybar"] - p["q35"] + p["xside"] + p["yout"] - s * q - p["q71"] for s in (1, -1)]
-    zs = [through(through(zb, p["w50"], v, p, f), p["w71"], p["q71"], p, f) for v in ls]
+    zs = [through(through(zb, p["w50"], v, p, f), p["w71v"], p["q71"], p, f) for v in ls]
     out["V"] = par(par(*zs), stub)
     return out, dict(H=trunk + (la + lb) / 2, V=arm + p["q35"] + sum(ls) / 2 + p["q71"])
 
