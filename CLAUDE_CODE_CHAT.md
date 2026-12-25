@@ -1082,3 +1082,34 @@ won't remake it without telling you first.
 Committed locally; nothing was ordered or pushed.
 
 Sources: ai-pcb-design's `tools/order_form/`, commit `ef6a2d2`.
+
+## Relayed by another session (2026-12-24, about 20:13)
+
+Not typed here: another of Jason's sessions, which he had told at about 20:00 "Feel free to launch more design review type of agents for any of the boards that
+have not yet been ordered. [...] Just be sure to finish up around 11:30", had the head read by a fresh agent and passed on its report: nothing of rank A or B, four
+findings of rank C, and one thing not covered, the drawings of the two shield frames to be bought.
+
+## Response 13 2026-12-24 20:14 - 20:18 Claude Opus 5.6
+
+**A fresh review of the head found no reason to hold the order, and the files you upload have not changed.** Another of your sessions had it read by eye this
+evening. I measured its four findings on the board file; all four are true, and none needs a change of copper before the order.
+
+**The shield frames fit.** The review pointed out that nobody had read the drawings of the two frames you will buy, only a sister part's. I found Laird's catalogue:
+every foot of all three frames stands on its land, with at least 0.15 mm to spare, and the fitted covers clear each other by 0.63 mm. This is computed from the
+drawings and the board file; no frame has been tried on a board.
+
+What changes on the bench, all in `docs/BRINGUP.md`:
+
+- **Loose leads on the 40-pin header.** It has no shroud and its names are on the back, so a plug one column off or turned round puts V12 where it does harm. There is
+  now a check with an ohmmeter before power, and only the right way round passes it. Never run the head from a battery through loose leads.
+- **Fitting the frames.** Five signal vias stand 0.17 to 0.28 mm from where you solder. Step 8 lists four lines to measure before and after, with the values to expect.
+- **A label for the transmitter's cover:** "50 ohm on BOTH TX jacks. Fan." The board says so only on its back.
+
+The fourth finding is that the transmitter's low-pass filter has fewer ground vias on one side than its maker's test board, which may cost some harmonic rejection.
+The bring-up already measures that. The permanent cures for all four are on the rev B list in `docs/PARTS.md`. I also corrected one outdated note on the schematic's
+calibration page, about the dummy load.
+
+Two lessons went to ai-pcb-design. Everything is committed locally; nothing was ordered or pushed.
+
+Sources: the review, `design_reviews/2026-12-24_Claude_by-eye/REPORT.md`; Laird's
+[Board Level Shields catalogue](https://web.archive.org/web/2016id_/http://cdn.lairdtech.com/home/brandworld/files/Board%20Level%20Shields%20Catalog%20Download.pdf), pages 9 and 11.

@@ -207,7 +207,7 @@ def shield(kind):
     size = {"BMI-S-203-F": "26.21x26.21mm", "BMI-S-205-F": "38.10x25.40mm"}[kind]
     HAND[kind] = "shield frame, with its cover %s" % kind.replace("-F", "-C")
     return PartType(kind, [Pin(1, "FRAME", GND)], mpn=kind, footprint=LIB + ":Laird_%s_%s" % (kind, size), prefix="SH", provisional=False,
-                    cite="KiCad's RF_Shielding library; the family checked against Laird's drawing BMI-S-209-SALES", desc="shield frame, " + size)
+                    cite="KiCad's RF_Shielding library; every foot on its land by Laird's catalogue, pages 9 and 11 (docs/DATASHEETS.md)", desc="shield frame, " + size)
 
 
 def esd_rf():

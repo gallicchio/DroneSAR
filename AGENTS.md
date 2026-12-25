@@ -23,7 +23,7 @@ else (Kimi again, and Claude Opus): both found a regulator a quarter turn off it
 is ready to submit: what is Jason's to do first is at the end of [`docs/reviews/2026-12-24-before-the-order.md`](docs/reviews/2026-12-24-before-the-order.md).
 The four edge jacks are now soldered by hand, like the frames and the header. A walk of every signal path and every pin from the netlist, against the data
 sheets' application circuits, found no wiring error and five rules that were missing (the amplifier never on the switch's spare throw; each board's power set
-from its own measurement, since the amplifier's gain varies by 6.5 dB).** **The digitizer (DroneSAR-D) has a circuit that passes its checks
+from its own measurement, since the amplifier's gain varies by 6.5 dB).** **A review by eye that evening found nothing that asks for a change of copper; what it found is in the bring-up and on the rev B list ([`design_reviews/`](design_reviews/README.md)).** **The digitizer (DroneSAR-D) has a circuit that passes its checks
 (2026-12-24, `digitizer/gen/`, [`docs/DIGITIZER.md`](docs/DIGITIZER.md)): no drawn schematic, no layout, no gateware of its own yet.** What it must do is in
 `docs/HEAD_INTERFACE.md`. What Jason decided is in section 2 of
 [`PLAN.md`](PLAN.md), what is open in section 14, what comes next in section 15. The first

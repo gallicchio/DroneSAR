@@ -74,5 +74,5 @@ def draw(c):
     note(200.0, 190.0, "Why it is chopped. The path from the transmitter to the receivers is 2 ns long here, and a sweep of 265 MHz in 1 ms turns 2 ns into a beat "
          "of 530 Hz: the baseband's high-pass filters, there to hold back the leakage, take it down by 89 dB. Switching the sample at some 500 kHz puts it at "
          "500 kHz, in the middle of the echoes' band, where its amplitude and phase across the sweep are the whole chain's.\n"
-         "- Use it with the transmitter's attenuator at 31.75 dB: the dummy load is two resistors of an eighth of a watt.\n"
+         "- The dummy load is two resistors of an eighth of a watt: attenuator at 14 dB or more until this board's power is measured, then 8 dB or more (docs/HEAD_INTERFACE.md).\n"
          "- The last 1 k in each tap keeps it 26 dB off the receivers' lines, and costs them 0.2 dB.", cols=78)

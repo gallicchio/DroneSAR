@@ -6,13 +6,16 @@ sheets. **Nothing here is measured yet**: write what you find beside them.
 
 **Nothing radiates.** Every jack goes into a cable, an attenuator or a load. That needs no licence; an antenna does ([PLAN.md](../PLAN.md) section 9).
 
-## Three ways to break it
+## Four ways to break it
 
 | do not | because |
 |---|---|
 | switch the amplifier on with a transmit jack open | it has no isolator. A 50 ohm load on both transmit jacks, always |
 | join a transmit jack to a receive jack without 40 dB between them | the receive jack takes -10 dBm at most: 19.6 dB of gain stand before a mixer that takes 15. The transmitter gives up to 28 |
+| power the head through loose leads or a ribbon without looking where pins 1 and 40 are, or from a battery through either | the header has no shroud, and its names are on the back. One column off joins V12 to V6 (its suppressor D1 and both 5 V regulators) and shorts V6 to ground; turned round, V12 stands on I1P's 536 ohm resistor, a sixteenth of a watt: 0.27 W at 12 V, 1.2 W at 25 V. **Before power, from the far end of the leads: V12's to TP2 100 ohm (R4003), V6's to TP1 0, ground's to a jack's shell 0** (the mounting holes are not plated). All three together are true of the right way only. A bench supply's limits (1.2 A, 50 mA) make the mistake mild; a battery has none. In the stack the standoffs prevent it |
 | run the board for more than a few minutes without a fan, amplifier on or off | with the amplifier on, its junction passes the maker's 170 C in still air (200 C computed at 250 mW with 40 C air); with it off the board still makes 5 W and settles near 83 C, 128 C in the low-noise amplifiers |
+
+**Write the first and the last on the transmitter's cover** (a label: "50 ohm on BOTH TX jacks. Fan."). The board says them on its back only, and the back is down.
 
 The spectrum analyzer wants its own 30 dB attenuator, good for 1 W, on the transmit side.
 
@@ -130,7 +133,17 @@ converter's input for it reads 0.68 V at 22 dBm and 0.97 V at 28 dBm at the ampl
   0.88 A at 600 mW. A part that idles near 0.45 A will run 30 C hotter than the model's typical one: note it on the board.
 - V lies some 32 dB under H while H transmits, 27 at least: that is the switch's own figure at 6 GHz, and the limit of how pure a polarization this head can send. The thermometer inside the can tells the fan's story; watch it for ten minutes.
 
-**8. Can the transmitter be heard in the receivers?** Loads on all four jacks, 24 dBm, the sweep running. Whatever is above the noise of step 6 leaks inside the head. The covers and the walls
+**8. Can the transmitter be heard in the receivers?** First the shield frames, all power off ([LAYOUT.md](LAYOUT.md), "Soldering the frames"). Five signal vias stand 0.17 to 0.28 mm from their
+lands with only solder mask over them, so measure to ground **before the frames go on and again after**:
+
+| line | where | a good board | bridged to a frame |
+|---|---|---|---|
+| SCK (two vias) | J20 pin 21 | 10.3 k | 330 ohm |
+| PA_EN | J20 pin 29 | 10.3 k | 330 ohm |
+| RAMP_FLAG | J20 pin 27 | no fixed value: as before | 100 ohm |
+| the synthesizer's reference | across R103 | 300 ohm or somewhat less: as before | 0 |
+
+Then the covers. Loads on all four jacks, 24 dBm, the sweep running. Whatever is above the noise of step 6 leaks inside the head. The covers and the walls
 between them are estimated at 38 dB; the first number for that is this one.
 
 **8b. The amplifier on 3.4 V.** Only after steps 7 and 8 have their numbers at 5 V. Power off; move the link from R4101 to R4102 (beside U41: grounding the 1.6 V pin in place of the 3.2 V

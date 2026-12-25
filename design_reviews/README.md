@@ -44,6 +44,7 @@ Weigh each finding by its evidence, not by who raised it. Fix it in `head/gen/` 
 | 2026-12-24 | [Claude Opus](2026-12-24_Claude-Opus_order/REPORT.md), a subagent with the made copy and nothing else, 7 min | the order's files of commit `b30b63c` | **"Upload after these changes to the files"**: one blocker (a regulator a quarter turn off its pads), one major, four minor. All acted on |
 | 2026-12-24 | [Kimi K3.1 Pro](2026-12-24_Kimi-K3.1-Pro_order/REPORT.md), effort high, 28 min, $3.95 | the same files, its own made copy | **"Upload after these changes to the files"**: two blockers, of which one is the same regulator and one is not so; five major, of which one is not so; two minor |
 | 2026-12-24 | [Claude Fable](2026-12-24_Claude-Fable_paths/PATHS.md), a subagent with a made copy (netlist, board, interface, data sheets), 40 min | **every signal path hop by hop and every port of every chip**, against the data sheets' application circuits: 60 paths, 487 pins | **No wiring error.** 433 pins agree, 24 differ, 30 cannot be told; 25 differences listed, five with a consequence |
+| 2026-12-24, evening | [a Claude agent](2026-12-24_Claude_by-eye/REPORT.md), started by another of Jason's sessions; the model is not named in its report | the board, the schematic's pages and the documents **by eye**, read only; not the Gerbers or the placement file | **"I would order this board"** once the steps before the order are done. Nothing of rank A or B, four of rank C, four of rank D; no change of copper asked for |
 
 ### What Kimi K3.1 Pro found (2026-12-24), and what was done
 
@@ -117,3 +118,19 @@ strapped wrong, no enable of the wrong sense, no missing DC block or bias feed. 
 
 The rest (D2, D3, D5 to D8, D10, D14 to D16, D19, D21, D25) are values or parts other than the application circuit's from which nothing follows, or places
 where the sheet is silent; D5 and D14 are rules the interface already had (the charge pump's sign, the lock pin before the registers are written).
+
+### What the review by eye found (2026-12-24, evening), and what was done
+
+Each was measured again on the board file (`2026-12-24_Claude_by-eye/work/`), and all four are so. **The board and the release are unchanged**: none of them asks for
+copper, and a new board file would have meant a new release while Jason has the order in hand.
+
+| | finding | is it so? | done |
+|---|---|---|---|
+| C1 | J20 has no shroud and its names are on the back: one column off or turned round, V12 reaches V6 or a signal line | **Yes.** One column off also shorts V6 to ground | A fourth row in the bring-up's table of ways to break it, with an ohm check before power that only the right way passes (tried on six wrong ones in the netlist); a shrouded header or print on the top: rev B |
+| C2 | Five tented signal vias 0.17 to 0.28 mm from the lands of frames that are soldered by hand | **Yes**, the same five and the same distances | The bring-up's step 8 has the four lines to measure before and after, with the ohms to expect; it had also never said when the frames go on. Vias moved: rev B |
+| C3 | FL2's pad 4 has no other ground hole within 2.65 mm, where the maker's test board has eight round the part | **Yes**; the hole nearer than that is pad 2's own, across the filter | The filter's rejection at 11.6 and 17.4 GHz was already to be measured in step 7. More vias: rev B |
+| C4 | The two warnings that protect the transmitter are printed on the back only | **Yes** | A label for the transmitter's cover, in the bring-up; print on the top: rev B |
+| D3 | A note on the calibration sheet still allows the dummy load only at 31.75 dB | **Yes**, the old rule | The note says 14 dB until the board is measured, then 8 |
+| not looked at | The drawings of the two frames to be bought were not in the repository | **Yes, and it mattered**: only a sister part's had been read | Laird's catalogue found; every foot of the three frames stands on its land ([DATASHEETS.md](../docs/DATASHEETS.md)) |
+
+D1 (names under the frames' lips), D2 (TP4) and D4 (the SYN jack's cable) are known and stay.
