@@ -4,7 +4,7 @@
 two antenna panels, every lead, and what meets the aircraft. The numbers are computed by `mech/pod.py` from the boards' own files and `mech/settings.json`.
 
     python3 mech/build.py            the solids, the clash check at three tilts, lengths, bends, weight, the printed parts (45 s)
-    python3 mech/prove.py            plants nine faults and sees that the check finds them (40 s)
+    python3 mech/prove.py            plants ten faults and sees that the check finds them (40 s)
     python3 tools/render_stack.py    the pictures below (KiCad's export and Blender); quick: rough ones
     ~/.local/micromamba/envs/em/bin/python sim/plate.py     the heat plate (2 s)
 
@@ -76,7 +76,7 @@ air's part is a guess), with 40 C around it:
 | panel | 90 by 90 mm, 2 boards with 3 mm of air ([ANTENNA.md](ANTENNA.md)), its two jacks on the back |
 | holds | four nylon M3 screws a panel, 82 mm apart, into printed arms clamped round the tubes |
 
-- **Why side by side and not one above the other:** the pod stays 95 mm high, which is what fits under an airframe, and it is the better of the two: one above the other, the
+- **Why side by side and not one above the other:** the pod stays 99 mm high, which is what fits under an airframe, and it is the better of the two: one above the other, the
   H jacks hear each other 46 dB down at 200 mm.
 - **What side by side costs.** 56 dB between sender and receiver is asked at 250 mW ([ANTENNA.md](ANTENNA.md)). Computed from one panel's solved field, in free space, the worst of the
   band (`antenna/sim/couple.py`; not measured, and without the boards and the frame that stand between the two):
@@ -92,8 +92,12 @@ air's part is a guess), with 40 C around it:
   A panel throws its field sideways where that field lies in the panel's own plane, so V leaks along the track. **V to V falls 6 dB short; the other three have 11 dB to spare.**
   In the image that is **1.5 to 2 dB more noise in the V to V channel alone** at 250 mW, under 1 dB at 100 mW (`sim/level_plan.py`, "What it costs to have less"): the leads are short, so
   the leak comes only 3 to 4 ns late (an estimate) and most of the synthesizer's noise in it cancels in the mixer. The mixer itself is not near its limit, which is at 42 dB.
-- **So the frame stays as it is, and the first thing to measure is this number**, with the network analyzer: TX V to RX 2, the pod hung in the open. If it is worse than 46 dB, in this order:
-  a strip of metal or absorber on a side plate between the panels (being solved), the receiving panel 50 to 90 mm lower on longer arms where the aircraft's legs allow it, less power for V.
+- **So the frame stays side by side, and a fence stands between the panels**: a sheet of aluminium, 90 by 43 by 1 mm, across the two tubes half way, 20 mm out in front of the
+  panels. It leans with them, since the tubes do. Two panels solved whole at 150 mm had 47 dB from V to V without such a sheet and **57 with it**
+  (`antenna/sim/results/q_a_V.json`, `q_a_Vf.json`); the same two solves agree with the table above to 1 dB. **The pair at the pod's own 216 mm is being solved**; until then its gain here is a
+  carry-over. It costs 14 g with its two printed rings, and 17 mm more across the track. It can be left out for the first flight and put on without taking anything apart but one side plate.
+- **The first thing to measure is this number**, with the network analyzer: TX V to RX 2, the pod hung in the open, with the fence and without. If it is worse than 46 dB with everything
+  mounted: the receiving panel 50 to 90 mm lower on longer arms where the aircraft's legs allow it, or less power for V.
 - **Nothing of metal stands within 13 mm of a panel's back** but the leads' own plugs: the feed lines are bare there. `mech/build.py` checks it at every lean.
 - **Why tubes:** the best distance and the best lean are not known until the panels are measured. On tubes both are set with a screwdriver, and the first experiment (coupling against distance) needs
   no new part. The lean is locked by a screw through a slot, not by friction.
@@ -152,21 +156,21 @@ not on that body: the vector from it to the panels has to be measured (to a cent
 
 The top plate has holes at 30.5 by 30.5 mm (M3) for a small frame and four slots each side for rail clamps or damper balls.
 **What only Jason can measure: the Tarot's rails** (their diameter and distance), and what is under the 650-class frame. The web has the X6's frame, not its rails: 960 mm across, legs 395 mm high by one shop's listing.
-The pod is 95 mm high.
+The pod is 320 mm along the track, 125 across and 99 high.
 
 ## Weight
 
 | | g | from |
 |---|---|---|
-| printed parts: carrier 8, four arms 40, two side plates 38, two collars 6, mount 21 | 111 | volume, solid PETG |
+| printed parts: carrier 8, four arms 40, two side plates 38, two collars 6, two fence rings 5, mount 21 | 116 | volume, solid PETG |
 | two panels | 35 | volume |
 | two glass-fibre tubes, 320 mm | 34 | volume |
-| heat plate and pad | 33 | volume |
+| heat plate and pad 33, fence 9 | 42 | volume |
 | spacers, screws, nuts (aluminium spacers) | 16 | volume |
 | coaxial cable, eight plugs, four jacks | 44 | volume, and an estimate of 3 g each |
 | the head with frames and covers; the digitizer; the Raspberry Pi 5 | 141 | estimates: 50, 45, 46 |
 | GNSS module 7, its antenna and lead 40, converter 12, Ethernet lead 10, battery's plug and lead 15 | 84 | the module: SparkFun's listing; the rest estimates |
-| **together** | **about 500** | |
+| **together** | **514** | |
 
 **That is over the 350 g that [PLAN.md](../PLAN.md) set for a 7-inch aircraft.** On the Tarot it does not matter. What would bring it down: printed parts with ribs, thinner tubes, and the Raspberry Pi as a compute module.
 

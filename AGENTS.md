@@ -87,7 +87,7 @@ each step himself.
     cd firmware && python3 -m dronesar_head.lmx2491     the synthesizer's registers for the sweep, and the quiet start frequencies
     python3 tools/render.py          the README's pictures of the board as it is now, by KiCad's export and Blender (minutes; quick: rough ones in head/build/render; sheets: the schematic's)
     python3 mech/build.py            the pod: solids from the boards' own files and mech/settings.json, clashes at three leans, leads, weight, the parts to print (45 s)
-    python3 mech/prove.py            plants nine faults in the pod and sees that the check finds them (40 s)
+    python3 mech/prove.py            plants ten faults in the pod and sees that the check finds them (40 s)
     python3 tools/render_stack.py    pictures of the stack, the pod, a panel (stack, pod, flying, panel; quick: rough, in head/build/render). Run mech/build.py first
     $EM sim/plate.py                 the heat plate as drawn: the amplifier's temperature in the stack (2 s)
     python3 digitizer/gen/circuit.py the digitizer's circuit: checks, power tree (1 s)

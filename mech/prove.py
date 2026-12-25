@@ -18,6 +18,7 @@ CASES = [
     ("converter=[36,-21.5]", ("converter", "pi "), "the converter in the Raspberry Pi's place"),
     ("antenna.y=50", ("TOO TIGHT", ""), "the panels 12 mm too near the boards: no room for a lead's bend"),
     ("web.x=66", ("METAL BEHIND", ""), "the stack's side plates and their screws 14 mm further out, behind the panels"),
+    ("antenna.fence.behind=30", ("fence", "head"), "the fence between the panels 21 mm too deep, into the head"),
     ("leads.TX_V.head_turn=-22", ("lead TX H", "lead TX V"), "two leads through each other"),
     ("coax.bend=40", ("TOO TIGHT", ""), "a cable that may only be bent to 40 mm"),
 ]

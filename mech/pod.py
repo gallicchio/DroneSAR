@@ -268,6 +268,9 @@ TUBES = {"upper": A["tube_v"], "lower": -A["tube_v"]}
 TUBE_W = -PANEL["h"] - A["arm_t"] - 1.5 - GLASS["d"] / 2                 # the tubes' middle behind the ground plane
 
 
+FENCE, FENCE_TAB = A["fence"], 13.0                                    # the tab's screw is this far in front of the tube's middle
+
+
 def pivot():
     """The upper tube's middle. The panel turns about it, so A["y"], A["z"] hold at A["tilt"] and move a little at another."""
     p = on_panel(0, A["tilt"]).multVec(V(0, TUBES["upper"], TUBE_W))
@@ -405,6 +408,35 @@ def collar(sign, tilt):
     return P.moved([("collar", "print", s), ("tilt nut", "steel", nut)], m)
 
 
+def holder(end):
+    """One of two printed rings that hold the fence on the tubes, in the panel's frame: pinched on its tube by one M3 screw, the sheet on its tab by another. end: 1 upper, -1 lower."""
+    v, x0, r = end * A["tube_v"], FENCE["t"] / 2, GLASS["d"] / 2 + 3.5
+    s = P.rod(2 * r, (x0, v, TUBE_W), (x0 + 9, v, TUBE_W)).fuse(P.box(x0, *sorted((v, v - end * (r + 7.0)))[:1], TUBE_W - 4, x0 + 9, max(v, v - end * (r + 7.0)), TUBE_W + 4))
+    s = s.fuse(P.box(x0, v - 5, TUBE_W, x0 + 4, v + 5, TUBE_W + FENCE_TAB + 5))
+    s = s.cut(P.rod(GLASS["d"] + 0.1, (x0 - 1, v, TUBE_W), (x0 + 11, v, TUBE_W)))
+    s = s.cut(P.box(x0 - 1, *sorted((v, v - end * 40))[:1], TUBE_W - 0.6, x0 + 11, max(v, v - end * 40), TUBE_W + 0.6))
+    s = s.cut(P.rod(3.2, (x0 + 4.5, v - end * (r + 3.4), TUBE_W - 9), (x0 + 4.5, v - end * (r + 3.4), TUBE_W + 9)))
+    return s.cut(P.rod(3.2, (x0 - 1, v, TUBE_W + FENCE_TAB), (x0 + 11, v, TUBE_W + FENCE_TAB))).removeSplitter()
+
+
+def fence_sheet():
+    """The sheet of aluminium half way between the panels, in their frame: the V antennas leak along the track, and it stands in the way (antenna/PANEL_NUMBERS.md)."""
+    t, e = FENCE["t"] / 2, PANEL["size"] / 2
+    s = P.box(-t, -e, TUBE_W - FENCE["behind"], t, e, PANEL["gap"] + PANEL["tp"] + FENCE["front"], 3.0, "x")
+    for v in TUBES.values():
+        s = s.cut(P.rod(GLASS["d"] + 0.4, (-2, v, TUBE_W), (2, v, TUBE_W))).cut(P.rod(3.2, (-2, v, TUBE_W + FENCE_TAB), (2, v, TUBE_W + FENCE_TAB)))
+    return s
+
+
+def fence(tilt):
+    m = tilted(0, tilt)
+    out = [("fence", "aluminium", fence_sheet()), ("fence ring", "print", holder(1)), ("fence ring", "print", holder(-1))]
+    for v in TUBES.values():
+        w, x = TUBE_W + FENCE_TAB, FENCE["t"] / 2
+        out += [("fence screw", "steel", P.rod(5.5, (-x - 2.0, v, w), (-x, v, w))), ("fence screw", "steel", P.hexagon(5.5, (x + 4.0, v, w), (x + 6.4, v, w)))]
+    return P.moved(out, m)
+
+
 def mount():
     """The plate that meets the aircraft: 30.5 mm holes for a small one, slots for rail clamps or dampers on a large one, a round window over the amplifier with a
     40 mm fan's holes, holes for the GNSS module and the converter underneath."""
@@ -494,6 +526,8 @@ def pod(tilt, drawn=False):
             out.append(("column", "aluminium", P.hexagon(5.5, (cx, cy, 0), (cx, cy, WEB["lug"]), 2.5)))
             out.append(("lug screw", "steel", P.rod(5.5, (cx, cy, WEB["lug"] + 4.0), (cx, cy, WEB["lug"] + 7.0))))
             out.append(("mount screw", "steel", P.rod(5.5, (sign * (WEB["x"] - 4.5), cy, WEB["top"] + 3.0), (sign * (WEB["x"] - 4.5), cy, WEB["top"] + 4.7))))
+    if FENCE["t"]:
+        out += fence(tilt)
     out.append(("mount", "print", mount()))
     g = SET["gnss"]
     half_turn = Rotation(V(1, 0, 0), 180)
@@ -542,7 +576,7 @@ MEANT = [("pi ", "pi "), ("tx panel", "tx panel"), ("rx panel", "rx panel"), ("p
          ("carrier", "nut"), ("nut", "standoff"), ("carrier", "screw pi"), ("standoff pi", "screw pi"), ("standoff pi", "pi "), ("screw pi", "pi "), ("header", "socket"), ("socket", "J2"), ("header", "J20"),
          ("header", "board"), ("socket", "board"), ("J3", "J3"), ("J1", "J1"), ("J3", "digitizer board"), ("J1", "digitizer board"), ("J3", "rj45"), ("rj45", "rj45"), ("rj45", "ethernet"), ("rj45", "pi ethernet"),
          ("gnss", "gnss"), ("lead", "sma"), ("head J", "sma"), ("jack", "sma"), ("panel jack", "sma"), ("TX H", "TX H"), ("TX V", "TX V"), ("RX 1", "RX 1"), ("RX 2", "RX 2"), ("head", "head"),
-         ("digitizer", "digitizer"), ("rx patch", "rx "), ("tx patch", "tx "), ("converter", "carrier"), ("side plate", "nut"), ("collar", "nut")]
+         ("digitizer", "digitizer"), ("rx patch", "rx "), ("tx patch", "tx "), ("converter", "carrier"), ("side plate", "nut"), ("collar", "nut"), ("fence", "fence"), ("fence", "tube")]
 
 
 def meant(a, b):
@@ -626,7 +660,7 @@ def write_printed(folder, tilt):
     down = Rotation(V(1, 0, 0), 180)
     beside = Rotation(V(0, 1, 0), 90)
     c = collar(1, tilt)[0][2]
-    made = {"carrier": (carrier(), down), "arm_x4": (arm(), beside), "side_west": (side(-1), beside), "side_east": (side(1), beside.inverted()), "collar_x2": (c, beside),
+    made = {"carrier": (carrier(), down), "arm_x4": (arm(), beside), "side_west": (side(-1), beside), "side_east": (side(1), beside.inverted()), "collar_x2": (c, beside), "fence_ring_x2": (holder(1), beside), "fence": (fence_sheet(), beside),
             "mount": (mount(), Rotation()), "heat_plate": (plate()[0], Rotation())}
     for n, (s, turn) in made.items():
         s = s.copy()
@@ -635,7 +669,7 @@ def write_printed(folder, tilt):
         s.translate(V(-b.Center.x, -b.Center.y, -b.ZMin))
         if not s.isValid() or len(s.Solids) != 1:
             raise SystemExit("%s is not one sound solid (%d)" % (n, len(s.Solids)))
-        if n != "heat_plate":
+        if n not in ("heat_plate", "fence"):
             write_stl(os.path.join(folder, n + ".stl"), s)
         out = os.path.join(folder, n + ".step")
         s.exportStep(out)
