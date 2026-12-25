@@ -199,12 +199,15 @@ def ball_vias(v, pads):
 POURS = [
     ("VIN", ["J1.2", "F1.1"]), ("VIN_F", ["F1.2", "Q1.2"]), ("VIN_P", ["Q1.3", "R102.1"]), ("VBAT", ["R102.2", "D1.1", "R706.1"]),
     ("VBAT", ["C101.1", "C103.1", "C102.1", "C104.1", "U1.2"]),
-    ("U1_SW", ["D2.1", "C111.2", "U1.8", "L1.1"]), ("V6", ["L1.2", "C112.1", "C113.1", "C114.1", "C115.1"]),
+    ("U1_SW", [(25.8, 17.75), (28.6, 17.75), (28.6, 20.25), (34.85, 20.25), (34.85, 22.9), (28.6, 22.9), (28.05, 23.45), (28.05, 26.05), (26.15, 26.05), (26.15, 24.4), (24.55, 24.4), (24.55, 23.15), (25.8, 23.15)]), ("V6", ["L1.2", "C112.1", "C113.1", "C114.1", "C115.1"]),
     ("U2_SW", ["U2.2", "L2.1"]), ("V6", ["U2.6", "C203.1", "C202.1"]), ("3V3", ["L2.2", "C205.1", "C206.1"]), ("3V3", [(33.0, 15.1), (34.5, 15.1), (34.5, 17.9), (39.75, 17.9), (39.75, 19.35), (33.0, 19.35)]),
     ("U3_SW", ["U3.2", "L3.1"]), ("V6", ["U3.6", "C303.1", "C302.1"]), ("1V1", ["L3.2", "C305.1", "C306.1"]), ("1V1", [(42.7, 20.1), (44.6, 20.1), (44.6, 21.7), (43.95, 21.7), (43.95, 25.8), (44.3, 27.1), (42.7, 27.1)]),
     ("V6_S", ["U7.5", "C703.1", "C701.1", "FB1.2"]), ("V6_S", ["C701.1", "C702.1", "C703.1"]), ("V6H", ["U7.6", "C706.1"]), ("V6H", ["C706.1", "J2.38", "J2.37"]), ("V6H", ["J2.37", "J2.39"]),
-    ("U40_SW", ["U40.30", "L40.1"]), ("1V0", ["L40.2", "C4001.1", "TP8.1"]), ("GNSS_VCC", ["J5.1", "C6001.1", "D6.1"]),
+    ("U40_SW", [(33.65, 34.15), (35.1, 34.15), (35.1, 38.2), (34.3, 39.0), (31.9, 39.0), (31.9, 38.6), (33.05, 38.6), (33.65, 38.0)]), ("1V0", ["L40.2", "C4001.1", "TP8.1"]), ("GNSS_VCC", ["J5.1", "C6001.1", "D6.1"]),
 ]
+
+
+LAID = []                                                               # the pours' outlines as laid: no ground via of the grid goes through one
 
 
 def power_pours(cu, pads):
@@ -220,6 +223,7 @@ def power_pours(cu, pads):
                     raise SystemExit("pour %s: %s is on %s" % (net, w, by[w][0][2] if w in by else "no part"))
             h = hull([(round(p[3] + sx * (p[5] / 2 + 0.25), 3), round(p[4] + sy * (p[6] / 2 + 0.25), 3)) for w in what for p in by[w] for sx in (-1, 1) for sy in (-1, 1)])
         out.append((area(h), net, h))
+        LAID.append((net, h))
     for k, (a, net, h) in enumerate(sorted(out, reverse=True)):
         cu.zone(net, ["F.Cu"], h, 20 + k, clearance=0.15, width=0.2, name=net + " pour")
     print("   %d pours on the front" % len(out))
@@ -423,11 +427,13 @@ def guards():
 
 
 def stitches(v):
-    """Ground vias on a grid wherever there is room, so that the planes and the fills are one."""
+    """Ground vias on a grid wherever there is room, so that the planes and the fills are one; not through a supply's or a converter's pour, whose copper
+    they would perforate and whose switching node they would load."""
     n = 0
     for i in range(1, int(W / 2.5)):
         for j in range(int(PL.SOUTH / 2.5), int(H / 2.5)):
-            n += v.put("GND", 2.5 * i, 2.5 * j, stack.VIA, 0.25)
+            if not any(inside(2.5 * i + dx, 2.5 * j + dy, h) for _, h in LAID for dx in (-0.4, 0, 0.4) for dy in (-0.4, 0, 0.4)):
+                n += v.put("GND", 2.5 * i, 2.5 * j, stack.VIA, 0.25)
     return n
 
 

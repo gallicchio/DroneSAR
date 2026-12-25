@@ -16,7 +16,8 @@ ROOT = os.path.dirname(HERE)
 LAYERS = ["F.Cu", "In3.Cu", "B.Cu"]
 EXE = os.path.join(ROOT, "build", "maze")
 APART = re.compile(r"^(CLK|CLK50|CKA_|CKB_|MDI\d|[IQ][12])[PN]?C?$|^[IQ][12]_")          # these keep 0.15 mm
-STILL = re.compile(r"^(CLK|CKA|CKB|MDI|[IQ][12]|USB_[DJ]|U\d+_|VOCM|VREF|GND$|AD[AB]_DCO|ETH_[RT]XC|PHY_)")      # push() never moves these
+STILL = re.compile(r"^(CLK|CKA|CKB|MDI|[IQ][12]|USB_[DJ]|U\d+_|VOCM|VREF|GND$|AD[AB]_DCO|ETH_[RT]XC|PHY_|Y\d_)")      # push() never moves these
+FAST = re.compile(r"^(AD[AB]_|U2[12]_|ETH_[RT]X|PHY_|Y\d_|FL_|CLK)")                 # only on the outer layers, over a solid ground: In3 lies beside the supplies
 
 
 def spots(x0, y0, x1, y1, step=0.05):
@@ -145,6 +146,8 @@ class Board:
         return list(out.values())
 
     def join(self, net, w=0.15, via=(0.45, 0.25), clear=0.132, margin=8.0, viacost=1.2, layers=LAYERS, dear=20.0, log=True, soft=None):
+        if FAST.search(net):
+            layers = [q for q in layers if q != "In3.Cu"]
         while True:
             P = self.pieces(net)
             if len(P) < 2:
