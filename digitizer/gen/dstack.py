@@ -50,7 +50,7 @@ DRU = '''(version 1)
 # Written by digitizer/gen/dstack.py. Edit that, not this.
 (rule "round the holes without plating"
     (constraint hole_clearance (min 0.2mm))
-    (condition "A.Pad_Type == 'NPTH, mechanical'"))
+    (condition "A.Pad_Type == 'NPTH, mechanical' && B.Type != 'Pad'"))
 (rule "among the FPGA's balls"
     (constraint clearance (min 0.1mm))
     (condition "A.intersectsCourtyard('U10') && A.Type != 'Zone' && B.Type != 'Zone'"))

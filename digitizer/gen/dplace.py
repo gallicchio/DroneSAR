@@ -47,7 +47,7 @@ XT60_OVER, RJ45_OVER = 5.0, 1.0                                         # how fa
 FIXED = {
     "J1": (16.35 - XT60_OVER, 19.1, 90),                                # west edge, south half
     "J3": (10.92 - RJ45_OVER, 42.2, 90),                                # west edge, north half
-    "J5": (13.4, SOUTH + 2.75, 180), "J6": (25.9, SOUTH + 2.75, 180),                   # GNSS and autopilot, south edge
+    "J5": (13.4, SOUTH + 3.05, 180), "J6": (25.9, SOUTH + 3.05, 180),                   # GNSS and autopilot, south edge
     "J4": (28.4, H - 3.675, 0), "D5": (28.4, 46.9, 90),                                         # USB-C, north edge
     "J8": (36.2, SOUTH + 2.2, 90), "J7": (62.7, SOUTH + 2.2, 90),                      # programming, spare lines: bench use only
     "U10": (60.5, 33.0, 180),                                           # converters' banks to the east, Ethernet's to the west
@@ -57,6 +57,7 @@ FIXED = {
     "C5012": (42.88, 47.1, 180), "R5005": (42.88, 48.15, 180), "C5013": (42.88, 50.3, 180), "C5002": (42.88, 51.3, 180),
     "R5002": (45.75, 56.95, 180), "R5003": (47.8, 56.95, 0), "C5022": (49.8, 56.95, 0), "C5023": (53.4, 56.95, 180),     # the USB pair leaves between the middle two
     "U11": (58.5, 19.4, 90),
+    "C1041": (69.88, 32.1, 0), "C1045": (69.88, 33.2, 0), "C1044": (69.88, 34.3, 0), "C1009": (69.88, 35.4, 0), "C1003": (69.88, 36.5, 0),       # 1.8 V in one row, 1.1 V in the next: as their planes lie
     # the battery's way in: fuse, reverse-polarity transistor, shunt, suppressor
     "F1": (16.35, 11.0, 0), "Q1": (23.5, 7.9, 180), "R102": (31.2, 6.5, 270), "D1": (36.2, 3.6, 90), "C101": (8.9, 28.1, 180), "U8": (26.1, 13.75, 0),
 }
@@ -135,7 +136,8 @@ def footprint(ref, part):
 
 LAMPS = {"D11": 0, "D12": 1, "D13": 2, "D14": 3, "D15": 4}
 KEEP = [(x - 3.7, y - 3.7, x + 3.7, y + 3.7) for x, y in HOLES] + [(0.4, 28.6, 2.8, 31.0), (97.0, 7.6, 99.4, 10.0), (69.6, 54.6, 72.0, 57.0),      # screws; three fiducials
-                                                                      (20.9, 37.0, 26.3, 46.6)]      # the Ethernet pairs' way from the jack to its chip
+                                                                      (20.9, 37.0, 26.3, 46.6),
+                                                                      (43.1, 6.9, 45.2, 8.2)]        # and the head's 6 V from its switch to J2      # the Ethernet pairs' way from the jack to its chip
 FIDUCIALS = [(1.6, 29.8), (98.2, 8.8), (70.8, 55.8)]
 MARGIN = {"U10": 0.3, "U21": 0.25, "U22": 0.25, "U40": 0.3, "U50": 0.3, "U20": 0.3, "U60": 0.2, "J8": 0.1, "J7": 0.1}
 
@@ -145,13 +147,17 @@ def region(ref, block):
     n = int(re.sub(r"\D", "", ref))
     if ref.startswith("TP"):
         return 8, SOUTH + 0.5, 86, 57.4
+    if ref == "FB21":                                                   # both converters' ferrites on the 1.8 V regulator's side, between them
+        return 80, 33.5, 88, 37
+    if ref == "FB22":
+        return 80, 24.5, 88, 28
     if block == "power":
         if ref == "U4" or n // 100 == 4:                                # 1.8 V for the converters' analog side: beside them
-            return 72, 22, 99.5, 52
+            return 79.5, 26.5, 88, 36.5
         if ref == "U6" or n // 100 == 6:                                # 2.5 V: the clock buffer and two balls
             return 60, 7, 90, 32
         if ref == "U5" or n // 100 == 5:
-            return 62, 7, 99.5, 52
+            return 69, 27, 81, 36.5
         if ref in ("U2", "U3", "L2", "L3") or n // 100 in (2, 3) and n > 3:
             return 20.8, SOUTH + 0.5, 55.5, 46
         return 14, -2, 46.5, 33.8
@@ -208,7 +214,7 @@ def springs():
         s += [("C%s1" % a, "2", u, "1", 4), ("C%s2" % a, "2", u, "2", 4), ("R%s1" % a, "1", "C%s1" % a, "1", 3), ("R%s1" % a, "2", "C%s2" % a, "1", 3)]
         for c, pin, w in (("02", 49, 5), ("03", 54, 5), ("04", 60, 5), ("05", 64, 5), ("07", 10, 5), ("08", 19, 5), ("09", 28, 8), ("10", 37, 8), ("06", 28, 1.5), ("01", 50, 1.5), ("11", 55, 3), ("12", 55, 5), ("13", 57, 4)):
             s.append(("C" + n + c, "1", u, str(pin), w))
-        s += [("R" + n + "01", "1", u, "58", 5), ("R" + n + "02", "2", u, "46", 1), ("FB" + n, "2", u, "50", 0.8)]
+        s += [("R" + n + "01", "1", u, "58", 5), ("R" + n + "02", "2", u, "46", 1), ("FB" + n, "2", u, "64" if k == 21 else "49", 0.8), ("FB" + n, "1", "U4", "5", 1.5)]
         for j, pin in enumerate((27, 29, 30, 31, 32, 33, 34, 35, 36, 38, 39, 40, 41, 42, 43, 24)):
             s.append(("R%s%d" % (n, 11 + j), "1", u, str(pin), 4))
     s += [("C3001", "1", "FB30", "2", 1.5), ("C3002", "1", "R3002", "1", 2), ("R3001", "2", "R3002", "1", 2), ("R3002", "1", "U32", "2", 0.5), ("FB30", "2", "U32", "3", 0.5)]
@@ -235,6 +241,7 @@ def springs():
         for k, pin in enumerate(pins):
             c = ("C6111", "C6112", "C6113", "C6131")[k] if u == "U61" else "C613%d" % (2 + k)
             s.append((c, "1", u, str(pin), 2.5))
+    s += [(t, "1", u, p, 1.2) for t, u, p in (("TP1", "FB1", "1"), ("TP2", "C706", "1"), ("TP3", "C205", "1"), ("TP4", "C306", "1"), ("TP5", "C402", "1"), ("TP6", "C502", "1"), ("TP7", "C602", "1"), ("TP8", "C4001", "1"))]
     s = [q for q in s if q[0] not in UNDER and q[0] not in BEHIND]
     for ref, led in (("R1311", "D11"), ("R1321", "D12"), ("R1331", "D13"), ("R1341", "D14"), ("R1351", "D15")):
         s.append((ref, "2", led, "2", 3))

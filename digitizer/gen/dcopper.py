@@ -4,7 +4,7 @@ serves and in the FPGA's inner balls; then the routes kept from the router. Used
 Millimetres in dplace.py's frame (seen from below: x east, y north, down the page).
 """
 import collections
-import fnmatch
+import itertools
 import json
 import math
 import os
@@ -25,7 +25,22 @@ MODEL = {"C_0402_BGA": STOCK % "Capacitor_SMD.3dshapes/C_0402_1005Metric", "XT60
          "Texas_HSOP-8-1EP_3.9x4.9mm_P1.27mm": STOCK % "Package_SO.3dshapes/HSOP-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.1mm"}
 
 # ---- In2: one region a supply, the first to hold a point owns it; 3.3 V has the rest -------------------------------------------------------
-REGIONS = []
+_1V1 = [(42.5, 18.1), (53.6, 18.1), (53.6, 21.9), (61.25, 21.9), (61.25, 33.82), (64.5, 33.82), (64.5, 34.85), (70.2, 34.85), (70.2, 37.3), (63.4, 37.3), (62.95, 34.62), (59.7, 34.62), (59.7, 33.0),
+        (58.92, 32.2), (58.92, 29.9), (59.72, 29.9), (59.72, 27.5), (53.6, 27.5), (53.6, 22.5), (42.5, 22.5)]
+_1V8D = [(71.2, 12.3), (78.1, 12.3), (78.1, 24.4), (73.95, 27.2), (73.95, 33.4), (78.1, 34.4), (78.1, 46.5), (69.0, 46.5), (69.0, 34.85), (64.5, 34.85), (64.5, 33.82), (61.25, 33.82), (61.25, 32.2), (63.5, 32.2),
+         (64.5, 31.3), (69.0, 31.3), (69.0, 15.4), (71.2, 15.4)]
+REGIONS = [
+    ("VBAT", [(14.4, 6.3), (38.8, 6.3), (38.8, 10.3), (20.9, 10.3), (20.9, 25.5), (22.6, 25.5), (22.6, 28.0), (19.9, 28.9), (19.9, 29.4), (9.0, 29.4), (9.0, 25.5), (14.4, 25.5)]),
+    ("V6", [(40.2, 13.85), (50.9, 13.85), (50.9, 16.3), (52.0, 16.3), (52.0, 17.75), (42.15, 17.75), (42.15, 22.85), (49.4, 22.85), (49.4, 24.5), (48.35, 24.5), (48.35, 33.4), (45.5, 33.4), (45.5, 32.4), (30.2, 32.4),
+            (30.2, 25.5), (36.3, 21.6), (40.2, 21.6)]),
+    ("1V1", _1V1), ("1V8D", _1V8D),                                      # the FPGA's core and its two banks: each reaches its balls between the other's
+    ("1V8A", [(81.2, 26.6), (86.6, 26.6), (86.6, 35.4), (83.6, 35.4), (83.2, 33.2), (83.2, 28.6), (81.2, 28.6)]),
+    ("1V8A_A", [(80.9, 33.7), (83.2, 33.7), (83.2, 35.7), (85.3, 35.7), (85.3, 46.8), (80.9, 46.8)]),
+    ("1V8A_B", [(80.9, 13.0), (85.2, 13.0), (85.2, 26.2), (80.9, 26.2)]),
+    ("3V3_DRV", [(90.9, 8.8), (93.4, 8.8), (93.4, 20.0), (98.6, 20.0), (98.6, 21.8), (93.4, 21.8), (93.4, 45.2), (90.9, 45.2)]),
+    ("1V0", [(28.62, 36.3), (39.8, 36.3), (39.8, 37.9), (31.75, 37.9), (31.75, 41.7), (33.0, 41.7), (33.0, 42.95), (28.7, 42.95), (28.7, 42.4), (27.05, 42.4), (27.05, 38.85), (28.62, 38.85)]),
+    ("3V3_ETH", [(25.1, 35.4), (28.4, 35.4), (28.4, 38.7), (26.85, 38.7), (26.85, 42.55), (28.5, 42.55), (28.5, 43.8), (25.1, 43.8)]),
+]
 
 
 def rect(x0, y0, x1, y1):
@@ -115,11 +130,22 @@ class Vias:
 MEASURED = {("R801", "1"), ("R802", "1")}
 
 
-def pad_vias(v, pads):
+def served_vias(v, pads):
+    """A via through each pin that has its capacitor behind it, where the two pads lie on each other."""
+    by = {(p[0], str(p[1])): p for p in pads}
+    for ref, (u, pin, *_) in PL.BEHIND.items():
+        a, b = by[ref, "1"], by[u, pin]
+        x0, x1 = max(a[3] - a[5] / 2, b[3] - b[5] / 2), min(a[3] + a[5] / 2, b[3] + b[5] / 2)
+        y0, y1 = max(a[4] - a[6] / 2, b[4] - b[6] / 2), min(a[4] + a[6] / 2, b[4] + b[6] / 2)
+        if not v.put(a[2], (x0 + x1) / 2, (y0 + y1) / 2, stack.VIA_FINE, 0.0999):
+            raise SystemExit("no room for the via between %s and %s.%s" % (ref, u, pin))
+
+
+def pad_vias(cu, v, pads):
     """One filled and capped via in every surface pad of a net whose plane runs under it; a grid of them in the big ones."""
-    missed = []
+    missed, behind = [], {(u, pin) for u, pin, *_ in PL.BEHIND.values()}
     for ref, num, net, x, y, w, h, drill, tht in pads:
-        if ref in PL.UNDER or ref in PL.BEHIND and any(q[0] == net and abs(q[1] - x) < w / 2 and abs(q[2] - y) < h / 2 for q in v.at):      # it stands on a via already
+        if (ref in PL.UNDER) or (ref, str(num)) in behind or ref in PL.BEHIND and any(q[0] == net and abs(q[1] - x) < w / 2 and abs(q[2] - y) < h / 2 for q in v.at):      # it stands on a via already
             continue
         if ref == "U10" or (ref, str(num)) in MEASURED or tht or not net or not plane_at(net, x, y) or min(w, h) < 0.19:
             continue
@@ -135,6 +161,14 @@ def pad_vias(v, pads):
         if not ok:                                                      # crowded: the fine via, in the middle or towards either end
             long = (1, 0) if w >= h else (0, 1)
             ok = any(v.put(net, x + long[0] * t, y + long[1] * t, stack.VIA_FINE, 0.11) for t in (0, -0.15, 0.15, -0.3, 0.3, -0.45, 0.45) if abs(t) <= max(w, h) / 2 - 0.1)
+        if not ok and net == "GND" and ref != "J4":                     # beside it, then, on a short track
+            la = "B.Cu" if ref in PL.BEHIND else "F.Cu"
+            for r, k in itertools.product((0.5, 0.6, 0.7, 0.85, 1.0, 1.2), range(16)):
+                q = x + r * math.cos(k * math.pi / 8), y + r * math.sin(k * math.pi / 8)
+                if v.put(net, *q, stack.VIA_FINE, 0.13):
+                    cu.track(net, la, (x, y), q, 0.2)
+                    ok = 1
+                    break
         if not ok:
             missed.append("%s.%s" % (ref, num))
     return missed
@@ -157,27 +191,56 @@ def ball_vias(v, pads):
     print("   %d of the FPGA's balls have a via" % n)
 
 
-# ---- pours on the front: (net, the parts or pins it must join; None: every wide pad of the net, margin) ----------------------------------------------
-POURS = []
+# ---- pours on the front: (net, the parts or pins that must be on it; the pour is the hull of their pads and 0.25 mm; or the pour's corners) -------------------
+POURS = [
+    ("VIN", ["J1.2", "F1.1"]), ("VIN_F", ["F1.2", "Q1.2"]), ("VIN_P", ["Q1.3", "R102.1"]), ("VBAT", ["R102.2", "D1.1", "R706.1"]),
+    ("VBAT", ["C101.1", "C103.1", "C102.1", "C104.1", "U1.2"]),
+    ("U1_SW", ["D2.1", "C111.2", "U1.8", "L1.1"]), ("V6", ["L1.2", "C112.1", "C113.1", "C114.1", "C115.1"]),
+    ("U2_SW", ["U2.2", "L2.1"]), ("V6", ["U2.6", "C203.1", "C202.1"]), ("3V3", ["L2.2", "C205.1", "C206.1"]), ("3V3", [(33.0, 15.1), (34.5, 15.1), (34.5, 17.9), (39.75, 17.9), (39.75, 19.35), (33.0, 19.35)]),
+    ("U3_SW", ["U3.2", "L3.1"]), ("V6", ["U3.6", "C303.1", "C302.1"]), ("1V1", ["L3.2", "C305.1", "C306.1"]), ("1V1", [(42.7, 20.1), (44.6, 20.1), (44.6, 21.7), (43.95, 21.7), (43.95, 25.8), (44.3, 27.1), (42.7, 27.1)]),
+    ("V6_S", ["U7.5", "C703.1", "C701.1", "FB1.2"]), ("V6_S", ["C701.1", "C702.1", "C703.1"]), ("V6H", ["U7.6", "C706.1"]), ("V6H", ["C706.1", "J2.38", "J2.37"]), ("V6H", ["J2.37", "J2.39"]),
+    ("U40_SW", ["U40.30", "L40.1"]), ("1V0", ["L40.2", "C4001.1", "TP8.1"]), ("GNSS_VCC", ["J5.1", "C6001.1", "D6.1"]),
+]
 
 
 def power_pours(cu, pads):
-    byn = collections.defaultdict(list)
+    by = {}
     for p in pads:
-        byn[p[2]].append(p)
+        by.setdefault("%s.%s" % (p[0], p[1]), []).append(p)
     out = []
-    for pat, only, *near in POURS:
-        for net in sorted(n for n in byn if n and fnmatch.fnmatchcase(n, pat)):
-            def pin(p):
-                return "%s.%s" % (p[0], p[1])
-            ps = [p for p in byn[net] if (p[0] in only or pin(p) in only if only else min(p[5], p[6]) >= 0.24 and p[0][0] != "R")]
-            if only and {pin(p) if pin(p) in only else p[0] for p in ps} != set(only):
-                raise SystemExit("pour %s: %s not on it" % (net, set(only) - {p[0] for p in ps} - {pin(p) for p in ps}))
-            m = near[0] if near else 0.25
-            h = hull([(round(p[3] + sx * (p[5] / 2 + m), 3), round(p[4] + sy * (p[6] / 2 + m), 3)) for p in ps for sx in (-1, 1) for sy in (-1, 1)])
-            out.append((area(h), net, h))
+    for net, what in POURS:
+        h = what
+        if isinstance(what[0], str):
+            for w in what:
+                if w not in by or by[w][0][2] != net:
+                    raise SystemExit("pour %s: %s is on %s" % (net, w, by[w][0][2] if w in by else "no part"))
+            h = hull([(round(p[3] + sx * (p[5] / 2 + 0.25), 3), round(p[4] + sy * (p[6] / 2 + 0.25), 3)) for w in what for p in by[w] for sx in (-1, 1) for sy in (-1, 1)])
+        out.append((area(h), net, h))
     for k, (a, net, h) in enumerate(sorted(out, reverse=True)):
         cu.zone(net, ["F.Cu"], h, 20 + k, clearance=0.15, width=0.2, name=net + " pour")
+    print("   %d pours on the front" % len(out))
+
+
+# ---- lines drawn by hand --------------------------------------------------------------------------------------------------------------------
+def sense(cu, v, by):
+    """The battery shunt R102: each sense resistor sees the inner edge of one of its pads and carries no other current. The gate's zener has its own line."""
+    def at(w):
+        return by[w][3], by[w][4]
+    (x, y1), (_, y2) = at("R102.1"), at("R102.2")
+    mid = (y1 + y2) / 2
+    for net, pad, y, dx, end in (("VIN_P", "R102.1", mid - 0.4, 0.45, "R801.1"), ("VBAT", "R102.2", mid + 0.4, -0.45, "R802.1")):
+        a = (x + dx, y)
+        cu.track(net, "F.Cu", (x + dx, by[pad][4]), a, 0.15)
+        for q in (a, at(end)):
+            if not v.put(net, *q, stack.VIA_FINE, 0.1):
+                raise SystemExit("no room for the shunt's via at %.2f %.2f" % q)
+        cu.track(net, "B.Cu", a, at(end), 0.15)
+    a, b = (x + 0.95, y1), at("D3.1")
+    cu.track("VIN_P", "F.Cu", (x, y1), a, 0.3)
+    for q in (a, b):
+        if not v.put("VIN_P", *q, stack.VIA_FINE, 0.1):
+            raise SystemExit("no room for the zener's via at %.2f %.2f" % q)
+    cu.track("VIN_P", "B.Cu", a, b, 0.2)
 
 
 def planes(cu, fills=True):
@@ -211,8 +274,10 @@ def planned(cu, pads, fills=True):
     planes(cu, fills)
     v = Vias(cu, pads)
     ball_vias(v, pads)
+    served_vias(v, pads)
     power_pours(cu, pads)
-    missed = pad_vias(v, pads)
+    sense(cu, v, {"%s.%s" % (p[0], p[1]): p for p in pads})
+    missed = pad_vias(cu, v, pads)
     print("   plane pads without a via of their own: %d%s" % (len(missed), (" (" + " ".join(missed[:80]) + ")") if missed else ""))
     return v
 

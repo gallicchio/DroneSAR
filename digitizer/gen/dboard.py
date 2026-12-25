@@ -61,7 +61,7 @@ def setup(board):
     ds, L = board.GetDesignSettings(), stack.LIMITS
     ds.SetBoardThickness(mm(1.6))
     ds.m_MinClearance = mm(L["min_clearance"])
-    ds.m_HoleClearance = mm(L["min_hole_clearance"])
+    ds.m_HoleClearance = mm(0.21)                                       # for the pours; the rule for tracks among the balls is less (dstack.LIMITS)
     ds.m_HoleToHoleMin = mm(L["min_hole_to_hole"])
     ds.m_CopperEdgeClearance = mm(L["min_copper_edge_clearance"])
     ds.m_TrackMinWidth = mm(L["min_track_width"])
