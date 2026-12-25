@@ -188,11 +188,19 @@ def ring(num):
     return min(r, 17 - r, k, 17 - k)
 
 
-def ball_vias(v, pads):
-    """A 0.35/0.2 mm via, filled and capped, in the FPGA's supply balls, and in every signal ball from the third row in: the first two leave on the front."""
+def ball_vias(v, pads, routed=False):
+    """A 0.35/0.2 mm via, filled and capped, in the FPGA's supply balls, and in every signal ball from the third row in: the first two leave on the front.
+    routed: the routes are final, so a signal ball whose line stays on the front gets none, nor one that the router gave its own."""
+    d = json.load(open(KEPT)) if routed and os.path.exists(KEPT) else {}
+    gone = {y for x in d.values() for y in x.get("replaces", ())}
+    ends = [(t[0], x, y) for s, q in d.items() if s not in gone for t in q["tracks"] if t[1] != "F.Cu" for x, y in ((t[2], t[3]), (t[4], t[5]))]
+    has = [q[:3] for s, x in d.items() if s not in gone for q in x["vias"]]
+    near = lambda many, net, x, y: any(q[0] == net and math.hypot(q[1] - x, q[2] - y) < 0.15 for q in many)      # noqa: E731
     n = 0
     for ref, num, net, x, y, w, h, drill, tht in pads:
         if ref == "U10" and net and (net in ("GND", "3V3", "1V1", "1V8D", "2V5") or ring(num) >= 3 and net not in ("ETH_TXD0", "ETH_TXD1")):          # (those two pass on the front, drgmii.py)
+            if d and net not in ("GND", "3V3", "1V1", "1V8D", "2V5") and (near(has, net, x, y) or not near(ends, net, x, y)):
+                continue
             if not v.put(net, x, y, stack.VIA_FINE, 0.1):
                 raise SystemExit("no room for the via in ball %s" % num)
             n += 1
@@ -472,10 +480,10 @@ def stitches(v):
     return n
 
 
-def planned(cu, pads, fills=True):
+def planned(cu, pads, fills=True, routed=False):
     planes(cu, fills)
     v = Vias(cu, pads)
-    ball_vias(v, pads)
+    ball_vias(v, pads, routed)
     served_vias(v, pads)
     power_pours(cu, pads)
     by = {"%s.%s" % (p[0], p[1]): p for p in pads}

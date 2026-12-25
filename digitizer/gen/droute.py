@@ -44,17 +44,16 @@ RAILS = [n for n in stack.RAILS if not n.endswith("_SW")]
 THIN = {"1V8A_A": "0.2", "1V8A_B": "0.2", "2V5_CLK": "0.2", "1V8_USB": "0.2", "3V3_USB": "0.2", "3V3_ETH": "0.2", "1V0": "0.2", "2V5": "0.2", "VBAT_H": "0.2"}
 WIDE = ["--power-nets"] + RAILS + ["--power-nets-widths"] + [THIN.get(n, "0.3") for n in RAILS]
 OTHER = re.compile("|".join(fnmatch.translate(n) for n in stack.RAILS + ["GND"]))
-BUS = ["ADA_*", "ADB_*", "U21_D*", "U22_D*", "U21_OR", "U22_OR"]
 LAID = re.compile(r"^(ETH_[RT]X|PHY_)")                                 # the rgmii stage's: no later stage may move them
 STAGES = {"rgmii": ("drgmii", None, None),                              # laid by plan: that file's plan(), no router
           "head": ("dhead", None, None),
           "pairs": ("route_diff.py", ["CLK50*"], OUTER + pair(stack.PAIR)),
           "base": ("route.py", ["I1?", "Q1?", "I2?", "Q2?", "I?_*", "Q?_*"], ["--layers", "F.Cu", "B.Cu", "--layer-costs", "1", "3"] + ONE),
           "near": ("route.py", lambda far: sorted(n for n, mm in far.items() if mm < 6 and not OTHER.match(n) and not LAID.match(n)), ALL + ONE),
-          "bus": ("route.py", BUS, OUTER + ONE + ["--bus"]),
+          "bus": ("dbus", None, None),                                  # by the search that chooses their balls
           "rails": ("route.py", RAILS, ALL + ONE + WIDE + ["--layer-costs", "1.5", "1", "1", "--rip-existing-nets", "*"]),
           "rest": ("route.py", ["*", "!GND"], ALL + ONE + WIDE + ["--rip-existing-nets", "*"])}
-MOVES = {"rails": ["near", "bus"], "rest": ["near", "bus", "rails"]}    # the stages whose copper this one may move; it then holds theirs too
+MOVES = {"rails": ["near"], "rest": ["near", "rails"]}    # the stages whose copper this one may move; it then holds theirs too
 
 
 def num(e):

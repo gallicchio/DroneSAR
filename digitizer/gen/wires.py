@@ -10,8 +10,8 @@ import fpga
 import model
 
 _AD = [27, 29, 30, 31, 32, 33, 34, 35, 36, 38, 39, 40, 41, 42, 43, 24]                          # ad9251 table 8: D0A to D13A, ORA, DCOA
-_UA = "E1 E2 E3 C2 D3 B1 B2 C3 C1 D1 F2 F1 G2 H2 G1 J1".split()
-_UB = "T3 R3 T2 R2 P3 P2 R1 P1 N3 N1 M3 L3 M2 L2 L1 M1".split()
+_UA = "B1 C1 B2 D1 C3 F1 C2 E1 G1 D3 F5 G2 G5 H2 J2 J1".split()
+_UB = "R3 T4 T3 T2 R2 N1 R1 P2 L1 L2 L3 M2 L4 M3 P1 M1".split()
 
 WIRES = [
     # the head's 50 MHz (HEAD_INTERFACE pins 17, 18) to the buffer, its copies to the converters and the FPGA (cdclvd1204 figure 4-1; ad9251 pins 1, 2)

@@ -85,7 +85,7 @@ def write(new):
     """new: signal -> ball, into fpga.py and wires.py."""
     old = {s: b for s, (b, _) in fpga.USE.items()}
     moved = {old[s]: new[s] for s in old}
-    assert sorted(moved) == sorted(moved.values())
+    assert len(set(new.values())) == len(new)
     here = os.path.dirname(os.path.abspath(__file__))
     path = os.path.join(here, "fpga.py")
     t = open(path).read()

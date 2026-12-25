@@ -11,8 +11,8 @@ The balls inside a bank may be exchanged at layout; the bank, and the balls mark
 """
 VOLTS = {"0": "3.3", "1": "3.3", "2": "3.3", "3": "3.3", "6": "1.8", "7": "1.8", "8": "3.3"}
 
-_A = "E1 E2 E3 C2 D3 B1 B2 C3 C1 D1 F2 F1 G2 H2 G1".split()             # U21: D0 to D13, then the out-of-range line
-_B = "T3 R3 T2 R2 P3 P2 R1 P1 N3 N1 M3 L3 M2 L2 L1".split()             # U22
+_A = "B1 C1 B2 D1 C3 F1 C2 E1 G1 D3 F5 G2 G5 H2 J2".split()             # U21: D0 to D13, then the out-of-range line
+_B = "R3 T4 T3 T2 R2 N1 R1 P2 L1 L2 L3 M2 L4 M3 P1".split()             # U22
 BITS = ["D%d" % k for k in range(14)] + ["OR"]
 
 USE = {}

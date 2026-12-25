@@ -264,7 +264,7 @@ def load():
 def fixed(c):
     at = dict(FIXED, **cells())
     for r, k in LAMPS.items():
-        at[r] = (75.0 + 1.9 * k, 55.2, 270)
+        at[r] = (60.9 + 1.9 * k, 56.1, 270)
     return at
 
 

@@ -348,7 +348,7 @@ def main():
     problems = []
     if not only:
         seed("copper")
-        v = dcopper.planned(cu, pads_of(fps), fills=router is None)
+        v = dcopper.planned(cu, pads_of(fps), fills=router is None, routed=router is None and not planned)
         if not planned:
             dcopper.routes(cu, router, v)
         if router is None:
