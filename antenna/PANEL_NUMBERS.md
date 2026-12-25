@@ -13,8 +13,8 @@ One design, used four times or fewer: every panel has an H jack and a V jack and
 | 14 dB or better | 5.41 to 6.01 GHz | 5.51 to 6.00 GHz | 5.65 to 5.925 |
 | both again, on a finer mesh | 16.7 dB; 5.42 to 6.00 GHz | 17.0 dB; 5.51 to 6.01 GHz | |
 | H jack to V jack of one panel | -35 dB | -35 dB | -30 |
-| **two panels as the pod holds them, 216 mm apart, the fence between: into the other's same jack** | **-75 dB** | **-56.0 dB** | -56 dB at 250 mW, -52 at 100 |
-| the same, into the other's crossed jack | -74 dB | -70 dB | the same |
+| **two panels as the pod holds them, 216 mm apart, the fence between: into the other's same jack** | **-75 dB** (copper before the last trim) | **-56.9 dB** (final copper) | -56 dB at 250 mW, -52 at 100 |
+| the same, into the other's crossed jack | -74 dB (before the last trim) | -70 dB (final) | the same |
 
 ## Mechanics (settled)
 
@@ -25,7 +25,7 @@ One design, used four times or fewer: every panel has an H jack and a V jack and
 | behind the feed board | jacks 9.6 mm; with a right-angle plug on them allow 20 mm (estimate: measure the plug that is bought) |
 | holes to mount it | four, 3.2 mm, for M3, on an 82 x 82 mm square; plated and on the feed board's ground, so a metal frame is at the panel's ground |
 | other holes | four, 2.7 mm, for M2.5 nylon screws, at x, y = (0, +23), (0, -23), (+32, 0), (-29.5, -6). Nothing of the mount may lean on them |
-| spacers | corners: Harwin R30-6200314, aluminium, 3.00 +-0.10 mm long, 5.0 mm across, for M3 (maker's drawing). Inside: nylon R30-6700394, 3.00 +-0.20: measure them and take those within 0.1 |
+| spacers | corners: Harwin R30-6200314, aluminium, 3.00 +-0.10 mm long, 5.0 mm across, for M3 (maker's drawing). Inside: nylon R30-6700394, 3.00 +-0.20: measure them and take those within 0.1. **For the two trial panels sooner spacers of 2.5 mm and shims to 0.5 mm, at all eight**: the air is what trims the frequency ([how](../docs/ANTENNA.md#how-far-to-trust-the-frequency-and-how-to-trim-a-built-panel)); 3.0 mm in all either way, so nothing else moves |
 | mass | about 32 g (estimate from volumes: boards 20, two jacks 6, screws and spacers 6) |
 | top edge | the arrow and TOP on both boards |
 
@@ -82,24 +82,25 @@ where the near field said -46 to -47: the two agree to 1 dB at every frequency. 
 from the jacks' depth to 20 mm in front of the patch boards (34 mm in all), takes V to V from -47 to **-57 dB** and leaves V to H at -65 (solved whole,
 `q_a_Vf.json`, 5.4 million cells). That is 56 dB in all four ways, by 1 dB. Not solved with it: H to H (-58 without it), and what it does to the beam.
 
-**As the pod holds them** (`pod_V.json`, `pod_H.json`, 12.1 million cells, one solve a jack): 216 mm between centres along the track, and half way an aluminium sheet
-1 mm thick, 90 mm high, from 19.5 mm behind the feed boards' front to 23.6 mm before it (19.5 mm past the patch boards), with its two 10.4 mm holes for the tubes. **These two were solved before the last trim** (0.1 mm on the stubs and patches, 0.12 mm on H's narrow lines) and on the mesh that was then found
-wrong under the lines ([docs/ANTENNA.md](../docs/ANTENNA.md), series u): that moved the match by a few dB, and the coupling in free space, which was worked out again, by less than 1 dB where it is strongest.
+**As the pod holds them** (V sending: `pod_q_V.json`, the final copper, 12.7 million cells; H sending: `pod_H.json`, 12.1 million): 216 mm between centres along the track, and half way an aluminium sheet
+1 mm thick, 90 mm high, from 19.5 mm behind the feed boards' front to 23.6 mm before it (19.5 mm past the patch boards), with its two 10.4 mm holes for the tubes. **H sending was solved before the last trim** (0.1 mm on the stubs and patches, 0.12 mm on H's narrow lines) and on the mesh that was then found
+wrong under the lines ([docs/ANTENNA.md](../docs/ANTENNA.md), series u). V sending was solved both ways (`pod_V.json` is the earlier): V to V went from -56.0 to -56.9 dB and V to H from -70.5 to -70.3,
+so the trim and the mesh together are worth about 1 dB here. H's have 18 dB to spare and were not solved again. The table of free space above is all of the final copper.
 
 | from one panel into the other, the worst of the band | with the fence, solved whole | without it, from the near field |
 |---|---|---|
-| V to V | **-56.0 dB** | -50 |
-| H to H | -75 dB | -67 |
-| V to H | -70 dB | -72 |
-| H to V | -74 dB | -74 |
+| V to V (final copper) | **-56.9 dB** | -50 |
+| H to H (before the last trim) | -75 dB | -67 |
+| V to H (final copper) | -70 dB | -72 |
+| H to V (before the last trim) | -74 dB | -74 |
 
 | what the fence does to the panel that sends | H jack | V jack |
 |---|---|---|
-| gain ahead | 0.1 dB less at the low edge, else the same | 0.1 dB more |
-| beam along the track; its middle | the same within 1 deg; it leans up to 1 deg toward the free side | 2 deg narrower; 0.3 deg at most |
-| return loss, worst, against the same panel alone | 1 dB better | 1 dB worse |
+| gain ahead | 0.1 dB less at the low edge, else the same | 0.1 to 0.2 dB more |
+| beam along the track; its middle | the same within 1 deg; it leans up to 1 deg toward the free side | 1 to 2 deg narrower; 0.4 deg at most |
+| return loss, worst, against the same panel alone | 1 dB better | the same (16.6 dB) |
 
-**V to V has no margin at 250 mW and 4 dB at 100 mW.** The method is good to about 1 dB, and the tubes themselves, the pod's plastic, the cables and the aircraft are not in it. A fence that
+**V to V has 1 dB over at 250 mW, which is the method's own error, so count it as none; and 5 dB at 100 mW.** And the tubes themselves, the pod's plastic, the cables and the aircraft are not in the model. A fence that
 reaches farther in front, or panels farther apart (300 mm: 4 dB more), would buy some; neither was solved. If the bench shows less than 56, lower the power first: the radar does not break, its noise rises.
 
 ## What it radiates

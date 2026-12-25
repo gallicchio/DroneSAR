@@ -352,7 +352,7 @@ is not what its table says, or slots with cross-bars over foam are where this so
 | patch board 0.2 mm to one side, along x or y | 0; 17.3 | 0 to +3; 16.4 |
 | the patch's mesh twice as fine | 16.1 | 17.4 |
 
-The spacers and the FR-4 are what matters; the expensive laminate's tolerance hardly shows, and nor does a crooked patch board. **Buy the corner spacers of 3.00 +-0.10 mm, measure them, and sooner 3.1 than 2.9.** The FR-4's
+The spacers and the FR-4 are what matters; the expensive laminate's tolerance hardly shows, and nor does a crooked patch board. **Set the corners' air to 3.0 mm by measuring, and sooner 3.1 than 2.9**: for the two trial panels with spacers of 2.5 mm and shims to 0.5 (why: the trimming table below), later with spacers of 3.00 +-0.10 mm. The FR-4's
 +-0.3 is an assumption: nobody states it for a 0.6 mm board.
 
 **The sum: a trial.** The match at 14 dB may move up by 240 MHz (H) and 140 (V) before the band's lower end falls out of it, and down by 85 and 75 before the upper end does. It was drawn so, low, because the solver
@@ -365,7 +365,7 @@ ordered as one**: most likely they hold 14 dB over the band, and nobody can prom
 | the band sits | do | how much for 50 MHz |
 |---|---|---|
 | too high, both ports | **more air**: shims under the patch board at all eight spacers | 0.13 to 0.17 mm |
-| too low, both ports | less air: shorter spacers. So buy spacers of 2.5 mm and 0.5 mm of shims, and both ways are open | the same |
+| too low, both ports | less air: fewer shims. So start from spacers of 2.5 mm and 0.5 mm of shims, and both ways are open | the same |
 | too high or low, one port only | that port's own side of the patch: x for H, y for V, 270 MHz for each millimetre. Shave copper off both ends to go up, add foil tape to go down | 0.19 mm in all, 0.09 at each end |
 | in the right place but shallow | the stubs past the slots, on the back: shave to shorten. It moves the depth, hardly the frequency | 0.1 mm at a time |
 
@@ -381,10 +381,10 @@ stubs' lengths, and that board is made again.
 - **A panel throws its field sideways where that field lies in the panel's own plane**: H above and below it, V along the track. Side by side at 150 mm V to V is -46 dB; one above the other
   H to H is -43. Corner to corner, 150 mm along and 150 up, all four ways are -59 or better.
 - **A fence cures it side by side.** A metal sheet half way between the panels, reaching 20 mm in front of them, took V to V at 150 mm from -47 to -57 dB (solved whole, an earlier copper).
-- **As the pod holds them, 216 mm apart with a sheet between (two solves of 12 million cells): V to V -56.0 dB, H to H -75, crossed -70 and -74.** The sheet is worth 6 dB for V to V there, less than the
+- **As the pod holds them, 216 mm apart with a sheet between (solves of 12 million cells): V to V -56.9 dB, H to H -75, crossed -70 and -74.** The sheet is worth 7 dB for V to V there, less than the
   10 at 150 mm: what comes round its front edge does not shrink as the direct way does. It costs the sending panel nothing: gain within 0.1 dB, beam within 2 degrees, its middle within 1.
-  **So 56 dB is met with nothing over at 250 mW, and with 4 dB over at 100 mW.** The tubes, the plastic, the cables and the aircraft are not in the model, and
-  the panels in it are those before the last trim (V to V without a sheet is the same for both to 0.2 dB); the bench has the last word.
+  **So 56 dB is met by 1 dB at 250 mW, no more than the method's own error, and by 5 dB at 100 mW.** The tubes, the plastic, the cables and the aircraft are not in the model, and
+  H sending was solved with the copper before the last trim (V sending with both: -56.0 before, -56.9 after); the bench has the last word.
   (A network analyzer on a panel sends its milliwatt into the air: section 9 of [PLAN.md](../PLAN.md) comes before that too.)
 
 ## Where to point it
