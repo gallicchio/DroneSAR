@@ -412,12 +412,12 @@ survey script's output.
 | item | estimate (USD) |
 |---|---|
 | DroneSAR-C rev A, 5 boards, 2 assembled | 1,050 (`head/mfg/make_release.py`, 2026-12-24, with duty and shipping, less the consigned parts' own shipping) |
-| DroneSAR-D rev A, 5 boards, 2 assembled, with two GNSS modules | 700 to 900 |
+| DroneSAR-D rev A, 5 boards, 2 assembled | 965 (`digitizer/mfg/make_release.py`, 2026-12-25, with duty and shipping; estimated 700 to 900 before). The GNSS modules are Jason's already |
 | Raspberry Pi, NVMe, converter | 150 to 250 |
 | GNSS antennas, bought 5.8 GHz antennas, our antenna boards | 250 to 450 |
 | Cables, attenuators, loads, a coax delay line, corner reflectors, mount | 250 to 450 |
-| **First system** | **about 2,400 to 3,200** |
-| One respin of each board | 1,300 to 1,700 |
+| **First system** | **about 2,700 to 3,200** |
+| One respin of each board | about 2,000 if every part is bought again |
 
 ## 13. Risks, and what rescues each
 

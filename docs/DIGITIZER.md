@@ -161,6 +161,8 @@ and so are several of the loads.
 | **Vias in pads, filled and capped** | The shortest way from a capacitor to its plane | The order must ask for "Epoxy Filled & Capped" |
 | **The lines choose the balls** | With the balls fixed 40 slow lines stayed open. Each now ends at a ball its way reached, inside the bank it needs | `digitizer/gen/fpga.py` is the only list of balls to trust |
 
+The sheets as one PDF: [DroneSAR-D_schematic.pdf](DroneSAR-D_schematic.pdf).
+
 [`digitizer/docs/LAYOUT_REVIEW.md`](../digitizer/docs/LAYOUT_REVIEW.md) holds the board against each data sheet's layout section, with distances measured in the file: 53 rules, 13 not followed, each with
 its reason. The loss along each supply's copper is computed (`sim/digitizer_supply_drop.py`): at most 22 mV of 60 allowed on the head's 6 V, 14 of 50 on the board's own, 6 of 20 on the FPGA's 1.1 V.
 The same script asks that no via carries over 1 A (the fullest has 0.47) and that no inner copper carries over 2 A/mm. **The core's 1.1 V is at 1.95 of those 2**, among the FPGA's vias, if the core

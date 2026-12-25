@@ -5,7 +5,7 @@
     docs/images/head_front.png  straight from above, the frames left off: every part
     docs/images/head_back.png   from below
     docs/images/head_top.png    the top copper, from the plots
-    docs/images/sheet_receiver.png, docs/DroneSAR-C_schematic.pdf    one sheet of the schematic, and all of them; these alone: render.py sheets
+    docs/images/sheet_receiver.png, docs/DroneSAR-C_schematic.pdf, docs/DroneSAR-D_schematic.pdf    one sheet, and all of them for both boards; these alone: render.py sheets
 
 KiCad exports the copper, the mask, the print and the parts' bodies as one scene; Blender lights it and traces the light (tools/render_scene.py). Three
 Blenders run at once on 7 threads each, niced: 2 to 5 minutes, by what else the machine is doing. quick: rough pictures in head/build/render/ only, half a minute to one. The board file is
@@ -86,6 +86,7 @@ def sheets():
     os.makedirs(WORK, exist_ok=True)
     hw = os.path.dirname(BI.PCB)
     kienv.run_cli(["sch", "export", "pdf", "-o", os.path.join(ROOT, "docs", "DroneSAR-C_schematic.pdf"), os.path.join(hw, "DroneSAR-C.kicad_sch")])
+    kienv.run_cli(["sch", "export", "pdf", "-o", os.path.join(ROOT, "docs", "DroneSAR-D_schematic.pdf"), os.path.join(ROOT, "digitizer", "hardware", "DroneSAR-D.kicad_sch")])
     one = os.path.join(WORK, "receiver")
     kienv.run_cli(["sch", "export", "pdf", "--exclude-drawing-sheet", "-o", one + ".pdf", os.path.join(hw, "receiver_1.kicad_sch")])
     subprocess.run(["pdftoppm", "-r", "150", "-png", "-singlefile", one + ".pdf", one], check=True)
