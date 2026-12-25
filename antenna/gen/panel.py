@@ -13,7 +13,7 @@ board, with its lines and jacks, is therefore seen here as if through the board.
     air             3 mm, set by spacers
     feed board      RO4350B 0.508 mm: front = the ground plane with eight slots, back = the lines and the two jacks
 
-The four patches are series m's (antenna/sim/element.py), mirrored in both directions about the centre, each with its V slot outwards.
+The four patches are series n's (antenna/sim/solve_panel.py patch), mirrored in both directions about the centre, each with its V slot outwards.
 A patch mirrored left to right turns its H port's phase over, one mirrored top to bottom its V port's: the line to it is half a wave
 longer. The splits, each of one 50 ohm line into two 50 ohm arms:
 
@@ -41,17 +41,17 @@ P = dict(
     er=3.66, h=0.508, tand=0.0037,                      # the feed board: RO4350B, 20 mil, its design permittivity
     size=90.0, corner=3.0,                              # both boards, square
     dx=35.0, dy=37.0,                                   # between patch centres
-    L=18.17, Ly=18.39,                                  # the patch (series m)
+    L=17.90, Ly=18.25,                                  # the patch (series n: antenna/sim/results/n_H.json, n_V.json)
     gap=3.0, tp=0.6, er_p=4.4, tand_p=0.02,             # air; the patch board
-    # the slots, about the patch's centre, for a patch whose H line comes from the left and V line from below (series m)
-    ls=7.5, ws=0.8, lb=3.25, wb=0.8, off=3.0, lst=3.5, wst=1.12,
-    tee=4.5, lsb=8.3, lbb=3.75, lstb=2.15, wstb=2.0,
+    # the slots, about the patch's centre, for a patch whose H line comes from the left and V line from below (series n)
+    ls=7.75, ws=0.8, lb=3.4, wb=0.8, off=3.0, lst=3.0, wst=1.12,
+    tee=4.5, lsb=8.7, lbb=3.95, lstb=1.75, wstb=2.0,
     # line widths: 50 ohm, and the quarter-waves' 35.4 and 70.7 ohm (feed.py says what each is by formula)
     w50=1.12, w35=1.87, w71=0.60, wdc=0.25,
     lam=31.20,                                          # a wavelength on the 50 ohm line at f0 (feed.py)
     q35=8.65,                                           # V's wide quarter wave: 7.45 by formula, but it begins 1.3 mm out from the bar's middle (sim/split.py)
-    q71=7.82, qdc=8.00,                       # quarter-waves on the wide, narrow and thin lines
-    ybar=29.0, yout=38.5, xside=37.2,                  # V: the bars, the lines outside them, the line down the left side
+    q71=7.82, qdc=8.00,                                 # quarter-waves on the wide, narrow and thin lines
+    ybar=29.0, yout=38.5, xside=37.2,                   # V: the bars, the lines outside them, the line down the left side
     # the jack: Samtec SMA-J-P-H-ST-TH1, a vertical SMA with a flat base (its print, revision H: base 7.00 mm square, four legs 1.02 mm
     # square on 5.08 mm, pin 1.27 mm round, all 3.95 mm long, holes 1.60 mm). The legs and the pin have to be cut to 0.8 mm in front of
     # the board: as delivered they reach 3.4 mm out, and the patch board is at 3.0

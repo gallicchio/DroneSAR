@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The panel's two feed networks as circuits: lines, steps and splits, ended in the patches as the field solver gave them one at a
-time (series m). Seconds, before any field solve of the panel. COMPUTED; it knows nothing of what the patches do to each other, of
+time (series n). Seconds, before any field solve of the panel. COMPUTED; it knows nothing of what the patches do to each other, of
 the bends, of the tees' own corners or of what the lines radiate: the solve of the whole panel does.
 
     PY=~/.local/micromamba/envs/em/bin/python
@@ -76,12 +76,12 @@ SHIFT = 1.3             # mm: a T's wide arm begins this far out from the bar's 
 
 
 def patch(which, f):
-    """One patch's impedance at its slot's middle, as solved (series m), moved from the port's plane, 14 mm down the line."""
-    r = json.load(open(os.path.join(RESULTS, "m_rect_%s.json" % which)))
+    """One patch's impedance at its port, some 14 mm down the line from the slot, as solved (series n: solve_panel.py patch), and that distance."""
+    r = json.load(open(os.path.join(RESULTS, "n_%s.json" % which)))
     fr = np.array(r["f"]) / 1e9
     s = np.array([complex(*v) for v in r["s11"]])
     s = np.interp(f, fr, s.real) + 1j * np.interp(f, fr, s.imag)
-    return 50 * (1 + s) / (1 - s), r["p"]["feed"]
+    return 50 * (1 + s) / (1 - s), r["way"]
 
 
 def networks(p, f, loads=None):
@@ -89,8 +89,8 @@ def networks(p, f, loads=None):
     par = lambda a, b: a * b / (a + b)                                              # noqa: E731
     X, Y, q = p["dx"] / 2, p["dy"] / 2, p["lam"] / 4
     zp = {}
-    for n, c in (("H", "A"), ("V", "B")):
-        z, feed = patch(c, f)
+    for n in "HV":
+        z, feed = patch(n, f)
         zp[n] = back(z, feed, p, f)                                                 # at the slot
     if loads:
         zp.update(loads)

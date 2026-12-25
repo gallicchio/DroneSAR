@@ -61,7 +61,7 @@ def inside(case, L, f):
     g = L.tee(s, f)
     zt = 50 * (1 + g) / (1 - g)
     zp = np.zeros(len(f), complex)
-    guess = feed.back(*(lambda a: (a[0], a[1]))(feed.patch("AB"["HV".index(n)], f)), p, f)
+    guess = feed.back(*(lambda a: (a[0], a[1]))(feed.patch(n, f)), p, f)
     for i, q in enumerate(f):
         def off(v):
             z = feed.networks(p, np.array([q]), {n: np.array([v[0] + 1j * v[1]])})[0][n][0]
