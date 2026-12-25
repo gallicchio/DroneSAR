@@ -16,7 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 KEPT = os.path.join(HERE, "routes.json")
 W, H = PL.W, PL.H
 E = 0.5                                                                 # planes end this far inside the board's edge
-WHOLE = [(E, E), (W - E, E), (W - E, H - E), (E, H - E)]
+WHOLE = [(E, PL.SOUTH + E), (W - E, PL.SOUTH + E), (W - E, H - E), (E, H - E)]
 OURS, STOCK = "${KIPRJMOD}/lib/DroneSAR-D.3dshapes/%s.wrl", "${KICAD10_3DMODEL_DIR}/%s.step"
 MODEL = {"C_0402_BGA": STOCK % "Capacitor_SMD.3dshapes/C_0402_1005Metric", "XT60PW-M_Amass2025": OURS % "XT60PW-M", "RJ45_Hanrun_HR911130A": OURS % "HR911130A", "Texas_RPW0010A_VQFN-HR-10_2x2mm_P0.45mm": OURS % "RPW0010A",
          "Texas_RPU0010A_VQFN-HR-10_2x2mm_P0.5mm": OURS % "RPW0010A", "Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm": OURS % "OSC3225_box",
@@ -91,7 +91,7 @@ class Vias:
 
     def free(self, net, x, y, size, gap=0.13):
         r = size[0] / 2
-        if not (0.35 + r < x < W - 0.35 - r and 0.35 + r < y < H - 0.35 - r) or any(math.hypot(x - a, y - b) < 3.4 + r for a, b in PL.HOLES) and net != "GND":
+        if not (0.35 + r < x < W - 0.35 - r and PL.SOUTH + 0.35 + r < y < H - 0.35 - r) or any(math.hypot(x - a, y - b) < 3.4 + r for a, b in PL.HOLES) and net != "GND":
             return False
         for q in self.grid[int(x // 2), int(y // 2)]:
             dx, dy = max(0, abs(x - q[3]) - q[5] / 2), max(0, abs(y - q[4]) - q[6] / 2)
@@ -202,7 +202,7 @@ def stitches(v):
     """Ground vias on a grid wherever there is room, so that the planes and the fills are one."""
     n = 0
     for i in range(1, int(W / 2.5)):
-        for j in range(1, int(H / 2.5)):
+        for j in range(int(PL.SOUTH / 2.5), int(H / 2.5)):
             n += v.put("GND", 2.5 * i, 2.5 * j, stack.VIA, 0.25)
     return n
 

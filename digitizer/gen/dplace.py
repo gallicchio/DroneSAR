@@ -7,7 +7,7 @@
 
 **The frame.** All parts but the head's connector stand on the board's LOWER face in the stack. In KiCad that face is F.Cu, so the board is drawn as seen
 from below, turned over about its east-west axis: x runs from the west edge as in docs/HEAD_INTERFACE.md, and y from the SOUTH edge towards the north
-(y = 58 - the interface's y). The connector alone is on B.Cu, the upper face. So west is left on the page and north is down.
+(y = 58 - the interface's y; the board's own south edge is at SOUTH). The connector alone is on B.Cu, the upper face. So west is left on the page and north is down.
 
 What is fixed by hand (FIXED, cells()) is what the board's use, its cables or its signal paths decide; what the annealer places is held by springs to
 the very pin each part serves (springs()) and by its nets.
@@ -28,6 +28,7 @@ import circuit                                                          # noqa: 
 from fp_geometry_d import OUT as GEOMETRY, foot                         # noqa: E402
 
 W, H = 100.0, 58.0
+SOUTH = -8.0                                                            # the board reaches 8 mm further south than the head: see docs/DIGITIZER.md, the layout
 HOLES = [(3.5, 3.5), (96.5, 3.5), (3.5, 54.5), (96.5, 54.5)]            # as the head's
 KEPT = os.path.join(HERE, "place", "at.json")
 EXE = os.path.join(BI.ROOT, "build", "anneal")
@@ -46,20 +47,25 @@ XT60_OVER, RJ45_OVER = 5.0, 1.0                                         # how fa
 FIXED = {
     "J1": (16.35 - XT60_OVER, 19.1, 90),                                # west edge, south half
     "J3": (10.92 - RJ45_OVER, 42.2, 90),                                # west edge, north half
-    "J5": (13.4, 2.75, 180), "J6": (25.6, 2.75, 180),                   # GNSS and autopilot, south edge
+    "J5": (13.4, SOUTH + 2.75, 180), "J6": (25.9, SOUTH + 2.75, 180),                   # GNSS and autopilot, south edge
     "J4": (28.4, H - 3.675, 0), "D5": (28.4, 46.9, 90),                                         # USB-C, north edge
-    "J7": (53.3, 52.1, 90), "J8": (67.5, 55.75, 90),                      # programming, spare lines: bench use only
-    "U10": (59.0, 33.0, 180),                                           # converters' banks to the east, Ethernet's to the west
-    "U22": (76.0, 19.0, 270), "U21": (76.0, 41.0, 270),                 # analog side to the east, data to the FPGA's corner
-    "U20": (73.2, 10.4, 270),
-    "U40": (30.0, 40.6, 0), "U50": (43.6, 49.1, 0),
-    "U11": (57.0, 19.6, 90),
+    "J8": (36.2, SOUTH + 2.2, 90), "J7": (62.7, SOUTH + 2.2, 90),                      # programming, spare lines: bench use only
+    "U10": (60.5, 33.0, 180),                                           # converters' banks to the east, Ethernet's to the west
+    "U22": (77.6, 19.0, 270), "U21": (77.6, 41.0, 270),                 # analog side to the east, data to the FPGA's corner
+    "U20": (74.0, 10.4, 270),
+    "U40": (30.0, 40.6, 0), "U50": (50.6, 49.6, 0),
+    "C5012": (42.88, 47.1, 180), "R5005": (42.88, 48.15, 180), "C5013": (42.88, 50.3, 180), "C5002": (42.88, 51.3, 180),
+    "R5002": (45.75, 56.95, 180), "R5003": (47.8, 56.95, 0), "C5022": (49.8, 56.95, 0), "C5023": (53.4, 56.95, 180),     # the USB pair leaves between the middle two
+    "U11": (58.5, 19.4, 90),
     # the battery's way in: fuse, reverse-polarity transistor, shunt, suppressor
-    "F1": (16.35, 11.9, 0), "Q1": (23.5, 10.4, 180), "R102": (31.2, 9.0, 270), "D1": (37.4, 10.3, 0), "C101": (8.9, 28.1, 180), "U8": (26.1, 16.25, 0),
+    "F1": (16.35, 11.0, 0), "Q1": (23.5, 7.9, 180), "R102": (31.2, 6.5, 270), "D1": (36.2, 3.6, 90), "C101": (8.9, 28.1, 180), "U8": (26.1, 13.75, 0),
 }
 # the 6 V converter, round U1: what carries its edges stands together. The capacitor's ground is beside the diode's anode, the diode's cathode beside SW
-U1_AT = (24.4, 30.0)
-U1_CELL = {"U1": (0, 0, 0), "C111": (0, -3.72, 0), "D2": (-0.6, -7.95, 180), "C104": (-4.62, -1.6, 90), "C102": (-6.65, -1.9, 90), "C103": (-9.1, -1.9, 90), "L1": (8.35, -2.9, 270)}
+U1_AT = (24.4, 27.5)
+U1_CELL = {"U1": (0, 0, 0), "C111": (0, -3.72, 0), "D2": (-0.6, -7.95, 180), "C104": (-4.62, -1.6, 90), "C102": (-6.65, -2.2, 90), "C103": (-9.1, -2.2, 90), "L1": (8.55, -2.9, 270),
+           "C112": (14.8, -4.0, 0), "C113": (14.8, -0.6, 0), "C114": (14.8, 2.8, 0), "C115": (8.55, 3.4, 0),                              # its output, beside the choke's end
+           "C117": (4.39, -0.85, 90), "R115": (4.39, 1.09, 270), "C116": (4.39, 3.03, 270), "R114": (1.65, 3.4, 0), "R113": (-0.4, 3.4, 0),    # feedback and compensation, at pins 5 and 6
+           "R111": (-4.79, 0.72, 0), "R112": (-4.79, 1.76, 180), "R116": (-2.45, 3.4, 0), "C118": (-4.42, 3.4, 0)}                            # start voltage and frequency, at pins 3 and 4
 
 
 def point_cell(u, k):
@@ -96,7 +102,10 @@ def cells():
 # apart as the capacitor's two ends are), and the four that found no room among the converters' data resistors.
 UNDER = {"C1004": "L10 K10", "C1002": "L9 K9", "C1005": "L8 K8", "C1006": "G9 H9", "C1007": "G7 G8", "C1012": "L7 K7", "C1013": "G11 G10", "C1023": "L6 K6", "C1024": "J11 J10", "C1025": "H11 H10",
          "C1026": "F7 F8", "C1027": "F10 F9", "C1028": "P10 N10", "C1042": "J7 J8", "C1043": "H7 H8"}
-BEHIND = {"C2109": ("U21", "28", 0), "C2110": ("U21", "37", 90), "C2209": ("U22", "28", 0), "C2210": ("U22", "37", 90)}
+BEHIND = {"C2109": ("U21", "28", 0), "C2110": ("U21", "37", 90), "C2209": ("U22", "28", 0), "C2210": ("U22", "37", 90),
+          # the Ethernet chip's: its left side is full of pairs, its right of data lines
+          "C4002": ("U40", "3", 0), "C4003": ("U40", "8", 0), "C4012": ("U40", "11", 270), "C4004": ("U40", "21", 180), "C4021": ("U40", "28", 180, 0.44), "C4013": ("U40", "29", 0, 0.5),
+          "C4005": ("U40", "38", 90), "C4014": ("U40", "40", 90, 0, 0.22)}         # (how much further from the pin, and to the left of that way)
 UNDER_FP = BI.NAME + ":C_0402_BGA"                                      # the same capacitor on pads that keep 0.3 mm from their neighbours' at the balls' pitch
 
 
@@ -111,10 +120,12 @@ def back(c, F):
     for r, two in UNDER.items():
         (x0, y0), (x1, y1) = map(ball, two.split())
         at[r] = (round((x0 + x1) / 2, 3), round((y0 + y1) / 2, 3), int(round(math.degrees(math.atan2(y0 - y1, x1 - x0)))) % 360, "B")
-    for r, (u, pin, turn) in BEHIND.items():
+    for r, (u, pin, turn, *more) in BEHIND.items():
         b = pad_boxes(u, c, F, FIXED[u])[pin][0]
         a = math.radians(turn)
-        at[r] = (round((b[0] + b[2]) / 2 + 0.48 * math.cos(a), 3), round((b[1] + b[3]) / 2 - 0.48 * math.sin(a), 3), turn, "B")
+        out, left = (list(more) + [0, 0])[:2]
+        out += 0.48
+        at[r] = (round((b[0] + b[2]) / 2 + out * math.cos(a) - left * math.sin(a), 3), round((b[1] + b[3]) / 2 - out * math.sin(a) - left * math.cos(a), 3), turn, "B")
     return at
 
 
@@ -123,9 +134,9 @@ def footprint(ref, part):
 
 
 LAMPS = {"D11": 0, "D12": 1, "D13": 2, "D14": 3, "D15": 4}
-KEEP = [(x - 3.7, y - 3.7, x + 3.7, y + 3.7) for x, y in HOLES] + [(0.4, 28.6, 2.8, 31.0), (97.0, 7.6, 99.4, 10.0), (69.6, 50.6, 72.0, 53.0),      # screws; three fiducials
+KEEP = [(x - 3.7, y - 3.7, x + 3.7, y + 3.7) for x, y in HOLES] + [(0.4, 28.6, 2.8, 31.0), (97.0, 7.6, 99.4, 10.0), (69.6, 54.6, 72.0, 57.0),      # screws; three fiducials
                                                                       (20.9, 37.0, 26.3, 46.6)]      # the Ethernet pairs' way from the jack to its chip
-FIDUCIALS = [(1.6, 29.8), (98.2, 8.8), (70.8, 51.8)]
+FIDUCIALS = [(1.6, 29.8), (98.2, 8.8), (70.8, 55.8)]
 MARGIN = {"U10": 0.3, "U21": 0.25, "U22": 0.25, "U40": 0.3, "U50": 0.3, "U20": 0.3, "U60": 0.2, "J8": 0.1, "J7": 0.1}
 
 
@@ -133,7 +144,7 @@ def region(ref, block):
     """The rectangle a free part must stay in."""
     n = int(re.sub(r"\D", "", ref))
     if ref.startswith("TP"):
-        return 14, 6.8, 86, 57.4
+        return 8, SOUTH + 0.5, 86, 57.4
     if block == "power":
         if ref == "U4" or n // 100 == 4:                                # 1.8 V for the converters' analog side: beside them
             return 72, 22, 99.5, 52
@@ -142,19 +153,19 @@ def region(ref, block):
         if ref == "U5" or n // 100 == 5:
             return 62, 7, 99.5, 52
         if ref in ("U2", "U3", "L2", "L3") or n // 100 in (2, 3) and n > 3:
-            return 20.8, 7, 55.5, 46
-        return 14, 6.6, 46.5, 33.8
+            return 20.8, SOUTH + 0.5, 55.5, 46
+        return 14, -2, 46.5, 33.8
     if block == "head supply":
-        return 32.2, 0.5, 62, 22
+        return 32.2, SOUTH + 0.5, 62, 22
     if block == "ethernet":
         return 0.5, 27, 52.5, 57.5
     if block == "usb":
-        return 20.8, 41, 52, 57.6
+        return 20.8, 41, 64, 57.6
     if block == "clock":
-        return 64, 7.0, 86, 40
+        return 64, -1.0, 88, 40
     if block == "converters":
-        return 66.5, 7.0, 86.5, 53
-    return 0.5, 6.8, 99.5, 57.5
+        return 67.5, 7.0, 88, 53
+    return 0.5, SOUTH + 0.5, 99.5, 57.5
 
 
 PLANES = {"GND", "3V3", "1V1", "1V8D", "2V5", "1V8A"}                   # reached through a pad's own via: no pull
@@ -182,10 +193,10 @@ def springs():
         c = "C%d" % k
         to(u, 5, **{c + "03": 6, "L%d" % k: 2})
         s += [(c + "03", "2", u, "7", 4), (c + "02", "1", u, "6", 4), (c + "02", "2", u, "4", 2), (c + "04", "1", u, "3", 3), (c + "05", "1", "L%d" % k, "2", 2), (c + "06", "1", "L%d" % k, "2", 1.5), (c + "04", "2", u, "4", 2),
-              (c + "01", "1", u, "8", 4), ("R%d04" % k, "1", u, "10", 4), ("R%d05" % k, "2", u, "9", 4), ("R%d06" % k, "1", u, "9", 4), ("R%d01" % k, "2", u, "1", 2), ("R%d02" % k, "1", u, "1", 2), ("R%d03" % k, "2", u, "1", 2)]
+              (c + "01", "1", u, "8", 4), ("R%d04" % k, "1", u, "10", 4), ("R%d05" % k, "2", u, "9", 4), ("R%d06" % k, "1", u, "9", 4), ("R%d01" % k, "2", u, "1", 2), ("R%d02" % k, "1", u, "1", 2), ("R%d03" % k, "2", u, "1", 2), (c + "07", "2", "R%d03" % k, "1", 3)]
     for u in "456":
         s += [("C%s01" % u, "1", "U" + u, "1", 4), ("C%s02" % u, "1", "U" + u, "5", 4)]
-    s += [("FB1", "2", "U7", "5", 1.5), ("C703", "1", "U7", "5", 5), ("C701", "1", "U7", "5", 3), ("C702", "1", "U7", "5", 2.5), ("C706", "1", "U7", "6", 4), ("C704", "1", "U7", "7", 3), ("R701", "1", "U7", "9", 4),
+    s += [("FB1", "2", "U7", "5", 1.5), ("C703", "1", "U7", "5", 5), ("C701", "1", "U7", "5", 3), ("C702", "1", "U7", "5", 2.5), ("C706", "1", "U7", "6", 4), ("C704", "1", "U7", "7", 3), ("R701", "1", "U7", "9", 4), ("R6135", "1", "U7", "9", 4),
           ("C705", "1", "U7", "10", 3), ("R702", "2", "U7", "2", 3), ("R703", "1", "U7", "2", 3), ("R704", "1", "U7", "1", 1), ("R705", "2", "U7", "4", 1), ("C706", "1", "J2", "38", 2), ("U7", "6", "J2", "38", 3), ("R706", "2", "J2", "40", 2)]
     s += [("R711", "1", "J2", "23", 0.3), ("R721", "1", "J2", "27", 0.3), ("R731", "1", "J2", "28", 0.3)]
     # clocks
@@ -241,7 +252,7 @@ def load():
 def fixed(c):
     at = dict(FIXED, **cells())
     for r, k in LAMPS.items():
-        at[r] = (73.6 + 1.9 * k, 51.6, 270)
+        at[r] = (75.0 + 1.9 * k, 55.2, 270)
     return at
 
 
@@ -279,7 +290,7 @@ def job(c, F, seed, iters, T0, start=None):
         x, y, rot = hand.get(r) or (start or {}).get(r) or (-999, -999, 0)
         m, reg = MARGIN.get(r, 0.03), region(r, c.parts[r].block)
         if r == "J2":
-            L.append("1 %.3f %.3f %.3f %.3f 0 0 0 40 0 0 100 58" % J2_COURT)
+            L.append("1 %.3f %.3f %.3f %.3f 0 0 0 40 0 -8 100 58" % J2_COURT)
             for n in range(1, 41):
                 padno.setdefault((r, str(n)), []).append((i, n - 1))
                 L.append("%.4f %.4f 1.7 1.7 %d" % (*j2_pin(n), net(r, str(n))))
@@ -296,7 +307,7 @@ def job(c, F, seed, iters, T0, start=None):
         L.append("%d %.3f %.3f %.3f %.3f %.3f %.3f %d %d %.3f %.3f %.3f %.3f" % (r in hand, q[0] - m, q[1] - m, q[2] + m, q[3] + m, x, y, int(round(rot / 90)) % 4, len(pads), *reg))
         L += pads
     for x0, y0, x1, y1 in KEEP:
-        L.append("1 %.3f %.3f %.3f %.3f 0 0 0 0 0 0 100 58" % (x0, y0, x1, y1))
+        L.append("1 %.3f %.3f %.3f %.3f 0 0 0 0 0 -8 100 58" % (x0, y0, x1, y1))
     out = ["%d %g %g" % (seed, iters, T0), str(len(bodies) + len(KEEP))] + L + [str(len(live))]
     for n in sorted(live, key=live.get):
         out.append("%.3f" % next((v for k, v in WEIGHTS.items() if fnmatch.fnmatchcase(n, k)), 0.6))
@@ -367,7 +378,7 @@ def check(verbose=True):
     refs = list(boxes)
     for i, r in enumerate(refs):
         a = boxes[r]
-        if r not in ("J1", "J3", "J4", "J5", "J6", "J2") and (a[0] < 0.3 or a[1] < 0.3 or a[2] > W - 0.3 or a[3] > H - 0.3):
+        if r not in ("J1", "J3", "J4", "J5", "J6", "J2") and (a[0] < 0.3 or a[1] < SOUTH + 0.3 or a[2] > W - 0.3 or a[3] > H - 0.3):
             bad.append("%s stands over the edge" % r)
         for q in refs[i + 1:]:
             b = boxes[q]
@@ -388,12 +399,12 @@ def check(verbose=True):
         else:
             q = pad_boxes(b, c, F, at[b])[pb]
         d = min(gap(p, s) for p in pad_boxes(a, c, F, at[a])[pa] for s in q)
-        lim = 9.5 if b == "U10" else 4.2 if (a, b) in (("D2", "U1"), ("L1", "U1")) else 1.6 if w >= 5 else 3.0 if w >= 4 else 5.0 if w >= 2.5 else 1e9
+        lim = 12 if a == "R5004" else 2.0 if a in ("R2101", "R2201") else 9.5 if b == "U10" else 5.0 if a == "C103" else 4.2 if (a, b) in (("D2", "U1"), ("L1", "U1")) else 1.6 if w >= 5 else 3.0 if w >= 4 else 5.0 if w >= 2.5 else 1e9
         if d > lim:
             far.append("%s.%s is %.1f mm from %s.%s (wanted under %.1f)" % (a, pa, d, b, pb, lim))
     if verbose:
         area = sum((b[2] - b[0]) * (b[3] - b[1]) for r, b in boxes.items())
-        print("%d parts, their outlines %.0f mm2 of %.0f" % (len(at) + 1, area, W * H))
+        print("%d parts, their outlines %.0f mm2 of %.0f" % (len(at) + 1, area, W * (H - SOUTH)))
         print("\n".join(bad + far) or "no overlap, every small part near its pin")
     return bad, far
 

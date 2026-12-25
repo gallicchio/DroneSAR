@@ -6,7 +6,7 @@
     python3 digitizer/gen/dboard.py --planned        build/route/planned.kicad_pcb: planes, pours and planned copper, no routes
     python3 digitizer/gen/dboard.py --router [STAGE ...]     build/route/in.kicad_pcb: that with these stages' routes, all locked (+STAGE: loose), for droute.py
 
-Runs inside KiCad's own Python (it starts itself there). Board coordinates are dplace.py's: millimetres, the south-west corner of the stack at (0, 0), x east,
+Runs inside KiCad's own Python (it starts itself there). Board coordinates are dplace.py's: millimetres, the head's south-west corner at (0, 0), x east,
 y north (down the page), seen from below: every part but J2 is on F.Cu, which is the lower face. After ECP5-white-rabbit's gen/board.py.
 """
 import json
@@ -36,7 +36,7 @@ import dstack as stack                                                  # noqa: 
 import kienv                                                            # noqa: E402
 from fp_geometry_d import HOLE                                    # noqa: E402
 
-ORIGIN = (150.0, 100.0)                                                 # the board's corner on KiCad's page (A3)
+ORIGIN = (150.0, 100.0)                                                 # (0, 0) on KiCad's page (A3)
 
 
 def mm(v):
@@ -81,12 +81,13 @@ def outline(board):
         s.SetLayer(pcbnew.Edge_Cuts)
         s.SetWidth(mm(0.1))
         return s
-    for a, b in [((r, 0), (w - r, 0)), ((w, r), (w, h - r)), ((w - r, h), (r, h)), ((0, h - r), (0, r))]:
+    s0 = PL.SOUTH
+    for a, b in [((r, s0), (w - r, s0)), ((w, s0 + r), (w, h - r)), ((w - r, h), (r, h)), ((0, h - r), (0, s0 + r))]:
         s = add(pcbnew.SHAPE_T_SEGMENT)
         s.SetStart(P(*a))
         s.SetEnd(P(*b))
         board.Add(s)
-    for cx, cy, a0 in ((r, r, 180), (w - r, r, 270), (w - r, h - r, 0), (r, h - r, 90)):
+    for cx, cy, a0 in ((r, s0 + r, 180), (w - r, s0 + r, 270), (w - r, h - r, 0), (r, h - r, 90)):
         s = add(pcbnew.SHAPE_T_ARC)
         s.SetCenter(P(cx, cy))
         a = math.radians(a0)
@@ -162,9 +163,10 @@ def place(board, c, at):
             q = fps["U10"].FindPadByNumber(num)
             if pad.GetNetname() != q.GetNetname() or not pad.HitTest(q.GetPosition()):
                 raise SystemExit("%s pad %s (%s) does not lie on ball %s (%s)" % (ref, pad.GetNumber(), pad.GetNetname(), num, q.GetNetname()))
-    for ref, (u, pin, _) in PL.BEHIND.items():
+    for ref, (u, pin, *_) in PL.BEHIND.items():
         a, b = fps[ref].FindPadByNumber("1"), fps[u].FindPadByNumber(pin)
-        if a.GetNetname() != b.GetNetname() or not a.HitTest(b.GetPosition()):
+        both = a.GetBoundingBox().Intersect(b.GetBoundingBox())
+        if a.GetNetname() != b.GetNetname() or min(pcbnew.ToMM(both.GetWidth()), pcbnew.ToMM(both.GetHeight())) < 0.19:
             raise SystemExit("%s does not stand behind %s.%s" % (ref, u, pin))
     for k, (x, y) in enumerate(PL.HOLES):
         seed("hole%d" % k)

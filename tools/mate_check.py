@@ -4,7 +4,8 @@
     python3 tools/mate_check.py        (a few seconds; runs itself inside KiCad's Python)
 
 The head's file is drawn as seen from above: x from the west, y from the north. The digitizer's is drawn as seen from below, turned over about the east-west
-axis: x from the west, y from the SOUTH (digitizer/gen/dplace.py). So a point (x, y) of its file lies over (x, 58 - y) of the head's, and its F.Cu is the lower
+axis: x from the west, y from the south (digitizer/gen/dplace.py). Both are measured
+from their north-west corner here, for the digitizer reaches further south than the head. So a point y below the top of its file's outline lies (its depth - y) from the north, and its F.Cu is the lower
 face. Checked: each of the 40 pins of the one within 0.05 mm of the same number of the other, the two nets the same signal; the head's pins point down out
 of its lower face and the digitizer's socket stands on its upper one; the four mounting holes; the jacks' mouths at the west edge and pointing out of it.
 Then the same with faults planted: a socket turned end for end, one with its rows exchanged, a board one pitch off; each must be found.
@@ -71,7 +72,7 @@ def main():
     j20, j2 = head.FindFootprintByReference("J20"), digi.FindFootprintByReference("J2")
     bad = []
     a = pins(j20, hx, hy)
-    b = {n: (x, 58.0 - y, net) for n, (x, y, net) in pins(j2, dx, dy).items()}
+    b = {n: (x, dh - y, net) for n, (x, y, net) in pins(j2, dx, dy).items()}
     bad += compare(a, b)
     if not j20.IsFlipped():
         bad.append("the head's header is not on its lower face")
@@ -82,7 +83,7 @@ def main():
 
     def holes(board, x0, y0):
         return [(pcbnew.ToMM(p.GetPosition().x) - x0, pcbnew.ToMM(p.GetPosition().y) - y0) for f in board.GetFootprints() for p in f.Pads() if pcbnew.ToMM(p.GetDrillSize().x) in (3.2, 3.3, 3.4) and f.GetReference()[0] == "H"]
-    A, B = holes(head, hx, hy), [(x, 58.0 - y) for x, y in holes(digi, dx, dy)]
+    A, B = holes(head, hx, hy), [(x, dh - y) for x, y in holes(digi, dx, dy)]
     if len(A) != 4 or len(B) != 4 or any(min(math.dist(p, q) for q in B) > 0.02 for p in A):
         bad.append("the mounting holes do not lie on each other: %s and %s" % (A, B))
     for ref, front, back in (("J1", -16.35, 0.0), ("J3", -10.92, 0.0)):  # the mouth is towards -y in both footprints

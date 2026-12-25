@@ -22,8 +22,8 @@ COLOUR = {"power": "#e8b4a0", "head supply": "#f0c890", "clock": "#c0a0e0", "rec
 
 def main():
     a = sys.argv[2:]
-    box = [float(v) for v in a[:4]] if len(a) >= 4 and a[0].replace(".", "").replace("-", "").isdigit() else [0, 0, D.W, D.H]
-    pats = a[4:] if box != [0, 0, D.W, D.H] or a[:1] == ["0"] else a
+    box = [float(v) for v in a[:4]] if len(a) >= 4 and a[0].replace(".", "").replace("-", "").isdigit() else [0, D.SOUTH, D.W, D.H]
+    pats = a[4:] if box != [0, D.SOUTH, D.W, D.H] or a[:1] == ["0"] else a
     c, F, at = D.places()
     k = 18.0 / max(box[2] - box[0], (box[3] - box[1]))
     fig, ax = plt.subplots(figsize=(k * (box[2] - box[0]), k * (box[3] - box[1])))
@@ -55,7 +55,7 @@ def main():
     ax.add_collection(LineCollection(lines, colors="#c000c0", lw=0.7))
     for x, y in D.HOLES:
         ax.add_patch(plt.Circle((x, y), 1.6, fc="white", ec="k")); ax.add_patch(plt.Circle((x, y), 3.5, fc="none", ec="k", ls=":"))
-    ax.add_patch(Rectangle((0, 0), D.W, D.H, fc="none", ec="k", lw=1.5))
+    ax.add_patch(Rectangle((0, D.SOUTH), D.W, D.H - D.SOUTH, fc="none", ec="k", lw=1.5))
     ax.set_xlim(box[0] - 1, box[2] + 1); ax.set_ylim(box[3] + 1, box[1] - 1); ax.set_aspect("equal")
     fig.tight_layout(); fig.savefig(sys.argv[1], dpi=100)
 
