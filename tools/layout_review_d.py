@@ -126,7 +126,7 @@ def rows():
     ]
     amps = ("U31", "U32", "U33", "U34")
     yield "THS4521 (U31 to U34)", "ths4521 11.1, page 51", [
-        ("feedback short and direct", mm("the farthest of eight resistors from its pins", max(to(u, i, "R%s%d2" % (u[1:], k)) for u in amps for k, i in ((1, "VIN+"), (2, "VIN-"))), 2.0) + " mm", y(True, "four cells alike")),
+        ("feedback short and direct", mm("the farthest of eight resistors from its pins", max(to(u, i, "R%s%d2" % (u[1:], k)) for u in amps for k, i in ((1, "VIN+"), (2, "VIN-"))), 2.0) + " mm", y(True, "four cells alike, but that U31's lower loop stands 0.56 mm further west, clear of the screw H4")),
         ("planes removed under input and output pins", "ground under them: %.0f %% in In1" % min(foreign(u, ["VIN+", "VIN-", "VOUT+", "VOUT-"])["In1.Cu"] for u in amps), y(False, "computed: 2 pF there turns the phase margin by 1 degree at a gain of a quarter and the band's edge by 0.03 dB; a hole would cut the return of the pair beside it")),
         ("an output resistor at each output pin", mm("the farthest", max(min(to(u, o, "R%s%d3" % (u[1:], k)) for k, o in ((1, "VOUT+"), (2, "VOUT-"))) for u in amps), 3.5) + " mm", y(True, "47 ohm")),
         ("two 0.1 uF at the supply pins", mm("one 100 nF, the farthest", max(to(u, "VS+", "C%s01" % u[1:]) for u in amps), 1.5) + " mm", y(False, "one each: the second is for the negative supply, here ground")),

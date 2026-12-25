@@ -62,7 +62,7 @@ Rules: ths4521 11.1, page 51.
 
 | the maker's rule | this board | |
 |---|---|---|
-| feedback short and direct | the farthest of eight resistors from its pins 2.0 mm | as asked: four cells alike |
+| feedback short and direct | the farthest of eight resistors from its pins 2.0 mm | as asked: four cells alike, but that U31's lower loop stands 0.56 mm further west, clear of the screw H4 |
 | planes removed under input and output pins | ground under them: 100 % in In1 | **differs**: computed: 2 pF there turns the phase margin by 1 degree at a gain of a quarter and the band's edge by 0.03 dB; a hole would cut the return of the pair beside it |
 | an output resistor at each output pin | the farthest 0.7 mm | as asked: 47 ohm |
 | two 0.1 uF at the supply pins | one 100 nF, the farthest 0.5 mm | **differs**: one each: the second is for the negative supply, here ground |
