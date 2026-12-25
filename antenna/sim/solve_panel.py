@@ -697,7 +697,7 @@ def summary(r):
     ok = f[(s11 < -14) & (f > 5.3) & (f < 6.3)]
     out = ["%s: %s, the %s jack driven (%.1f M cells, %d s)" % (r["name"], r["mode"], n, r["cells"] / 1e6, r["seconds"]),
            "  return loss in the band %.1f dB at worst; best %.1f dB at %.3f GHz; 14 dB or better %s; at 5.65, 5.7875, 5.925 GHz: %s"
-           % (-s11[band].max(), -s11[k], f[k], "from %.3f to %.3f" % (ok.min(), ok.max()) if len(ok) else "nowhere",
+           % (-max(s11[band].max(), *np.interp((5.65, 5.925), f, s11)), -s11[k], f[k], "from %.3f to %.3f" % (ok.min(), ok.max()) if len(ok) else "nowhere",
               ", ".join("%.1f" % -np.interp(q, f, s11) for q in (5.65, 5.7875, 5.925)))]
     if r["mode"] in ("feed", "launch", "bar", "arm"):
         tot = np.zeros(len(f))

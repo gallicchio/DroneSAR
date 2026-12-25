@@ -303,9 +303,9 @@ The generator's copper, both boards, spacers, screws and jacks, read into openEM
 
 | | asked | H jack | V jack |
 |---|---|---|---|
-| return loss, the worst from 5650 to 5925 MHz | 14 dB | **17.5 dB** | **16.4 dB** |
-| the same on a mesh a quarter finer (5.5 million cells) | | @@FH1@@ | @@FV1@@ |
-| 14 dB or better | 5.65 to 5.925 GHz | 5.41 to 6.01 @@FH2@@ | 5.51 to 6.00 @@FV2@@ |
+| return loss, the worst from 5650 to 5925 MHz | 14 dB | **17.3 dB** | **16.4 dB** |
+| the same on a mesh a quarter finer (5.5 million cells) | | 16.7 dB | 17.0 dB |
+| 14 dB or better | 5.65 to 5.925 GHz | 5.41 to 6.01 (finer: 5.42 to 6.00) | 5.51 to 6.00 (finer: 5.51 to 6.01) |
 | gain, referred to the wave into the jack | about 14 dBi | 13.9 to 14.2 | 13.4 to 13.5 |
 | less the copper's loss, which the model leaves out (estimate) | | 0.1 dB | 0.3 dB |
 | beam along the track, up and down | 20 to 40, about 35 degrees | 33 to 35, 35 to 37 | 37 to 38, 33 |
@@ -317,6 +317,9 @@ The generator's copper, both boards, spacers, screws and jacks, read into openEM
 - **All that was asked, but for 1 dB of crossed polarization at the beam's edge** and half a decibel of gain in V, whose lines are three times as long.
 - **V sends a tenth of what it sends forward straight back.** Its long lines lie bare on the back. A metal plate 13 mm behind would turn that round and was not solved: the two
   panels do not need it (below), and it costs depth.
+- **What the finer mesh changes** (`p_q2_H`, `p_q2_V`): the reflection moves by 0.02 at most for H and 0.06 for V, as a part of the wave sent (1 is all of it), the gain by 0.1 dB, the coupling
+  between the jacks by 0.2 dB. For V that is 16.4 dB against 20.3 at the band's low edge, and 18.5 against 17.4 in its middle. So of V's return loss "about 16 dB" is known and the shape of its curve is not. This is
+  the mesh's error alone; what the materials and the solver itself may add is the next section.
 - **How long a solve must run.** A feed without resistors rings on after the pulse, and a solve stopped while it rings may show ripples that are not there. These ran until a five-hundredth of the energy was left, 4 ns for H and 7 for V.
 
 ## How far to trust the frequency, and how to trim a built panel
@@ -399,6 +402,26 @@ one power of R back). For the two-row panel from 110 m, relative to its peak gai
 
 **Lean it 12 to 15 degrees.** Less starves the near swath for nothing gained far out; more gives up the far swath, which is the part
 that needs the gain. The mount should allow 10 to 20 degrees, because the first flights will tell.
+
+## The two boards
+
+`antenna/gen/boards.py` writes both from the numbers that were solved (`antenna/gen/panel.py`), runs KiCad's rules, plots the gerbers and holds the plotted copper against the solved copper.
+On the final sizes (2026-12-25): **0 errors, 0 warnings, 0 unconnected on both boards; the copper is the solved one to 0.05 mm on its three layers; five planted faults of five found.**
+
+    PY=~/.local/micromamba/envs/em/bin/python
+    $PY antenna/gen/boards.py            both boards, KiCad's rules, gerbers, the comparison (10 s)
+    $PY antenna/gen/boards.py -v         with every finding and its place
+    $PY antenna/gen/boards.py prove      the planted faults
+
+**What the rules are told not to report**, found by running them once more on a copy with everything switched on:
+
+| finding | how many | why it is left out |
+|---|---|---|
+| hole clearance, pad to hole 0 mm (an error) | 4, feed board, all at the footprints NTH and NTV | the end of each shorted stub is joined to the ground plane by a via, on purpose: the short at DC that drains static |
+| no courtyard | 2, the same two footprints | they are copper, no part stands there |
+| footprint library not in KiCad's table | 12 on the feed board, 8 on the patch board | the library lies beside the boards (`DroneSAR-A.pretty`) and is written by the same script |
+
+Also switched off, with nothing found when on: isolated copper, dangling vias, holes inside a courtyard, a footprint that differs from its library.
 
 ## Not done
 

@@ -9,9 +9,9 @@ One design, used four times or fewer: every panel has an H jack and a V jack and
 |---|---|---|---|
 | gain straight ahead (without the copper's loss: 0.1 dB for H, 0.3 for V, an estimate) | 13.9 dBi | 13.4 dBi | about 14 |
 | beam along the track x up and down | 33 to 35 x 35 to 37 deg | 37 to 38 x 33 deg | 20 to 40 x about 35 |
-| return loss | **17.5 dB** | **16.4 dB** | 14 |
+| return loss | **17.3 dB** | **16.4 dB** | 14 |
 | 14 dB or better | 5.41 to 6.01 GHz | 5.51 to 6.00 GHz | 5.65 to 5.925 |
-| both again, on a finer mesh | @@FH@@ | @@FV@@ | |
+| both again, on a finer mesh | 16.7 dB; 5.42 to 6.00 GHz | 17.0 dB; 5.51 to 6.01 GHz | |
 | H jack to V jack of one panel | -35 dB | -35 dB | -30 |
 | **two panels as the pod holds them, 216 mm apart, the fence between: into the other's same jack** | **-75 dB** | **-56.0 dB** | -56 dB at 250 mW, -52 at 100 |
 | the same, into the other's crossed jack | -74 dB | -70 dB | the same |
