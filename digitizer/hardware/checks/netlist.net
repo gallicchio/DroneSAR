@@ -2573,10 +2573,13 @@
 					(name "H")
 					(pins
 						(pin
+							(num "F16")
+						)
+						(pin
 							(num "E16")
 						)
 						(pin
-							(num "F16")
+							(num "E14")
 						)
 						(pin
 							(num "D14")
@@ -2588,9 +2591,6 @@
 							(num "B15")
 						)
 						(pin
-							(num "E14")
-						)
-						(pin
 							(num "K16")
 						)
 						(pin
@@ -2600,10 +2600,10 @@
 							(num "F15")
 						)
 						(pin
-							(num "C16")
+							(num "D16")
 						)
 						(pin
-							(num "D16")
+							(num "C16")
 						)
 						(pin
 							(num "C15")
@@ -30651,12 +30651,12 @@
 				)
 				(pin
 					(num "B15")
-					(name "ETH_TXD2")
+					(name "ETH_TXD3")
 					(type "tri_state")
 				)
 				(pin
 					(num "B16")
-					(name "ETH_TXD1")
+					(name "ETH_TXD2")
 					(type "tri_state")
 				)
 				(pin
@@ -30736,7 +30736,7 @@
 				)
 				(pin
 					(num "C16")
-					(name "ETH_RXD1")
+					(name "ETH_RXD2")
 					(type "input")
 				)
 				(pin
@@ -30806,7 +30806,7 @@
 				)
 				(pin
 					(num "D14")
-					(name "ETH_TXD0")
+					(name "ETH_TXD1")
 					(type "tri_state")
 				)
 				(pin
@@ -30816,7 +30816,7 @@
 				)
 				(pin
 					(num "D16")
-					(name "ETH_RXD2")
+					(name "ETH_RXD1")
 					(type "input")
 				)
 				(pin
@@ -30886,7 +30886,7 @@
 				)
 				(pin
 					(num "E14")
-					(name "ETH_TXD3")
+					(name "ETH_TXD0")
 					(type "tri_state")
 				)
 				(pin
@@ -30896,7 +30896,7 @@
 				)
 				(pin
 					(num "E16")
-					(name "ETH_TXC")
+					(name "ETH_TXCTL")
 					(type "tri_state")
 				)
 				(pin
@@ -30976,7 +30976,7 @@
 				)
 				(pin
 					(num "F16")
-					(name "ETH_TXCTL")
+					(name "ETH_TXC")
 					(type "tri_state")
 				)
 				(pin
@@ -35558,8 +35558,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "C16")
-				(pinfunction "ETH_RXD1_C16")
+				(pin "D16")
+				(pinfunction "ETH_RXD1_D16")
 				(pintype "input")
 			)
 		)
@@ -35574,8 +35574,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "D16")
-				(pinfunction "ETH_RXD2_D16")
+				(pin "C16")
+				(pinfunction "ETH_RXD2_C16")
 				(pintype "input")
 			)
 		)
@@ -35606,8 +35606,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "E16")
-				(pinfunction "ETH_TXC_E16")
+				(pin "F16")
+				(pinfunction "ETH_TXC_F16")
 				(pintype "tri_state")
 			)
 		)
@@ -35622,8 +35622,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "F16")
-				(pinfunction "ETH_TXCTL_F16")
+				(pin "E16")
+				(pinfunction "ETH_TXCTL_E16")
 				(pintype "tri_state")
 			)
 		)
@@ -35638,8 +35638,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "D14")
-				(pinfunction "ETH_TXD0_D14")
+				(pin "E14")
+				(pinfunction "ETH_TXD0_E14")
 				(pintype "tri_state")
 			)
 		)
@@ -35654,8 +35654,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "B16")
-				(pinfunction "ETH_TXD1_B16")
+				(pin "D14")
+				(pinfunction "ETH_TXD1_D14")
 				(pintype "tri_state")
 			)
 		)
@@ -35670,8 +35670,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "B15")
-				(pinfunction "ETH_TXD2_B15")
+				(pin "B16")
+				(pinfunction "ETH_TXD2_B16")
 				(pintype "tri_state")
 			)
 		)
@@ -35686,8 +35686,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "E14")
-				(pinfunction "ETH_TXD3_E14")
+				(pin "B15")
+				(pinfunction "ETH_TXD3_B15")
 				(pintype "tri_state")
 			)
 		)

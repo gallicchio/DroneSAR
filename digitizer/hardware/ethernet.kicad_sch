@@ -5422,9 +5422,9 @@
 					)
 				)
 				(pin tri_state line
-					(at 20.32 33.02 180)
+					(at 20.32 27.94 180)
 					(length 5.08)
-					(name "ETH_TXD2"
+					(name "ETH_TXD3"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -5440,9 +5440,9 @@
 					)
 				)
 				(pin tri_state line
-					(at 20.32 38.1 180)
+					(at 20.32 33.02 180)
 					(length 5.08)
-					(name "ETH_TXD1"
+					(name "ETH_TXD2"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -5476,9 +5476,9 @@
 					)
 				)
 				(pin input line
-					(at 20.32 5.08 180)
+					(at 20.32 0 180)
 					(length 5.08)
-					(name "ETH_RXD1"
+					(name "ETH_RXD2"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -5494,9 +5494,9 @@
 					)
 				)
 				(pin tri_state line
-					(at 20.32 43.18 180)
+					(at 20.32 38.1 180)
 					(length 5.08)
-					(name "ETH_TXD0"
+					(name "ETH_TXD1"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -5512,9 +5512,9 @@
 					)
 				)
 				(pin input line
-					(at 20.32 0 180)
+					(at 20.32 5.08 180)
 					(length 5.08)
-					(name "ETH_RXD2"
+					(name "ETH_RXD1"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -5530,9 +5530,9 @@
 					)
 				)
 				(pin tri_state line
-					(at 20.32 27.94 180)
+					(at 20.32 43.18 180)
 					(length 5.08)
-					(name "ETH_TXD3"
+					(name "ETH_TXD0"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -5566,9 +5566,9 @@
 					)
 				)
 				(pin tri_state line
-					(at 20.32 53.34 180)
+					(at 20.32 48.26 180)
 					(length 5.08)
-					(name "ETH_TXC"
+					(name "ETH_TXCTL"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -5620,9 +5620,9 @@
 					)
 				)
 				(pin tri_state line
-					(at 20.32 48.26 180)
+					(at 20.32 53.34 180)
 					(length 5.08)
-					(name "ETH_TXCTL"
+					(name "ETH_TXC"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -17184,23 +17184,23 @@
 		(pin "D6"
 			(uuid "828429db-c52c-f45d-0111-a602fff65d31")
 		)
-		(pin "E16"
-			(uuid "da1722b2-14a7-3fa7-037b-75774f420579")
-		)
 		(pin "F16"
-			(uuid "d0367f78-a11c-055d-b168-a5367d28350b")
+			(uuid "158e581a-a166-2b19-20b7-4e818423095b")
 		)
-		(pin "D14"
-			(uuid "97a008ba-e98f-aa65-d485-c3c855ef48a4")
-		)
-		(pin "B16"
-			(uuid "3a0685c6-af71-9c0b-7255-d3cf43d43d1f")
-		)
-		(pin "B15"
-			(uuid "3acae8c7-f833-c90e-7c79-50d853c40c8b")
+		(pin "E16"
+			(uuid "ad4b0cc2-3aa8-a233-7dd6-9c91128c6d69")
 		)
 		(pin "E14"
-			(uuid "1ac10d1c-579a-52fa-d9d4-1989ff4b96d7")
+			(uuid "aed8be65-4f63-cc77-4705-7d106aab62c9")
+		)
+		(pin "D14"
+			(uuid "5361df68-6b05-8ea1-fcab-9d68bf29466f")
+		)
+		(pin "B16"
+			(uuid "437e322e-af20-78ff-d2c2-8cd290aaa1d5")
+		)
+		(pin "B15"
+			(uuid "158bb3da-cf55-a5d3-d1b3-8cda39960957")
 		)
 		(pin "K16"
 			(uuid "389fcdd0-7861-eb6d-102d-1a6b6cb3638e")
@@ -17211,11 +17211,11 @@
 		(pin "F15"
 			(uuid "3594eed2-c37c-5d8c-4d9d-25a408f3a8a5")
 		)
-		(pin "C16"
-			(uuid "d739d469-d6cb-0811-be77-ea4e89a2e7cc")
-		)
 		(pin "D16"
-			(uuid "ede6acd5-b574-09c2-f2a4-e52a706d02b3")
+			(uuid "9614c46e-b5fd-aef6-268b-0c3008dd63e3")
+		)
+		(pin "C16"
+			(uuid "d9086d5f-0278-06ab-0792-98945b4ec7a8")
 		)
 		(pin "C15"
 			(uuid "6d5e0388-5200-9a30-11ed-caf19f408070")
