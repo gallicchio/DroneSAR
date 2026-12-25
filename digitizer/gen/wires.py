@@ -35,6 +35,8 @@ WIRES = [
     ("U60", 1, "U10", "M15", 0), ("U60", 12, "U10", "M16", 0), ("U60", 13, "U10", "L16", 0), ("U60", 14, "U10", "L15", 0),
     # the two plugs, numbered as an autopilot's: 2 is what the plug's owner on that side sends (J6), or what this board sends (J5)
     ("J5", 2, "U10", "B11", 1), ("J5", 3, "U10", "A12", 1), ("J5", 4, "U10", "B12", 1), ("J5", 5, "U10", "C12", 1), ("J6", 2, "U64", 2, 1), ("U64", 4, "U10", "A13", 0),
+    # the two small converters' clock: through a capacitor and a resistor, so two parts (tps62913 table 5-1, pin 1)
+    ("U10", "B9", "U2", 1, 2), ("U10", "A10", "U3", 1, 2),
     # the battery monitor across the shunt: IN+ (10) on the transistor's source, IN- (9) on what the converter takes
     ("U8", 10, "Q1", 3, 1), ("U8", 9, "U1", 2, 1)]
 WIRES += [("U21", a, "U10", b, 1) for a, b in zip(_AD, _UA)] + [("U22", a, "U10", b, 1) for a, b in zip(_AD, _UB)]
@@ -54,6 +56,7 @@ DIODES = [("D1", "GND", "VBAT"), ("D2", "GND", "U1_SW"), ("D3", "Q1_G", "VIN_P")
 # (part, one net, another net): what must stand between them, or a line floats, a pair rings or a filter is missing. None: any value
 BETWEEN = [("100R", "CLKP", "CLKN"), ("100R", "CLK50P", "CLK50N"), ("100R", "CKA_P", "CKA_N"), ("100R", "CKB_P", "CKB_N"), ("100k", "MISO", "GND"), ("100k", "RAMP_FLAG", "GND"),
            ("100k", "LOCK", "GND"), ("100k", "Q1_G", "GND"), ("10m", "VIN_P", "VBAT"), ("10u", "U1_SW", "V6"), ("4u7", "U2_SW", "3V3"), ("2u2", "U3_SW", "1V1"),
+           ("3n3", "SYNC3", "U2_SY"), ("3n3", "SYNC1", "U3_SY"),
            ("4k7", "3V3", "TMS"), ("4k7", "3V3", "TDI"), ("10k", "3V3", "FL_CS"), ("10k", "3V3", "FL_D2"), ("10k", "3V3", "FL_D3"), ("4k7", "VBUS", "USB_RST"), ("10k", "USB_RST", "GND"),
            ("10k", "3V3", "EE_DATA"), ("10k", "3V3", "EE_CLK"), ("10k", "3V3", "EE_CS"), ("100k", "GNSS_RX", "3V3"), ("100k", "GNSS_PPS", "GND"), ("100k", "U64_A", "3V3"),
            ("2u2 power", "U40_SW", "1V0")]

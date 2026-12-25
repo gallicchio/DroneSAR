@@ -32,6 +32,8 @@ RC, CC, CP = 22.1e3, 4.7e-9, 22e-12                     # the compensation: ohm,
 RTOP, RBOT = 66.5e3, 10e3                               # what sets V6: 0.8 V (1 + 66.5 / 10) = 6.12 V
 RDSON_HOT, VD, TRISE = 0.150, 0.5, 4.9e-9               # ohm (0.092 at 25 C, 0.190 at most), the diode's V, s
 TON_MIN = 135e-9
+# the two small converters' EN/SYNC: V6 - RE1 - pin - RE2 - ground, and the FPGA's square through CS and RS
+RE1, RE2, RS, CS = 5.1e3, 1.78e3, 100.0, 3.3e-9          # ohm, ohm, ohm, F
 
 HEAD = {"amplifier asleep": 0.8, "250 mW sent": 1.5, "allowed": 2.0}      # A at V6 (docs/HEAD_INTERFACE.md)
 # rail: [(load, typical mA, most mA, where from)]
@@ -118,6 +120,21 @@ def margin(iout):
     return f, ph, -20 * math.log10(abs(loop(g, iout)))
 
 
+def sync(re1, re2, cs, v6, vh, duty):
+    """EN/SYNC of a small converter: (V at rest, least V while the clock is high, most while it is low, the least of all, the highest peak of the first
+    cycles, s from a last fall under 0.93 V, where it counts as off, to 1.04 V, where it counts as on again)."""
+    rest, r, t = v6 * re2 / (re1 + re2), par(re1, re2), DIV3 / CLK
+    tau, k, vc, seen = (r + RS) * cs, r / (r + RS), -rest, []           # vc: over the capacitor, the FPGA's side first, before the first edge
+    for _ in range(int(12 * tau / t) + 10):
+        for v, dur in ((vh, duty * t), (0.0, (1 - duty) * t)):
+            a = rest + (v - vc - rest) * k
+            vc = v - rest + (vc - v + rest) * math.exp(-dur / tau)
+            seen.append((a, rest + (v - vc - rest) * k))
+    hi, lo = seen[-2], seen[-1]
+    stop = tau * math.log((rest - lo[0]) / (rest - 1.04)) if lo[0] < 0.93 else 0.0
+    return rest, min(hi), max(lo), min(a for a, b in seen), max(a for a, b in seen), stop
+
+
 def main():
     print("Clock: %d Hz from the head; the 6 V converter takes it over %d, the two small ones over %d\n" % (CLK, DIV6, DIV3))
     for name, div in (("6 V", DIV6), ("3.3 and 1.1 V", DIV3)):
@@ -172,6 +189,17 @@ def main():
     zc, zb = 1 / (2 * math.pi * f * 2 * 2 * 8e-6), 2 * math.pi * f * L2 # two 10 uF at each, 8 uF left; a bead before both
     back = 2 * i1 * zc * abs(par(1 / (2j * math.pi * f * (C1 + C2)), 1)) / zb
     line(back < 3.3e-3, "their 1 MHz at the head's V6, through their own capacitors and a bead", "%.2f mV" % (back * 1e3))
+
+    print("\nTheir clock from the FPGA, through a capacitor: a pin of the FPGA that rests low must not switch off the supply it lives on")
+    w = [sync(RE1 * a, RE2 * (2 - a), CS * b, v, h, d) for a in (0.99, 1.01) for b in (0.9, 1.1) for v in (5.9, 6.3) for h in (3.15, 3.4) for d in (0.49, 0.51)]
+    line(min(x[0] for x in w) > 1.04 * 1.2, "at rest, whatever the FPGA's pin does (on above 1.04 V)", "%.2f to %.2f V" % (min(x[0] for x in w), max(x[0] for x in w)))
+    line(max(x[2] for x in w) < 0.4 and min(x[1] for x in w) > 1.1, "clocked, 49 to 51 % high: low under 0.4 V, high over 1.1 V", "%.2f V, %.2f V" % (max(x[2] for x in w), min(x[1] for x in w)))
+    line(min(x[3] for x in w) > -0.3 and max(x[4] for x in w) < 18, "never outside the pin's rating (-0.3 to 18 V)", "%.2f to %.2f V" % (min(x[3] for x in w), max(x[4] for x in w)))
+    line(max(x[5] for x in w) < 8e-6, "the clock stopped low: on again within 8 us (10 us of low are a shutdown)", "%.1f us" % (max(x[5] for x in w) * 1e6))
+    r = par(RE1, RE2)
+    v = min(x[0] for x in w) - CS * 1.1 * V6 / 1e-3 * r                 # the capacitor's far end held at ground while V6 climbs, in 1 ms at the fastest (2.1 ms: tps54560 7.6)
+    line(v > 1.04, "at the start, the FPGA without supply and its pin sinking the 1 mA its sheet allows (over 1.04 V)", "%.2f V; were there no capacitor, %.2f V" % (
+        v, min(x[0] for x in w) - 1e-3 * r))
 
     print("\nHeat, at the usual load, 40 C around")
     vin = 25.2

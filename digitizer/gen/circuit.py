@@ -9,7 +9,7 @@ for, and what it was chosen over, is docs/DIGITIZER.md.
 References. A part that serves one chip carries its number: C2101 and R2102 are U21's.
   J1 battery, F1 fuse, Q1 reverse polarity, D1 suppressor, U8 battery monitor; U1 6 V, U2 3.3 V, U3 1.1 V, U4 1.8 V analog, U5 1.8 V digital, U6 2.5 V
   U7 the switch for the head's 6 V, J2 the head
-  U20 clock buffer; U21 converter for I1 and I2, U22 for Q1 and Q2; U31 to U34 their drivers, I1 I2 Q1 Q2
+  U20 clock buffer; U21 converter for I1 and Q1, U22 for I2 and Q2; U31 to U34 their drivers, I1 I2 Q1 Q2
   U10 FPGA, U11 its memory, Y1 its own 25 MHz; U40 Ethernet with Y2, J3 its jack; U50 USB with Y3, U51 its settings, J4 the cable
   U60 motion sensor, U61 and U62 slow ADCs, U63 serial number; J5 GNSS, J6 autopilot (listening only), U64 its buffer; J7 JTAG, J8 spare
 """
@@ -80,9 +80,11 @@ def power(c):
         c.add(ref, D.tps62913(), **{"EN/SYNC": ref + "_EN", "S-CONF": ref + "_CONF", "NR/SS": ref + "_SS"}, SW=ref + "_SW", VO=rail, PGND="GND", PSNS="GND",
               PG=None, VIN="V6", FB=ref + "_FB")
         c.regulator(ref, "SW", rail, volts, 0.03, "V6", kind="buck", dropout=0.8, imax=ma, eff=0.88)
-        c.two("R%d" % (n + 1), R("10k"), "V6", ref + "_EN")             # 1.96 V: on, before the FPGA and without it
-        c.two("R%d" % (n + 2), R("4k7"), ref + "_EN", "GND")
-        c.two("R%d" % (n + 3), R("330R"), {"U2": "SYNC3", "U3": "SYNC1"}[ref], ref + "_EN")
+        c.two("R%d" % (n + 1), R("5k1"), "V6", ref + "_EN")             # 1.58 V: on, before the FPGA and without it
+        c.two("R%d" % (n + 2), R("1k78"), ref + "_EN", "GND")
+        # the clock comes through a capacitor: 10 us of low at this pin is a shutdown, and U2 feeds the FPGA that would be holding it low
+        c.two("C%d" % (n + 7), C("3n3"), {"U2": "SYNC3", "U3": "SYNC1"}[ref], ref + "_SY")
+        c.two("R%d" % (n + 3), R("100R"), ref + "_SY", ref + "_EN")
         c.two("R%d" % (n + 4), R("9k31"), ref + "_CONF", "GND")         # 1 MHz, no spreading, takes a clock of 0.9 to 1.2 MHz
         c.two("R%d" % (n + 5), R(top), rail, ref + "_FB")
         c.two("R%d" % (n + 6), R("4k7"), ref + "_FB", "GND")
@@ -428,13 +430,22 @@ def settings(c):
     for ref in ("U4", "U5", "U6"):
         if _nets(c, ref, "EN") != ["3V3"]:
             say("regulator set", "%s is not enabled by its input" % ref)
-    # the small converters run without the FPGA: EN/SYNC on is over 1.25 V at most (tps62913 6.5), its limit 6 V
+    # the small converters run without the FPGA and in spite of it: EN/SYNC is on over 1.04 V at most (tps62913 6.5), and no resistor leads from it to a pin
+    # of the FPGA. The clock's levels there, which ask for a rest near 1.5 V, are in sim/digitizer_power.py
     for ref in ("U2", "U3"):
         en = _nets(c, ref, "EN/SYNC")[0]
         a, b = _r(c, "V6", en), _r(c, en, "GND")
         v = None if None in (a, b) else 5.9 * b / (a + b)
-        if v is None or not 1.4 < v < 3.4:
+        if v is None or not 1.4 < v < 1.6:
             say("regulator set", "%s's enable rests at %s" % (ref, v))
+        reach, more = {en}, True
+        while more:
+            more = {n for p in c.parts.values() if p.type.prefix in ("R", "L", "FB") and not p.dnp and reach & set(p.net.values()) for n in p.net.values()
+                    if n and n not in c.rails and n != "GND"} - reach
+            reach |= more
+        held = sorted(reach & {n for n in c.parts["U10"].net.values() if n})
+        if held:
+            say("regulator set", "%s: the FPGA's %s can hold its enable low, and with it the FPGA's own supply" % (ref, ", ".join(held)))
     # the 6 V converter's start: 1.2 V at its pin, and 1.2 uA out of it, 3.4 uA more once on (tps54560 7.5)
     a, b = _r(c, "VBAT", "U1_EN"), _r(c, "U1_EN", "GND")
     if None in (a, b):
@@ -497,13 +508,15 @@ def settings(c):
         say("wires", p)
     # the values the two simulations were run with are the ones on the board
     for path, names in (("digitizer_frontend.py", {"Rg": "R3111", "Rf": "R3112", "Cf": "C3111", "Rs": "R3113", "L": "L3111", "C": "C3131"}),
-                        ("digitizer_power.py", {"RC": "R115", "CC": "C116", "CP": "C117", "RTOP": "R113", "RBOT": "R114", "L1": "L1"})):
+                        ("digitizer_power.py", {"RC": "R115", "CC": "C116", "CP": "C117", "RTOP": "R113", "RBOT": "R114", "L1": "L1", "RE1": "R201 R301", "RE2": "R202 R302",
+                                                "RS": "R203 R303", "CS": "C207 C307"})):
         text = open(os.path.join(D.ROOT, "sim", path)).read()
-        for name, ref in names.items():
+        for name, ref in ((name, ref) for name, refs in names.items() for ref in refs.split()):
             want = _from_sim(text, name) if path.endswith("power.py") else float(re.search(r"^VAL = .*?\b%s=([\d.e-]+)" % name, text, re.M).group(1))
-            got = si(c.parts[ref].value)
+            value = c.parts[ref].value if ref in c.parts else "missing"
+            got = si(value)
             if got is None or abs(got - want) > 0.002 * want:
-                say("simulated value", "%s is %s and sim/%s has %s = %.4g" % (ref, c.parts[ref].value, path, name, want))
+                say("simulated value", "%s is %s and sim/%s has %s = %.4g" % (ref, value, path, name, want))
     seen = {}
     for ref, addr in (("U8", 0x40), ("U61", 0x48 + (_nets(c, "U61", "ADDR") == ["3V3"])), ("U62", 0x48 + (_nets(c, "U62", "ADDR") == ["3V3"])), ("U63", 0x50)):
         if addr in seen:

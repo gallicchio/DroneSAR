@@ -54,6 +54,8 @@ FAULTS = [
     ("the 3.3 V divider for 4 V (14k7 becomes 18k7)", lambda c: value(c, "R205", "18k7")),
     ("the 1.1 V divider's two resistors exchanged", lambda c: (value(c, "R305", "4k7"), value(c, "R306", "1k78"))),
     ("the 1.1 V converter's enable without its upper resistor", lambda c: drop(c, "R301")),
+    ("the 3.3 V converter's clock past its capacitor: the FPGA could switch its own supply off", lambda c: swap_net(c, "R203", "U2_SY", "SYNC3")),
+    ("the 1.1 V converter's clock without its capacitor", lambda c: drop(c, "C307")),
     ("the 6 V converter's start divider for 20 V (36k5 becomes 19k1)", lambda c: value(c, "R112", "19k1")),
     ("the head's overvoltage trip at 5.6 V (45k3 becomes 36k5)", lambda c: value(c, "R702", "36k5")),
     ("the head's current limit at 0.33 A (1k33 becomes 10k)", lambda c: value(c, "R701", "10k")),
@@ -92,6 +94,14 @@ FAULTS = [
     ("the battery monitor's inputs after the fuse and at ground", lambda c: move(c, "U8", "IN-", "GND")),
     ("the motion sensor on the converters' 1.8 V", lambda c: every(c, "U60", "VDDIO", "1V8D")),
 ]
+
+
+def swap_net(c, ref, old, new):
+    """The end of a two-pin part that is on one net, to another net."""
+    n = [k for k, v in c.parts[ref].net.items() if v == old][0]
+    c.nets[old].remove((ref, n))
+    c.parts[ref].net[n] = new
+    c.nets[new].append((ref, n))
 
 
 def move_nc(c, ref, name, net):
