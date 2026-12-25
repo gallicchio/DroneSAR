@@ -37,7 +37,7 @@ REGIONS = [
     ("1V8A", [(81.2, 26.6), (86.6, 26.6), (86.6, 35.4), (83.6, 35.4), (83.2, 33.2), (83.2, 28.6), (81.2, 28.6)]),
     ("1V8A_A", [(80.9, 33.7), (83.2, 33.7), (83.2, 35.7), (85.3, 35.7), (85.3, 46.8), (80.9, 46.8)]),
     ("1V8A_B", [(80.9, 13.0), (85.2, 13.0), (85.2, 26.2), (80.9, 26.2)]),
-    ("3V3_DRV", [(90.9, 8.8), (93.4, 8.8), (93.4, 20.0), (98.6, 20.0), (98.6, 21.8), (93.4, 21.8), (93.4, 45.2), (90.9, 45.2)]),
+    ("3V3_DRV", [(90.9, 8.8), (93.4, 8.8), (93.4, 45.2), (90.9, 45.2), (90.9, 21.4), (87.3, 21.4), (87.3, 17.9), (90.9, 17.9)]),
     ("1V0", [(28.62, 36.3), (39.8, 36.3), (39.8, 37.9), (31.75, 37.9), (31.75, 41.7), (33.0, 41.7), (33.0, 42.95), (28.7, 42.95), (28.7, 42.4), (27.05, 42.4), (27.05, 38.85), (28.62, 38.85)]),
     ("3V3_ETH", [(25.1, 35.4), (28.4, 35.4), (28.4, 38.7), (26.85, 38.7), (26.85, 42.55), (28.5, 42.55), (28.5, 43.8), (25.1, 43.8)]),
 ]
@@ -344,6 +344,41 @@ def by_hand(cu, v, at):
     west("MDI3N", "U40.10", at["J3.8"][1] + 2 * d, "J3.9")
 
 
+IN = (0.15, 0.15)                                                       # the baseband pairs on the board: leg and gap. Low impedance and slow: only their company matters
+
+
+def receivers(cu, v, at):
+    """The four channels from the head's connector to the chokes, each the same copper moved down by its cell's distance.
+
+    The pairs leave J2 between its pins, turn east in the order that lets none cross another (the easternmost pins feed the last cell) and run down the east edge on the upper face, over ground, with no other net beside them; each leaves the row at its cell through the two resistors'
+    own pads. In a cell the feedback stands straight over its two pins, the outer line of the two 0402s round the resistor and capacitor."""
+    w, d = IN[0], (IN[0] + IN[1]) / 2
+    for k, (u, pin) in enumerate((("U31", 1), ("U33", 5), ("U32", 9), ("U34", 13))):       # I1, Q1, I2, Q2: outermost lane first
+        n = u[1:]
+        net = {"31": "I1", "33": "Q1", "32": "I2", "34": "Q2"}[n]
+        (px, py), (nx, ny) = PL.j2_pin(pin), PL.j2_pin(pin + 1)
+        y, x = 7.05 + 0.7 * k, 99.1 - 0.8 * k                           # the lane's middle, along J2 and down the edge
+        a, b = at["R%s11.1" % n], at["R%s21.1" % n]                     # P comes in below, N above
+        c = 0.6
+        line(cu, net + "P", "B.Cu", [(px, py), (px + 0.5, py), (px + 1.27, py + 0.77), (px + 1.27, y - d - 0.3), (px + 1.57, y - d), (x + d - c, y - d), (x + d, y - d + c), (x + d, a[1] - 0.4), (x + d - 0.4, a[1]), a], w)
+        line(cu, net + "N", "B.Cu", [(nx, ny), (nx, y + d - 0.3), (nx + 0.3, y + d), (x - d - c, y + d), (x - d, y + d + c), (x - d, b[1] - 0.4), (x - d - 0.4, b[1]), b], w)
+        for s, q in (("P", a), ("N", b)):
+            if not v.put(net + s, *q, stack.VIA, 0.1):
+                raise SystemExit("no room for %s%s's via" % (net, s))
+        f = "F.Cu"
+        for s, far, res, cap, out, up in (("N", "R%s21" % n, "R%s22" % n, "C%s21" % n, "OP", -1), ("P", "R%s11" % n, "R%s12" % n, "C%s11" % n, "ON", 1)):
+            sum_pin, out_pin = at["%s.%d" % (u, 1 if up < 0 else 8)], at["%s.%d" % (u, 4 if up < 0 else 5)]
+            x_net, o_net = "%s_X%s" % (net, s), "%s_%s" % (net, out)
+            c1, r1, r2, c2 = at[cap + ".1"], at[res + ".1"], at[res + ".2"], at[cap + ".2"]
+            line(cu, x_net, f, [at[far + ".2"], sum_pin, (sum_pin[0] + 0.04, sum_pin[1] + up * 0.3), (sum_pin[0] + 0.04, c1[1] - up * 0.2), c1, r1], w)
+            top = r2[1] + up * 0.525
+            line(cu, o_net, f, [at["R%s%d3.1" % (n, 1 if up < 0 else 2)], out_pin, (r2[0] + 0.03, out_pin[1] + up * 0.3), (r2[0] + 0.03, r2[1]), (r2[0] + 0.03, top - up * 0.15), (r2[0] + 0.18, top),
+                                (c2[0] - 0.15, top), (c2[0], top - up * 0.15), c2], w)
+            choke = "L%s%d1" % (n, 1 if up < 0 else 2)
+            line(cu, "%s_R%s" % (net, "P" if up < 0 else "N"), f, [at["R%s%d3.2" % (n, 1 if up < 0 else 2)], at[choke + ".1"]], w)
+            line(cu, "%s_A%s" % (net, "P" if up < 0 else "N"), f, [at[choke + ".2"], at["C%s31.%d" % (n, 1 if up < 0 else 2)]], w)
+
+
 def planes(cu, fills=True):
     for name in stack.GROUND:
         cu.zone("GND", [name], WHOLE, 0, clearance=0.13, width=0.13, connect="tht", name="ground")
@@ -379,6 +414,7 @@ def planned(cu, pads, fills=True):
     power_pours(cu, pads)
     by = {"%s.%s" % (p[0], p[1]): p for p in pads}
     sense(cu, v, by)
+    receivers(cu, v, {k: (p[3], p[4]) for k, p in by.items()})
     by_hand(cu, v, {k: (p[3], p[4]) for k, p in by.items()})
     missed = pad_vias(cu, v, pads)
     print("   plane pads without a via of their own: %d%s" % (len(missed), (" (" + " ".join(missed[:80]) + ")") if missed else ""))

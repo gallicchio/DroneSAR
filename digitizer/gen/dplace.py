@@ -77,7 +77,7 @@ def point_cell(u, k):
 
 GROUPS = {"U2": point_cell("U2", 2), "U3": point_cell("U3", 3)}         # moved and turned as one piece
 DRIVER_X = 92.6
-DRIVERS = {"U34": 13.5, "U32": 24.4, "U33": 35.3, "U31": 46.0}          # Q2, I2, Q1, I1: opposite their converter's pins
+DRIVERS = {"U34": 13.5, "U32": 24.4, "U33": 35.3, "U31": 46.2}          # Q2, I2, Q1, I1: opposite their converter's pins
 
 
 def turned(cell, x, y, turn):
@@ -138,7 +138,8 @@ def footprint(ref, part):
 LAMPS = {"D11": 0, "D12": 1, "D13": 2, "D14": 3, "D15": 4}
 KEEP = [(x - 3.7, y - 3.7, x + 3.7, y + 3.7) for x, y in HOLES] + [(0.4, 28.6, 2.8, 31.0), (97.0, 7.6, 99.4, 10.0), (69.6, 54.6, 72.0, 57.0),      # screws; three fiducials
                                                                       (20.9, 37.0, 26.3, 46.6),
-                                                                      (43.1, 6.9, 45.2, 8.2)]        # and the head's 6 V from its switch to J2      # the Ethernet pairs' way from the jack to its chip
+                                                                      (43.1, 6.9, 45.2, 8.2),
+                                                                      (96.4, 9.6, 99.7, 50.0), (79.5, 6.9, 91.0, 9.4)]        # and the head's 6 V from its switch to J2      # the Ethernet pairs' way from the jack to its chip
 FIDUCIALS = [(1.6, 29.8), (98.2, 8.8), (70.8, 55.8)]
 MARGIN = {"U10": 0.3, "U21": 0.25, "U22": 0.25, "U40": 0.3, "U50": 0.3, "U20": 0.3, "U60": 0.2, "J8": 0.1, "J7": 0.1}
 
@@ -152,11 +153,13 @@ def region(ref, block):
         return 80, 33.5, 88, 37
     if ref == "FB22":
         return 80, 24.5, 88, 28
+    if ref in ("FB30", "C3001", "R3001", "R3002", "C3002"):             # the drivers' supply and their middle voltage: between two chokes, not in the inputs' way at the east edge
+        return 85.0, 17.2, 91.0, 21.9
     if block == "power":
         if ref == "U4" or n // 100 == 4:                                # 1.8 V for the converters' analog side: beside them
             return 79.5, 26.5, 88, 36.5
         if ref == "U6" or n // 100 == 6:                                # 2.5 V: the clock buffer and two balls
-            return 60, 7, 90, 32
+            return 58, -3.6, 80, 2.1                                    # (south of J2: the four inputs pass where it would else stand)
         if ref == "U5" or n // 100 == 5:
             return 69, 27, 81, 36.5
         if ref in ("U2", "U3", "L2", "L3") or n // 100 in (2, 3) and n > 3:
@@ -397,7 +400,7 @@ def check(verbose=True):
                 bad.append("%s and %s overlap by %.2f x %.2f" % (r, q, w, h))
         for x, y in HOLES:
             d = math.hypot(max(0, a[0] - x, x - a[2]), max(0, a[1] - y, y - a[3]))
-            if d < (4.0 if r in upper else 3.5) and r != "J3":                                   # the washer of an M3 screw is 7 mm; the jack's own body stops 0.7 mm short of it
+            if d < (4.0 if r in upper else 3.35) and r != "J3":                                  # the washer of an M3 screw is 7 mm, and a courtyard is 0.2 mm more than its part; the jack's own body stops 0.7 mm short of it
                 bad.append("%s stands %.2f mm from a screw's middle" % (r, d))
     far = []
     for a, pa, b, pb, w in springs():
