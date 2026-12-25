@@ -83,11 +83,11 @@ air's part is a guess), with 40 C around it:
 
   | the receiving panel, from the sending one | H to H | **V to V** | H to V | V to H |
   |---|---|---|---|---|
-  | **216 mm along the track, as drawn** | -71 | **-50** | -68 | -71 |
-  | 260 mm along | -72 | -52 | -71 | -73 |
-  | 216 mm along, 50 mm lower | -68 | -54 | -62 | -66 |
-  | 216 mm along, 90 mm lower | -78 | -60 | -67 | -67 |
-  | 216 mm along, 60 mm further forward, toward the ground looked at | -58 | -56 | -68 | -68 |
+  | **216 mm along the track, as drawn** | -67 | **-50** | -74 | -72 |
+  | 260 mm along | -69 | -52 | -74 | -74 |
+  | 216 mm along, 50 mm lower | -69 | -54 | -59 | -62 |
+  | 216 mm along, 90 mm lower | -73 | -58 | -63 | -67 |
+  | 216 mm along, 60 mm further forward, toward the ground looked at | -59 | -53 | -68 | -66 |
 
   A panel throws its field sideways where that field lies in the panel's own plane, so V leaks along the track. **V to V falls 6 dB short; the other three have 11 dB to spare.**
   In the image that is **1.5 to 2 dB more noise in the V to V channel alone** at 250 mW, under 1 dB at 100 mW (`sim/level_plan.py`, "What it costs to have less"): the leads are short, so
@@ -95,8 +95,8 @@ air's part is a guess), with 40 C around it:
 - **So the frame stays side by side, and a fence stands between the panels**: a sheet of aluminium, 90 by 43 by 1 mm, across the two tubes half way, 20 mm out in front of the
   panels. It leans with them, since the tubes do. Two panels solved whole at 150 mm had 47 dB from V to V without such a sheet and **57 with it**
   (`antenna/sim/results/q_a_V.json`, `q_a_Vf.json`); the same two solves agree with the table above to 1 dB. **The pair as the pod holds it, 216 mm
-  apart with the fence, solved whole: V to V -56.0 dB**, H to H -75, V to H -70, H to V -74 ([PANEL_NUMBERS.md](../antenna/PANEL_NUMBERS.md)). That is just what is asked at 250 mW and no margin: the method is
-  good to about 1 dB, and the tubes, the plastic, the cables and the aircraft are not in it. At 100 mW there are 4 dB in hand. The fence takes no gain and turns the beam by 1 degree at most. It costs 14 g with its two printed rings, and 17 mm more across the track. It can be left out for the first flight and put on without taking anything apart but one side plate.
+  apart with the fence, solved whole: V to V -56.9 dB**, V to H -70, H to H -75, H to V -74 ([PANEL_NUMBERS.md](../antenna/PANEL_NUMBERS.md); H sending was solved with the panel's copper before its last trim). That is
+  1 dB over what is asked at 250 mW, which is no margin: the method is good to about 1 dB, and the tubes, the plastic, the cables and the aircraft are not in it. At 100 mW there are 5 dB in hand. The fence takes no gain and turns the beam by 1 degree at most. It costs 14 g with its two printed rings, and 17 mm more across the track. It can be left out for the first flight and put on without taking anything apart but one side plate.
 - **The first thing to measure is this number**, with the network analyzer: TX V to RX 2, the pod hung in the open, with the fence and without. If it is worse than 46 dB with everything
   mounted: the receiving panel 50 to 90 mm lower on longer arms where the aircraft's legs allow it, or less power for V.
 - **Nothing of metal stands within 13 mm of a panel's back** but the leads' own plugs: the feed lines are bare there. `mech/build.py` checks it at every lean.

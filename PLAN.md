@@ -170,7 +170,7 @@ What they say:
   2026-12-24: the first version of this line said a tenth of a watt was enough everywhere.) With 10 dBi antennas the ground at 1 km is
   some 3 to 5 dB over the noise co-polarized and under it cross-polarized, so the quad-pol picture ends near 600 to 700 m. Four times
   the power buys only 4 dB, because the leakage's noise rises with it. **Antennas of 14 dBi buy 8 dB**, and better isolation buys
-  back what the leakage took. (Our own panel, as solved on 2026-12-25: 13.4 to 14.2 dBi, and 56 dB between two of them on the pod.)
+  back what the leakage took. (Our own panel, as solved on 2026-12-25: 13.4 to 14.2 dBi, and 57 dB between two of them on the pod from V to V, 70 and more the other ways.)
 - **The amplifier's heat hardly follows its power**: 1.75 W idle, 2.3 W at 100 mW, 2.8 W at 250 mW (its data sheet's efficiency
   curve). Backing it off helps the neighbours and the leakage, not the heat.
 - **The data rate is small** once the FPGA decimates: 24 MB/s, against Forstén's 75 MB/s of
@@ -493,8 +493,8 @@ Tasks 1 to 5 (stage 0's models, the survey, the interface, the schematic) were d
    Its power comes in on one XT60 from a 4S to 6S pack (12.0 to 25.2 V): a fuse and a suppressor there, one switching converter to
    6 V kept out of 50 kHz to 5.6 MHz, and the filtered battery passed to the head's V12 pin as it is.
 3b. The antennas ([docs/ANTENNA.md](docs/ANTENNA.md)), the largest lever left on the image: **the panel of four has its two boards, drawn from a generator and
-   solved whole, and so has the pair as the pod holds it (2026-12-25).** All computed. Next: a price for the feed board on RO4350B; two panels ordered **as a trial**, with spacers of
-   2.5 mm and shims beside the 3.0 mm ones; both jacks on the network analyzer, trimmed as ANTENNA.md says; then TX V into RX 2 on the pod, with the fence and without.
+   solved whole, and so has the pair as the pod holds it (2026-12-25).** All computed. Next: a price for the feed board on RO4350B; two panels ordered **as a trial**, on spacers of
+   2.5 mm (none chosen: Harwin's begin at 3.0) with shims to 3.0; both jacks on the network analyzer, trimmed as ANTENNA.md says; then TX V into RX 2 on the pod, with the fence and without.
 3c. The X-band head ([docs/XBAND.md](docs/XBAND.md)). Begun: the plan and the candidate parts. **First its passive hardware, for the
    8720ES while Jason has it (until May 2027): the X-band panel, and a coupon of the head's six layers with a line, two launches, the
    divider and the filters' lands.** The head's schematic waits on one data sheet nobody could open; its receiver chip is taken at

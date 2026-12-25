@@ -365,7 +365,7 @@ ordered as one**: most likely they hold 14 dB over the band, and nobody can prom
 | the band sits | do | how much for 50 MHz |
 |---|---|---|
 | too high, both ports | **more air**: shims under the patch board at all eight spacers | 0.13 to 0.17 mm |
-| too low, both ports | less air: fewer shims. So start from spacers of 2.5 mm and 0.5 mm of shims, and both ways are open | the same |
+| too low, both ports | less air: fewer shims. So start from spacers of 2.5 mm and 0.5 mm of shims, and both ways are open (Harwin's series begins at 3.00 mm: a 2.5 mm one has to come from another maker, and none is chosen) | the same |
 | too high or low, one port only | that port's own side of the patch: x for H, y for V, 270 MHz for each millimetre. Shave copper off both ends to go up, add foil tape to go down | 0.19 mm in all, 0.09 at each end |
 | in the right place but shallow | the stubs past the slots, on the back: shave to shorten. It moves the depth, hardly the frequency | 0.1 mm at a time |
 

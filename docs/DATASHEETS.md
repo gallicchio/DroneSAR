@@ -60,6 +60,14 @@ Read on 2026-12-24 unless a row says otherwise. "Another board" means that the p
 | Beads BLM31KN121SN1, BLM21PG221SN1 | `blm31kn121_C337884.pdf`, `blm21pg221_C85840.pdf` | 6 A at 85 C, 4 A at 125 C; 2 A and 1.25 A |
 | Bead BLM18KG601SN1D | `blm18kg601_C85833.pdf` | 600 ohm, 1.3 A, 0.15 ohm. Until 2026-12-25 a 200 mA bead stood here, and the Ethernet chip behind it may take 200 (an estimate: its sheet gives no supply current) |
 
+## Parts on the antenna panel, DroneSAR-A
+
+| part | file | what was read |
+|---|---|---|
+| J1, J2, Samtec SMA-J-P-H-ST-TH1 | `samtec_sma-j-p-h-st-th1.pdf` | The print, revision H: base 7.00 mm square and flat, legs on 5.08 mm, 3.95 mm long, thread 1/4-36. No figure for its match at 6 GHz: it is solved with the board |
+| corner spacers, Harwin R30-6200314 | `harwin_r30-620xx14.pdf` (looked at: the sheet is a picture) | Aluminium, 5.00 mm across, 3.20 mm hole, 3.00 +-0.10 mm long. **The series has nothing shorter than 3.00** |
+| inner spacers, Harwin R30-6700394 | `harwin_r30-670xx94.pdf` (looked at) | Nylon 66, 5.00 across, 3.20 mm hole, 3.00 +-0.20 mm long: to be measured one by one |
+
 ## Read and not used
 
 `adf4159`, `se5004l`, `sky65404`, `ltc5586`, `adl5611`, `hmc219b`, `gva-84`, `pma3-83ln`, `bfcn-5750`, `lfcn-5850`, `dea165150ht`,
