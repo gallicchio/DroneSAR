@@ -268,8 +268,11 @@ def crossings():
         for (p, q, r, s, what) in S_.texts:
             if what.startswith("note:"):
                 continue                                                # the head's overlaps() has those
-            e = -0.25 if what in named else 0.3                          # a label touches its own wire; a part's name or value may not touch any
-            if x0 < r + e and x1 > p - e and y0 < s + min(e, 0) - 0.1 and y1 > q - min(e, 0) + 0.1:
+            # a label touches the wire it stands on, and no other: a name on two wires says that they are one. A part's name or value touches none
+            own = any(nm == what and x0 - 0.01 <= x <= x1 + 0.01 and y0 - 0.01 <= y <= y1 + 0.01 for (x, y, nm) in sch.GLABELS)
+            e = -0.25 if own else 0.2 if what in named else 0.3
+            ex = e + (0.7 if what in named and not own else 0)           # the point of a label's arrow is not in its text's box
+            if x0 < r + ex and x1 > p - ex and y0 < s + min(e, 0) - 0.1 and y1 > q - min(e, 0) + 0.1:
                 out.append("%s: a wire (%.1f, %.1f)-(%.1f, %.1f) runs through %r [%s]" % (sch.SHEET, a, b, c, d, what[:24], sch.WIRE_ORIGIN.get((a, b, c, d), "?")))
         for (p, q, r, s, what) in S_.items:
             if what.startswith("sheet:"):
