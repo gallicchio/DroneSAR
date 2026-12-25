@@ -166,7 +166,7 @@ The pod is 320 mm along the track, 125 across and 99 high.
 | two panels | 35 | volume |
 | two glass-fibre tubes, 320 mm | 34 | volume |
 | heat plate and pad 33, fence 9 | 42 | volume |
-| spacers, screws, nuts (aluminium spacers) | 16 | volume |
+| spacers, screws, nuts (aluminium spacers) | 18 | volume |
 | coaxial cable, eight plugs, four jacks | 44 | volume, and an estimate of 3 g each |
 | the head with frames and covers; the digitizer; the Raspberry Pi 5 | 141 | estimates: 50, 45, 46 |
 | GNSS module 7, its antenna and lead 40, converter 12, Ethernet lead 10, battery's plug and lead 15 | 84 | the module: SparkFun's listing; the rest estimates |
