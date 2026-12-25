@@ -182,6 +182,13 @@ def main():
     print("\nSo the isolation to ask of the antennas is not one number: **the power in dBm plus 32 dB** keeps the leakage's noise 6 dB under the "
           "receiver's own at 5 ns and the demodulator on the flat part of its curve.")
 
+    print("\n**What it costs to have less** (noise figure with everything the leakage brings, dB; the pod's leads make it 3 to 4 ns, an estimate):\n")
+    isos = (42, 46, 49.6, 52, 56, 60, 67)
+    print("| at the transmit jack | late by | " + " | ".join("%g dB apart" % i for i in isos) + " |\n|---|---|" + "---|" * len(isos))
+    for ptx in (28, 24, 20):
+        for tau in (3e-9, 4e-9, 5e-9):
+            print("| %d dBm | %.0f ns | " % (ptx, tau * 1e9) + " | ".join("%.1f" % leaky(ptx, i, tau) for i in isos) + " |")
+
     print("\n**The IF band.** Beat frequency is 265 Hz for each ns of delay, 1.77 kHz for each metre.\n\n"
           "| echo | beat | high-pass (two poles at 90 kHz) | low-pass (one pole at 5.6 MHz) |\n|---|---|---|---|")
     for nme, fb in (("leakage, 5 ns", 1.3e3), ("calibration path, 2 ns", 530.0), ("50 m", 88e3), ("110 m, straight down", 194e3),
@@ -200,6 +207,14 @@ def main():
         h = 2 * db((f / 90e3) ** 2 / (1 + (f / 90e3) ** 2))
         v = math.sqrt(undb(pr + g + MIX_OPEN + IF_GAIN_DB + h) * 1e-3 * 50 * 2)
         print("| %s at %d m | %.0f dBm | %.0f mV | %.0f dB |" % (nme, r, pr, v * 1e3, 20 * math.log10(v / ADC_FS_PK)))
+
+
+def leaky(ptx, isolation, tau):
+    """The receiver's noise figure beside its own transmitter: the demodulator's, noisier beside a strong signal, and the synthesizer's noise that does not cancel."""
+    pm = ptx - isolation + sum(s[1] for s in RX[:4])
+    f = cascade([s if "ADL5380" not in s[0] else (s[0], s[1], mix_nf(pm), s[3], s[4]) for s in RX])[0]
+    n = ptx - isolation + PLL_1MHZ + db(4 * math.sin(math.pi * 1e6 * tau) ** 2)
+    return f + db(1 + undb(n - (K_T + f)))
 
 
 def adc_noise():

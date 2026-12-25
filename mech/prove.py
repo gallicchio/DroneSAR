@@ -17,6 +17,7 @@ CASES = [
     ("web.lug=5", ("side plate", "head SH"), "the side plates' lugs 5 mm too low, on the shield covers"),
     ("converter=[36,-21.5]", ("converter", "pi "), "the converter in the Raspberry Pi's place"),
     ("antenna.y=50", ("TOO TIGHT", ""), "the panels 12 mm too near the boards: no room for a lead's bend"),
+    ("web.x=66", ("METAL BEHIND", ""), "the stack's side plates and their screws 14 mm further out, behind the panels"),
     ("leads.TX_V.head_turn=-22", ("lead TX H", "lead TX V"), "two leads through each other"),
     ("coax.bend=40", ("TOO TIGHT", ""), "a cable that may only be bent to 40 mm"),
 ]
@@ -29,7 +30,7 @@ def main():
     bad = 0
     for (c, want, what), p in zip(CASES, runs):
         said = p.communicate()[0]
-        faults = [line.strip() for line in said.split("\n") if re.search("OVERLAP|TOO TIGHT|Error", line)]
+        faults = [line.strip() for line in said.split("\n") if re.search("OVERLAP|TOO TIGHT|METAL BEHIND|Error", line)]
         ok = (p.returncode == 0 and not faults) if want is None else p.returncode != 0 and any(all(w in f for w in want) for f in faults)
         bad += not ok
         print("%-6s %s%s" % ("ok" if ok else "MISSED", what, "" if want is None and ok else ": " + (faults[0] if faults else "no fault reported")))

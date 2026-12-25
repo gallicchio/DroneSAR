@@ -27,7 +27,8 @@
   "tube_v": 32.0,
   "arm_t": 4.0,
   "jack": 9.5,
-  "rx_turned": false
+  "rx_turned": false,
+  "empty_behind": 13.0
  },
  "tube": {
   "d": 10.0,

@@ -11,7 +11,7 @@ measured. **A review from first principles (2026-12-24, [`docs/reviews/`](docs/r
 architecture sound and four things taken from Forstén without a reason of our own: the amplifier's class, the flying site's Wi-Fi, the
 antenna figures and the synthesizer's boundary spurs.** Jason's answers (Prompt 7, the same day): the amplifier stays unless a better
 one is in stock at the build, and is marked for a rev B; power comes in on one XT60 from a 4S to 6S battery, so the head's V12 pin now
-takes 10.5 to 26 V. **Begun that day, and no further than begun: our own antennas (`docs/ANTENNA.md`: one patch solved, no panel yet)
+takes 10.5 to 26 V. **Begun that day: our own antennas (`docs/ANTENNA.md`)
 and an X-band head (`docs/XBAND.md`: a plan and candidate parts, no schematic).** Jason in Prompt 8: the panel is 2 by 2 on RO4350B; the
 X-band receiver chip is taken without an evaluation board; **the 8720ES network analyzer (to 20 GHz) is his until May 2027**, so the
 X-band panel and a coupon of that head's stack-up come before its schematic. Its amplifier's data sheet is read (it needs -5 V and an order of supplies); a shared FieldFox to 26.5 GHz may be used for bring-up. **A controller for the head and its host software are written and simulated against models of the head's chips (2026-12-24,
@@ -23,8 +23,10 @@ else (Kimi again, and Claude Opus): both found a regulator a quarter turn off it
 is ready to submit: what is Jason's to do first is at the end of [`docs/reviews/2026-12-24-before-the-order.md`](docs/reviews/2026-12-24-before-the-order.md).
 The four edge jacks are now soldered by hand, like the frames and the header. A walk of every signal path and every pin from the netlist, against the data
 sheets' application circuits, found no wiring error and five rules that were missing (the amplifier never on the switch's spare throw; each board's power set
-from its own measurement, since the amplifier's gain varies by 6.5 dB).** **A review by eye that evening found nothing that asks for a change of copper; what it found is in the bring-up and on the rev B list ([`design_reviews/`](design_reviews/README.md)).** **The digitizer (DroneSAR-D) has a circuit that passes its checks
-(2026-12-24, `digitizer/gen/`, [`docs/DIGITIZER.md`](docs/DIGITIZER.md)): no drawn schematic, no layout, no gateware of its own yet.** What it must do is in
+from its own measurement, since the amplifier's gain varies by 6.5 dB).** **A review by eye that evening found nothing that asks for a change of copper; what it found is in the bring-up and on the rev B list ([`design_reviews/`](design_reviews/README.md)).** **The digitizer (DroneSAR-D) has a checked circuit and a drawn schematic (2026-12-25:
+12 sheets, KiCad's netlist the same as the model's), and its layout is being made (`digitizer/gen/`, [`docs/DIGITIZER.md`](docs/DIGITIZER.md)); drawing it found three faults that the
+circuit's check had passed. No gateware of its own yet. The antenna panel has its two boards from a generator and is being solved whole (`antenna/`,
+[`antenna/PANEL_NUMBERS.md`](antenna/PANEL_NUMBERS.md)). The pod that carries everything is drawn and checked for clashes (`mech/`); nothing of it is made.** What it must do is in
 `docs/HEAD_INTERFACE.md`. What Jason decided is in section 2 of
 [`PLAN.md`](PLAN.md), what is open in section 14, what comes next in section 15. The first
 session was planning by Claude Fable; the design is by Claude Opus, with Jason going through
@@ -85,11 +87,15 @@ each step himself.
     cd firmware && python3 -m dronesar_head.lmx2491     the synthesizer's registers for the sweep, and the quiet start frequencies
     python3 tools/render.py          the README's pictures of the board as it is now, by KiCad's export and Blender (minutes; quick: rough ones in head/build/render; sheets: the schematic's)
     python3 mech/build.py            the pod: solids from the boards' own files and mech/settings.json, clashes at three leans, leads, weight, the parts to print (45 s)
-    python3 mech/prove.py            plants eight faults in the pod and sees that the check finds them (40 s)
+    python3 mech/prove.py            plants nine faults in the pod and sees that the check finds them (40 s)
     python3 tools/render_stack.py    pictures of the stack, the pod, a panel (stack, pod, flying, panel; quick: rough, in head/build/render). Run mech/build.py first
     $EM sim/plate.py                 the heat plate as drawn: the amplifier's temperature in the stack (2 s)
     python3 digitizer/gen/circuit.py the digitizer's circuit: checks, power tree (1 s)
     python3 tools/prove_digitizer.py plants faults in it (5 s); sweep: exchanges every two neighbouring pins (15 s)
+    python3 digitizer/gen/draw.py    the digitizer's sheets, KiCad's netlist against the model, ERC, texts that overlap (1 min)
+    python3 digitizer/gen/prove_draw.py   plants ten faults in the drawing and sees that they are found
+    python3 digitizer/gen/dboard.py  the digitizer's board from its plans: dstack.py (layers), dplace.py (places), dcopper.py (planned copper), droute.py (what the router does)
+    python3 tools/mate_check.py      the digitizer's socket on the head's pins: places, nets, holes; with three planted faults
     $EM sim/digitizer_frontend.py    the digitizer from the head's pair to the converter (10 s); search: other values
     python3 sim/digitizer_power.py   its supplies: ripple, stability, heat (1 s)
     python3 tools/pick_passives.py   (or with: digitizer) a JLCPCB code for every resistor, capacitor and inductor (network)

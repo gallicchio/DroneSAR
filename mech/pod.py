@@ -575,6 +575,27 @@ WEIGHED = {"the head, its frames and covers": (50, "PLAN.md's estimate"), "the d
            "four SMA jacks on the panels": (12, "estimate"), "Ethernet lead": (10, "estimate"), "battery's plug and 15 cm of lead": (15, "estimate"), "GNSS antenna and its lead": (40, "estimate")}
 
 
+def behind_panels(things, tilt):
+    """Metal in the space behind a panel that antenna/PANEL_NUMBERS.md asks to be kept empty, for the depth settings.json gives: [(which panel, body, distance from the
+    feed board's back)]. The panel's own corners and jacks, plastic and glass do not count; the leads have to be there and are told apart by their names."""
+    s, h, deep = PANEL["size"] / 2, PANEL["h"], A["empty_behind"]
+    out = []
+    for sx, n in ((-1, "tx"), (1, "rx")):
+        m = tilted(sx * A["spacing"] / 2, tilt, n == "rx" and A["rx_turned"])
+        room = P.moved([("", "", P.box(-s, -s, -h - deep, s, s, -h - 0.05))], m)[0][2]
+        face = P.moved([("", "", P.box(-s, -s, -h - 0.05, s, s, -h))], m)[0][2]
+        b = room.BoundBox
+        for name, colour, body in things:
+            if colour in ("print", "tube", "white") or " panel " in name:
+                continue
+            c = body.BoundBox
+            if any(getattr(c, k + "Min") > getattr(b, k + "Max") or getattr(b, k + "Min") > getattr(c, k + "Max") for k in "XYZ"):
+                continue
+            if body.distToShape(room)[0] < 1e-6:
+                out.append((n, name, body.distToShape(face)[0]))
+    return out
+
+
 def weigh(things):
     """What the pod weighs, from the solids' volumes and a list of what is bought whole."""
     g = {}
@@ -665,6 +686,12 @@ def check(tilt, talk):
     for d, a, b in clashes(whole + boards):
         print("  %-9s %-34s %s" % ("%.2f mm" % d if d > 1e-6 else "OVERLAP", a, b))
         bad += d <= 1e-6
+    own = ("TX H", "TX V", "RX 1", "RX 2")
+    for n, body, d in behind_panels(whole + boards, tilt):
+        lead_there = any(q in body for q in own)
+        if talk or not lead_there:
+            print("  %s %s, %.1f mm behind the %s panel's lines" % ("a lead's metal:" if lead_there else "METAL BEHIND:", body, d, n))
+        bad += not lead_there
     if talk:
         bb = [s.BoundBox for _, _, s in whole]
         print("  the pod: %.0f along the track, %.0f across, %.0f high" % tuple(max(getattr(b, c + "Max") for b in bb) - min(getattr(b, c + "Min") for b in bb) for c in "XYZ"))

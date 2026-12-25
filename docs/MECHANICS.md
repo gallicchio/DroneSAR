@@ -4,7 +4,7 @@
 two antenna panels, every lead, and what meets the aircraft. The numbers are computed by `mech/pod.py` from the boards' own files and `mech/settings.json`.
 
     python3 mech/build.py            the solids, the clash check at three tilts, lengths, bends, weight, the printed parts (45 s)
-    python3 mech/prove.py            plants eight faults and sees that the check finds them (40 s)
+    python3 mech/prove.py            plants nine faults and sees that the check finds them (40 s)
     python3 tools/render_stack.py    the pictures below (KiCad's export and Blender); quick: rough ones
     ~/.local/micromamba/envs/em/bin/python sim/plate.py     the heat plate (2 s)
 
@@ -76,8 +76,25 @@ air's part is a guess), with 40 C around it:
 | panel | 90 by 90 mm, 2 boards with 3 mm of air ([ANTENNA.md](ANTENNA.md)), its two jacks on the back |
 | holds | four nylon M3 screws a panel, 82 mm apart, into printed arms clamped round the tubes |
 
-- **Why side by side and not one above the other:** the pod stays 95 mm high, which is what fits under an airframe. Isolation between the two is the number that decides:
-  56 dB is wanted at 250 mW ([ANTENNA.md](ANTENNA.md)). **What two of these panels have at 216 mm is not known yet**: the field solver is at work on it.
+- **Why side by side and not one above the other:** the pod stays 95 mm high, which is what fits under an airframe, and it is the better of the two: one above the other, the
+  H jacks hear each other 46 dB down at 200 mm.
+- **What side by side costs.** 56 dB between sender and receiver is asked at 250 mW ([ANTENNA.md](ANTENNA.md)). Computed from one panel's solved field, in free space, the worst of the
+  band (`antenna/sim/couple.py`; not measured, and without the boards and the frame that stand between the two):
+
+  | the receiving panel, from the sending one | H to H | **V to V** | H to V | V to H |
+  |---|---|---|---|---|
+  | **216 mm along the track, as drawn** | -71 | **-50** | -68 | -71 |
+  | 260 mm along | -72 | -52 | -71 | -73 |
+  | 216 mm along, 50 mm lower | -68 | -54 | -62 | -66 |
+  | 216 mm along, 90 mm lower | -78 | -60 | -67 | -67 |
+  | 216 mm along, 60 mm further forward, toward the ground looked at | -58 | -56 | -68 | -68 |
+
+  A panel throws its field sideways where that field lies in the panel's own plane, so V leaks along the track. **V to V falls 6 dB short; the other three have 11 dB to spare.**
+  In the image that is **1.5 to 2 dB more noise in the V to V channel alone** at 250 mW, under 1 dB at 100 mW (`sim/level_plan.py`, "What it costs to have less"): the leads are short, so
+  the leak comes only 3 to 4 ns late (an estimate) and most of the synthesizer's noise in it cancels in the mixer. The mixer itself is not near its limit, which is at 42 dB.
+- **So the frame stays as it is, and the first thing to measure is this number**, with the network analyzer: TX V to RX 2, the pod hung in the open. If it is worse than 46 dB, in this order:
+  a strip of metal or absorber on a side plate between the panels (being solved), the receiving panel 50 to 90 mm lower on longer arms where the aircraft's legs allow it, less power for V.
+- **Nothing of metal stands within 13 mm of a panel's back** but the leads' own plugs: the feed lines are bare there. `mech/build.py` checks it at every lean.
 - **Why tubes:** the best distance and the best lean are not known until the panels are measured. On tubes both are set with a screwdriver, and the first experiment (coupling against distance) needs
   no new part. The lean is locked by a screw through a slot, not by friction.
 - **Glass-fibre tubes first, not carbon.** Carbon conducts, and a conductor along the track joins the two panels in just the direction in which the H antennas are polarized. Whether that
