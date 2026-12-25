@@ -125,7 +125,7 @@ def ths4521():
 
 
 def ad9251():
-    return from_json("ad9251", "65")
+    return from_json("ad9251", "65", LIB + ":ADI_LFCSP-64-1EP_9x9mm_P0.5mm_EP6.2x6.2mm_CP-64-17")
 
 
 def cdclvd1204():
@@ -135,8 +135,8 @@ def cdclvd1204():
 # ---- supplies --------------------------------------------------------------------------------------------------------
 def xt60():
     return PartType("XT60", [Pin(1, "MINUS", GND), Pin(2, "PLUS", PAS)], mpn="XT60PW-M", lcsc="C98732",
-                    footprint="Connector_AMASS:AMASS_XT60PW-M_1x02_P7.20mm_Horizontal", prefix="J", provisional=False,
-                    cite="xt60pw-m_C98732.pdf (a drawing); pad 1 is the minus side in KiCad's footprint: to be held against the drawing at layout", desc="battery")
+                    footprint=LIB + ":XT60PW-M_Amass2025", prefix="J", provisional=False,
+                    cite="xt60pw-m_C98732.pdf (a drawing); pad 1 is minus, the side with the cut-off corners: gen/footprints_d.py", desc="battery")
 
 
 def fuse():

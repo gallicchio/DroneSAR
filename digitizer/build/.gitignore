@@ -1,0 +1,4 @@
+# only the circuit is kept: the rest is written again by the build
+*
+!.gitignore
+!model.json
