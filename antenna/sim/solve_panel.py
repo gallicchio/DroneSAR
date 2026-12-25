@@ -5,7 +5,9 @@
     nice -n 19 $PY antenna/sim/solve_panel.py coax  NAME [key=value ...]        the jack's own port and coax alone (a minute): is it 50 ohm?
     nice -n 19 $PY antenna/sim/solve_panel.py launch NAME [...]           a jack, its coplanar line, its via and 9 mm of 50 ohm line (2 minutes)
     nice -n 19 $PY antenna/sim/solve_panel.py pair  NAME pair_x=150 [fence=20]   two whole panels, the first one driven
+    nice -n 19 $PY antenna/sim/solve_panel.py patch NAME [drive=2]        one patch on a board of its own, 60 mm square: what the patch is tuned with (5 minutes)
     nice -n 19 $PY antenna/sim/solve_panel.py one   NAME [drive=2]        one patch alone on the panel's own mesh, a straight line to each slot
+    nice -n 19 $PY antenna/sim/solve_panel.py bar   NAME drive=2          the upper V bar with its transformer alone; arm: and the line round to the jack
     nice -n 19 $PY antenna/sim/solve_panel.py feed  NAME [drive=2] [...]        one feed network without slots or patches, 50 ohm where each
                                                                           slot's middle would be (minutes): match, balance, phase
     nice -n 19 $PY antenna/sim/solve_panel.py whole NAME [drive=2] [...]        everything: match, port to port, beams, sideways, backwards
@@ -43,6 +45,7 @@ S = dict(
     stand=0.8,                                          # legs and pins out of the front
     back=0.0,                                           # a metal plate this far behind the feed board, 0: none
     metal_posts=1,
+    slot_fine=0.0,                                      # cells no wider than this around the slots, mm; 0: as everywhere. 0.35 is what a patch's match needs
     pair_x=0.0, pair_y=0.0,                             # `pair`: the second panel's centre from the first's
     fence=0.0,                                          # `pair`: a metal sheet half way between them, this far out past the patch boards
 )
@@ -128,7 +131,7 @@ class Mesh:
         if self.room(pos, least or 1.4 * self.e):
             self.items.append(dict(kind="line", edges=[], lines=[pos], cells=[]))
 
-    def fill(self, lo, hi, fine, coarse, far):
+    def fill(self, lo, hi, fine, coarse, far, zones=(), zfine=0.0):
         """Lines no wider apart than `fine` from lo to hi (the boards), growing to `coarse` over `far` beyond."""
         from CSXCAD.SmoothMeshLines import SmoothMeshLines
         q = sorted(self.q)
@@ -140,7 +143,20 @@ class Mesh:
             if d > 1e-4 and any(a + 1e-4 < v < b - 1e-4 for a, b in self.pairs):
                 return False
             return d < 1e-4 or d > 0.8 * self.e                                    # 1e-4: the filled lines are rounded, the kept ones are not
-        mid = SmoothMeshLines(np.array(sorted(set(q) | {lo - 1.0, hi + 1.0})), fine, 1.4)
+        start = set(q) | {lo - 1.0, hi + 1.0}
+        if zfine:                                                                   # finer where the slots are: cells there no wider than zfine
+            one = []
+            for a, b in sorted(zones):
+                if one and a <= one[-1][1] + zfine:
+                    one[-1][1] = max(b, one[-1][1])
+                else:
+                    one.append([a, b])
+            for a, b in one:
+                in_ = sorted({a, b} | {v for v in q if a < v < b})
+                for u, v in zip(in_, in_[1:]):
+                    n = int(np.ceil((v - u) / zfine - 1e-6))
+                    start |= {w for w in np.linspace(u, v, n + 1)[1:-1] if free(w)}
+        mid = SmoothMeshLines(np.array(sorted(start)), fine, 1.4)
         mid = [v for v in mid if free(v)]
         x = SmoothMeshLines(np.array(sorted(set(np.round(mid + [lo - far, hi + far], 5)))), coarse, 1.35)
         x = np.array([v for v in x if free(v) or v < lo - 1.0 or v > hi + 1.0])
@@ -156,8 +172,27 @@ def xy(poly):
     return [c[:, 0], c[:, 1]]
 
 
+def lone(p):
+    """The panel's upper right patch with its two slots, and a straight 50 ohm line 14 mm long to each: moved to the middle of a small board."""
+    from shapely.geometry import Point
+    g = gen.geometry(p)
+    X0, Y0 = p["dx"] / 2, p["dy"] / 2
+    yh, yv = Y0 - p["off"], Y0 + p["tee"]
+    H = g["back"]["H"].intersection(gen.rect(X0 - 2, yh - 2, X0 + 12, yh + 2)).union(gen.seg((X0 - 14, yh), (X0, yh), p["w50"]))
+    V = g["back"]["V"].intersection(gen.rect(X0 - 2, yv - 12, X0 + 2, yv + 2)).union(gen.seg((X0, yv), (X0, yv + 14), p["w50"]))
+    g.update(patches=[q for q in g["patches"] if q.contains(Point(X0, Y0))], slots=[q for q in g["slots"] if q.centroid.distance(Point(X0, Y0)) < 10],
+             back={"H": H, "V": V}, jacks={}, dc_ends={}, sig_vias=[], gnd_vias=[], holes=[], posts=[], back_gnd=[], cpw=[], ends=[])
+    assert len(g["patches"]) == 1 and len(g["slots"]) == 2 and H.geom_type == V.geom_type == "Polygon"
+    g = shifted(g, -X0, -Y0)
+    g["single"] = [("H", -14.0, -p["off"], 14.0), ("V", 0.0, p["tee"] + 14.0, 14.0)]
+    p["size"] = 60.0
+    return g
+
+
 def geometry(mode, p):
     """The generator's copper; for `launch`, the H jack alone on a board 36 mm square with a plain 50 ohm line 9 mm long from its via."""
+    if mode == "patch":
+        return lone(p)
     if mode != "launch":
         return gen.geometry(p, slots=mode in ("whole", "one"))
     from shapely.geometry import Point
@@ -207,7 +242,7 @@ def build(mode, s, p):
     kap = lambda er, td: 2 * np.pi * f0 * 1e9 * EPS0 * er * td                    # noqa: E731
     pair = mode == "pair"
     one = mode == "one"
-    whole = mode == "whole" or pair or one
+    whole = mode in ("whole", "patch") or pair or one
     G = [shifted(geometry("whole" if pair or one else mode, p), 0.0, 0.0)]
     if pair:
         G.append(shifted(G[0], s["pair_x"], s["pair_y"]))
@@ -235,7 +270,7 @@ def build(mode, s, p):
 
     # ---- the mesh's edges, the most important first: the jacks' narrow gaps, patches, slots, line widths
     for g in G:
-        for n in nets:
+        for n in g["jacks"] and nets:
             jy = g["jacks"][n][1]
             w = p["wc"] / 2
             Y.gap(jy + w, jy + w + p["gc"]), Y.gap(jy - w - p["gc"], jy - w)
@@ -262,7 +297,7 @@ def build(mode, s, p):
                         X.edge(a[0], 1 if q.contains(Point(m[0] - 0.02, m[1])) else -1)
                     else:
                         Y.edge(a[1], 1 if q.contains(Point(m[0], m[1] - 0.02)) else -1)
-        for n in nets:
+        for n in g["jacks"] and nets:
             jx, jy = g["jacks"][n]
             for M, c in ((X, jx), (Y, jy)):
                 for r, sd in ((s["coax_in"] / 2, 1), (s["coax_out"] / 2, -1), (s["body"] / 2, 1)):
@@ -279,10 +314,32 @@ def build(mode, s, p):
     far = s["air"] + 8 * coarse
     lo = [min(g["at"][k] for g in G) - half for k in (0, 1)]
     hi = [max(g["at"][k] for g in G) + half for k in (0, 1)]
-    x = X.fill(lo[0], hi[0], s["fine"], coarse, far)
-    y = Y.fill(lo[1], hi[1], s["fine"], coarse, far)
+    zones = [[], []]
+    for g in G if whole else []:
+        for q in g["slots"]:
+            a, b, c, d = q.bounds
+            zones[0].append((a - 0.6, c + 0.6)), zones[1].append((b - 0.6, d + 0.6))
+    x = X.fill(lo[0], hi[0], s["fine"], coarse, far, zones[0], s["slot_fine"])
+    y = Y.fill(lo[1], hi[1], s["fine"], coarse, far, zones[1], s["slot_fine"])
     snap = lambda ax, v: float(ax[np.argmin(np.abs(ax - v))])                      # noqa: E731
     single = []
+    if mode in ("bar", "arm"):                                                      # a piece of the V network: the upper bar with its transformer, or that and the line round to the jack
+        g = G[0]
+        ye, ys, w = p["ybar"] + p["q35"], g["sig_vias"][1][1], p["w35"] / 2
+        V = g["back"]["V"].intersection(gen.rect(-44, p["lam"] / 4 + p["q71"], 44, 44))
+        if mode == "bar":
+            V = V.intersection(gen.rect(-20, 0, 20, snap(y, ye)))
+            single = [("V", 0.0, snap(y, ye), 0.0, w)]
+        else:
+            single = [("V", g["sig_vias"][1][0], snap(y, ys + p["q71"]), 0.0, p["w50"] / 2)]
+            V = V.intersection(gen.rect(-44, single[0][2], 44, 44))
+        g["back"], g["ends"] = {"H": g["back"]["H"], "V": V}, [q for q in g["ends"] if q[0] == "V" and q[4] > 0]
+        assert V.geom_type == "Polygon", V
+    if mode == "patch":
+        for n, u, v, way in G[0].pop("single"):
+            M, c = (X, u) if n == "H" else (Y, v)
+            at = snap(x if n == "H" else y, c)
+            single.append((n, at, v, way + (u - at), p["w50"] / 2) if n == "H" else (n, u, at, way + (at - v), p["w50"] / 2))
     if one:                                                                         # the panel's mesh, and on it one patch with a straight line 14 mm long to each slot
         g = G[0]
         X0, Y0 = p["dx"] / 2, p["dy"] / 2
@@ -295,7 +352,7 @@ def build(mode, s, p):
         g["back"] = {"H": g["back"]["H"].intersection(gen.rect(X0 - 2, yh - 2, X0 + 12, yh + 2)).union(gen.seg((xe, yh), (X0, yh), p["w50"])),
                      "V": g["back"]["V"].intersection(gen.rect(X0 - 2, yv - 12, X0 + 2, yv + 2)).union(gen.seg((X0, yv), (X0, ye), p["w50"]))}
         assert all(q.geom_type == "Polygon" and near.intersects(q) for q in g["back"].values()), g["back"]
-        single = [("H", xe, yh, X0 - xe), ("V", X0, ye, ye - yv)]
+        single = [("H", xe, yh, X0 - xe, p["w50"] / 2), ("V", X0, ye, ye - yv, p["w50"] / 2)]
 
     # ---- the metal
     def flat(prop, shape, z, prio):
@@ -309,11 +366,11 @@ def build(mode, s, p):
         ox, oy = g["at"]
         metal.AddBox([ox - half + 0.3, oy - half + 0.3, 0], [ox + half - 0.3, oy + half - 0.3, 0], priority=10)
         for q in (g["slots"] if one else g["cpw"] + g["slots"]):
-            if whole or any(q.distance(Point(g["jacks"][n])) < 8 for n in nets):
+            if whole or (mode not in ("bar", "arm") and any(q.distance(Point(g["jacks"][n])) < 8 for n in nets)):
                 flat(hole, q, 0.0, 20)
         for n in nets:
             flat(metal, g["back"][n], -hf, 30)
-        jb = {n: (g["jacks"][n], q) for n, q in zip("HV", g["back_gnd"]) if n in nets and not one}
+        jb = {n: (g["jacks"][n], q) for n, q in zip("HV", g["back_gnd"]) if n in nets and mode not in ("one", "patch", "bar", "arm")}
         for part in getattr(g["front_sig"], "geoms", [g["front_sig"]]):
             if any(part.distance(Point(jb[n][0])) < 0.1 for n in jb):
                 flat(metal, part, 0.0, 30)
@@ -360,8 +417,7 @@ def build(mode, s, p):
                     a, b = [ex - w, snap(y, ey), -hf], [ex + w, snap(y, ey), 0]
                 ends.append(((sx, sy), fdtd.AddLumpedPort(11 + k, 50, a, b, "z", 0.0, priority=60)))
 
-    for n, u, v, way in single:                                                     # way: the port's distance from the slot's middle, as the mesh has it
-        w = p["w50"] / 2
+    for n, u, v, way, w in single:                                                     # way: the port's distance from the slot's middle, as the mesh has it
         a, b = ([u, v - w, -hf], [u, v + w, 0]) if n == "H" else ([u - w, v, -hf], [u + w, v, 0])
         ports[n] = fdtd.AddLumpedPort("HV".index(n) + 1, 50, a, b, "z", 1.0 if n == drive else 0.0, priority=60)
         ports[n].way = way
@@ -476,7 +532,7 @@ def solve(mode, name, s, p, dry=False):
         print("  x:", *sorted(moved[0]), "\n  y:", *sorted(moved[1]))
     g = geometry(mode, p)
     for n, v in zip("HV", g["sig_vias"]):
-        if n in ports and mode != "one":
+        if n in ports and mode not in ("one", "patch", "bar", "arm"):
             got = shorts(csx, x, y, 0.0, [v], {"pin": g["jacks"][n], "ground": (p["size"] / 2 - 2, 2 - p["size"] / 2)})
             if got != {"pin"}:
                 raise SystemExit("the %s jack's line on the front reaches %s in the mesh: wants the pin and nothing else" % (n, sorted(got) or "nothing"))
@@ -495,12 +551,12 @@ def solve(mode, name, s, p, dry=False):
     d = ports[n]
     for q in list(ports.values()) + [q for _, q in ends]:
         q.CalcPort(path, f)
-    inc, ref = (d.uf_inc, d.uf_ref) if mode == "one" else waves(d, f, s["port_l"])
+    inc, ref = (d.uf_inc, d.uf_ref) if mode in ("one", "patch", "bar", "arm") else waves(d, f, s["port_l"])
     cj = lambda v: [[float(a.real), float(a.imag)] for a in v]                    # noqa: E731
     res = dict(name=name, mode=mode, s=s, p=p, cells=cells, seconds=round(took), f=f.tolist(), s11=cj(ref / inc))
-    if mode in ("feed", "launch"):
+    if mode in ("feed", "launch", "bar", "arm"):
         res["ends"] = [dict(at=at, s=cj(q.uf_ref / inc)) for at, q in ends]
-    elif mode == "one":
+    elif mode in ("one", "patch"):
         o = ports["HV"[1 - "HV".index(n)]]
         res["s21"], res["way"] = cj(o.uf_ref / inc), d.way
     elif mode == "pair":                                                            # what comes out of the other three jacks: X the same panel's, H2 and V2 the second's
@@ -581,7 +637,7 @@ def summary(r):
            "  return loss in the band %.1f dB at worst; best %.1f dB at %.3f GHz; 14 dB or better %s; at 5.65, 5.7875, 5.925 GHz: %s"
            % (-s11[band].max(), -s11[k], f[k], "from %.3f to %.3f" % (ok.min(), ok.max()) if len(ok) else "nowhere",
               ", ".join("%.1f" % -np.interp(q, f, s11) for q in (5.65, 5.7875, 5.925)))]
-    if r["mode"] in ("feed", "launch"):
+    if r["mode"] in ("feed", "launch", "bar", "arm"):
         tot = np.zeros(len(f))
         ref = None
         for e in r["ends"]:
@@ -592,7 +648,7 @@ def summary(r):
             out.append("  patch at %+d %+d: %s" % (e["at"][0], e["at"][1], "; ".join(row)))
         out.append("  all four together: " + ", ".join("%.2f dB" % (10 * np.log10(np.interp(q, f, tot))) for q in (5.65, 5.7875, 5.925)))
         return "\n".join(out)
-    if r["mode"] == "one":
+    if r["mode"] in ("one", "patch"):
         return "\n".join(out + ["  slot to slot in the band: %.1f dB at worst; the port %.2f mm from the slot's middle" % (db(c(r["s21"]))[band].max(), r["way"])])
     if r["mode"] == "pair":
         for k in ("H2", "V2"):

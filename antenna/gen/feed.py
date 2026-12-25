@@ -72,6 +72,9 @@ def back(zl, length, p, f):
     return through(zl, p["w50"], -length, p, f)
 
 
+SHIFT = 1.3             # mm: a T's wide arm begins this far out from the bar's middle (solved: sim/split.py). H's trunk is right as drawn, solved whole
+
+
 def patch(which, f):
     """One patch's impedance at its slot's middle, as solved (series m), moved from the port's plane, 14 mm down the line."""
     r = json.load(open(os.path.join(RESULTS, "m_rect_%s.json" % which)))
@@ -102,7 +105,7 @@ def networks(p, f, loads=None):
     # V
     arm = X + p["ybar"] - Y - p["tee"]
     zb = through(zp["V"], p["w50"], arm, p, f) / 2
-    zb = through(zb, p["w35"], p["q35"], p, f)
+    zb = through(zb, p["w35"], p["q35"] - SHIFT, p, f)
     ls = [p["yout"] - p["ybar"] - p["q35"] + p["xside"] + p["yout"] - s * q - p["q71"] for s in (1, -1)]
     zs = [through(through(zb, p["w50"], v, p, f), p["w71"], p["q71"], p, f) for v in ls]
     out["V"] = par(par(*zs), stub)

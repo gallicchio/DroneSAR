@@ -91,6 +91,12 @@ The V jack's long lines lie on the back and radiate there: V is only 10 dB weake
 | +y (above) | -12 / **-8** | -12 / -22 |
 | -y (below) | -16 / **-6** | -17 / -27 |
 
+## What is still moving (2026-12-25, night)
+
+**The patches' and slots' sizes are being tuned again**: the solve they came from had a line and a slot at the wrong width in its mesh. That changes the
+match at the jacks (now 9 to 12 dB at the band's upper edge on a good mesh, 14 asked) by a millimetre at most in the patches, hidden between the boards. **Outline, holes,
+spacers and depth stay; the jacks may move by a millimetre; gain, beams and the coupling table by about 0.5 dB and 3 dB.** Do not order the boards.
+
 ## How far to trust it
 
 | number | how far |
