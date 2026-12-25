@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The feed board's lines from a 2D field solve of their cross-section (sim/em_lib/xsec.py), with the copper's thickness, the solder mask
-and the losses that the panel's 3D model leaves out: ~/.local/micromamba/envs/em/bin/python antenna/sim/lines.py  (half a minute).
+and the losses that the panel's 3D model leaves out: ~/.local/micromamba/envs/em/bin/python antenna/sim/lines.py  (several minutes on one thread).
 Quasi-static: at 5.8 GHz on 0.5 mm the true permittivity is about 1.5 % higher (Kirschning and Jansen), the wavelength 0.7 % shorter."""
 import contextlib
 import io

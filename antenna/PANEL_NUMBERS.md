@@ -65,6 +65,10 @@ From the solved near field of one panel, by reciprocity (`antenna/sim/couple.py`
 with Friis at 30 m to 0.01 dB). **Checked by a full solve of two panels** side by side at 150 mm, V to V (`antenna/sim/results/q_a_V.json`, 4.7 million cells): -47 to -48 dB,
 where the near field says -46 to -47: the two agree to 1 dB at every frequency. V to H: -66 against -67.
 
+**If they have to stand side by side: 150 mm and a fence.** A metal sheet half way between the panels, square to their faces, 90 mm long (the panel's height),
+from the jacks' depth to 20 mm in front of the patch boards (34 mm in all), takes V to V from -47 to **-57 dB** and leaves V to H at -65 (solved whole,
+`q_a_Vf.json`, 5.4 million cells). That is 56 dB in all four ways, by 1 dB. Not solved with it: H to H (-58 without it), and what it does to the beam.
+
 ## What it radiates
 
 First coarse solves (`antenna/sim/results/p_a_H.json` and `p_b_V.json`, 2.1 million cells). The jacks' transition has been improved since, which
