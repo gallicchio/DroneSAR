@@ -67,6 +67,7 @@ the switch's pin); a capacitor in series with the CLK jack; an 0805 for the spar
 From the review by eye (2026-12-24, evening): a shrouded header, or "V12 26 V" and "1" printed at J20's ends on the top; the two
 warnings (loads on both transmit jacks, moving air) on the top too; the five signal vias near the frames' lands (SCK twice, REF_D, PA_EN,
 RAMP_FLAG) moved to 0.5 mm from them; three or four ground vias beside pad 4 of the low-pass filter FL2, whose test board has eight.
+From the shared guide's gates (2026-12-25, held against the digitizer first): three fiducials on the head's own face. It relies on those of JLCPCB's rails, which is the house's normal way.
 
 | what | why | what would be wanted | what it costs |
 |---|---|---|---|

@@ -98,7 +98,8 @@ each step himself.
     python3 digitizer/gen/dboard.py  the digitizer's board from its plans: dstack.py (layers), dplace.py (places), dcopper.py (planned copper), droute.py (what the router does)
     python3 tools/pcb_check_d.py     KiCad's rules on it and the board against the sheets; tools/net_lengths_d.py; $EM tools/ground_check_d.py; $EM sim/digitizer_supply_drop.py; tools/plot_layers_d.py
     python3 gateware/digitizer_pins.py prove     every FPGA ball tried with yosys and nextpnr, six planted faults (20 s)
-    $EM tools/neck_check.py [BOARD]  the narrowest place of every supply region, both boards (30 s); prove: with planted notches. The supply-drop scripts give the fullest via as well
+    $EM tools/neck_check.py [BOARD]  the narrowest place of every supply region, both boards (30 s); and the widest strip on each current's way; prove: with planted faults. The supply-drop scripts give the fullest via as well
+    $EM tools/balance_check.py       copper balance by quarters, and net classes that bind nothing, both boards (10 s)
     python3 tools/mate_check.py      the digitizer's socket on the head's pins: places, nets, holes; with three planted faults
     $EM sim/digitizer_frontend.py    the digitizer from the head's pair to the converter (10 s); search: other values
     python3 sim/digitizer_power.py   its supplies: ripple, stability, heat (1 s)
@@ -133,6 +134,8 @@ and what the router is told). `gen/route_first.json` holds the nets the router h
 - **The order notes follow JLCPCB's form line by line, and a remark has 200 characters at most** (Jason, 2026-12-24: "Make both of these pass criteria").
   The head's are written by `head/mfg/order_form.py`; the digitizer's release, when it has one, calls the same check. The checker is a copy of
   ai-pcb-design's `tools/order_form/`: when the form changes, change it there first.
+- **Before a board is called finished, go through the shared guide's gates one by one and write down which script asks each** (`digitizer/docs/GATES.md` is the pattern). On 2026-12-25 a reviewer found
+  a fault on the digitizer that the guide had named the evening before: nobody had held the board against the list.
 - **Read the data sheet of every part before designing its block**, and look at the drawing
   before writing a footprint: a listing's "SMD" was an edge connector. Data sheets go in `datasheets/`, which git ignores; list each in `docs/DATASHEETS.md` with
   what was read in it.
