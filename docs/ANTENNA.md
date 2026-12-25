@@ -183,6 +183,7 @@ by 10 and 20 MHz, so the model's own error is now a third of a percent, where th
 Each port's resonance follows the patch's side that its current runs along (series l showed it: 270 MHz for each millimetre of its
 own side), so the patch is not square: 18.17 mm along x for the H port and 18.39 mm along y for the V port, whose slot loads it more.
 With that both ports are within 11 MHz of the band's middle and hold 14 dB over the whole band, with 3 MHz to spare at each end.
+**(Not so: series n, next. The model's V line was 0.9 mm wide where 1.12 was drawn, and its H slot too wide.)**
 **The model is one thing and the board another**: the FR-4 above the patch (4.4 assumed) and the 3 mm of air
 move a real patch by more than 20 MHz, and the band has 3 MHz to spare at each end. A first panel on the network analyzer and a second
 panel will finish it, as for any patch antenna.
@@ -192,6 +193,24 @@ the air gap's tolerance (0.1 mm in 3 mm moves the resonance by tens of MHz, an e
 which costs 0.3 dB more than 14 dB does, the same patch is good over about 8 %. So either the target is the wrong one for the edges
 of the band, or the patch needs more width: more air with the slot and stub tuned again, or a second patch stacked over the first.
 That is a choice to make with the panel's solve in hand, not before.
+
+### Series n: the same patch, on a mesh that has every edge
+
+The panel solved whole matched far worse than its circuit said, and one patch alone on the panel's mesh showed why: 34 ohm at 5.8 GHz where series m
+had 49. Neither mesh was right. The mesher wants a line on both sides of every copper edge and leaves one out where two would be too close; in series m
+the lines at x = +-0.56, the edges of the V port's 1.12 mm line, had gone, and the V line was solved 0.9 mm wide. `antenna/sim/solve_panel.py patch` now
+prints every edge that has no line of its own, and refuses a mesh that lost a wanted one. On that mesh, and on one a third finer (the two agree within 4 ohm over the band):
+
+| | series m's sizes, solved again | **series n** |
+|---|---|---|
+| patch, along x and along y | 18.17 x 18.39 mm | **17.90 x 18.25 mm** |
+| H slot: bar, cross-bars, stub past it | 7.5, 3.25, 3.5 mm | **7.75, 3.4, 3.0 mm** |
+| V slot | 8.3, 3.75, 2.15 mm | **8.7, 3.95, 1.75 mm** |
+| return loss at 5.65, 5.80, 5.925 GHz, H | 16, 14, 10 dB | **17, 27, 16 dB** |
+| the same, V | 23, 16, 10 dB | **15, 23, 17 dB** |
+
+Longer slots couple more, so the resistance at the band's upper edge comes back up toward 50 ohm; the shorter stub takes off the reactance that adds.
+(`antenna/sim/results/c1_*.json`, `c2_*.json` the finer mesh, `n_*.json`.)
 
 ## The panel's feed: two networks on one layer
 
@@ -208,7 +227,7 @@ the other face.*
 
 **Why one inside the other.** If both networks are fed from the middle they cross at the middle, and if each is fed from an edge they cross in a corner.
 The mirrored pairs also cancel the leak between the two polarizations and the crossed field at the beam's centre, on top of what the "T" does in each
-patch: the panel solved whole has the crossed field 37 to 48 dB down straight ahead, where one patch alone had 25.
+patch: the panel solved whole has the crossed field 32 dB or more down straight ahead, where one patch alone had 25.
 
 **How the power is split.** Two 50 ohm lines side by side are 25 ohm. A quarter wave of 35.4 ohm line turns that to 50 and one of 70.7 ohm to 100, and
 two hundreds in parallel at the jack are 50 again. There is no resistor between the halves, so what one patch reflects goes partly into the others: the
@@ -216,6 +235,14 @@ price of a splitter made of nothing but copper, small while all four patches ref
 
 **The half wave that makes a mirrored patch agree** is right at one frequency only: 176 degrees at the band's low edge, 184 at the high one. The solver
 found it 4 to 6 degrees short as first drawn (a bend and a split are not where a line's middle is), and 0.35 mm of line put it right.
+
+**The wide quarter wave has to be drawn 1.2 mm longer than a quarter wave.** Where a wide line leaves a T, it begins electrically some 1.3 mm out from the
+crossing line's middle. Drawn by the formula (7.45 mm) the V feed had 13 dB of return loss at its jack at worst; at 8.65 mm it has 21
+(`antenna/sim/split.py`, twenty seconds a length: the split alone gives 21 dB at 7.45 mm, 31 to 33 at 8.3 to 8.75). The H network's T has the same fault and a step
+from wide to narrow that happens to cancel it: solved, it is 39 dB or better, so it stays.
+
+Solved without the patches, each network splits the power into four within 0.2 dB and keeps the halves in step to 6 degrees over the band. With the jack in front:
+H 19 to 20 dB of return loss, V 21 to 30 (`f_e_H.json`, `f_f_V.json`).
 
 **A stub to ground at each jack**, 0.25 mm wide and a quarter wave long. At 5.8 GHz it is an open circuit and does nothing; for a charge in dry wind it
 is a wire to ground. So **an ohmmeter from pin to shell reads a short, and that is right.** The head's own capacitors see to it that nothing else minds.
@@ -236,7 +263,7 @@ an opening of the ground plane, takes it out from over the base, and a via bring
   boards take SMA wherever it fits. It costs height and mass (about 3 g each, an estimate).
 - **Its legs and pin are 3.95 mm long and the patch board is 3.0 mm above: cut them to 0.8 mm in front.** The board says so in print.
 - **The transition was the worst thing on the panel at first**: 11 dB return loss as drawn by the rules for a 50 ohm line. A wider opening round the pin
-  (5.4 mm), a line of lower impedance (1.7 mm) and a shorter one (5.0 mm) brought it to 19 dB; 18 on a finer mesh. A narrower line, the first guess,
+  (5.4 mm), a line of lower impedance (1.7 mm) and a shorter one (5.0 mm) brought it to 19 dB or better; 18 on a finer mesh. A narrower line, the first guess,
   made it 7.5. What is wrong is inductance at the via, and a wide line's capacitance is what cancels it.
 
 ### Spacers
