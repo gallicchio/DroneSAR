@@ -20123,7 +20123,7 @@
 				(names "/usb/")
 				(tstamps "/c80014a1-8bad-fe6b-2e58-f9e3e61ca9ac/")
 			)
-			(tstamps "d5407075-d973-6df4-561a-1b30179ac469")
+			(tstamps "fb927bc7-26b8-c5ce-ed79-510b0aee957c")
 			(units
 				(unit
 					(name "A")
@@ -20183,7 +20183,7 @@
 				(names "/usb/")
 				(tstamps "/c80014a1-8bad-fe6b-2e58-f9e3e61ca9ac/")
 			)
-			(tstamps "4b5ee8e0-a349-0b71-01c2-64cd53961e27")
+			(tstamps "4c264a25-7951-bc15-7541-146728e3c679")
 			(units
 				(unit
 					(name "A")
@@ -20243,7 +20243,7 @@
 				(names "/usb/")
 				(tstamps "/c80014a1-8bad-fe6b-2e58-f9e3e61ca9ac/")
 			)
-			(tstamps "3a1966c7-87db-587d-b6ac-c465e12e70b8")
+			(tstamps "5144a748-a0b0-44e4-f05d-d05087075f9d")
 			(units
 				(unit
 					(name "A")
@@ -20303,7 +20303,7 @@
 				(names "/usb/")
 				(tstamps "/c80014a1-8bad-fe6b-2e58-f9e3e61ca9ac/")
 			)
-			(tstamps "e86819c6-7640-6a78-0de7-81d7411dbcdf")
+			(tstamps "bf3ee72d-d840-df91-db5f-7a63d20a80df")
 			(units
 				(unit
 					(name "A")
@@ -35320,11 +35320,6 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "R5102")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
 				(ref "U50")
 				(pin "61")
 				(pinfunction "EEDATA_61")
@@ -35344,6 +35339,11 @@
 			(node
 				(ref "R5101")
 				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R5102")
+				(pin "2")
 				(pintype "passive")
 			)
 			(node

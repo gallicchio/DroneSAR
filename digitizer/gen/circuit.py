@@ -128,7 +128,7 @@ def head_supply(c):
 def head_connector(c):
     """The head's forty pins, name to name. Nothing is in series here: the head has 330 ohm in every line it receives."""
     c.block = "head"
-    nets = {n: n for n in set(H.HEADER.values())}
+    nets = {n: n for n in dict.fromkeys(H.HEADER.values())}
     nets.update(V6="V6H", V12="VBAT_H")
     c.add("J2", D.head_socket(), **nets)
     for k, net in enumerate(("MISO", "RAMP_FLAG", "LOCK")):             # with the head off these float
@@ -315,7 +315,9 @@ def usb(c):
     c.two("C5032", C("27p"), "Y3_B", "GND")
     c.add("U51", D.eeprom93(), DO="EE_DO", DI="EE_DATA", CLK="EE_CLK", CS="EE_CS", VSS="GND", VCC="3V3")
     c.two("R5101", R("2k2"), "EE_DO", "EE_DATA")
-    for k, net in enumerate(("EE_DATA", "EE_CLK", "EE_CS")):
+    # the first on the memory's side of the 2.2 k (table 3.4 and figure 6.3 of the FT2232H's sheet): on the other side a zero would stand at 0.6 to 0.9 V, where the
+    # chip asks for less than 0.8
+    for k, net in enumerate(("EE_DO", "EE_CLK", "EE_CS")):
         c.two("R510%d" % (k + 2), R("10k"), "3V3", net)
     c.two("C5101", C("100n"), "3V3", "GND")
     c.add("J4", D.usb_c(), GND="GND", SHIELD="GND", VBUS="VBUS", CC1="CC1", CC2="CC2", **{"D+": "USB_JP", "D-": "USB_JM"})

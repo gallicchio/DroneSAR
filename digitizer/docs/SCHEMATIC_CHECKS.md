@@ -52,4 +52,4 @@ Signals in two pieces on one sheet: none.
 
 ## Text on the pages
 
-7194 words on the plotted PDF; pairs that overlap (`tools/sch_text_check.py`): **0**.
+7216 words on the plotted PDF; pairs that overlap (`tools/sch_text_check.py`): **0**.

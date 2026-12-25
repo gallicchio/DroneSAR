@@ -78,14 +78,16 @@ def draw(c):
         W(xy(u, s), xy(f, "UART_" + s))
         tag(xy(u, s)[0] + 0.5 * G, xy(u, s)[1], "UART_" + s, size=0.8)
     m = chip("U51", 304.8, xy(u, "EEDATA")[1], pin="DI")
-    for k, (pin, net, end, part) in enumerate((("EEDATA", "EE_DATA", "DI", "R5102"), ("EECLK", "EE_CLK", "CLK", "R5103"), ("EECS", "EE_CS", "CS", "R5104"))):
+    for k, (pin, net, end, part) in enumerate((("EEDATA", "EE_DATA", "DI", None), ("EECLK", "EE_CLK", "CLK", "R5103"), ("EECS", "EE_CS", "CS", "R5104"))):
         q = xy(u, pin)
         W(q, xy(m, end))
         tag(q[0] + 0.5 * G, q[1], net, size=0.8)
-        up(part, q[0] + 8 * G, q[1], rise=0)
+        if part:
+            up(part, q[0] + 8 * G, q[1], rise=0)
     q = xy(m, "DO")
-    e = ser("R5101", *q, dx=-1, lead=4 * G, text="inline")
+    e = ser("R5101", *q, dx=-1, lead=10 * G, text="inline")
     tag(q[0] - 3 * G, q[1], "EE_DO", size=0.8)
+    up("R5102", q[0] - 7 * G, q[1], rise=0)
     x = e[0] - 2 * G
     W(e, (x, q[1]), (x, xy(m, "DI")[1]))
     tee(x, xy(m, "DI")[1])
@@ -109,4 +111,4 @@ def draw(c):
          "- USB_RST comes from the cable: 4.7 k over 10 k makes 3.4 V of its 5. No cable, no reset lifted: the chip lets go of TCK, TMS and TDI, and a programmer on J7 has them.\n"
          "- VPHY and VPLL are 3.3 V pins. On 1.8 V, the core's supply, the chip never attaches.\n"
          "- 12 k on REF sets the size of the USB signal.", cols=66)
-    note(248.92, 210.82, "93LC56B keeps the chip's name and which channel does what. DO and DI share one line, so 2.2 k stands between them: the chip can win over the memory.", cols=60)
+    note(248.92, 210.82, "93LC56B keeps the chip's name and which channel does what. DO and DI share one line, so 2.2 k stands between them: the chip can win over the memory. R5102 lifts DO itself: behind the 2.2 k a zero would not come under the 0.8 V that the chip asks for.", cols=60)

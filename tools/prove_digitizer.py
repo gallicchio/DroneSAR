@@ -56,6 +56,7 @@ FAULTS = [
     ("the 1.1 V converter's enable without its upper resistor", lambda c: drop(c, "R301")),
     ("the 3.3 V converter's clock past its capacitor: the FPGA could switch its own supply off", lambda c: swap_net(c, "R203", "U2_SY", "SYNC3")),
     ("the 1.1 V converter's clock without its capacitor", lambda c: drop(c, "C307")),
+    ("the USB memory's pull-up on the wrong side of the 2.2 k", lambda c: swap_net(c, "R5102", "EE_DO", "EE_DATA")),
     ("the 6 V converter's clock through 10 pF: its pulse too low to be seen", lambda c: value(c, "C118", "10p")),
     ("the 6 V converter's start divider for 20 V (36k5 becomes 19k1)", lambda c: value(c, "R112", "19k1")),
     ("the head's overvoltage trip at 5.6 V (45k3 becomes 36k5)", lambda c: value(c, "R702", "36k5")),

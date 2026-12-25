@@ -58,7 +58,7 @@ BETWEEN = [("100R", "CLKP", "CLKN"), ("100R", "CLK50P", "CLK50N"), ("100R", "CKA
            ("100k", "LOCK", "GND"), ("100k", "Q1_G", "GND"), ("10m", "VIN_P", "VBAT"), ("10u", "U1_SW", "V6"), ("4u7", "U2_SW", "3V3"), ("2u2", "U3_SW", "1V1"),
            ("3n3", "SYNC3", "U2_SY"), ("3n3", "SYNC1", "U3_SY"),
            ("4k7", "3V3", "TMS"), ("4k7", "3V3", "TDI"), ("10k", "3V3", "FL_CS"), ("10k", "3V3", "FL_D2"), ("10k", "3V3", "FL_D3"), ("4k7", "VBUS", "USB_RST"), ("10k", "USB_RST", "GND"),
-           ("10k", "3V3", "EE_DATA"), ("10k", "3V3", "EE_CLK"), ("10k", "3V3", "EE_CS"), ("100k", "GNSS_RX", "3V3"), ("100k", "GNSS_PPS", "GND"), ("100k", "U64_A", "3V3"),
+           ("10k", "3V3", "EE_DO"), ("10k", "3V3", "EE_CLK"), ("10k", "3V3", "EE_CS"), ("100k", "GNSS_RX", "3V3"), ("100k", "GNSS_PPS", "GND"), ("100k", "U64_A", "3V3"),
            ("2u2 power", "U40_SW", "1V0")]
 for _rail, _node in (("V6", "M_V6"), ("V6H", "M_V6H"), ("3V3", "M_3V3")):
     BETWEEN += [("100k", _rail, _node), ("49k9", _node, "GND")]
