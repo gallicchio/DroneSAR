@@ -15426,7 +15426,7 @@
 				(justify left)
 			)
 		)
-		(property "LCSC" "C1002"
+		(property "LCSC" "C85833"
 			(at 134.62 55.88 90)
 			(hide yes)
 			(show_name no)

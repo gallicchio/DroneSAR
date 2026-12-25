@@ -1,0 +1,18 @@
+Rg 10000, Rf 2490, Cf 5.1 pF, Rs 47, L 2.2 uH, C 82 pF across the pair
+ok   flat over 0.15 to 3.6 MHz, the head's pole counted (0.5 dB)    0.16 dB
+ok   down from 46.4 MHz up, the head's pole counted (60 dB)         61.1 dB, worst at 46 MHz
+     the digitizer's three poles alone: 42.8 dB at 46.4 MHz
+ok   4 V peak to peak at the pins fits the converter's 2 V          1.01 V: the converter is full at 7.9 V
+ok   +-2.3 V a leg keeps the converter's pins inside their rating (-0.3 to 1.93 V) 0.19 to 1.90 V
+ok   what the digitizer adds to the head's noise at 0.2 MHz (0.25 dB) 0.20 dB (123 against 12 and 24 nV/rtHz: amplifier, converter)
+ok   what the digitizer adds to the head's noise at 1.0 MHz (0.25 dB) 0.20 dB (125 against 12 and 24 nV/rtHz: amplifier, converter)
+ok   what the digitizer adds to the head's noise at 3.0 MHz (0.25 dB) 0.16 dB (137 against 12 and 24 nV/rtHz: amplifier, converter)
+ok   the head's 82 kHz pole moves (5 %)                             4.9 % (82.3 to 86.3 kHz)
+ok   the amplifier's loop: phase left at unity gain (50 degrees; its second pole assumed) 72 degrees at 64 MHz
+ok   two channels, 95 of 100 pairs, by the chopper: gain (0.1 dB)   0.004 dB; uncorrected 0.25, with one number each 0.16
+ok   two channels, 95 of 100 pairs, by the chopper: phase (1 degree) 0.017 degrees; uncorrected 1.2, with one delay each 0.20
+ok   with 0.3 pF of stray over Rf: ripple (0.5 dB), folds (60 dB)   0.18 dB, 61.5 dB
+ok   with the coils 10 % high: ripple (0.5 dB), folds (60 dB)       0.16 dB, 61.9 dB
+ok   with the coils 10 % low: ripple (0.5 dB), folds (60 dB)        0.31 dB, 60.2 dB
+ok   with the head's pole at 5.0 MHz: ripple (0.5 dB), folds (60 dB) 0.40 dB, 62.0 dB
+ok   with the head's pole at 6.2 MHz: ripple (0.5 dB), folds (60 dB) 0.19 dB, 60.3 dB

@@ -16801,7 +16801,7 @@
 			(footprint "Inductor_SMD:L_0603_1608Metric")
 			(fields
 				(field
-					(name "LCSC") "C1002")
+					(name "LCSC") "C85833")
 				(field
 					(name "Footprint") "Inductor_SMD:L_0603_1608Metric")
 				(field
@@ -16818,7 +16818,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C1002")
+				(value "C85833")
 			)
 			(property
 				(name "Sheetname")
@@ -19703,7 +19703,7 @@
 			(footprint "Inductor_SMD:L_0603_1608Metric")
 			(fields
 				(field
-					(name "LCSC") "C1002")
+					(name "LCSC") "C85833")
 				(field
 					(name "Footprint") "Inductor_SMD:L_0603_1608Metric")
 				(field
@@ -19720,7 +19720,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C1002")
+				(value "C85833")
 			)
 			(property
 				(name "Sheetname")

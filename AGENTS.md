@@ -25,7 +25,7 @@ The four edge jacks are now soldered by hand, like the frames and the header. A 
 sheets' application circuits, found no wiring error and five rules that were missing (the amplifier never on the switch's spare throw; each board's power set
 from its own measurement, since the amplifier's gain varies by 6.5 dB).** **A review by eye that evening found nothing that asks for a change of copper; what it found is in the bring-up and on the rev B list ([`design_reviews/`](design_reviews/README.md)).** **The digitizer (DroneSAR-D) has a checked circuit and a drawn schematic (2026-12-25:
 12 sheets, KiCad's netlist the same as the model's), and a routed board that passes every gate (`digitizer/gen/`, [`docs/DIGITIZER.md`](docs/DIGITIZER.md)); drawing it found three faults that the
-circuit's check had passed. No gateware of its own yet. The antenna panel has its two boards from a generator and is being solved whole (`antenna/`,
+circuit's check had passed. **Two outside reviews (2026-12-25) found no wrong pin or net, and two supplies hanging on a strip and on one via, which every gate had passed: mended, and two gates are new.** No gateware of its own yet. The antenna panel has its two boards from a generator and is being solved whole (`antenna/`,
 [`antenna/PANEL_NUMBERS.md`](antenna/PANEL_NUMBERS.md)). The pod that carries everything is drawn and checked for clashes (`mech/`); nothing of it is made.** What it must do is in
 `docs/HEAD_INTERFACE.md`. What Jason decided is in section 2 of
 [`PLAN.md`](PLAN.md), what is open in section 14, what comes next in section 15. The first
@@ -43,6 +43,7 @@ each step himself.
 | [`docs/DIGITIZER.md`](docs/DIGITIZER.md) | The second board: each choice with its trade-off, how its circuit was checked, the rules for its FPGA |
 | [`gateware/README.md`](gateware/README.md) | The head's controller in Verilog, the host's driver in Python, the models they are tested against, and what the tests found |
 | [`docs/BRINGUP.md`](docs/BRINGUP.md) | The first head on the bench: ten steps, what each should show, what it means if it does not |
+| [`docs/BRINGUP_DIGITIZER.md`](docs/BRINGUP_DIGITIZER.md) | The first digitizer on the bench: five ways to break it, eight steps |
 | [`docs/MECHANICS.md`](docs/MECHANICS.md) | The pod: the three boards on each other, the head's heat plate, where the antenna panels stand, every lead, the weight, what is not known |
 | [`docs/ANTENNA.md`](docs/ANTENNA.md) | The antennas: what is asked, how many patches, how they are fed, what the field solver says so far |
 | [`docs/XBAND.md`](docs/XBAND.md) | The X-band head's plan: what changes at 10 GHz, which parts, what is not known. [`docs/reference/XBAND_PARTS.md`](docs/reference/XBAND_PARTS.md) and [`XBAND_RULES.md`](docs/reference/XBAND_RULES.md) are the surveys under it |
@@ -97,6 +98,7 @@ each step himself.
     python3 digitizer/gen/dboard.py  the digitizer's board from its plans: dstack.py (layers), dplace.py (places), dcopper.py (planned copper), droute.py (what the router does)
     python3 tools/pcb_check_d.py     KiCad's rules on it and the board against the sheets; tools/net_lengths_d.py; $EM tools/ground_check_d.py; $EM sim/digitizer_supply_drop.py; tools/plot_layers_d.py
     python3 gateware/digitizer_pins.py prove     every FPGA ball tried with yosys and nextpnr, six planted faults (20 s)
+    $EM tools/neck_check.py [BOARD]  the narrowest place of every supply region, both boards (30 s); prove: with planted notches. The supply-drop scripts give the fullest via as well
     python3 tools/mate_check.py      the digitizer's socket on the head's pins: places, nets, holes; with three planted faults
     $EM sim/digitizer_frontend.py    the digitizer from the head's pair to the converter (10 s); search: other values
     python3 sim/digitizer_power.py   its supplies: ripple, stability, heat (1 s)

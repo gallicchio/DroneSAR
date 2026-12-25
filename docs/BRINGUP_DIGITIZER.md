@@ -1,0 +1,63 @@
+# The first digitizer on the bench
+
+As [BRINGUP.md](BRINGUP.md) is for the head: each step trusts only what the step before has shown. The numbers are computed (`sim/digitizer_power.py`,
+`sim/digitizer_frontend.py`, `sim/digitizer_supply_drop.py`) or from data sheets. **Nothing here is measured yet**: write what you find beside them.
+**The head stays off this board until step 7.** Its gateware for steps 5 to 8 is not written yet.
+
+## Five ways to break it
+
+| do not | because |
+|---|---|
+| start on a flight pack | a pack gives hundreds of amperes into a short, and F1 can break 50. Begin on a bench supply at 12 V with its limit at 0.3 A |
+| drive J7, J8 or the head's connector while the board is off | those pins of the FPGA are not made to be driven without supply (rule 10 of [DIGITIZER.md](DIGITIZER.md)) |
+| expect the USB cable to power it | it does not. The USB chip runs from the board's own 3.3 V, so programming needs the battery input too |
+| touch pin 40 of J2, or let a probe slip there | it is the battery, live whenever the battery is, with the head's 6 V beside it. F2 opens on a short and comes back when it is cold |
+| fly it on a lead without a fuse at the pack | F1 protects the board, not the lead |
+
+## Before power
+
+Ohms from each test point to TP9 (ground), black lead on ground. Write down all eight. A supply that reads under 1 ohm waits until you know why; the 1.1 V may read a few ohms, since the
+FPGA's core is on it. XT60: the minus pin to TP9 is 0 ohm, the plus pin is not. **Look at every chip's pin 1, at D1's and D2's bars and at C101's stripe.**
+
+## Steps
+
+**1. The battery input alone.** 12.0 V, limit 0.3 A. Raise it slowly from 8 V: the board starts near 9.8 V (8.6 to 11.1 by the data sheet's limits) and stops near 8.8 on the way down.
+Turned round (limit 0.1 A), nothing: no current at all.
+
+**2. The supplies**, no head, FPGA empty:
+
+| point | volts | if not |
+|---|---|---|
+| TP1 V6 | 6.12, 6.0 to 6.25 | R113, R114, D2 the right way round |
+| TP3 3V3 | 3.3, 3.2 to 3.4 | the coil L2, R205, R206 |
+| TP4 1V1 | 1.10, 1.07 to 1.13 | L3. **Measure it at the FPGA too** (C1001): more than 20 mV less there is copper |
+| TP5, TP6 | 1.80 | U4, U5 |
+| TP7 2V5 | 2.5 | U6 |
+| TP8 1V0 | 1.0 | the Ethernet chip's own converter, L40 |
+| TP2 V6H | **0** | HEAD_EN has to rest low |
+
+On the oscilloscope: V6, 3V3 and 1V1 rise once and without a step back; **2V5 rises no faster than 30 mV in a microsecond**, which is what the FPGA's sheet allows. Then 16.8 V and 25.2 V, with the same
+readings.
+
+**3. JTAG.** With USB, then with J7: the FPGA answers with its number (`openFPGALoader --detect`). Load a design that blinks into the FPGA, then into the memory, and take the power away: it has to come back by itself.
+
+**4. Every supply read by the board itself**: the three monitors at 0x40, 0x48 and 0x49, against a voltmeter. The battery's current against the bench supply's display.
+
+**5. The clocks to the converters.** First with the head's clock or a generator at the bench input, 50 MHz. **Before anything else look at pin 4 of U1 (RT/CLK) with a short ground lead**: the first pulse may
+reach 3.57 V by computation, where 3.6 is the limit, and that rests on a guess of the pin's capacitance (2 to 6 pF). Over 3.5 V: stop, and make C118 smaller. Then the enables of U2 and U3: low under 0.4 V, high over 1.1.
+The three switching nodes stand still against the 50 MHz.
+
+**6. The echoes' path without a head.** `DRV_EN` high after the supplies. No input: noise as `sim/digitizer_frontend.py` prints it, and no line over it between 150 kHz and 3.6 MHz. If there is one, find its owner:
+500 kHz is U1, 1 MHz U2 or U3, **anything else first the Ethernet chip's own converter**, whose frequency its data sheet does not say and which follows no clock of ours. Then a sine of 1 MHz into each pair, 1 V peak to
+peak: the four channels alike to 0.1 dB and 1 degree.
+
+**7. The head's switch, still without the head.** 10 ohm, 10 W between V6H and ground. `HEAD_EN` high: V6H rises in 10 to 27 ms. A second resistor to 3 A: the switch opens and `HEAD_FLT` goes low. Then once, with the load at
+100 ohm: lift V6 from a bench supply through a diode to 7 V. The switch opens near 6.6 V. **Typically it does not close again by itself, and raises no flag; `HEAD_EN` low and high has to bring it back.** The data sheet does not promise it, so this is the time to see it.
+
+**8. The head on it.** Ohms first, as [BRINGUP.md](BRINGUP.md) says for its header, and both transmit jacks in 50 ohm. `HEAD_EN`, 30 ms, then the lines. From here it is the head's own list, with this board in the controller's place.
+
+## What each reading decides
+
+- 1V1 lower at the FPGA than at TP4 by more than 20 mV, or the 3.57 V of step 5 too high: change the board before a second one is built.
+- A line in the band that belongs to the Ethernet chip: record over USB or into the Raspberry Pi with that chip's converter replaced, or keep it and see whether the average sweep takes it out. It is not locked, so it will not.
+- The current from 12.0 V: 0.3 to 0.5 A without the head, 1.1 with it at 250 mW. More: something is warm, and a thermal camera finds it.

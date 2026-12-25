@@ -1,0 +1,24 @@
+U1 EN at VBAT=10.500 V: divider-only 1.1356 V; with typical 1.2uA source 1.1746 V
+U1 EN at VBAT=11.100 V: divider-only 1.2004 V; with typical 1.2uA source 1.2395 V
+U1 EN at VBAT=12.000 V: divider-only 1.2978 V; with typical 1.2uA source 1.3368 V
+U1 EN at VBAT=26.000 V: divider-only 2.8119 V; with typical 1.2uA source 2.8509 V
+U1 ideal start for EN=1.10: 10.1712 V
+U1 ideal start for EN=1.20: 11.0959 V
+U1 ideal start for EN=1.30: 12.0205 V
+V6 for Vref=0.792: 6.0588 V
+V6 for Vref=0.8: 6.1200 V
+V6 for Vref=0.808: 6.1812 V
+3V3 for Vref=0.792: 3.2691 V; 1V1=1.0919 V
+3V3 for Vref=0.8: 3.3021 V; 1V1=1.1030 V
+3V3 for Vref=0.808: 3.3351 V; 1V1=1.1140 V
+VOCM 1.0714285714285714
+U7 OVLO if 1.2V 6.636
+VIN_P-to-U8 common-mode resistor errors are negligible: both 10 ohm in series with INA inputs
+U1 max: duty=0.235, inductor ripple=0.936 Apk-pk, ideal ceramic ripple=2.659 mVpk-pk (ESR and DC-bias capacitance loss excluded)
+U1 12V: duty=0.510, inductor ripple=0.600 Apk-pk, ideal ceramic ripple=1.704 mVpk-pk (ESR and DC-bias capacitance loss excluded)
+U2: duty=0.540, inductor ripple=0.323 Apk-pk, ideal ceramic ripple=0.613 mVpk-pk (ESR and DC-bias capacitance loss excluded)
+U3: duty=0.180, inductor ripple=0.411 Apk-pk, ideal ceramic ripple=0.778 mVpk-pk (ESR and DC-bias capacitance loss excluded)
+U4 worst ADC LDO power 0.2625021 W; JEDEC SOT23 temperature rise 49.11414291 C
+VBAT_H at battery 10.5 V and 5 mA through R706: 10.00 V
+VBAT_H at battery 10.5 V and 10 mA through R706: 9.50 V
+R706 short power at 26 V 6.76 W

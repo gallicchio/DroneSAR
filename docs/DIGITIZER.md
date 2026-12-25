@@ -51,7 +51,7 @@ head on it. The FPGA also has a 25 MHz oscillator of its own: it runs Ethernet, 
         6.12 V -> switch with a current limit -> the head
                -> 3.3 V (TPS62913, 1 MHz) -> 1.8 V analog, 1.8 V digital, 2.5 V (linear)
                -> 1.1 V (TPS62913, 1 MHz), the FPGA's core
-        battery -> 100 ohm -> the head's pin 40
+        battery -> a 50 mA fuse that comes back (F2) -> the head's pin 40
 
 **The converters switch inside the radar's band, on purpose.** Echoes lie between 150 kHz and 3.6 MHz, and so do switching converters with
 reasonable parts. Rather than filter hard, all three are locked to the head's clock over a whole number (100 and 50), and a sweep's 1100 us holds a whole
@@ -63,8 +63,12 @@ Many of the loads behind that are estimates, marked in the script.
 
 - **The lead needs a fuse of its own at the pack.** F1 on this board breaks at most 50 A, and a flight pack gives more than that into a short. F1 protects the board; the
   fuse at the pack protects the lead and the aircraft.
+- **It starts at 9.8 V and stops at 8.8**, with the worst part its sheet allows at 11.1 V, so every board starts on an empty 4S pack (12.0 V). Until the reviews of 2026-12-25 the worst one would have asked 12.1.
+- **Pin 40 of the head's connector is the battery, always live.** F2 holds 50 mA and trips at 150. A 100 ohm resistor stood there first: a short would have put 6.8 W into it, and the head has 100 ohm of its own behind the pin.
+- **USB does not power the board.** The USB chip runs from its 3.3 V, so programming needs the battery input as well.
 - **The reverse protection stands before the suppressor**, so a battery put in backwards blows no fuse: the transistor simply stays off.
-- **The head's 6 V has a switch** (TPS259470): off until the FPGA asks, limited to about 2.5 A, and off above 6.4 to 6.9 V, since the head stands 7.0 V.
+- **The head's 6 V has a switch** (TPS259470): off until the FPGA asks, limited to about 2.5 A, and off above 6.4 to 6.9 V, since the head stands 7.0 V. After that it may stay off
+  until `HEAD_EN` is cycled: a divider that lets it close again by itself could let 7.01 V through.
 - **Every supply can be read** over one bus, with the battery's voltage and current. ECP5-2ADC-2DAC had nothing of the kind.
 
 ## FPGA and what leaves the board
@@ -119,7 +123,8 @@ planted fault.
 6. A pin that is only read is an `input`, never an `inout` left alone or assigned a plain `1'bz`: yosys ties such a bit to 0, and the FPGA then drives the pin low. The build
    stops on it with `gateware/check_inout.py`, as the head's does. (Found on ECP5-2ADC-2DAC, 2026-12-24; tried here with the same yosys)
 7. After `HEAD_EN` the head's lines wait 30 ms. After an overvoltage the head's switch raises no flag: take `HEAD_EN` low and lift it again.
-8. `ETH_RST` low for 10 ms, then 50 ms before the first word. The gigabit lines need `SLEWRATE=FAST` and a delay on the receiving side.
+8. `ETH_RST` low for 10 ms, then 50 ms before the first word. The gigabit lines need `SLEWRATE=FAST`. **The chip's straps already put 2 ns on both clocks** (TXDLY and RXDLY high): send clock and
+   data edge on edge, and never shift the received clock by 2 ns again. What the receiving side wants is a small delay of the data, for the FPGA's own clock tree, as on ECP5-2ADC-2DAC (its REVB row 9).
 9. No pull-up on `IMU_INT1`: the motion sensor reads that pin as it wakes. At most 8 global clocks.
 10. The headers J7 and J8 are not on the FPGA's top side: drive nothing into them while the board is off.
 

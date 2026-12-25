@@ -4112,7 +4112,7 @@
    "type": "600R",
    "block": "ethernet",
    "dnp": false,
-   "lcsc": "C1002",
+   "lcsc": "C85833",
    "footprint": "Inductor_SMD:L_0603_1608Metric",
    "pins": {
     "1": "3V3",
@@ -4682,7 +4682,7 @@
    "type": "600R",
    "block": "usb",
    "dnp": false,
-   "lcsc": "C1002",
+   "lcsc": "C85833",
    "footprint": "Inductor_SMD:L_0603_1608Metric",
    "pins": {
     "1": "3V3",

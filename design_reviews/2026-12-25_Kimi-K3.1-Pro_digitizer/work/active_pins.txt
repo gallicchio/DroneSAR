@@ -1,0 +1,623 @@
+
+## U1 TPS54560 Package_SO:Texas_HSOP-8-1EP_3.9x4.9mm_P1.27mm
+   1 BOOT_1             U1_BOOT                                    passive
+   2 VIN_2              VBAT                                       power_in
+   3 EN_3               U1_EN                                      passive
+   4 RT/CLK_4           U1_RT                                      passive
+   5 FB_5               U1_FB                                      passive
+   6 COMP_6             U1_COMP                                    passive
+   7 GND_7              GND                                        power_in
+   8 SW_8               U1_SW                                      passive
+   9 EP_9               GND                                        power_in
+
+## U2 TPS62913 Package_DFN_QFN:Texas_RPU0010A_VQFN-HR-10_2x2mm_P0.5mm
+   1 EN/SYNC_1          U2_EN                                      passive
+   2 SW_2               U2_SW                                      passive
+   3 VO_3               3V3                                        passive
+   4 PGND_4             GND                                        power_in
+   5 PG_5               unconnected-(U2-PG-Pad5)                   open_collector+no_connect
+   6 VIN_6              V6                                         power_in
+   7 PSNS_7             GND                                        power_in
+   8 NR/SS_8            U2_SS                                      passive
+   9 FB_9               U2_FB                                      passive
+  10 S-CONF_10          U2_CONF                                    passive
+
+## U3 TPS62913 Package_DFN_QFN:Texas_RPU0010A_VQFN-HR-10_2x2mm_P0.5mm
+   1 EN/SYNC_1          U3_EN                                      passive
+   2 SW_2               U3_SW                                      passive
+   3 VO_3               1V1                                        passive
+   4 PGND_4             GND                                        power_in
+   5 PG_5               unconnected-(U3-PG-Pad5)                   open_collector+no_connect
+   6 VIN_6              V6                                         power_in
+   7 PSNS_7             GND                                        power_in
+   8 NR/SS_8            U3_SS                                      passive
+   9 FB_9               U3_FB                                      passive
+  10 S-CONF_10          U3_CONF                                    passive
+
+## U4 TPS7A2018 Package_TO_SOT_SMD:SOT-23-5
+   1 IN_1               3V3                                        power_in
+   2 GND_2              GND                                        power_in
+   3 EN_3               3V3                                        input
+   4 NC_4               unconnected-(U4-NC-Pad4)                   no_connect
+   5 OUT_5              1V8A                                       power_out
+
+## U5 TPS7A2018 Package_TO_SOT_SMD:SOT-23-5
+   1 IN_1               3V3                                        power_in
+   2 GND_2              GND                                        power_in
+   3 EN_3               3V3                                        input
+   4 NC_4               unconnected-(U5-NC-Pad4)                   no_connect
+   5 OUT_5              1V8D                                       power_out
+
+## U6 LP5907-2.5 Package_TO_SOT_SMD:SOT-23-5
+   1 IN_1               3V3                                        power_in
+   2 GND_2              GND                                        power_in
+   3 EN_3               3V3                                        input
+   4 NC_4               unconnected-(U6-NC-Pad4)                   no_connect
+   5 OUT_5              2V5                                        power_out
+
+## U7 TPS259470A DroneSAR-D:Texas_RPW0010A_VQFN-HR-10_2x2mm_P0.45mm
+   1 EN/UVLO_1          HEAD_EN                                    input
+   2 OVLO_2             U7_OVLO                                    input
+   3 AUXOFF_3           unconnected-(U7-AUXOFF-Pad3)               open_collector+no_connect
+   4 FLT_4              HEAD_FLT                                   open_collector
+   5 IN_5               V6_S                                       power_in
+   6 OUT_6              V6H                                        power_out
+   7 DVDT_7             U7_DVDT                                    passive
+   8 GND_8              GND                                        power_in
+   9 ILM_9              U7_ILM                                     passive
+  10 ITIMER_10          U7_ITIMER                                  passive
+
+## U8 INA226 Package_SO:MSOP-10_3x3mm_P0.5mm
+   1 A1_1               GND                                        passive
+   2 A0_2               GND                                        passive
+   3 ALERT_3            unconnected-(U8-ALERT-Pad3)                no_connect
+   4 SDA_4              MON_SDA                                    open_collector
+   5 SCL_5              MON_SCL                                    input
+   6 VS_6               3V3                                        power_in
+   7 GND_7              GND                                        power_in
+   8 VBUS_8             U8_N                                       passive
+   9 IN-_9              U8_N                                       passive
+  10 IN+_10             U8_P                                       passive
+
+## U11 W25Q128JVS Package_SO:SOIC-8_5.3x5.3mm_P1.27mm
+   1 CS_1               FL_CS                                      input
+   2 IO1_2              FL_D1                                      bidirectional
+   3 IO2_3              FL_D2                                      passive
+   4 GND_4              GND                                        power_in
+   5 IO0_5              FL_D0                                      input
+   6 CLK_6              FL_CLK_R                                   input
+   7 IO3_7              FL_D3                                      passive
+   8 VCC_8              3V3                                        power_in
+
+## U20 CDCLVD1204 Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm
+   1 GND_1              GND                                        power_in
+   2 IN_SEL_2           U20_SEL                                    input
+   3 INP1_3             TEST_CLK_D                                 input
+   4 INN1_4             U20_VREF                                   input
+   5 VCC_5              2V5_CLK                                    power_in
+   6 INP0_6             CLKP                                       input
+   7 INN0_7             CLKN                                       input
+   8 VAC_REF_8          U20_VREF                                   passive
+   9 OUTP0_9            CKA_P                                      output
+  10 OUTN0_10           CKA_N                                      output
+  11 OUTP1_11           CKB_P                                      output
+  12 OUTN1_12           CKB_N                                      output
+  13 OUTP2_13           CLK50P                                     output
+  14 OUTN2_14           CLK50N                                     output
+  15 OUTP3_15           unconnected-(U20-OUTP3-Pad15)              output+no_connect
+  16 OUTN3_16           unconnected-(U20-OUTN3-Pad16)              output+no_connect
+  17 EP_17              GND                                        power_in
+
+## U21 AD9251-80 DroneSAR-D:ADI_LFCSP-64-1EP_9x9mm_P0.5mm_EP6.2x6.2mm_CP-64-17
+   1 CLK+_1             CKA_PC                                     input
+   2 CLK-_2             CKA_NC                                     input
+   3 SYNC_3             GND                                        input
+   4 NC_4               unconnected-(U21-NC-Pad4)                  no_connect
+   5 NC_5               unconnected-(U21-NC-Pad5)                  no_connect
+   6 D0B_6              unconnected-(U21-D0B-Pad6)                 output+no_connect
+   7 D1B_7              unconnected-(U21-D1B-Pad7)                 output+no_connect
+   8 D2B_8              unconnected-(U21-D2B-Pad8)                 output+no_connect
+   9 D3B_9              unconnected-(U21-D3B-Pad9)                 output+no_connect
+  10 DRVDD_10           1V8D                                       power_in
+  11 D4B_11             unconnected-(U21-D4B-Pad11)                output+no_connect
+  12 D5B_12             unconnected-(U21-D5B-Pad12)                output+no_connect
+  13 D6B_13             unconnected-(U21-D6B-Pad13)                output+no_connect
+  14 D7B_14             unconnected-(U21-D7B-Pad14)                output+no_connect
+  15 D8B_15             unconnected-(U21-D8B-Pad15)                output+no_connect
+  16 D9B_16             unconnected-(U21-D9B-Pad16)                output+no_connect
+  17 D10B_17            unconnected-(U21-D10B-Pad17)               output+no_connect
+  18 D11B_18            unconnected-(U21-D11B-Pad18)               output+no_connect
+  19 DRVDD_19           1V8D                                       power_in
+  20 D12B_20            unconnected-(U21-D12B-Pad20)               output+no_connect
+  21 D13B_21            unconnected-(U21-D13B-Pad21)               output+no_connect
+  22 ORB_22             unconnected-(U21-ORB-Pad22)                output+no_connect
+  23 DCOB_23            unconnected-(U21-DCOB-Pad23)               output+no_connect
+  24 DCOA_24            U21_DCO                                    output
+  25 NC_25              unconnected-(U21-NC-Pad25)                 no_connect
+  26 NC_26              unconnected-(U21-NC-Pad26)                 no_connect
+  27 D0A_27             U21_D0                                     output
+  28 DRVDD_28           1V8D                                       power_in
+  29 D1A_29             U21_D1                                     output
+  30 D2A_30             U21_D2                                     output
+  31 D3A_31             U21_D3                                     output
+  32 D4A_32             U21_D4                                     output
+  33 D5A_33             U21_D5                                     output
+  34 D6A_34             U21_D6                                     output
+  35 D7A_35             U21_D7                                     output
+  36 D8A_36             U21_D8                                     output
+  37 DRVDD_37           1V8D                                       power_in
+  38 D9A_38             U21_D9                                     output
+  39 D10A_39            U21_D10                                    output
+  40 D11A_40            U21_D11                                    output
+  41 D12A_41            U21_D12                                    output
+  42 D13A_42            U21_D13                                    output
+  43 ORA_43             U21_OR                                     output
+  44 SDIO/DCS_44        ADC_SDIO                                   bidirectional
+  45 SCLK/DFS_45        ADC_SCLK                                   input
+  46 CSB_46             ADC_CSA                                    input
+  47 OEB_47             GND                                        input
+  48 PDWN_48            GND                                        input
+  49 AVDD_49            1V8A_A                                     power_in
+  50 AVDD_50            1V8A_A                                     power_in
+  51 VIN+A_51           I1_AP                                      passive
+  52 VIN-A_52           I1_AN                                      passive
+  53 AVDD_53            1V8A_A                                     power_in
+  54 AVDD_54            1V8A_A                                     power_in
+  55 VREF_55            U21_VREF                                   passive
+  56 SENSE_56           GND                                        passive
+  57 VCM_57             U21_VCM                                    passive
+  58 RBIAS_58           U21_RBIAS                                  passive
+  59 AVDD_59            1V8A_A                                     power_in
+  60 AVDD_60            1V8A_A                                     power_in
+  61 VIN-B_61           Q1_AN                                      passive
+  62 VIN+B_62           Q1_AP                                      passive
+  63 AVDD_63            1V8A_A                                     power_in
+  64 AVDD_64            1V8A_A                                     power_in
+  65 GND_65             GND                                        power_in
+
+## U22 AD9251-80 DroneSAR-D:ADI_LFCSP-64-1EP_9x9mm_P0.5mm_EP6.2x6.2mm_CP-64-17
+   1 CLK+_1             CKB_PC                                     input
+   2 CLK-_2             CKB_NC                                     input
+   3 SYNC_3             GND                                        input
+   4 NC_4               unconnected-(U22-NC-Pad4)                  no_connect
+   5 NC_5               unconnected-(U22-NC-Pad5)                  no_connect
+   6 D0B_6              unconnected-(U22-D0B-Pad6)                 output+no_connect
+   7 D1B_7              unconnected-(U22-D1B-Pad7)                 output+no_connect
+   8 D2B_8              unconnected-(U22-D2B-Pad8)                 output+no_connect
+   9 D3B_9              unconnected-(U22-D3B-Pad9)                 output+no_connect
+  10 DRVDD_10           1V8D                                       power_in
+  11 D4B_11             unconnected-(U22-D4B-Pad11)                output+no_connect
+  12 D5B_12             unconnected-(U22-D5B-Pad12)                output+no_connect
+  13 D6B_13             unconnected-(U22-D6B-Pad13)                output+no_connect
+  14 D7B_14             unconnected-(U22-D7B-Pad14)                output+no_connect
+  15 D8B_15             unconnected-(U22-D8B-Pad15)                output+no_connect
+  16 D9B_16             unconnected-(U22-D9B-Pad16)                output+no_connect
+  17 D10B_17            unconnected-(U22-D10B-Pad17)               output+no_connect
+  18 D11B_18            unconnected-(U22-D11B-Pad18)               output+no_connect
+  19 DRVDD_19           1V8D                                       power_in
+  20 D12B_20            unconnected-(U22-D12B-Pad20)               output+no_connect
+  21 D13B_21            unconnected-(U22-D13B-Pad21)               output+no_connect
+  22 ORB_22             unconnected-(U22-ORB-Pad22)                output+no_connect
+  23 DCOB_23            unconnected-(U22-DCOB-Pad23)               output+no_connect
+  24 DCOA_24            U22_DCO                                    output
+  25 NC_25              unconnected-(U22-NC-Pad25)                 no_connect
+  26 NC_26              unconnected-(U22-NC-Pad26)                 no_connect
+  27 D0A_27             U22_D0                                     output
+  28 DRVDD_28           1V8D                                       power_in
+  29 D1A_29             U22_D1                                     output
+  30 D2A_30             U22_D2                                     output
+  31 D3A_31             U22_D3                                     output
+  32 D4A_32             U22_D4                                     output
+  33 D5A_33             U22_D5                                     output
+  34 D6A_34             U22_D6                                     output
+  35 D7A_35             U22_D7                                     output
+  36 D8A_36             U22_D8                                     output
+  37 DRVDD_37           1V8D                                       power_in
+  38 D9A_38             U22_D9                                     output
+  39 D10A_39            U22_D10                                    output
+  40 D11A_40            U22_D11                                    output
+  41 D12A_41            U22_D12                                    output
+  42 D13A_42            U22_D13                                    output
+  43 ORA_43             U22_OR                                     output
+  44 SDIO/DCS_44        ADC_SDIO                                   bidirectional
+  45 SCLK/DFS_45        ADC_SCLK                                   input
+  46 CSB_46             ADC_CSB                                    input
+  47 OEB_47             GND                                        input
+  48 PDWN_48            GND                                        input
+  49 AVDD_49            1V8A_B                                     power_in
+  50 AVDD_50            1V8A_B                                     power_in
+  51 VIN+A_51           I2_AP                                      passive
+  52 VIN-A_52           I2_AN                                      passive
+  53 AVDD_53            1V8A_B                                     power_in
+  54 AVDD_54            1V8A_B                                     power_in
+  55 VREF_55            U22_VREF                                   passive
+  56 SENSE_56           GND                                        passive
+  57 VCM_57             U22_VCM                                    passive
+  58 RBIAS_58           U22_RBIAS                                  passive
+  59 AVDD_59            1V8A_B                                     power_in
+  60 AVDD_60            1V8A_B                                     power_in
+  61 VIN-B_61           Q2_AN                                      passive
+  62 VIN+B_62           Q2_AP                                      passive
+  63 AVDD_63            1V8A_B                                     power_in
+  64 AVDD_64            1V8A_B                                     power_in
+  65 GND_65             GND                                        power_in
+
+## U31 THS4521 Package_SO:VSSOP-8_3x3mm_P0.65mm
+   1 VIN-_1             I1_XN                                      passive
+   2 VOCM_2             VOCM                                       passive
+   3 VS+_3              3V3_DRV                                    power_in
+   4 VOUT+_4            I1_OP                                      passive
+   5 VOUT-_5            I1_ON                                      passive
+   6 VS-_6              GND                                        power_in
+   7 PD_7               DRV_EN                                     input
+   8 VIN+_8             I1_XP                                      passive
+
+## U32 THS4521 Package_SO:VSSOP-8_3x3mm_P0.65mm
+   1 VIN-_1             I2_XN                                      passive
+   2 VOCM_2             VOCM                                       passive
+   3 VS+_3              3V3_DRV                                    power_in
+   4 VOUT+_4            I2_OP                                      passive
+   5 VOUT-_5            I2_ON                                      passive
+   6 VS-_6              GND                                        power_in
+   7 PD_7               DRV_EN                                     input
+   8 VIN+_8             I2_XP                                      passive
+
+## U33 THS4521 Package_SO:VSSOP-8_3x3mm_P0.65mm
+   1 VIN-_1             Q1_XN                                      passive
+   2 VOCM_2             VOCM                                       passive
+   3 VS+_3              3V3_DRV                                    power_in
+   4 VOUT+_4            Q1_OP                                      passive
+   5 VOUT-_5            Q1_ON                                      passive
+   6 VS-_6              GND                                        power_in
+   7 PD_7               DRV_EN                                     input
+   8 VIN+_8             Q1_XP                                      passive
+
+## U34 THS4521 Package_SO:VSSOP-8_3x3mm_P0.65mm
+   1 VIN-_1             Q2_XN                                      passive
+   2 VOCM_2             VOCM                                       passive
+   3 VS+_3              3V3_DRV                                    power_in
+   4 VOUT+_4            Q2_OP                                      passive
+   5 VOUT-_5            Q2_ON                                      passive
+   6 VS-_6              GND                                        power_in
+   7 PD_7               DRV_EN                                     input
+   8 VIN+_8             Q2_XP                                      passive
+
+## U40 RTL8211F Package_DFN_QFN:QFN-40-1EP_5x5mm_P0.4mm_EP3.6x3.6mm
+   1 MDI0+_1            MDI0P                                      passive
+   2 MDI0-_2            MDI0N                                      passive
+   3 AVDD10_3           1V0                                        power_in
+   4 MDI1+_4            MDI1P                                      passive
+   5 MDI1-_5            MDI1N                                      passive
+   6 MDI2+_6            MDI2P                                      passive
+   7 MDI2-_7            MDI2N                                      passive
+   8 AVDD10_8           1V0                                        power_in
+   9 MDI3+_9            MDI3P                                      passive
+  10 MDI3-_10           MDI3N                                      passive
+  11 AVDD33_11          3V3_ETH                                    power_in
+  12 PHYRSTB_12         ETH_RST                                    input
+  13 MDC_13             ETH_MDC                                    input
+  14 MDIO_14            ETH_MDIO                                   open_collector
+  15 TXD3_15            PHY_TXD3                                   input
+  16 TXD2_16            PHY_TXD2                                   input
+  17 TXD1_17            PHY_TXD1                                   input
+  18 TXD0_18            PHY_TXD0                                   input
+  19 TXCTL_19           PHY_TXCTL                                  input
+  20 TXC_20             PHY_TXC                                    input
+  21 DVDD10_21          1V0                                        power_in
+  22 RXD3_22            PHY_RXD3                                   output
+  23 RXD2_23            PHY_RXD2                                   output
+  24 RXD1_24            PHY_RXD1                                   output
+  25 RXD0_25            PHY_RXD0                                   output
+  26 RXCTL_26           PHY_RXCTL                                  output
+  27 RXC_27             PHY_RXC                                    output
+  28 DVDD_RG_28         3V3                                        power_in
+  29 DVDD33_29          3V3_ETH                                    power_in
+  30 REG_OUT_30         U40_SW                                     passive
+  31 INTB_31            ETH_INT                                    open_collector
+  32 LED0_32            ETH_LED0                                   passive
+  33 LED1_33            ETH_LED1                                   passive
+  34 LED2_34            ETH_LED2                                   passive
+  35 CLKOUT_35          unconnected-(U40-CLKOUT-Pad35)             no_connect
+  36 XTAL_IN_36         Y2_A                                       passive
+  37 XTAL_OUT_37        Y2_B                                       passive
+  38 AVDD10_38          1V0                                        power_in
+  39 RSET_39            U40_RSET                                   passive
+  40 AVDD33_40          3V3_ETH                                    power_in
+  41 EP_41              GND                                        power_in
+
+## U50 FT2232HL Package_QFP:LQFP-64_10x10mm_P0.5mm
+   1 GND_1              GND                                        power_in
+   2 OSCI_2             Y3_A                                       passive
+   3 OSCO_3             Y3_B                                       passive
+   4 VPHY_4             3V3_USB                                    power_in
+   5 GND_5              GND                                        power_in
+   6 REF_6              U50_REF                                    passive
+   7 DM_7               USB_DM                                     passive
+   8 DP_8               USB_DP                                     passive
+   9 VPLL_9             3V3_USB                                    power_in
+  10 GND_10             GND                                        power_in
+  11 GND_11             GND                                        power_in
+  12 VCORE_12           1V8_USB                                    power_in
+  13 TEST_13            GND                                        passive
+  14 RESET_14           USB_RST                                    passive
+  15 GND_15             GND                                        power_in
+  16 TCK_16             FT_TCK                                     output
+  17 TDI_17             FT_TDI                                     output
+  18 TDO_18             FT_TDO                                     input
+  19 TMS_19             FT_TMS                                     output
+  20 VCCIO_20           3V3                                        power_in
+  21 NC_21              unconnected-(U50-NC-Pad21)                 no_connect
+  22 NC_22              unconnected-(U50-NC-Pad22)                 no_connect
+  23 NC_23              unconnected-(U50-NC-Pad23)                 no_connect
+  24 NC_24              unconnected-(U50-NC-Pad24)                 no_connect
+  25 GND_25             GND                                        power_in
+  26 NC_26              unconnected-(U50-NC-Pad26)                 no_connect
+  27 NC_27              unconnected-(U50-NC-Pad27)                 no_connect
+  28 NC_28              unconnected-(U50-NC-Pad28)                 no_connect
+  29 NC_29              unconnected-(U50-NC-Pad29)                 no_connect
+  30 NC_30              unconnected-(U50-NC-Pad30)                 no_connect
+  31 VCCIO_31           3V3                                        power_in
+  32 NC_32              unconnected-(U50-NC-Pad32)                 no_connect
+  33 NC_33              unconnected-(U50-NC-Pad33)                 no_connect
+  34 NC_34              unconnected-(U50-NC-Pad34)                 no_connect
+  35 GND_35             GND                                        power_in
+  36 NC_36              unconnected-(U50-NC-Pad36)                 no_connect
+  37 VCORE_37           1V8_USB                                    power_in
+  38 TXD_38             UART_TXD                                   output
+  39 RXD_39             UART_RXD                                   input
+  40 RTS_40             UART_RTS                                   output
+  41 NC_41              unconnected-(U50-NC-Pad41)                 no_connect
+  42 VCCIO_42           3V3                                        power_in
+  43 NC_43              unconnected-(U50-NC-Pad43)                 no_connect
+  44 NC_44              unconnected-(U50-NC-Pad44)                 no_connect
+  45 NC_45              unconnected-(U50-NC-Pad45)                 no_connect
+  46 NC_46              unconnected-(U50-NC-Pad46)                 no_connect
+  47 GND_47             GND                                        power_in
+  48 NC_48              unconnected-(U50-NC-Pad48)                 no_connect
+  49 VREGOUT_49         1V8_USB                                    power_out
+  50 VREGIN_50          3V3                                        power_in
+  51 GND_51             GND                                        power_in
+  52 NC_52              unconnected-(U50-NC-Pad52)                 no_connect
+  53 NC_53              unconnected-(U50-NC-Pad53)                 no_connect
+  54 NC_54              unconnected-(U50-NC-Pad54)                 no_connect
+  55 NC_55              unconnected-(U50-NC-Pad55)                 no_connect
+  56 VCCIO_56           3V3                                        power_in
+  57 NC_57              unconnected-(U50-NC-Pad57)                 no_connect
+  58 NC_58              unconnected-(U50-NC-Pad58)                 no_connect
+  59 NC_59              unconnected-(U50-NC-Pad59)                 no_connect
+  60 NC_60              unconnected-(U50-NC-Pad60)                 no_connect
+  61 EEDATA_61          EE_DATA                                    passive
+  62 EECLK_62           EE_CLK                                     passive
+  63 EECS_63            EE_CS                                      passive
+  64 VCORE_64           1V8_USB                                    power_in
+
+## U51 93LC56B Package_TO_SOT_SMD:SOT-23-6
+   1 DO_1               EE_DO                                      passive
+   2 VSS_2              GND                                        power_in
+   3 DI_3               EE_DATA                                    passive
+   4 CLK_4              EE_CLK                                     passive
+   5 CS_5               EE_CS                                      passive
+   6 VCC_6              3V3                                        power_in
+
+## U60 ISM330DHCX Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y
+   1 SDO_1              IMU_SDO                                    output
+   2 SDX_2              GND                                        passive
+   3 SCX_3              GND                                        passive
+   4 INT1_4             IMU_INT1                                   output
+   5 VDDIO_5            3V3                                        power_in
+   6 GND_6              GND                                        power_in
+   7 GND_7              GND                                        power_in
+   8 VDD_8              3V3                                        power_in
+   9 INT2_9             IMU_INT2                                   output
+  10 OCS_10             unconnected-(U60-OCS-Pad10)                no_connect
+  11 SDOX_11            unconnected-(U60-SDOX-Pad11)               no_connect
+  12 CS_12              IMU_CS                                     input
+  13 SCK_13             IMU_SCK                                    input
+  14 SDI_14             IMU_SDI                                    input
+
+## U61 ADS1115 Package_SO:MSOP-10_3x3mm_P0.5mm
+   1 ADDR_1             GND                                        passive
+   2 ALERT_2            unconnected-(U61-ALERT-Pad2)               no_connect
+   3 GND_3              GND                                        power_in
+   4 AIN0_4             M_V6                                       passive
+   5 AIN1_5             M_V6H                                      passive
+   6 AIN2_6             M_3V3                                      passive
+   7 AIN3_7             M_1V1                                      passive
+   8 VDD_8              3V3                                        power_in
+   9 SDA_9              MON_SDA                                    open_collector
+  10 SCL_10             MON_SCL                                    input
+
+## U62 ADS1115 Package_SO:MSOP-10_3x3mm_P0.5mm
+   1 ADDR_1             3V3                                        passive
+   2 ALERT_2            unconnected-(U62-ALERT-Pad2)               no_connect
+   3 GND_3              GND                                        power_in
+   4 AIN0_4             M_1V8A                                     passive
+   5 AIN1_5             M_1V8D                                     passive
+   6 AIN2_6             M_2V5                                      passive
+   7 AIN3_7             M_ILM                                      passive
+   8 VDD_8              3V3                                        power_in
+   9 SDA_9              MON_SDA                                    open_collector
+  10 SCL_10             MON_SCL                                    input
+
+## U63 24AA025E48 Package_TO_SOT_SMD:SOT-23-6
+   1 SCL_1              MON_SCL                                    input
+   2 VSS_2              GND                                        power_in
+   3 SDA_3              MON_SDA                                    open_collector
+   4 A1_4               GND                                        passive
+   5 A0_5               GND                                        passive
+   6 VCC_6              3V3                                        power_in
+
+## U64 SN74LVC1G17-Q1 Package_TO_SOT_SMD:SOT-353_SC-70-5
+   1 NC_1               unconnected-(U64-NC-Pad1)                  no_connect
+   2 A_2                U64_A                                      input
+   3 GND_3              GND                                        power_in
+   4 Y_4                AP_RX                                      output
+   5 VCC_5              3V3                                        power_in
+
+## Q1 AOD409 Package_TO_SOT_SMD:TO-252-2
+   1 G_1                Q1_G                                       input
+   2 D_2                VIN_F                                      passive
+   3 S_3                VIN_P                                      passive
+
+## D1 SMDJ26A Diode_SMD:D_SMC
+   1 K_1                VBAT                                       passive
+   2 A_2                GND                                        passive
+
+## D2 B560C Diode_SMD:D_SMC
+   1 K_1                U1_SW                                      passive
+   2 A_2                GND                                        passive
+
+## D3 BZT52C12 Diode_SMD:D_SOD-123
+   1 K_1                VIN_P                                      passive
+   2 A_2                Q1_G                                       passive
+
+## D5 USBLC6-2SC6 Package_TO_SOT_SMD:SOT-23-6
+   1 A1_1               USB_JM                                     passive
+   2 GND_2              GND                                        power_in
+   3 B1_3               USB_JP                                     passive
+   4 B2_4               USB_DP                                     passive
+   5 VBUS_5             VBUS                                       passive
+   6 A2_6               USB_DM                                     passive
+
+## D6 B5819W Diode_SMD:D_SOD-123
+   1 K_1                GNSS_VCC                                   passive
+   2 A_2                3V3                                        passive
+
+## Y1 25 MHz Oscillator:Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm
+   1 EN_1               3V3                                        passive
+   2 GND_2              GND                                        power_in
+   3 OUT_3              Y1_OUT                                     output
+   4 VDD_4              3V3                                        power_in
+
+## Y2 25 MHz crystal Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm
+   1 X1_1               Y2_A                                       passive
+   2 GND_2              GND                                        power_in
+   3 X2_3               Y2_B                                       passive
+   4 GND_4              GND                                        power_in
+
+## Y3 12 MHz crystal Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm
+   1 X1_1               Y3_A                                       passive
+   2 GND_2              GND                                        power_in
+   3 X2_3               Y3_B                                       passive
+   4 GND_4              GND                                        power_in
+
+## J1 XT60 DroneSAR-D:XT60PW-M_Amass2025
+   1 MINUS_1            GND                                        power_in
+   2 PLUS_2             VIN                                        passive
+
+## J2 2x20 socket Connector_PinSocket_2.54mm:PinSocket_2x20_P2.54mm_Vertical
+   1 I1P_1              I1P                                        passive
+   2 I1N_2              I1N                                        passive
+   3 GND_3              GND                                        power_in
+   4 GND_4              GND                                        power_in
+   5 Q1P_5              Q1P                                        passive
+   6 Q1N_6              Q1N                                        passive
+   7 GND_7              GND                                        power_in
+   8 GND_8              GND                                        power_in
+   9 I2P_9              I2P                                        passive
+  10 I2N_10             I2N                                        passive
+  11 GND_11             GND                                        power_in
+  12 GND_12             GND                                        power_in
+  13 Q2P_13             Q2P                                        passive
+  14 Q2N_14             Q2N                                        passive
+  15 GND_15             GND                                        power_in
+  16 GND_16             GND                                        power_in
+  17 CLKP_17            CLKP                                       output
+  18 CLKN_18            CLKN                                       output
+  19 GND_19             GND                                        power_in
+  20 GND_20             GND                                        power_in
+  21 SCK_21             SCK                                        input
+  22 MOSI_22            MOSI                                       input
+  23 MISO_23            MISO                                       output
+  24 PLL_LE_24          PLL_LE                                     input
+  25 ATT_LE_25          ATT_LE                                     input
+  26 RAMP_TRIG_26       RAMP_TRIG                                  input
+  27 RAMP_FLAG_27       RAMP_FLAG                                  output
+  28 LOCK_28            LOCK                                       output
+  29 PA_EN_29           PA_EN                                      input
+  30 CAL_CHOP_30        CAL_CHOP                                   input
+  31 TX_SEL0_31         TX_SEL0                                    input
+  32 TX_SEL1_32         TX_SEL1                                    input
+  33 SDA_33             SDA                                        open_collector
+  34 SCL_34             SCL                                        open_collector
+  35 GND_35             GND                                        power_in
+  36 GND_36             GND                                        power_in
+  37 V6_37              V6H                                        power_in
+  38 V6_38              V6H                                        power_in
+  39 V6_39              V6H                                        power_in
+  40 V12_40             VBAT_H                                     passive
+
+## J3 HR911130A DroneSAR-D:RJ45_Hanrun_HR911130A
+   1 TCT_1              J3_CT                                      passive
+   2 MDI0+_2            MDI0P                                      passive
+   3 MDI0-_3            MDI0N                                      passive
+   4 MDI1+_4            MDI1P                                      passive
+   5 MDI2+_5            MDI2P                                      passive
+   6 MDI2-_6            MDI2N                                      passive
+   7 MDI1-_7            MDI1N                                      passive
+   8 MDI3+_8            MDI3P                                      passive
+   9 MDI3-_9            MDI3N                                      passive
+  10 BS_10              GND                                        passive
+  11 LEDG_A_11          J3_G                                       passive
+  12 LEDG_K_12          GND                                        passive
+  13 LEDY_K_13          GND                                        passive
+  14 LEDY_A_14          J3_Y                                       passive
+  SH SHIELD_SH          GND                                        power_in
+
+## J4 USB-C Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal
+  A1 GND_A1             GND                                        power_in
+ A12 GND_A12            GND                                        power_in
+  A4 VBUS_A4            VBUS                                       passive
+  A5 CC1_A5             CC1                                        passive
+  A6 D+_A6              USB_JP                                     passive
+  A7 D-_A7              USB_JM                                     passive
+  A8 SBU1_A8            unconnected-(J4-SBU1-PadA8)                no_connect
+  A9 VBUS_A9            VBUS                                       passive
+  B1 GND_B1             GND                                        power_in
+ B12 GND_B12            GND                                        power_in
+  B4 VBUS_B4            VBUS                                       passive
+  B5 CC2_B5             CC2                                        passive
+  B6 D+_B6              USB_JP                                     passive
+  B7 D-_B7              USB_JM                                     passive
+  B8 SBU2_B8            unconnected-(J4-SBU2-PadB8)                no_connect
+  B9 VBUS_B9            VBUS                                       passive
+  SH SHIELD_SH          GND                                        power_in
+
+## J5 GNSS Connector_JST:JST_GH_SM06B-GHS-TB_1x06-1MP_P1.25mm_Horizontal
+   1 VCC_1              GNSS_VCC                                   passive
+   2 TX_2               J5_TX                                      passive
+   3 RX_3               J5_RX                                      output
+   4 PPS_4              J5_PPS                                     output
+   5 MARK_5             J5_MARK                                    passive
+   6 GND_6              GND                                        power_in
+  MP MP_MP              GND                                        power_in
+
+## J6 autopilot Connector_JST:JST_GH_SM06B-GHS-TB_1x06-1MP_P1.25mm_Horizontal
+   1 VCC_1              unconnected-(J6-VCC-Pad1)                  no_connect
+   2 TX_2               J6_TX                                      output
+   3 RX_3               unconnected-(J6-RX-Pad3)                   no_connect
+   4 CTS_4              unconnected-(J6-CTS-Pad4)                  no_connect
+   5 RTS_5              unconnected-(J6-RTS-Pad5)                  no_connect
+   6 GND_6              GND                                        power_in
+  MP MP_MP              GND                                        power_in
+
+## J7 1x7 Connector_PinHeader_2.54mm:PinHeader_1x07_P2.54mm_Vertical
+   1 3V3_1              3V3                                        passive
+   2 TCK_2              TCK                                        passive
+   3 TMS_3              TMS                                        passive
+   4 TDI_4              TDI                                        passive
+   5 TDO_5              TDO                                        passive
+   6 USB_RST_6          USB_RST                                    passive
+   7 GND_7              GND                                        passive
+
+## J8 1x10 Connector_PinHeader_2.54mm:PinHeader_1x10_P2.54mm_Vertical
+   1 3V3_1              3V3                                        passive
+   2 X1_2               X1                                         passive
+   3 X2_3               X2                                         passive
+   4 X3_4               X3                                         passive
+   5 X4_5               X4                                         passive
+   6 X5_6               X5                                         passive
+   7 X6_7               X6                                         passive
+   8 X7_8               X7                                         passive
+   9 X8_9               X8                                         passive
+  10 GND_10             GND                                        passive

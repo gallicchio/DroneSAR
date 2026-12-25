@@ -208,7 +208,7 @@ def coil(value, mpn, lcsc, footprint):
 def bead(kind):
     lcsc, mpn, fp = {"120R 6A": ("C337884", "BLM31KN121SN1L", "Inductor_SMD:L_1206_3216Metric"),
                      "220R 2A": ("C85840", "BLM21PG221SN1D", "Inductor_SMD:L_0805_2012Metric"),
-                     "600R": ("C1002", "GZ1608D601TF", "Inductor_SMD:L_0603_1608Metric")}[kind]
+                     "600R": ("C85833", "BLM18KG601SN1D", "Inductor_SMD:L_0603_1608Metric")}[kind]
     p = two_pin("FB", kind, lcsc=lcsc)
     p.mpn, p.footprint = mpn, fp
     return p

@@ -46,6 +46,8 @@ Weigh each finding by its evidence, not by who raised it. Fix it in `head/gen/` 
 | 2026-12-24 | [Kimi K3.1 Pro](2026-12-24_Kimi-K3.1-Pro_order/REPORT.md), effort high, 28 min, $3.95 | the same files, its own made copy | **"Upload after these changes to the files"**: two blockers, of which one is the same regulator and one is not so; five major, of which one is not so; two minor |
 | 2026-12-24 | [Claude Fable](2026-12-24_Claude-Fable_paths/PATHS.md), a subagent with a made copy (netlist, board, interface, data sheets), 40 min | **every signal path hop by hop and every port of every chip**, against the data sheets' application circuits: 60 paths, 487 pins | **No wiring error.** 433 pins agree, 24 differ, 30 cannot be told; 25 differences listed, five with a consequence |
 | 2026-12-24, evening | [a Claude agent](2026-12-24_Claude_by-eye/REPORT.md), started by another of Jason's sessions; the model is not named in its report | the board, the schematic's pages and the documents **by eye**, read only; not the Gerbers or the placement file | **"I would order this board"** once the steps before the order are done. Nothing of rank A or B, four of rank C, four of rank D; no change of copper asked for |
+| 2026-12-25 | [Claude Opus](2026-12-25_Claude-Opus_digitizer/REPORT.md), a subagent with the made copy and nothing else, 20 min | **the digitizer (DroneSAR-D)**, commit `ac7d9b9`: circuit, sheets and routed board | **"Order after the listed changes"**: no blocker, no wrong pin; one major (the FPGA's core supply through 0.13 mm of copper), six minor, eight notes |
+| 2026-12-25 | [Kimi K3.1 Pro](2026-12-25_Kimi-K3.1-Pro_digitizer/REPORT.md), effort high, 22 min, $3.96 | the same copy | **"Do not order this revision"**: no wrong pin, bank or net; four major (start-up at 10.5 V, the head's battery pin at 10.5 V, the fuse at the pack, the outline), one minor |
 
 ### What Kimi K3.1 Pro found (2026-12-24), and what was done
 
@@ -135,3 +137,31 @@ copper, and a new board file would have meant a new release while Jason has the 
 | not looked at | The drawings of the two frames to be bought were not in the repository | **Yes, and it mattered**: only a sister part's had been read | Laird's catalogue found; every foot of the three frames stands on its land ([DATASHEETS.md](../docs/DATASHEETS.md)) |
 
 D1 (names under the frames' lips), D2 (TP4) and D4 (the SYN jack's cable) are known and stay.
+
+### What the two reviewers of the digitizer found (2026-12-25), and what was done
+
+O is Claude Opus, K is Kimi K3.1 Pro; each had the same copy and not the other's report. Both compared every pin with its data sheet and every net with the board, and found none wrong.
+Each finding was checked on the board file or in the data sheet before anything was changed. **What they found is copper and margins that every gate of ours had passed**, so two gates are new.
+
+| | finding | is it so? | done |
+|---|---|---|---|
+| O 1, major | The FPGA's 1.1 V region on In2 is two rectangles that meet only beside a via: 0.13 mm of half-ounce copper carries the whole core current, with the converter's feedback behind it | **Yes**: 0.14 mm by our own measure. KiCad's rule for it (`min_connection`) was 0, and the supply-drop network gave 11 mV of 20 allowed, because a short strip has little resistance. Etched a little too far it has none | The regions overlap; the rule is set. **`tools/neck_check.py`** shrinks every supply region until its vias come apart; it found three more necks (1V8D, 1V0, V6) and none on the head |
+| O 2 | The head's 2 A pass one via at FB1; the V6 plane narrows to 0.5 to 0.7 mm | **Yes**: 1.50 A in one barrel | More vias, a wider plane. `sim/supply_drop.py` and `sim/digitizer_supply_drop.py` now give the amperes in the fullest via and fail over 1.0. The head's fullest has 0.34 |
+| O 8, K F-01 | The board may not start at the 10.5 V it is marked for: 10.7 V typical | **Yes, and worse**: with the enable's limits from the data sheet the worst board asks 12.1 V, which an empty 4S pack does not have | R112 is 40.2 k: 9.8 V typical, 11.1 at worst. The circuit's check and the simulation use the worst part now. The board says 12 to 26 V, which is what 4S to 6S is |
+| O 6, K F-06 | R706, 100 ohm in the head's battery pin: 6.8 W in an 0603 on a short, and at 10.5 V the head's pin is under its minimum | **Yes.** The head has 100 ohm of its own behind the pin, so this one did nothing for a surge | F2, a fuse that comes back: 50 mA held, 150 mA trips, 60 V, 1.5 to 20 ohm |
+| O 4 | Lattice asks for pull-ups on the memory's clock (1 k) and data (10 k) | **Yes**, fpga-tn-02039, notes 4 and 6 of its pin table | R1012 to R1014 |
+| O 3 | After an overvoltage the head's switch may stay open: it closes under 6.03 V typically, and V6 is set to 6.12 | **Yes.** A larger divider would close again, and with 1 % resistors could let 7.01 V pass, where the head stands 7.0 | Kept: off is the safe side for a transmitter. The rule (HEAD_EN low, then high) was there; the bring-up now tries it once |
+| O 5 | The board file says vias are neither filled nor capped, and some 700 lie in pads | **Yes** | The file says so now, and the order's notes are checked for it |
+| O 7 | A receiver's line runs 3.33 mm from a mounting hole's centre: a 7 mm washer would lie on it | **Yes** | 4.0 mm kept free round each hole, with a check |
+| O 9 | The battery monitor's voltage pin shares a filter resistor: 30 mA of false current | **Yes**: 30 uA in 10 ohm across 10 milliohm | The pin goes to the battery's side |
+| K F-05 | The lead needs a fuse at the pack | **Yes, and known**: on the sheet and in `docs/DIGITIZER.md` | In the drawing of the leads, `docs/MECHANICS.md` |
+| K F-04, major | The board is 100 by 66 mm where the interface says 100 by 58 | **The interface's page was out of date, not the board**: the pod is drawn and checked with 66 mm | `docs/HEAD_INTERFACE.md` gives the digitizer's own outline |
+| K F-02 | USB alone does not power the board | **Yes, and meant** | Said in the bring-up and in `docs/DIGITIZER.md` |
+| O 14 | The Ethernet chip's straps already delay both clocks by 2 ns; our rule for the FPGA asked for a delay as well | **Yes, the rule was wrong as written** | Rule 8 of `docs/DIGITIZER.md` |
+| O 15 | Nothing may drive the programming header while the board is off, and only the spare lines say so | **Yes** | Printed at J7 |
+| K, not checked | The coils', crystals' and fuse's ratings were in no sheet of the set | **Yes: only listings had been read** | Read, and all hold: `docs/DATASHEETS.md` |
+| O 10 to 13, notes | The monitor stands 40 V and the suppressor clamps at 42 at its full pulse; the GNSS supply is 3.0 V; two faces carry parts; the bias capacitors stand 5 mm away | **Yes, each** | Known, or nothing follows. The GNSS module takes 2.7 to 3.6 V |
+
+One failure either names as able to reach the head: if the 3.3 V converter fails with its switch shorted, the FPGA's lines rise to 6 V. Nothing on the board stops that; it is the price of one converter for both.
+
+**The lesson**: a supply can be joined, pass KiCad and lose no voltage, and still hang on a strip. Measure the narrowest place and the fullest via, not only the drop.

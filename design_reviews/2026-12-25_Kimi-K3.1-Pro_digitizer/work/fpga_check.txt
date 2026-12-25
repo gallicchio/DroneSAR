@@ -1,0 +1,173 @@
+gen/fpga.py problems: []
+USE ADA_D0       B1  ADA_D0                           sheet=ADA_D0_B1                pinout=PL2A bank=7 dual=-
+USE ADA_D1       C1  ADA_D1                           sheet=ADA_D1_C1                pinout=PL5A bank=7 dual=-
+USE ADA_D2       B2  ADA_D2                           sheet=ADA_D2_B2                pinout=PL2B bank=7 dual=-
+USE ADA_D3       H2  ADA_D3                           sheet=ADA_D3_H2                pinout=PL20B bank=7 dual=-
+USE ADA_D4       D1  ADA_D4                           sheet=ADA_D4_D1                pinout=PL8A bank=7 dual=-
+USE ADA_D5       F1  ADA_D5                           sheet=ADA_D5_F1                pinout=PL14A bank=7 dual=-
+USE ADA_D6       C3  ADA_D6                           sheet=ADA_D6_C3                pinout=PL2C bank=7 dual=-
+USE ADA_D7       E1  ADA_D7                           sheet=ADA_D7_E1                pinout=PL11D bank=7 dual=-
+USE ADA_D8       G1  ADA_D8                           sheet=ADA_D8_G1                pinout=PL20A bank=7 dual=GR_PCLK7_1
+USE ADA_D9       E3  ADA_D9                           sheet=ADA_D9_E3                pinout=PL5C bank=7 dual=-
+USE ADA_D10      D3  ADA_D10                          sheet=ADA_D10_D3               pinout=PL2D bank=7 dual=-
+USE ADA_D11      C2  ADA_D11                          sheet=ADA_D11_C2               pinout=PL5B bank=7 dual=-
+USE ADA_D12      G2  ADA_D12                          sheet=ADA_D12_G2               pinout=PL14B bank=7 dual=-
+USE ADA_D13      F5  ADA_D13                          sheet=ADA_D13_F5               pinout=PL8D bank=7 dual=-
+USE ADA_OR       J2  ADA_OR                           sheet=ADA_OR_J2                pinout=PL23B bank=7 dual=PCLKC7_1
+USE ADB_D0       R2  ADB_D0                           sheet=ADB_D0_R2                pinout=PL38C bank=6 dual=-
+USE ADB_D1       T3  ADB_D1                           sheet=ADB_D1_T3                pinout=PL41D bank=6 dual=-
+USE ADB_D2       R1  ADB_D2                           sheet=ADB_D2_R1                pinout=PL35B bank=6 dual=VREF1_6
+USE ADB_D3       T2  ADB_D3                           sheet=ADB_D3_T2                pinout=PL38D bank=6 dual=-
+USE ADB_D4       R4  ADB_D4                           sheet=ADB_D4_R4                pinout=PL41C bank=6 dual=-
+USE ADB_D5       P1  ADB_D5                           sheet=ADB_D5_P1                pinout=PL35A bank=6 dual=-
+USE ADB_D6       N1  ADB_D6                           sheet=ADB_D6_N1                pinout=PL32A bank=6 dual=-
+USE ADB_D7       L3  ADB_D7                           sheet=ADB_D7_L3                pinout=PL32C bank=6 dual=-
+USE ADB_D8       M2  ADB_D8                           sheet=ADB_D8_M2                pinout=PL26D bank=6 dual=PCLKC6_0
+USE ADB_D9       K4  ADB_D9                           sheet=ADB_D9_K4                pinout=PL29A bank=6 dual=GR_PCLK6_0
+USE ADB_D10      N3  ADB_D10                          sheet=ADB_D10_N3               pinout=PL35D bank=6 dual=-
+USE ADB_D11      L2  ADB_D11                          sheet=ADB_D11_L2               pinout=PL26B bank=6 dual=PCLKC6_1
+USE ADB_D12      L1  ADB_D12                          sheet=ADB_D12_L1               pinout=PL26A bank=6 dual=PCLKT6_1
+USE ADB_D13      P2  ADB_D13                          sheet=ADB_D13_P2               pinout=PL32B bank=6 dual=-
+USE ADB_OR       M3  ADB_OR                           sheet=ADB_OR_M3                pinout=PL32D bank=6 dual=-
+USE CLK50P       K1  CLK50P                           sheet=CLK50P_K1                pinout=PL23C bank=7 dual=PCLKT7_0
+USE CLK50N       K2  CLK50N                           sheet=CLK50N_K2                pinout=PL23D bank=7 dual=PCLKC7_0
+USE ADA_DCO      J1  ADA_DCO                          sheet=ADA_DCO_J1               pinout=PL23A bank=7 dual=PCLKT7_1
+USE ADB_DCO      M1  ADB_DCO                          sheet=ADB_DCO_M1               pinout=PL26C bank=6 dual=PCLKT6_0
+USE ADC_SCLK     F4  ADC_SCLK                         sheet=ADC_SCLK_F4              pinout=PL8C bank=7 dual=-
+USE ADC_SDIO     G5  ADC_SDIO                         sheet=ADC_SDIO_G5              pinout=PL11A bank=7 dual=-
+USE ADC_CSA      F3  ADC_CSA                          sheet=ADC_CSA_F3               pinout=PL5D bank=7 dual=-
+USE ADC_CSB      R3  ADC_CSB                          sheet=ADC_CSB_R3               pinout=PL41B bank=6 dual=-
+USE ETH_RXC      K16 ETH_RXC                          sheet=ETH_RXC_K16              pinout=PR23C bank=2 dual=PCLKT2_0
+USE ETH_RXD0     F15 ETH_RXD0                         sheet=ETH_RXD0_F15             pinout=PR11C bank=2 dual=-
+USE ETH_RXD1     D16 ETH_RXD1                         sheet=ETH_RXD1_D16             pinout=PR8A bank=2 dual=-
+USE ETH_RXD2     C16 ETH_RXD2                         sheet=ETH_RXD2_C16             pinout=PR5A bank=2 dual=-
+USE ETH_RXD3     C15 ETH_RXD3                         sheet=ETH_RXD3_C15             pinout=PR5B bank=2 dual=-
+USE ETH_RXCTL    G16 ETH_RXCTL                        sheet=ETH_RXCTL_G16            pinout=PR20A bank=2 dual=GR_PCLK2_1
+USE ETH_TXC      F16 ETH_TXC                          sheet=ETH_TXC_F16              pinout=PR14A bank=2 dual=-
+USE ETH_TXCTL    E16 ETH_TXCTL                        sheet=ETH_TXCTL_E16            pinout=PR11D bank=2 dual=-
+USE ETH_TXD0     E14 ETH_TXD0                         sheet=ETH_TXD0_E14             pinout=PR5C bank=2 dual=-
+USE ETH_TXD1     D14 ETH_TXD1                         sheet=ETH_TXD1_D14             pinout=PR2D bank=2 dual=-
+USE ETH_TXD2     B16 ETH_TXD2                         sheet=ETH_TXD2_B16             pinout=PR2A bank=2 dual=-
+USE ETH_TXD3     B15 ETH_TXD3                         sheet=ETH_TXD3_B15             pinout=PR2B bank=2 dual=S0_IN
+USE ETH_MDC      G15 ETH_MDC                          sheet=ETH_MDC_G15              pinout=PR14B bank=2 dual=-
+USE ETH_MDIO     R16 ETH_MDIO                         sheet=ETH_MDIO_R16             pinout=PR35B bank=3 dual=VREF1_3
+USE ETH_INT      L15 ETH_INT                          sheet=ETH_INT_L15              pinout=PR26B bank=3 dual=PCLKC3_1
+USE ETH_RST      J15 ETH_RST                          sheet=ETH_RST_J15              pinout=PR23B bank=2 dual=PCLKC2_1
+USE SCK          A2  SCK                              sheet=SCK_A2                   pinout=PT4A bank=0 dual=-
+USE MOSI         B3  MOSI                             sheet=MOSI_B3                  pinout=PT4B bank=0 dual=-
+USE MISO         C4  MISO                             sheet=MISO_C4                  pinout=PT11A bank=0 dual=-
+USE PLL_LE       D4  PLL_LE                           sheet=PLL_LE_D4                pinout=PT9B bank=0 dual=-
+USE ATT_LE       D5  ATT_LE                           sheet=ATT_LE_D5                pinout=PT13B bank=0 dual=-
+USE RAMP_TRIG    D6  RAMP_TRIG                        sheet=RAMP_TRIG_D6             pinout=PT20B bank=0 dual=-
+USE RAMP_FLAG    D7  RAMP_FLAG                        sheet=RAMP_FLAG_D7             pinout=PT24B bank=0 dual=GR_PCLK0_0
+USE LOCK         A9  LOCK                             sheet=LOCK_A9                  pinout=PT42A bank=1 dual=-
+USE PA_EN        B9  PA_EN                            sheet=PA_EN_B9                 pinout=PT38A bank=1 dual=GR_PCLK1_0
+USE CAL_CHOP     B10 CAL_CHOP                         sheet=CAL_CHOP_B10             pinout=PT44A bank=1 dual=-
+USE TX_SEL0      B11 TX_SEL0                          sheet=TX_SEL0_B11              pinout=PT49A bank=1 dual=-
+USE TX_SEL1      C12 TX_SEL1                          sheet=TX_SEL1_C12              pinout=PT56B bank=1 dual=-
+USE SDA          B12 SDA                              sheet=SDA_B12                  pinout=PT56A bank=1 dual=-
+USE SCL          A13 SCL                              sheet=SCL_A13                  pinout=PT65A bank=1 dual=-
+USE HEAD_EN      D12 HEAD_EN                          sheet=HEAD_EN_D12              pinout=PT58A bank=1 dual=-
+USE HEAD_FLT     D13 HEAD_FLT                         sheet=HEAD_FLT_D13             pinout=PT62A bank=1 dual=-
+USE DRV_EN       B4  DRV_EN                           sheet=DRV_EN_B4                pinout=PT11B bank=0 dual=-
+USE CLK_SEL      B8  CLK_SEL                          sheet=CLK_SEL_B8               pinout=PT35B bank=1 dual=PCLKC1_0
+USE TEST_CLK     A10 TEST_CLK                         sheet=TEST_CLK_A10             pinout=PT42B bank=1 dual=-
+USE CLK25        C8  CLK25                            sheet=CLK25_C8                 pinout=PT35A bank=1 dual=PCLKT1_0
+USE SYNC6        A12 SYNC6                            sheet=SYNC6_A12                pinout=PT53B bank=1 dual=-
+USE SYNC3        A15 SYNC3                            sheet=SYNC3_A15                pinout=PT67B bank=1 dual=-
+USE SYNC1        E13 SYNC1                            sheet=SYNC1_E13                pinout=PT62B bank=1 dual=-
+USE MON_SDA      A3  MON_SDA                          sheet=MON_SDA_A3               pinout=PT6A bank=0 dual=-
+USE MON_SCL      E12 MON_SCL                          sheet=MON_SCL_E12              pinout=PT58B bank=1 dual=-
+USE GNSS_TX      C9  GNSS_TX                          sheet=GNSS_TX_C9               pinout=PT38B bank=1 dual=GR_PCLK1_1
+USE GNSS_RX      B7  GNSS_RX                          sheet=GNSS_RX_B7               pinout=PT27B bank=0 dual=PCLKC0_1
+USE GNSS_PPS     A11 GNSS_PPS                         sheet=GNSS_PPS_A11             pinout=PT53A bank=1 dual=-
+USE GNSS_MARK    B13 GNSS_MARK                        sheet=GNSS_MARK_B13            pinout=PT60A bank=1 dual=-
+USE AP_RX        A14 AP_RX                            sheet=AP_RX_A14                pinout=PT65B bank=1 dual=-
+USE UART_TXD     F12 UART_TXD                         sheet=UART_TXD_F12             pinout=PR8D bank=2 dual=-
+USE UART_RXD     E15 UART_RXD                         sheet=UART_RXD_E15             pinout=PR8B bank=2 dual=-
+USE UART_RTS     C14 UART_RTS                         sheet=UART_RTS_C14             pinout=PR2C bank=2 dual=-
+USE IMU_SCK      M15 IMU_SCK                          sheet=IMU_SCK_M15              pinout=PR26D bank=3 dual=PCLKC3_0
+USE IMU_SDI      M16 IMU_SDI                          sheet=IMU_SDI_M16              pinout=PR26C bank=3 dual=PCLKT3_0
+USE IMU_SDO      N16 IMU_SDO                          sheet=IMU_SDO_N16              pinout=PR32A bank=3 dual=-
+USE IMU_CS       J16 IMU_CS                           sheet=IMU_CS_J16               pinout=PR23A bank=2 dual=PCLKT2_1
+USE IMU_INT1     P16 IMU_INT1                         sheet=IMU_INT1_P16             pinout=PR35A bank=3 dual=-
+USE IMU_INT2     L16 IMU_INT2                         sheet=IMU_INT2_L16             pinout=PR26A bank=3 dual=PCLKT3_1
+USE LED1         A7  LED1                             sheet=LED1_A7                  pinout=PT29A bank=0 dual=PCLKT0_0
+USE LED2         A8  LED2                             sheet=LED2_A8                  pinout=PT29B bank=0 dual=PCLKC0_0
+USE LED3         A5  LED3                             sheet=LED3_A5                  pinout=PT18A bank=0 dual=-
+USE LED4         B6  LED4                             sheet=LED4_B6                  pinout=PT22B bank=0 dual=-
+USE FL_CS        N8  FL_CS                            sheet=FL_CS_N8                 pinout=PB15A bank=8 dual=HOLDN/DI/BUSY/CSSPIN/CEN
+USE FL_D0        T8  FL_D0                            sheet=FL_D0_T8                 pinout=PB11B bank=8 dual=D0/MOSI/IO0
+USE FL_D1        T7  FL_D1                            sheet=FL_D1_T7                 pinout=PB11A bank=8 dual=D1/MISO/IO1
+USE FL_D2        M7  FL_D2                            sheet=FL_D2_M7                 pinout=PB9B bank=8 dual=D2/IO2
+USE FL_D3        N7  FL_D3                            sheet=FL_D3_N7                 pinout=PB9A bank=8 dual=D3/IO3
+USE IO1          R14 IO1                              sheet=IO1_R14                  pinout=PR41B bank=3 dual=-
+USE IO2          M14 IO2                              sheet=IO2_M14                  pinout=PR32D bank=3 dual=-
+USE IO3          H15 IO3                              sheet=IO3_H15                  pinout=PR20B bank=2 dual=-
+USE IO4          P15 IO4                              sheet=IO4_P15                  pinout=PR32B bank=3 dual=-
+USE IO5          R15 IO5                              sheet=IO5_R15                  pinout=PR38C bank=3 dual=-
+USE IO6          P14 IO6                              sheet=IO6_P14                  pinout=PR38B bank=3 dual=-
+USE IO7          T15 IO7                              sheet=IO7_T15                  pinout=PR38D bank=3 dual=-
+USE IO8          T14 IO8                              sheet=IO8_T14                  pinout=PR41D bank=3 dual=-
+
+SUPPLY/CONFIG
+A1  GND_A1                     GND                                pinout=GND bank=-
+A16 GND_A16                    GND                                pinout=GND bank=-
+D15 GND_D15                    GND                                pinout=GND bank=-
+D2  GND_D2                     GND                                pinout=GND bank=-
+F10 VCCIO1_F10                 3V3                                pinout=VCCIO1 bank=1
+F11 VCCIO1_F11                 3V3                                pinout=VCCIO1 bank=1
+F6  VCCIO0_F6                  3V3                                pinout=VCCIO0 bank=0
+F7  VCCIO0_F7                  3V3                                pinout=VCCIO0 bank=0
+F8  GND_F8                     GND                                pinout=GND bank=-
+F9  GND_F9                     GND                                pinout=GND bank=-
+G10 GND_G10                    GND                                pinout=GND bank=-
+G11 VCCAUX_G11                 2V5                                pinout=VCCAUX bank=-
+G6  VCC_G6                     1V1                                pinout=VCC bank=-
+G7  VCC_G7                     1V1                                pinout=VCC bank=-
+G8  GND_G8                     GND                                pinout=GND bank=-
+G9  VCC_G9                     1V1                                pinout=VCC bank=-
+H1  GND_H1                     GND                                pinout=GND bank=-
+H10 GND_H10                    GND                                pinout=GND bank=-
+H11 VCCIO2_H11                 3V3                                pinout=VCCIO2 bank=2
+H16 GND_H16                    GND                                pinout=GND bank=-
+H6  VCCIO7_H6                  1V8D                               pinout=VCCIO7 bank=7
+H7  VCCIO7_H7                  1V8D                               pinout=VCCIO7 bank=7
+H8  GND_H8                     GND                                pinout=GND bank=-
+H9  GND_H9                     GND                                pinout=GND bank=-
+J10 GND_J10                    GND                                pinout=GND bank=-
+J11 VCCIO2_J11                 3V3                                pinout=VCCIO2 bank=2
+J6  VCCIO6_J6                  1V8D                               pinout=VCCIO6 bank=6
+J7  VCCIO6_J7                  1V8D                               pinout=VCCIO6 bank=6
+J8  GND_J8                     GND                                pinout=GND bank=-
+J9  GND_J9                     GND                                pinout=GND bank=-
+K10 GND_K10                    GND                                pinout=GND bank=-
+K11 VCCIO3_K11                 3V3                                pinout=VCCIO3 bank=3
+K6  GND_K6                     GND                                pinout=GND bank=-
+K7  GND_K7                     GND                                pinout=GND bank=-
+K8  GND_K8                     GND                                pinout=GND bank=-
+K9  GND_K9                     GND                                pinout=GND bank=-
+L10 VCC_L10                    1V1                                pinout=VCC bank=-
+L11 VCCIO3_L11                 3V3                                pinout=VCCIO3 bank=3
+L6  VCCIO8_L6                  3V3                                pinout=VCCIO8 bank=8
+L7  VCCAUX_L7                  2V5                                pinout=VCCAUX bank=-
+L8  VCC_L8                     1V1                                pinout=VCC bank=-
+L9  VCC_L9                     1V1                                pinout=VCC bank=-
+M10 TDO_M10                    TDO                                pinout=TDO bank=40
+N10 CFG_0_N10                  GND                                pinout=CFG_0 bank=8
+N15 GND_N15                    GND                                pinout=GND bank=-
+N2  GND_N2                     GND                                pinout=GND bank=-
+N9  CCLK_N9                    FL_CLK                             pinout=CCLK bank=8
+P10 CFG_1_P10                  3V3                                pinout=CFG_1 bank=8
+P9  DONE_P9                    DONE                               pinout=DONE bank=8
+R10 CFG_2_R10                  GND                                pinout=CFG_2 bank=8
+R11 TDI_R11                    TDI                                pinout=TDI bank=40
+R9  PROGRAMN_R9                PROGRAMN                           pinout=PROGRAMN bank=8
+T1  GND_T1                     GND                                pinout=GND bank=-
+T10 TCK_T10                    TCK                                pinout=TCK bank=40
+T11 TMS_T11                    TMS                                pinout=TMS bank=40
+T12 GND_T12                    GND                                pinout=GND bank=-
+T16 GND_T16                    GND                                pinout=GND bank=-
+T5  GND_T5                     GND                                pinout=GND bank=-
+T9  INITN_T9                   INITN                              pinout=INITN bank=8
+balls absent from netlist ['-']

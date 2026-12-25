@@ -48,6 +48,9 @@ standoffs have to make that impossible, not a label.
 | antenna jacks | transmit H and V on the north edge at 10.85 and 28.85 from the west; receivers 1 and 2 on the east edge at 11.5 and 29.5 from the north. They stand out 9.5 |
 | height over the head's top | the shield covers: 6.0 over the transmitter and receivers, 5.1 over the synthesizer (Laird's catalogue) |
 
+**The digitizer is 100 by 66**: the same width, holes and connector, and 8 mm more past the head's north edge, because its parts did not fit into 58 with room to route. The pod is drawn and
+checked with that ([MECHANICS.md](MECHANICS.md)).
+
 The digitizer lies under the head, parts facing down or away from the head's flat back. Between them air has to pass, **or a plate has to lie against the head's bare back**: the head makes 8.4 W, and with air on its top face
 only the amplifier passes its limit ([LAYOUT.md](LAYOUT.md)). The digitizer's mechanical design owns that gap; [MECHANICS.md](MECHANICS.md) fills it: 11 mm, a 2 mm plate on a 1 mm pad, a wing past the west edge. Two boards with the same header and different pins must not fit each other: the holes at 93 by 51 are no Raspberry Pi's (58 by 49).
 

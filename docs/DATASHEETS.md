@@ -52,7 +52,13 @@ Read on 2026-12-24 unless a row says otherwise. "Another board" means that the p
 | INA226 | `ina226_C49851.pdf` | Pins, limits (36 V in use, 40 V at most) |
 | RTL8211F, W25Q128JV, 93LC56B, USB4105, USBLC6, HR911130A, CO32H4 | by name | Pins from another board |
 | FT2232H | ft2232h_DS_v2.8.pdf (FT_000061) | The self-powered wiring; table 3.4 and figure 6.3: the memory's pull-up stands on the memory's own output, before the 2.2 k. **ft2232h_C27882.pdf, which the parts search gives for this code, is the sheet of FTDI's Mini Module and not of the chip** |
-| **Not read, only their listings** | | SMDJ26A, B560C, BZT52C12, B5819W, the fuse, the coils and beads: to be read before an order |
+| F1, Littelfuse 0440005 | `fuse_0440005_C1972666.pdf` | 63 V, 12 milliohm, breaks 50 A at 63 V DC (32 V AC). Not over 80 % of its rating for long: 4 A, where 1.7 is the most |
+| F2, BSMD0805-005-60V | `bsmd0805-005-60v_C960019.pdf` | Holds 50 mA, trips at 150, 1.5 s at 0.5 A, 60 V, 40 A at most, 1.5 to 20 ohm |
+| Coils FXL0630-100-M, FXL0420-4R7-M, -2R2-M | `fxl0630_C167223.pdf` (the whole series) | 10 uH: 68 milliohm, saturates at 4.9 A at least, 3.8 A for heat; peak here 3.3, load 2.8. 4.7 uH: 2.4 and 2.2 A, load 1.0. 2.2 uH: 4.0 and 3.8 A, load 1.0 |
+| Crystals X322525MOB4SI, X322512MSB4SI | `x322525mob4si_C9006.pdf` (the series), the listing for each load | 25 MHz: 12 pF, 50 ohm; the Ethernet chip allows 50, and 18 pF a side with some 3 of stray is 12. 12 MHz: 20 pF, 80 ohm; 27 pF a side is FTDI's own drawing |
+| SMDJ26A, B560C, BZT52C12, B5819W | by name | 26 V stand-off, 28.9 to 31.9 V breakdown, 42.1 V at 71.3 A; 60 V 5 A; 11.4 to 12.6 V at 5 mA; 40 V 1 A, 0.6 V at 1 A |
+| Beads BLM31KN121SN1, BLM21PG221SN1 | `blm31kn121_C337884.pdf`, `blm21pg221_C85840.pdf` | 6 A at 85 C, 4 A at 125 C; 2 A and 1.25 A |
+| Bead BLM18KG601SN1D | `blm18kg601_C85833.pdf` | 600 ohm, 1.3 A, 0.15 ohm. Until 2026-12-25 a 200 mA bead stood here, and the Ethernet chip behind it may take 200 (an estimate: its sheet gives no supply current) |
 
 ## Read and not used
 

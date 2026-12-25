@@ -1,0 +1,90 @@
+C701   22u 25V          1=V6_S ; 2=GND
+C702   22u 25V          1=V6_S ; 2=GND
+C703   100n             1=V6_S ; 2=GND
+C704   3n3              1=U7_DVDT ; 2=GND
+C705   2n2              1=U7_ITIMER ; 2=GND
+C706   22u 25V          1=V6H ; 2=GND
+FB1    120R 6A          1=V6 ; 2=V6_S
+R701   1k33             1=U7_ILM ; 2=GND
+R702   45k3             1=V6_S ; 2=U7_OVLO
+R703   10k              1=U7_OVLO ; 2=GND
+R704   10k              1=HEAD_EN ; 2=GND
+R705   10k              1=3V3 ; 2=HEAD_FLT
+R706   100R             1=VBAT ; 2=VBAT_H
+R711   100k             1=MISO ; 2=GND
+R721   100k             1=RAMP_FLAG ; 2=GND
+R731   100k             1=LOCK ; 2=GND
+FB20   220R 2A          1=2V5 ; 2=2V5_CLK
+FB30   220R 2A          1=3V3 ; 2=3V3_DRV
+FB21   220R 2A          1=1V8A ; 2=1V8A_A
+L3111  2u2 5%           1=I1_RP ; 2=I1_AP
+L3121  2u2 5%           1=I1_RN ; 2=I1_AN
+L3311  2u2 5%           1=Q1_RP ; 2=Q1_AP
+L3321  2u2 5%           1=Q1_RN ; 2=Q1_AN
+FB22   220R 2A          1=1V8A ; 2=1V8A_B
+L3211  2u2 5%           1=I2_RP ; 2=I2_AP
+L3221  2u2 5%           1=I2_RN ; 2=I2_AN
+L3411  2u2 5%           1=Q2_RP ; 2=Q2_AP
+L3421  2u2 5%           1=Q2_RN ; 2=Q2_AN
+FB40   600R             1=3V3 ; 2=3V3_ETH
+L40    2u2 power        1=U40_SW ; 2=1V0
+FB50   600R             1=3V3 ; 2=3V3_USB
+C101   100u 50V         1=VBAT ; 2=GND
+C102   4u7 50V          1=VBAT ; 2=GND
+C103   4u7 50V          1=VBAT ; 2=GND
+C104   100n 50V         1=VBAT ; 2=GND
+C111   100n 50V         1=U1_BOOT ; 2=U1_SW
+C112   22u 25V          1=V6 ; 2=GND
+C113   22u 25V          1=V6 ; 2=GND
+C114   22u 25V          1=V6 ; 2=GND
+C115   22u 25V          1=V6 ; 2=GND
+C116   4n7              1=U1_CC ; 2=GND
+C117   22p              1=U1_COMP ; 2=GND
+C118   18p              1=SYNC6 ; 2=U1_RT
+C801   100n 50V         1=U8_P ; 2=U8_N
+C802   100n             1=3V3 ; 2=GND
+L1     10u              1=U1_SW ; 2=V6
+R101   100k             1=Q1_G ; 2=GND
+R102   10m              1=VIN_P ; 2=VBAT
+R111   301k             1=VBAT ; 2=U1_EN
+R112   36k5             1=U1_EN ; 2=GND
+R113   66k5             1=V6 ; 2=U1_FB
+R114   10k              1=U1_FB ; 2=GND
+R115   22k1             1=U1_COMP ; 2=U1_CC
+R116   200k             1=U1_RT ; 2=GND
+R801   10R              1=VIN_P ; 2=U8_P
+R802   10R              1=VBAT ; 2=U8_N
+C201   470n             1=U2_SS ; 2=GND
+C202   22u 25V          1=V6 ; 2=GND
+C203   100n             1=V6 ; 2=GND
+C204   22u 10V          1=3V3 ; 2=GND
+C205   22u 10V          1=3V3 ; 2=GND
+C206   22u 10V          1=3V3 ; 2=GND
+C207   3n3              1=SYNC3 ; 2=U2_SY
+C301   470n             1=U3_SS ; 2=GND
+C302   22u 25V          1=V6 ; 2=GND
+C303   100n             1=V6 ; 2=GND
+C304   22u 10V          1=1V1 ; 2=GND
+C305   22u 10V          1=1V1 ; 2=GND
+C306   22u 10V          1=1V1 ; 2=GND
+C307   3n3              1=SYNC1 ; 2=U3_SY
+C401   1u               1=3V3 ; 2=GND
+C402   1u               1=1V8A ; 2=GND
+C501   1u               1=3V3 ; 2=GND
+C502   1u               1=1V8D ; 2=GND
+C601   1u               1=3V3 ; 2=GND
+C602   1u               1=2V5 ; 2=GND
+L2     4u7              1=U2_SW ; 2=3V3
+L3     2u2              1=U3_SW ; 2=1V1
+R201   5k1              1=V6 ; 2=U2_EN
+R202   1k78             1=U2_EN ; 2=GND
+R203   100R             1=U2_SY ; 2=U2_EN
+R204   9k31             1=U2_CONF ; 2=GND
+R205   14k7             1=3V3 ; 2=U2_FB
+R206   4k7              1=U2_FB ; 2=GND
+R301   5k1              1=V6 ; 2=U3_EN
+R302   1k78             1=U3_EN ; 2=GND
+R303   100R             1=U3_SY ; 2=U3_EN
+R304   9k31             1=U3_CONF ; 2=GND
+R305   1k78             1=1V1 ; 2=U3_FB
+R306   4k7              1=U3_FB ; 2=GND

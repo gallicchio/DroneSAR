@@ -1,0 +1,4 @@
+U1_SW: zones=[(['F.Cu'], 39.206249999995634)] track_area=0.000 track_length=0.000 widths=[] vias=0
+U2_SW: zones=[(['F.Cu'], 6.490000000001601)] track_area=0.000 track_length=0.000 widths=[] vias=0
+U3_SW: zones=[(['F.Cu'], 6.489999999997963)] track_area=0.000 track_length=0.000 widths=[] vias=0
+U40_SW: zones=[(['F.Cu'], 6.674999999997453)] track_area=0.000 track_length=0.000 widths=[] vias=0
