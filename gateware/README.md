@@ -86,7 +86,7 @@ In the controller itself (each found by a test, and fixed):
 
     cd gateware && ./run_tests.sh          everything but the long one (4 minutes at the lowest priority)
     ./run_tests.sh all                     and the driver against the models, twice (15 minutes more)
-    ./build.sh                             the bitstream for ECP5-2ADC-2DAC (1 minute)
+    ./build.sh                             the bitstream for ECP5-2ADC-2DAC (1 minute); it stops if yosys tied an inout pin to a constant (check_inout.py)
 
 | test | what it shows |
 |---|---|

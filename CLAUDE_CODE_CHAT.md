@@ -1113,3 +1113,21 @@ Two lessons went to ai-pcb-design. Everything is committed locally; nothing was 
 
 Sources: the review, `design_reviews/2026-12-24_Claude_by-eye/REPORT.md`; Laird's
 [Board Level Shields catalogue](https://web.archive.org/web/2016id_/http://cdn.lairdtech.com/home/brandworld/files/Board%20Level%20Shields%20Catalog%20Download.pdf), pages 9 and 11.
+
+## Relayed by another session (2026-12-24, about 21:00)
+
+Not typed here: the ECP5-2ADC-2DAC session, which says Jason asked it to tell every session, warned of a fault in FPGA designs built with yosys. A bit of an
+`inout` port that is only read can be tied to 0 and driven; it had made that board's working microSD card seem dead for five weeks.
+
+## Response 14 2026-12-24 21:00 - 21:01 Claude Opus 5.6
+
+**The head's controller does not have this fault.** Its bench design for ECP5-2ADC-2DAC has 21 ports, all plain inputs or outputs, and I checked them in the
+synthesised netlist.
+
+I added a guard anyway, since the I2C lines and the digitizer will need two-way pins: `gateware/build.sh` now stops if yosys has tied such a pin to a constant.
+On five small test designs it caught the three faulty forms and passed the two correct ones. The bench bitstream came out identical to the one before. The rule is
+also in the digitizer's list, in `docs/DIGITIZER.md`.
+
+Nothing here touches the head's order. Committed locally, not pushed.
+
+Sources: ECP5-2ADC-2DAC commit `b05b15d`; ai-pcb-design's `guide/firmware/fpga-tools.md`.

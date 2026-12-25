@@ -93,6 +93,8 @@ sheets say. The AD9251, TPS259470 and HR911130A have no exact footprint in KiCad
 3. The converters are set over the serial port before use, and each group of settings needs a write of 0x01 to register 0xFF to take effect. The port then stays silent while recording.
 4. The clocks to the three supplies start once the 50 MHz is steady, at 45 to 55 % duty, and go back to floating if it stops.
 5. The bench clock is off whenever the head's is in use.
+6. A pin that is only read is an `input`, never an `inout` left alone or assigned a plain `1'bz`: yosys ties such a bit to 0, and the FPGA then drives the pin low. The build
+   stops on it with `gateware/check_inout.py`, as the head's does. (Found on ECP5-2ADC-2DAC, 2026-12-24; tried here with the same yosys)
 
 ## Next
 
