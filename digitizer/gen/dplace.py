@@ -136,11 +136,12 @@ def footprint(ref, part):
 
 
 LAMPS = {"D11": 0, "D12": 1, "D13": 2, "D14": 3, "D15": 4}
-KEEP = [(x - 3.7, y - 3.7, x + 3.7, y + 3.7) for x, y in HOLES] + [(0.4, 28.6, 2.8, 31.0), (97.0, 7.6, 99.4, 10.0), (69.6, 54.6, 72.0, 57.0),      # screws; three fiducials
+KEEP = [(x - 3.7, y - 3.7, x + 3.7, y + 3.7) for x, y in HOLES] + [(0.4, 28.6, 2.8, 31.0), (97.0, -3.7, 99.6, -1.1), (69.6, 54.6, 72.0, 57.0),      # screws; three fiducials
                                                                       (20.9, 37.0, 26.3, 46.6),
                                                                       (43.1, 6.9, 45.2, 8.2),
-                                                                      (96.4, 9.6, 99.7, 50.0), (79.5, 6.9, 91.0, 9.4)]        # and the head's 6 V from its switch to J2      # the Ethernet pairs' way from the jack to its chip
-FIDUCIALS = [(1.6, 29.8), (98.2, 8.8), (70.8, 55.8)]
+                                                                      (96.4, 9.6, 99.7, 50.0), (79.5, 6.9, 91.0, 9.4), (86.3, -6.8, 96.7, -4.2)]        # the Ethernet pairs' way, the head's 6 V from its switch to J2, the inputs' two lanes, the layer markers
+FIDUCIALS = [(1.6, 29.8), (98.3, -2.4), (70.8, 55.8)]
+MARKERS = (86.5, -6.6, 96.5, -4.4)                                      # the layers' numbers, 1 to 6, each in its own copper: nothing else on any layer here
 MARGIN = {"U10": 0.3, "U21": 0.25, "U22": 0.25, "U40": 0.3, "U50": 0.3, "U20": 0.3, "U60": 0.2, "J8": 0.1, "J7": 0.1}
 
 

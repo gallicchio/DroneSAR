@@ -45,7 +45,7 @@ THIN = {"1V8A_A": "0.2", "1V8A_B": "0.2", "2V5_CLK": "0.2", "1V8_USB": "0.2", "3
 WIDE = ["--power-nets"] + RAILS + ["--power-nets-widths"] + [THIN.get(n, "0.3") for n in RAILS]
 OTHER = re.compile("|".join(fnmatch.translate(n) for n in stack.RAILS + ["GND"]))
 BUS = ["ADA_*", "ADB_*", "U21_D*", "U22_D*", "U21_OR", "U22_OR", "ETH_TX*", "ETH_RX*", "PHY_*"]
-STAGES = {"usb": ("route_diff.py", ["USB_D?", "USB_J?"], OUTER + pair(stack.PAIR_USB)),
+STAGES = {"usb": ("route_diff.py", ["USB_D?"], OUTER + pair(stack.PAIR_USB)),
           "pairs": ("route_diff.py", ["CLKP", "CLKN", "CLK50*"], OUTER + pair(stack.PAIR)),
           "base": ("route.py", ["I1?", "Q1?", "I2?", "Q2?", "I?_*", "Q?_*"], ["--layers", "F.Cu", "B.Cu", "--layer-costs", "1", "3"] + ONE),
           "near": ("route.py", lambda far: sorted(n for n, mm in far.items() if mm < 6 and not OTHER.match(n)), ALL + ONE),

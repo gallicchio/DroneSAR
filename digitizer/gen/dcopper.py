@@ -40,6 +40,7 @@ REGIONS = [
     ("3V3_DRV", [(90.9, 8.8), (93.4, 8.8), (93.4, 45.2), (90.9, 45.2), (90.9, 21.4), (87.3, 21.4), (87.3, 17.9), (90.9, 17.9)]),
     ("1V0", [(28.62, 36.3), (39.8, 36.3), (39.8, 37.9), (31.75, 37.9), (31.75, 41.7), (33.0, 41.7), (33.0, 42.95), (28.7, 42.95), (28.7, 42.4), (27.05, 42.4), (27.05, 38.85), (28.62, 38.85)]),
     ("3V3_ETH", [(25.1, 35.4), (28.4, 35.4), (28.4, 38.7), (26.85, 38.7), (26.85, 42.55), (28.5, 42.55), (28.5, 43.8), (25.1, 43.8)]),
+    ("3V3", WHOLE),                                                     # and 3.3 V has the rest: the last, so every region above cuts it
 ]
 
 
@@ -107,6 +108,8 @@ class Vias:
     def free(self, net, x, y, size, gap=0.13):
         r = size[0] / 2
         if not (0.35 + r < x < W - 0.35 - r and PL.SOUTH + 0.35 + r < y < H - 0.35 - r) or any(math.hypot(x - a, y - b) < 3.4 + r for a, b in PL.HOLES) and net != "GND":
+            return False
+        if any(max(abs(x - a), abs(y - b)) < 1.2 + r for a, b in PL.FIDUCIALS) or (PL.MARKERS[0] - r < x < PL.MARKERS[2] + r and PL.MARKERS[1] - r < y < PL.MARKERS[3] + r):
             return False
         for q in self.grid[int(x // 2), int(y // 2)]:
             dx, dy = max(0, abs(x - q[3]) - q[5] / 2), max(0, abs(y - q[4]) - q[6] / 2)
@@ -271,6 +274,21 @@ def pair(cu, left, right, layer, middle, ends=((), (), (), ()), wg=stack.PAIR):
     line(cu, right, layer, list(ends[2]) + beside(middle, -d) + list(ends[3]), wg[0])
 
 
+def usb(cu, via, at):
+    """The four data pads of the USB jack, joined two and two (the plug goes in either way up): D+ over the pads on the front, D- by two vias in its pads."""
+    w = stack.PAIR_USB[0]
+    a, b, c, d = at["J4.A6"], at["J4.B6"], at["J4.A7"], at["J4.B7"]
+    y = a[1] - 0.575 - 0.28
+    for q in (c, d):
+        via("USB_JM", q[0], q[1] + 0.2)
+    line(cu, "USB_JM", "B.Cu", [(c[0], c[1] + 0.2), (d[0], d[1] + 0.2)], w)
+    x3, y3 = at["D5.3"]
+    line(cu, "USB_JP", "F.Cu", [a, (a[0], y + 0.1), (a[0] + 0.1, y), (b[0], y), b], w)
+    line(cu, "USB_JP", "F.Cu", [(b[0], y), (x3, y - (x3 - b[0])), (x3, y3)], w)
+    x1, y1 = at["D5.1"]
+    line(cu, "USB_JM", "F.Cu", [d, (d[0], y), (x1, y - (d[0] - x1)), (x1, y1)], w)
+
+
 def by_hand(cu, v, at):
     """The converters' clocks and the Ethernet pairs. at: "ref.pin" -> its middle.
 
@@ -340,6 +358,7 @@ def by_hand(cu, v, at):
     west("MDI1N", None, 40.3 + 2 * d, "J3.7", "B.Cu", start=(26.55, 40.5))
     west("MDI2P", "U40.6", 41.4, "J3.5")
     west("MDI2N", "U40.7", 41.4 + 2 * d, "J3.6")
+    usb(cu, via, at)
     west("MDI3P", "U40.9", at["J3.8"][1], "J3.8")
     west("MDI3N", "U40.10", at["J3.8"][1] + 2 * d, "J3.9")
 

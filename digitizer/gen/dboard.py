@@ -262,6 +262,36 @@ def keepout(board, name, x0, y0, x1, y1, layer=None, vias=True, fills=False):
     board.Add(z)
 
 
+def furniture(board):
+    """Three fiducials on each face, for the machine that places the parts of that face, and each copper layer's number in its own copper. Graphics without a
+    net and no footprints, so nothing of them reaches the parts' lists; a rule area round each keeps every track, via and pour away."""
+    for f, m in ((pcbnew.F_Cu, pcbnew.F_Mask), (pcbnew.B_Cu, pcbnew.B_Mask)):
+        for x, y in PL.FIDUCIALS:
+            for layer, d in ((f, 1.0), (m, 2.0)):
+                s = pcbnew.PCB_SHAPE(board)
+                s.SetShape(pcbnew.SHAPE_T_CIRCLE)
+                s.SetCenter(P(x, y))
+                s.SetEnd(P(x + d / 2, y))
+                s.SetFilled(True)
+                s.SetWidth(0)
+                s.SetLayer(layer)
+                board.Add(s)
+    for k, (x, y) in enumerate(PL.FIDUCIALS):
+        for layer in ("F.Cu", "B.Cu"):
+            keepout(board, "fiducial %d %s" % (k + 1, layer[0]), x - 1.15, y - 1.15, x + 1.15, y + 1.15, layer=layer, fills=True)
+    x0, y0, x1, y1 = PL.MARKERS
+    keepout(board, "layer markers", x0, y0, x1, y1, fills=True)
+    for k, name in enumerate(stack.COPPER):
+        t = pcbnew.PCB_TEXT(board)
+        t.SetText(str(k + 1))
+        t.SetLayer(board.GetLayerID(name))
+        t.SetTextSize(pcbnew.VECTOR2I(mm(1.2), mm(1.4)))
+        t.SetTextThickness(mm(0.25))
+        t.SetPosition(P(x0 + (k + 0.5) * (x1 - x0) / 6, (y0 + y1) / 2))
+        t.SetMirrored(name == "B.Cu")
+        board.Add(t)
+
+
 def pads_of(fps):
     """Every pad: (reference, number, net, x, y, width, height on the board, drill, through-hole)."""
     out = []
@@ -311,6 +341,8 @@ def main():
     seed("outline")
     outline(board)
     fps, info = place(board, c, at)
+    seed("furniture")
+    furniture(board)
     cu = Copper(board, info)
     cu.lock = router is not None
     problems = []
