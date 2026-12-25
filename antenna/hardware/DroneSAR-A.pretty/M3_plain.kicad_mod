@@ -1,0 +1,11 @@
+(footprint "M3_plain"
+	(version 20241229)
+	(generator "antenna/gen/boards.py")
+	(layer "F.Cu")
+	(descr "M3 hole, no copper")
+	(attr exclude_from_pos_files exclude_from_bom)
+	(property "Reference" "REF**" (at 0 -6.00 0) (layer "F.SilkS") (hide yes) (effects (font (size 1 1) (thickness 0.15))))
+	(property "Value" "M3_plain" (at 0 6.00 0) (layer "F.Fab") (effects (font (size 0.8 0.8) (thickness 0.12))))
+	(pad "" np_thru_hole circle (at 0 0) (size 3.2 3.2) (drill 3.2) (layers "*.Cu" "*.Mask"))
+	(fp_circle (center 0 0) (end 3.6 0) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd"))
+)

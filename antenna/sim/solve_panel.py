@@ -1,0 +1,617 @@
+#!/usr/bin/env python3
+"""The panel of four solved whole in 3D (openEMS, FDTD), from the generator's own copper (antenna/gen/panel.py). COMPUTED, NOT MEASURED.
+
+    PY=~/.local/micromamba/envs/em/bin/python
+    nice -n 19 $PY antenna/sim/solve_panel.py coax  NAME [key=value ...]        the jack's own port and coax alone (a minute): is it 50 ohm?
+    nice -n 19 $PY antenna/sim/solve_panel.py launch NAME [...]           a jack, its coplanar line, its via and 9 mm of 50 ohm line (2 minutes)
+    nice -n 19 $PY antenna/sim/solve_panel.py feed  NAME [drive=2] [...]        one feed network without slots or patches, 50 ohm where each
+                                                                          slot's middle would be (minutes): match, balance, phase
+    nice -n 19 $PY antenna/sim/solve_panel.py whole NAME [drive=2] [...]        everything: match, port to port, beams, sideways, backwards
+    $PY antenna/sim/solve_panel.py show [NAME ...]
+    ... dry MODE NAME ...                                                 the mesh only
+
+drive=1 is the H jack, 2 the V jack. EM_THREADS sets the threads (2). Keys are the solver's below and the generator's own.
+
+What is in the model: the laminates with their dielectric loss (right at the band's middle), slots, lines, vias, both jacks as square
+coax in a metal body 9.5 mm high with their legs and pins standing 0.8 mm out of the front, nylon posts, metal posts and screws in the
+four corners. What is not: copper's loss and thickness (feed.py has the loss: add 0.04 dB a cm of line), solder mask, cables, the aircraft.
+"""
+import json
+import os
+import shutil
+import sys
+import time
+
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(os.path.dirname(HERE), "gen"))
+import panel as gen                                     # noqa: E402
+
+OUT = os.path.join(HERE, "results")
+TMP = os.environ.get("EM_SCRATCH") or os.path.join(HERE, "out")
+C0 = 299.792458                                         # mm GHz
+FREQS = [5.650e9, 5.71875e9, 5.7875e9, 5.85625e9, 5.925e9]      # where the fields are kept
+
+S = dict(
+    fspan=2.5, edge=0.15, fine=0.60, coarse_div=16, nz=3, ngap=6,       # GHz; mesh as in element.py: at edges, on the boards, in air
+    air=14.0, end=1e-4, max_steps=80000, drive=1,
+    jack=9.5, coax_in=1.31, coax_out=4.0, body=6.35, er_c=2.05,        # the jack: square coax of 50 ohm (coax mode says what the mesh makes of it)
+    port_l=0.206,                                       # nH: what the port itself puts in series (coax mode says: +7.5j ohm at 5.79 GHz); taken off again
+    stand=0.8,                                          # legs and pins out of the front
+    back=0.0,                                           # a metal plate this far behind the feed board, 0: none
+    metal_posts=1,
+    pair_x=0.0, pair_y=0.0,                             # `pair`: the second panel's centre from the first's
+    fence=0.0,                                          # `pair`: a metal sheet half way between them, this far out past the patch boards
+)
+
+
+def case(argv):
+    s, rest = dict(S), []
+    for a in argv:
+        k, v = a.split("=")
+        if k in s:
+            s[k] = type(S[k])(float(v))
+        else:
+            rest.append(a)
+    return s, gen.case(rest)
+
+
+class Mesh:
+    """Lines for one axis. Each metal edge gets two of its own, a third of a cell inside the metal and two thirds outside, in the order
+    in which they are asked for. Two edges whose metals overlap by less than two such steps (a slot 0.8 wide over a line 1.12 wide)
+    share the line in the overlap. An edge that still finds no room makes do with the nearest line: it is counted and can be listed."""
+
+    def __init__(self, e):
+        self.e, self.items, self.moved = e, [], []
+
+    @property
+    def q(self):
+        return [v for it in self.items for v in it["lines"]]
+
+    @property
+    def pairs(self):
+        return [c for it in self.items for c in it["cells"]]
+
+    def room(self, v, least, but=()):
+        return all(abs(v - a) >= least - 1e-9 for it in self.items if it not in but for a in it["lines"])
+
+    def there(self, v):
+        """a line that is there already and serves for v, or None"""
+        return next((a for a in self.q if abs(v - a) < 0.35 * self.e), None)
+
+    def edge(self, pos, side):
+        """side +1: the metal lies below pos; -1: above it."""
+        e = self.e
+        for it in self.items:
+            if any(abs(pos - w) < 0.35 * e and side == s for w, s in it["edges"]):
+                return
+        for it in self.items:                                                       # metals that overlap by a little: one line inside both
+            if it["kind"] == "edge":
+                w, s = it["edges"][0]
+                over = (pos - w) * side                                             # by how much this metal reaches past the other's edge
+                if s == -side and 0.3 * e < over < 2.4 * e:
+                    a, b = min(pos, w), max(pos, w)
+                    d = (b - a) / 2
+                    new = [a - 2 * d, (a + b) / 2, b + 2 * d]
+                    if all(self.room(v, 1.2 * e, but=(it,)) for v in new):
+                        it.update(kind="two", edges=[(w, s), (pos, side)], lines=new, cells=[(new[0], new[1]), (new[1], new[2])])
+                        return
+                d = abs(pos - w)
+                if s == side and 1.2 * e < d < 3.2 * e:                              # two ends one behind the other: they share the line between
+                    a = min(pos, w) if side > 0 else max(pos, w)
+                    new = [a - side * d / 3, a + side * 2 * d / 3, a + side * 5 * d / 3]
+                    if all(self.room(v, 1.2 * e, but=(it,)) for v in new):
+                        it.update(kind="two", edges=[(w, s), (pos, side)], lines=new, cells=[tuple(sorted(new[:2])), tuple(sorted(new[1:]))])
+                        return
+        two = [pos - side * e, pos + side * 2 * e]
+        old = [self.there(v) for v in two]
+        if all(w is not None or self.room(v, 1.3 * e) for v, w in zip(two, old)):
+            now = [v if w is None else w for v, w in zip(two, old)]
+            # a line of its own only: one that other edges lean on may not be moved by a "two" later
+            self.items.append(dict(kind="edge" if old == [None, None] else "leaning", edges=[(pos, side)],
+                                   lines=[v for v, w in zip(two, old) if w is None], cells=[(min(now), max(now))]))
+            return
+        self.moved.append(round(pos, 3))
+        if self.room(pos, 1.2 * e):
+            self.items.append(dict(kind="line", edges=[(pos, side)], lines=[pos], cells=[]))
+
+    def gap(self, a, b):
+        """A narrow gap: metal below a and above b. One line in its middle and one inside each edge, a quarter of the gap deep, so that
+        both edges sit a third of the way into their cells."""
+        g = (b - a) / 4
+        self.items.append(dict(kind="gap", edges=[(a, 1), (b, -1)], lines=[a - g, a + 2 * g, b + g], cells=[(a - g, a + 2 * g), (a + 2 * g, b + g)]))
+
+    def line(self, pos, least=None):
+        if self.room(pos, least or 1.4 * self.e):
+            self.items.append(dict(kind="line", edges=[], lines=[pos], cells=[]))
+
+    def fill(self, lo, hi, fine, coarse, far):
+        """Lines no wider apart than `fine` from lo to hi (the boards), growing to `coarse` over `far` beyond."""
+        from CSXCAD.SmoothMeshLines import SmoothMeshLines
+        q = sorted(self.q)
+        keep = np.array(q)
+
+        def free(v):
+            """no filled line inside an edge's own cell, none closer than e to a line that is there"""
+            d = np.abs(keep - v).min()
+            if d > 1e-4 and any(a + 1e-4 < v < b - 1e-4 for a, b in self.pairs):
+                return False
+            return d < 1e-4 or d > 0.8 * self.e                                    # 1e-4: the filled lines are rounded, the kept ones are not
+        mid = SmoothMeshLines(np.array(sorted(set(q) | {lo - 1.0, hi + 1.0})), fine, 1.4)
+        mid = [v for v in mid if free(v)]
+        x = SmoothMeshLines(np.array(sorted(set(np.round(mid + [lo - far, hi + far], 5)))), coarse, 1.35)
+        x = np.array([v for v in x if free(v) or v < lo - 1.0 or v > hi + 1.0])
+        lost = [round(float(v), 3) for v in q if np.abs(x - v).min() > 1e-4]
+        if lost:                                                                    # it happened: every line on a third was dropped, without a word
+            raise ValueError("lines asked for that are not in the mesh: %s" % lost)
+        return x
+
+
+def xy(poly):
+    """A shapely polygon's outline as openEMS wants it."""
+    c = np.array(poly.exterior.coords)[:-1]
+    return [c[:, 0], c[:, 1]]
+
+
+def geometry(mode, p):
+    """The generator's copper; for `launch`, the H jack alone on a board 36 mm square with a plain 50 ohm line 9 mm long from its via."""
+    if mode != "launch":
+        return gen.geometry(p, slots=mode == "whole")
+    from shapely.geometry import Point
+    g = gen.geometry(dict(p, size=90.0), slots=False)
+    p["size"] = 36.0
+    (vx, vy), x1 = g["sig_vias"][0], -16.5
+    g["back"]["H"] = Point(vx, vy).buffer(p["via_pad"] / 2, 32).union(gen.seg((vx, vy), (x1, vy), p["w50"]))
+    g["ends"] = [("H", -1, 0, x1, vy)]
+    g["gnd_vias"] = [v for v in g["gnd_vias"] if v not in g["dc_ends"].values()]
+    return g
+
+
+def shifted(g, ox, oy):
+    """The same copper somewhere else on the plane."""
+    from shapely.affinity import translate
+    m = lambda q: translate(q, ox, oy)                                             # noqa: E731
+    pt = lambda v: (v[0] + ox, v[1] + oy) + tuple(v[2:])                           # noqa: E731
+    out = dict(g)
+    for k in ("back_gnd", "slots", "patches", "cpw"):
+        out[k] = [m(q) for q in g[k]]
+    for k in ("sig_vias", "gnd_vias", "holes", "posts"):
+        out[k] = [pt(v) for v in g[k]]
+    out["back"] = {n: m(q) for n, q in g["back"].items()}
+    out["front_sig"], out["outline"] = m(g["front_sig"]), m(g["outline"])
+    out["jacks"], out["dc_ends"] = {n: pt(v) for n, v in g["jacks"].items()}, {n: pt(v) for n, v in g["dc_ends"].items()}
+    out["ends"] = [q[:3] + pt(q[3:5]) for q in g["ends"]]
+    out["at"] = (ox, oy)
+    return out
+
+
+def build(mode, s, p):
+    from CSXCAD import ContinuousStructure
+    from CSXCAD.SmoothMeshLines import SmoothMeshLines
+    from openEMS import openEMS
+    from openEMS.physical_constants import EPS0
+    from shapely.geometry import Point
+
+    f0 = p["f0"]
+    coarse = C0 / (f0 + s["fspan"]) / s["coarse_div"]
+    fdtd = openEMS(EndCriteria=s["end"], NrTS=int(s["max_steps"]))
+    fdtd.SetGaussExcite(f0 * 1e9, s["fspan"] * 1e9)
+    fdtd.SetBoundaryCond(["PML_8"] * 6)
+    csx = ContinuousStructure()
+    fdtd.SetCSX(csx)
+    grid = csx.GetGrid()
+    grid.SetDeltaUnit(1e-3)
+    kap = lambda er, td: 2 * np.pi * f0 * 1e9 * EPS0 * er * td                    # noqa: E731
+    pair = mode == "pair"
+    whole = mode == "whole" or pair
+    G = [shifted(geometry("whole" if pair else mode, p), 0.0, 0.0)]
+    if pair:
+        G.append(shifted(G[0], s["pair_x"], s["pair_y"]))
+    hf, gap, tp, half = p["h"], p["gap"], p["tp"], p["size"] / 2
+    e = s["edge"]
+    X, Y = Mesh(e), Mesh(e)
+    drive = "HV"[int(s["drive"]) - 1]
+    nets = "HV" if whole else drive
+    top = gap + tp if whole else 0.0
+
+    feed = csx.AddMaterial("feed_board", epsilon=p["er"], kappa=kap(p["er"], p["tand"]))
+    metal = csx.AddMetal("copper")
+    hole = csx.AddMaterial("cut", epsilon=1.0)
+    ptfe = csx.AddMaterial("ptfe", epsilon=s["er_c"])
+    if whole:
+        board = csx.AddMaterial("patch_board", epsilon=p["er_p"], kappa=kap(p["er_p"], p["tand_p"]))
+        nylon = csx.AddMaterial("nylon", epsilon=3.3, kappa=kap(3.3, 0.02))
+    for g in G:
+        ox, oy = g["at"]
+        feed.AddBox([ox - half, oy - half, -hf], [ox + half, oy + half, 0], priority=1)
+        if whole:
+            board.AddBox([ox - half, oy - half, gap], [ox + half, oy + half, gap + tp], priority=1)
+            for x, y, d in g["posts"]:
+                nylon.AddCylinder([x, y, -hf - 2.5], [x, y, top + 2.0], p["post_od"] / 2, priority=5)
+
+    # ---- the mesh's edges, the most important first: the jacks' narrow gaps, patches, slots, line widths
+    for g in G:
+        for n in nets:
+            jy = g["jacks"][n][1]
+            w = p["wc"] / 2
+            Y.gap(jy + w, jy + w + p["gc"]), Y.gap(jy - w - p["gc"], jy - w)
+    for g in G if whole else []:
+        for q in g["patches"]:
+            a, b, c, d = q.bounds
+            X.edge(a, -1), X.edge(c, 1), Y.edge(b, -1), Y.edge(d, 1)
+        for q in g["slots"]:                                                       # a slot's rim is metal outside
+            xs = sorted({round(v[0], 4) for v in q.exterior.coords})
+            ys = sorted({round(v[1], 4) for v in q.exterior.coords})
+            for M, v in ((X, xs), (Y, ys)):
+                for w in (v[0], v[1], v[-2], v[-1]):
+                    M.edge(w, 1 if w < (v[0] + v[-1]) / 2 else -1)
+    for g in G:
+        for n in nets:
+            for q in getattr(g["back"][n], "geoms", [g["back"][n]]):               # straight sides, the longest first
+                c = np.array(q.exterior.coords)
+                sides = sorted(((float(np.abs(b - a).sum()), a, b) for a, b in zip(c, c[1:]) if min(abs(b - a)) < 1e-6), key=lambda t: -t[0])
+                for ln, a, b in sides:
+                    if ln < 1.0:
+                        continue
+                    m = (a + b) / 2
+                    if abs(a[0] - b[0]) < 1e-6:
+                        X.edge(a[0], 1 if q.contains(Point(m[0] - 0.02, m[1])) else -1)
+                    else:
+                        Y.edge(a[1], 1 if q.contains(Point(m[0], m[1] - 0.02)) else -1)
+        for n in nets:
+            jx, jy = g["jacks"][n]
+            for M, c in ((X, jx), (Y, jy)):
+                for r, sd in ((s["coax_in"] / 2, 1), (s["coax_out"] / 2, -1), (s["body"] / 2, 1)):
+                    M.edge(c + r, sd)
+                    M.edge(c - r, -sd)
+            for vx, vy in g["sig_vias"]:
+                X.line(vx - p["via_pad"] / 2 - p["gc"] / 2, 1.1 * e), X.line(vx), Y.line(vy)     # the first: in the gap round the via's end
+        for M, o in ((X, g["at"][0]), (Y, g["at"][1])):
+            M.line(o - half), M.line(o + half)
+    if s["fence"]:
+        fx, fy = s["pair_x"] / 2, s["pair_y"] / 2
+        (X if fx else Y).line(fx or fy)
+
+    far = s["air"] + 8 * coarse
+    lo = [min(g["at"][k] for g in G) - half for k in (0, 1)]
+    hi = [max(g["at"][k] for g in G) + half for k in (0, 1)]
+    x = X.fill(lo[0], hi[0], s["fine"], coarse, far)
+    y = Y.fill(lo[1], hi[1], s["fine"], coarse, far)
+    snap = lambda ax, v: float(ax[np.argmin(np.abs(ax - v))])                      # noqa: E731
+
+    # ---- the metal
+    def flat(prop, shape, z, prio):
+        for q in getattr(shape, "geoms", [shape]):
+            if q.interiors:
+                raise ValueError("a hole in a shape that openEMS would fill")
+            prop.AddPolygon(xy(q), "z", z, priority=prio)
+    ports, ends, jackz = {}, [], -hf - s["jack"]
+    zp = -hf - 5.0                                                                  # the port's plane, inside the jack
+    for k0, g in enumerate(G):
+        ox, oy = g["at"]
+        metal.AddBox([ox - half + 0.3, oy - half + 0.3, 0], [ox + half - 0.3, oy + half - 0.3, 0], priority=10)
+        for q in g["cpw"] + g["slots"]:
+            if whole or any(q.distance(Point(g["jacks"][n])) < 8 for n in nets):
+                flat(hole, q, 0.0, 20)
+        for n in nets:
+            flat(metal, g["back"][n], -hf, 30)
+        jb = {n: (g["jacks"][n], q) for n, q in zip("HV", g["back_gnd"]) if n in nets}
+        for part in getattr(g["front_sig"], "geoms", [g["front_sig"]]):
+            if any(part.distance(Point(jb[n][0])) < 0.1 for n in jb):
+                flat(metal, part, 0.0, 30)
+        for q in g["patches"] if whole else []:
+            flat(metal, q, gap, 30)
+        for n, ((jx, jy), pad) in jb.items():
+            a, b, r = s["coax_in"] / 2, s["coax_out"] / 2, s["body"] / 2
+            flat(metal, pad.convex_hull, -hf, 10)
+            metal.AddBox([jx - 3.5, jy - 3.5, -hf - 1.7], [jx + 3.5, jy + 3.5, -hf], priority=11)
+            metal.AddBox([jx - r, jy - r, jackz], [jx + r, jy + r, -hf], priority=11)
+            flat(hole, Point(jx, jy).buffer(p["anti_b"] / 2, 16), -hf, 12)
+            flat(metal, Point(jx, jy).buffer(p["pin_pad"] / 2, 16), -hf, 14)        # the pin's ring on the back, under the insulator
+            ptfe.AddBox([jx - b, jy - b, zp - 0.8], [jx + b, jy + b, -hf], priority=13)
+            metal.AddBox([jx - a, jy - a, zp], [jx + a, jy + a, s["stand"]], priority=40)
+            # 50 ohm across the coax's end: from the pin to the wall on the side away from the line
+            lx = [snap(x, jx + a), snap(x, jx + b)]
+            ly = [y[np.searchsorted(y, jy - a)], y[np.searchsorted(y, jy + a) - 1]]
+            ports[n + "2" * k0] = fdtd.AddLumpedPort("HV".index(n) + 1 + 2 * k0, 50, [lx[1], ly[0], zp], [lx[0], ly[1], zp], "x",
+                                                     1.0 if n == drive and not k0 else 0.0, priority=50)
+            for i1 in (-1, 1):
+                for j1 in (-1, 1):
+                    u, v = jx + i1 * p["leg"], jy + j1 * p["leg"]
+                    metal.AddBox([u - 0.5, v - 0.5, -hf], [u + 0.5, v + 0.5, s["stand"]], priority=15)
+        for (vx, vy), n in zip(g["sig_vias"], "HV"):
+            if n in nets:
+                c = p["via_drill"] / 2
+                metal.AddBox([snap(x, vx - c), snap(y, vy - c), -hf], [snap(x, vx + c), snap(y, vy + c), 0], priority=30)
+        for vx, vy in g["gnd_vias"]:
+            if any(np.hypot(vx - q[0][0], vy - q[0][1]) < 16 for q in jb.values()):
+                u, v = snap(x, vx), snap(y, vy)
+                metal.AddBox([u, v, -hf], [u, v, 0], priority=30)
+        if whole:
+            if s["metal_posts"]:
+                for hx, hy, d in g["holes"]:
+                    metal.AddCylinder([hx, hy, -hf - 2.5], [hx, hy, top + 2.0], 2.75, priority=30)
+            if s["back"]:
+                metal.AddBox([ox - half, oy - half, -hf - s["back"]], [ox + half, oy + half, -hf - s["back"]], priority=10)
+        else:
+            for k, (n, sx, sy, ex, ey) in enumerate(q for q in g["ends"] if q[0] == drive):
+                w = p["w50"] / 2
+                if n == "H":                                                        # the line runs along x and ends at ex
+                    a, b = [snap(x, ex), ey - w, -hf], [snap(x, ex), ey + w, 0]
+                else:
+                    a, b = [ex - w, snap(y, ey), -hf], [ex + w, snap(y, ey), 0]
+                ends.append(((sx, sy), fdtd.AddLumpedPort(11 + k, 50, a, b, "z", 0.0, priority=60)))
+
+    z = list(np.linspace(-hf, 0, int(s["nz"]) + 1)) + [-hf - 1.7, zp - 0.8, zp, zp + 0.4, jackz]
+    if whole:
+        z += list(np.linspace(0, gap, int(s["ngap"]) + 1)) + list(np.linspace(gap, top, 3))      # the pins' tops go to the nearest line
+    else:
+        z += [s["stand"]]
+    if s["back"]:
+        z += [-hf - s["back"]]
+    if s["fence"]:                                                                  # a sheet of metal half way between the two, as deep as the jacks
+        z += [top + s["fence"]]
+        a, b = [fx, lo[1], jackz], [fx, hi[1], top + s["fence"]]
+        if fy:
+            a, b = [lo[0], fy, jackz], [hi[0], fy, top + s["fence"]]
+        ax = x if fx else y
+        a[0 if fx else 1] = b[0 if fx else 1] = snap(ax, fx or fy)
+        metal.AddBox(a, b, priority=20)
+    zb, zt = min(jackz, -hf - s["back"]), top + s["fence"]
+    air = far if whole else far - s["air"] / 2
+    z += [zb - air, zt + air]
+    z = SmoothMeshLines(np.array(sorted(set(np.round(z, 4)))), coarse, 1.4)
+    grid.AddLine("x", x)
+    grid.AddLine("y", y)
+    grid.AddLine("z", z)
+    nf = None
+    if whole and not pair:
+        m = 5.0
+        nf = fdtd.CreateNF2FFBox(name="nf", start=[-half - m, -half - m, zb - m], stop=[half + m, half + m, top + m], frequency=FREQS,
+                                 opt_resolution=[2.0] * 3)
+    return fdtd, csx, ports, ends, nf, (x, y, z), (X.moved, Y.moved)
+
+
+def shorts(csx, x, y, z, starts, stops):
+    """The plane z as openEMS will have it: which of the mesh's edges are metal; then what can be walked to from `starts` without
+    leaving the metal of this plane. Returns the names of the stops reached. (A gap under half a cell closes without a word.)"""
+    def metal(u, v):
+        q = csx.GetPropertyByCoordPriority([u, v, z])
+        return q is not None and q.GetName() == "copper"
+    near = lambda ax, v: int(np.argmin(np.abs(ax - v)))                            # noqa: E731
+    want = {(near(x, u), near(y, v)): k for k, (u, v) in stops.items()}
+    todo = [(near(x, u), near(y, v)) for u, v in starts]
+    seen, got = set(todo), set()
+    while todo:
+        i, j = todo.pop()
+        if (i, j) in want:
+            got.add(want[(i, j)])
+        for a, b in ((i + 1, j), (i - 1, j), (i, j + 1), (i, j - 1)):
+            if 0 <= a < len(x) and 0 <= b < len(y) and (a, b) not in seen and metal((x[i] + x[a]) / 2, (y[j] + y[b]) / 2):
+                seen.add((a, b))
+                todo.append((a, b))
+    return got
+
+
+def coax(name, s, p, dry):
+    """The jack's square coax on the panel's mesh, driven at one end by the panel's own port and absorbed at the other."""
+    from CSXCAD import ContinuousStructure
+    from openEMS import openEMS
+    fdtd = openEMS(EndCriteria=1e-5, NrTS=30000)
+    fdtd.SetGaussExcite(p["f0"] * 1e9, s["fspan"] * 1e9)
+    fdtd.SetBoundaryCond(["PEC", "PEC", "PEC", "PEC", "PEC", "PML_8"])
+    csx = ContinuousStructure()
+    fdtd.SetCSX(csx)
+    grid = csx.GetGrid()
+    grid.SetDeltaUnit(1e-3)
+    a, b, e = s["coax_in"] / 2, s["coax_out"] / 2, s["edge"]
+    M = Mesh(e)
+    for r, sd in ((a, 1), (b, -1)):
+        M.edge(r, sd), M.edge(-r, -sd)
+    ax = M.fill(b + 2 * e, s["fine"], s["fine"], b + 2 * e)
+    z = np.unique(np.round(np.concatenate([[-0.8, -0.4], np.arange(0, 40, 0.5)]), 4))
+    ptfe, metal = csx.AddMaterial("ptfe", epsilon=s["er_c"]), csx.AddMetal("m")
+    metal.AddBox([ax[0], ax[0], z[0]], [ax[-1], ax[-1], z[-1]], priority=1)
+    ptfe.AddBox([-b, -b, z[0]], [b, b, z[-1]], priority=5)
+    metal.AddBox([-a, -a, 0], [a, a, z[-1]], priority=10)
+    snap = lambda v: float(ax[np.argmin(np.abs(ax - v))])                          # noqa: E731
+    ly = [ax[np.searchsorted(ax, -a)], ax[np.searchsorted(ax, a) - 1]]
+    port = fdtd.AddLumpedPort(1, 50, [snap(b), ly[0], 0], [snap(a), ly[1], 0], "x", 1.0, priority=50)
+    for d, v in zip("xyz", (ax, ax, z)):
+        grid.AddLine(d, v)
+    print("%s: lines %s" % (name, np.round(ax, 3)))
+    if dry:
+        return
+    path = os.path.join(TMP, name)
+    shutil.rmtree(path, ignore_errors=True)
+    os.makedirs(path)
+    fdtd.Run(path, cleanup=True, verbose=0, numThreads=int(os.environ.get("EM_THREADS", "2")))
+    f = np.array([5.65e9, 5.7875e9, 5.925e9])
+    port.CalcPort(path, f)
+    zin = port.uf_tot / port.if_tot
+    s11 = port.uf_ref / port.uf_inc
+    for q, zz, g in zip(f, zin, s11):
+        print("  %.4f GHz: the port looks into %.1f%+.1fj ohm: %.1f dB" % (q / 1e9, zz.real, zz.imag, 20 * np.log10(abs(g))))
+    shutil.rmtree(path, ignore_errors=True)
+
+
+def waves(port, f, lh):
+    """The waves on the 50 ohm coax just past the port, the port's own inductance taken off: into the panel, out of it (volts)."""
+    v = port.uf_tot - 2j * np.pi * f * lh * 1e-9 * port.if_tot
+    return (v + 50 * port.if_tot) / 2, (v - 50 * port.if_tot) / 2
+
+
+def solve(mode, name, s, p, dry=False):
+    path = os.path.join(TMP, name)
+    shutil.rmtree(path, ignore_errors=True)
+    os.makedirs(path)
+    fdtd, csx, ports, ends, nf, (x, y, z), moved = build(mode, s, p)
+    cells = len(x) * len(y) * len(z)
+    print("%s: %d x %d x %d = %.2f M cells; smallest steps %.3f, %.3f, %.3f mm; edges without lines of their own: %d in x, %d in y"
+          % (name, len(x), len(y), len(z), cells / 1e6, np.diff(x).min(), np.diff(y).min(), np.diff(z).min(), len(moved[0]), len(moved[1])), flush=True)
+    if dry:
+        print("  x:", *sorted(moved[0]), "\n  y:", *sorted(moved[1]))
+    g = geometry(mode, p)
+    for n, v in zip("HV", g["sig_vias"]):
+        if n in ports:
+            got = shorts(csx, x, y, 0.0, [v], {"pin": g["jacks"][n], "ground": (p["size"] / 2 - 2, 2 - p["size"] / 2)})
+            if got != {"pin"}:
+                raise SystemExit("the %s jack's line on the front reaches %s in the mesh: wants the pin and nothing else" % (n, sorted(got) or "nothing"))
+            far = {str(q[1:3]): q[3:5] for q in g["ends"] if q[0] == n}
+            got = shorts(csx, x, y, -p["h"], [v], far)
+            if got != set(far):
+                raise SystemExit("the %s network on the back reaches %s in the mesh, wants %s" % (n, sorted(got), sorted(far)))
+    if dry:
+        shutil.rmtree(path, ignore_errors=True)
+        return x, y, z
+    t0 = time.time()
+    fdtd.Run(path, cleanup=True, verbose=1, numThreads=int(os.environ.get("EM_THREADS", "2")))
+    took = time.time() - t0
+    f = np.linspace(4.8e9, 6.8e9, 201)
+    n = "HV"[int(s["drive"]) - 1]
+    d = ports[n]
+    for q in list(ports.values()) + [q for _, q in ends]:
+        q.CalcPort(path, f)
+    inc, ref = waves(d, f, s["port_l"])
+    cj = lambda v: [[float(a.real), float(a.imag)] for a in v]                    # noqa: E731
+    res = dict(name=name, mode=mode, s=s, p=p, cells=cells, seconds=round(took), f=f.tolist(), s11=cj(ref / inc))
+    if mode in ("feed", "launch"):
+        res["ends"] = [dict(at=at, s=cj(q.uf_ref / inc)) for at, q in ends]
+    else:
+        o = ports["HV"[1 - "HV".index(n)]]
+        out2 = waves(o, f, s["port_l"])[1]
+        res["s21"] = cj(out2 / inc)
+        th, ph = np.arange(0.0, 180.1, 3.0), np.arange(0.0, 360.0, 5.0)
+        r = nf.CalcNF2FF(path, FREQS, th, ph, center=[0, 0, 0.0], read_cached=False)
+        res["theta"], res["phi"], res["far"] = th.tolist(), ph.tolist(), {}
+        keep = {}
+        for i, fq in enumerate(FREQS):
+            k = int(np.argmin(abs(f - fq)))
+            uinc = np.interp(fq, f, abs(inc))
+            pinc = 0.5 * uinc ** 2 / 50.0
+            pin = pinc * (1 - np.interp(fq, f, abs(ref / inc)) ** 2)
+            other = 0.5 * np.interp(fq, f, abs(out2)) ** 2 / 50.0
+            # the field in the two fixed directions of a horizontally and a vertically polarized receiver: Ludwig's third pair about z
+            et, ep = np.array(r.E_theta[i]), np.array(r.E_phi[i])
+            q = np.sqrt(4 * np.pi * r.Dmax[i] / (4 * np.pi) / np.max(np.abs(r.E_norm[i])) ** 2)      # to sqrt(directivity)
+            keep["et%d" % i], keep["ep%d" % i] = (et * q).astype(np.complex64), (ep * q).astype(np.complex64)
+            res["far"]["%.4f" % (fq / 1e9)] = dict(dmax=float(r.Dmax[i]), eff=float(r.Prad[i] / pin), mismatch=float(pin / pinc), other=float(other / pinc))
+            keep["pinc%d" % i] = pinc
+            del k
+        os.makedirs(OUT, exist_ok=True)
+        np.savez_compressed(os.path.join(OUT, name + "_far.npz"), **keep)
+        fields(path, name, inc, f)
+    os.makedirs(OUT, exist_ok=True)
+    json.dump(res, open(os.path.join(OUT, name + ".json"), "w"))
+    if not os.environ.get("EM_KEEP"):
+        shutil.rmtree(path, ignore_errors=True)
+    print(summary(res), flush=True)
+
+
+def fields(path, name, inc, f):
+    """The fields on the box round the panel, for couple.py: tangential E and H at the five frequencies, for a 1 W wave into the jack.
+    Kept outside git (tens of MB)."""
+    import h5py
+    out = {}
+    for n in range(6):
+        for kind in "EH":
+            fn = os.path.join(path, "nf_%s_%d.h5" % (kind, n))
+            with h5py.File(fn, "r") as h:
+                mesh = [np.array(h["Mesh"][k]) for k in ("x", "y", "z")]
+                fd = h["FieldData/FD"]
+                a = np.stack([np.array(fd["f%d" % i]) for i in range(len(FREQS))])          # (frequency, component, x, y, z)
+            out["%s%d" % (kind, n)] = a.astype(np.complex64)
+            for k, v in zip("xyz", mesh):
+                out["%s%d%s" % (kind, n, k)] = v
+    # the wave into the jack that belongs to these fields: complex amplitude in sqrt(W) (peak phasors: P = |a|^2 / 2)
+    a = np.array([np.interp(q, f, inc.real) + 1j * np.interp(q, f, inc.imag) for q in FREQS]) / np.sqrt(50.0)
+    os.makedirs(TMP, exist_ok=True)
+    np.savez_compressed(os.path.join(TMP, name + "_box.npz"), a=a, f=np.array(FREQS), **out)
+
+
+def ludwig(res, far, i):
+    """Gain fields along x (H) and along y (V), Ludwig's third pair about the panel's axis: [theta, phi], realized (referred to the wave into the jack)."""
+    d = list(sorted(res["far"].items()))[i][1]
+    k = np.sqrt(d["eff"] * d["mismatch"])
+    et, ep = far["et%d" % i] * k, far["ep%d" % i] * k
+    ph = np.radians(np.array(res["phi"]))[None, :]
+    if et.shape[0] != len(res["theta"]):
+        et, ep = et.T, ep.T
+    return et * np.cos(ph) - ep * np.sin(ph), et * np.sin(ph) + ep * np.cos(ph), et, ep
+
+
+def summary(r):
+    db = lambda v: 20 * np.log10(np.abs(v) + 1e-9)                                 # noqa: E731
+    f = np.array(r["f"]) / 1e9
+    c = lambda v: np.array([complex(*q) for q in v])                               # noqa: E731
+    s11 = db(c(r["s11"]))
+    band = (f >= 5.65 - 1e-6) & (f <= 5.925 + 1e-6)
+    k = int(np.argmin(np.where((f > 5.3) & (f < 6.3), s11, 0)))
+    n = "HV"[int(r["s"]["drive"]) - 1]
+    ok = f[(s11 < -14) & (f > 5.3) & (f < 6.3)]
+    out = ["%s: %s, the %s jack driven (%.1f M cells, %d s)" % (r["name"], r["mode"], n, r["cells"] / 1e6, r["seconds"]),
+           "  return loss in the band %.1f dB at worst; best %.1f dB at %.3f GHz; 14 dB or better %s; at 5.65, 5.7875, 5.925 GHz: %s"
+           % (-s11[band].max(), -s11[k], f[k], "from %.3f to %.3f" % (ok.min(), ok.max()) if len(ok) else "nowhere",
+              ", ".join("%.1f" % -np.interp(q, f, s11) for q in (5.65, 5.7875, 5.925)))]
+    if r["mode"] in ("feed", "launch"):
+        tot = np.zeros(len(f))
+        ref = None
+        for e in r["ends"]:
+            s = c(e["s"])
+            tot += abs(s) ** 2
+            ref = s if ref is None else ref
+            row = ["%.2f dB %+.1f deg" % (np.interp(q, f, db(s)), np.degrees(np.angle(np.interp(q, f, (s / ref).real) + 1j * np.interp(q, f, (s / ref).imag)))) for q in (5.65, 5.7875, 5.925)]
+            out.append("  patch at %+d %+d: %s" % (e["at"][0], e["at"][1], "; ".join(row)))
+        out.append("  all four together: " + ", ".join("%.2f dB" % (10 * np.log10(np.interp(q, f, tot))) for q in (5.65, 5.7875, 5.925)))
+        return "\n".join(out)
+    s21 = db(c(r["s21"]))
+    out.append("  H jack to V jack in the band: %.1f dB at worst" % s21[band].max())
+    far = np.load(os.path.join(OUT, r["name"] + "_far.npz"))
+    th, ph = np.array(r["theta"]), np.array(r["phi"])
+    for i, (fq, d) in enumerate(sorted(r["far"].items())):
+        hx, vy, et, ep = ludwig(r, far, i)
+        co, cx = (hx, vy) if n == "H" else (vy, hx)
+        P = 10 * np.log10(np.abs(et) ** 2 + np.abs(ep) ** 2 + 1e-9)
+        co, cx = db(co), db(cx)
+        at = lambda a, t, f1: a[int(np.argmin(abs(th - t))), int(np.argmin(abs(ph - f1)))]      # noqa: E731
+        wid = []
+        for a, b in ((0, 180), (90, 270)):
+            cut = np.concatenate([co[::-1, int(np.argmin(abs(ph - b)))], co[1:, int(np.argmin(abs(ph - a)))]])
+            t = np.concatenate([-th[::-1], th[1:]])
+            c0 = np.interp(0, t, cut)
+            w = [np.interp(0, *zip(*sorted(((cut[j] - c0 + 3), t[j]) for j in idx))) for idx in
+                 ([j for j in range(len(t)) if -60 <= t[j] <= 0 and cut[j] - c0 > -14], [j for j in range(len(t)) if 0 <= t[j] <= 60 and cut[j] - c0 > -14])]
+            wid.append(w[1] - w[0])
+        fr = th <= 21
+        out.append("  %s GHz: ahead %.1f dBi (radiated/accepted %.0f %%, match %.2f dB); beam %.0f x %.0f deg; crossed %.0f dB ahead, %.0f within 20 deg; "
+                   "back %.0f dBi, most in the rear 60 deg %.0f" % (fq, at(co, 0, 0), 100 * d["eff"], 10 * np.log10(d["mismatch"]), wid[0], wid[1],
+                                                                   at(cx, 0, 0) - at(co, 0, 0), cx[fr].max() - at(co, 0, 0), at(P, 180, 0), P[th >= 120].max()))
+        if i in (0, 2, 4):
+            row = []
+            for nm, a in (("+x", 0), ("-x", 180), ("+y", 90), ("-y", 270)):
+                j = int(np.argmin(abs(ph - a)))
+                q = int(np.argmin(abs(th - 90)))
+                row.append("%s %.0f / %.0f" % (nm, db(et[q, j]), db(ep[q, j])))
+            out.append("      in the panel's own plane, dBi, field across the panel / field in its plane: " + "; ".join(row))
+    return "\n".join(out)
+
+
+def main(argv):
+    if not argv or argv[0] == "show":
+        for n in argv[1:] or sorted(q[:-5] for q in os.listdir(OUT) if q.startswith("p_") and q.endswith(".json")):
+            print(summary(json.load(open(os.path.join(OUT, n + ".json")))))
+        return 0
+    dry = argv[0] == "dry"
+    if dry:
+        argv = argv[1:]
+    s, p = case(argv[2:])
+    if argv[0] == "coax":
+        coax(argv[1], s, p, dry)
+    else:
+        solve(argv[0], argv[1], s, p, dry)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

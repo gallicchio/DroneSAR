@@ -1,0 +1,54 @@
+{
+  "meta": {
+    "filename": "DroneSAR-A_feed.kicad_pro",
+    "version": 3
+  },
+  "board": {
+    "design_settings": {
+      "rules": {
+        "min_clearance": 0.2,
+        "min_track_width": 0.2,
+        "min_via_diameter": 0.5,
+        "min_through_hole_diameter": 0.3,
+        "min_via_annular_width": 0.13,
+        "min_hole_clearance": 0.25,
+        "min_hole_to_hole": 0.3,
+        "min_text_height": 0.8,
+        "min_text_thickness": 0.12,
+        "min_copper_edge_clearance": 0.3,
+        "min_connection": 0.1,
+        "solder_mask_to_copper_clearance": 0.0
+      },
+      "rule_severities": {
+        "silk_over_copper": "error",
+        "silk_edge_clearance": "error",
+        "text_height": "error",
+        "text_thickness": "error",
+        "copper_edge_clearance": "error",
+        "invalid_outline": "error",
+        "malformed_outline": "error",
+        "lib_footprint_mismatch": "ignore",
+        "lib_footprint_issues": "ignore",
+        "isolated_copper": "ignore",
+        "via_dangling": "ignore",
+        "missing_courtyard": "ignore",
+        "npth_inside_courtyard": "ignore",
+        "pth_inside_courtyard": "ignore"
+      }
+    }
+  },
+  "net_settings": {
+    "classes": [
+      {
+        "name": "Default",
+        "clearance": 0.2,
+        "track_width": 0.25,
+        "via_diameter": 0.6,
+        "via_drill": 0.3
+      }
+    ],
+    "meta": {
+      "version": 4
+    }
+  }
+}

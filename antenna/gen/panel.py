@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The panel of four, as numbers and as copper: the one place both come from. The circuit check (feed.py), the field solver
-(antenna/sim/panel.py) and the KiCad boards (boards.py) all call geometry() and draw nothing of their own. COMPUTED, NOTHING BUILT.
+(antenna/sim/solve_panel.py) and the KiCad boards (boards.py) all call geometry() and draw nothing of their own. COMPUTED, NOTHING BUILT.
 
     PY=~/.local/micromamba/envs/em/bin/python            (numpy, shapely)
     $PY antenna/gen/panel.py [key=value ...]             checks the copper against itself and prints it
@@ -23,7 +23,7 @@ longer. The splits, each of one 50 ohm line into two 50 ohm arms:
        brings each back to 50 ohm; the two lines run round the left side and meet, through 70.7 ohm quarter-waves, lam/4 off the
        middle, so the lower one is lam/2 longer.
 
-The jacks are vertical SMAs on the back. A vertical jack's grounded base would lie on any line that left it on its own side, with solder
+The jacks are vertical SMAs on the back. A vertical jack's flat grounded base would lie on any line that left it on its own side, with solder
 mask between: a short waiting to happen, and 1 pF until then. So the pin is soldered on the front, a few mm of coplanar line in the
 ground plane take the signal out from over the base, and a via takes it to the lines on the back. A shorted quarter-wave stub of thin
 line at each via holds the line at ground for DC: a patch charges in dry wind, and the head's transmit jacks have no path of their own.
@@ -51,11 +51,13 @@ P = dict(
     lam=30.50,                                          # a wavelength on the 50 ohm line at f0 (feed.py)
     q35=7.45, q71=7.82, qdc=8.00,                       # quarter-waves on the wide, narrow and thin lines
     ybar=29.7, yout=37.9, xside=36.5,                  # V: the bars, the lines outside them, the line down the left side
-    # the jack: a vertical SMA with four legs on 5.08 mm (Amphenol 132134-11, 901-144, Wurth 60312002114503 and their like)
-    leg=2.54, leg_drill=1.7, leg_pad=2.4, pin_drill=1.5, pin_pad=2.1, base=7.2,
+    # the jack: Samtec SMA-J-P-H-ST-TH1, a vertical SMA with a flat base (its print, revision H: base 7.00 mm square, four legs 1.02 mm
+    # square on 5.08 mm, pin 1.27 mm round, all 3.95 mm long, holes 1.60 mm). The legs and the pin have to be cut to 0.8 mm in front of
+    # the board: as delivered they reach 3.4 mm out, and the patch board is at 3.0
+    leg=2.54, leg_drill=1.6, leg_pad=2.4, pin_drill=1.6, pin_pad=2.2, base=7.4,
     anti_b=4.2, anti_f=3.9,                             # the ground's opening round the pin, on the back and on the front
     reach=5.8,                                          # from the pin to the via that takes the signal to the back
-    wc=0.90, gc=0.25,                                   # the coplanar line on the front: width, gap
+    wc=1.00, gc=0.45,                                   # the coplanar line on the front: width, gap
     via_drill=0.5, via_pad=1.0,                         # the signal's via
     gv_drill=0.3, gv_pad=0.6,                           # ground vias
     keep=0.5,                                           # ground pad under the jack to any line on the back
@@ -167,7 +169,7 @@ def geometry(p, slots=True):
         lines["V"].append(path([(0, ye), (0, sy * yo), (xs, sy * yo), (xs, ys + sy * p["q71"])], w, h))
         lines["V"].append(seg((xs, ys + sy * p["q71"]), (xs, ys), p["w71"]))
     # the two jacks: pin, via, the coplanar line on the front, the ground pad on the back, the stub to ground
-    jacks, front, cpw, pads_b, gvias, svias = {}, [], [], [], [], []
+    jacks, dc_ends, front, cpw, pads_b, gvias, svias = {}, {}, [], [], [], [], []
     for net, (vx, vy), dc in (("H", (xt, 0.0), [(xt, 0.0), (xt - p["qdc"], 0.0)]),
                               ("V", (xs, ys), [(xs, ys), (xs - 4.3, ys), (xs - 4.3, ys - (p["qdc"] - 4.3))])):
         px, py = vx + p["reach"], vy
@@ -176,6 +178,7 @@ def geometry(p, slots=True):
         lines[net].append(Point(vx, vy).buffer(p["via_pad"] / 2, 32))
         lines[net].append(path(dc, p["wdc"], h))
         gvias.append(dc[-1])
+        dc_ends[net] = dc[-1]
         lines[net].append(Point(dc[-1]).buffer(p["gv_pad"] / 2, 16))
         strip = seg((px, py), (vx, vy), p["wc"])
         front += [Point(px, py).buffer(p["pin_pad"] / 2, 32), strip, Point(vx, vy).buffer(p["via_pad"] / 2, 32)]
@@ -207,7 +210,7 @@ def geometry(p, slots=True):
     ground = inset.difference(unary_union(cuts + cpw) if cuts else unary_union(cpw))
     ground = unary_union([ground.difference(unary_union([Point(x, y).buffer(d / 2 + 0.3, 32) for x, y, d in posts])), ])
     return dict(p=p, outline=outline, back={"H": H, "V": V}, back_gnd=[g for _, g in pads_b], front_gnd=ground, front_sig=signal, slots=cuts,
-                patches=patches, jacks=jacks, sig_vias=svias, gnd_vias=gvias, holes=holes, posts=posts, ends=ends, cpw=cpw)
+                patches=patches, jacks=jacks, sig_vias=svias, gnd_vias=gvias, dc_ends=dc_ends, holes=holes, posts=posts, ends=ends, cpw=cpw)
 
 
 def faults(g):
