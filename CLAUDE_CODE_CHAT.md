@@ -1583,3 +1583,37 @@ Five items went back. Only the last holds up an order, and it needs a login, not
 If there is time for only one: the first at the bench, or the consigning for the schedule.
 
 Sources: `docs/TO_FETCH.md`, `docs/reviews/2026-12-24-before-the-order.md`, `gateware/README.md`, `tools/consign.py`.
+
+## Relayed by another session (bell-big-plans, 2026-12-25, about 15:30)
+
+Jason's words, passed on: "I'm doing ECP5-2ADC-2DAC's work now. Tell the DroneSAR agent to coordinate with ECP5-2ADC-2DAC agent to share the board."
+
+## Prompt 27 (2026-12-25, about 15:37, two messages while the work ran)
+
+> You can do whatever you want with the ECP5-2ADC-2DAC board when the ECP5-2ADC-2DAC says it's free.
+
+> Pmods are empty
+
+## Response 27 2026-12-25 15:30 - 15:42 Claude Opus 5.6
+
+**The head's controller has run in a real FPGA for the first time, and every step passed.** It ran on board A of ECP5-2ADC-2DAC from 15:40 to 15:42, as soon as that board's session said it was free. No RF head exists yet, so this tests the controller alone.
+
+| what was tried | what came |
+|---|---|
+| 1500 registers written with random numbers and read back, over USB | no error, in every run |
+| the head's clock taken away for a moment, as when the head loses power | noticed 20 times out of 20 in each run; the controller came back by itself, reset |
+| a shorter interruption of the serial line, which must not stop the clock | nothing lost, 20 out of 20 |
+| triggers for 10 seconds | 909.04 to 909.13 a second in three runs; 909.09 is right |
+| transmission asked for without LOCK | every sweep skipped, and the watchdog ended it |
+| the same with LOCK pulled up and a synthesizer that never answers | one sweep began, and the controller reported the amplifier's line taken back |
+| the design for the real head, with no clock | silent, as it should be |
+
+- **No outside 50 MHz source was needed.** The board's CLK OUT is an FPGA pin and was already cabled to CLK IN, so a second version of our bench design makes the clock itself, and the computer can take it away.
+- **The script ran in simulation first** (`firmware/test/try_board.py`), and six faults planted in copies of the design were each caught.
+- **On the board the script had one weak step.** An interruption of 2 ms, timed by the computer, lasted 8.6 ms, too near the limit of 10 to prove anything. A zero sent at a low baud rate has an exact length; with that the step holds.
+- **What this does not show:** the wires to a head, two clocks that drift against each other (both came from one oscillator here), and the amplifier's pin itself, which was read from the controller's status and not with an oscilloscope.
+- **Board A is given back** with its own design loaded, nothing written to flash and no cable moved. Its settings made by hand, such as DAC 1's code, are for its session to set again.
+
+When the head exists it goes on this board with loose leads, not with a Pmod adapter: rev A's sockets are mirrored, and an adapter would put 3.3 V and ground on signal pins. That is now in `gateware/README.md`.
+
+Sources: the two runs' own output; the ECP5-2ADC-2DAC session's messages and that repository's `revA/ecp5_2adc_2dac.lpf` (all 24 pins agree with ours).

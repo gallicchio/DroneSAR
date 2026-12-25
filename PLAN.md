@@ -503,7 +503,7 @@ Tasks 1 to 5 (stage 0's models, the survey, the interface, the schematic) were d
    the amplifier's and the synthesizer's rules, a bench design for ECP5-2ADC-2DAC, and the host's driver, tested against models
    of the head's chips made from their data sheets by another hand. It found five rules the interface did not have (a second
    clock, a wait after a reset, lock before ramp, read-back tried both ways, the trigger's unknown delay) and no reason to
-   change the head. Not run on hardware; no I2C yet. The digitizer takes `head_ctrl.v` as it is.
+   change the head. It ran in a real FPGA, without a head, on 2026-12-25 and passed; no I2C yet. The digitizer takes `head_ctrl.v` as it is.
 3e. The pod ([docs/MECHANICS.md](docs/MECHANICS.md)), drawn on 2026-12-24 and tested for clashes against both boards' own files. Next: Jason measures the
    Tarot's rails; one set is printed and the bare boards are screwed into it; the converter for the Raspberry Pi and the leads' plugs are chosen and measured.
 4. The first head on the bench: [docs/BRINGUP.md](docs/BRINGUP.md).

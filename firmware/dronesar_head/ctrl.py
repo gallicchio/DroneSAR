@@ -7,7 +7,8 @@
     h.start(att_db=8, antennas=("load",), sweeps=1)
 
 A bus is anything with write(address, value) and read(address). UartBus speaks to uart_bridge.v; the tests give Head the simulated
-core in its place. Nothing here has met a board.
+core in its place. UartBus and the registers have met a real FPGA (2026-12-25, firmware/test/try_board.py);
+nothing here has met a head.
 """
 import time
 

@@ -1,6 +1,6 @@
 # Gateware and host software for the head
 
-Written and simulated 2026-12-24, before any board exists. **Nothing here has run on hardware.** What it is for: the first head
+Written and simulated 2026-12-24, before any board exists. **On 2026-12-25 the controller ran in a real FPGA for the first time, without a head (below); it has never met a head.** What it is for: the first head
 on the bench needs something that keeps its rules ([`docs/HEAD_INTERFACE.md`](../docs/HEAD_INTERFACE.md)) while a person tries
 things, and the digitizer will need the same logic later. Writing it now, against models of the head's chips, is also a check of
 the head before it is ordered: a controller that cannot be written to the interface means the interface is wrong.
@@ -112,6 +112,27 @@ the header, the USB's serial channel. Then, from `firmware/`:
     h.status()
 
 LED 0 blinks while the head's clock is missing, and the serial port does not answer then.
+
+### Before there is a head
+
+`./build.sh selfclk` makes a second design, `bench/head_bench_selfclk.v`, that needs nothing but the board, its USB and one SMA cable from CLK OUT to CLK IN: it makes the
+head's 50 MHz itself from the board's 25 MHz and sends it round by the cable. The host takes that clock away by holding the serial line low for more than 10 ms, and gives it back
+by letting go. So what `clk_watch.v` is for, a head that loses its power, can be tried by a program. `./build.sh selfclk_lock` is the same with LOCK pulled up at the pin: the
+controller then believes in a synthesizer that never answers its trigger, and must take the amplifier back.
+
+    openFPGALoader -c ft2232 build/head_bench_selfclk.bit       the FPGA's own memory only: gone at the next power-up. Both Pmod sockets empty
+    python3 ../firmware/test/try_board.py PORT                  half a minute; `sim` in place of PORT runs the same steps on the simulated design (2 min)
+
+**Done on 2026-12-25, 15:40 to 15:42, on that board's board A: every step passed, with both designs.** Each run wrote and read back 1500 random register values without an error. A line held low for 7.5 ms left the clock on
+twenty times out of twenty; 15 ms stopped it, and the controller came back by itself, reset, twenty times out of twenty. Three runs of ten seconds counted 909.04 to 909.13 triggers a second for 909.09 (the USB's delays make
+the last digit uncertain). With LOCK pulled up one sweep began, no flag came, and the controller reported the amplifier's line taken back; no oscilloscope looked at the pin. `head_bench_ecp5.bit`, with no clock on CLK IN, stayed silent.
+
+It shows that the design configures, that the serial port and the registers work, that a lost clock is caught and the controller begins again by itself, that triggers come at
+909.09 a second by the host's clock, and that the amplifier's line stays low without LOCK. It does not show the wires to a head, nor two clocks that drift against each other: both
+come from one oscillator here.
+
+**The sockets of that board's rev A are mirrored against the Pmod standard.** The head goes on loose leads, pin by pin from the `.lpf`; a ribbon or an adapter for standard Pmods
+would put 3.3 V and ground on signals.
 
 ### What the models' author found
 

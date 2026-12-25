@@ -1,6 +1,6 @@
 // head_bench_top on ECP5-2ADC-2DAC rev A (LFE5U-25F, CABGA256): the head's CLK jack into the board's CLK IN, the board's own
 // 25 MHz oscillator as the second clock, the serial channel of its USB, and twelve loose leads from its two Pmod sockets to the
-// head's header. Pins: ecp5_2adc_2dac.lpf beside this file. Built by ../build.sh; never yet loaded into a board.
+// head's header. Pins: ecp5_2adc_2dac.lpf beside this file. Built by ../build.sh; loaded once with no clock on CLK IN (2026-12-25): silent, as it should be.
 `timescale 1ns/1ps
 `default_nettype none
 module head_bench_ecp5 (

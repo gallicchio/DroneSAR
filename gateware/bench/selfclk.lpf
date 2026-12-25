@@ -1,0 +1,2 @@
+# head_bench_selfclk only, after ecp5_2adc_2dac.lpf: the board's CLK OUT (its revA/ecp5_2adc_2dac.lpf, read 2026-12-25)
+LOCATE COMP "clk_out" SITE "A2";      IOBUF PORT "clk_out" IO_TYPE=LVCMOS33;

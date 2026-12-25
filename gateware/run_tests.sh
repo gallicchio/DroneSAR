@@ -19,6 +19,8 @@ PY=${PY:-python3}
 run "the register calculator" $PY ../firmware/test/test_lmx2491.py
 [ -x test/models/run_selftest.sh ] && run "the models' own test" test/models/run_selftest.sh
 tb tb_uart  test/tb_uart.v rtl/head_spi.v rtl/head_ctrl.v rtl/uart_bridge.v rtl/clk_watch.v rtl/head_bench_top.v
+run "the board without a head, simulated" $PY ../firmware/test/try_board.py sim
+run "the same with LOCK pulled up" $PY ../firmware/test/try_board.py sim lock
 tb tb_smoke test/tb_smoke.v rtl/head_spi.v rtl/head_ctrl.v
 tb tb_reset test/tb_reset.v rtl/head_spi.v rtl/head_ctrl.v
 if [ "$1" = all ]; then

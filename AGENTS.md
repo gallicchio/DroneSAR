@@ -15,7 +15,7 @@ takes 10.5 to 26 V. **Begun that day: our own antennas (`docs/ANTENNA.md`)
 and an X-band head (`docs/XBAND.md`: a plan and candidate parts, no schematic).** Jason in Prompt 8: the panel is 2 by 2 on RO4350B; the
 X-band receiver chip is taken without an evaluation board; **the 8720ES network analyzer (to 20 GHz) is his until May 2027**, so the
 X-band panel and a coupon of that head's stack-up come before its schematic. Its amplifier's data sheet is read (it needs -5 V and an order of supplies); a shared FieldFox to 26.5 GHz may be used for bring-up. **A controller for the head and its host software are written and simulated against models of the head's chips (2026-12-24,
-[`gateware/`](gateware/README.md)); nothing of it has run on hardware.** **An outside review of the head by Kimi K3.1 Pro (2026-12-24,
+[`gateware/`](gateware/README.md)); on 2026-12-25 the controller ran in a real FPGA without a head and passed (`firmware/test/try_board.py`); it has never met a head.** **An outside review of the head by Kimi K3.1 Pro (2026-12-24,
 [`design_reviews/`](design_reviews/README.md)) said "do not order as it is" on four findings; each is answered there, three by proof, rule
 or check and none by a changed part. Jason's answer to the one choice it left (Prompt 12): the five lines that must stay low while the head has no power are kept
 low by rule, in the controller's logic; a buffer on the head is marked for a rev B.** **The order's own files were then read by two reviewers who had nothing
@@ -87,7 +87,8 @@ each step himself.
     python sim/image.py              raw data and the image it makes (numpy, matplotlib; 15 s)
     python sim/torchbp_check.py      the same data through torchbp and its autofocus (its top says how to install it; 20 s)
     gateware/run_tests.sh            the head's controller and the host's driver, simulated (4 min; all: the driver against the chips' models, 15 min more)
-    gateware/build.sh                the bench bitstream for ECP5-2ADC-2DAC (1 min; yosys, nextpnr-ecp5, ecppack)
+    gateware/build.sh                the bench bitstream for ECP5-2ADC-2DAC (1 min; yosys, nextpnr-ecp5, ecppack); selfclk, selfclk_lock: the ones that need no head
+    python3 firmware/test/try_board.py PORT      the controller on the real board without a head (half a minute; sim: the same steps simulated, 2 min). **The board is another project's: ask its session first**
     cd firmware && python3 -m dronesar_head.lmx2491     the synthesizer's registers for the sweep, and the quiet start frequencies
     python3 tools/render.py          the README's pictures of the board as it is now, by KiCad's export and Blender (minutes; quick: rough ones in head/build/render; sheets: the schematic's)
     python3 mech/build.py            the pod: solids from the boards' own files and mech/settings.json, clashes at three leans, leads, weight, the parts to print (45 s)
