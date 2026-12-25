@@ -1506,3 +1506,60 @@ Run this, with nothing before it:
 
 Git's own advice will mislead you until then: `git status` says the branches have diverged and suggests `git pull`. After the push, pulling here is safe again. A copy of DroneSAR on any
 other computer should be deleted and cloned again: a push from there could bring the old history back.
+
+## Prompt 26 (2026-12-25, 11:58)
+
+> Make a set of renderings and rendered animations of the synthetic aperture process for the README.md. Do this all the way from the start to the end:
+>
+> * detailed 3D electromagnetic renderings and visualizations of the signal leaving the transmit antenna
+> * Reflections off things on the ground
+> * received at the drone
+> * a series of such reflections for different drone positions
+> * how the drone combines the series of reflections to make a 3D image.
+> * Really focus on how the phase, not just the amplitude of the reflections, is used to combine multiple measurements from multiple positions to get an image
+> * Draw renderings and visualizations of how the different polarizations are sent, received, and combined.
+>
+>
+> At the end, someone a bit familiar with electromagnetism at the level of Purcell and signal processing at the level of FFTs and software defined radio (IQ, filtering) should be able to learn the entire SAR process from your tutorial. The advantage of this over other tutorials is that you'd use the numbers from this actual hardware design.
+>
+> Make sure that this tutorial can be seen on the top-level README.md
+
+## Response 26 2026-12-25 11:58 - 12:46 Claude Opus 5.6
+
+**The tutorial is in the top-level README, whole, with an animation of the drone and its sharpening image at the very top.** It is committed here and not pushed. It has nine steps and 17 pictures, ten of
+them animations, 23 MB in all. Everything is simulated with this design's numbers, and the page says so: nothing has flown.
+
+### What it shows
+
+| step | pictures |
+|---|---|
+| 1. The wave leaves the antenna | a slice through two of your panel's patches, and the wave in 3D for the H and the V jack, both from the field solved for its copper |
+| 2. It meets the ground | Maxwell's equations solved for smooth ground, rough ground and a wall |
+| 3. The echo comes home | one sweep over a farm 300 m away, with the trace the receiver gets |
+| 4. Each distance becomes a tone | sweep, mixer, I and Q, FFT |
+| 5. The phase knows more than the size | past one reflector the size of the echo hardly changes while its phase turns 4.1 times |
+| 6. Adding up with the phase | the echoes as arrows laid head to tail, the rings each sweep paints on the ground, and the same samples without phase, with it, and with the track wrong by 1 cm |
+| 7. Two polarizations | who sends and who listens, what four kinds of things do to H and V, and the colour image |
+| 8. Height | why one pass is flat, two passes as rings of phase, sixteen passes as points in space |
+| 9. Where each step happens | the chip, board or program for each |
+
+### Two things to know
+
+- **One straight pass cannot give a 3D image.** Points on a circle round the track have the same distance all the way, so their phases never differ. The tutorial shows this, and then height from
+  two passes and full 3D from sixteen at different heights. That goes beyond what the first flights are planned for, and the page says so.
+- **The simulation taught something about this radar.** It looks at the ground 21.5 degrees above the horizon, and Brewster's angle for damp soil is 19.5. A wall and the ground therefore send back about 60 %
+  of an H wave and 0.2 % of a V wave. I had first given my barn 75 % in V; the solver showed the mistake.
+
+### How far it was checked
+
+- The simulated samples agree with a direct sum to 1 part in 10 million, and a reflector's echo with the radar equation to 0.1 %.
+- The solver for the ground agrees with Fresnel's equations to a few percent.
+- The barn's ridge comes out of the sixteen passes at 7.98 m (8 is true) and the mound's height out of two passes to 7 cm. The simulation knows its tracks exactly, which a real drone will not.
+- A fresh reader (another Claude, told only who the page is for) checked physics and clarity and found 16 points. Two were false statements of mine: how much power a corner reflector catches, and that a wall sends a
+  wave back from any direction. All 16 are mended or said on the page; the corrected text has had no second reader.
+- `tutorial/check_numbers.py` works out 43 numbers and looks for them in the README. `tutorial/make.py` made everything again from nothing in five and a half minutes, except the solved fields of the panel.
+- How strongly each thing on the farm reflects was chosen by me, within what is usual at 5 cm.
+
+A stale caption that said the panel of four was not designed yet is corrected. One lesson went into ai-pcb-design (a local commit): numbers written into prose get a script that looks for them.
+
+Sources: this repository's own scripts and solved fields; no outside text or picture was used.

@@ -112,6 +112,13 @@ each step himself.
                                      sent, or the head is ordered, say so at its top (STATE, ORDERED)**: ~/pcbs/CONSIGNMENT.md, for all his boards, points here
     python3 tools/bom.py             the bill of materials with today's stock and price (network)
 
+    python3 tutorial/make.py         everything the README's tutorial shows, made again: samples, images, waves, pictures (5 to 15 min; from=STEP: from there on)
+    python3 tutorial/radar.py test   the simulated radar against a direct sum and the radar equation (5 s). Without test: the farm's samples and image; passes: sixteen heights
+    python3 tutorial/check_numbers.py    every number the tutorial gives, computed, and whether README.md still says so (1 s). **Run it after a change of the sweep, the antennas or the flight**
+
+**The tutorial is in `README.md` ("How a flight becomes an image") and its scripts in `tutorial/`**: `radar.py` (the farm, the samples, the focusing), `bounce.py` (waves on the ground, FDTD, checked
+against Fresnel), `scene_farm.py` and `stills.py` (Blender, from the same farm), `fig_*.py` (the pictures, to `docs/images/sar/`), `panel_field.py` (the panel's near field, half an hour of openEMS).
+Everything in it is simulated, and it says so. What is made on the way lies in `tutorial/build/`, which git ignores.
 **The pod is `mech/`**: `settings.json` holds every choice, `parts.py` the bought bodies (each number says where it is from), `pod.py` the frame, the leads and the
 check; the pictures are drawn from the same solids, so they show what was checked. When a board's edge, holes or tall parts change, run `mech/build.py`.
 **The digitizer is `digitizer/gen/`**: `circuit.py`, `dlib.py` (parts), `fpga.py` (balls), `wires.py` (the connections again, by pin number); it uses the head's `model.py` and `lib.py`,
