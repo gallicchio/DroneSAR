@@ -299,7 +299,8 @@ still not ordered: it found two that wanted an answer in writing and none that c
 
 ### Airframes and mass
 
-**All masses here are estimates from memory, to be replaced by weighed parts.**
+**All masses here are estimates from memory, to be replaced by weighed parts.** Drawn on 2026-12-24 the pod comes to about 500 g, not 360: the frame, the
+heat plate and the tubes were not in this table. [docs/MECHANICS.md](docs/MECHANICS.md) has the list, and how the pod is built.
 
 | item | estimate |
 |---|---|
@@ -436,7 +437,7 @@ survey script's output.
 | The board-to-board connector under vibration | Standoffs beside it; a shake test on the bench before flight; the merged board if it proves a weakness |
 | Wi-Fi users near campus hear the sweep | Low power, antenna pointed away, short runs. Indoor devices are under their own detection threshold everywhere; outdoor ones within 160 to 260 m in the beam are not. **Not 5650 to 5725 MHz as a refuge** (first written here): those are Wi-Fi channels 132 to 144, where an access point that takes the sweep for a radar leaves its channel for half an hour. A sweep from 5735 MHz (160 MHz, 0.94 m) avoids them; one that stops at 5895 MHz stays off the vehicle links |
 | **Wi-Fi in the image** (new, 2026-12-24) | The larger half of the same problem: see "Flying sites" in section 2. Open land first; a listen-only flight; 14 dBi antennas (echoes rise, a field of emitters does not); the digitizer's filter and 50 MS/s; a burst detector in the stream; an X-band head as the answer for flying near buildings |
-| **Heat** (new, 2026-12-24) | The amplifier is a linear Wi-Fi part idling at 0.35 A; in the stack, with air on one face, its junction is over its limit (`sim/thermal.py`). A plate in the gap against the board's bare back; the amplifier's supply selectable to 3.4 V (R4101, R4102); a saturating amplifier on a second version |
+| **Heat** (new, 2026-12-24) | With the plate as drawn in [docs/MECHANICS.md](docs/MECHANICS.md) the junction comes to 148 C computed, limit 170; an amplifier at the top of its data sheet's current still passes the limit. The amplifier is a linear Wi-Fi part idling at 0.35 A; in the stack, with air on one face, its junction is over its limit (`sim/thermal.py`). A plate in the gap against the board's bare back; the amplifier's supply selectable to 3.4 V (R4101, R4102); a saturating amplifier on a second version |
 
 ## 14. Open questions for Jason
 
@@ -444,6 +445,7 @@ Answered on 2026-12-23 (Prompt 3 in [CLAUDE_CODE_CHAT.md](CLAUDE_CODE_CHAT.md)):
 GNSS modules, GPU, sites, licence, power, names. They are in section 2. Still open, none
 blocking the design:
 
+0. **The Tarot's rails**: their diameter, their distance, and what hangs between them. The pod's top plate has slots for clamps, not clamps.
 1. **The Part 97 point** (section 9) before the first radiated test: Jason's to settle.
 2. ~~A buffer on the head, or the rule alone?~~ **The rule alone; the buffer goes on the rev B list** (Jason, Prompt 12, 2026-12-24:
    "I have no strong opinion on the things to decide. Your Defaults sound good."). The same answer confirms the X-band order of
@@ -502,4 +504,6 @@ Tasks 1 to 5 (stage 0's models, the survey, the interface, the schematic) were d
    of the head's chips made from their data sheets by another hand. It found five rules the interface did not have (a second
    clock, a wait after a reset, lock before ramp, read-back tried both ways, the trigger's unknown delay) and no reason to
    change the head. Not run on hardware; no I2C yet. The digitizer takes `head_ctrl.v` as it is.
+3e. The pod ([docs/MECHANICS.md](docs/MECHANICS.md)), drawn on 2026-12-24 and tested for clashes against both boards' own files. Next: Jason measures the
+   Tarot's rails; one set is printed and the bare boards are screwed into it; the converter for the Raspberry Pi and the leads' plugs are chosen and measured.
 4. The first head on the bench: [docs/BRINGUP.md](docs/BRINGUP.md).

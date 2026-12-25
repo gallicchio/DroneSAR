@@ -32,12 +32,15 @@ INSTEAD = {
     STOCK + "Package_DFN_QFN.3dshapes/TQFN-24-1EP_4x4mm_P0.5mm_EP2.1x2.1mm.step": STOCK + "Package_DFN_QFN.3dshapes/QFN-24-1EP_4x4mm_P0.5mm_EP2.6x2.6mm.step",
     STOCK + "Package_DFN_QFN.3dshapes/VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm.step": STOCK + "Package_DFN_QFN.3dshapes/WQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm.step",
     STOCK + "Package_SO.3dshapes/HVSSOP-8-1EP_3x3mm_P0.65mm_EP1.57x1.89mm.step": STOCK + "Package_SO.3dshapes/MSOP-8-1EP_3x3mm_P0.65mm_EP1.68x1.88mm.step",
+    STOCK + "Package_DFN_QFN.3dshapes/Texas_RPU0010A_VQFN-HR-10_2x2mm_P0.5mm.step": STOCK + "Package_DFN_QFN.3dshapes/Texas_RUN0010A_WQFN-10_2x2mm_P0.5mm.step",
+    STOCK + "Package_SO.3dshapes/HTSOP-8-1EP_3.9x4.9mm_Pitch1.27mm.step": STOCK + "Package_SO.3dshapes/HTSOP-8-1EP_3.9x4.9mm_P1.27mm.step",
     STOCK + "Oscillator.3dshapes/Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm.step": OURS + "OSC_3.2x2.5.wrl",
 }
 VIEWS = {"angle": ("head_3d", 1800, 1200), "top": ("head_front", 1800, 1140), "bottom": ("head_back", 1800, 1140)}
 
 
 def without_vias(s):
+    """The board file without its vias, for the print (tools/render_scene.py says why)."""
     out, inside = [], False
     for line in s.split("\n"):                                          # KiCad writes one item to a tab's depth: "\t(via" to "\t)"
         if line == "\t(via":
@@ -51,26 +54,28 @@ def without_vias(s):
     return "\n".join(out)
 
 
-def scene():
-    """The copy with every body in place, exported, and the print by itself from a copy without vias. Returns the two paths."""
+def scene(pcb=BI.PCB, stem="", known=()):
+    """The copy with every body in place, exported, and the print by itself from a copy without vias. Returns the two paths. known: bodies left out, because the
+    caller has its own (tools/render_stack.py draws the digitizer's two large connectors)."""
     os.makedirs(WORK, exist_ok=True)
-    s = open(BI.PCB, encoding="utf-8").read()
+    s = open(pcb, encoding="utf-8").read()
     for a, b in INSTEAD.items():
         s = s.replace(a, b)
-    s = s.replace("${KIPRJMOD}", os.path.dirname(BI.PCB))
+    s = s.replace(OURS, os.path.join(os.path.dirname(BI.PCB), "lib", "DroneSAR-C.3dshapes") + "/").replace("${KIPRJMOD}", os.path.dirname(pcb))
     stock = os.path.join(kienv.share(), "3dmodels") + "/"
+    s = re.sub(r'\(model "([^"]+)"(?:[^()]|\([^()]*(?:\([^()]*\)[^()]*)*\))*\)', lambda m: "" if any(k in m.group(1) for k in known) else m.group(0), s)
     missing = sorted({m for m in re.findall(r'\(model "([^"]+)"', s) if not os.path.exists(m.replace(STOCK, stock))})
     if missing:
         raise SystemExit("no such body, so the part would be missing from the picture:\n  " + "\n  ".join(missing))
-    copy, glb = os.path.join(WORK, "board.kicad_pcb"), os.path.join(WORK, "board.glb")
+    copy, glb = os.path.join(WORK, stem + "board.kicad_pcb"), os.path.join(WORK, stem + "board.glb")
     open(copy, "w", encoding="utf-8").write(s)
-    bare, ink = os.path.join(WORK, "novias.kicad_pcb"), os.path.join(WORK, "print.glb")
-    open(bare, "w", encoding="utf-8").write(without_vias(s))
+    bare, ink = os.path.join(WORK, stem + "novias.kicad_pcb"), os.path.join(WORK, stem + "print.glb")
+    open(bare, "w", encoding="utf-8").write(without_vias(s) if "\n\t(via\n" in s else s)
     jobs = [["-o", ink, "--include-silkscreen", "--no-components", "--no-board-body", bare],
             ["-o", glb, "--include-tracks", "--include-pads", "--include-zones", "--include-silkscreen", "--include-soldermask", "--fill-all-vias", copy]]
     with ThreadPoolExecutor(2) as pool:
         said = "".join(pool.map(lambda j: kienv.run_cli(["pcb", "export", "glb", "-f"] + j), jobs))
-    if "Could not add" in said or "not found" in said:
+    if not known and ("Could not add" in said or "not found" in said):
         raise SystemExit(said)
     return glb, ink
 

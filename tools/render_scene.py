@@ -31,6 +31,7 @@ MATERIALS = [
     ((0.435, 0.398, 0.316), "mark", (0.55, 0.52, 0.45), 0, 0.5),
     ((0.015, 0.015, 0.015), "plastic", (0.020, 0.020, 0.022), 0, 0.42),
     ((0.061, 0.061, 0.061), "plastic", (0.022, 0.022, 0.024), 0, 0.42),
+    ((0.095, 0.42, 0.167), "lens", (0.10, 0.45, 0.17), 0, 0.3),
     ((0.007, 0.008, 0.009), "resistor", (0.012, 0.012, 0.014), 0, 0.30),
 ]
 # view -> azimuth of the camera (0: from the header's edge, 90: from the receive jacks), its height, lens in mm (0: orthographic)
@@ -187,4 +188,5 @@ def main():
         print("rendered", view)
 
 
-main()
+if __name__ == "__main__":
+    main()

@@ -98,13 +98,13 @@ after the first tests; the covers snap on and off.
   | the same, 100 mW | 137 C | 67 C |
   | the same, an amplifier at the top of its data sheet's current | **186 C** | 72 C |
   | **stacked on the digitizer, the fan reaching the top face only** | **186 C** | 98 C |
-  | the same with a plate in the gap against the back | 128 C | 67 C |
+  | the same with a plate in the gap against the back, at its drawn shape ([`sim/plate.py`](../sim/plate.py)) | 148 C | 75 C |
   | still air, 250 mW | **200 C** | 113 C |
   | still air, amplifier asleep | 74 C; 128 C in the low-noise amplifiers | 83 C |
   | stacked, top face only, the amplifier on 3.4 V (its current there is a guess) | 110 C | 87 C |
 
   So: **never run the board without a fan**, amplifier on or off. In the stack the back needs its own way out: the back under the amplifier and the regulators is flat ground, bare of
-  parts, for a plate on a thermal pad (the header sets the gap). And the amplifier's supply can be moved from 5.0 to 3.4 V by moving one resistor (R4101 to R4102, beside U41), which by
+  parts, for a plate on a thermal pad (the header sets the gap; the plate is drawn in [MECHANICS.md](MECHANICS.md)). And the amplifier's supply can be moved from 5.0 to 3.4 V by moving one resistor (R4101 to R4102, beside U41), which by
   an estimate halves its heat and costs some 3 dB of the power to be had: its data sheet allows 3.15 to 5.5 V and gives curves at 5 V only, so it is a bench trial (BRINGUP.md, step 8b).
 
 ## The echoes

@@ -50,6 +50,14 @@ Each with why it matters and what waits on it. Papers and other people's files g
 | The FCC's licence search for Part 90 radiolocation at 10.0 to 10.5 GHz within some 10 km of each flying site | Licensed FMCW perimeter radars at substations and plants: one within 3 km raises our noise 14 dB when the beams meet, and our sweep cuts its range. They are site licences, so a search by place finds them. (The survey did not send a place to any outside service.) |
 | JLCPCB's price for two-layer RO4350B, 0.51 mm, 100 x 100 mm and 100 x 60 mm, five pieces, from the order form | The antennas' feed boards (**RO4350B confirmed by Jason, 2026-12-24**). The notice of 2023 said from $99.50; prices changed in June 2026 and the form needs a login |
 
+## To measure, for the pod
+
+| what | why |
+|---|---|
+| The Tarot X6's rails: diameter, distance between them, length, and how far the legs' tops stand from the middle; what hangs there now | The pod's top plate has slots for clamps and no clamps yet; no shop's page gives the rails ([MECHANICS.md](MECHANICS.md)) |
+| The SparkFun ZED-F9P module you would fly: its holes, and which way its SMA looks | It is drawn from the shop's outline, 43.5 by 43.2 mm; the holes are a guess |
+| A straight and a right-angle SMA plug for 0.141 in cable: length from the nut's face to where the cable comes out | The leads' lengths rest on 10 and 12 mm, estimates |
+
 ## To buy
 
 The table is in [PARTS.md](PARTS.md): three parts to send to JLCPCB, and the jacks, frames and header that are soldered by hand. Prices for the

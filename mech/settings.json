@@ -1,0 +1,107 @@
+{
+ "gap_boards": 11.0,
+ "gap_carrier": 10.0,
+ "carrier_t": 3.0,
+ "gap_pi": 18.0,
+ "pi_inset": 3.0,
+ "pi_shift": 0.0,
+ "plate": {
+  "t": 2.0,
+  "pad": 1.0,
+  "wing": 26.0,
+  "rise": 22.0,
+  "north": 7.5,
+  "south": 34.2,
+  "east": 92.0,
+  "foot_east": 36.0
+ },
+ "ethernet_loop": 0.72,
+ "ethernet_d": 3.6,
+ "antenna": {
+  "spacing": 216.0,
+  "y": 62.0,
+  "z": -20.0,
+  "tilt": 12.0,
+  "tilt_min": 8.0,
+  "tilt_max": 20.0,
+  "tube_v": 32.0,
+  "arm_t": 4.0,
+  "jack": 9.5,
+  "rx_turned": false
+ },
+ "tube": {
+  "d": 10.0,
+  "wall": 1.0,
+  "long": 320.0
+ },
+ "web": {
+  "x": 52.0,
+  "t": 5.0,
+  "lug": 10.0,
+  "top": 26.0,
+  "leg": 52.6
+ },
+ "windows": [
+  [
+   -26.0,
+   9.0
+  ],
+  [
+   26.0,
+   9.0
+  ]
+ ],
+ "gnss": [
+  -14.0,
+  28.0
+ ],
+ "converter": [
+  41.0,
+  -21.5
+ ],
+ "coax": {
+  "d": 3.6,
+  "speed": 0.7,
+  "loss": 0.98,
+  "bend": 12.5,
+  "grams": 32.0
+ },
+ "leads": {
+  "TX_H": {
+   "head": "J1",
+   "net": "H",
+   "panel": "tx",
+   "head_elbow": true,
+   "head_turn": -40,
+   "panel_elbow": true,
+   "panel_turn": 180
+  },
+  "TX_V": {
+   "head": "J2",
+   "net": "V",
+   "panel": "tx",
+   "head_elbow": true,
+   "head_turn": 14,
+   "panel_elbow": true,
+   "panel_turn": 180
+  },
+  "RX_1": {
+   "head": "J3",
+   "net": "H",
+   "panel": "rx",
+   "head_elbow": false,
+   "panel_elbow": false
+  },
+  "RX_2": {
+   "head": "J4",
+   "net": "V",
+   "panel": "rx",
+   "head_elbow": false,
+   "panel_elbow": false
+  }
+ },
+ "beam": [
+  37,
+  36
+ ]
+}

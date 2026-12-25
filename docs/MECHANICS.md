@@ -1,0 +1,177 @@
+# The pod: how it all goes together
+
+**Drawn and checked against itself on 2026-12-24; nothing is printed, bought or weighed.** The boards on each other, the plate that takes the head's heat, the
+two antenna panels, every lead, and what meets the aircraft. The numbers are computed by `mech/pod.py` from the boards' own files and `mech/settings.json`.
+
+    python3 mech/build.py            the solids, the clash check at three tilts, lengths, bends, weight, the printed parts (45 s)
+    python3 mech/prove.py            plants eight faults and sees that the check finds them (40 s)
+    python3 tools/render_stack.py    the pictures below (KiCad's export and Blender); quick: rough ones
+    ~/.local/micromamba/envs/em/bin/python sim/plate.py     the heat plate (2 s)
+
+| the stack | the same, drawn apart, from underneath |
+|---|---|
+| ![the three boards on each other](images/stack_above.png) | ![drawn apart](images/stack_apart.png) |
+
+| the pod, from the side that is looked at | from behind |
+|---|---|
+| ![the pod from the front](images/pod_front.png) | ![the pod from behind](images/pod_back.png) |
+
+*The head is its real board. The digitizer is its board file, as far as its layout has come. The Raspberry Pi is drawn from its maker's sheet of dimensions.*
+
+## The stack
+
+From the top: the RF head, the digitizer, the Raspberry Pi. Heights from the head's top face:
+
+| from | to | mm | why |
+|---|---|---|---|
+| shield covers | head's top | 6.0 | Laird's covers |
+| head | digitizer | 11.0 | the header's 2.54 mm of plastic in an 8.5 mm socket; a standard spacer |
+| digitizer | carrier ring | 10.0 | a standard spacer; the ring is notched for the Ethernet jack |
+| digitizer | Raspberry Pi's board | 18.0 | the Ethernet jack is 13.5 mm high; the Raspberry Pi's soldered pins stand 2.1 mm out of its back |
+| the whole stack | | 55 | without a drive for the Raspberry Pi |
+
+**The digitizer's parts look down.** Its Ethernet jack is higher than the 11 mm between the boards, so it cannot look at the head. That leaves the digitizer's
+upper face as bare ground, a shield between its own switching converters and the head, and it leaves room for the heat plate.
+
+**The Raspberry Pi hangs upside down.** Then its processor looks into the open air under the pod and not at the digitizer, its card and drive can be reached,
+and a second ground plane lies between its switching converters and the digitizer's amplifiers. Its jacks look the same way as the digitizer's, so the Ethernet lead is
+one short loop. The price: its USB and Ethernet jacks (15.8 mm) are the lowest thing under the stack, and somebody has to turn the pod over to read the print.
+
+**Its holes are not the boards' holes** (58 by 49 against 93 by 51), on purpose: a Raspberry Pi must never go on the head's header, which has the battery's voltage on
+it. So a printed ring carries it.
+
+**The converter for the Raspberry Pi** stands on edge beside it: 5 V at 5 A from the same battery lead. None is chosen. Through its USB-C jack the
+Raspberry Pi 5 limits its own USB jacks to 0.6 A unless the supply says it can give 5 A or a setting says so (from memory: to be read in its documents when the converter is chosen).
+
+## The head's heat
+
+The head makes 8.4 W and its back is bare but for the header. A plate of 2 mm aluminium on a 1 mm silicone pad covers the transmitter, the receivers and the regulators, and
+runs out past the west edge, the one with no jack, where a wing stands up. The amplifier is 24 mm from that edge. Computed ([`sim/plate.py`](../sim/plate.py); the
+air's part is a guess), with 40 C around it:
+
+| case | heat | board, mean | amplifier's junction (limit 170 C) |
+|---|---|---|---|
+| no plate, a fan on the head's top only | 8.4 W | 88 C | **174 C** |
+| the plate without its wing | 8.4 W | 84 C | 159 C |
+| **the plate as drawn**, a fan or the propellers' wash | 8.4 W | 75 C | **148 C** |
+| the same, 100 mW sent | 7.8 W | 72 C | 132 C |
+| the same, strong wash | 8.4 W | 62 C | 135 C |
+| the same, an amplifier at the top of its data sheet's current | 9.4 W | 79 C | **174 C** |
+| still air: the bench without a fan | 8.4 W | 117 C | **190 C** |
+
+- **It is worth 26 degrees.** [LAYOUT.md](LAYOUT.md) had said 46 to 58, from a plate guessed at 0.30 W/K before one was drawn. At its drawn shape it is 0.13.
+- **An amplifier at the top of its data sheet's current still passes 170 C**, by a few degrees. For such a part: 100 mW, or a finned heat sink stuck on the wing (three times its area takes
+  8 degrees off), or the bench trial of the amplifier at 3.4 V.
+- A larger wing hardly helps (1 or 2 degrees). **Air through the gap between the boards does** (10 degrees), so nothing may close the gap's north side.
+- Still: never without moving air.
+
+## The antennas
+
+**Two equal panels side by side along the track, one sending, one receiving**, both on two tubes: the upper one is the hinge, the lower one sets the lean.
+
+| | |
+|---|---|
+| looking | across the track and down; 12 degrees below the horizon, to be set from 8 to 20 |
+| middle to middle | 216 mm; less does not clear the side plates, more is a longer tube |
+| panel | 90 by 90 mm, 2 boards with 3 mm of air ([ANTENNA.md](ANTENNA.md)), its two jacks on the back |
+| holds | four nylon M3 screws a panel, 82 mm apart, into printed arms clamped round the tubes |
+
+- **Why side by side and not one above the other:** the pod stays 95 mm high, which is what fits under an airframe. Isolation between the two is the number that decides:
+  56 dB is wanted at 250 mW ([ANTENNA.md](ANTENNA.md)). **What two of these panels have at 216 mm is not known yet**: the field solver is at work on it.
+- **Why tubes:** the best distance and the best lean are not known until the panels are measured. On tubes both are set with a screwdriver, and the first experiment (coupling against distance) needs
+  no new part. The lean is locked by a screw through a slot, not by friction.
+- **Glass-fibre tubes first, not carbon.** Carbon conducts, and a conductor along the track joins the two panels in just the direction in which the H antennas are polarized. Whether that
+  costs isolation is a ten-minute measurement; glass is the safe one to begin with.
+- **The aircraft flies sideways**, its nose toward the ground that is looked at. A multirotor does not mind, and its legs (left and right on the Tarot) are then
+  90 degrees out of the beam and not in the middle of it. With the pod turned a quarter turn the nose flies first and one leg stands in front of the antennas.
+- **What stands near the beams**, computed for a sketch of a 960 mm hexacopter (`mech/aircraft.py`; the half-power beam ends 18 degrees off its middle):
+
+  | | nearest to the beam's middle | away |
+  |---|---|---|
+  | propellers | 25 degrees, straight above | 65 cm |
+  | the two forward arms and their motors | 26 degrees | 45 cm |
+  | the middle's plates | 51 degrees | 12 cm |
+  | legs, to the left and right | 62 degrees | 35 cm |
+
+  So nothing is in the main beam and the propellers are on its upper shoulder. Their echo comes from under 1 m, at a kilohertz or so, where the head's high-pass
+  filters take it out. To be looked for in the first recordings.
+
+![the pod under a sketch of a hexacopter, the half-power beams in blue](images/pod_flying.png)
+
+## The leads
+
+| lead | from the head | to the panel | cable | tightest bend | delay | loss in the cable |
+|---|---|---|---|---|---|---|
+| TX H | J1, north edge | sending panel, H jack | 51 mm | 26 mm | 0.24 ns | 0.05 dB |
+| TX V | J2, north edge | sending panel, V jack | 39 mm | 16 mm | 0.18 ns | 0.04 dB |
+| RX 1 | J3, east edge | receiving panel, H jack | 55 mm | 18 mm | 0.26 ns | 0.05 dB |
+| RX 2 | J4, east edge | receiving panel, V jack | 91 mm | 33 mm | 0.43 ns | 0.09 dB |
+
+(Cable between the plugs; each plug adds about a tenth of a decibel and 10 mm of its own, an estimate.)
+
+- **0.141 in hand-formable coax** (sold as RG-402 with a tinned braid), jacketed, with SMA plugs: some 1.0 dB a metre at 5.8 GHz (0.91 at 5 GHz by Multicomp's sheet,
+  scaled by the root of the frequency), bent once to 12.5 mm or more. RG-316 would lose 2.6 dB a metre (from Fairview's 54.5 dB per 100 ft at 3 GHz, scaled the same way), is rated to 3 GHz by Pasternack, and moves. **A lead that
+  keeps its shape also keeps its phase**, and a phase that shakes with the motors is what a radar image cannot stand.
+- **All four stay under half a nanosecond**; the way from the transmitter through both leads and the air between the panels is then about 1.5 ns, where the head's numbers allow 5.
+- The two transmit leads begin with right-angle plugs, because the jacks point at the ground between the panels; the receive leads need none.
+- **They pass through nothing and rub on nothing** in the model at any lean from 8 to 20 degrees. Changing the lean by more than 5 degrees moves a panel's jack by up to 6 mm: loosen the plugs first.
+- Torque: 0.56 N m (5 in lb) for brass SMA nuts, with a wrench, and a dab of removable thread lock for flight.
+
+| other leads | from | to |
+|---|---|---|
+| battery | an XT60 split off the aircraft's 4S to 6S pack | the digitizer's XT60 at the west edge, and the Raspberry Pi's converter |
+| 5 V | converter | the Raspberry Pi's USB-C, south side, 10 cm |
+| Ethernet | the digitizer, west edge | the Raspberry Pi, west edge: a loop that stands 37 mm out with short boots |
+| GNSS | the digitizer's 6-pin plug | the ZED-F9P module under the mount |
+| GNSS antenna | the module's SMA, through the east side plate's window | an antenna on top of the aircraft, with a clear sky |
+| autopilot | the digitizer's other 6-pin plug, listening only | a serial port of the autopilot |
+
+## Navigation: what has to be stiff
+
+The motion sensor on the digitizer, the head and both panels are screwed to each other and move as one body. Any damper goes **between the pod and the aircraft**, never inside the pod. The GNSS antenna is
+not on that body: the vector from it to the panels has to be measured (to a centimetre, which autofocus then takes over), and it changes by what the dampers give.
+
+## Meeting the aircraft
+
+The top plate has holes at 30.5 by 30.5 mm (M3) for a small frame and four slots each side for rail clamps or damper balls.
+**What only Jason can measure: the Tarot's rails** (their diameter and distance), and what is under the 650-class frame. The web has the X6's frame, not its rails: 960 mm across, legs 395 mm high by one shop's listing.
+The pod is 95 mm high.
+
+## Weight
+
+| | g | from |
+|---|---|---|
+| printed parts: carrier 8, four arms 40, two side plates 38, two collars 6, mount 21 | 111 | volume, solid PETG |
+| two panels | 35 | volume |
+| two glass-fibre tubes, 320 mm | 34 | volume |
+| heat plate and pad | 33 | volume |
+| spacers, screws, nuts (aluminium spacers) | 16 | volume |
+| coaxial cable, eight plugs, four jacks | 44 | volume, and an estimate of 3 g each |
+| the head with frames and covers; the digitizer; the Raspberry Pi 5 | 141 | estimates: 50, 45, 46 |
+| GNSS module 7, its antenna and lead 40, converter 12, Ethernet lead 10, battery's plug and lead 15 | 84 | the module: SparkFun's listing; the rest estimates |
+| **together** | **about 500** | |
+
+**That is over the 350 g that [PLAN.md](../PLAN.md) set for a 7-inch aircraft.** On the Tarot it does not matter. What would bring it down: printed parts with ribs, thinner tubes, and the Raspberry Pi as a compute module.
+
+## Stiffness, by hand
+
+- The tubes carrying the panels: some 450 Hz (two glass tubes 10 by 8 mm, 35 GPa, 50 g a panel at 54 mm from the plate). Not the weak place.
+- **The side plates are**: 5 mm of PETG, swaying along the track with both panels on them, come to about 140 Hz, inside a multirotor's 50 to 200 Hz. In carbon-filled nylon or PETG some 200 Hz; as 3 mm aluminium
+  about 390. Print the first pair to try the fit, and tap it with the panels on before it flies.
+
+## What the check sees, and what it does not
+
+It takes every part of the head and of the digitizer as a box from the board file with a height from a table, the connectors from their makers' drawings, the
+Raspberry Pi from its maker's drawing ("all dimensions are approximate"), and looks for two bodies nearer than 0.4 mm that are not meant to touch. It does not know tolerances, how a print shrinks, fingers and wrenches, or
+the heights that are only an estimate (the plugs' lengths, the converter, the GNSS module's holes: marked in `mech/parts.py`).
+
+It has found, so far: the sketch's Ethernet jack and XT60 facing into the board; panels too close for the side plates at 200 mm; two transmit leads through each other; the converter inside the Raspberry Pi's card.
+
+## Open
+
+1. **The digitizer is still being laid out.** The check runs on its board file as it is each time; when a connector or its edge moves, run it again. A board 8 mm deeper to the south, which
+   its layout asks for, was tried and fits.
+2. The rails of the Tarot; the frame of a 7-inch aircraft if one is chosen.
+3. The plugs, the converter, a drive for the Raspberry Pi (its board goes under the Raspberry Pi and adds some 22 mm): choose, measure, put into `mech/parts.py`.
+4. A cover against rain and dust. None is drawn; it must not close the gap's north side, nor lie in front of the panels.
+5. Print one set, screw the bare boards in, bend the first lead over it.

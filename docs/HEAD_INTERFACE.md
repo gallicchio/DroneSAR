@@ -49,7 +49,7 @@ standoffs have to make that impossible, not a label.
 | height over the head's top | the shield covers: 6.0 over the transmitter and receivers, 5.1 over the synthesizer (Laird's catalogue) |
 
 The digitizer lies under the head, parts facing down or away from the head's flat back. Between them air has to pass, **or a plate has to lie against the head's bare back**: the head makes 8.4 W, and with air on its top face
-only the amplifier passes its limit ([LAYOUT.md](LAYOUT.md)). The digitizer's mechanical design owns that gap. Two boards with the same header and different pins must not fit each other: the holes at 93 by 51 are no Raspberry Pi's (58 by 49).
+only the amplifier passes its limit ([LAYOUT.md](LAYOUT.md)). The digitizer's mechanical design owns that gap; [MECHANICS.md](MECHANICS.md) fills it: 11 mm, a 2 mm plate on a 1 mm pad, a wing past the west edge. Two boards with the same header and different pins must not fit each other: the holes at 93 by 51 are no Raspberry Pi's (58 by 49).
 
 ## Echoes
 

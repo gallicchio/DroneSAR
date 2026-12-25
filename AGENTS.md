@@ -41,6 +41,7 @@ each step himself.
 | [`docs/DIGITIZER.md`](docs/DIGITIZER.md) | The second board: each choice with its trade-off, how its circuit was checked, the rules for its FPGA |
 | [`gateware/README.md`](gateware/README.md) | The head's controller in Verilog, the host's driver in Python, the models they are tested against, and what the tests found |
 | [`docs/BRINGUP.md`](docs/BRINGUP.md) | The first head on the bench: ten steps, what each should show, what it means if it does not |
+| [`docs/MECHANICS.md`](docs/MECHANICS.md) | The pod: the three boards on each other, the head's heat plate, where the antenna panels stand, every lead, the weight, what is not known |
 | [`docs/ANTENNA.md`](docs/ANTENNA.md) | The antennas: what is asked, how many patches, how they are fed, what the field solver says so far |
 | [`docs/XBAND.md`](docs/XBAND.md) | The X-band head's plan: what changes at 10 GHz, which parts, what is not known. [`docs/reference/XBAND_PARTS.md`](docs/reference/XBAND_PARTS.md) and [`XBAND_RULES.md`](docs/reference/XBAND_RULES.md) are the surveys under it |
 | [`docs/reviews/`](docs/reviews/) | What outside readers found, and what was done about each. **`2026-12-24-before-the-order.md`**: every gate with what it cannot see, the likeliest ways the first board fails, and the steps before paying |
@@ -83,6 +84,10 @@ each step himself.
     gateware/build.sh                the bench bitstream for ECP5-2ADC-2DAC (1 min; yosys, nextpnr-ecp5, ecppack)
     cd firmware && python3 -m dronesar_head.lmx2491     the synthesizer's registers for the sweep, and the quiet start frequencies
     python3 tools/render.py          the README's pictures of the board as it is now, by KiCad's export and Blender (minutes; quick: rough ones in head/build/render; sheets: the schematic's)
+    python3 mech/build.py            the pod: solids from the boards' own files and mech/settings.json, clashes at three leans, leads, weight, the parts to print (45 s)
+    python3 mech/prove.py            plants eight faults in the pod and sees that the check finds them (40 s)
+    python3 tools/render_stack.py    pictures of the stack, the pod, a panel (stack, pod, flying, panel; quick: rough, in head/build/render). Run mech/build.py first
+    $EM sim/plate.py                 the heat plate as drawn: the amplifier's temperature in the stack (2 s)
     python3 digitizer/gen/circuit.py the digitizer's circuit: checks, power tree (1 s)
     python3 tools/prove_digitizer.py plants faults in it (5 s); sweep: exchanges every two neighbouring pins (15 s)
     $EM sim/digitizer_frontend.py    the digitizer from the head's pair to the converter (10 s); search: other values
@@ -92,6 +97,8 @@ each step himself.
                                      sent, or the head is ordered, say so at its top (STATE, ORDERED)**: ~/pcbs/CONSIGNMENT.md, for all his boards, points here
     python3 tools/bom.py             the bill of materials with today's stock and price (network)
 
+**The pod is `mech/`**: `settings.json` holds every choice, `parts.py` the bought bodies (each number says where it is from), `pod.py` the frame, the leads and the
+check; the pictures are drawn from the same solids, so they show what was checked. When a board's edge, holes or tall parts change, run `mech/build.py`.
 **The digitizer is `digitizer/gen/`**: `circuit.py`, `dlib.py` (parts), `fpga.py` (balls), `wires.py` (the connections again, by pin number); it uses the head's `model.py` and `lib.py`,
 so a change to those is a change to both boards: run both circuits. **The head's circuit is `head/gen/circuit.py`** (parts in `lib.py`, their pins from the data sheets); the KiCad files are written
 from it and are never edited by hand. **The layout is three plans**: `place.py` (where parts stand), `rfplan.py` (every 50 ohm line), `copper.py` (the rest,

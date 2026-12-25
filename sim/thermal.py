@@ -45,7 +45,8 @@ PARTS = {
 PA = {0: (0.0, 0.0), 100: (0.50, 2.3), 250: (0.66, 2.8), 600: (0.88, 3.2)}
 HOT = 650.0 / 520.0
 SINK = 0.08                                             # W/K: a 20 by 20 mm heat sink taped to the back under the PA, about 12 K/W in moving air (estimate)
-PLATE = 0.30                                            # W/K: an aluminium plate in the gap to the digitizer, on a pad against the bare back (estimate)
+PLATE = 0.13                                            # W/K: the plate of docs/MECHANICS.md, as sim/plate.py computes it at its drawn shape (74 C mean here, 75 there; that script has the
+#                                                         amplifier 7 C hotter, and is the one to believe). 0.30 stood here, a guess, and gave 128 C
 # air W/m2K, faces the air reaches, mW sent, a hot part?, sink W/K, the amplifier's supply, what it is, does the design rest on it?
 CASES = (
     (10, 2, 0, False, 0, 5.0, "still air, amplifier asleep", False),

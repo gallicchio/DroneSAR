@@ -53,3 +53,6 @@ __pycache__/
 /design_reviews/*/work/big/
 /design_reviews/*/work/*.log
 /design_reviews/*/work/netlist/
+
+# The mechanics: meshes for the check and the pictures; mech/print/ is kept.
+/mech/build/
