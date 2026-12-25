@@ -41,13 +41,13 @@ P = dict(
     er=3.66, h=0.508, tand=0.0037,                      # the feed board: RO4350B, 20 mil, its design permittivity
     size=90.0, corner=3.0,                              # both boards, square
     dx=35.0, dy=37.0,                                   # between patch centres
-    L=17.90, Ly=18.25,                                  # the patch (series n: antenna/sim/results/n_H.json, n_V.json)
+    L=17.86, Ly=18.33,                                  # the patch (series u: docs/ANTENNA.md; join.py put it with the feed)
     gap=3.0, tp=0.6, er_p=4.4, tand_p=0.02,             # air; the patch board
     # the slots, about the patch's centre, for a patch whose H line comes from the left and V line from below (series n)
-    ls=7.75, ws=0.8, lb=3.4, wb=0.8, off=3.0, lst=3.0, wst=1.12,
-    tee=4.5, lsb=8.7, lbb=3.95, lstb=2.05, wstb=2.0,
+    ls=7.75, ws=0.8, lb=3.4, wb=0.8, off=3.0, lst=2.9, wst=1.12,
+    tee=4.5, lsb=8.7, lbb=3.95, lstb=2.15, wstb=2.0,
     # line widths: 50 ohm, and the quarter-waves' 35.4 and 70.7 ohm (feed.py says what each is by formula)
-    w50=1.12, w35=1.87, w71=0.60, wdc=0.25,
+    w50=1.12, w35=1.87, w71=0.72, wdc=0.25,
     w71v=0.80,                                          # V's narrow quarter waves, wider than 70.7 ohm asks: they fit the patch as the panel has it (sim/join.py)
     lam=31.20,                                          # a wavelength on the 50 ohm line at f0 (feed.py)
     q35=8.65,                                           # V's wide quarter wave: 7.45 by formula, but it begins 1.3 mm out from the bar's middle (sim/split.py)

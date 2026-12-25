@@ -1,8 +1,8 @@
-# The antennas (DroneSAR-A), begun
+# The antennas (DroneSAR-A)
 
-**Begun 2026-12-24 on Jason's word. What exists: the plan's numbers (`sim/antenna_plan.py`, textbook models) and one patch in a 3D
-field solver (`antenna/sim/element.py`). What does not: a panel, its feed network, a board, a measurement.** Every figure below is
-computed, and says by what.
+**One panel of four patches, two polarizations, 90 x 90 mm, drawn as two KiCad boards (`antenna/hardware/`) by a generator (`antenna/gen/`) and solved whole in
+a 3D field solver (`antenna/sim/`). Nothing is ordered, built or measured, and the first two panels are to be ordered as a trial** ([why, and how to trim one](#how-far-to-trust-the-frequency-and-how-to-trim-a-built-panel)). Every figure below is computed, and says by what. What to know to place a panel (jacks, holes,
+depth, coupling) is on one page: [`antenna/PANEL_NUMBERS.md`](../antenna/PANEL_NUMBERS.md).
 
 ## What the radar asks
 
@@ -36,7 +36,7 @@ lined up. From `sim/antenna_plan.py` (the gain column is for the low-loss feed b
 
 (Gain: the script's directivity, less the feed's loss on the low-loss board, 0.2 dB in the patch and 0.3 dB for jack, splits and
 mismatch. The field solver's single patch has 10.3 dBi where the textbook model has 8.8, because its ground plane is finite; the
-panel's figure waits for the panel's solve.)
+panel solved whole has 13.4 to 14.3, below.)
 
 **Two rows, because of the ground below.** One row is 70 degrees high and only 16 dB down straight below; two rows are 36 degrees
 high, 21 dB down, and put their first null 44 degrees under the beam, which is the near edge of the swath when the panel leans 12
@@ -145,7 +145,7 @@ What the solves have taught so far, in the order they were run on 2026-12-24:
 | j | 17.92 mm, with the mesh corrected | Higher again: the H port at 5.87 GHz (52 dB deep; 14 dB or better from 5.73 to 6.01 GHz, 4.8 %), the V port at 5.94 GHz and only 17 dB deep, its short wide stub now out of tune. The ports at -45 dB; cross-polarization 24 to 28 dB down. **So the mesh, not the copper, has been setting the last 1 to 2 % of frequency all day**, and more tuning on this mesh is not worth its fifteen minutes: the next solve is this case on a finer one |
 | k | series j on a mesh one and a half times finer in the plane (0.13 mm at the edges where j had 0.2; 2.0 million cells, 23 minutes a port) | **The corrected mesh was right to 10 and 20 MHz**: the H port at 5.86 GHz (14 dB or better from 5.72 to 5.99 GHz, 4.7 %), the V port at 5.92 GHz (5.78 to 6.05 GHz, 4.7 %) and now 29 dB deep, so its stub was not out of tune: series j's mesh had been too coarse for a stub 2 mm wide. The ports at -44 dB; cross-polarization 24 to 29 dB down; 93 %. **The two ports sit 60 MHz apart and both too high**, by 65 and 125 MHz at the middle of their 14 dB widths |
 | l | **the patch no longer square**: 18.02 mm along x, which the H port's resonance follows, and 18.11 mm along y for the V port; the finer mesh | Each port moved with its own side: the H port to 5.83 GHz (14 dB or better from 5.69 to 5.97 GHz, 4.8 %), the V port to 5.87 GHz (5.72 to 6.01 GHz, 5.0 %); in the band 12.8 and 11.4 dB at worst. The ports at -45 dB; cross-polarization 24 to 28 dB down. **But by 270 MHz for each millimetre, not the 650 that series e to h had given**: those were on the mesh that was then found wrong. 270 is what a half-wave patch must give (its frequency divided by its length with the fringes, 5.8 GHz over some 21 mm), and that sum would have shown the 650 to be wrong the day it was written down |
-| m | **18.17 by 18.39 mm**, by the 270 MHz a millimetre | **Both ports centred**: the H port matches best at 5.787 GHz, the V port at 5.798 GHz, where the band's middle is 5.7875. Return loss 14.7 and 14.8 dB at worst in the band, and 14 dB or better from 5.647 to 5.928 GHz for both (4.8 %), which is the band with 3 MHz over at each end. The ports -45.3 dB apart; cross-polarization 25 dB down within 30 degrees; 93 % radiated; 10.1 and 10.2 dBi. **This is the patch the panel is drawn with** |
+| m | **18.17 by 18.39 mm**, by the 270 MHz a millimetre | **Both ports centred**: the H port matches best at 5.787 GHz, the V port at 5.798 GHz, where the band's middle is 5.7875. Return loss 14.7 and 14.8 dB at worst in the band, and 14 dB or better from 5.647 to 5.928 GHz for both (4.8 %), which is the band with 3 MHz over at each end. The ports -45.3 dB apart; cross-polarization 25 dB down within 30 degrees; 93 % radiated; 10.1 and 10.2 dBi. (It was to be the panel's; series u, below, took its place) |
 
 The second lesson is the one worth keeping: *an aperture-coupled patch needs a slot about a fifth of a wavelength long to couple
 through 3 mm of air, a patch is under half a wavelength, and two such slots at right angles do not fit under it side by side.* That
@@ -165,8 +165,8 @@ point and a rule of proportion, so an estimate. Boards located on their spacers'
 with room. The other remedy, mirroring neighbours in the panel so that what leaks cancels, is still to be had on top of this one.
 
 What is believed and what is not: the solver's numbers are of a model with the laminates' loss right at one frequency and copper
-without loss or thickness; the mesh has not yet been refined to see what moves; one patch on a 64 mm ground is not a patch among
-neighbours. The targets of the table at the top are for the panel. For one patch in the model, over series e to j:
+without loss or thickness; one patch on a 64 mm ground is not a patch among
+neighbours (the panel is solved whole, below). The targets of the table at the top are for the panel. For one patch in the model, over series e to j:
 
 | | asked | one patch, solved |
 |---|---|---|
@@ -183,7 +183,7 @@ by 10 and 20 MHz, so the model's own error is now a third of a percent, where th
 Each port's resonance follows the patch's side that its current runs along (series l showed it: 270 MHz for each millimetre of its
 own side), so the patch is not square: 18.17 mm along x for the H port and 18.39 mm along y for the V port, whose slot loads it more.
 With that both ports are within 11 MHz of the band's middle and hold 14 dB over the whole band, with 3 MHz to spare at each end.
-**(Not so: series n, next. The model's V line was 0.9 mm wide where 1.12 was drawn, and its H slot too wide.)**
+**(Not so: series n and u, next. Two faults of the mesh hid 15 ohm.)**
 **The model is one thing and the board another**: the FR-4 above the patch (4.4 assumed) and the 3 mm of air
 move a real patch by more than 20 MHz, and the band has 3 MHz to spare at each end. A first panel on the network analyzer and a second
 panel will finish it, as for any patch antenna.
@@ -194,23 +194,33 @@ which costs 0.3 dB more than 14 dB does, the same patch is good over about 8 %. 
 of the band, or the patch needs more width: more air with the slot and stub tuned again, or a second patch stacked over the first.
 That is a choice to make with the panel's solve in hand, not before.
 
-### Series n: the same patch, on a mesh that has every edge
+### Series n and u: two faults of the mesh, and the sizes that are drawn
 
-The panel solved whole matched far worse than its circuit said, and one patch alone on the panel's mesh showed why: 34 ohm at 5.8 GHz where series m
-had 49. Neither mesh was right. The mesher wants a line on both sides of every copper edge and leaves one out where two would be too close; in series m
-the lines at x = +-0.56, the edges of the V port's 1.12 mm line, had gone, and the V line was solved 0.9 mm wide. `antenna/sim/solve_panel.py patch` now
-prints every edge that has no line of its own, and refuses a mesh that lost a wanted one. On that mesh, and on one a third finer (the two agree within 4 ohm over the band):
+**Series n: an edge without a line.** The panel solved whole matched far worse than its circuit said, and one patch alone on the panel's mesh showed why: 34 ohm at 5.8 GHz where series m
+had 49. Neither mesh was right. The mesher wants a line on both sides of every copper edge and leaves one out where two would be too close; in series m the lines at x = +-0.56, the edges of
+the V port's 1.12 mm line, had gone, and the V line was solved 0.9 mm wide. The dry run (`antenna/sim/solve_panel.py dry`) now prints every edge that has no line of its own.
 
-| | series m's sizes, solved again | **series n** |
+**Series u: a tall cell under the lines.** Asked for a third, finer mesh, the patch answered with 10 to 16 ohm of reactance that two coarser meshes had not shown, though those two agreed with each other
+to 1 ohm. The finer one was right. In the two others the first cell of air under the feed lines was 1.7 mm high beside the board's cells of 0.17: the smoothing leaves a gap alone that is under the
+largest cell allowed, however sudden the step. The field at a line's edge lives in just that cell, so every line, stub and split was a little wrong, the same on both. The solver now steps
+up by 1.4 at a time below and above the board, and says when a cell is more than 3.5 times its neighbour. **Two meshes that agree prove nothing about what they share.**
+
+| | series m | series n | **series u, as drawn** |
+|---|---|---|---|
+| patch, along x and along y | 18.17 x 18.39 mm | 17.90 x 18.25 | **17.86 x 18.33 mm** |
+| H slot: bar, cross-bars, stub past it | 7.5, 3.25, 3.5 mm | 7.75, 3.4, 3.0 | **7.75, 3.4, 2.9 mm** |
+| V slot | 8.3, 3.75, 2.15 mm | 8.7, 3.95, 1.75 | **8.7, 3.95, 2.15 mm** |
+
+**Three meshes, and where they point** (series n's sizes with V's stub at 2.05 mm; `antenna/sim/anchor.py mesh`, which lays one mesh's whole curve over another's by moving it in frequency):
+
+| cells at the edges | H port | V port |
 |---|---|---|
-| patch, along x and along y | 18.17 x 18.39 mm | **17.90 x 18.25 mm** |
-| H slot: bar, cross-bars, stub past it | 7.5, 3.25, 3.5 mm | **7.75, 3.4, 3.0 mm** |
-| V slot | 8.3, 3.75, 2.15 mm | **8.7, 3.95, 1.75 mm** |
-| return loss at 5.65, 5.80, 5.925 GHz, H | 16, 14, 10 dB | **17, 27, 16 dB** |
-| the same, V | 23, 16, 10 dB | **15, 23, 17 dB** |
+| 0.100 mm (1.3 million cells, the panel's own mesh) | +17 MHz | +3 MHz |
+| 0.071 mm (2.1 million) | +9 | +3 |
+| 0.045 mm (4.5 million) | 0 | 0 |
+| cells to nothing, the error taken as their size, or as its square | -14, -3 | -2, 0 |
 
-Longer slots couple more, so the resistance at the band's upper edge comes back up toward 50 ohm; the shorter stub takes off the reactance that adds.
-(`antenna/sim/results/c1_*.json`, `c2_*.json` the finer mesh, `n_*.json`.)
+So the panel's mesh reads the H port 20 to 30 MHz high and the V port within 5, of a band 275 MHz wide.
 
 ## The panel's feed: two networks on one layer
 
@@ -227,7 +237,7 @@ the other face.*
 
 **Why one inside the other.** If both networks are fed from the middle they cross at the middle, and if each is fed from an edge they cross in a corner.
 The mirrored pairs also cancel the leak between the two polarizations and the crossed field at the beam's centre, on top of what the "T" does in each
-patch: the panel solved whole has the crossed field 32 dB or more down straight ahead, where one patch alone had 25.
+patch: the panel solved whole has the crossed field 34 dB or more down straight ahead, where one patch alone had 25.
 
 **How the power is split.** Two 50 ohm lines side by side are 25 ohm. A quarter wave of 35.4 ohm line turns that to 50 and one of 70.7 ohm to 100, and
 two hundreds in parallel at the jack are 50 again. There is no resistor between the halves, so what one patch reflects goes partly into the others: the
@@ -240,18 +250,21 @@ found it 4 to 6 degrees short as first drawn (a bend and a split are not where a
 crossing line's middle (`antenna/sim/split.py`, twenty seconds a length: the split alone returns 21 dB when drawn by the formula, 7.45 mm, and 31 to 33 at
 8.3 to 8.75). It is drawn 8.65 mm in V. The H network's T has the same fault and a step from wide to narrow that happens to cancel it, so it stays.
 
-**V's narrow quarter waves are 0.80 mm wide, not the 0.60 of 70.7 ohm, and its stubs past the slots 2.05 mm long.** With the sizes that suited one patch, the whole panel
-returned only 10.7 dB at V's lower edge. Three things could do that, and each was solved by itself (`antenna/sim/join.py` puts them together):
+**The narrow quarter waves are 0.72 mm wide in H and 0.80 in V, not the 0.60 of 70.7 ohm.** The jack's own transition is not perfect (15 dB, next section), and a feed's match is what is left when
+its reflection and the split's have met. A narrow line of lower impedance makes the split's reflection the size and sign that cancels the jack's: the H feed went from 16 dB to 30, V's stands at 19 to 21.
+The width was not guessed: the jack solved alone was taken off the solved feed, and what remained said "a quarter less impedance at the split".
 
-| what | solved | V slot at 5.65, 5.80, 5.925 GHz | verdict |
-|---|---|---|---|
-| the mesh | one patch on the panel's own mesh (`o_g_V`) | 70-9j, 46-10j, 33-3j ohm; on the patch's mesh 71-3j, 51-8j, 38-3j | no: 6 ohm |
-| the neighbours | the four patches, each with a port of its own, all driven, no feed (`q4_n_V`) | 68+9j, 52+2j, 41+5j | hardly: 10 ohm of reactance |
-| **the feed** | the V network alone, from its jack and then from the four slots' places (`f_i_V`, `b_f_V`) | | **yes: it returned 13.7 dB itself at the lower edge, and seen from the slots only 11** |
+**Which of the parts sets the match?** With the sizes that suited one patch, the whole panel was poor at V's lower edge. Three things could do that, and each was solved by itself
+(`antenna/sim/join.py` puts them together again; joined, they gave the panel solved whole back within 2 dB over most of the band):
 
-The feed's reflection and the patches' add at the lower edge and cancel at the upper one, so the match looked shifted up when nothing had shifted. Joined, the two solved
-halves give the whole panel's match back within 2 dB below 5.80 GHz. A wider narrow line takes the reflection off the lower edge (23.6 dB there, 15 at the upper), and a longer
-stub does the rest. A circuit of ideal lines (`feed.py`) had the feed's reflection wrong by 10 dB, and the first trim made with it went the wrong way.
+| what | solved | verdict |
+|---|---|---|
+| the mesh | one patch on the panel's own mesh | no, it seemed: 6 ohm. (It was, by a fault that both meshes had: series u, above) |
+| the neighbours | the four patches, each with a port of its own, all driven, no feed (`q4_u_*`) | some: they add 13 to 17 ohm of inductive reactance at the lower edge |
+| the feed | each network alone, from its jack and then from the four slots' places (`f_w*`, `b_w*`) | yes: it reflects by itself, and the patches' share adds at one end of the band and cancels at the other |
+
+A circuit of ideal lines (`feed.py`) had the feed's reflection wrong by 10 dB, and the first trim made with it went the wrong way. So the stubs and the patch's sides were set from the solved halves:
+H's patch 0.04 mm shorter, V's 0.08 longer, V's stubs 0.10 longer, H's 0.10 shorter.
 
 ### The jacks stand on the back, and that is harder than it looks
 
@@ -268,9 +281,9 @@ an opening of the ground plane, takes it out from over the base, and a via bring
 - **SMA and not MMCX**: a thread stays tight under vibration, where a snap can turn and wear; the head has SMA, so one kind of cable does; Jason's
   boards take SMA wherever it fits. It costs height and mass (about 3 g each, an estimate).
 - **Its legs and pin are 3.95 mm long and the patch board is 3.0 mm above: cut them to 0.8 mm in front.** The board says so in print.
-- **The transition was the worst thing on the panel at first**: 11 dB return loss as drawn by the rules for a 50 ohm line. A wider opening round the pin
-  (5.4 mm), a line of lower impedance (1.7 mm) and a shorter one (5.0 mm) brought it to 19 dB or better; 18 on a finer mesh. A narrower line, the first guess,
-  made it 7.5. What is wrong is inductance at the via, and a wide line's capacitance is what cancels it.
+- **The transition is the worst single thing on the panel: 15 dB by itself**, and nearly the same whatever is tried: a front line 1.1 or 1.7 mm wide, 4.5 to 5.5 mm long, all gave 13 to 15,
+  and an opening of 4.8 to 6.2 mm round the pin changed 1 dB. (An earlier 19 dB was the tall cell's doing, above.) It is left at 1.7 mm, 5.0 mm and 5.4 mm, and the feed behind it is drawn to cancel it, as the last section says.
+  The price: the cancelling holds for this jack and this laminate. With another jack, solve it again.
 
 ### Spacers
 
@@ -283,6 +296,93 @@ placed alike, so that the two boards go together one way only.
 Yes. Without it the lines are plated with nickel and gold, and nickel at a line's edge, where the current is, is expected to cost more than the mask does (an estimate, not solved). The mask
 costs about 0.01 dB a cm and makes a wavelength 1.7 % shorter; the copper's thickness makes it 1.2 % longer, so the two nearly cancel against the
 solver's bare, thin copper (`antenna/sim/lines.py`, a field solve of the cross-section).
+
+## The panel solved whole
+
+The generator's copper, both boards, spacers, screws and jacks, read into openEMS (`antenna/sim/solve_panel.py whole`): 4.2 million cells, 15 to 20 minutes a jack (`p_q_H`, `p_q_V`).
+
+| | asked | H jack | V jack |
+|---|---|---|---|
+| return loss, the worst from 5650 to 5925 MHz | 14 dB | **17.5 dB** | **16.4 dB** |
+| the same on a mesh a quarter finer (5.5 million cells) | | @@FH1@@ | @@FV1@@ |
+| 14 dB or better | 5.65 to 5.925 GHz | 5.41 to 6.01 @@FH2@@ | 5.51 to 6.00 @@FV2@@ |
+| gain, referred to the wave into the jack | about 14 dBi | 13.9 to 14.2 | 13.4 to 13.5 |
+| less the copper's loss, which the model leaves out (estimate) | | 0.1 dB | 0.3 dB |
+| beam along the track, up and down | 20 to 40, about 35 degrees | 33 to 35, 35 to 37 | 37 to 38, 33 |
+| crossed polarization straight ahead; the worst within 20 degrees | 25 dB down | 38; 25 | 34; **24** |
+| straight below, the panel leaning 8 to 20 degrees | 15 dB down | 17.5 or more | 25 or more |
+| H jack to V jack | 30 dB | 35 | 35 |
+| straight back | | -1 to 0 dBi | +3 to +4 dBi |
+
+- **All that was asked, but for 1 dB of crossed polarization at the beam's edge** and half a decibel of gain in V, whose lines are three times as long.
+- **V sends a tenth of what it sends forward straight back.** Its long lines lie bare on the back. A metal plate 13 mm behind would turn that round and was not solved: the two
+  panels do not need it (below), and it costs depth.
+- **How long a solve must run.** A feed without resistors rings on after the pulse, and a solve stopped while it rings has ripples in its match. These ran until a five-hundredth of the energy was left, 4 ns for H and 7 for V.
+
+## How far to trust the frequency, and how to trim a built panel
+
+**Against a measurement** (`antenna/sim/anchor.py`). A solver can be wrong the same way on every mesh, so an antenna that somebody built and measured was solved with the panel's own mesher: Sullivan and
+Schaubert's slot-fed patch of 1985 (report RADC-TR-85-274, page 39), 40 x 30 mm on 1.6 mm of er 2.54, whose impedance is printed at the slot's own middle.
+
+| | resonance | resistance there |
+|---|---|---|
+| measured | 2.2095 GHz | 58 ohm |
+| solved, on three meshes, coarse to fine | 2.1917, 2.1924, 2.1922 | 52, 50, 51 |
+
+**0.8 % low, on every mesh alike.** Their 2.54 is the laminate's nominal value, and 1.6 % less would explain all of it (an estimate), so 0.8 % is the most that is the solver's: 46 MHz at our frequency.
+Our patch has air under it, so a laminate's error weighs less there. If the solver does read low, a built panel sits *higher* than drawn, by up to 46 MHz.
+
+*A second, nearer to ours in its construction, does not come out, and why is not known*: a Middle East Technical University thesis of 2012 with two H-shaped slots, foam and the patch under a laminate, at 9 to
+10 GHz. Measured dips at 8.55 and 9.87 GHz on one port, 8.57 and 9.91 on the other; solved, one dip of 10 dB at 9.40, and dips at 8.05 and 9.86. The slots couple more in our model than in theirs. Either a size
+is not what its table says, or slots with cross-bars over foam are where this solver is weak. **That is a warning about the depth of our match, more than about its frequency.**
+
+**What cannot be held**, from one patch solved with each thing changed (at the panel's mesh), and put together with the solved feed (`join.py ... tol`):
+
+| | H: moves by; worst match in the band | V: moves by; worst match |
+|---|---|---|
+| as drawn | 17.3 dB | 16.4 dB |
+| air 0.1 mm less | +26 MHz; 17.1 | +32 MHz; **14.3** |
+| air 0.1 mm more | -29; 16.5 | -41; 17.1 |
+| air 0.2 mm less, more | +58, -58; 15.8, 15.3 | +69, -72; **12.7**, 14.6 |
+| the patch board's FR-4 4.7, where 4.4 is assumed | -46; 14.8 | -46; 17.7 |
+| RO4350B's permittivity 0.05 less, more | 0, -3; 16.7, 17.8 | -3, -3; 17.8, 15.3 |
+| patch board 0.2 mm to one side, along x or y | 0; 17.3 | 0 to +3; 16.4 |
+| the patch's mesh twice as fine | 16.1 | 17.4 |
+
+The spacers and the FR-4 are what matters; the expensive laminate's tolerance hardly shows, and nor does a crooked patch board. **Buy the corner spacers of 3.00 +-0.10 mm, measure them, and sooner 3.1 than 2.9.** The FR-4's
++-0.3 is an assumption: nobody states it for a 0.6 mm board.
+
+**The sum: a trial.** The match at 14 dB may move up by 240 MHz (H) and 140 (V) before the band's lower end falls out of it, and down by 85 and 75 before the upper end does. It was drawn so, low, because the solver
+may read low. Upward the three add to about 125 MHz (the solver 46, the spacers 26 to 32, an FR-4 of 4.1 another 46): inside. Downward to 75 or 87 (the spacers 29 to 41, an FR-4 of 4.7 46): just what there is, if
+both go the wrong way at once. That is for the frequency. For the depth there is the second reference that does not come out, and a feed that leans on this jack's own reflection. **So the first two panels are a trial, and to be
+ordered as one**: most likely they hold 14 dB over the band, and nobody can promise it from here. At 10 dB of return loss a panel still works and loses 0.3 dB more than at 14, while a second patch board is made.
+
+**How to trim a built panel.** Measure both jacks first (mounted, with the other jack in 50 ohm). Then:
+
+| the band sits | do | how much for 50 MHz |
+|---|---|---|
+| too high, both ports | **more air**: shims under the patch board at all eight spacers | 0.13 to 0.17 mm |
+| too low, both ports | less air: shorter spacers. So buy spacers of 2.5 mm and 0.5 mm of shims, and both ways are open | the same |
+| too high or low, one port only | that port's own side of the patch: x for H, y for V, 270 MHz for each millimetre. Shave copper off both ends to go up, add foil tape to go down | 0.19 mm in all, 0.09 at each end |
+| in the right place but shallow | the stubs past the slots, on the back: shave to shorten. It moves the depth, hardly the frequency | 0.1 mm at a time |
+
+The air gap is the one to use: it is done on the finished board with a screwdriver, it can be undone, and it moves both ports together, H by 29 MHz and V by 35 for each 0.1 mm. **The second order would change the
+patch board alone** (the FR-4 one, a few dollars): its two sides by what the shims and the tape say, and the spacers back to 3.0 mm. The RO4350B board with the feed stays, unless both ports are shallow at the right frequency; then the
+stubs' lengths, and that board is made again.
+
+## Two panels: what one hears of the other
+
+56 dB is asked at 250 mW. From one panel's solved near field, by reciprocity, for any placement (`antenna/sim/couple.py`; the table is in
+[PANEL_NUMBERS.md](../antenna/PANEL_NUMBERS.md)), checked against two panels solved whole, which agreed to 1 dB:
+
+- **A panel throws its field sideways where that field lies in the panel's own plane**: H above and below it, V along the track. Side by side at 150 mm V to V is -46 dB; one above the other
+  H to H is -43. Corner to corner, 150 mm along and 150 up, all four ways are -59 or better.
+- **A fence cures it side by side.** A metal sheet half way between the panels, reaching 20 mm in front of them, took V to V at 150 mm from -47 to -57 dB (solved whole, an earlier copper).
+
+- **As the pod holds them, 216 mm apart with a sheet between (two solves of 12 million cells): V to V -56.0 dB, H to H -75, crossed -70 and -74.** The sheet is worth 6 dB for V to V there, less than the
+  10 at 150 mm: what comes round its front edge does not shrink as the direct way does. It costs the sending panel nothing: gain within 0.1 dB, beam within 2 degrees, its middle within 1.
+  **So 56 dB is met with nothing over at 250 mW, and with 4 dB over at 100 mW.** The tubes, the plastic, the cables and the aircraft are not in the model; the bench has the last word.
+  (A network analyzer on a panel sends its milliwatt into the air: section 9 of [PLAN.md](../PLAN.md) comes before that too.)
 
 ## Where to point it
 
@@ -300,26 +400,14 @@ one power of R back). For the two-row panel from 110 m, relative to its peak gai
 **Lean it 12 to 15 degrees.** Less starves the near swath for nothing gained far out; more gives up the far swath, which is the part
 that needs the gain. The mount should allow 10 to 20 degrees, because the first flights will tell.
 
-## Not done, in the order it will be
+## Not done
 
-1. ~~The patch centred~~ Done in the model (series m, on the finer mesh): the table above.
-2. **The panel of four**: two feed networks on one layer, each splitting twice, with the pairs mirrored. Solved whole: about 4
-   million cells, an hour or two.
-3. **What goes backwards.** A slot radiates both ways, and the feed lines are bare on the back: the back of the panel faces the
-   aircraft, its GNSS antenna and the other panel. If the solved panel shows more than a few percent, a plate a quarter wavelength
-   behind (13 mm) turns it round, at the cost of depth and of modes between the plates that have to be looked for.
-4. **Two panels side by side**: the 56 dB. Patches end to end couple far more than patches side by side; which way the panels sit, how
-   far apart, and whether a fence between them is needed are one solve each. What others report says that this is the hard number:
-   a 24 GHz paper measured about 27 dB between patch boards side by side in one plane and 55 dB back to back, and nobody found states
-   a measured figure for a drone's radar at C or X band ([XBAND_PRIOR_ART.md](reference/XBAND_PRIOR_ART.md); the paper was opened
-   by the survey's agent, not by me). If the panels cannot reach it, the transmit power comes down dB for dB, which the head's
-   attenuator already allows.
-5. **Boards from a generator**, as the head's are: the same numbers that were solved, written as KiCad files, with the solver reading
-   the generated copper back (`sim/field/groups.py` does this for the head). To settle there: whether the feed lines lie under
-   solder mask or bare. Mask adds a lossy layer on the line; bare lines are plated, and ENIG's nickel sits at the line's edges,
-   where the current is densest. Neither is in the model or the loss table yet (both are tenths of a dB over a panel, an estimate).
-6. **Measurement.** At C-band the bench can do all of it: return loss and port-to-port coupling on the network analyzer (to 6 GHz),
-   panel-to-panel coupling the same way, the pattern roughly with the head itself and a corner reflector.
+1. **Measurement.** At C-band the bench can do all of it: return loss and port-to-port coupling on the network analyzer (to 6 GHz), panel-to-panel coupling the same way, the pattern roughly with the
+   head itself and a corner reflector. A first panel and a corrected second one is the usual way with patches: the FR-4's permittivity (4.4 assumed) is not known better than a few percent.
+2. **The second reference antenna** (METU, 2012) that the solver does not reproduce: until somebody knows why, the slots' coupling is the least certain number here.
+3. **The plate behind** (13 mm), if the back lobe turns out to matter on the aircraft.
+4. **The aircraft, the cables and the pod's plastic** are in no solve.
+5. **A price for the feed board.** RO4350B at JLCPCB: [TO_FETCH.md](TO_FETCH.md).
 
 ## The X-band panel
 

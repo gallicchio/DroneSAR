@@ -76,8 +76,8 @@ SHIFT = 1.3             # mm: a T's wide arm begins this far out from the bar's 
 
 
 def patch(which, f):
-    """One patch's impedance at its port, some 14 mm down the line from the slot, as solved (series n: solve_panel.py patch), and that distance."""
-    r = json.load(open(os.path.join(RESULTS, "n_%s.json" % which)))
+    """One patch's impedance at its port, some 14 mm down the line from the slot, as solved (series u: solve_panel.py patch), and that distance."""
+    r = json.load(open(os.path.join(RESULTS, "v_%s_base.json" % which)))
     fr = np.array(r["f"]) / 1e9
     s = np.array([complex(*v) for v in r["s11"]])
     s = np.interp(f, fr, s.real) + 1j * np.interp(f, fr, s.imag)

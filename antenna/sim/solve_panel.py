@@ -39,7 +39,7 @@ C0 = 299.792458                                         # mm GHz
 FREQS = [5.650e9, 5.71875e9, 5.7875e9, 5.85625e9, 5.925e9]      # where the fields are kept
 
 S = dict(
-    fspan=2.5, edge=0.15, fine=0.60, coarse_div=16, nz=3, ngap=6,       # GHz; mesh as in element.py: at edges, on the boards, in air
+    fspan=2.5, edge=0.15, fine=0.60, coarse_div=16, nz=3, ngap=6, under=1,       # GHz; mesh as in element.py: at edges, on the boards, in air
     air=14.0, end=1e-4, max_steps=80000, drive=1,
     jack=9.5, coax_in=1.31, coax_out=4.0, body=6.35, er_c=2.05,        # the jack: square coax of 50 ohm (coax mode says what the mesh makes of it)
     port_l=0.206,                                       # nH: what the port itself puts in series (coax mode says: +7.5j ohm at 5.79 GHz); taken off again
@@ -454,6 +454,16 @@ def build(mode, s, p):
         ports[n] = fdtd.AddLumpedPort("HV".index(n) + 1, 50, a, b, "z", 1.0 if n == drive else 0.0, priority=60)
         ports[n].way = way
     z = list(np.linspace(-hf, 0, int(s["nz"]) + 1)) + [-hf - 1.7, zp - 0.8, zp, zp + 0.4, jackz]
+    d, c = 0.0, hf / s["nz"]                                                        # the air under the lines, from the board's own cell outward. SmoothMeshLines left one cell of 1.7 mm there
+    while s["under"] and d + 1.4 * c < 1.7 - c:
+        d += c
+        z.append(-hf - d)
+        c *= 1.4
+    d, c, first = 0.0, hf / s["nz"], gap / s["ngap"] if whole else s["stand"]       # and over the front, where the jacks' lines run
+    while s["under"] and d + 1.4 * c < first - c:
+        d += c
+        z.append(d)
+        c *= 1.4
     if whole:
         z += list(np.linspace(0, gap, int(s["ngap"]) + 1)) + list(np.linspace(gap, top, 3))      # the pins' tops go to the nearest line
     else:
@@ -568,6 +578,11 @@ def solve(mode, name, s, p, dry=False):
           % (name, len(x), len(y), len(z), cells / 1e6, np.diff(x).min(), np.diff(y).min(), np.diff(z).min(), len(moved[0]), len(moved[1])), flush=True)
     if dry:
         print("  x:", *sorted(moved[0]), "\n  y:", *sorted(moved[1]))
+    k = (z > -8) & (z < 8)
+    r = np.diff(z[k])
+    r = np.maximum(r[1:] / r[:-1], r[:-1] / r[1:])
+    if r.max() > 3.5:                                                              # 10 once, under the lines: 10 ohm at the slots, the same on two meshes that agreed
+        print("  A CELL IS %.1f TIMES ITS NEIGHBOUR in height, at z = %.2f mm" % (r.max(), z[k][1:-1][r.argmax()]))
     g = geometry(mode, p)
     for n, v in zip("HV", g["sig_vias"]):
         if n in ports and mode not in ("one", "quad", "patch", "bar", "arm"):

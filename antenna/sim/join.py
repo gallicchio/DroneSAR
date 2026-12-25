@@ -2,7 +2,7 @@
 """The solved feed joined to the solved patches: which of the two sets the match at a jack, and how far it moves with what cannot be held. COMPUTED.
     PY=~/.local/micromamba/envs/em/bin/python
     $PY antenna/sim/join.py H|V FORWARD BACKWARD QUAD [WHOLE]     the parts, joined, against the panel solved whole
-    $PY antenna/sim/join.py H|V FORWARD BACKWARD QUAD WHOLE tol   with the permittivity, the air gap, the patch board's place and the mesh changed (t_*, m2_*, m3_*: one patch each)
+    $PY antenna/sim/join.py H|V FORWARD BACKWARD QUAD WHOLE tol   with the permittivity, the air gap, the patch board's place and the mesh changed (v_*; u1_*, u2_*, m3_* the meshes: one patch each)
 
 FORWARD: solve_panel.py feed, driven at the jack; BACKWARD: the same with ends=1, driven from the four slots' places together, as the patches do;
 QUAD: solve_panel.py quad, the four patches without a feed, all driven. The feed is then a two-port between the jack and "four slots alike": S11 and
@@ -84,18 +84,19 @@ def main(argv):
         row("  a slot, as that has it, ohm", cz(F.slots(s)))
     if argv[5:] == ["tol"]:
         B = lambda k: Feed(fw, bw, n, BAND * k).jack                               # noqa: E731    a permittivity off by 1 % makes the lines 0.44 % slower (feed.gamma)
-        z0, base = Feed(fw, bw, n, BAND).slots(at(r["s11"], r, BAND)), patch("t_%s_base" % n, BAND)      # the slots as the whole panel has them
+        z0, base = Feed(fw, bw, n, BAND).slots(at(r["s11"], r, BAND)), patch("v_%s_base" % n, BAND)      # the slots as the whole panel has them
         lam = lambda er: feed.gamma(panel.P["w50"], dict(panel.P, er=er), 5.7875)[1].imag      # noqa: E731
         print("\nreturn loss at the jack, the worst in the band and where: the feed scaled with its lines' speed, the patch solved alone (its change added to the panel's)")
-        for t, k in (("as drawn", None), ("permittivity 3.61", "erlo"), ("permittivity 3.71", "erhi"), ("air 2.9 mm", "gaplo"), ("air 3.1 mm", "gaphi"),
+        for t, k in (("as drawn", None), ("permittivity 3.61", "erlo"), ("permittivity 3.71", "erhi"), ("air 2.9 mm", "gaplo"), ("air 3.1 mm", "gaphi"), ("air 2.8 mm", "gap28"),
+                     ("air 3.2 mm", "gap32"), ("the patch board's FR-4 4.7, not 4.4", "fr47"),
                      ("patch board 0.2 mm along x", "px"), ("patch board 0.2 mm along y", "py"),
-                     ("the patch's mesh 1.4 times finer", "m2_"), ("the patch's mesh twice as fine", "m3_")):
+                     ("the patch's mesh 1.4 times finer", "u2_"), ("the patch's mesh twice as fine", "m3_")):
             er = {"erlo": 3.61, "erhi": 3.71}.get(k, panel.P["er"])
-            name = k and (k + n if k.endswith("_") else "t_%s_%s" % (n, k))
+            name = k and (k + n if k.endswith("_") else "v_%s_%s" % (n, k))
             if k and not os.path.exists(os.path.join(OUT, name + ".json")):
                 print("  %-34s not solved" % t)
                 continue
-            zz = z0 + (patch(name, BAND) - base if k else 0)
+            zz = z0 + (patch(name, BAND) - (patch("u1_" + n, BAND) if k.endswith("_") else base) if k else 0)
             g = db(B(lam(er) / lam(panel.P["er"]))(zz))
             i = int(np.argmax(g))
             print("  %-34s %5.1f dB at %.3f GHz; at 5.650 / 5.7875 / 5.925: %.1f / %.1f / %.1f" % (t, -g[i], BAND[i], *(-np.interp(q, BAND, g) for q in (5.65, 5.7875, 5.925))))
