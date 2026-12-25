@@ -25,7 +25,7 @@ The four edge jacks are now soldered by hand, like the frames and the header. A 
 sheets' application circuits, found no wiring error and five rules that were missing (the amplifier never on the switch's spare throw; each board's power set
 from its own measurement, since the amplifier's gain varies by 6.5 dB).** **A review by eye that evening found nothing that asks for a change of copper; what it found is in the bring-up and on the rev B list ([`design_reviews/`](design_reviews/README.md)).** **The digitizer (DroneSAR-D) has a checked circuit and a drawn schematic (2026-12-25:
 12 sheets, KiCad's netlist the same as the model's), and a routed board that passes every gate (`digitizer/gen/`, [`docs/DIGITIZER.md`](docs/DIGITIZER.md)); drawing it found three faults that the
-circuit's check had passed. **Two outside reviews (2026-12-25) found no wrong pin or net, and two supplies hanging on a strip and on one via, which every gate had passed: mended, and two gates are new.** No gateware of its own yet. The antenna panel has its two boards from a generator and is being solved whole (`antenna/`,
+circuit's check had passed. **Two outside reviews (2026-12-25) found no wrong pin or net, and two supplies hanging on a strip and on one via, which every gate had passed: mended, and the gates that see such things are new. Its order files are generated and checked (`digitizer/mfg/`); nothing is ordered.** No gateware of its own yet. The antenna panel has its two boards from a generator and is solved whole, and so is the pair as the pod holds it (`antenna/`,
 [`antenna/PANEL_NUMBERS.md`](antenna/PANEL_NUMBERS.md)). The pod that carries everything is drawn and checked for clashes (`mech/`); nothing of it is made.** What it must do is in
 `docs/HEAD_INTERFACE.md`. What Jason decided is in section 2 of
 [`PLAN.md`](PLAN.md), what is open in section 14, what comes next in section 15. The first
@@ -49,7 +49,7 @@ each step himself.
 | [`docs/XBAND.md`](docs/XBAND.md) | The X-band head's plan: what changes at 10 GHz, which parts, what is not known. [`docs/reference/XBAND_PARTS.md`](docs/reference/XBAND_PARTS.md) and [`XBAND_RULES.md`](docs/reference/XBAND_RULES.md) are the surveys under it |
 | [`docs/reviews/`](docs/reviews/) | What outside readers found, and what was done about each. **`2026-12-24-before-the-order.md`**: every gate with what it cannot see, the likeliest ways the first board fails, and the steps before paying |
 | [`design_reviews/`](design_reviews/README.md) | Reviews by other models, each run alone in its own directory: the brief, how one is started and capped, what each found and what was done. [`2026-12-24_Claude-Fable_paths/PATHS.md`](design_reviews/2026-12-24_Claude-Fable_paths/PATHS.md): every signal path hop by hop and every pin, from the netlist |
-| [`docs/PARTS.md`](docs/PARTS.md), [`docs/DATASHEETS.md`](docs/DATASHEETS.md) | Each part and why; what was read. [`head/docs/BOM.md`](head/docs/BOM.md) is the priced list |
+| [`docs/PARTS.md`](docs/PARTS.md), [`docs/DATASHEETS.md`](docs/DATASHEETS.md) | Each part and why; what was read. [`head/docs/BOM.md`](head/docs/BOM.md) and [`digitizer/docs/BOM.md`](digitizer/docs/BOM.md) are the priced lists |
 | [`docs/reference/FORSTEN_SCHEMATIC.md`](docs/reference/FORSTEN_SCHEMATIC.md) | His radar's schematic, transcribed from the PDF: every part, value and note. A summary, then all 20 sheets |
 | [`docs/reference/FORSTEN_BLOG.md`](docs/reference/FORSTEN_BLOG.md) | His 14 radar posts, digested: what he built, measured and got wrong |
 | [`docs/reference/PRIOR_ART.md`](docs/reference/PRIOR_ART.md) | Other drone SARs, software, data and courses, each marked with how far it was checked |
@@ -64,6 +64,7 @@ each step himself.
     python3 tools/pcb_check.py -v    KiCad's rules on the board, each finding with its place
     python3 tools/plot_layers.py     every layer as a picture: head/build/pdf/*.png; x0 y0 x1 y1 dpi for a closer look
     python3 head/mfg/make_release.py what JLCPCB is sent, with today's stock and cost (network; orders nothing)
+    python3 digitizer/mfg/make_release.py    the same for the digitizer (2 min; --stale: is the release of this board?); prove_release.py: 28 planted faults, each must stop it
     python3 tools/check_order_notes.py head/mfg/release/FABRICATION_NOTES.txt    the notes against JLCPCB's order form, line by line; the release stops on a fault. --form: its fields
     python3 head/gen/draw.py --only power        one sheet, as a picture to look at: head/build/sch_preview/power.png
     python3 sim/system_budget.py     the plan's numbers (standard library only)

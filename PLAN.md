@@ -5,7 +5,7 @@ system: a C-band FMCW radar in two boards and a recorder, flown first on a Tarot
 small enough for something lighter.
 
 **Status, 2026-12-24: the RF head has its circuit, schematic and a routed board that passes every check; nothing is ordered, built or
-measured. The digitizer has a checked circuit and no drawing or layout.** Sections 2, 3, 6, 8, 9 and 11 to 15 are kept current; sections 4 and 5 are the plan as it was made on
+measured. The digitizer has the same since 2026-12-25, reviewed twice.** Sections 2, 3, 6, 8, 9 and 11 to 15 are kept current; sections 4 and 5 are the plan as it was made on
 2026-12-23, with what replaced them named at their head. The numbers are computed, not measured.
 
 Where it comes from: Henrik Forstén's drone SAR (<https://hforsten.com/>), whose posts and
@@ -486,7 +486,8 @@ Tasks 1 to 5 (stage 0's models, the survey, the interface, the schematic) were d
    [docs/reviews/2026-12-24-before-the-order.md](docs/reviews/2026-12-24-before-the-order.md). In short: buy the three parts to consign and the
    jacks, frames and header that are soldered by hand ([docs/PARTS.md](docs/PARTS.md)); build the release again on the day; read the placement
    preview against `PLACEMENT_CHECKS.txt`; read the drilling charge off the cart; look for the filled holes in the production file.
-3. The digitizer, DroneSAR-D: **its circuit is made, checked and drawn (2026-12-25, [docs/DIGITIZER.md](docs/DIGITIZER.md)); its layout is under way.** The head's outline, holes and connector are fixed now, and
+3. The digitizer, DroneSAR-D: **circuit, sheets, routed board and order files are made, checked and reviewed twice (2026-12-25, [docs/DIGITIZER.md](docs/DIGITIZER.md)).** Next: Jason reads the sheets and the layout; its
+   gateware, which does not exist; then the order, about $965 for five boards of which two assembled (estimate). It can wait for the head's bench: the first range profile needs the head and an ECP5-2ADC-2DAC.
    [HEAD_INTERFACE.md](docs/HEAD_INTERFACE.md) lists what it must do: 50 MS/s, three more low-pass poles, the synthesizer's rules, a way out for the head's heat.
    Its power comes in on one XT60 from a 4S to 6S pack (12.0 to 25.2 V): a fuse and a suppressor there, one switching converter to
    6 V kept out of 50 kHz to 5.6 MHz, and the filtered battery passed to the head's V12 pin as it is.

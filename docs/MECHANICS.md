@@ -94,8 +94,9 @@ air's part is a guess), with 40 C around it:
   the leak comes only 3 to 4 ns late (an estimate) and most of the synthesizer's noise in it cancels in the mixer. The mixer itself is not near its limit, which is at 42 dB.
 - **So the frame stays side by side, and a fence stands between the panels**: a sheet of aluminium, 90 by 43 by 1 mm, across the two tubes half way, 20 mm out in front of the
   panels. It leans with them, since the tubes do. Two panels solved whole at 150 mm had 47 dB from V to V without such a sheet and **57 with it**
-  (`antenna/sim/results/q_a_V.json`, `q_a_Vf.json`); the same two solves agree with the table above to 1 dB. **The pair at the pod's own 216 mm is being solved**; until then its gain here is a
-  carry-over. It costs 14 g with its two printed rings, and 17 mm more across the track. It can be left out for the first flight and put on without taking anything apart but one side plate.
+  (`antenna/sim/results/q_a_V.json`, `q_a_Vf.json`); the same two solves agree with the table above to 1 dB. **The pair as the pod holds it, 216 mm
+  apart with the fence, solved whole: V to V -56.0 dB**, H to H -75, V to H -70, H to V -74 ([PANEL_NUMBERS.md](../antenna/PANEL_NUMBERS.md)). That is just what is asked at 250 mW and no margin: the method is
+  good to about 1 dB, and the tubes, the plastic, the cables and the aircraft are not in it. At 100 mW there are 4 dB in hand. The fence takes no gain and turns the beam by 1 degree at most. It costs 14 g with its two printed rings, and 17 mm more across the track. It can be left out for the first flight and put on without taking anything apart but one side plate.
 - **The first thing to measure is this number**, with the network analyzer: TX V to RX 2, the pod hung in the open, with the fence and without. If it is worse than 46 dB with everything
   mounted: the receiving panel 50 to 90 mm lower on longer arms where the aircraft's legs allow it, or less power for V.
 - **Nothing of metal stands within 13 mm of a panel's back** but the leads' own plugs: the feed lines are bare there. `mech/build.py` checks it at every lean.
