@@ -31,4 +31,4 @@ added the evening before): the board had been held against its data sheets and n
 | pair skew | | `net_lengths_d.py` |
 | gates that had never run | each run once here, each with a planted fault | `prove` in `neck_check.py`, `prove_digitizer.py`, `prove_draw.py`, `prove_release.py`, `gateware/digitizer_pins.py`; `mate_check.py` plants its own |
 
-What the list cannot settle for this board: the loads are estimates until one is measured, and nobody has solved the laid board for heat.
+What the list cannot settle for this board: the loads are estimates until one is measured, and so is the heat that follows from them (`sim/digitizer_thermal.py`).

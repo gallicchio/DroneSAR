@@ -102,6 +102,7 @@ each step himself.
     $EM tools/balance_check.py       copper balance by quarters, and net classes that bind nothing, both boards (10 s)
     python3 tools/mate_check.py      the digitizer's socket on the head's pins: places, nets, holes; with three planted faults
     $EM sim/digitizer_frontend.py    the digitizer from the head's pair to the converter (10 s); search: other values
+    $EM sim/digitizer_thermal.py     how warm it gets, on the bench and under the head's plate (3 s)
     python3 sim/digitizer_power.py   its supplies: ripple, stability, heat (1 s)
     python3 tools/pick_passives.py   (or with: digitizer) a JLCPCB code for every resistor, capacitor and inductor (network)
     python3 tools/consign.py         which parts Jason must still buy and send to JLCPCB, asked of the circuit and of their shelf (10 s, network). **When one is applied for, bought,

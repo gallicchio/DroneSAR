@@ -112,6 +112,23 @@ planted fault.
 
 **Two of the three had passed a reading of the text and showed in the maker's figure.** The first two are one lesson: ask of every pin of the FPGA whether it can take away what the FPGA needs to be loaded again.
 
+## Heat
+
+[`sim/digitizer_thermal.py`](../sim/digitizer_thermal.py) solves the laid board as one conducting sheet with a different air on each face. **Computed, not measured, and rough**: the air's part is a guess
+and so are several of the loads.
+
+| case | heat | board, mean and hottest | D2 junction | U1 junction | U10 junction | U4 junction | U40 junction | U21 board | U60 board | nearest to its limit |
+|---|---|---|---|---|---|---|---|---|---|---|
+| the bench, still air of 25 C, no head | 4.0 W | 56, 65 C | 72 C | 66 C | 65 C | 69 C | 68 C | 55 C | 58 C | U60: 58 of 85 C |
+| in the stack, moving air of 40 C under it, the plate at 75 C over it | 4.0 W | 66, 75 C | 82 C | 76 C | 76 C | 80 C | 78 C | 66 C | 69 C | U60: 69 of 85 C |
+| the same, every part at its most at once | 6.5 W | 79, 93 C | 103 C | 94 C | 100 C | 91 C | 95 C | 78 C | 85 C | U10: 100 of 100 C **over: U10** |
+| in the stack with no fan, 40 C, the plate at 110 C | 4.0 W | 104, 114 C | 121 C | 114 C | 114 C | 117 C | 116 C | 104 C | 107 C | U60: 107 of 85 C **over: U10 U21 U22 U50 U20 U60 Y1** |
+
+- **On the bench it needs no fan. In the stack it needs the same moving air as the head**: most of its warmth there comes from the head's plate, 6 mm over it, and not from its own 4 W.
+- **The FPGA is the one to watch.** Its limit is 100 C, and with a full design and every other part at its most it gets there. The ECP5 has a thermometer of its own (the DTR block): the gateware reads it,
+  reports it, and takes the head's supply away at 95 C.
+- The Ethernet chip's sheet also asks for air of no more than 70 C. In the gap beside the plate that is not far off, which is one more reason to keep the gap's north side open.
+
 ## Rules for the FPGA's design
 
 1. The drivers (`DRV_EN`) stay off until the converters have their supply.
@@ -127,6 +144,7 @@ planted fault.
    data edge on edge, and never shift the received clock by 2 ns again. What the receiving side wants is a small delay of the data, for the FPGA's own clock tree, as on ECP5-2ADC-2DAC (its REVB row 9).
 9. No pull-up on `IMU_INT1`: the motion sensor reads that pin as it wakes. At most 8 global clocks.
 10. The headers J7 and J8 are not on the FPGA's top side: drive nothing into them while the board is off.
+11. Read the FPGA's own thermometer (DTR) once a second, send it with the monitors' readings, and take `HEAD_EN` low at 95 C.
 
 ## The board
 
