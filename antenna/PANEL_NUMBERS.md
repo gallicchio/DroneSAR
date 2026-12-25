@@ -62,7 +62,8 @@ Worst frequency of the band, free space (no aircraft, no mount, no cables). Aske
 | back to back, 150 mm between them, facing away | **-36** | **-29** | -61 | -61 |
 
 From the solved near field of one panel, by reciprocity (`antenna/sim/couple.py`; its arithmetic agrees with dipoles in closed form to 0.01 dB, and
-with Friis at 30 m to 0.01 dB). A full solve of two panels, with and without a metal fence between them, is running to check it.
+with Friis at 30 m to 0.01 dB). **Checked by a full solve of two panels** side by side at 150 mm, V to V (`antenna/sim/results/q_a_V.json`, 4.7 million cells): -47 to -48 dB,
+where the near field says -46 to -47: the two agree to 1 dB at every frequency. V to H: -66 against -67.
 
 ## What it radiates
 
