@@ -1563,3 +1563,23 @@ them animations, 23 MB in all. Everything is simulated with this design's number
 A stale caption that said the panel of four was not designed yet is corrected. One lesson went into ai-pcb-design (a local commit): numbers written into prose get a script that looks for them.
 
 Sources: this repository's own scripts and solved fields; no outside text or picture was used.
+
+## Relayed by another session (bell-big-plans, 2026-12-25, about 15:00)
+
+It passed on Jason's words, "I am currently at my desk, which has several FPGAs, test equipment, and some of the boards that we've built. Ask all agents if there is anything that I should do while I'm here.",
+and asked for at most five items, from what is already known, with no new work and no instrument touched.
+
+## Response 2026-12-25, sent 15:05 Claude Opus 5.6
+
+Five items went back. Only the last holds up an order, and it needs a login, not the bench. No DroneSAR board exists yet, so there is nothing of ours to power.
+
+1. **Plug in an ECP5-2ADC-2DAC rev A by USB**, both Pmod sockets empty, and if easy a 50 MHz sine of about 0 dBm into CLK IN. It decides whether the head's controller, so far only simulated, runs on hardware. Nothing is loaded
+   until Jason says so in this session, and then into the FPGA's volatile memory only.
+2. **The Tarot X6's rails**, with a caliper: diameter, distance, length, where the legs' tops stand, and a photo from below. It decides the pod's clamps.
+3. **Small parts, with a caliper**: the ZED-F9P module's holes and the way its SMA looks; a straight and a right-angle SMA plug for 0.141 in cable.
+4. **Three looks for 10 GHz**: has the FieldFox N9918B its spectrum mode; is there a pair of cables good to 18 GHz; where is the 8719ES, and whose.
+5. **With the JLCPCB login**: apply to consign the head's three parts (HMC431LP4ETR x 3, ADL5380ACPZ-R7 x 5, HHM1907B1 x 12), and read the price of the antenna's RO4350B boards off the order form.
+
+If there is time for only one: the first at the bench, or the consigning for the schedule.
+
+Sources: `docs/TO_FETCH.md`, `docs/reviews/2026-12-24-before-the-order.md`, `gateware/README.md`, `tools/consign.py`.
