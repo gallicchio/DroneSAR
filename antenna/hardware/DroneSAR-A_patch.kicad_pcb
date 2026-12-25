@@ -105,87 +105,14 @@
 	)
 	(footprint "DroneSAR-A:M2.5_post"
 		(layer "F.Cu")
-		(uuid "0a1a94b6-1d52-4386-88d5-fffd4c4b2ded")
-		(at 150 123)
-		(descr "M2.5 hole for a nylon screw through a 3.0 mm nylon spacer")
-		(property "Reference" "H6"
-			(at 0 -6 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "09b6802f-89be-40fe-bac0-47841c0eb608")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "M2.5_post"
-			(at 0 6 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "50b6699d-6efb-4feb-ad9d-25adee107b38")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "85f4197b-45e7-4ce3-8d94-32a10b39f95b")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "e78285de-7428-417a-869e-ebee05dcab7b")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(attr exclude_from_pos_files exclude_from_bom)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 3.1 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "1602e087-ee2a-4dc2-818e-329f302b5ce7")
-		)
-		(pad "" np_thru_hole circle
-			(at 0 0)
-			(size 2.7 2.7)
-			(drill 2.7)
-			(layers "*.Cu" "*.Mask")
-			(uuid "55b84948-5761-46fd-a9da-013b7538aeff")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "DroneSAR-A:M2.5_post"
-		(layer "F.Cu")
-		(uuid "2218385f-ae94-4616-964b-9b6ea5dbcc6e")
+		(uuid "0758ff5c-1286-450f-99af-6b94e90f2538")
 		(at 120.5 106)
 		(descr "M2.5 hole for a nylon screw through a 3.0 mm nylon spacer")
 		(property "Reference" "H8"
 			(at 0 -6 0)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "c79819ea-4695-4894-834d-92e314849a79")
+			(uuid "5d03ee5d-a1a6-4284-aff7-38034018be97")
 			(effects
 				(font
 					(size 1 1)
@@ -197,7 +124,7 @@
 			(at 0 6 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "734a1497-2495-4ee0-8318-6b6850d5afcc")
+			(uuid "e6754d27-1515-45b6-8582-ad6feb9f89aa")
 			(effects
 				(font
 					(size 0.8 0.8)
@@ -209,7 +136,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "7e5f2dff-0fde-4e3d-9107-b715e72e8517")
+			(uuid "03f2c701-5343-410c-84ce-cf083192e676")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -220,7 +147,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "824210a4-99d3-437f-8d2b-13ca4adb1675")
+			(uuid "7fede6a0-903b-4853-8f55-dd71c19c2439")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -238,27 +165,27 @@
 			)
 			(fill no)
 			(layer "F.CrtYd")
-			(uuid "a12ec196-7244-4a52-93ea-55ab928113f6")
+			(uuid "f2b28c76-4837-4780-ab0d-b3257253d1f7")
 		)
 		(pad "" np_thru_hole circle
 			(at 0 0)
 			(size 2.7 2.7)
 			(drill 2.7)
 			(layers "*.Cu" "*.Mask")
-			(uuid "084ea582-55e3-437c-a7da-c011c30d9ec9")
+			(uuid "e4fd8780-2560-4464-a450-05d866589af6")
 		)
 		(embedded_fonts no)
 	)
 	(footprint "DroneSAR-A:M3_plain"
 		(layer "F.Cu")
-		(uuid "3423f344-3f99-4641-8b52-de06ae3373f0")
+		(uuid "53c0efee-a6b4-467e-85a3-23198216899c")
 		(at 109 59)
 		(descr "M3 hole, no copper")
 		(property "Reference" "H2"
 			(at 0 -6 0)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "c00cf2b6-bb5b-4039-8eb8-978e2a670a21")
+			(uuid "2729bf0e-6f8f-4cb6-a630-cee95e6c3c2d")
 			(effects
 				(font
 					(size 1 1)
@@ -270,7 +197,7 @@
 			(at 0 6 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "c66e9546-d56d-4045-8d79-a44a3fb912c9")
+			(uuid "afbedd04-f6bb-4b8d-92f2-487e37796d63")
 			(effects
 				(font
 					(size 0.8 0.8)
@@ -282,7 +209,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "6056b554-ceca-4a6c-a9e4-f2ae1c9ac1de")
+			(uuid "c65c7a44-4285-443f-bb72-bb0488e26f80")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -293,7 +220,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "3cf4f8bf-c3a0-4a96-9458-f217bbf1e4a6")
+			(uuid "98c0c8ab-0765-4d1d-88f2-2578c0137515")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -311,100 +238,27 @@
 			)
 			(fill no)
 			(layer "F.CrtYd")
-			(uuid "907dcad0-6aec-4ed6-83f7-929f6ded07ff")
+			(uuid "8a05bebe-03b4-403f-8b3a-f8b5db392369")
 		)
 		(pad "" np_thru_hole circle
 			(at 0 0)
 			(size 3.2 3.2)
 			(drill 3.2)
 			(layers "*.Cu" "*.Mask")
-			(uuid "11d95643-44fb-4a5a-960b-7ef301262049")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "DroneSAR-A:M3_plain"
-		(layer "F.Cu")
-		(uuid "5c0a14db-c0ae-469e-b271-17a568d20cbe")
-		(at 109 141)
-		(descr "M3 hole, no copper")
-		(property "Reference" "H1"
-			(at 0 -6 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "b861a8f7-2b47-490f-83b4-aaa138760d00")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "M3_plain"
-			(at 0 6 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "0b02d8a0-e232-42b3-a26a-0b831cb1bebe")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "2074d2a0-2e1b-4292-96d4-9d5581d343a2")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "573eb07c-dac0-4b67-a7d8-844cfab6230f")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(attr exclude_from_pos_files exclude_from_bom)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 3.6 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "df6ab5a3-5a40-4936-9fbf-34eed4526910")
-		)
-		(pad "" np_thru_hole circle
-			(at 0 0)
-			(size 3.2 3.2)
-			(drill 3.2)
-			(layers "*.Cu" "*.Mask")
-			(uuid "256aa8cf-b55e-4db2-a63a-6bbf136fb0bd")
+			(uuid "6b0029fa-8dc5-4f13-9a66-e1005e663704")
 		)
 		(embedded_fonts no)
 	)
 	(footprint "DroneSAR-A:M2.5_post"
 		(layer "F.Cu")
-		(uuid "ad3c8c58-e4df-47dc-ac78-bbc8c7d5b3fb")
-		(at 182 100)
+		(uuid "59090476-ead6-4287-886a-a429f1661421")
+		(at 150 123)
 		(descr "M2.5 hole for a nylon screw through a 3.0 mm nylon spacer")
-		(property "Reference" "H7"
+		(property "Reference" "H6"
 			(at 0 -6 0)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "fa1370f6-5c9e-49ca-a59c-5e1a676e1317")
+			(uuid "617bd5d5-3b50-48e8-baf2-d9b05a84df8c")
 			(effects
 				(font
 					(size 1 1)
@@ -416,7 +270,7 @@
 			(at 0 6 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "de5054d2-36ef-41e0-b151-2d572feb6b0c")
+			(uuid "1c4bb5e8-adbc-4147-8831-e4b2897c0da1")
 			(effects
 				(font
 					(size 0.8 0.8)
@@ -428,7 +282,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "1e961eac-82e8-4b42-9d54-774de1c13aa3")
+			(uuid "20b725a9-8c13-429d-b33b-dde9c2dc1ef8")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -439,7 +293,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "a4bcd246-70dc-42cb-b11a-4d44639a33f6")
+			(uuid "487672f8-99fb-43a3-ac85-a1e118806342")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -457,173 +311,27 @@
 			)
 			(fill no)
 			(layer "F.CrtYd")
-			(uuid "4fca5a28-6a10-487b-ba01-4a8c665e361d")
+			(uuid "49e5ae31-bdcb-4530-91c9-74850298e62a")
 		)
 		(pad "" np_thru_hole circle
 			(at 0 0)
 			(size 2.7 2.7)
 			(drill 2.7)
 			(layers "*.Cu" "*.Mask")
-			(uuid "7475fc73-05ee-4984-b6dd-d9552144fe60")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "DroneSAR-A:M2.5_post"
-		(layer "F.Cu")
-		(uuid "d9817a2d-ca88-4f73-9bc3-34f653a8f35c")
-		(at 150 77)
-		(descr "M2.5 hole for a nylon screw through a 3.0 mm nylon spacer")
-		(property "Reference" "H5"
-			(at 0 -6 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "e3dc7296-0e04-4f48-b0cb-492603493add")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "M2.5_post"
-			(at 0 6 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "ea6421f3-d46f-4f46-acf8-a789b26aad52")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "8cfbd7c2-665b-4bf8-aaf6-768153f578c2")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "3d34d9af-269a-4f04-a63d-0f108f357484")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(attr exclude_from_pos_files exclude_from_bom)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 3.1 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "88ebb23a-371a-4ed8-8de3-191349fe4f2d")
-		)
-		(pad "" np_thru_hole circle
-			(at 0 0)
-			(size 2.7 2.7)
-			(drill 2.7)
-			(layers "*.Cu" "*.Mask")
-			(uuid "2782f3b8-a62b-4c6a-b28c-6de10df2e538")
+			(uuid "9741b9b9-c805-48cd-9641-75032eba3c20")
 		)
 		(embedded_fonts no)
 	)
 	(footprint "DroneSAR-A:M3_plain"
 		(layer "F.Cu")
-		(uuid "e2f471cd-ab1d-4da2-8514-525b2c511520")
-		(at 191 59)
-		(descr "M3 hole, no copper")
-		(property "Reference" "H4"
-			(at 0 -6 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "6ac025b5-bf20-4157-bb00-7c800a9f77e6")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "M3_plain"
-			(at 0 6 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "42b04eba-82fc-41f5-a510-e773715d58b3")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "cc5bb661-9704-4d52-af95-fac45416b192")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "5badf8fc-2493-4bc0-9036-8eb950886337")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(attr exclude_from_pos_files exclude_from_bom)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 3.6 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "2537a3e7-4711-492f-8437-926db092bab6")
-		)
-		(pad "" np_thru_hole circle
-			(at 0 0)
-			(size 3.2 3.2)
-			(drill 3.2)
-			(layers "*.Cu" "*.Mask")
-			(uuid "e7aacc1b-caa5-4ea7-aa7e-a36252979522")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "DroneSAR-A:M3_plain"
-		(layer "F.Cu")
-		(uuid "e4cf86e1-8e18-46f1-95b2-97dd4655c71e")
+		(uuid "7c785730-2c7f-4361-89a7-65c0a60ff735")
 		(at 191 141)
 		(descr "M3 hole, no copper")
 		(property "Reference" "H3"
 			(at 0 -6 0)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "d5a6a2f6-3871-40ad-8386-6189b71253ab")
+			(uuid "5b39f9d6-831e-4935-9479-02e054c9e091")
 			(effects
 				(font
 					(size 1 1)
@@ -635,7 +343,7 @@
 			(at 0 6 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "6cd3e629-e9cb-497c-9afc-b134dca30495")
+			(uuid "9f4fd913-1d2b-479e-951d-1f51843daf22")
 			(effects
 				(font
 					(size 0.8 0.8)
@@ -647,7 +355,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "941fa242-87d3-439c-a2c5-02d8f9cf892e")
+			(uuid "dccfe14c-6285-42a0-8526-312f228d7238")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -658,7 +366,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "3e934c7a-6a97-4302-83cd-cb6d5e0a1afd")
+			(uuid "2d9ecd7a-35ed-4a9b-8752-4249a8e3de3a")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -676,14 +384,306 @@
 			)
 			(fill no)
 			(layer "F.CrtYd")
-			(uuid "e1fb68a4-315e-4b33-a454-7bba8c4bd685")
+			(uuid "69c27e88-997b-4b4f-95f8-abcb8edad5c5")
 		)
 		(pad "" np_thru_hole circle
 			(at 0 0)
 			(size 3.2 3.2)
 			(drill 3.2)
 			(layers "*.Cu" "*.Mask")
-			(uuid "5768d693-4a19-45e2-b07c-e7be0fdf8e25")
+			(uuid "da67944e-778d-402b-9778-7fbb5a621445")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "DroneSAR-A:M3_plain"
+		(layer "F.Cu")
+		(uuid "8517ae65-95be-4235-bee1-442d7696c590")
+		(at 191 59)
+		(descr "M3 hole, no copper")
+		(property "Reference" "H4"
+			(at 0 -6 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "b015c461-02c2-41f4-9408-751b1eccfc06")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "M3_plain"
+			(at 0 6 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a1e2385f-1b7d-4296-b1dd-37313dc30808")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "14e7dc21-8ec4-4e9b-a2fc-5c6f4c2adc02")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "08ed06ac-c976-4541-b83f-fbc2f8f3899e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(attr exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 3.6 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "933bf60e-c988-4d85-8f3d-3b802e80b0cc")
+		)
+		(pad "" np_thru_hole circle
+			(at 0 0)
+			(size 3.2 3.2)
+			(drill 3.2)
+			(layers "*.Cu" "*.Mask")
+			(uuid "659bc26b-7240-49de-84e9-163e417752dc")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "DroneSAR-A:M2.5_post"
+		(layer "F.Cu")
+		(uuid "8d654351-4edb-4d13-9b5d-6cba68300d66")
+		(at 150 77)
+		(descr "M2.5 hole for a nylon screw through a 3.0 mm nylon spacer")
+		(property "Reference" "H5"
+			(at 0 -6 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "23272a93-1c41-44ec-9f83-577d0b0bf557")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "M2.5_post"
+			(at 0 6 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4e568a07-1f31-4887-a926-3262338bc028")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e888263e-6038-4783-aba0-3afcf5f69143")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3d49a810-0e1c-45bb-bf9f-6d205d48a373")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(attr exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 3.1 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "fc00fe39-8baa-4ff4-813a-d606913a6800")
+		)
+		(pad "" np_thru_hole circle
+			(at 0 0)
+			(size 2.7 2.7)
+			(drill 2.7)
+			(layers "*.Cu" "*.Mask")
+			(uuid "1a7391ad-1564-47df-a73f-50ac750ff1ea")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "DroneSAR-A:M3_plain"
+		(layer "F.Cu")
+		(uuid "a0fdc288-02a6-4064-b09b-6ded0e6cf157")
+		(at 109 141)
+		(descr "M3 hole, no copper")
+		(property "Reference" "H1"
+			(at 0 -6 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "4454c9b4-f535-4ae2-8ade-056788d9e98a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "M3_plain"
+			(at 0 6 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f458be46-4440-48f3-a299-eda03fc9a139")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "01196f84-1468-4368-ad32-0867a8caa531")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "26ef0df0-cbbc-403c-8f05-b55101e84291")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(attr exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 3.6 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "35415977-5e39-42cf-8e75-a49ca7275ed3")
+		)
+		(pad "" np_thru_hole circle
+			(at 0 0)
+			(size 3.2 3.2)
+			(drill 3.2)
+			(layers "*.Cu" "*.Mask")
+			(uuid "86d1a731-6d6e-4c8e-af57-70743f13ea33")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "DroneSAR-A:M2.5_post"
+		(layer "F.Cu")
+		(uuid "bc4100ce-f00b-4987-82c9-df054a1469c5")
+		(at 182 100)
+		(descr "M2.5 hole for a nylon screw through a 3.0 mm nylon spacer")
+		(property "Reference" "H7"
+			(at 0 -6 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "20a9b02a-0f24-42cc-ae5a-d32529194ff9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "M2.5_post"
+			(at 0 6 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9783fe27-8239-4f8c-b834-e92590717d6f")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6630ac65-8370-48f6-9238-3c78fd690fc0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "62d060ad-6c69-4984-a666-6ddbc842a02f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(attr exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 3.1 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "46a7189e-ba55-46b5-989e-2d5130e538e8")
+		)
+		(pad "" np_thru_hole circle
+			(at 0 0)
+			(size 2.7 2.7)
+			(drill 2.7)
+			(layers "*.Cu" "*.Mask")
+			(uuid "467a4a44-78a7-4675-b13a-ed1d158c79f0")
 		)
 		(embedded_fonts no)
 	)
@@ -698,7 +698,7 @@
 		(fill yes)
 		(layer "B.Cu")
 		(net "PATCH2")
-		(uuid "54bf1c01-aad5-48bc-b400-22ccabf43601")
+		(uuid "aa0f452b-eb3a-4353-98ef-d40675351662")
 	)
 	(gr_poly
 		(pts
@@ -711,7 +711,7 @@
 		(fill yes)
 		(layer "B.Cu")
 		(net "PATCH1")
-		(uuid "84c90858-0e2c-4e91-87e1-b61b9e2ec3af")
+		(uuid "126bdf03-d335-4c8e-85ae-e8b32ab11d8d")
 	)
 	(gr_poly
 		(pts
@@ -724,7 +724,7 @@
 		(fill yes)
 		(layer "B.Cu")
 		(net "PATCH4")
-		(uuid "9c596599-6da1-4ac5-b209-f15c2ef67741")
+		(uuid "6e221a2a-d414-4162-ba59-0b2b8649e8ab")
 	)
 	(gr_poly
 		(pts
@@ -737,7 +737,7 @@
 		(fill yes)
 		(layer "B.Cu")
 		(net "PATCH3")
-		(uuid "8bbf280e-d2a4-4422-a15b-554842600968")
+		(uuid "84b2f083-289e-48ff-acae-bedfaf8542b8")
 	)
 	(gr_poly
 		(pts
@@ -749,7 +749,7 @@
 		)
 		(fill yes)
 		(layer "F.SilkS")
-		(uuid "885fb06c-81d2-4dc5-8988-21c9eeae68a2")
+		(uuid "24ba8a20-8542-4399-ad38-65396b72e89a")
 	)
 	(gr_line
 		(start 123.414999 72.305)
@@ -759,7 +759,7 @@
 			(type default)
 		)
 		(layer "F.SilkS")
-		(uuid "f14bfe87-3eba-4d90-b466-5c87a3dedfbc")
+		(uuid "8d76edae-5c37-477b-ba24-f58e2731a451")
 	)
 	(gr_line
 		(start 123.414999 72.305)
@@ -769,7 +769,7 @@
 			(type default)
 		)
 		(layer "F.SilkS")
-		(uuid "dceca87b-4908-48f2-875a-29c74ed69f4f")
+		(uuid "b5b6031b-c9dc-4ebe-8275-f0294f911113")
 	)
 	(gr_line
 		(start 123.414999 90.695)
@@ -779,7 +779,7 @@
 			(type default)
 		)
 		(layer "F.SilkS")
-		(uuid "0fc97af2-d784-40b2-97e3-3307f0ed1ce8")
+		(uuid "44425517-7bf5-4e17-a46b-119ae9769c86")
 	)
 	(gr_line
 		(start 123.414999 90.695)
@@ -789,7 +789,7 @@
 			(type default)
 		)
 		(layer "F.SilkS")
-		(uuid "282a954b-937a-42b0-87ab-b5df63e74d62")
+		(uuid "6c4226b1-ca50-4205-bd7b-b3fffa527032")
 	)
 	(gr_line
 		(start 123.414999 109.305)
@@ -799,7 +799,7 @@
 			(type default)
 		)
 		(layer "F.SilkS")
-		(uuid "e58b45c8-9a89-43dc-aa67-326b3acc8754")
+		(uuid "72715921-baef-4d12-9bcb-1344a8594658")
 	)
 	(gr_line
 		(start 123.414999 109.305)
@@ -809,7 +809,7 @@
 			(type default)
 		)
 		(layer "F.SilkS")
-		(uuid "ac1f9898-8d7b-4f17-a29a-59a02854ba70")
+		(uuid "6535cfe1-b784-4a40-ac17-eb320a71ea37")
 	)
 	(gr_line
 		(start 123.414999 127.695)
@@ -819,7 +819,7 @@
 			(type default)
 		)
 		(layer "F.SilkS")
-		(uuid "a7e3d930-cbaa-4ffc-b0fe-9ee10501933b")
+		(uuid "3a26a4a4-95ec-40b9-816f-06f41194f444")
 	)
 	(gr_line
 		(start 123.414999 127.695)
@@ -829,7 +829,7 @@
 			(type default)
 		)
 		(layer "F.SilkS")
-		(uuid "a79e00c2-182f-4da4-9d08-b08bec2f465c")
+		(uuid "c366fcf9-11a6-461f-bd45-2a49b40d9bb8")
 	)
 	(gr_line
 		(start 141.585 72.305)
@@ -839,7 +839,7 @@
 			(type default)
 		)
 		(layer "F.SilkS")
-		(uuid "b62bfaf0-bb8e-436a-a609-f5decd340a1b")
+		(uuid "fbb03a22-de52-486e-b355-8bcc79ee6c43")
 	)
 	(gr_line
 		(start 141.585 72.305)
@@ -849,7 +849,7 @@
 			(type default)
 		)
 		(layer "F.SilkS")
-		(uuid "84f664ed-894f-4dea-98b9-47c6e8bb388c")
+		(uuid "54b9e02f-31f6-4442-8de9-9d2cf0ef4c56")
 	)
 	(gr_line
 		(start 141.585 90.695)
@@ -859,7 +859,7 @@
 			(type default)
 		)
 		(layer "F.SilkS")
-		(uuid "353f8624-722f-4116-bdc6-00be4088b07f")
+		(uuid "1fe1ad28-1b27-4326-b7f5-d0801ba309d4")
 	)
 	(gr_line
 		(start 141.585 90.695)
@@ -869,7 +869,7 @@
 			(type default)
 		)
 		(layer "F.SilkS")
-		(uuid "8c8ffddf-87f4-4f6d-9607-d6ea80b0d273")
+		(uuid "96503610-e904-4c9b-9bcc-00901599af90")
 	)
 	(gr_line
 		(start 141.585 109.305)
@@ -879,7 +879,7 @@
 			(type default)
 		)
 		(layer "F.SilkS")
-		(uuid "69486abe-84dc-4498-b2be-3bcd8d22921c")
+		(uuid "cbb96e41-dc15-433f-9028-ca346d98fd4c")
 	)
 	(gr_line
 		(start 141.585 109.305)
@@ -889,7 +889,7 @@
 			(type default)
 		)
 		(layer "F.SilkS")
-		(uuid "1e9a935a-171a-4b7e-9051-bc58d0cd0e73")
+		(uuid "3bec497c-8bf9-484c-bf7e-a681e25e244b")
 	)
 	(gr_line
 		(start 141.585 127.695)
@@ -899,7 +899,7 @@
 			(type default)
 		)
 		(layer "F.SilkS")
-		(uuid "b097ce74-c765-4678-8edd-22b42529558c")
+		(uuid "485f74aa-b06c-40eb-98fd-3086c9a3e16e")
 	)
 	(gr_line
 		(start 141.585 127.695)
@@ -909,7 +909,7 @@
 			(type default)
 		)
 		(layer "F.SilkS")
-		(uuid "5464102f-47d9-4ef8-9c7a-bf99c293b9cd")
+		(uuid "27f63fed-efcc-40ea-a022-2a19db6620fe")
 	)
 	(gr_line
 		(start 158.415 72.305)
@@ -919,7 +919,7 @@
 			(type default)
 		)
 		(layer "F.SilkS")
-		(uuid "6e673ba2-9a24-4ec1-a712-1c5d3f183d6e")
+		(uuid "a983d249-44ae-4b05-9cbf-009f67dcbeea")
 	)
 	(gr_line
 		(start 158.415 72.305)
@@ -929,7 +929,7 @@
 			(type default)
 		)
 		(layer "F.SilkS")
-		(uuid "537371de-9c31-4593-940e-ac7cede311f8")
+		(uuid "f85691c9-8924-4c0b-aa7f-df3e800efc56")
 	)
 	(gr_line
 		(start 158.415 90.695)
@@ -939,7 +939,7 @@
 			(type default)
 		)
 		(layer "F.SilkS")
-		(uuid "ade40923-c499-430a-93ce-d6d5fbd3e248")
+		(uuid "3ea1a471-b0e3-4309-95fa-3047476752ce")
 	)
 	(gr_line
 		(start 158.415 90.695)
@@ -949,7 +949,7 @@
 			(type default)
 		)
 		(layer "F.SilkS")
-		(uuid "4b55433e-2202-4598-9d7e-19d3980444f0")
+		(uuid "4874584d-9007-4c86-9afa-06d5730a1857")
 	)
 	(gr_line
 		(start 158.415 109.305)
@@ -959,7 +959,7 @@
 			(type default)
 		)
 		(layer "F.SilkS")
-		(uuid "94ffb7bc-b85c-4b83-a5a0-d189cd1546de")
+		(uuid "87637c0b-5b86-4abb-8a0a-038d5a50b56d")
 	)
 	(gr_line
 		(start 158.415 109.305)
@@ -969,7 +969,7 @@
 			(type default)
 		)
 		(layer "F.SilkS")
-		(uuid "37ac7ada-441c-4162-beed-23df5e538e9c")
+		(uuid "637e6050-e163-48f2-8f5d-dda11d118dee")
 	)
 	(gr_line
 		(start 158.415 127.695)
@@ -979,7 +979,7 @@
 			(type default)
 		)
 		(layer "F.SilkS")
-		(uuid "bfac88ae-c462-4f25-866d-b6bfbd677529")
+		(uuid "47ac75a6-240c-4d30-ae27-1a043962faf6")
 	)
 	(gr_line
 		(start 158.415 127.695)
@@ -989,7 +989,7 @@
 			(type default)
 		)
 		(layer "F.SilkS")
-		(uuid "aa75f8a2-8dd7-408b-8d23-715fda6f9e0b")
+		(uuid "da4c1712-306f-42e4-b2f7-927990bcd431")
 	)
 	(gr_line
 		(start 176.585 72.305)
@@ -999,7 +999,7 @@
 			(type default)
 		)
 		(layer "F.SilkS")
-		(uuid "73e13c7e-ce84-4ee7-8bd8-d031e16cd61e")
+		(uuid "47caac75-96c5-4b5e-9d1c-df6b18bed49a")
 	)
 	(gr_line
 		(start 176.585 72.305)
@@ -1009,7 +1009,7 @@
 			(type default)
 		)
 		(layer "F.SilkS")
-		(uuid "72168bca-f141-4366-be6e-c51cf91a7c2f")
+		(uuid "8c41eca7-a27c-4c46-bbd5-b5832ed4b2f9")
 	)
 	(gr_line
 		(start 176.585 90.695)
@@ -1019,7 +1019,7 @@
 			(type default)
 		)
 		(layer "F.SilkS")
-		(uuid "7a0a31d9-2372-4566-a089-60e32efa18ba")
+		(uuid "13aa1991-a4d9-4a6e-b4e5-4610b75f1daf")
 	)
 	(gr_line
 		(start 176.585 90.695)
@@ -1029,7 +1029,7 @@
 			(type default)
 		)
 		(layer "F.SilkS")
-		(uuid "32ccc9cb-4242-48ee-a915-de139abe87f7")
+		(uuid "4dcb3bb6-e1df-48d8-a40e-df169c9e4552")
 	)
 	(gr_line
 		(start 176.585 109.305)
@@ -1039,7 +1039,7 @@
 			(type default)
 		)
 		(layer "F.SilkS")
-		(uuid "dbc2fe8f-0387-4c72-a0c8-1a24af8ac02e")
+		(uuid "54bd34e2-f1bb-4e88-9f4c-10d102280825")
 	)
 	(gr_line
 		(start 176.585 109.305)
@@ -1049,7 +1049,7 @@
 			(type default)
 		)
 		(layer "F.SilkS")
-		(uuid "279e7eaf-32c9-4748-98ea-10d93c287af9")
+		(uuid "43db8cdd-a0c4-4922-b422-83ec149d2a40")
 	)
 	(gr_line
 		(start 176.585 127.695)
@@ -1059,7 +1059,7 @@
 			(type default)
 		)
 		(layer "F.SilkS")
-		(uuid "36fc4a2b-6735-4167-b8be-57e95ddca4a0")
+		(uuid "4da95dd5-22f3-4bf1-8734-b08039d404d9")
 	)
 	(gr_line
 		(start 176.585 127.695)
@@ -1069,7 +1069,7 @@
 			(type default)
 		)
 		(layer "F.SilkS")
-		(uuid "c11a84ca-dc13-46de-815b-98b49a2b2361")
+		(uuid "7a3dace7-5213-41c4-b510-50400be654c5")
 	)
 	(gr_poly
 		(pts
@@ -1081,7 +1081,7 @@
 		)
 		(fill yes)
 		(layer "B.SilkS")
-		(uuid "cab7d9ac-a57f-4511-9e60-01da8952ff5a")
+		(uuid "4f7394cb-3369-45cd-8222-d5a793c3715b")
 	)
 	(gr_arc
 		(start 105 58)
@@ -1092,7 +1092,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "3b37022b-77cd-4cbd-98cc-6767b4826a34")
+		(uuid "cb6a7749-064c-4bac-a60a-b073034410a2")
 	)
 	(gr_line
 		(start 105 142)
@@ -1102,7 +1102,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "146166e2-86f0-4e9d-a8d4-2ff21c44fe7c")
+		(uuid "9183eab7-1ccf-4543-84cb-31a56cb93462")
 	)
 	(gr_line
 		(start 108 55)
@@ -1112,7 +1112,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "8b5750d0-2154-4835-9d56-f3c284356d5d")
+		(uuid "ab5b14e7-5d0d-4676-9d97-e04a54e14329")
 	)
 	(gr_arc
 		(start 108 145)
@@ -1123,7 +1123,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "33e6e046-301d-4173-b0f7-5a0e912ad99a")
+		(uuid "83e03040-1d48-4bc0-a079-cc4e66bbbd06")
 	)
 	(gr_arc
 		(start 192 55)
@@ -1134,7 +1134,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "a7816be8-a4c5-4d4a-97a2-0c7bb1d64542")
+		(uuid "c5a690a2-bb52-460f-a7ba-5add358253f2")
 	)
 	(gr_line
 		(start 192 145)
@@ -1144,7 +1144,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "cc51b2e6-6bbd-411e-b575-3faa5042d27e")
+		(uuid "5b3ba922-d428-4500-ada6-be35b5950247")
 	)
 	(gr_line
 		(start 195 58)
@@ -1154,7 +1154,7 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "27785b8f-92c5-46f8-8678-3169c126cb4a")
+		(uuid "97985a1e-2635-4290-8b3d-7f3fcc7b30bf")
 	)
 	(gr_arc
 		(start 195 142)
@@ -1165,12 +1165,12 @@
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "40051163-336b-42d1-9363-083f97f0b2d9")
+		(uuid "5ee48491-dda3-423e-8303-f23deb949bf6")
 	)
 	(gr_text "A  5.65-5.925 GHz  H + V"
 		(at 150 103.2 0)
 		(layer "F.SilkS")
-		(uuid "07dc1500-0249-4e83-bcc2-ae0cbaef496b")
+		(uuid "91ded469-6ec5-48c9-ab5a-2f523894d84a")
 		(effects
 			(font
 				(size 1 1)
@@ -1181,7 +1181,7 @@
 	(gr_text "this side out;  patch board rev A, FR-4 0.6 mm"
 		(at 150 140.6 0)
 		(layer "F.SilkS")
-		(uuid "c18cc3de-a545-49a4-b4e2-e46f138c0348")
+		(uuid "eae23fc1-c308-4778-a391-b79f6c85406c")
 		(effects
 			(font
 				(size 1 1)
@@ -1192,7 +1192,7 @@
 	(gr_text "TOP"
 		(at 156.6 59.6 0)
 		(layer "F.SilkS")
-		(uuid "a0c24d05-aedd-47ea-a49d-e13e3f798d8e")
+		(uuid "428fa829-83c3-450b-a138-2fdf7e22b008")
 		(effects
 			(font
 				(size 2.2 2.2)
@@ -1203,7 +1203,7 @@
 	(gr_text "DroneSAR"
 		(at 150 96.6 0)
 		(layer "F.SilkS")
-		(uuid "87ce57cc-4dfe-4bd8-b298-fb72d9376ca2")
+		(uuid "f2307a8a-9146-4087-90b5-bd2cfa8442ca")
 		(effects
 			(font
 				(size 2.4 2.4)
@@ -1214,7 +1214,7 @@
 	(gr_text "THIS SIDE TO THE FEED BOARD, 3.0 mm"
 		(at 150 140.6 0)
 		(layer "B.SilkS")
-		(uuid "9e4da6c2-66eb-427e-8784-00f4adb7c2ad")
+		(uuid "67c64cf4-a866-4b4d-950b-905f9daf26f7")
 		(effects
 			(font
 				(size 1 1)
@@ -1226,7 +1226,7 @@
 	(gr_text "TOP"
 		(at 155.4 58.7 0)
 		(layer "B.SilkS")
-		(uuid "4f8cef69-84f8-4b60-b18d-550abe0c52c2")
+		(uuid "f9040469-f6bf-43e2-99ae-ff6f0fa25bfa")
 		(effects
 			(font
 				(size 1.6 1.6)

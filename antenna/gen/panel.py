@@ -48,9 +48,9 @@ P = dict(
     tee=4.5, lsb=8.3, lbb=3.75, lstb=2.15, wstb=2.0,
     # line widths: 50 ohm, and the quarter-waves' 35.4 and 70.7 ohm (feed.py says what each is by formula)
     w50=1.12, w35=1.87, w71=0.60, wdc=0.25,
-    lam=30.50,                                          # a wavelength on the 50 ohm line at f0 (feed.py)
+    lam=31.20,                                          # a wavelength on the 50 ohm line at f0 (feed.py)
     q35=7.45, q71=7.82, qdc=8.00,                       # quarter-waves on the wide, narrow and thin lines
-    ybar=29.7, yout=37.9, xside=36.5,                  # V: the bars, the lines outside them, the line down the left side
+    ybar=29.7, yout=37.9, xside=37.2,                  # V: the bars, the lines outside them, the line down the left side
     # the jack: Samtec SMA-J-P-H-ST-TH1, a vertical SMA with a flat base (its print, revision H: base 7.00 mm square, four legs 1.02 mm
     # square on 5.08 mm, pin 1.27 mm round, all 3.95 mm long, holes 1.60 mm). The legs and the pin have to be cut to 0.8 mm in front of
     # the board: as delivered they reach 3.4 mm out, and the patch board is at 3.0

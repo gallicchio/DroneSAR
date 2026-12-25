@@ -14,6 +14,7 @@ One design, used four times or fewer: every panel has an H jack and a V jack and
 | behind the feed board | jacks 9.6 mm; with a right-angle plug on them allow 20 mm (estimate: measure the plug that is bought) |
 | holes to mount it | four, 3.2 mm, for M3, on an 82 x 82 mm square; plated and on the feed board's ground, so a metal frame is at the panel's ground |
 | other holes | four, 2.7 mm, for M2.5 nylon screws, at x, y = (0, +23), (0, -23), (+32, 0), (-29.5, -6). Nothing of the mount may lean on them |
+| spacers | corners: Harwin R30-6200314, aluminium, 3.00 +-0.10 mm long, 5.0 mm across, for M3 (maker's drawing). Inside: nylon R30-6700394, 3.00 +-0.20: measure them and take those within 0.1 |
 | mass | about 32 g (estimate from volumes: boards 20, two jacks 6, screws and spacers 6) |
 | top edge | the arrow and TOP on both boards |
 
@@ -24,8 +25,8 @@ Turned half round (top edge down) the panel works the same, with the phase of bo
 
 | jack | x | y (from the front) | seen from behind |
 |---|---|---|---|
-| H (field along the track) | -2.6 mm | 0.0 | 2.6 mm right of the middle |
-| V (field up and down) | -31.5 mm | +7.6 mm | 31.5 mm right of the middle, 7.6 mm up |
+| H (field along the track) | -2.8 mm | 0.0 | 2.8 mm right of the middle |
+| V (field up and down) | -32.2 mm | +7.8 mm | 32.2 mm right of the middle, 7.8 mm up |
 
 The cable leaves straight back, or in any direction in the panel's plane with a right-angle plug, since the jack is round. A frame behind the panel must
 leave a hole of at least 16 mm at each jack for the plug's nut and a wrench. **Tighten with a second wrench on the jack's body**: the
@@ -58,6 +59,7 @@ Worst frequency of the band, free space (no aircraft, no mount, no cables). Aske
 | above it, 200 mm | **-46** | -59 | -58 | -63 |
 | above it, 300 mm | **-51** | -63 | -64 | -70 |
 | above it, 400 mm | **-53** | -66 | -67 | -74 |
+| back to back, 150 mm between them, facing away | **-36** | **-29** | -61 | -61 |
 
 From the solved near field of one panel, by reciprocity (`antenna/sim/couple.py`; its arithmetic agrees with dipoles in closed form to 0.01 dB, and
 with Friis at 30 m to 0.01 dB). A full solve of two panels, with and without a metal fence between them, is running to check it.
@@ -75,6 +77,7 @@ changes the match and not the pattern.
 | beam up and down (y) | 35 to 38 deg | 32 to 33 deg | about 35 |
 | crossed polarization straight ahead; worst within 20 deg | -48 dB; -24 dB | -37 dB; -24 dB | -25 dB |
 | H jack to V jack | -36 dB | -36 dB | |
+| straight below the aircraft, the panel leaning 12 to 15 deg | 16 to 17 dB down | 28 dB down or more | 15 dB down |
 | **straight back** | **-2 to 0 dBi** | **+3 to +4 dBi** | |
 
 The V jack's long lines lie on the back and radiate there: V is only 10 dB weaker backwards than forwards, H 14 to 16 dB.
