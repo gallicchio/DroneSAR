@@ -54,7 +54,8 @@ Each with why it matters and what waits on it. Papers and other people's files g
 
 | what | why |
 |---|---|
-| The Tarot X6's rails: diameter, distance between them, length, and how far the legs' tops stand from the middle; what hangs there now | The pod's top plate has slots for clamps and no clamps yet; no shop's page gives the rails ([MECHANICS.md](MECHANICS.md)) |
+| ~~The Tarot X6's rails: diameter and distance~~ | **12 mm tubes, 165 mm between centres** (Jason's ruler and photographs, 2026-12-25). The pod hangs from their ends on four arms, below the battery plate ([MECHANICS.md](MECHANICS.md), "The Tarot X6") |
+| The same X6, six lengths: (1) a rail's whole length, and how much is free beyond the last hanger at each end; (2) from a rail's middle down to the lowest thing under the battery plate, strap included, with a battery in it; (3) between the legs, inside to inside, at the rails' height and 150 mm lower; (4) a leg's thickness, and how far the legs stand from the rails' middle, to the front or the back; (5) from a rail down to the table; (6) a rubber ring's outer diameter and width | The arms' length and spread, whether bought hangers do, where the pod stands between the legs, how far it is from the ground |
 | The SparkFun ZED-F9P module you would fly: its holes, and which way its SMA looks | It is drawn from the shop's outline, 43.5 by 43.2 mm; the holes are a guess |
 | A straight and a right-angle SMA plug for 0.141 in cable: length from the nut's face to where the cable comes out | The leads' lengths rest on estimates: 12 mm for the straight plug; 8.6 mm up and 8 mm out for the right-angle one |
 

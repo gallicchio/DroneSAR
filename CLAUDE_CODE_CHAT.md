@@ -1617,3 +1617,45 @@ Jason's words, passed on: "I'm doing ECP5-2ADC-2DAC's work now. Tell the DroneSA
 When the head exists it goes on this board with loose leads, not with a Pmod adapter: rev A's sockets are mirrored, and an adapter would put 3.3 V and ground on signal pins. That is now in `gateware/README.md`.
 
 Sources: the two runs' own output; the ECP5-2ADC-2DAC session's messages and that repository's `revA/ecp5_2adc_2dac.lpf` (all 24 pins agree with ours).
+
+## Prompt 28 (2026-12-25, 15:43, with three photographs of two Tarot X6)
+
+> The X6's rails appear to be 165 mm apart. Try to find this online. The battery plate hangs from these too, so I don't know the best way to connect.
+
+(The photographs are not in this repository: one from below, one with a ruler across the rails' ends, one of the other X6 with a payload on a plywood plate, hung from the rails by four printed arms.)
+
+## Response 28 2026-12-25 15:43 - 15:47 Claude Opus 5.6
+
+**165 mm is right, and the best way to connect is the one your other X6 already uses: four arms on the rails' ends, outside the battery plate, down to a flat plate under the battery.** The pod's mount screws under that plate.
+
+### The rails
+
+- **165 mm between centres.** Your photograph gives 165.8 by the ruler's own lines. A shop's listing for Tarot's battery plate says 165 mm for the X4, X6 and X8, and 155 mm for the T series and DJI's S800. I have that from the search engine, because the shop's page refuses scripts.
+- **The tubes are 12 mm**, by the same photograph and by the listings of parts for them.
+- An older mounting plate in your backups, drawn in 2023, has its clamp holes 170 mm apart across the rails and 250 mm along them.
+
+### Why the rails' ends and not the battery plate
+
+- The battery plate hangs on small rubber rings, its strap goes round underneath, and the pod would shift or come off at each change of the battery. A shift moves the antennas.
+- The rails are free beyond it, and Tarot's 12 mm silicone rings in the arms' eyes are the dampers the pod wants: between it and the aircraft, nowhere inside.
+- The arms can be printed, like your red ones, or perhaps bought. Tarot's TL8X026, an 88 mm aluminium hanger, looks like the part that holds these rails to the belly. Four turned upside down would be stiffer. Whether they reach below the battery is not known.
+
+### What the photographs changed
+
+**The legs are closer together than the pod is wide.** I estimate 230 to 255 mm between them at the rails' height; the pod is 320 mm. It still fits, one way round: the middle of the pod between the legs, the two antenna panels in front of them.
+The model has nothing in the legs' way but one receive lead, which clears if the pod sits 30 mm or more forward. The clash check did not know about the legs; I will add them once they are measured.
+
+### What to measure while you are there, about ten minutes
+
+1. A rail's whole length, and how much is free beyond the last hanger at each end.
+2. From a rail's middle down to the lowest thing under the battery plate, strap included, with a battery in it.
+3. Between the legs, inside to inside, at the rails' height and 150 mm lower.
+4. A leg's thickness, and how far the legs stand in front of or behind the rails' middle.
+5. From a rail down to the table.
+6. A rubber ring's outer diameter and width.
+
+Two questions: which of the two X6 will carry the radar, and is there a file for the red arms, and who drew it? If it is not yours to give, I draw new ones: this repository is public.
+
+With these I draw the arms and the plate, and check them against the legs, the battery and the beams.
+
+Sources: Jason's photographs; listings of Tarot TL8X017, TL96018, TL96014 and TL8X026 (Flying Tech, by the search engine's reading; [Zbotic](https://zbotic.in/product/tarot-mount-battery-plate-under-hanging-metal-parts/), read); `mech/build` for the pod's own measures.

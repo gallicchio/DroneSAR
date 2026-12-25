@@ -156,8 +156,33 @@ not on that body: the vector from it to the panels has to be measured (to a cent
 ## Meeting the aircraft
 
 The top plate has holes at 30.5 by 30.5 mm (M3) for a small frame and four slots each side for rail clamps or damper balls.
-**What only Jason can measure: the Tarot's rails** (their diameter and distance), and what is under the 650-class frame. The web has the X6's frame, not its rails: 960 mm across, legs 395 mm high by one shop's listing.
 The pod is 320 mm along the track, 125 across and 99 high.
+
+### The Tarot X6: hang the pod from the rails' ends, below the battery plate
+
+Two carbon tubes run from nose to tail under the X6's belly. The battery plate hangs between them, on their middle, by four small rubber-ringed clamps of its own.
+
+| | mm | how it is known |
+|---|---|---|
+| between the rails' centres | **165** | Jason's ruler, 2026-12-25; read off his photograph by the ruler's own lines: 165.8. Shops' listings (as a search engine reads them; the pages refuse scripts) give 165 for Tarot's X4, X6 and X8, and 155 for the T series and DJI's S800 |
+| the tube | **12.0** outside | the same photograph: 12.0 and 11.7. Listings of parts for these rails say 12 |
+| the battery plate | 198 by 154 | listings of TL8X017; others say 197 by 163. **Not measured**, nor that this is the plate |
+| between the legs, at the rails' height | some 230 to 255, centre to centre | an estimate from two photographs. **To measure** |
+
+**Recommended: four arms, one on each end of each rail beyond the battery plate, down to a flat plate under the battery, and the pod's mount screwed under that plate.** Another X6 of Jason's carries a payload of a similar size in just this way.
+
+- **Not from the battery plate.** It hangs on small rubber rings chosen for a battery, its strap goes round underneath, and the pod would have to come off, or shift, at each change of the battery. A shift is an error in where the antennas are.
+- **Rubber belongs between arm and rail**: Tarot's 12 mm silicone rings in the arms' eyes. That is the damper this page asks for, between the pod and the aircraft and nowhere inside the pod. The price is that the pod swings by a little against the GNSS antenna.
+- **The arms can be printed or bought.** Tarot's TL8X026, an aluminium hanger 88 mm long for a 12 mm ring and tube with two holes 14 mm apart, looks like the part that holds these same rails to the belly. Turned over, ring on the rail and foot down, four
+  of them would be stiffer than plastic and do not creep in the sun. Whether they are long enough depends on the battery.
+- **The flat plate keeps the pod free of the aircraft**: another frame needs another plate and not another pod.
+
+**The legs decide where along the rails.** They stand left and right, closer together than the pod is wide (320). The pod's middle, less than 200 wide with its plugs and loops, goes between them; its two wings, the panels and their tubes, go in front of
+them. In the model everything wider than 200 mm stands at least 36 mm forward of the pod's middle, except the lead RX 2, which loops back to 0 and out to 136. So the pod's middle goes 30 mm or more forward of the legs, and the arms' eyes slide on the
+rails to where the balance comes right. The clash check does not know the legs yet: it will when they are measured. Below, the pod ends some 150 to 170 mm under the rails (an estimate, by how far down the battery reaches); a shop's listing gives 320 from
+rail to ground.
+
+**Still to measure:** the list is in [TO_FETCH.md](TO_FETCH.md). What is under the 650-class frame is not known either.
 
 ## Weight
 
@@ -193,7 +218,7 @@ It has found, so far: the sketch's Ethernet jack and XT60 facing into the board;
 
 1. **The digitizer is still being laid out.** The check runs on its board file as it is each time; when a connector or its edge moves, run it again. The board is 8 mm deeper to the south than the head
    (100 by 66 mm), and fits.
-2. The rails of the Tarot; the frame of a 7-inch aircraft if one is chosen.
+2. The arms and the plate for the Tarot: their shape is chosen (above), not drawn, for want of six lengths; the frame of a 7-inch aircraft if one is chosen.
 3. The plugs, the converter, a drive for the Raspberry Pi (its board goes under the Raspberry Pi and adds some 22 mm): choose, measure, put into `mech/parts.py`.
 4. A cover against rain and dust. None is drawn; it must not close the gap's north side, nor lie in front of the panels.
 5. Print one set, screw the bare boards in, bend the first lead over it.

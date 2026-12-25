@@ -446,7 +446,7 @@ Answered on 2026-12-23 (Prompt 3 in [CLAUDE_CODE_CHAT.md](CLAUDE_CODE_CHAT.md)):
 GNSS modules, GPU, sites, licence, power, names. They are in section 2. Still open, none
 blocking the design:
 
-0. **The Tarot's rails**: their diameter, their distance, and what hangs between them. The pod's top plate has slots for clamps, not clamps.
+0. ~~The Tarot's rails~~: 12 mm tubes 165 mm apart (2026-12-25). The pod hangs from their ends below the battery plate; six lengths are still wanted ([docs/TO_FETCH.md](docs/TO_FETCH.md)).
 1. **The Part 97 point** (section 9) before the first radiated test: Jason's to settle.
 2. ~~A buffer on the head, or the rule alone?~~ **The rule alone; the buffer goes on the rev B list** (Jason, Prompt 12, 2026-12-24:
    "I have no strong opinion on the things to decide. Your Defaults sound good."). The same answer confirms the X-band order of
@@ -504,6 +504,6 @@ Tasks 1 to 5 (stage 0's models, the survey, the interface, the schematic) were d
    of the head's chips made from their data sheets by another hand. It found five rules the interface did not have (a second
    clock, a wait after a reset, lock before ramp, read-back tried both ways, the trigger's unknown delay) and no reason to
    change the head. It ran in a real FPGA, without a head, on 2026-12-25 and passed; no I2C yet. The digitizer takes `head_ctrl.v` as it is.
-3e. The pod ([docs/MECHANICS.md](docs/MECHANICS.md)), drawn on 2026-12-24 and tested for clashes against both boards' own files. Next: Jason measures the
-   Tarot's rails; one set is printed and the bare boards are screwed into it; the converter for the Raspberry Pi and the leads' plugs are chosen and measured.
+3e. The pod ([docs/MECHANICS.md](docs/MECHANICS.md)), drawn on 2026-12-24 and tested for clashes against both boards' own files. Next: six lengths on the
+   Tarot, then the four arms and the plate that hang the pod from its rails; one set is printed and the bare boards are screwed into it; the converter for the Raspberry Pi and the leads' plugs are chosen and measured.
 4. The first head on the bench: [docs/BRINGUP.md](docs/BRINGUP.md).
