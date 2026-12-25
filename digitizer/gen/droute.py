@@ -45,8 +45,7 @@ THIN = {"1V8A_A": "0.2", "1V8A_B": "0.2", "2V5_CLK": "0.2", "1V8_USB": "0.2", "3
 WIDE = ["--power-nets"] + RAILS + ["--power-nets-widths"] + [THIN.get(n, "0.3") for n in RAILS]
 OTHER = re.compile("|".join(fnmatch.translate(n) for n in stack.RAILS + ["GND"]))
 BUS = ["ADA_*", "ADB_*", "U21_D*", "U22_D*", "U21_OR", "U22_OR", "ETH_TX*", "ETH_RX*", "PHY_*"]
-STAGES = {"usb": ("route_diff.py", ["USB_D?"], OUTER + pair(stack.PAIR_USB)),
-          "pairs": ("route_diff.py", ["CLKP", "CLKN", "CLK50*"], OUTER + pair(stack.PAIR)),
+STAGES = {"pairs": ("route_diff.py", ["CLKP", "CLKN", "CLK50*"], OUTER + pair(stack.PAIR)),
           "base": ("route.py", ["I1?", "Q1?", "I2?", "Q2?", "I?_*", "Q?_*"], ["--layers", "F.Cu", "B.Cu", "--layer-costs", "1", "3"] + ONE),
           "near": ("route.py", lambda far: sorted(n for n, mm in far.items() if mm < 6 and not OTHER.match(n)), ALL + ONE),
           "bus": ("route.py", BUS, OUTER + ONE + ["--bus"]),
@@ -109,6 +108,13 @@ def kicad_python():
     return path
 
 
+def write(kept):
+    """routes.json, one track a line, so that a diff can be read."""
+    with open(KEPT, "w") as f:
+        f.write("{\n" + ",\n".join('"%s": {"tracks": [\n%s],\n"vias": [\n%s]%s}' % (s, ",\n".join(map(json.dumps, d["tracks"])), ",\n".join(map(json.dumps, d["vias"])),
+                                                                                 ', "replaces": %s' % json.dumps(d["replaces"]) if "replaces" in d else "") for s, d in kept.items()) + "\n}\n")
+
+
 def run(stage, loud, extra=None):
     kept = json.load(open(KEPT)) if os.path.exists(KEPT) else {}
     order = list(STAGES)
@@ -136,9 +142,7 @@ def run(stage, loud, extra=None):
     kept = {s: kept[s] for s in before}
     gone = MOVES.get(stage, [])
     kept[stage] = dict(new_copper(b), **({"replaces": gone} if gone else {}))
-    with open(KEPT, "w") as f:                                          # one track a line, so that a diff can be read
-        f.write("{\n" + ",\n".join('"%s": {"tracks": [\n%s],\n"vias": [\n%s]%s}' % (s, ",\n".join(map(json.dumps, d["tracks"])), ",\n".join(map(json.dumps, d["vias"])),
-                                                                                 ', "replaces": %s' % json.dumps(d["replaces"]) if "replaces" in d else "") for s, d in kept.items()) + "\n}\n")
+    write(kept)
     print("%-7s %4d tracks, %3d vias, %4.0f s" % (stage, len(kept[stage]["tracks"]), len(kept[stage]["vias"]), time.time() - t), flush=True)
     for line in open(log):
         if re.search(r"^\s+(Diff pairs|Single-ended|SE fallback|Member-incomplete|Failed|Multi-point:|Unrouted)", line) or "FAILED:" in line:

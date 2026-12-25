@@ -287,6 +287,12 @@ def usb(cu, via, at):
     line(cu, "USB_JP", "F.Cu", [(b[0], y), (x3, y - (x3 - b[0])), (x3, y3)], w)
     x1, y1 = at["D5.1"]
     line(cu, "USB_JM", "F.Cu", [d, (d[0], y), (x1, y - (d[0] - x1)), (x1, y1)], w)
+    # and from the protector to the bridge, coupled but for the way round D5's own pad: D- is 2.6 mm the longer, 15 ps of the 2.1 ns a bit lasts
+    m, p, (xd, yd), (xe, ye), g = at["D5.6"], at["D5.4"], at["U50.7"], at["U50.8"], stack.PAIR_USB[0] + stack.PAIR_USB[1]
+    top, low, k = p[1], p[1] - g, -13.87                                # the slope is x - y = k for D-: both legs clear C5201's corner
+    line(cu, "USB_DM", "F.Cu", [m, (m[0], 45.30), (m[0] + 0.45, 44.85), (30.35 - (low - 44.85), 44.85), (30.35, low), (low + k, low), (yd + k, yd), (xd, yd)], w)
+    q = k - g * math.sqrt(2)
+    line(cu, "USB_DP", "F.Cu", [p, (top + q, top), (yd + g + q, yd + g), (xe - 1.25, yd + g), (xe - 1.25 + ye - yd - g, ye), (xe, ye)], w)
 
 
 def by_hand(cu, v, at):
