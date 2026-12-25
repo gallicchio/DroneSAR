@@ -8,6 +8,7 @@ import itertools
 import json
 import math
 import os
+import re
 
 import dplace as PL
 import dstack as stack
@@ -426,10 +427,22 @@ def guards():
            [("F.Cu", (0.3, 34.3, 15.2, 50.2), False), ("F.Cu", (23.6, 51.4, 33.2, 57.7), True)]             # under the jacks' metal: nothing of another net
 
 
+FAST = re.compile(r"^(CLK|CK[AB]_|AD[AB]_|U2[12]_D|U2[12]_OR|ETH_[RT]X|PHY_|MDI|USB_[DJ]|FL_CLK|SCK$|[IQ][12][PN]$)")
+
+
+def returns(v):
+    """A ground via beside every via by which a fast line changes sides: its return current goes from In1 to In4 there. After the routes, before the grid."""
+    n = 0
+    for net, x, y, *_ in list(v.at):
+        if FAST.search(net) and min((math.hypot(x - q[1], y - q[2]) for q in v.at if q[0] == "GND"), default=9) > 0.9:
+            n += any(v.put("GND", x + d / 10 * math.cos(k * math.pi / 12), y + d / 10 * math.sin(k * math.pi / 12), size, 0.14) for size in (stack.VIA, stack.VIA_FINE) for d in range(6, 19) for k in range(24))
+    return n
+
+
 def stitches(v):
     """Ground vias on a grid wherever there is room, so that the planes and the fills are one; not through a supply's or a converter's pour, whose copper
     they would perforate and whose switching node they would load."""
-    n = 0
+    n = returns(v)
     for i in range(1, int(W / 2.5)):
         for j in range(int(PL.SOUTH / 2.5), int(H / 2.5)):
             if not any(inside(2.5 * i + dx, 2.5 * j + dy, h) for _, h in LAID for dx in (-0.4, 0, 0.4) for dy in (-0.4, 0, 0.4)):
