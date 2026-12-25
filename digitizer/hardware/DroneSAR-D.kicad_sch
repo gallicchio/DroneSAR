@@ -1,0 +1,1920 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "437a5bbf-8fdf-ef29-5b56-212f0a1f9c20")
+	(paper "A3")
+	(title_block
+		(title "DroneSAR-D: the block diagram")
+		(date "2026-12-24")
+		(rev "A")
+		(company "Jason Gallicchio with Claude")
+		(comment 1 "Drawn by digitizer/gen/sch_diagram.py: a view of the circuit, not the source")
+		(comment 2 "Hardware CERN-OHL-P-2.0, software MIT")
+	)
+	(lib_symbols)
+	(polyline
+		(pts
+			(xy 279.4 173.99) (xy 282 172.89) (xy 282 175.09) (xy 279.4 173.99)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+			(color 110 110 110 1)
+		)
+		(fill
+			(type color)
+			(color 110 110 110 1)
+		)
+		(uuid "10cfae04-f99f-5fb3-7e92-d4f38958c708")
+	)
+	(polyline
+		(pts
+			(xy 116.84 128.27) (xy 114.24 129.37) (xy 114.24 127.17) (xy 116.84 128.27)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+			(color 170 40 30 1)
+		)
+		(fill
+			(type color)
+			(color 170 40 30 1)
+		)
+		(uuid "10f0a710-1c1e-807b-447d-c450e87ad070")
+	)
+	(polyline
+		(pts
+			(xy 383.54 128.27) (xy 380.94 129.37) (xy 380.94 127.17) (xy 383.54 128.27)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+			(color 110 110 110 1)
+		)
+		(fill
+			(type color)
+			(color 110 110 110 1)
+		)
+		(uuid "52da2042-7daf-c001-b9d4-ad391834222b")
+	)
+	(polyline
+		(pts
+			(xy 46.74 190.5) (xy 45.64 193.1) (xy 47.84 193.1) (xy 46.74 190.5)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+			(color 200 120 0 1)
+		)
+		(fill
+			(type color)
+			(color 200 120 0 1)
+		)
+		(uuid "772a73ed-4938-794f-c94f-289faff3dd31")
+	)
+	(polyline
+		(pts
+			(xy 116.84 227.33) (xy 114.24 228.43) (xy 114.24 226.23) (xy 116.84 227.33)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+			(color 200 120 0 1)
+		)
+		(fill
+			(type color)
+			(color 200 120 0 1)
+		)
+		(uuid "871b78f5-2ed8-9582-436e-a9d9cb6160e9")
+	)
+	(polyline
+		(pts
+			(xy 370.84 128.27) (xy 373.44 127.17) (xy 373.44 129.37) (xy 370.84 128.27)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+			(color 110 110 110 1)
+		)
+		(fill
+			(type color)
+			(color 110 110 110 1)
+		)
+		(uuid "9009f5c5-e370-ca59-4ddd-88aaa3a0b05e")
+	)
+	(polyline
+		(pts
+			(xy 152.4 157.48) (xy 153.5 154.88) (xy 151.3 154.88) (xy 152.4 157.48)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+			(color 170 40 30 1)
+		)
+		(fill
+			(type color)
+			(color 170 40 30 1)
+		)
+		(uuid "932520c6-fa75-96ce-e50f-0f615e0ef82d")
+	)
+	(polyline
+		(pts
+			(xy 279.4 128.27) (xy 282 127.17) (xy 282 129.37) (xy 279.4 128.27)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+			(color 110 110 110 1)
+		)
+		(fill
+			(type color)
+			(color 110 110 110 1)
+		)
+		(uuid "941d22de-4132-419c-c0bc-166cf3f13bbb")
+	)
+	(polyline
+		(pts
+			(xy 338.84 243.84) (xy 337.74 246.44) (xy 339.94 246.44) (xy 338.84 243.84)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+			(color 200 120 0 1)
+		)
+		(fill
+			(type color)
+			(color 200 120 0 1)
+		)
+		(uuid "9fd81102-49d7-8a3f-668e-df65fcc09f22")
+	)
+	(polyline
+		(pts
+			(xy 243.84 190.5) (xy 242.74 193.1) (xy 244.94 193.1) (xy 243.84 190.5)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+			(color 200 120 0 1)
+		)
+		(fill
+			(type color)
+			(color 200 120 0 1)
+		)
+		(uuid "a5aefc45-5af5-c884-37db-9cb74f06b9bd")
+	)
+	(polyline
+		(pts
+			(xy 152.4 99.06) (xy 151.3 101.66) (xy 153.5 101.66) (xy 152.4 99.06)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+			(color 170 40 30 1)
+		)
+		(fill
+			(type color)
+			(color 170 40 30 1)
+		)
+		(uuid "abaf9075-8de7-e6ac-e902-fc182c34f80f")
+	)
+	(polyline
+		(pts
+			(xy 383.54 82.55) (xy 380.94 83.65) (xy 380.94 81.45) (xy 383.54 82.55)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+			(color 20 95 190 1)
+		)
+		(fill
+			(type color)
+			(color 20 95 190 1)
+		)
+		(uuid "b88b3c91-c535-4af9-6361-13f0e5a7b3b4")
+	)
+	(polyline
+		(pts
+			(xy 299.72 128.27) (xy 297.12 129.37) (xy 297.12 127.17) (xy 299.72 128.27)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+			(color 110 110 110 1)
+		)
+		(fill
+			(type color)
+			(color 110 110 110 1)
+		)
+		(uuid "c0c78f54-fd43-a2bd-d012-527ccbb94a13")
+	)
+	(polyline
+		(pts
+			(xy 208.28 128.27) (xy 205.68 129.37) (xy 205.68 127.17) (xy 208.28 128.27)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+			(color 170 40 30 1)
+		)
+		(fill
+			(type color)
+			(color 170 40 30 1)
+		)
+		(uuid "c52292e7-5c10-8155-96ff-20a70f073615")
+	)
+	(polyline
+		(pts
+			(xy 299.72 82.55) (xy 297.12 83.65) (xy 297.12 81.45) (xy 299.72 82.55)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+			(color 20 95 190 1)
+		)
+		(fill
+			(type color)
+			(color 20 95 190 1)
+		)
+		(uuid "d0e5baa3-f452-4f1f-d94e-b792b11ff0a5")
+	)
+	(polyline
+		(pts
+			(xy 208.28 82.55) (xy 205.68 83.65) (xy 205.68 81.45) (xy 208.28 82.55)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+			(color 20 95 190 1)
+		)
+		(fill
+			(type color)
+			(color 20 95 190 1)
+		)
+		(uuid "d28ba299-29aa-382a-930d-e6eae88615ba")
+	)
+	(polyline
+		(pts
+			(xy 116.84 82.55) (xy 114.24 83.65) (xy 114.24 81.45) (xy 116.84 82.55)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+			(color 20 95 190 1)
+		)
+		(fill
+			(type color)
+			(color 20 95 190 1)
+		)
+		(uuid "de2f92cc-cd56-1e99-5dc2-5218fc2f2c91")
+	)
+	(polyline
+		(pts
+			(xy 116.84 173.99) (xy 114.24 175.09) (xy 114.24 172.89) (xy 116.84 173.99)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+			(color 20 95 190 1)
+		)
+		(fill
+			(type color)
+			(color 20 95 190 1)
+		)
+		(uuid "dee4473a-89f5-a705-6cfb-e45ecad7e967")
+	)
+	(polyline
+		(pts
+			(xy 236.73 66.04) (xy 237.83 63.44) (xy 235.63 63.44) (xy 236.73 66.04)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+			(color 110 110 110 1)
+		)
+		(fill
+			(type color)
+			(color 110 110 110 1)
+		)
+		(uuid "df52299b-fd21-08c4-5048-13854b2243d0")
+	)
+	(polyline
+		(pts
+			(xy 208.28 227.33) (xy 205.68 228.43) (xy 205.68 226.23) (xy 208.28 227.33)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+			(color 200 120 0 1)
+		)
+		(fill
+			(type color)
+			(color 200 120 0 1)
+		)
+		(uuid "fa802621-79e5-9736-6b7e-062d610fc910")
+	)
+	(polyline
+		(pts
+			(xy 208.28 173.99) (xy 205.68 175.09) (xy 205.68 172.89) (xy 208.28 173.99)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+			(color 20 95 190 1)
+		)
+		(fill
+			(type color)
+			(color 20 95 190 1)
+		)
+		(uuid "faab53c5-1607-2abe-5776-84bf4068b951")
+	)
+	(polyline
+		(pts
+			(xy 68.07 66.04) (xy 69.17 63.44) (xy 66.97 63.44) (xy 68.07 66.04)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+			(color 110 110 110 1)
+		)
+		(fill
+			(type color)
+			(color 110 110 110 1)
+		)
+		(uuid "fd933f6b-ff7b-5dea-b415-887533978438")
+	)
+	(polyline
+		(pts
+			(xy 370.84 173.99) (xy 373.44 172.89) (xy 373.44 175.09) (xy 370.84 173.99)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+			(color 110 110 110 1)
+		)
+		(fill
+			(type color)
+			(color 110 110 110 1)
+		)
+		(uuid "fedc4dd3-7468-46a5-a3d0-f93ac39064eb")
+	)
+	(text "the FPGA."
+		(exclude_from_sim no)
+		(at 119.38 81.28 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "09ebe213-6f5c-4fa3-fc2b-7c73feb9f233")
+	)
+	(text "Forty pins to the radio head. Its 6 V comes on"
+		(exclude_from_sim no)
+		(at 27.94 76.2 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "0ac2225e-7b34-6ba7-7feb-59f03458a22a")
+	)
+	(text "Every box is a sheet."
+		(exclude_from_sim no)
+		(at 20.32 33.02 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+			)
+			(justify left bottom)
+		)
+		(uuid "11dde8da-0585-acf4-0ec6-20aa985423dd")
+	)
+	(text "Navigation"
+		(exclude_from_sim no)
+		(at 302.26 162.56 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "126c78ec-a770-1e31-44bb-b47eb73c05fe")
+	)
+	(text "that works on ECP5-2ADC-2DAC, and a jack with its"
+		(exclude_from_sim no)
+		(at 302.26 78.74 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "1bc53525-0116-0bac-f6f9-13c6dcf29de6")
+	)
+	(text "Receiver 1, I and Q"
+		(exclude_from_sim no)
+		(at 119.38 71.12 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "1de2c511-0138-3bdf-404a-7b9844692037")
+	)
+	(text "monitor and a serial number."
+		(exclude_from_sim no)
+		(at 302.26 226.06 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "24280782-130e-bd7b-83dd-ba436118d9c1")
+	)
+	(text "the FPGA; the converters' serial port, the"
+		(exclude_from_sim no)
+		(at 119.38 124.46 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "2ca6f1ba-db31-86dd-f3be-f03fe274cdc6")
+	)
+	(text "6 V, and the battery itself"
+		(exclude_from_sim no)
+		(at 49.53 201.93 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+				(color 200 120 0 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "2cfff7a6-39ba-f666-7664-bf5d557eeaec")
+	)
+	(text "control lines, echoes and clock."
+		(exclude_from_sim no)
+		(at 27.94 81.28 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "2f647f6a-31c9-7dad-6313-796b640d0c38")
+	)
+	(text "Two slow converters read seven rails and the"
+		(exclude_from_sim no)
+		(at 302.26 220.98 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "31c1f39a-544a-981b-04a0-a093470a14ac")
+	)
+	(text "6 V, on the head's clock; three linear ones make"
+		(exclude_from_sim no)
+		(at 119.38 223.52 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "351c9823-8929-8c34-f410-074498cd0ceb")
+	)
+	(text "the bench. It feeds nothing here, and with no"
+		(exclude_from_sim no)
+		(at 302.26 124.46 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "3520d49e-0ea4-0605-4089-05a3e73aea02")
+	)
+	(text "transistor against reversal, a suppressor, a"
+		(exclude_from_sim no)
+		(at 27.94 223.52 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "37049819-90f9-1ff9-025f-d0b5915252bc")
+	)
+	(text "drivers' 1.07 V and their supply."
+		(exclude_from_sim no)
+		(at 119.38 127 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "3bb07981-de35-7d9b-6164-484fa2d96e17")
+	)
+	(text "Its other pins are on the sheets they serve."
+		(exclude_from_sim no)
+		(at 210.82 81.28 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "3f010183-2c42-84ac-af95-c1c6673a341f")
+	)
+	(text "GNSS,"
+		(exclude_from_sim no)
+		(at 386.08 173.99 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+				(color 110 110 110 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "471ecc8e-44d1-8db0-58e6-057423d30d01")
+	)
+	(text "12 to 25 V from a 4S or 6S pack: a fuse, a"
+		(exclude_from_sim no)
+		(at 27.94 220.98 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "4b55b9bb-1442-12f9-1cb4-1bedb8ab5c70")
+	)
+	(text "the FPGA."
+		(exclude_from_sim no)
+		(at 119.38 172.72 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "4d32f99d-757c-f161-8eff-162a342f8da0")
+	)
+	(text "Receiver 2, I and Q: a gain of a quarter, three"
+		(exclude_from_sim no)
+		(at 119.38 167.64 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "543c27ee-556e-1d23-2e07-d2eb083afaf6")
+	)
+	(text "One cable to load the FPGA and to talk to it on"
+		(exclude_from_sim no)
+		(at 302.26 121.92 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "551abfdc-3bd6-75ec-cd4d-cfc21160dec9")
+	)
+	(text "the Pi"
+		(exclude_from_sim no)
+		(at 386.08 82.55 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+				(color 20 95 190 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "5d5bbf97-ec4a-5255-d795-27417c764952")
+	)
+	(text "power"
+		(exclude_from_sim no)
+		(at 167.64 39.37 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+				(color 200 120 0 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "6078f327-f0d6-2231-0935-8fc260275cff")
+	)
+	(text "The head's 50 MHz, copied to both converters and"
+		(exclude_from_sim no)
+		(at 119.38 121.92 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "63d0f451-805b-cccb-9633-d1a97ca6adf7")
+	)
+	(text "The radio head turns every echo into a tone. This board makes numbers of the tones, thins them out, and sends them to the recorder with the time and the motion they belong to. It also feeds and commands the head."
+		(exclude_from_sim no)
+		(at 20.32 27.94 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+			)
+			(justify left bottom)
+		)
+		(uuid "65b61519-cb89-9a6d-7f5d-94519f0d3a83")
+	)
+	(text "Four supplies and 28 capacitors: 1.1 V for the"
+		(exclude_from_sim no)
+		(at 210.82 220.98 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "6a50c685-718c-8f9d-4127-af05678af7e2")
+	)
+	(text "a PC"
+		(exclude_from_sim no)
+		(at 386.08 128.27 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+				(color 110 110 110 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "6b3c71d9-1969-ac98-111d-b437f6c4dc06")
+	)
+	(text "An ECP5 with 24 k logic cells, its memory, JTAG,"
+		(exclude_from_sim no)
+		(at 210.82 76.2 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "72283c79-ca16-dc11-a3a6-2b9f0cc9e213")
+	)
+	(text "Clock"
+		(exclude_from_sim no)
+		(at 119.38 116.84 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "73917afa-6eee-f64b-8afe-df9cb1f93f65")
+	)
+	(text "Ethernet"
+		(exclude_from_sim no)
+		(at 302.26 71.12 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "7398f0c7-9dc0-3492-081a-7b8532b693da")
+	)
+	(text "low-pass poles, 14 bits at 50 MS/s, 16 lines into"
+		(exclude_from_sim no)
+		(at 119.38 170.18 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "762c7d43-c5dc-e718-81f5-d9dda92d4fb4")
+	)
+	(text "The head"
+		(exclude_from_sim no)
+		(at 27.94 71.12 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "78e0010f-ff1a-766e-8a02-8eebef0fc390")
+	)
+	(text "its own 25 MHz, four lamps and eight spare pins."
+		(exclude_from_sim no)
+		(at 210.82 78.74 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "7d983c5d-f665-8aa6-481f-7d491b91b85d")
+	)
+	(text "Supplies"
+		(exclude_from_sim no)
+		(at 119.38 215.9 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "8163898f-2f7c-13e1-c411-133c578bbbe3")
+	)
+	(text "core, 2.5 V, 3.3 V for five banks, 1.8 V for the"
+		(exclude_from_sim no)
+		(at 210.82 223.52 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "8a184486-e929-af88-6eae-a406d9d91610")
+	)
+	(text "two that read the converters."
+		(exclude_from_sim no)
+		(at 210.82 226.06 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "8a693af8-56e7-d1aa-d6f7-dd61e45cfcbb")
+	)
+	(text "the head's 50 MHz"
+		(exclude_from_sim no)
+		(at 100.33 39.37 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+				(color 170 40 30 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "9451a9b2-96a4-b7cc-172e-1c2ec309e08b")
+	)
+	(text "when the FPGA asks, with a limit of 2.5 A; its"
+		(exclude_from_sim no)
+		(at 27.94 78.74 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "97563351-f3fb-34d4-042f-392f137b7604")
+	)
+	(text "DroneSAR-D: the radar's digital half, four channels at 50 million samples a second"
+		(exclude_from_sim no)
+		(at 20.32 20.32 0)
+		(effects
+			(font
+				(size 3 3)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "98eff287-c54c-6657-a592-f85c3dfc075a")
+	)
+	(text "low-pass poles, 14 bits at 50 MS/s, 16 lines into"
+		(exclude_from_sim no)
+		(at 119.38 78.74 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "99e0be0b-bd71-d460-93d5-f1d7228207c1")
+	)
+	(text "USB"
+		(exclude_from_sim no)
+		(at 302.26 116.84 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "a178e015-d231-88ef-c82e-0d5282725b81")
+	)
+	(text "A GNSS module on a cable, with its time pulse; a"
+		(exclude_from_sim no)
+		(at 302.26 167.64 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "a99688b2-992c-0f58-16f7-8c4028491170")
+	)
+	(text "autopilot"
+		(exclude_from_sim no)
+		(at 386.08 177.8 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+				(color 110 110 110 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "b0fa8542-6aed-f3be-a2ca-7d50dd98fbc4")
+	)
+	(text "every rail, to be read"
+		(exclude_from_sim no)
+		(at 176.53 250.19 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+				(color 200 120 0 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "b4113155-3105-dce3-d169-9d98bcfedc0e")
+	)
+	(text "FPGA"
+		(exclude_from_sim no)
+		(at 210.82 71.12 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "b5168abe-ba2c-e029-fe27-d0723fff36c5")
+	)
+	(text "1.8 V twice and 2.5 V."
+		(exclude_from_sim no)
+		(at 119.38 226.06 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "bdd97e15-4e4a-2b47-2edc-2d27ce55190e")
+	)
+	(text "control"
+		(exclude_from_sim no)
+		(at 142.24 39.37 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+				(color 110 110 110 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "be0685e9-1e72-93aa-dc32-31b3af95817b")
+	)
+	(text "cable the chip stays in reset, off the JTAG lines."
+		(exclude_from_sim no)
+		(at 302.26 127 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "c179f843-3f44-e7c3-8a39-fb7a22b87555")
+	)
+	(text "monitor. Then 6.12 V, 5 A."
+		(exclude_from_sim no)
+		(at 27.94 226.06 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "cb09d312-2ce3-dc52-d2ee-9df7b2299bad")
+	)
+	(text "A gigabit to the Raspberry Pi: the transceiver"
+		(exclude_from_sim no)
+		(at 302.26 76.2 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "cf3245e5-5635-338c-87b6-a8ffe677b2b0")
+	)
+	(text "transformers inside."
+		(exclude_from_sim no)
+		(at 302.26 81.28 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "d14880a4-cf94-ebe7-b697-f57d165cacad")
+	)
+	(text "The FPGA's supplies"
+		(exclude_from_sim no)
+		(at 210.82 215.9 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "d37bfd00-d7e4-289e-a5b3-e5394bc578cc")
+	)
+	(text "Battery and 6 V"
+		(exclude_from_sim no)
+		(at 27.94 215.9 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "d7dd721f-f3a8-3ea2-6b14-f79d22a7a17b")
+	)
+	(text "echoes, and the numbers made of them"
+		(exclude_from_sim no)
+		(at 30.48 39.37 0)
+		(effects
+			(font
+				(size 1.8 1.8)
+				(color 20 95 190 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "dac0d5bf-64d0-a7de-5d67-be3f6f78d354")
+	)
+	(text "sweep, attenuators, switches, and the answers"
+		(exclude_from_sim no)
+		(at 72.39 54.61 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+				(color 110 110 110 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "e51083b6-2528-ecc5-5c81-b35e3d9bc1d8")
+	)
+	(text "Receiver 1, I and Q: a gain of a quarter, three"
+		(exclude_from_sim no)
+		(at 119.38 76.2 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "e7690f10-4654-b13a-3ba5-abbaff61bc14")
+	)
+	(text "motion sensor on the board; the autopilot's own"
+		(exclude_from_sim no)
+		(at 302.26 170.18 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "e8c2e463-aae7-3b2c-34d1-0e0d2ccd90b5")
+	)
+	(text "Two alike converters make 3.3 V and 1.1 V from the"
+		(exclude_from_sim no)
+		(at 119.38 220.98 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "edcc9c9b-3bf5-6ead-87ad-7a8c6ec3c6e0")
+	)
+	(text "Receiver 2, I and Q"
+		(exclude_from_sim no)
+		(at 119.38 162.56 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "ee8adb4b-5c32-58bf-8776-92c7eca31c34")
+	)
+	(text "stream, listened to and never answered."
+		(exclude_from_sim no)
+		(at 302.26 172.72 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "eeb9dbb7-3e30-d188-5e46-b22356b199af")
+	)
+	(text "head's current, over one bus with the battery's"
+		(exclude_from_sim no)
+		(at 302.26 223.52 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left bottom)
+		)
+		(uuid "f4abb193-964e-8126-7a91-c0a69b0b40bf")
+	)
+	(text "Monitor"
+		(exclude_from_sim no)
+		(at 302.26 215.9 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "f89d0838-10d6-32cf-a677-fa6a403dab08")
+	)
+	(polyline
+		(pts
+			(xy 96.52 82.55) (xy 116.84 82.55)
+		)
+		(stroke
+			(width 0.5)
+			(type default)
+			(color 20 95 190 1)
+		)
+		(uuid "076ceba3-8d80-2141-6032-36b17c71b03c")
+	)
+	(polyline
+		(pts
+			(xy 243.84 210.82) (xy 243.84 190.5)
+		)
+		(stroke
+			(width 0.5)
+			(type default)
+			(color 200 120 0 1)
+		)
+		(uuid "1e8b6fd0-50cf-fb83-f18b-23e570673ed2")
+	)
+	(polyline
+		(pts
+			(xy 96.52 128.27) (xy 116.84 128.27)
+		)
+		(stroke
+			(width 0.5)
+			(type default)
+			(color 170 40 30 1)
+		)
+		(uuid "33162b09-5f1b-e0fe-a7d1-040c16052a9d")
+	)
+	(polyline
+		(pts
+			(xy 152.4 144.78) (xy 152.4 157.48)
+		)
+		(stroke
+			(width 0.5)
+			(type default)
+			(color 170 40 30 1)
+		)
+		(uuid "3d1297f7-8d16-b99b-4a5e-dc86bb65086f")
+	)
+	(polyline
+		(pts
+			(xy 20.32 38.6) (xy 28.32 38.6)
+		)
+		(stroke
+			(width 0.6)
+			(type default)
+			(color 20 95 190 1)
+		)
+		(uuid "3f6775e8-003b-f6dd-fd84-406069696029")
+	)
+	(polyline
+		(pts
+			(xy 68.07 55.88) (xy 68.07 66.04)
+		)
+		(stroke
+			(width 0.5)
+			(type default)
+			(color 110 110 110 1)
+		)
+		(uuid "3fc26e20-8e78-fccb-1d6d-f873b7799274")
+	)
+	(polyline
+		(pts
+			(xy 152.4 111.76) (xy 152.4 99.06)
+		)
+		(stroke
+			(width 0.5)
+			(type default)
+			(color 170 40 30 1)
+		)
+		(uuid "5773b865-2d23-5236-aff6-321a044f9562")
+	)
+	(polyline
+		(pts
+			(xy 187.96 227.33) (xy 208.28 227.33)
+		)
+		(stroke
+			(width 0.5)
+			(type default)
+			(color 200 120 0 1)
+		)
+		(uuid "58f03836-5bae-6287-adeb-db5791a65175")
+	)
+	(polyline
+		(pts
+			(xy 96.52 227.33) (xy 116.84 227.33)
+		)
+		(stroke
+			(width 0.5)
+			(type default)
+			(color 200 120 0 1)
+		)
+		(uuid "59e04e8c-8484-8e9c-cad2-c8f8d220ef51")
+	)
+	(polyline
+		(pts
+			(xy 236.73 55.88) (xy 68.07 55.88)
+		)
+		(stroke
+			(width 0.5)
+			(type default)
+			(color 110 110 110 1)
+		)
+		(uuid "64dff1fe-8408-eec2-91e9-02effd0a3cd7")
+	)
+	(polyline
+		(pts
+			(xy 187.96 128.27) (xy 208.28 128.27)
+		)
+		(stroke
+			(width 0.5)
+			(type default)
+			(color 170 40 30 1)
+		)
+		(uuid "68d3173e-d2ba-786d-283b-2bb9badcaec5")
+	)
+	(polyline
+		(pts
+			(xy 90.32 38.6) (xy 98.32 38.6)
+		)
+		(stroke
+			(width 0.6)
+			(type default)
+			(color 170 40 30 1)
+		)
+		(uuid "69f94c28-ba19-2667-2b22-0db0cabd6c44")
+	)
+	(polyline
+		(pts
+			(xy 187.96 82.55) (xy 208.28 82.55)
+		)
+		(stroke
+			(width 0.5)
+			(type default)
+			(color 20 95 190 1)
+		)
+		(uuid "6a773222-6ddc-90c5-450d-d60d0d9c8ab9")
+	)
+	(polyline
+		(pts
+			(xy 370.84 82.55) (xy 383.54 82.55)
+		)
+		(stroke
+			(width 0.5)
+			(type default)
+			(color 20 95 190 1)
+		)
+		(uuid "6dba3c77-17a5-94a4-8121-97b1e4775199")
+	)
+	(polyline
+		(pts
+			(xy 338.84 251.46) (xy 338.84 243.84)
+		)
+		(stroke
+			(width 0.5)
+			(type default)
+			(color 200 120 0 1)
+		)
+		(uuid "72390b60-c43d-f832-7641-0b1737d29a32")
+	)
+	(polyline
+		(pts
+			(xy 299.72 173.99) (xy 279.4 173.99)
+		)
+		(stroke
+			(width 0.5)
+			(type default)
+			(color 110 110 110 1)
+		)
+		(uuid "8462f8fd-065a-3e88-5fea-ee4931a4487e")
+	)
+	(polyline
+		(pts
+			(xy 279.4 128.27) (xy 299.72 128.27)
+		)
+		(stroke
+			(width 0.5)
+			(type default)
+			(color 110 110 110 1)
+		)
+		(uuid "8503e120-4a20-a30a-a63c-bbd832b25d60")
+	)
+	(polyline
+		(pts
+			(xy 370.84 128.27) (xy 383.54 128.27)
+		)
+		(stroke
+			(width 0.5)
+			(type default)
+			(color 110 110 110 1)
+		)
+		(uuid "8fc8f49f-c03b-3d24-e13d-479828840810")
+	)
+	(polyline
+		(pts
+			(xy 46.74 210.82) (xy 46.74 190.5)
+		)
+		(stroke
+			(width 0.5)
+			(type default)
+			(color 200 120 0 1)
+		)
+		(uuid "9e81fe72-8dd3-d6d8-511e-088a2fe438f5")
+	)
+	(polyline
+		(pts
+			(xy 279.4 82.55) (xy 299.72 82.55)
+		)
+		(stroke
+			(width 0.5)
+			(type default)
+			(color 20 95 190 1)
+		)
+		(uuid "b0307bc8-e0a8-1acf-6533-7aaaab13b7b5")
+	)
+	(polyline
+		(pts
+			(xy 173.74 251.46) (xy 338.84 251.46)
+		)
+		(stroke
+			(width 0.5)
+			(type default)
+			(color 200 120 0 1)
+		)
+		(uuid "b183f265-d696-46fe-af0e-1785b5fb8ed2")
+	)
+	(polyline
+		(pts
+			(xy 187.96 173.99) (xy 208.28 173.99)
+		)
+		(stroke
+			(width 0.5)
+			(type default)
+			(color 20 95 190 1)
+		)
+		(uuid "be62fd75-240f-dba1-595b-cd31040c759d")
+	)
+	(polyline
+		(pts
+			(xy 96.52 173.99) (xy 116.84 173.99)
+		)
+		(stroke
+			(width 0.5)
+			(type default)
+			(color 20 95 190 1)
+		)
+		(uuid "c470490d-141c-4790-946b-625267f2d217")
+	)
+	(polyline
+		(pts
+			(xy 157.32 38.6) (xy 165.32 38.6)
+		)
+		(stroke
+			(width 0.6)
+			(type default)
+			(color 200 120 0 1)
+		)
+		(uuid "cc840f10-71f1-17ba-0802-80f3272a442d")
+	)
+	(polyline
+		(pts
+			(xy 173.74 243.84) (xy 173.74 251.46)
+		)
+		(stroke
+			(width 0.5)
+			(type default)
+			(color 200 120 0 1)
+		)
+		(uuid "dadb0172-54d4-5f31-fee6-c3c5e6e26089")
+	)
+	(polyline
+		(pts
+			(xy 132.32 38.6) (xy 140.32 38.6)
+		)
+		(stroke
+			(width 0.6)
+			(type default)
+			(color 110 110 110 1)
+		)
+		(uuid "f655ecd0-81e1-a319-7dbb-24319896a512")
+	)
+	(polyline
+		(pts
+			(xy 236.73 66.04) (xy 236.73 55.88)
+		)
+		(stroke
+			(width 0.5)
+			(type default)
+			(color 110 110 110 1)
+		)
+		(uuid "fa8368bb-e1f7-d1e2-ebc4-07e820bae935")
+	)
+	(polyline
+		(pts
+			(xy 383.54 173.99) (xy 370.84 173.99)
+		)
+		(stroke
+			(width 0.5)
+			(type default)
+			(color 110 110 110 1)
+		)
+		(uuid "faef8b45-3906-036f-1bb5-5c1761415da7")
+	)
+	(sheet
+		(at 25.4 210.82)
+		(size 71.12 33.02)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "17fd6263-08e1-c9d0-a2c8-44e432f156d3")
+		(property "Sheetname" "battery"
+			(at 25.4 209.55 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "battery.kicad_sch"
+			(at 25.4 245.11 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "DroneSAR-D"
+				(path "/437a5bbf-8fdf-ef29-5b56-212f0a1f9c20"
+					(page "11")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 116.84 157.48)
+		(size 71.12 33.02)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "186411bb-b29a-7a32-5af4-b5245edf5735")
+		(property "Sheetname" "receiver_2"
+			(at 116.84 156.21 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "receiver_2.kicad_sch"
+			(at 116.84 191.77 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "DroneSAR-D"
+				(path "/437a5bbf-8fdf-ef29-5b56-212f0a1f9c20"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 208.28 210.82)
+		(size 71.12 33.02)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "2270bc3f-b382-d9e1-d422-a106326a1415")
+		(property "Sheetname" "fpga_supply"
+			(at 208.28 209.55 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "fpga_supply.kicad_sch"
+			(at 208.28 245.11 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "DroneSAR-D"
+				(path "/437a5bbf-8fdf-ef29-5b56-212f0a1f9c20"
+					(page "7")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 208.28 66.04)
+		(size 71.12 124.46)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "46bf972a-99f2-eb52-7e0c-9787a2a22004")
+		(property "Sheetname" "fpga"
+			(at 208.28 64.77 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "fpga.kicad_sch"
+			(at 208.28 191.77 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "DroneSAR-D"
+				(path "/437a5bbf-8fdf-ef29-5b56-212f0a1f9c20"
+					(page "6")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 116.84 111.76)
+		(size 71.12 33.02)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "4db8b849-156e-9279-b902-a9be2e05425b")
+		(property "Sheetname" "clock"
+			(at 116.84 110.49 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "clock.kicad_sch"
+			(at 116.84 146.05 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "DroneSAR-D"
+				(path "/437a5bbf-8fdf-ef29-5b56-212f0a1f9c20"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 299.72 210.82)
+		(size 71.12 33.02)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "79d335e6-8139-fce2-cbc9-52fc32fb2f35")
+		(property "Sheetname" "monitor"
+			(at 299.72 209.55 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "monitor.kicad_sch"
+			(at 299.72 245.11 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "DroneSAR-D"
+				(path "/437a5bbf-8fdf-ef29-5b56-212f0a1f9c20"
+					(page "13")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 116.84 66.04)
+		(size 71.12 33.02)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "8ad0a7f6-dd89-65d0-ed2e-a006e8125e70")
+		(property "Sheetname" "receiver_1"
+			(at 116.84 64.77 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "receiver_1.kicad_sch"
+			(at 116.84 100.33 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "DroneSAR-D"
+				(path "/437a5bbf-8fdf-ef29-5b56-212f0a1f9c20"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 299.72 157.48)
+		(size 71.12 33.02)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "8e49cf60-a852-adb7-057b-74cc9821fd69")
+		(property "Sheetname" "navigation"
+			(at 299.72 156.21 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "navigation.kicad_sch"
+			(at 299.72 191.77 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "DroneSAR-D"
+				(path "/437a5bbf-8fdf-ef29-5b56-212f0a1f9c20"
+					(page "10")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 299.72 66.04)
+		(size 71.12 33.02)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "904df19d-9a32-3db1-fc69-e0d32f90d7d4")
+		(property "Sheetname" "ethernet"
+			(at 299.72 64.77 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "ethernet.kicad_sch"
+			(at 299.72 100.33 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "DroneSAR-D"
+				(path "/437a5bbf-8fdf-ef29-5b56-212f0a1f9c20"
+					(page "8")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 116.84 210.82)
+		(size 71.12 33.02)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "932f8cd1-f9c4-8adc-88ae-4b90ba7c6d99")
+		(property "Sheetname" "supplies"
+			(at 116.84 209.55 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "supplies.kicad_sch"
+			(at 116.84 245.11 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "DroneSAR-D"
+				(path "/437a5bbf-8fdf-ef29-5b56-212f0a1f9c20"
+					(page "12")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 25.4 66.04)
+		(size 71.12 124.46)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "9e2c4888-3212-fb98-db42-578de1799be7")
+		(property "Sheetname" "head"
+			(at 25.4 64.77 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "head.kicad_sch"
+			(at 25.4 191.77 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "DroneSAR-D"
+				(path "/437a5bbf-8fdf-ef29-5b56-212f0a1f9c20"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 299.72 111.76)
+		(size 71.12 33.02)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "c80014a1-8bad-fe6b-2e58-f9e3e61ca9ac")
+		(property "Sheetname" "usb"
+			(at 299.72 110.49 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "usb.kicad_sch"
+			(at 299.72 146.05 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "DroneSAR-D"
+				(path "/437a5bbf-8fdf-ef29-5b56-212f0a1f9c20"
+					(page "9")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+)

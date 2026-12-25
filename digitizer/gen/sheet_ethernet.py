@@ -1,0 +1,113 @@
+#!/usr/bin/env python3
+"""The way out for the numbers: gigabit Ethernet to the recorder."""
+from sch_more import *      # noqa: F401,F403
+
+PAPER = "A3"
+TITLE = "Ethernet to the recorder"
+SAYS = "A gigabit to the Raspberry Pi: the transceiver that works on ECP5-2ADC-2DAC, and a jack with its transformers inside."
+
+
+def draw(c):
+    title(20.32, 20.32, "Ethernet: what the radar heard leaves here, thinned out by the FPGA, at a gigabit")
+    y = 83.82
+    f = fpga_unit("Ethernet", 60.96, y, pin="ETH_TXC")
+    u = chip("U40", 147.32, y, pin="TXC")
+    x0 = xy(f, "ETH_TXC")[0]
+    for s in ("TXC", "TXCTL", "TXD0", "TXD1", "TXD2", "TXD3", "RXC", "RXCTL", "RXD0", "RXD1", "RXD2", "RXD3"):
+        a, b = xy(f, "ETH_" + s), xy(u, s)
+        assert abs(a[1] - b[1]) < 0.01, s
+        near = 5 * G if s[0] == "T" else 17 * G                          # the resistor stands at the end that drives
+        e = ser(one("ETH_" + s, "PHY_" + s), *a, lead=near, text="inline", fsize=0.9)
+        W(e, b)
+        tag(a[0] + 0.5 * G, a[1], "ETH_" + s, size=0.8)
+        tag((e[0] + 0.5 * G) if s[0] == "T" else (e[0] + 0.3 * G), a[1], "PHY_" + s, size=0.8)
+    for s, part in (("MDC", None), ("MDIO", "R4021"), ("INT", "R4022"), ("RST", "R4031")):
+        a, b = xy(f, "ETH_" + s), xy(u, {"INT": "INTB", "RST": "PHYRSTB"}.get(s, s))
+        W(a, b)
+        tag(a[0] + 0.5 * G, a[1], "ETH_" + s, size=0.8)
+        if part:
+            up(part, a[0] + 14 * G, a[1], rise=0)
+    down("C4031", a[0] + 20 * G, a[1], drop=0)
+    # to the jack
+    j = chip("J3", 281.94, y, pin="MDI0+")
+    for k in range(4):
+        for s, t in (("+", "P"), ("-", "N")):
+            a, b = xy(u, "MDI%d%s" % (k, s)), xy(j, "MDI%d%s" % (k, s))
+            assert abs(a[1] - b[1]) < 0.01
+            W(a, b)
+            tag(a[0] + 0.5 * G, a[1], "MDI%d%s" % (k, t), size=0.8)
+    for pin, rest, ser_, end, net in (("LED1", "R4033", "R4035", "LEDG_A", "J3_G"), ("LED2", "R4034", "R4036", "LEDY_A", "J3_Y")):
+        a, b = xy(u, pin), xy(j, end)
+        assert abs(a[1] - b[1]) < 0.01
+        n = (a[0] + 7 * G, a[1])
+        W(a, n)
+        down(rest, *n, drop=0)
+        e = ser(ser_, *n, lead=5 * G, text="inline")
+        W(e, b)
+        tag(a[0] + 0.5 * G, a[1], "ETH_" + pin, size=0.8)
+        tag(e[0] + 0.5 * G, a[1], net, size=0.8)
+    a = xy(u, "LED0")
+    n = (a[0] + 16 * G, a[1])
+    W(a, n)
+    tag(a[0] + 0.5 * G, a[1], "ETH_LED0", size=0.8)
+    up("R4026", *n, rise=0)
+    q = xy(j, "TCT")
+    W(q, (q[0] - 4 * G, q[1]))
+    tag(q[0] - 3 * G, q[1], "J3_CT", size=0.8)
+    down("C4051", q[0] - 4 * G, q[1], drop=0)
+    grounds(j, ["10", "SH"])
+    finish(j)
+    finish(f)
+    # its supplies: 3.3 V behind a bead, 3.3 V for the lines to the FPGA, and 1.0 V that it makes itself, with a coil
+    yb = decouple(u, ["11", "40", "29"], ["C4012", "C4013", "C4014", "C4011"], side=-1, first=5 * G, rise=4 * G)
+    e = ser("FB40", xy(u, "11")[0] - 21 * G, yb, dx=-1, lead=0, text="below")
+    W((xy(u, "11")[0] - 17 * G, yb), (xy(u, "11")[0] - 21 * G, yb))
+    flag("3V3", *e)
+    decouple(u, ["28"], ["C4021"], side=-1, first=6 * G, rise=13 * G)
+    pins = ["3", "8", "38", "21"]
+    y1 = decouple(u, pins, ["C4002", "C4003", "C4004", "C4005", "C4001"], side=1, first=7 * G, rise=4 * G)
+    q = xy(u, "REG_OUT")
+    yt = y1 - 7 * G
+    W(q, (q[0], yt))
+    side_tag(q[0], yt + 2 * G, "U40_SW")
+    x1 = xy(u, "21")[0] + 3 * G                                          # the coil's far end comes down on the bar
+    e = ser("L40", q[0], yt, lead=2 * G, text="inline")
+    W(e, (x1, yt), (x1, y1))
+    tee(x1, y1)
+    q = xy(u, "RSET")
+    down("R4032", *q, text="left")
+    side_tag(q[0], q[1] + 1.27, "U40_RSET", right=False)
+    # its crystal
+    a, b = xy(u, "XTAL_IN"), xy(u, "XTAL_OUT")
+    cr = chip("Y2", a[0] + 7 * G, (a[1] + b[1]) / 2, rot=270, mirror="y", ref_at=(a[0] + 5.2 * G, a[1] + 4.8), val_at=(a[0] + 5.2 * G, a[1] + 7.0), justify="right")
+    for net, q, part, how in (("Y2_A", a, "C4041", "inline"), ("Y2_B", b, "C4042", "below")):
+        p = [cr.pin(n_) for n_ in "13" if abs(cr.pin(n_)[1] - q[1]) < 0.01][0]
+        W(q, p)
+        tag(q[0] + 0.5 * G, q[1], net, size=0.8, up=net == "Y2_A")
+        e = ser(part, *p, lead=3 * G, text=how)
+        gnd(e[0], e[1], rot=90)
+        J(*p)
+    for pin in ("2", "4"):
+        p = cr.pin(pin)
+        W(p, (p[0] + G, p[1]))
+        gnd(p[0] + G, p[1], rot=90)
+    finish(u)
+    # what it reads on its receive lines when its reset lifts
+    xs, ys = 292.1, 200.66
+    heading(xs - 8 * G, ys - 1.5 * G, "Read once, as its reset lifts")
+    for k, (net, part, what) in enumerate((("PHY_RXD0", "R4023", ("receive clock", "2 ns late")), ("PHY_RXD1", "R4024", ("transmit clock", "2 ns late")), ("PHY_RXD3", "R4025", ("address 1", "")))):
+        x = xs + 13 * G * k
+        port(x - 2 * G, ys + 5 * G, net, face="left", size=1.0)
+        W((x - 2 * G, ys + 5 * G), (x, ys + 5 * G))
+        up(part, x, ys + 5 * G, rise=0)
+        for i, w_ in enumerate(what):
+            if w_:
+                word(x - 7 * G, ys + (6.6 + 0.9 * i) * G, w_)
+    sig(x0 + 2 * G, y - 13 * G, "RGMII, 3.3 V: four bits on each edge of 125 MHz. The 22 ohm stands at the end that drives.", cols=34)
+    sig(xy(u, "MDI0+")[0] + 11 * G, y - 6 * G, "Four pairs, 100 ohm each", cols=30)
+    note(27.94, 220.98, "RTL8211F, a gigabit transceiver, wired as on ECP5-2ADC-2DAC, where it runs.\n"
+         "- It delays both clocks by 2 ns itself, so that they stand in the middle of the data and the tracks need not.\n"
+         "- LED0 high, LED1 and LED2 low at its reset: its lines to the FPGA run from the 3.3 V on DVDD_RG. The other lines it reads stay on its own pull-downs.\n"
+         "- It makes 1.0 V for itself: the coil and C4001 to C4005 are that converter.\n"
+         "- 4.7 k and 1 uF hold its reset low 5 ms or so; the FPGA can pull it low again.", cols=74)
+    note(170.18, 226.06, "HR911130A: the transformers are in the jack, which saves the room of a separate one. Its pins are read from its drawing for DroneChirp-ECP5; no board of ours has proven it yet.", cols=56)

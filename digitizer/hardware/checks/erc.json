@@ -1,0 +1,97 @@
+{
+  "$schema": "https://schemas.kicad.org/erc.v1.json",
+  "coordinate_units": "mm",
+  "date": "2026-12-24T00:00:00",
+  "ignored_checks": [
+    {
+      "description": "Global label only appears once in the schematic",
+      "key": "single_global_label"
+    },
+    {
+      "description": "Four connection points are joined together",
+      "key": "four_way_junction"
+    },
+    {
+      "description": "SPICE model issue",
+      "key": "simulation_model_issue"
+    },
+    {
+      "description": "Assigned footprint doesn't match footprint filters",
+      "key": "footprint_filter"
+    }
+  ],
+  "included_severities": [
+    "error",
+    "warning",
+    "exclusion"
+  ],
+  "kicad_version": "10.0.7",
+  "sheets": [
+    {
+      "path": "/",
+      "uuid_path": "/437a5bbf-8fdf-ef29-5b56-212f0a1f9c20",
+      "violations": []
+    },
+    {
+      "path": "/head/",
+      "uuid_path": "/437a5bbf-8fdf-ef29-5b56-212f0a1f9c20/9e2c4888-3212-fb98-db42-578de1799be7",
+      "violations": []
+    },
+    {
+      "path": "/clock/",
+      "uuid_path": "/437a5bbf-8fdf-ef29-5b56-212f0a1f9c20/4db8b849-156e-9279-b902-a9be2e05425b",
+      "violations": []
+    },
+    {
+      "path": "/receiver_1/",
+      "uuid_path": "/437a5bbf-8fdf-ef29-5b56-212f0a1f9c20/8ad0a7f6-dd89-65d0-ed2e-a006e8125e70",
+      "violations": []
+    },
+    {
+      "path": "/receiver_2/",
+      "uuid_path": "/437a5bbf-8fdf-ef29-5b56-212f0a1f9c20/186411bb-b29a-7a32-5af4-b5245edf5735",
+      "violations": []
+    },
+    {
+      "path": "/fpga/",
+      "uuid_path": "/437a5bbf-8fdf-ef29-5b56-212f0a1f9c20/46bf972a-99f2-eb52-7e0c-9787a2a22004",
+      "violations": []
+    },
+    {
+      "path": "/fpga_supply/",
+      "uuid_path": "/437a5bbf-8fdf-ef29-5b56-212f0a1f9c20/2270bc3f-b382-d9e1-d422-a106326a1415",
+      "violations": []
+    },
+    {
+      "path": "/ethernet/",
+      "uuid_path": "/437a5bbf-8fdf-ef29-5b56-212f0a1f9c20/904df19d-9a32-3db1-fc69-e0d32f90d7d4",
+      "violations": []
+    },
+    {
+      "path": "/usb/",
+      "uuid_path": "/437a5bbf-8fdf-ef29-5b56-212f0a1f9c20/c80014a1-8bad-fe6b-2e58-f9e3e61ca9ac",
+      "violations": []
+    },
+    {
+      "path": "/navigation/",
+      "uuid_path": "/437a5bbf-8fdf-ef29-5b56-212f0a1f9c20/8e49cf60-a852-adb7-057b-74cc9821fd69",
+      "violations": []
+    },
+    {
+      "path": "/battery/",
+      "uuid_path": "/437a5bbf-8fdf-ef29-5b56-212f0a1f9c20/17fd6263-08e1-c9d0-a2c8-44e432f156d3",
+      "violations": []
+    },
+    {
+      "path": "/supplies/",
+      "uuid_path": "/437a5bbf-8fdf-ef29-5b56-212f0a1f9c20/932f8cd1-f9c4-8adc-88ae-4b90ba7c6d99",
+      "violations": []
+    },
+    {
+      "path": "/monitor/",
+      "uuid_path": "/437a5bbf-8fdf-ef29-5b56-212f0a1f9c20/79d335e6-8139-fce2-cbc9-52fc32fb2f35",
+      "violations": []
+    }
+  ],
+  "source": "../DroneSAR-D.kicad_sch"
+}

@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+"""One receiver pair's way: two channels of the head, their drivers and filters, the converter, and the FPGA's bank that takes its numbers."""
+from sch_more import *      # noqa: F401,F403
+
+PAPER = "A3"
+TITLE = "receiver %d: from the head's pairs to numbers"
+SAYS = "Receiver %d, I and Q: a gain of a quarter, three low-pass poles, 14 bits at 50 MS/s, 16 lines into the FPGA."
+
+
+def driver(name, ref, x, y):
+    """A channel from its port at x to the converter's two rows, y the amplifier's middle. Returns the two rows' ends (P's, N's)."""
+    n = ref[1:]
+    yt, yb = y - 2 * G, y + 2 * G
+    u = chip(ref, x + 26 * G, y)
+    ends = {}
+    #   the leg, its row, its resistors' digit, the input's node, the output it is fed back from, that output's row
+    for leg, yy, k, node, out, s in (("P", yt, 1, name + "_XP", name + "_ON", -1), ("N", yb, 2, name + "_XN", name + "_OP", 1)):
+        port(x, yy, name + leg, face="left", shape="input")
+        e = ser("R%s%d1" % (n, k), x, yy, lead=2 * G, text="inline" if s < 0 else "below")
+        q = xy(u, "VIN+" if s < 0 else "VIN-")
+        W(e, q)
+        a = (e[0] + 3 * G, yy)
+        tag(e[0] + 4 * G, yy, node, size=0.8, up=s < 0)
+        o = xy(u, "VOUT-" if s < 0 else "VOUT+")
+        z = (o[0] + 4 * G, yy)
+        W(o, z)
+        tag(o[0] + 0.5 * G, yy, out, size=0.8, up=s < 0)
+        # the feedback, round the amplifier: the resistor's loop and outside it the capacitor's
+        far = 12.5 if s < 0 else 13.5                                   # below, the common mode's label wants the room
+        y1, y2 = y + s * far * G, y + s * (far + 3) * G
+        W(a, (a[0], y1), (a[0], y2))
+        W(z, (z[0], y1), (z[0], y2))
+        for part, yl in (("R%s%d2" % (n, k), y1), ("C%s%d1" % (n, k), y2)):
+            l, r = H(part, q[0] + 5.08 + 10.16, yl, text="inline")
+            W((a[0], yl), l)
+            W(r, (z[0], yl))
+        # out: the resistor, the coil, and the capacitor across the pair
+        kk = {"_OP": (1, "P"), "_ON": (2, "N")}[out[len(name):]]
+        e = ser("R%s%d3" % (n, kk[0]), *z, lead=3 * G, text="inline" if s < 0 else "below")
+        tag(e[0] + 0.5 * G, yy, "%s_R%s" % (name, kk[1]), size=0.8, up=s < 0)
+        e = ser("L%s%d1" % (n, kk[0]), *e, lead=5 * G, text="inline" if s < 0 else "below")
+        m = (e[0] + 5 * G, yy)
+        W(e, m)
+        tag(e[0] + 2 * G, yy, "%s_A%s" % (name, kk[1]), size=0.8, up=s < 0)
+        ends[kk[1]] = m
+    xc = ends["P"][0]
+    V("C%s31" % n, xc, y)
+    for yy in (yt, yb):
+        W((xc, yy), (xc, y + (3.81 if yy > y else -3.81)))
+    # its supply on top, the common mode and the enable below
+    decouple(u, ["VS+"], ["C%s01" % n], side=+1, rise=2 * G, pitch=7 * G)
+    q = xy(u, "VOCM")
+    m = (q[0], q[1] + 2 * G)
+    W(q, m)
+    W(m, (m[0], m[1] + G))
+    port(m[0], m[1] + G, "VOCM", face="down", shape="input", size=1.0)
+    cc = (m[0] + 6 * G, m[1])
+    W(m, cc)
+    down("C%s02" % n, *cc, drop=0, text="right")
+    q = xy(u, "PD")
+    W(q, (q[0], q[1] + G - 1.27), (q[0] + 2.5 * G, q[1] + G - 1.27))
+    port(q[0] + 2.5 * G, q[1] + G - 1.27, "DRV_EN", shape="input", size=1.0)
+    finish(u)
+    return ends
+
+
+def draw(c, k):
+    title(20.32, 20.32, "Receiver %d: an echo comes in as a tone between two wires and leaves as 14 bits, fifty million times a second" % k)
+    names = [ch for ch in circuit.CHANNELS if ch[2] == ("U21", "U22")[k - 1]]
+    (n1, a1, adc, h1), (n2, a2, adc_, h2) = names
+    assert adc == adc_ and (h1, h2) == ("A", "B")
+    t = "AB"[k - 1]
+    x, y1 = 40.64, 71.12
+    y2 = y1 + 36 * G                                                     # as far apart as the converter's two inputs
+    e1 = driver(n1, a1, x, y1)
+    e2 = driver(n2, a2, x, y2)
+    xa = e1["N"][0] + 5 * G
+    u = chip(adc, xa, y1 - 2 * G, pin="VIN-A")
+    for e, half in ((e1, "A"), (e2, "B")):
+        for leg, pin in (("N", "VIN-"), ("P", "VIN+")):
+            W(e[leg], xy(u, pin + half))
+    n = adc[1:]
+    # the clock: its termination, and a capacitor in each leg (the converter biases its own pins)
+    qp, qn = xy(u, "CLK+"), xy(u, "CLK-")
+    xt = xa - 13 * G
+    for pin, cap, s_ in (("CLK-", "C20%d2" % k, "N"), ("CLK+", "C20%d1" % k, "P")):
+        q = xy(u, pin)
+        e = ser(cap, *q, dx=-1, lead=3 * G, text="inline" if s_ == "N" else "below")
+        tag(q[0] - 2.4 * G, q[1], "CK%s_%sC" % (t, s_), size=0.8, up=s_ == "N")
+        W(e, (xt, q[1]), (xt - 3 * G, q[1]))
+        port(xt - 3 * G, q[1], "CK%s_%s" % (t, s_), face="left", shape="input", size=1.0)
+    V("R20%d1" % k, xt, (qp[1] + qn[1]) / 2, text="left")
+    for q in (qp, qn):
+        W((xt, q[1]), (xt, (qp[1] + qn[1]) / 2 + (3.81 if q[1] > (qp[1] + qn[1]) / 2 else -3.81)))
+    # the serial port, with the select held high
+    for pin, net in (("SCLK/DFS", "ADC_SCLK"), ("SDIO/DCS", "ADC_SDIO"), ("CSB", "ADC_CS" + t)):
+        q = xy(u, pin)
+        W(q, (q[0] - 12 * G, q[1]))
+        port(q[0] - 12 * G, q[1], net, face="left", shape="bidirectional" if "SDIO" in pin else "input", size=1.0)
+    q = xy(u, "CSB")
+    up("R%s02" % n, q[0] - 4 * G, q[1], rise=0)
+    # its supplies: the analog one behind a bead of its own
+    av = "1V8A_" + t
+    pins = ["49", "50", "53", "54", "59", "60", "63", "64"]
+    yb = decouple(u, pins, ["C%s%02d" % (n, j) for j in (2, 3, 4, 5, 1)], side=-1, rise=5 * G)
+    x0 = xy(u, "49")[0] - 5 * 4 * G
+    e = ser("FB" + n, x0, yb, dx=-1, lead=4 * G, text="below")
+    flag("1V8A", *e)
+    decouple(u, ["10", "19", "28", "37"], ["C%s%02d" % (n, j) for j in (7, 8, 9, 10, 6)], side=+1, rise=5 * G)
+    # its own reference, 1.0 V, its middle and the resistor that sets its currents
+    q = xy(u, "RBIAS")
+    down("R%s01" % n, *q, text="left")
+    side_tag(q[0], q[1] + 1.27, adc + "_RBIAS", right=False)
+    q = xy(u, "VCM")
+    down("C%s13" % n, *q)
+    side_tag(q[0], q[1] + 1.27, adc + "_VCM")
+    q = xy(u, "VREF")
+    m = (q[0], q[1] + 4 * G)
+    W(q, m)
+    down("C%s11" % n, *m, drop=0)
+    m2 = (m[0] + 4 * G, m[1])
+    W(m, m2)
+    down("C%s12" % n, *m2, drop=0)
+    side_tag(q[0], q[1] + 1.27, adc + "_VREF")
+    grounds(u, ["56", "3", "47", "48", "65"], drop=G)
+    # sixteen lines to the FPGA, 33 ohm in each at the converter
+    f = fpga_unit("converter " + t, xy(u, "DCOA")[0] + 14 * G, xy(u, "D0A")[1], pin="AD%s_D0" % t)
+    for j, bit in enumerate(fpga.BITS + ["DCO"]):
+        q = xy(u, {"OR": "ORA", "DCO": "DCOA"}.get(bit, bit + "A"))
+        tag(q[0] + 0.5 * G, q[1], "%s_%s" % (adc, bit), size=0.8)
+        e = ser("R%s%d" % (n, 11 + j), *q, lead=5 * G, text="inline", fsize=0.9)
+        z = xy(f, "AD%s_%s" % (t, bit))
+        tag(e[0] + 0.5 * G, q[1], "AD%s_%s" % (t, bit), size=0.8)
+        W(e, z)
+    finish(f)
+    finish(u)
+    xb = xy(u, "D0B")
+    word(xb[0] + 2 * G, xb[1] + 7 * G, "Channel B's own outputs stay open:")
+    word(xb[0] + 2 * G, xb[1] + 8.2 * G, "both channels leave on channel A's pins.")
+    # what is on the wires, and why it is as it is
+    sig(20.32, y1 - 10 * G, "Echoes from the head: 0.15 to 3.6 MHz, centred on 0 V, never more than 2.3 V each way on a leg.", cols=26)
+    sig(e1["N"][0] - 17 * G, y1 + 5 * G, "A quarter of it, about 1.07 V: 2 V between the legs fills the converter.", cols=30)
+    sig(xa - 22 * G, qp[1] + 2 * G, "50 MHz, LVDS, from the fan-out", cols=16)
+    sig(xy(f, "AD%s_DCO" % t)[0] + 5 * G, xy(f, "AD%s_DCO" % t)[1] + 3 * G, "1.8 V. I on one edge of DCO, Q on the other: 100 Mb/s a line.", cols=36)
+    note(20.32, y2 + 18 * G, "THS4521, differential amplifier, 1 mA.\n"
+         "- 2.49 k over 10 k: a gain of a quarter. A half would fill the converter with the head's 4 V, but the head's amplifiers can swing 2.3 V a leg, and that would put "
+         "2.5 V on a pin that stands 1.93 V. At a quarter the head clips first.\n"
+         "- 5.1 pF over 2.49 k is one pole; 47 ohm, 2.2 uH and 82 pF make two more. With the head's own: 61 dB down from 46 MHz up, where strong Wi-Fi would "
+         "fold onto the echoes (computed, sim/digitizer_frontend.py).\n"
+         "- 10 k at the input leaves the head's high-pass where it is.", cols=66)
+    about(u, "AD9251, two converters of 14 bits, 80 MS/s, run at 50.\n"
+             "- SENSE low: its own 1.0 V reference, a span of 2 V. SYNC, OEB, PDWN low: free-running, outputs on, awake.\n"
+             "- Its double-rate mode puts both channels on channel A's pins, one at each clock edge: 16 lines and not 32. It is switched on over the serial port "
+             "(register 0x14). Should that fail, channel A still arrives, and the two channels A, I1 and I2, make an image.\n"
+             "- 33 ohm in each line: less current in the edges, less of it back into the analog side.", cols=66, dy=9 * G)
+
+
