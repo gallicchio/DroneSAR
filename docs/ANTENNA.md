@@ -193,37 +193,63 @@ which costs 0.3 dB more than 14 dB does, the same patch is good over about 8 %. 
 of the band, or the patch needs more width: more air with the slot and stub tuned again, or a second patch stacked over the first.
 That is a choice to make with the panel's solve in hand, not before.
 
-## The panel's feed: two networks on one layer, on paper
+## The panel's feed: two networks on one layer
 
-Not drawn in copper and not solved: the plan that the panel's solve will test. Both feed networks lie on the back of the feed
-board and may not cross. With the "T" patch each line comes to its slot from one fixed side, and a patch may be mirrored to choose
-which. Mirroring a patch left to right turns its H port over (its neighbour must then be fed half a wavelength of line later, 15 mm);
-mirroring it top to bottom does the same to its V port.
+Drawn in copper by `antenna/gen/panel.py`, which is the one source of every width, length and hole: the circuit check, the field solver and the
+KiCad files all read it. Both networks lie on the back of the feed board and may not cross. With the "T" patch each line comes to its slot from one
+fixed side, and a patch may be mirrored to choose which. Mirroring a patch left to right turns its H port over (its neighbour must then be fed half a
+wavelength of line later, 15 mm); mirroring it top to bottom does the same to its V port.
 
-```
-              ┌───────── V ──────────┐
-              │                      │          The four patches are mirrored in both directions about the
-           ┌──┴───┐              ┌───┴──┐       panel's centre, each with its V slot outwards.
-           │  ·   │              │   ·  │
-           │ ─────┼──────┬───────┼───── │       H: the inner network. A bar joins each row's two patches, a
-           └──────┘      │       └──────┘       trunk joins the bars, and its jack stands on the trunk, between
-                         H ◄── H jack                  the rows.
-           ┌──────┐      │       ┌──────┐
-           │ ─────┼──────┴───────┼───── │       V: the outer network. A bar above the top row and one below
-           │  ·   │              │   ·  │       the bottom row, joined down one side of the board, with its
-           └──┬───┘              └───┬──┘       jack on that side.
-              │                      │
-              └───────── V ──────────┴─── round the side to the upper bar; V jack
-```
+![The feed board from behind](images/antenna_feed_back.png)
 
-Why this and not something simpler: if both networks are fed from the middle they cross at the middle, and if each is fed from an
-edge they cross in a corner. One inside the other does not cross. The mirrored pairs are also what cancels the leak between the
-two polarizations and the cross-polarized field at the beam's centre, on top of what the "T" does in each patch.
+*The feed board from behind, as KiCad has it. In the middle the H network: a bar joins each row's two patches, a trunk joins the bars, its jack stands
+between the rows. Around it the V network: a bar above the top row and one below the bottom row, joined down one side. The slots shimmer through from
+the other face.*
 
-What it costs: the V network's lines are longer, about 90 mm to a patch against 70 for H (0.6 and 0.5 dB on RO4350B, where the
-table above took 0.4 dB), and a half-wavelength section is right at one frequency only: at the band's edges it is 4 degrees out,
-which the panel's solve will show as cross-polarization rising off centre frequency. Jacks that stand on the back of the board,
-not at its edge, shorten both networks and point the cables at the aircraft.
+**Why one inside the other.** If both networks are fed from the middle they cross at the middle, and if each is fed from an edge they cross in a corner.
+The mirrored pairs also cancel the leak between the two polarizations and the crossed field at the beam's centre, on top of what the "T" does in each
+patch: the panel solved whole has the crossed field 37 to 48 dB down straight ahead, where one patch alone had 25.
+
+**How the power is split.** Two 50 ohm lines side by side are 25 ohm. A quarter wave of 35.4 ohm line turns that to 50 and one of 70.7 ohm to 100, and
+two hundreds in parallel at the jack are 50 again. There is no resistor between the halves, so what one patch reflects goes partly into the others: the
+price of a splitter made of nothing but copper, small while all four patches reflect alike.
+
+**The half wave that makes a mirrored patch agree** is right at one frequency only: 176 degrees at the band's low edge, 184 at the high one. The solver
+found it 4 to 6 degrees short as first drawn (a bend and a split are not where a line's middle is), and 0.35 mm of line put it right.
+
+**A stub to ground at each jack**, 0.25 mm wide and a quarter wave long. At 5.8 GHz it is an open circuit and does nothing; for a charge in dry wind it
+is a wire to ground. So **an ohmmeter from pin to shell reads a short, and that is right.** The head's own capacitors see to it that nothing else minds.
+
+### The jacks stand on the back, and that is harder than it looks
+
+Vertical SMA jacks on the back point the cables at the aircraft and shorten both networks. But the lines are on that face too, and **a vertical jack's
+grounded base would lie on the line that leaves its pin.** So the signal goes round: the pin is soldered on the *front*, a short coplanar line there, in
+an opening of the ground plane, takes it out from over the base, and a via brings it to the back where the network begins.
+
+![The feed board's front](images/antenna_feed_front.png)
+
+*The front: a ground plane with eight slots in it, two to a patch, and the two jacks' lines, each a tongue 1.7 mm wide in an opening.*
+
+- **The part**: Samtec SMA-J-P-H-ST-TH1, because its base is flat and grounded all round (its print, revision H: 7.00 mm square, 9.55 mm high). Others
+  that look alike stand on feet 2 mm high with the pin in the air between.
+- **SMA and not MMCX**: a thread stays tight under vibration, where a snap can turn and wear; the head has SMA, so one kind of cable does; Jason's
+  boards take SMA wherever it fits. It costs height and mass (about 3 g each, an estimate).
+- **Its legs and pin are 3.95 mm long and the patch board is 3.0 mm above: cut them to 0.8 mm in front.** The board says so in print.
+- **The transition was the worst thing on the panel at first**: 11 dB return loss as drawn by the rules for a 50 ohm line. A wider opening round the pin
+  (5.4 mm), a line of lower impedance (1.7 mm) and a shorter one (5.0 mm) brought it to 19 dB; 18 on a finer mesh. A narrower line, the first guess,
+  made it 7.5. What is wrong is inductance at the via, and a wide line's capacitance is what cancels it.
+
+### Spacers
+
+Four aluminium ones in the corners set the air: Harwin R30-6200314, 3.00 mm long to 0.10 mm by the maker's drawing. Four nylon ones inside take out the
+boards' bow, where no field is; theirs (R30-6700394) are only good to 0.20 mm, so measure them and use those that are within 0.1. The side ones are not
+placed alike, so that the two boards go together one way only.
+
+### Solder mask over the lines
+
+Yes. Without it the lines are plated with nickel and gold, and nickel at a line's edge, where the current is, is expected to cost more than the mask does (an estimate, not solved). The mask
+costs about 0.01 dB a cm and makes a wavelength 1.7 % shorter; the copper's thickness makes it 1.2 % longer, so the two nearly cancel against the
+solver's bare, thin copper (`antenna/sim/lines.py`, a field solve of the cross-section).
 
 ## Where to point it
 
