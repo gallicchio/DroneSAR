@@ -4,14 +4,17 @@ The board under the radio head. It takes the head's four signals, turns them int
 recorder by Ethernet with the time and the motion they belong to. It also feeds and commands the head.
 
 **Status, 2026-12-25: the circuit is checked (`digitizer/gen/circuit.py`, 433 parts, 338 nets) and drawn: 12 sheets and a block diagram
-(`digitizer/hardware/DroneSAR-D.kicad_sch`), KiCad's rules 0 errors and 0 warnings, its netlist the same as the circuit's, pin for pin. The board is placed and
-not routed. There is no FPGA design for this board yet, and nothing is ordered. Every number here is computed or from a data sheet; nothing is measured.**
+(`digitizer/hardware/DroneSAR-D.kicad_sch`), KiCad's rules 0 errors and 0 warnings, its netlist the same as the circuit's, pin for pin. The board is laid out and
+routed (`DroneSAR-D.kicad_pcb`): KiCad's rules 0 errors, 0 warnings, 0 open. It is being read by reviewers who did not draw it. There is no FPGA design for this board yet, and nothing is ordered. Every number here is computed or from a data sheet; nothing is measured.**
 Parts for one board cost $149 at JLCPCB's prices that day, half of it the two converters.
 
     python3 digitizer/gen/circuit.py            the circuit's own checks, and the power tree
     python3 tools/prove_digitizer.py            can those checks fail? 49 planted faults; "sweep": every neighbouring pin pair exchanged
     python3 digitizer/gen/draw.py               the drawn schematic, KiCad's rules, its netlist against the circuit (30 s); --only NAME: one sheet as a picture
     python3 digitizer/gen/prove_draw.py         ten faults planted in copies of the sheets (15 s)
+    python3 digitizer/gen/dboard.py             the board from its plans and routes.json; python3 tools/pcb_check_d.py: KiCad's rules, and the board against the sheets
+    python3 tools/mate_check.py                 its socket on the head's pins; tools/net_lengths_d.py: the fast lines; $EM tools/ground_check_d.py: ground; $EM sim/digitizer_supply_drop.py
+    python3 gateware/digitizer_pins.py prove    can the FPGA do on each ball what the board asks? (20 s)
     $EM sim/digitizer_frontend.py               from the head's pair to the converter
     python3 sim/digitizer_power.py              the supplies: ripple, stability, heat
 
@@ -120,10 +123,29 @@ planted fault.
 9. No pull-up on `IMU_INT1`: the motion sensor reads that pin as it wakes. At most 8 global clocks.
 10. The headers J7 and J8 are not on the FPGA's top side: drive nothing into them while the board is off.
 
+## The board
+
+100 by 66 mm, six layers on JLCPCB's JLC06161H-3313, drawn as seen from the lower face. The holes, the connector and the north edge are the head's; it is 8 mm deeper to the south, because at
+58 mm the west and the middle were 75 to 94 % covered with parts and left no room for vias and copper.
+
+| choice | why | what it costs |
+|---|---|---|
+| **All parts on the lower face**, but the head's socket and 27 small capacitors | The Ethernet jack is 13.5 mm high and there are 11 mm under the head. The 27 stand straight behind the chips' pins | A second side to assemble: about $34 an order, from the head's fee table |
+| **The thin stack-up (3313)**, not the head's 7628 | A 50 ohm line is 0.15 mm wide and passes between two balls, where 0.30 would not; a capacitor's loop is half as high | The 100 ohm pairs are 0.12 mm wide, near what is etched well |
+| **Two whole ground planes** (In1, In4), one under each outer face | Every fast line runs on an outer face, 0.1 mm over ground, the whole way | Two of six layers carry nothing else |
+| **Supplies as regions of one layer** (In2), slow lines beside them (In3) | Each supply is wide and stands 0.11 mm from ground | 2.5 V had no room and is a 0.3 mm line: 5 mV lost of 20 allowed |
+| **Vias in pads, filled and capped** | The shortest way from a capacitor to its plane | The order must ask for "Epoxy Filled & Capped" |
+| **The lines choose the balls** | With the balls fixed 40 slow lines stayed open. Each now ends at a ball its way reached, inside the bank it needs | `digitizer/gen/fpga.py` is the only list of balls to trust |
+
+[`digitizer/docs/LAYOUT_REVIEW.md`](../digitizer/docs/LAYOUT_REVIEW.md) holds the board against each data sheet's layout section, with distances measured in the file: 53 rules, 13 not followed, each with
+its reason. The loss along each supply's copper is computed (`sim/digitizer_supply_drop.py`): at most 23 mV of 50 allowed on 6 V, 11 of 20 on the FPGA's 1.1 V.
+
+**The balls were tried with the real tools** (`gateware/digitizer_pins.py`, 2026-12-25): a design that does nothing useful and uses all 109 signal lines with the cells the real one needs. nextpnr places,
+routes and packs it; the slowest margin is 153 MHz where 100 is asked. nextpnr also accepts a double-rate cell on balls that have none, so the script checks that itself.
+
 ## Next
 
-The layout. The holes, the connector and the north edge are the head's; the board is 8 mm deeper to the south (100 by 66 mm), because at 58 the parts fitted only on paper and left no room for vias and
-copper. Nearly everything stands on the lower face, and the file is drawn as seen from there; 27 small capacitors stand on the upper face behind the chips they serve. Then the gateware. Jason reads this page and asks.
+The reviewers' findings, then the files for an order, then the gateware. Jason reads this page and asks.
 
 On the bench: how steeply the FPGA's 2.5 V rises (30 mV/us at most), the levels at the three converters' clock pins, the order in which the supplies start. The pin of the 6 V converter is
 taken as 2 to 6 pF, an estimate, and its first pulse comes within 0.03 V of the pin's rating.
