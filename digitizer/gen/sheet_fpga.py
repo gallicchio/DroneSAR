@@ -30,13 +30,14 @@ def draw(c):
     W((119.38, q[1]), (104.14, q[1]))
     down("C1050", 104.14, q[1], drop=0)
     # the memory
-    u = chip("U11", 246.38, y, pin="CLK")
+    u = chip("U11", 256.54, y, pin="CLK")
     q = xy(f, "CCLK")
-    e = ser("R1010", *q, lead=3 * G, text="inline")
+    e = ser("R1010", *q, lead=18 * G, text="inline")
+    up("R1012", q[0] + 14 * G, y, rise=0)
     tag(q[0] + 0.5 * G, y, "FL_CLK", size=0.8)
     W(e, xy(u, "CLK"))
     tag(e[0] + 2 * G, y, "FL_CLK_R", size=0.8)
-    for net, pin, part in (("FL_CS", "CS", "R1006"), ("FL_D0", "IO0", None), ("FL_D1", "IO1", None), ("FL_D2", "IO2", "R1007"), ("FL_D3", "IO3", "R1008")):
+    for net, pin, part in (("FL_CS", "CS", "R1006"), ("FL_D0", "IO0", "R1013"), ("FL_D1", "IO1", "R1014"), ("FL_D2", "IO2", "R1007"), ("FL_D3", "IO3", "R1008")):
         a = xy(f, net)
         W(a, xy(u, pin))
         tag(a[0] + 0.5 * G, a[1], net, size=0.8)
@@ -88,5 +89,6 @@ def draw(c):
          "- CFG = 010: it is the master and reads its memory over the serial port.\n"
          "- W25Q128, 128 Mbit: one design takes less than 6, and the rest is free.\n"
          "- 4.7 k lifts PROGRAMN, INITN and DONE. A low on PROGRAMN makes it start again: the 100 nF is there so that a spark does not.\n"
-         "- 33 ohm in the memory's clock, at the FPGA: one clean edge and no echo.", cols=44)
+         "- 1 k on the clock and 10 k on the data lines: Lattice asks for them (fpga-tn-02039), so that nothing floats before it wakes.\n"
+             "- 33 ohm in the memory's clock, at the FPGA: one clean edge and no echo.", cols=44)
     note(314.96, 154.94, "D11 to D13 green, D14 red: the FPGA's design says what they mean. D15 is 3.3 V itself.", cols=44)

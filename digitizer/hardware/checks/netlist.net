@@ -995,6 +995,66 @@
 			)
 		)
 		(comp
+			(ref "F2")
+			(value "50mA 60V PTC")
+			(footprint "Fuse:Fuse_0805_2012Metric")
+			(fields
+				(field
+					(name "LCSC") "C960019")
+				(field
+					(name "Footprint") "Fuse:Fuse_0805_2012Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneSAR-D")
+				(part "Fuse")
+				(description "Fuse")
+			)
+			(property
+				(name "LCSC")
+				(value "C960019")
+			)
+			(property
+				(name "Sheetname")
+				(value "head")
+			)
+			(property
+				(name "Sheetfile")
+				(value "head.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "fuse")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "*Fuse*")
+			)
+			(sheetpath
+				(names "/head/")
+				(tstamps "/9e2c4888-3212-fb98-db42-578de1799be7/")
+			)
+			(tstamps "16d6689b-c440-1ec7-3254-82b0ce21a71c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
 			(ref "FB1")
 			(value "120R 6A")
 			(footprint "Inductor_SMD:L_1206_3216Metric")
@@ -1506,66 +1566,6 @@
 				(tstamps "/9e2c4888-3212-fb98-db42-578de1799be7/")
 			)
 			(tstamps "04d25df3-6fca-4f17-8c27-4b1240cafe42")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R706")
-			(value "100R")
-			(footprint "Resistor_SMD:R_0603_1608Metric")
-			(fields
-				(field
-					(name "LCSC") "C22775")
-				(field
-					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "DroneSAR-D")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "LCSC")
-				(value "C22775")
-			)
-			(property
-				(name "Sheetname")
-				(value "head")
-			)
-			(property
-				(name "Sheetfile")
-				(value "head.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/head/")
-				(tstamps "/9e2c4888-3212-fb98-db42-578de1799be7/")
-			)
-			(tstamps "da843d4c-758f-63bc-4d14-b2ed423291bd")
 			(units
 				(unit
 					(name "A")
@@ -12009,7 +12009,7 @@
 				(names "/fpga/")
 				(tstamps "/46bf972a-99f2-eb52-7e0c-9787a2a22004/")
 			)
-			(tstamps "0277b633-5918-7003-e020-102d8b4c86ab")
+			(tstamps "7a53445d-dff6-416c-7b72-715eb5a4bf10")
 			(units
 				(unit
 					(name "A")
@@ -12069,7 +12069,7 @@
 				(names "/fpga/")
 				(tstamps "/46bf972a-99f2-eb52-7e0c-9787a2a22004/")
 			)
-			(tstamps "a56ff6f8-cef6-69be-ad8f-7eae71f4d566")
+			(tstamps "71947bce-4910-69e6-3277-33116f00a2c3")
 			(units
 				(unit
 					(name "A")
@@ -12129,7 +12129,7 @@
 				(names "/fpga/")
 				(tstamps "/46bf972a-99f2-eb52-7e0c-9787a2a22004/")
 			)
-			(tstamps "a6e18a84-d3e8-2aab-d229-4ee2e201a6f2")
+			(tstamps "2a7ef06d-29ee-aa4c-7262-1dd64708eebb")
 			(units
 				(unit
 					(name "A")
@@ -12189,7 +12189,7 @@
 				(names "/fpga/")
 				(tstamps "/46bf972a-99f2-eb52-7e0c-9787a2a22004/")
 			)
-			(tstamps "0f047a56-491e-1654-9789-8788244323c1")
+			(tstamps "77492305-5caa-f443-107a-dc0a02e35694")
 			(units
 				(unit
 					(name "A")
@@ -12249,7 +12249,7 @@
 				(names "/fpga/")
 				(tstamps "/46bf972a-99f2-eb52-7e0c-9787a2a22004/")
 			)
-			(tstamps "0bbb09c1-a513-f7b1-0c9a-a52cf54f1aed")
+			(tstamps "9514f9d8-bed6-c7d6-8fee-fa4ef58a365f")
 			(units
 				(unit
 					(name "A")
@@ -12309,7 +12309,7 @@
 				(names "/fpga/")
 				(tstamps "/46bf972a-99f2-eb52-7e0c-9787a2a22004/")
 			)
-			(tstamps "221db5d4-3d68-7b06-efee-4803e66f9f14")
+			(tstamps "da682e59-77a6-5389-1715-9b707993499c")
 			(units
 				(unit
 					(name "A")
@@ -12369,7 +12369,7 @@
 				(names "/fpga/")
 				(tstamps "/46bf972a-99f2-eb52-7e0c-9787a2a22004/")
 			)
-			(tstamps "4ed6d31a-0125-cb21-488a-7f1ea2be82be")
+			(tstamps "a365b5d0-c491-4ff0-eeb6-c41ae6a14f2e")
 			(units
 				(unit
 					(name "A")
@@ -12390,6 +12390,8 @@
 			(footprint "Connector_PinHeader_2.54mm:PinHeader_1x07_P2.54mm_Vertical")
 			(fields
 				(field
+					(name "LCSC") "C492406")
+				(field
 					(name "Footprint") "Connector_PinHeader_2.54mm:PinHeader_1x07_P2.54mm_Vertical")
 				(field
 					(name "Datasheet")
@@ -12402,6 +12404,10 @@
 				(lib "DroneSAR-D")
 				(part "1x7")
 				(description "pins")
+			)
+			(property
+				(name "LCSC")
+				(value "C492406")
 			)
 			(property
 				(name "Sheetname")
@@ -12451,6 +12457,8 @@
 			(footprint "Connector_PinHeader_2.54mm:PinHeader_1x10_P2.54mm_Vertical")
 			(fields
 				(field
+					(name "LCSC") "C492409")
+				(field
 					(name "Footprint") "Connector_PinHeader_2.54mm:PinHeader_1x10_P2.54mm_Vertical")
 				(field
 					(name "Datasheet")
@@ -12465,6 +12473,10 @@
 				(description "pins")
 			)
 			(property
+				(name "LCSC")
+				(value "C492409")
+			)
+			(property
 				(name "Sheetname")
 				(value "fpga")
 			)
@@ -12476,7 +12488,7 @@
 				(names "/fpga/")
 				(tstamps "/46bf972a-99f2-eb52-7e0c-9787a2a22004/")
 			)
-			(tstamps "050bad70-4be7-9e76-4561-d9c0a70d86f7")
+			(tstamps "327c0fbe-6c46-c719-8193-8141a4b0218a")
 			(units
 				(unit
 					(name "A")
@@ -12860,7 +12872,7 @@
 				(names "/fpga/")
 				(tstamps "/46bf972a-99f2-eb52-7e0c-9787a2a22004/")
 			)
-			(tstamps "c611005a-75f0-0e95-ae3a-8b2dc60f89a8")
+			(tstamps "96026dd2-138d-a86f-d540-0db6f103c977")
 			(units
 				(unit
 					(name "A")
@@ -12920,7 +12932,7 @@
 				(names "/fpga/")
 				(tstamps "/46bf972a-99f2-eb52-7e0c-9787a2a22004/")
 			)
-			(tstamps "10a6f649-3af0-a7d6-0ace-9e61473c0930")
+			(tstamps "904cc4a3-0081-1b18-d211-517c6b7dba4f")
 			(units
 				(unit
 					(name "A")
@@ -12980,7 +12992,7 @@
 				(names "/fpga/")
 				(tstamps "/46bf972a-99f2-eb52-7e0c-9787a2a22004/")
 			)
-			(tstamps "82c39fa3-5168-f7f7-d380-898b612d1a1f")
+			(tstamps "98428ff2-bfac-8f14-02f7-0a7129ee9752")
 			(units
 				(unit
 					(name "A")
@@ -13100,7 +13112,7 @@
 				(names "/fpga/")
 				(tstamps "/46bf972a-99f2-eb52-7e0c-9787a2a22004/")
 			)
-			(tstamps "9c5a0f09-dc94-2b08-79aa-f036605af9f1")
+			(tstamps "b0903669-58c0-cc25-c517-4321c482def3")
 			(units
 				(unit
 					(name "A")
@@ -13160,7 +13172,187 @@
 				(names "/fpga/")
 				(tstamps "/46bf972a-99f2-eb52-7e0c-9787a2a22004/")
 			)
-			(tstamps "55d9cfba-c426-bd86-b0c0-65dfbecc4734")
+			(tstamps "fb6e6c99-4874-7276-3f56-bb6f0955a22a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R1012")
+			(value "1k")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(fields
+				(field
+					(name "LCSC") "C11702")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneSAR-D")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C11702")
+			)
+			(property
+				(name "Sheetname")
+				(value "fpga")
+			)
+			(property
+				(name "Sheetfile")
+				(value "fpga.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/fpga/")
+				(tstamps "/46bf972a-99f2-eb52-7e0c-9787a2a22004/")
+			)
+			(tstamps "fb1abf99-ec16-79a8-b58f-5754ca4e778d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R1013")
+			(value "10k")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(fields
+				(field
+					(name "LCSC") "C25744")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneSAR-D")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C25744")
+			)
+			(property
+				(name "Sheetname")
+				(value "fpga")
+			)
+			(property
+				(name "Sheetfile")
+				(value "fpga.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/fpga/")
+				(tstamps "/46bf972a-99f2-eb52-7e0c-9787a2a22004/")
+			)
+			(tstamps "69e1ee5d-2c6b-0c14-0e00-d2c4ad18c71c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R1014")
+			(value "10k")
+			(footprint "Resistor_SMD:R_0402_1005Metric")
+			(fields
+				(field
+					(name "LCSC") "C25744")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "DroneSAR-D")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C25744")
+			)
+			(property
+				(name "Sheetname")
+				(value "fpga")
+			)
+			(property
+				(name "Sheetfile")
+				(value "fpga.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/fpga/")
+				(tstamps "/46bf972a-99f2-eb52-7e0c-9787a2a22004/")
+			)
+			(tstamps "d6da79df-8985-2ed7-1845-64d15d616561")
 			(units
 				(unit
 					(name "A")
@@ -13220,7 +13412,7 @@
 				(names "/fpga/")
 				(tstamps "/46bf972a-99f2-eb52-7e0c-9787a2a22004/")
 			)
-			(tstamps "3ba33393-e736-4444-d939-4c89d2907a6a")
+			(tstamps "5a09621d-4748-d98e-d63a-031182f50a16")
 			(units
 				(unit
 					(name "A")
@@ -13280,7 +13472,7 @@
 				(names "/fpga/")
 				(tstamps "/46bf972a-99f2-eb52-7e0c-9787a2a22004/")
 			)
-			(tstamps "6dc99522-c3f1-743b-df1d-59769907b991")
+			(tstamps "62b41db9-5a1f-c333-50ca-63bc2215e094")
 			(units
 				(unit
 					(name "A")
@@ -13340,7 +13532,7 @@
 				(names "/fpga/")
 				(tstamps "/46bf972a-99f2-eb52-7e0c-9787a2a22004/")
 			)
-			(tstamps "31e3f804-85ea-3d10-3fcb-4ca89c62e3c8")
+			(tstamps "136525d7-a2fe-9162-5ecd-1176e180ca17")
 			(units
 				(unit
 					(name "A")
@@ -13400,7 +13592,7 @@
 				(names "/fpga/")
 				(tstamps "/46bf972a-99f2-eb52-7e0c-9787a2a22004/")
 			)
-			(tstamps "498643f8-ce1c-7e4e-6d51-532a04fb6ac4")
+			(tstamps "ee33326b-702b-ea54-4b77-e45a0479ca5e")
 			(units
 				(unit
 					(name "A")
@@ -13460,7 +13652,7 @@
 				(names "/fpga/")
 				(tstamps "/46bf972a-99f2-eb52-7e0c-9787a2a22004/")
 			)
-			(tstamps "109bedcd-4e03-6559-26fc-fbb0ca83dafd")
+			(tstamps "4f42e081-137f-f6d9-8e09-065f685feeb9")
 			(units
 				(unit
 					(name "A")
@@ -13520,7 +13712,7 @@
 				(names "/fpga/")
 				(tstamps "/46bf972a-99f2-eb52-7e0c-9787a2a22004/")
 			)
-			(tstamps "76d9f384-a767-55f0-dee1-b84fc7ab5fd2")
+			(tstamps "3dacb894-eb39-0842-97ae-2996814b1c75")
 			(units
 				(unit
 					(name "A")
@@ -13580,7 +13772,7 @@
 				(names "/fpga/")
 				(tstamps "/46bf972a-99f2-eb52-7e0c-9787a2a22004/")
 			)
-			(tstamps "85a0fa6e-c33d-cf1d-4da4-9ce932632c8e")
+			(tstamps "b163bc09-358d-061c-dc80-4e4068a106b7")
 			(units
 				(unit
 					(name "A")
@@ -13640,7 +13832,7 @@
 				(names "/fpga/")
 				(tstamps "/46bf972a-99f2-eb52-7e0c-9787a2a22004/")
 			)
-			(tstamps "aca4d031-93fc-a3ea-cf59-5d849d346396")
+			(tstamps "7144095f-5fab-50a6-7d9e-fd2fab52c057")
 			(units
 				(unit
 					(name "A")
@@ -13700,7 +13892,7 @@
 				(names "/fpga/")
 				(tstamps "/46bf972a-99f2-eb52-7e0c-9787a2a22004/")
 			)
-			(tstamps "b3ac302d-2507-30ca-186d-d216c7105fc0")
+			(tstamps "b63ffd82-24ec-0d54-aef4-ef3730a1f953")
 			(units
 				(unit
 					(name "A")
@@ -13760,7 +13952,7 @@
 				(names "/fpga/")
 				(tstamps "/46bf972a-99f2-eb52-7e0c-9787a2a22004/")
 			)
-			(tstamps "24b8e2cf-cf4f-614d-de36-65574bbad956")
+			(tstamps "0e220751-92da-e712-49dd-aacc69d3ff1b")
 			(units
 				(unit
 					(name "A")
@@ -13820,7 +14012,7 @@
 				(names "/fpga/")
 				(tstamps "/46bf972a-99f2-eb52-7e0c-9787a2a22004/")
 			)
-			(tstamps "b1359085-8655-093d-ab4d-bbc551eb4b9e")
+			(tstamps "a628bc70-6287-2c23-06e2-7eb0eb7d512f")
 			(units
 				(unit
 					(name "A")
@@ -13880,7 +14072,7 @@
 				(names "/fpga/")
 				(tstamps "/46bf972a-99f2-eb52-7e0c-9787a2a22004/")
 			)
-			(tstamps "a7506eed-86d0-8f6f-3bba-e885c002661a")
+			(tstamps "693241fe-d143-078f-14b6-e9fe83e1c1b9")
 			(units
 				(unit
 					(name "A")
@@ -13940,7 +14132,7 @@
 				(names "/fpga/")
 				(tstamps "/46bf972a-99f2-eb52-7e0c-9787a2a22004/")
 			)
-			(tstamps "4bb235b9-2468-92ec-6e6e-0a08954ff73c")
+			(tstamps "39807d86-8d1e-b1b7-aac6-0b9a4b954a61")
 			(units
 				(unit
 					(name "A")
@@ -13992,7 +14184,7 @@
 				(names "/fpga/")
 				(tstamps "/46bf972a-99f2-eb52-7e0c-9787a2a22004/")
 			)
-			(tstamps "4598fd07-31c7-e0bd-ec46-7d4eb93882e3")
+			(tstamps "a37b9030-154c-1dd1-9e9a-2bead39512f0")
 			(units
 				(unit
 					(name "A")
@@ -14062,7 +14254,7 @@
 				(names "/fpga/")
 				(tstamps "/46bf972a-99f2-eb52-7e0c-9787a2a22004/")
 			)
-			(tstamps "c5aa0729-041e-afab-07da-c0da10103c67")
+			(tstamps "2dc82008-28b5-17e1-166c-38f7fe1b7181")
 			(units
 				(unit
 					(name "A")
@@ -19571,7 +19763,7 @@
 			(footprint "Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal")
 			(fields
 				(field
-					(name "LCSC") "C5184243")
+					(name "LCSC") "C3025063")
 				(field
 					(name "Footprint") "Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal")
 				(field
@@ -19588,7 +19780,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C5184243")
+				(value "C3025063")
 			)
 			(property
 				(name "Sheetname")
@@ -23358,11 +23550,11 @@
 		)
 		(comp
 			(ref "R112")
-			(value "36k5")
+			(value "40k2")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "LCSC") "C49010116")
+					(name "LCSC") "C25893")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
 				(field
@@ -23379,7 +23571,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C49010116")
+				(value "C25893")
 			)
 			(property
 				(name "Sheetname")
@@ -33806,6 +33998,21 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "R1012")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R1013")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R1014")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
 				(ref "R1351")
 				(pin "1")
 				(pintype "passive")
@@ -35705,6 +35912,11 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "R1012")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
 				(ref "U10")
 				(pin "N9")
 				(pinfunction "CCLK_N9")
@@ -35754,6 +35966,11 @@
 			(name "FL_D0")
 			(class "Default")
 			(node
+				(ref "R1013")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
 				(ref "U10")
 				(pin "T8")
 				(pinfunction "FL_D0_T8")
@@ -35770,6 +35987,11 @@
 			(code "98")
 			(name "FL_D1")
 			(class "Default")
+			(node
+				(ref "R1014")
+				(pin "2")
+				(pintype "passive")
+			)
 			(node
 				(ref "U10")
 				(pin "T7")
@@ -40587,12 +40809,6 @@
 			)
 			(node
 				(ref "U8")
-				(pin "8")
-				(pinfunction "VBUS_8")
-				(pintype "passive")
-			)
-			(node
-				(ref "U8")
 				(pin "9")
 				(pinfunction "IN-_9")
 				(pintype "passive")
@@ -41714,17 +41930,17 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "F2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
 				(ref "R102")
 				(pin "2")
 				(pintype "passive")
 			)
 			(node
 				(ref "R111")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "R706")
 				(pin "1")
 				(pintype "passive")
 			)
@@ -41739,20 +41955,26 @@
 				(pinfunction "VIN_2")
 				(pintype "power_in")
 			)
+			(node
+				(ref "U8")
+				(pin "8")
+				(pinfunction "VBUS_8")
+				(pintype "passive")
+			)
 		)
 		(net
 			(code "319")
 			(name "VBAT_H")
 			(class "Rail")
 			(node
-				(ref "J2")
-				(pin "40")
-				(pinfunction "V12_40")
+				(ref "F2")
+				(pin "2")
 				(pintype "passive")
 			)
 			(node
-				(ref "R706")
-				(pin "2")
+				(ref "J2")
+				(pin "40")
+				(pinfunction "V12_40")
 				(pintype "passive")
 			)
 		)

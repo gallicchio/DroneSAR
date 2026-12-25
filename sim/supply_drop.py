@@ -19,10 +19,12 @@ from matplotlib.path import Path
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STEP = 0.1                                              # mm
+MOST = 1.0                                              # A in one via: a barrel of 0.25 mm with 18 um warms by some 20 K at 1 to 1.8 A (IPC-2221, by the reviewer of 2026-12-25)
 RHO = 1.72e-8 * (1 + 0.0039 * 40)                       # ohm m at 60 C
 THICK = {"F.Cu": 35e-6, "B.Cu": 35e-6}                  # m; the inner layers 15.2 um (gen/stack.py)
 BARREL = RHO * 1.55e-3 / (np.pi * 0.25e-3 * 18e-6)      # a via's whole barrel, 18 um of plating (JLCPCB's figure for a mean): about 2 mohm
 LIMIT = 0.05                                            # V
+VIAS = []                                               # after solve(): [(A, x, y)] of every via, the fullest first
 # net: (where the current comes in, {load: amperes})
 NETS = {
     "V6": (["J20.37", "J20.38", "J20.39"], {"U41": 0.85, "U42": 0.85}),
@@ -72,10 +74,12 @@ def solve(d, net):
             I.extend(np.concatenate([p, q, p, q])); J.extend(np.concatenate([q, p, p, q]))  # noqa: E702
             G.extend(np.concatenate([np.full(2 * len(p), -g), np.full(2 * len(p), g)]))
     at = lambda L, x, y: num[L][int(round(y / STEP)) * nx + int(round(x / STEP))]           # noqa: E731
+    barrels = []
     for x, y in d["vias"]:
         nodes = [at(L, x, y) for L in layers if at(L, x, y) >= 0]
         for p, q in zip(nodes, nodes[1:]):
             join(p, q, 1 / BARREL)
+            barrels.append((p, q, x, y))
     pins = {}
     for p in d["pads"]:
         k = [at(L, *p["at"]) for L in p["layers"] if L in num and at(L, *p["at"]) >= 0]
@@ -97,6 +101,7 @@ def solve(d, net):
     idx = np.nonzero(keep)[0]
     v = np.zeros(n)
     v[idx] = sl.spsolve(A[idx][:, idx].tocsc(), rhs[idx])
+    VIAS[:] = sorted(((abs(v[p] - v[q]) / BARREL, x, y) for p, q, x, y in barrels), reverse=True)
     return {ref: min(v[q] for name, k in pins.items() if name.split(".")[0] == ref for q in k) for ref in loads}, lost
 
 
@@ -119,9 +124,10 @@ def main():
     amps = NETS[net][1]
     print("%-6s %.2f A: worst at %s, %.1f mV; %s" % (net, sum(amps.values()), worst, -1e3 * drop[worst],
                                                   ", ".join("%s %.1f" % (r, -1e3 * v) for r, v in sorted(drop.items(), key=lambda q: q[1])[1:5])))
+    print("       the fullest vias: %s" % ", ".join("%.2f A at (%.1f, %.1f)" % q for q in VIAS[:3]))
     if lost:
         print("       NOT REACHED: %s" % ", ".join(sorted(set(lost))))
-    return 1 if lost or -drop[worst] > LIMIT else 0
+    return 1 if lost or -drop[worst] > LIMIT or (VIAS and VIAS[0][0] > MOST) else 0
 
 
 if __name__ == "__main__":

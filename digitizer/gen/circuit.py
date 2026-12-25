@@ -36,7 +36,7 @@ def rails(c):
     c.filtered("VIN_F", "VIN", drop=0.1)                                # after the fuse
     c.filtered("VIN_P", "VIN", drop=0.3)                                # after the transistor
     c.filtered("VBAT", "VIN", drop=0.35)                                # after the shunt
-    c.filtered("VBAT_H", "VIN", drop=1.4)                               # to the head's pin 40, behind 100 ohm at 10 mA
+    c.filtered("VBAT_H", "VIN", drop=0.4)                               # to the head's pin 40, behind 20 ohm at most and 10 mA
     c.rail("VBUS", 5.0, lo=4.4, hi=5.5, source="the USB cable: it supplies nothing here")
 
 
@@ -63,7 +63,7 @@ def power(c):
     c.add("U1", D.tps54560(), VIN="VBAT", BOOT="U1_BOOT", SW="U1_SW", EN="U1_EN", **{"RT/CLK": "U1_RT"}, FB="U1_FB", COMP="U1_COMP", GND="GND", EP="GND")
     c.regulator("U1", "SW", "V6", 6.12, 0.025, "VIN", kind="buck", dropout=0.8, imax=5000, eff=0.87)
     c.two("R111", R("301k"), "VBAT", "U1_EN")
-    c.two("R112", R("36k5"), "U1_EN", "GND")
+    c.two("R112", R("40k2"), "U1_EN", "GND")                            # starts at 9.8 V, at 11.1 with the worst U1: an empty 4S pack is 12.0 (two reviewers, 2026-12-25: 36k5 could ask 12.1)
     c.two("C111", C("100n 50V", "0603"), "U1_BOOT", "U1_SW")
     c.add("D2", D.diode("B560C"), K="U1_SW", A="GND")
     c.two("L1", D.coil("10u", "FXL0630-100-M", "C167223", "Inductor_SMD:L_Changjiang_FXL0630"), "U1_SW", "V6")
@@ -122,7 +122,8 @@ def head_supply(c):
     c.two("R705", R("10k"), "3V3", "HEAD_FLT")
     c.two("C704", C("3n3"), "U7_DVDT", "GND")
     c.two("C705", C("2n2"), "U7_ITIMER", "GND")
-    c.two("R706", R("100R", "0603"), "VBAT", "VBAT_H")                  # the head's tuning supply, 5 to 10 mA: a short on the next pin burns this and no track
+    # the head's tuning supply, 5 to 10 mA, live whenever the battery is. A fuse that comes back: 100 ohm stood here, which a short would have given 6.8 W, and the head has 100 ohm of its own
+    c.two("F2", D.small_fuse(), "VBAT", "VBAT_H")
     c.two("C706", C("22u 25V", "1210"), "V6H", "GND")
 
 
@@ -234,6 +235,8 @@ def brain(c):
     bypass(c, 1041, "1V8D", [C("4u7")] + [C("100n")] * 4)
     for k, (net, v) in enumerate((("PROGRAMN", "4k7"), ("INITN", "4k7"), ("DONE", "4k7"), ("TMS", "4k7"), ("TDI", "4k7"), ("FL_CS", "10k"), ("FL_D2", "10k"), ("FL_D3", "10k"))):
         c.two("R10%02d" % (k + 1), R(v), "3V3", net)
+    for k, (net, v) in enumerate((("FL_CLK", "1k"), ("FL_D0", "10k"), ("FL_D1", "10k"))):               # fpga-tn-02039 table 6.1, notes 4 and 6
+        c.two("R10%02d" % (k + 12), R(v), "3V3", net)
     c.two("R1009", R("4k7"), "TCK", "GND")
     c.two("C1050", C("100n"), "PROGRAMN", "GND")
     c.add("U11", D.flash(), CS="FL_CS", IO1="FL_D1", IO2="FL_D2", IO3="FL_D3", IO0="FL_D0", CLK="FL_CLK_R", GND="GND", VCC="3V3")
@@ -359,7 +362,7 @@ def housekeeping(c):
     c.block = "housekeeping"
     c.two("R6101", R("4k7"), "3V3", "MON_SDA")
     c.two("R6102", R("4k7"), "3V3", "MON_SCL")
-    c.add("U8", D.ina226(), VS="3V3", GND="GND", A0="GND", A1="GND", SDA="MON_SDA", SCL="MON_SCL", **{"IN+": "U8_P", "IN-": "U8_N"}, VBUS="U8_N")               # 0x40
+    c.add("U8", D.ina226(), VS="3V3", GND="GND", A0="GND", A1="GND", SDA="MON_SDA", SCL="MON_SCL", **{"IN+": "U8_P", "IN-": "U8_N"}, VBUS="VBAT")               # 0x40; VBUS draws 30 uA: behind R802 that read as 30 mA
     c.two("R801", R("10R"), "VIN_P", "U8_P")
     c.two("R802", R("10R"), "VBAT", "U8_N")
     c.two("C801", C("100n 50V", "0603"), "U8_P", "U8_N")
@@ -451,14 +454,16 @@ def settings(c):
         held = sorted(reach & {n for n in c.parts["U10"].net.values() if n})
         if held:
             say("regulator set", "%s: the FPGA's %s can hold its enable low, and with it the FPGA's own supply" % (ref, ", ".join(held)))
-    # the 6 V converter's start: 1.2 V at its pin, and 1.2 uA out of it, 3.4 uA more once on (tps54560 7.5)
+    # the 6 V converter's start over its sheet's limits (tps54560 7.5): 1.1 to 1.3 V at its pin, 0.58 to 1.8 uA out of it, 2.2 to 4.5 uA more once on, 1 % resistors.
+    # Every board has to start on an empty 4S pack, 12.0 V less a lead and the parts before it; and it has to stop before V6 falls out of regulation (6.12 and 0.8 V)
     a, b = _r(c, "VBAT", "U1_EN"), _r(c, "U1_EN", "GND")
     if None in (a, b):
         say("regulator set", "U1's start divider is not two resistors")
     else:
-        on, off = 1.2 + a * (1.2 / b - 1.2e-6), 1.2 + a * (1.2 / b - 4.6e-6)
-        if not (on < 11.5 and 9.0 < off < on - 0.5):
-            say("regulator set", "U1 starts at %.1f V and stops at %.1f V" % (on, off))
+        last = 1.3 + 1.01 * a * (1.3 / (0.99 * b) - 0.58e-6)
+        least = 1.1 + 0.99 * a * (1.1 / (1.01 * b) - 6.3e-6)
+        if not (last < 11.5 and least > 7.0):
+            say("regulator set", "U1 may ask %.1f V to start, and may run down to %.1f V" % (last, least))
     # the head's switch: OVLO trips between the most V6 can be and the 7.0 V the head stands
     a, b = _r(c, "V6_S", "U7_OVLO"), _r(c, "U7_OVLO", "GND")
     lo, hi = (None, None) if None in (a, b) else (1.183 * (1 + 0.98 * a / b), 1.223 * (1 + 1.02 * a / b))

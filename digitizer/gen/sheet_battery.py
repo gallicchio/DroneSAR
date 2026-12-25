@@ -48,7 +48,7 @@ def draw(c):
     J(*r)
     W(b, (r[0], ip[1]), ip)
     tee(*v)
-    t, b = V("R802", v[0], y + 10 * G)
+    t, b = V("R802", v[0], y + 10 * G, text="left")
     W(v, t)
     W(b, (v[0], im[1]), im)
     xc = ip[0] + 4 * G
@@ -59,8 +59,8 @@ def draw(c):
         W((xc, q_[1]), (xc, (ip[1] + im[1]) / 2 + s_ * 3.81))
     tag(ip[0] + 5 * G, ip[1], "U8_P", size=0.8)
     tag(im[0] + 5 * G, im[1], "U8_N", size=0.8, up=False)
-    W(vb, (vb[0] + G, vb[1]), (vb[0] + G, im[1]))
-    tee(vb[0] + G, im[1])
+    tee(v[0] + G, y)
+    W(vb, (v[0] + G, vb[1]), (v[0] + G, y))                              # not behind R802: 30 uA flow in here
     decouple(u, ["VS"], ["C802"], side=-1, first=7 * G)
     for pin, net, shape in (("SDA", "MON_SDA", "bidirectional"), ("SCL", "MON_SCL", "input")):
         q_ = xy(u, pin)
@@ -148,7 +148,7 @@ def draw(c):
          "- D1, the suppressor, stands after Q1: before it, a reversed pack would blow the fuse through it. It holds a surge at 42 V; U1 stands 65.\n"
          "- C101, an electrolytic, damps the ring of a long lead when a pack is plugged in.", cols=60)
     about(u, "TPS54560, a 60 V, 5 A step-down converter.\n"
-             "- R111 and R112: starts at 10.7 V, stops at 9.7, so that a 4S pack is not run flat.\n"
+             "- R111 and R112: starts at 9.8 V and stops at 8.8; the worst U1 its sheet allows asks 11.1 V, and an empty 4S pack has 12.0.\n"
              "- R116 sets it near 500 kHz alone. Once the FPGA sends SYNC6 it follows that: 550 whole cycles in a sweep of 1100 us, so its ripple is the same in every "
              "sweep and goes away with the average sweep.\n"
              "- C118: only edges pass, so a pin that rests high or low does nothing to the supply the FPGA lives on. Behind a capacitor a wave centres on "

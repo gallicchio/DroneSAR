@@ -194,9 +194,11 @@ def main():
     hi, lo = 0.808 * (1 + RTOP * 1.01 / (RBOT * 0.99)), 0.792 * (1 + RTOP * 0.99 / (RBOT * 1.01))
     drop = 2.0 * (L2_DCR + 0.045 + 0.010)                               # bead, switch at its hottest, copper and header (est.)
     line(hi < 6.5 and lo - drop - dip > 5.7, "V6 at the head: 5.7 to 6.5 V with 1 % resistors, 2 A, the step", "%.2f to %.2f V; set %.2f" % (lo - drop - dip, hi, v))
-    r1, r2 = 301e3, 36.5e3
+    r1, r2 = 301e3, 40.2e3
     on = 1.2 + r1 * (1.2 / r2 - 1.2e-6)
-    line(on < 11.4 and on - 3.4e-6 * r1 > 9, "it starts above and stops below (a 4S pack at 12.0 V less a lead)", "%.1f V, %.1f V" % (on, on - 3.4e-6 * r1))
+    last, least = 1.3 + 1.01 * r1 * (1.3 / (0.99 * r2) - 0.58e-6), 1.1 + 0.99 * r1 * (1.1 / (1.01 * r2) - 6.3e-6)
+    line(last < 11.5 and least > 7.0, "it starts above and stops below (typical)", "%.1f V, %.1f V" % (on, on - 3.4e-6 * r1))
+    note("the worst it may ask to start (a 4S pack at 12.0 V less a lead), the lowest it may run to (V6 needs 7.0)", "%.1f V, %.1f V" % (last, least))
 
     print("\nThe small converters' own ripple, on the V6 that the head shares")
     f = CLK / DIV3

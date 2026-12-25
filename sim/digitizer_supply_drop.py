@@ -54,6 +54,10 @@ def main():
         worst = min(drop, key=drop.get)
         print("%-5s %.2f A: worst at %s, %.1f mV of %.0f allowed; %s" % (net, sum(loads.values()), worst, -1e3 * drop[worst], 1e3 * most,
                                                                         ", ".join("%s %.1f" % (r, -1e3 * v) for r, v in sorted(drop.items(), key=lambda q: q[1])[1:6])))
+        full = supply_drop.VIAS[:3]
+        if full:
+            print("      the fullest vias: %s%s" % (", ".join("%.2f A at (%.1f, %.1f)" % (a, x, y - SOUTH) for a, x, y in full), "  TOO MUCH FOR ONE" if full[0][0] > supply_drop.MOST else ""))
+            bad |= full[0][0] > supply_drop.MOST
         if lost:
             print("      NOT REACHED: %s" % ", ".join(sorted(set(lost))))
         bad |= bool(lost) or -drop[worst] > most

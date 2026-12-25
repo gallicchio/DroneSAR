@@ -74,12 +74,12 @@ def draw(c):
     W(v, (v[0], yb))
     flag("V6H", *v)
     down("C706", v[0] - 8 * G, y)
-    # the battery itself, through 100 ohm
+    # the battery itself, through a small fuse that comes back
     q = xy(j, "V12")
     k = (q[0], q[1] - 4 * G)
     W(q, k)
     tag(k[0] + 0.5 * G, k[1], "VBAT_H", size=0.8)
-    e = ser("R706", *k, lead=6 * G, text="below")
+    e = ser("F2", *k, lead=6 * G, text="below")
     W(e, (e[0] + G, e[1]))
     flag("VBAT", e[0] + G, e[1])
     grounds(j, [str(n) for n, s in sorted(circuit.H.HEADER.items()) if s == "GND"])
@@ -98,4 +98,4 @@ def draw(c):
          "- FB1 keeps the converter's edges from the head; the capacitors after it feed the amplifier's steps.", cols=46)
     note(20.32, 210.82, "Rules for the FPGA's design (docs/HEAD_INTERFACE.md): HEAD_EN first, and only 30 ms later may a line to the head go high, since a chip without supply "
          "takes no voltage at its inputs. SDA and SCL are lifted on the head. With the head off, 100 k holds the three lines that come back.", cols=46)
-    note(x - 9 * G, k[1] - 13 * G, "Pin 40 is the battery itself, for the head's tuning supply: 5 to 10 mA. A short to the pin next to it burns R706 and no track.", cols=40)
+    note(x - 9 * G, k[1] - 13 * G, "Pin 40 is the battery itself, for the head's tuning supply: 5 to 10 mA. It is live whenever the battery is. F2 holds 50 mA and opens above 150: a short to the pin next to it heats F2, and it comes back when it is cold.", cols=40)

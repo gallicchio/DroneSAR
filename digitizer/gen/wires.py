@@ -77,7 +77,7 @@ PINS = {
     "J3": {1: "J3_CT", 10: "GND", 11: "J3_G", 12: "GND", 13: "GND", 14: "J3_Y"},
     "U40": {28: "3V3", 29: "3V3_ETH", 30: "U40_SW", 31: "ETH_INT", 32: "ETH_LED0", 33: "ETH_LED1", 34: "ETH_LED2", 36: "Y2_A", 37: "Y2_B"},
     "U50": {2: "Y3_A", 3: "Y3_B", 4: "3V3_USB", 9: "3V3_USB", 14: "USB_RST", 49: "1V8_USB", 50: "3V3"},
-    "U8": {1: "GND", 2: "GND", 4: "MON_SDA", 5: "MON_SCL", 6: "3V3", 8: "U8_N"},                                                    # ina226 table 4-1, DGS
+    "U8": {1: "GND", 2: "GND", 4: "MON_SDA", 5: "MON_SCL", 6: "3V3", 8: "VBAT"},                                                    # ina226 table 4-1, DGS
     "U61": {1: "GND", 4: "M_V6", 5: "M_V6H", 6: "M_3V3", 7: "M_1V1", 9: "MON_SDA", 10: "MON_SCL"},                                 # ads1115 section 6, DGS
     "U62": {1: "3V3", 4: "M_1V8A", 5: "M_1V8D", 6: "M_2V5", 7: "M_ILM", 9: "MON_SDA", 10: "MON_SCL"},
     "U63": {1: "MON_SCL", 2: "GND", 3: "MON_SDA", 6: "3V3"},                                                                         # 24aa025e48 page 1, SOT-23

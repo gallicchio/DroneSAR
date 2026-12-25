@@ -165,11 +165,11 @@
    }
   },
   "R112": {
-   "value": "36k5",
-   "type": "36k5",
+   "value": "40k2",
+   "type": "40k2",
    "block": "power",
    "dnp": false,
-   "lcsc": "C49010116",
+   "lcsc": "C25893",
    "footprint": "0402",
    "pins": {
     "1": "U1_EN",
@@ -989,13 +989,13 @@
     "2": "GND"
    }
   },
-  "R706": {
-   "value": "100R",
-   "type": "100R",
+  "F2": {
+   "value": "50mA 60V PTC",
+   "type": "50mA 60V PTC",
    "block": "head supply",
    "dnp": false,
-   "lcsc": "C22775",
-   "footprint": "0603",
+   "lcsc": "C960019",
+   "footprint": "Fuse:Fuse_0805_2012Metric",
    "pins": {
     "1": "VBAT",
     "2": "VBAT_H"
@@ -3714,6 +3714,42 @@
     "2": "FL_D3"
    }
   },
+  "R1012": {
+   "value": "1k",
+   "type": "1k",
+   "block": "fpga",
+   "dnp": false,
+   "lcsc": "C11702",
+   "footprint": "0402",
+   "pins": {
+    "1": "3V3",
+    "2": "FL_CLK"
+   }
+  },
+  "R1013": {
+   "value": "10k",
+   "type": "10k",
+   "block": "fpga",
+   "dnp": false,
+   "lcsc": "C25744",
+   "footprint": "0402",
+   "pins": {
+    "1": "3V3",
+    "2": "FL_D0"
+   }
+  },
+  "R1014": {
+   "value": "10k",
+   "type": "10k",
+   "block": "fpga",
+   "dnp": false,
+   "lcsc": "C25744",
+   "footprint": "0402",
+   "pins": {
+    "1": "3V3",
+    "2": "FL_D1"
+   }
+  },
   "R1009": {
    "value": "4k7",
    "type": "4k7",
@@ -3823,7 +3859,7 @@
    "type": "1x7",
    "block": "fpga",
    "dnp": false,
-   "lcsc": "",
+   "lcsc": "C492406",
    "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x07_P2.54mm_Vertical",
    "pins": {
     "1": "3V3",
@@ -4056,7 +4092,7 @@
    "type": "1x10",
    "block": "fpga",
    "dnp": false,
-   "lcsc": "",
+   "lcsc": "C492409",
    "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x10_P2.54mm_Vertical",
    "pins": {
     "2": "X1",
@@ -5074,7 +5110,7 @@
    "type": "USB-C",
    "block": "usb",
    "dnp": false,
-   "lcsc": "C5184243",
+   "lcsc": "C3025063",
    "footprint": "Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal",
    "pins": {
     "A1": "GND",
@@ -5429,7 +5465,7 @@
     "5": "MON_SCL",
     "10": "U8_P",
     "9": "U8_N",
-    "8": "U8_N",
+    "8": "VBAT",
     "3": null
    }
   },
@@ -7256,8 +7292,12 @@
     "1"
    ],
    [
-    "R706",
+    "F2",
     "1"
+   ],
+   [
+    "U8",
+    "8"
    ],
    [
     "R802",
@@ -7669,6 +7709,18 @@
    ],
    [
     "R1008",
+    "1"
+   ],
+   [
+    "R1012",
+    "1"
+   ],
+   [
+    "R1013",
+    "1"
+   ],
+   [
+    "R1014",
     "1"
    ],
    [
@@ -8450,7 +8502,7 @@
   ],
   "VBAT_H": [
    [
-    "R706",
+    "F2",
     "2"
    ],
    [
@@ -10850,6 +10902,10 @@
     "T8"
    ],
    [
+    "R1013",
+    "2"
+   ],
+   [
     "U11",
     "5"
    ]
@@ -10858,6 +10914,10 @@
    [
     "U10",
     "T7"
+   ],
+   [
+    "R1014",
+    "2"
    ],
    [
     "U11",
@@ -11078,6 +11138,10 @@
    [
     "U10",
     "N9"
+   ],
+   [
+    "R1012",
+    "2"
    ],
    [
     "R1010",
@@ -12019,10 +12083,6 @@
    [
     "U8",
     "9"
-   ],
-   [
-    "U8",
-    "8"
    ],
    [
     "R802",

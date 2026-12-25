@@ -145,6 +145,13 @@ def fuse():
     return p
 
 
+def small_fuse():
+    """50 mA held, 150 mA trips, 60 V, 40 A at most, 1.5 to 20 ohm: it heats, opens, and comes back when it is cold."""
+    p = two_pin("F", "50mA 60V PTC", lcsc="C960019")
+    p.mpn, p.footprint = "BSMD0805-005-60V", "Fuse:Fuse_0805_2012Metric"
+    return p
+
+
 def diode(kind):
     lcsc, mpn, fp = {"SMDJ26A": ("C406217", "SMDJ26A", "Diode_SMD:D_SMC"), "B560C": ("C85100", "B560C-13-F", "Diode_SMD:D_SMC"),
                      "BZT52C12": ("C173429", "BZT52C12", "Diode_SMD:D_SOD-123"), "B5819W": ("C8598", "B5819W SL", "Diode_SMD:D_SOD-123")}[kind]
@@ -269,8 +276,8 @@ def usb_c():
     pins = [Pin(n, "GND", GND) for n in ("A1", "A12", "B1", "B12")] + [Pin(n, "VBUS", PAS) for n in ("A4", "A9", "B4", "B9")]
     pins += [Pin("A5", "CC1", PAS), Pin("B5", "CC2", PAS), Pin("A6", "D+", PAS), Pin("B6", "D+", PAS), Pin("A7", "D-", PAS), Pin("B7", "D-", PAS),
              Pin("A8", "SBU1", NC), Pin("B8", "SBU2", NC), Pin("SH", "SHIELD", GND)]
-    return PartType("USB-C", pins, mpn="USB4105-GF-A-120", lcsc="C5184243", footprint="Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal",
-                    prefix="J", provisional=False, cite="usb4105_C5184243.pdf (ECP5-2ADC-2DAC)", desc="USB for programming; it does not power the board")
+    return PartType("USB-C", pins, mpn="USB4105-GF-A-060", lcsc="C3025063", footprint="Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal",
+                    prefix="J", provisional=False, cite="usb4105_C5184243.pdf (ECP5-2ADC-2DAC): one drawing, the -060 with stakes of 0.60 mm where the -120 has 1.20; that one could not be ordered on 2026-12-25", desc="USB for programming; it does not power the board")
 
 
 def usblc6():
@@ -341,7 +348,8 @@ def head_socket():
 
 
 def pin_row(n, names):
-    return PartType("1x%d" % n, [Pin(k + 1, s, ANA) for k, s in enumerate(names)], footprint="Connector_PinHeader_2.54mm:PinHeader_1x%02d_P2.54mm_Vertical" % n,
+    code, mpn = {7: ("C492406", "PZ254V-11-07P"), 10: ("C492409", "PZ254V-11-10P")}[n]
+    return PartType("1x%d" % n, [Pin(k + 1, s, ANA) for k, s in enumerate(names)], mpn=mpn, lcsc=code, footprint="Connector_PinHeader_2.54mm:PinHeader_1x%02d_P2.54mm_Vertical" % n,
                     prefix="J", provisional=False, cite="a bare row", desc="pins")
 
 
