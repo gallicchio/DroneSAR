@@ -1,0 +1,85 @@
+# The antenna panel in numbers, for whoever has to place it
+
+2026-12-25. **Everything electrical here is computed (openEMS, the whole panel in 3D), nothing is measured.** The mechanics come from
+`antenna/gen/panel.py`, which also writes the boards; if a number here differs from that file, the file is right.
+
+One design, used four times or fewer: every panel has an H jack and a V jack and may send or receive.
+
+## Mechanics (settled)
+
+| | |
+|---|---|
+| outline | 90 x 90 mm, corners 3 mm round |
+| depth of the two boards | 4.1 mm: feed board 0.51 (RO4350B), air 3.0, patch board 0.6 (FR-4). The patch board is the outside |
+| behind the feed board | jacks 9.6 mm; with a right-angle plug on them allow 20 mm (estimate: measure the plug that is bought) |
+| holes to mount it | four, 3.2 mm, for M3, on an 82 x 82 mm square; plated and on the feed board's ground, so a metal frame is at the panel's ground |
+| other holes | four, 2.7 mm, for M2.5 nylon screws, at x, y = (0, +23), (0, -23), (+32, 0), (-29.5, -6). Nothing of the mount may lean on them |
+| mass | about 32 g (estimate from volumes: boards 20, two jacks 6, screws and spacers 6) |
+| top edge | the arrow and TOP on both boards |
+
+**Axes.** Seen from the front, the side that radiates: x to the right, y to the top edge, zero in the middle of the board. Along the track is x.
+Turned half round (top edge down) the panel works the same, with the phase of both ports reversed: turn all panels of one aircraft the same way.
+
+**Jacks**, both on the back, standing straight off it (SMA female, Samtec SMA-J-P-H-ST-TH1):
+
+| jack | x | y (from the front) | seen from behind |
+|---|---|---|---|
+| H (field along the track) | -2.6 mm | 0.0 | 2.6 mm right of the middle |
+| V (field up and down) | -31.5 mm | +7.6 mm | 31.5 mm right of the middle, 7.6 mm up |
+
+The cable leaves straight back, or in any direction in the panel's plane with a right-angle plug, since the jack is round. A frame behind the panel must
+leave a hole of at least 16 mm at each jack for the plug's nut and a wrench. **Tighten with a second wrench on the jack's body**: the
+board is 0.5 mm thick.
+
+**Keep metal away from the back**, except the four corners: the feed's lines are on that face, unshielded. A plate has to be 13 mm behind
+it or more (not solved yet). Carbon fibre counts as metal.
+
+## What it radiates
+
+First coarse solve, the H jack (`antenna/sim/results/p_a_H.json`, 2.1 million cells). **The V jack is still being solved.** The jacks' transition
+has been improved since, which changes the match and not the pattern.
+
+| 5650 to 5925 MHz | H jack | asked |
+|---|---|---|
+| gain straight ahead, referred to the wave into the jack, without copper loss | 13.7 to 14.0 dBi | about 14 |
+| copper loss to take off that | 0.1 dB | |
+| beam along the track (x) | 33 to 35 deg | 20 to 40 |
+| beam up and down (y) | 35 to 38 deg | about 35 |
+| crossed polarization straight ahead; worst within 20 deg | -48 dB; -24 dB | -25 dB |
+| H jack to V jack | -36 dB | |
+| **straight back** | **-2 to 0 dBi**: 14 to 16 dB below the front | |
+
+**In the panel's own plane** (what one panel throws at its neighbour), dBi, the worst of the band:
+
+| towards | field square to the panel's face | field in the panel's plane |
+|---|---|---|
+| +x (along the track) | -15 | -27 |
+| -x | -13 | -31 |
+| +y (above) | -12 | -8 |
+| -y (below) | -16 | -6 |
+
+So **H panels belong side by side along the track, not one above the other**: 12 to 15 dB better per pair of panels. For V expect the reverse, which
+is why the V solve decides the placement.
+
+## From one panel's jack to the other's
+
+From the solved near field of one panel, by reciprocity (`antenna/sim/couple.py`; the arithmetic checked against dipoles in closed form to 0.01 dB
+and against Friis at 30 m to 0.01 dB). Free space: no aircraft, no mount, no cables. The head asks 56 dB. Worst frequency of the band:
+
+| centres apart, side by side along the track | H jack to H jack |
+|---|---|
+| 110 mm | -54 dB |
+| 150 mm | -59 dB |
+| 200 mm | -68 dB |
+| 250 to 400 mm | -72 dB |
+
+One above the other, and everything with V: being computed.
+
+## How far to trust it
+
+| number | how far |
+|---|---|
+| outline, holes, jacks | exact: the boards' own files |
+| gain, beams | 0.5 dB, 2 deg. The textbook's array factor gave 13.5 dBi and 37 x 36 deg before anything was solved |
+| backwards | 2 dB; the cables, the mount and the aircraft are not in it and will change it |
+| in the panel's plane | 3 dB, more where it is under -20 dBi. It comes from the board's edges, and one mesh only has been solved |

@@ -54,10 +54,10 @@ P = dict(
     # the jack: Samtec SMA-J-P-H-ST-TH1, a vertical SMA with a flat base (its print, revision H: base 7.00 mm square, four legs 1.02 mm
     # square on 5.08 mm, pin 1.27 mm round, all 3.95 mm long, holes 1.60 mm). The legs and the pin have to be cut to 0.8 mm in front of
     # the board: as delivered they reach 3.4 mm out, and the patch board is at 3.0
-    leg=2.54, leg_drill=1.6, leg_pad=2.4, pin_drill=1.6, pin_pad=2.2, base=7.4,
-    anti_b=4.2, anti_f=3.9,                             # the ground's opening round the pin, on the back and on the front
-    reach=5.8,                                          # from the pin to the via that takes the signal to the back
-    wc=1.00, gc=0.45,                                   # the coplanar line on the front: width, gap
+    leg=2.54, leg_drill=1.6, leg_pad=2.4, pin_drill=1.5, pin_pad=2.0, base=7.4,
+    anti_b=4.2, anti_f=5.4,                             # the ground's opening round the pin, on the back and on the front
+    reach=5.0,                                          # from the pin to the via that takes the signal to the back
+    wc=1.70, gc=0.45,                                   # the coplanar line on the front: width, gap
     via_drill=0.5, via_pad=1.0,                         # the signal's via
     gv_drill=0.3, gv_pad=0.6,                           # ground vias
     keep=0.5,                                           # ground pad under the jack to any line on the back
@@ -180,9 +180,9 @@ def geometry(p, slots=True):
         gvias.append(dc[-1])
         dc_ends[net] = dc[-1]
         lines[net].append(Point(dc[-1]).buffer(p["gv_pad"] / 2, 16))
-        strip = seg((px, py), (vx, vy), p["wc"])
+        strip = seg((px, py), (vx, vy), p["wc"], eb=-0.2)                                  # its corners stand clear of the ground round the via
         front += [Point(px, py).buffer(p["pin_pad"] / 2, 32), strip, Point(vx, vy).buffer(p["via_pad"] / 2, 32)]
-        cpw += [Point(px, py).buffer(p["anti_f"] / 2, 32), seg((px, py), (vx, vy), p["wc"] + 2 * p["gc"]),
+        cpw += [Point(px, py).buffer(p["anti_f"] / 2, 32), seg((px, py), (vx, vy), p["wc"] + 2 * p["gc"], eb=0.2),
                 Point(vx, vy).buffer(p["via_pad"] / 2 + p["gc"], 32)]
         b = p["base"] / 2
         edge = vx + p["via_pad"] / 2 + p["keep"]                                           # the ground pad runs on under the line to here
@@ -228,6 +228,8 @@ def faults(g):
         if d < least - 1e-6:
             bad.append("%s: %.2f mm, wants %.2f" % (what, d, least))
     need("H lines to V lines", H.distance(V), 1.5)
+    # KiCad's rules pass a gap of 0.1 mm; here every gap on the front is part of a line's impedance
+    need("the jacks' lines to the ground beside them, on the front", g["front_sig"].distance(g["front_gnd"]), 0.8 * p["gc"])
     for n, a in zip("HV", g["back_gnd"]):
         need("%s jack's ground pad to the lines" % n, a.distance(lines), 0.4)
     need("lines to the edge of the ground plane", g["outline"].exterior.distance(lines), 3 * p["h"] + 0.3)
