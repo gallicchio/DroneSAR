@@ -44,8 +44,10 @@ RAILS = [n for n in stack.RAILS if not n.endswith("_SW")]
 THIN = {"1V8A_A": "0.2", "1V8A_B": "0.2", "2V5_CLK": "0.2", "1V8_USB": "0.2", "3V3_USB": "0.2", "3V3_ETH": "0.2", "1V0": "0.2", "2V5": "0.2", "VBAT_H": "0.2"}
 WIDE = ["--power-nets"] + RAILS + ["--power-nets-widths"] + [THIN.get(n, "0.3") for n in RAILS]
 OTHER = re.compile("|".join(fnmatch.translate(n) for n in stack.RAILS + ["GND"]))
-BUS = ["ADA_*", "ADB_*", "U21_D*", "U22_D*", "U21_OR", "U22_OR", "ETH_TX*", "ETH_RX*", "PHY_*"]
-STAGES = {"pairs": ("route_diff.py", ["CLKP", "CLKN", "CLK50*"], OUTER + pair(stack.PAIR)),
+BUS = ["ADA_*", "ADB_*", "U21_D*", "U22_D*", "U21_OR", "U22_OR"]
+LAID = re.compile(r"^(ETH_[RT]X|PHY_)")                                 # the rgmii stage's: no later stage may move them
+STAGES = {"rgmii": (None, None, None),                                  # drgmii.py, by plan
+          "pairs": ("route_diff.py", ["CLKP", "CLKN", "CLK50*"], OUTER + pair(stack.PAIR)),
           "base": ("route.py", ["I1?", "Q1?", "I2?", "Q2?", "I?_*", "Q?_*"], ["--layers", "F.Cu", "B.Cu", "--layer-costs", "1", "3"] + ONE),
           "near": ("route.py", lambda far: sorted(n for n, mm in far.items() if mm < 6 and not OTHER.match(n)), ALL + ONE),
           "bus": ("route.py", BUS, OUTER + ONE + ["--bus"]),
@@ -126,6 +128,14 @@ def run(stage, loud, extra=None):
         os.remove(b)
     if callable(nets):
         nets = nets(reach(a))
+    if script is None:
+        import drgmii
+        import onenet
+        onenet.dump(a)
+        copper, lost, clear = drgmii.widest(onenet.Board)
+        write(dict({s: kept[s] for s in before}, **{stage: {k: sorted(copper.new[k], key=str) for k in ("tracks", "vias")}}))
+        print("%-7s %4d tracks, %3d vias, %.2f mm between lines; no way: %s" % (stage, len(copper.new["tracks"]), len(copper.new["vias"]), clear, " ".join(lost) or "none"), flush=True)
+        return
     env = dict(os.environ, PYTHONHASHSEED="0", KICAD_PLANE_FINALIZE="0", KICAD_PYTHON=kicad_python(), RAYON_NUM_THREADS="3", OMP_NUM_THREADS="3")
     cmd = ["nice", "-n", "19", os.path.join(KCT, ".venv", "bin", "python"), os.path.join(KCT, "py_router", script), a, b, "--nets"] + (extra or nets) + options
     t = time.time()

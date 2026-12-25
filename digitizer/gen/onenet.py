@@ -49,7 +49,9 @@ class Board:
     def __init__(self, dump=os.path.join(ROOT, "build", "copper.json"), state=None):
         self.o = json.load(open(dump)); self.new, self.gone = {"tracks": [], "vias": []}, []
         self.walls = []                                                                        # (layer, polygon): no track of ours there
-        kept = json.load(open(os.path.join(HERE, "routes.json")))                       # only the last stage's copper is ours to move: the rest is planned or kept
+        path = os.path.join(HERE, "routes.json")
+        kept = json.load(open(path)) if os.path.exists(path) else {}
+        kept = kept or {"none": {"tracks": [], "vias": []}}                                    # only the last stage's copper is ours to move: the rest is planned or kept
         loose = {self._key(k, t) for k in ("tracks", "vias") for t in kept[list(kept)[-1]][k]}
         for k in ("tracks", "vias"):
             for t in self.o[k]:

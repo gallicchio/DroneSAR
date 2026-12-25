@@ -24,9 +24,9 @@ USE.update({
     "CLK50P": ("K1", "lvds"), "CLK50N": ("K2", "lvds"), "ADA_DCO": ("J1", "in"), "ADB_DCO": ("M1", "in"),
     "ADC_SCLK": ("J5", "out"), "ADC_SDIO": ("K4", "io"), "ADC_CSA": ("H5", "out"), "ADC_CSB": ("J4", "out"),
     # Ethernet
-    "ETH_RXC": ("K16", "in"), "ETH_RXD0": ("F15", "in"), "ETH_RXD1": ("C16", "in"), "ETH_RXD2": ("D16", "in"), "ETH_RXD3": ("C15", "in"),
-    "ETH_RXCTL": ("G16", "in"), "ETH_TXC": ("E16", "out"), "ETH_TXCTL": ("F16", "out"), "ETH_TXD0": ("D14", "out"), "ETH_TXD1": ("B16", "out"),
-    "ETH_TXD2": ("B15", "out"), "ETH_TXD3": ("E14", "out"), "ETH_MDC": ("G15", "out"), "ETH_MDIO": ("F14", "od"), "ETH_INT": ("H15", "in"),
+    "ETH_RXC": ("K16", "in"), "ETH_RXD0": ("F15", "in"), "ETH_RXD1": ("D16", "in"), "ETH_RXD2": ("C16", "in"), "ETH_RXD3": ("C15", "in"),
+    "ETH_RXCTL": ("G16", "in"), "ETH_TXC": ("F16", "out"), "ETH_TXCTL": ("E16", "out"), "ETH_TXD0": ("E14", "out"), "ETH_TXD1": ("D14", "out"),
+    "ETH_TXD2": ("B16", "out"), "ETH_TXD3": ("B15", "out"), "ETH_MDC": ("G15", "out"), "ETH_MDIO": ("F14", "od"), "ETH_INT": ("H15", "in"),
     "ETH_RST": ("E15", "od"),
     # to the head
     "SCK": ("D4", "out"), "MOSI": ("B3", "out"), "MISO": ("B4", "in"), "PLL_LE": ("A4", "out"), "ATT_LE": ("D5", "out"), "RAMP_TRIG": ("C5", "out"),

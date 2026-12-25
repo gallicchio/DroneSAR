@@ -189,7 +189,7 @@ def ball_vias(v, pads):
     """A 0.35/0.2 mm via, filled and capped, in the FPGA's supply balls, and in every signal ball from the third row in: the first two leave on the front."""
     n = 0
     for ref, num, net, x, y, w, h, drill, tht in pads:
-        if ref == "U10" and net and (net in ("GND", "3V3", "1V1", "1V8D", "2V5") or ring(num) >= 3):
+        if ref == "U10" and net and (net in ("GND", "3V3", "1V1", "1V8D", "2V5") or ring(num) >= 3 and net not in ("ETH_TXD0", "ETH_TXD1")):          # (those two pass on the front, drgmii.py)
             if not v.put(net, x, y, stack.VIA_FINE, 0.1):
                 raise SystemExit("no room for the via in ball %s" % num)
             n += 1
@@ -204,7 +204,7 @@ POURS = [
     ("U2_SW", ["U2.2", "L2.1"]), ("V6", ["U2.6", "C203.1", "C202.1"]), ("3V3", ["L2.2", "C205.1", "C206.1"]), ("3V3", [(33.0, 15.1), (34.5, 15.1), (34.5, 17.9), (39.75, 17.9), (39.75, 19.35), (33.0, 19.35)]),
     ("U3_SW", ["U3.2", "L3.1"]), ("V6", ["U3.6", "C303.1", "C302.1"]), ("1V1", ["L3.2", "C305.1", "C306.1"]), ("1V1", [(42.7, 20.1), (44.6, 20.1), (44.6, 21.7), (43.95, 21.7), (43.95, 25.8), (44.3, 27.1), (42.7, 27.1)]),
     ("V6_S", ["U7.5", "C703.1", "C701.1", "FB1.2"]), ("V6_S", ["C701.1", "C702.1", "C703.1"]), ("V6H", ["U7.6", "C706.1"]), ("V6H", ["C706.1", "J2.38", "J2.37"]), ("V6H", ["J2.37", "J2.39"]),
-    ("U40_SW", [(33.65, 34.15), (35.1, 34.15), (35.1, 38.2), (34.3, 39.0), (31.9, 39.0), (31.9, 38.6), (33.05, 38.6), (33.65, 38.0)]), ("1V0", ["L40.2", "C4001.1", "TP8.1"]), ("GNSS_VCC", ["J5.1", "C6001.1", "D6.1"]),
+    ("U40_SW", [(33.65, 34.15), (35.1, 34.15), (35.1, 38.15), (33.95, 38.15), (33.1, 39.0), (31.9, 39.0), (31.9, 38.6), (32.9, 38.6), (33.65, 37.85)]), ("1V0", ["L40.2", "C4001.1", "TP8.1"]), ("GNSS_VCC", ["J5.1", "C6001.1", "D6.1"]),
 ]
 
 
@@ -225,6 +225,10 @@ def power_pours(cu, pads):
             h = hull([(round(p[3] + sx * (p[5] / 2 + 0.25), 3), round(p[4] + sy * (p[6] / 2 + 0.25), 3)) for w in what for p in by[w] for sx in (-1, 1) for sy in (-1, 1)])
         out.append((area(h), net, h))
         LAID.append((net, h))
+        if net.endswith("_SW"):                                         # a small part between a coil and its switch passes every rule of KiCad's: say so here
+            for p in pads:
+                if p[2] != net and not p[8] and p[0][0] != "U" and not p[0].startswith("C") and any(inside(p[3] + dx, p[4] + dy, h) for dx in (-0.4, 0, 0.4) for dy in (-0.4, 0, 0.4)):
+                    raise SystemExit("%s.%s (%s) stands in the switching copper %s" % (p[0], p[1], p[2], net))
     for k, (a, net, h) in enumerate(sorted(out, reverse=True)):
         cu.zone(net, ["F.Cu"], h, 20 + k, clearance=0.15, width=0.2, name=net + " pour")
     print("   %d pours on the front" % len(out))
