@@ -1319,3 +1319,74 @@ Sources: the makers' data sheets, listed in docs/DATASHEETS.md; the solver's res
 [Pasternack's](https://www.pasternack.com/images/ProductPDF/RG402-U-FT.pdf) and [Fairview's RG316-DS](https://fairviewmicrowave.com/images/productPDF/RG316-DS.pdf) for the leads;
 [SparkFun's ZED-F9P](https://www.sparkfun.com/products/16481); [a listing of the Tarot X6](https://rcdrone.top/products/tarot-x6-tl6x001-hexarotor-frame);
 [Raspberry Pi's M.2 HAT+](https://www.raspberrypi.com/documentation/accessories/m2-hat-plus.html).
+
+## Response 18 to 22, third part 2026-12-25 04:51 - 08:30 Claude Opus 5.6
+
+**All three now exist as designs: the digitizer's schematic and board, the antenna panel (two boards), and the pod that holds everything together, with every lead.** The digitizer's order files are ready.
+Nothing is ordered, built, measured or pushed.
+
+### The digitizer
+
+- **Two independent reviews found no wrong pin or net, but they did find two weak supplies that every check of mine had passed.** The FPGA's core supply ran through a strip 0.14 mm wide, and the head's
+  current, 1.5 A, through a single via. Now the strip is 0.64 mm and there are six vias, and two new checks look for both.
+- **The strip was a past mistake repeated, which Prompt 20 had asked me not to do.** The shared guide had named that very fault the evening before, and I had not held the board against its list. I have
+  now gone through the list gate by gate (`digitizer/docs/GATES.md`): four checks had been missing. Doing so before a board is called finished is now a rule here and in the guide.
+- **It might not have started on an empty 4S pack**: the worst parts asked 12.1 V. Now 11.1 V at worst, and the board is marked 12 to 26 V.
+- **Other changes from the reviews**: a fuse that comes back in the head's battery pin, three pull-ups at the FPGA's memory, 4 mm of nothing but ground round every screw, a bead of 1.3 A where a 200 mA one stood,
+  vias marked as filled and capped in the board file.
+- **Changing the checks was itself checked**: the new ones still fail the old board, and KiCad's rules find 0 errors, 0 warnings and nothing unconnected on a fresh copy of the new one.
+- **Heat** (computed): 65 C at the hottest place on the bench without a fan. In the pod it needs the moving air the head needs too. I first put most of the heat down to the head's plate; that was wrong, 20 of the
+  26 degrees are the board's own 4 W.
+- **Order files**: 95 part codes, 427 placements, about $965 for five boards of which two assembled (estimate). 28 planted faults all stop the release. None of its parts is short at JLCPCB today.
+- **Its FPGA has no design yet.** Every pin was tried with the open tools, and that is all.
+
+### The antennas
+
+Computed over 5650 to 5925 MHz:
+
+| | asked | H jack | V jack |
+|---|---|---|---|
+| worst return loss, on two meshes | 14 dB | 17.3 and 16.7 | 16.4 and 17.0 |
+| gain | about 14 dBi | 13.9 to 14.2 | 13.4 to 13.5 |
+| from one panel to the other's same jack, in the pod with the fence | 56 dB at 250 mW | 75 | **56.9** |
+
+- **V to V has no real margin at 250 mW**: 0.9 dB, where the method is good to about 1. At 100 mW it has 5 dB. The cables and the aircraft are not in the model.
+- **The sizes were set twice.** Two meshes had agreed with each other and were both wrong, by the same tall cell of air under the feed lines; a third showed it.
+- **The solver was held against two published, measured antennas.** One came out 0.8 % low in frequency. The other, built more like ours, did not come out, and nobody knows why. **So the first two panels are a
+  trial.** They can be trimmed with shims, about 30 MHz for each 0.1 mm of air (`docs/ANTENNA.md`). That wants 2.5 mm spacers, and none is chosen: Harwin's begin at 3.0.
+- Both boards: KiCad's rules 0 errors, 0 warnings, 0 unconnected; five planted copper faults found.
+
+### The pod and the pictures
+
+- **320 by 125 by 99 mm, 514 g, about half of it from estimates.** The panels stand 216 mm apart on two glass-fibre tubes with an aluminium fence between them, and lean 8 to 20 degrees. The four coax leads are
+  4 to 9 cm long. No clashes at any lean, and ten planted faults are found.
+- Eight pictures are drawn from the board files themselves and stand in the README; the five that show antennas were drawn again after the panel's last change.
+
+### Cost
+
+About $2,700 to 3,200 for the first complete system, and about $2,000 for a second round of boards (estimates, PLAN.md section 12).
+
+### What is Jason's
+
+1. **Read** `docs/DroneSAR-D_schematic.pdf` and the layout, and ask.
+2. **Measure the Tarot's rails** before the pod is printed: a listing's figures were used.
+3. **A fuse of its own at the pack** for the battery lead: the board's fuse breaks 50 A at most.
+4. **Ask JLCPCB to accept the three consigned parts before buying them**: ADL5380, HHM1907B1, HMC431.
+5. **The first antenna measurement: TX V into RX 2**, with the fence and without.
+6. **A price for the feed board on RO4350B.** None is known.
+
+### Found in other boards
+
+- ECP5-2ADC-2DAC has the USB memory's pull-up on the wrong side of a resistor; its zero is read at up to 0.90 V where 0.8 is the limit.
+- DroneChirp-ECP5 uses the same Ethernet jack, HR911130A. The maker's drawing contradicts itself (13.25 mm written, 12.70 drawn), so measure a real one before ordering either board.
+- I ran one of DroneChirp-TXR's scripts from its own folder, and it added look-ups to a cache file there that git ignores. No tracked file changed.
+
+### Still open
+
+The repository was pushed on 2026-12-24 at 21:34, up to `0e1c3b2`, so my transcription of Forstén's schematic (`docs/reference/FORSTEN_SCHEMATIC.md`) is public. Asked again: take it out of the files and the whole
+history, which needs a force-push, and keep only the summary? If not, a plain `git push` publishes the new README and the rest.
+
+Lessons went to ai-pcb-design in local commits: supplies on a strip, gates walked one by one, order files, two meshes that agree, a pour that gives way without a word, two panels side by side.
+
+Sources: the makers' data sheets, listed in docs/DATASHEETS.md; the solver's results in `antenna/sim/results/`; [JLCPCB's capabilities](https://jlcpcb.com/capabilities/pcb-capabilities) for holes to inner copper;
+Sullivan and Schaubert, report RADC-TR-85-274 (1985), and a master's thesis of the Middle East Technical University (2012), both read in the Internet Archive's copies, for the measured antennas.

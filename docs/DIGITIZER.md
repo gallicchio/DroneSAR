@@ -173,7 +173,8 @@ routes and packs it; the slowest margin is 153 MHz where 100 is asked. nextpnr a
 
 ## Next
 
-The reviewers' findings, then the files for an order, then the gateware. Jason reads this page and asks.
+Jason reads this page and the sheets and asks; then the gateware, which does not exist, and the order, whose files are ready (`digitizer/mfg/`). The reviewers' findings are answered in
+[`design_reviews/`](../design_reviews/README.md).
 
 On the bench: how steeply the FPGA's 2.5 V rises (30 mV/us at most), the levels at the three converters' clock pins, the order in which the supplies start. The pin of the 6 V converter is
 taken as 2 to 6 pF, an estimate, and its first pulse comes within 0.03 V of the pin's rating.
