@@ -19,8 +19,8 @@ minimum, 2). Writes head/mfg/release/ (ignored by git: built again on the day of
 It stops if a part has no code, a code's description disagrees with the schematic's value or package, the board has no filled
 zones, the rule check is not clean, a part wants a hole that the board lacks, JLCPCB's drawing of a part cannot be read and
 nobody has compared it by hand (READ_BY_HAND), a rating is below what the circuit asks (ratings()), the Gerber job file has
-another stack-up than gen/stack.py, or the notes do not follow JLCPCB's order form line by line with a remark of 200 characters at most
-(tools/check_order_notes.py; Jason, 2026-12-24). It orders nothing. After BenchRF's mfg/make_release.py.
+another stack-up than gen/stack.py, or the notes do not follow JLCPCB's order form line by line with a remark of 200 characters at most, or they choose
+impedance control and the zip has no impedance table (tools/check_order_notes.py; Jason, 2026-12-24). It orders nothing. After BenchRF's mfg/make_release.py.
 """
 import collections, csv, datetime, hashlib, json, math, os, re, shutil, subprocess, sys, zipfile
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -618,7 +618,8 @@ def notes(smt, by, fits, unchecked, moved, boards, assembled, refresh, drc, nf, 
     N += ["Checks passed: DRC clean (%s); %d filled zone polygons; every part has a code whose description matches its value and" % (drc, nf),
           "package. Land patterns: %s (FOOTPRINT_CHECK.txt)." % fp_verdict, "Files: " + ", ".join(gfiles)]
     open(os.path.join(OUT, "FABRICATION_NOTES.txt"), "w").write("\n".join(N) + "\n")
-    bad, open_ = check_order_notes.check("\n".join(N) + "\n")
+    with zipfile.ZipFile(os.path.join(OUT, NAME + "_gerbers.zip")) as z:           # what is uploaded, not what was meant to be in it
+        bad, open_ = check_order_notes.check("\n".join(N) + "\n", z.namelist())
     if bad or open_:                                                    # a field left open is a fault here: this board's form shows them all
         raise SystemExit("FAILED: FABRICATION_NOTES.txt does not follow JLCPCB's order form of %s:\n  " % check_order_notes.FORM_DATE + "\n  ".join(bad + open_))
     return N

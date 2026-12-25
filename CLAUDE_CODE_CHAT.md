@@ -1061,3 +1061,24 @@ Committed locally; nothing was ordered or pushed.
 
 Sources: ai-pcb-design's `tools/order_form/` and `guide/manufacturing/fab-package-and-order.md`; the order forms of wireless-white-rabbit and
 DroneChirp-TXR; JLCPCB's catalogue for the day's stock and prices.
+
+## Relayed by another session (2026-12-24, about 16:00)
+
+Not typed here: the same session says that Jason has been through JLCPCB's form with another board's notes in this format and every line matched, and that he
+asked for every board's files to be brought up to it. The head's notes pass. Left to do: take the newer checker from ai-pcb-design (commit `ef6a2d2`), which
+also looks for an impedance table in the Gerber zip, and tell Jason before the head's release folder is remade, so that no file changes during an upload.
+
+## Response 12 2026-12-24 16:02 - 16:04 Claude Opus 5.6
+
+**The files you upload for the head have not changed.** I left `head/mfg/release/` alone, so if you are in the middle of the order, carry on with what you have.
+
+Another of your sessions asked for one more check: the release now also stops if the notes choose +-10 % impedance control and the Gerber zip has no
+impedance table. Your present folder passes it. I ran the whole release twice into a scratch folder: as it is, it passes, with the same notes, parts list and
+placements as yours; with the table left out of the zip, it stops.
+
+Step 2 of your list, making the release again on the day you order, does rewrite that folder. Do it before you open JLCPCB's form, not during an upload. I
+won't remake it without telling you first.
+
+Committed locally; nothing was ordered or pushed.
+
+Sources: ai-pcb-design's `tools/order_form/`, commit `ef6a2d2`.
