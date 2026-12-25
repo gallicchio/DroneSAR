@@ -5,6 +5,8 @@
 #   e.g. design_reviews/start_order_review.sh ~/review-runs/kimi moonshotai/kimi-k3.1-pro:floor Kimi-K3.1-Pro high 8.00
 #        design_reviews/start_order_review.sh ~/review-runs/astra gpt-6.3-astra GPT-6.3-Astra max 3000
 #
+# The digitizer's board and circuit instead: PACKAGE=make_package_d.py WHAT="a circuit board before it is ordered" design_reviews/start_order_review.sh ...
+#
 # After ECP5-white-rabbit's script of 2026-12-24 (itself after Hertz to Heart's). The reviewer works on a copy made by
 # make_package.py: no chat log, no git history, no names. Outside the repository Copilot's sandbox cannot write to the project,
 # and nothing has to be added to ~/.copilot/settings.json.
@@ -25,7 +27,7 @@ mkdir -p "$D/tmp"
 D=$(cd "$D" && pwd -P)
 case $D in "$(dirname "$HERE")"/*) echo "choose a folder outside the repository"; exit 1 ;; esac
 LOG=$(dirname "$D")/$NAME
-python3 "$HERE/make_package.py" "$D/project"
+python3 "$HERE/${PACKAGE:-make_package.py}" "$D/project"
 KEY=
 case $MODEL in
 */*)
@@ -39,7 +41,7 @@ case $MODEL in
     export COPILOT_PROVIDER_MODEL_ID=$MODEL; CAP= ;;
 *)  CAP="--max-ai-credits $LIMIT" ;;
 esac
-PROMPT="You are $NAME (model id $MODEL) at reasoning effort $EFFORT, asked to review the files of an order. Your working directory is the only place you can \
+PROMPT="You are $NAME (model id $MODEL) at reasoning effort $EFFORT, asked to review ${WHAT:-the files of an order}. Your working directory is the only place you can \
 write, and you have no network. Read project/DESIGN_REVIEW_PROMPT.md in full now, then do the whole review it describes, on the copy in project/. Nobody will answer \
 questions while you work: make reasonable choices and record them in REPORT.md. Write each table row and each finding into REPORT.md as soon as it is verified: the run \
 can be stopped at any moment. Keep going until every section of REPORT.md is filled."
