@@ -45,7 +45,10 @@ PAIR_USB = (0.14, 0.15)                                                 # 89.1 o
 
 LIMITS = {"min_clearance": 0.1, "min_track_width": 0.1, "min_via_diameter": 0.35, "min_through_hole_diameter": 0.2, "min_via_annular_width": 0.07, "min_microvia_diameter": 0.3,
           "min_microvia_drill": 0.1, "min_hole_clearance": 0.17, "min_hole_to_hole": 0.25, "min_silk_clearance": 0.0, "min_text_height": 0.8, "min_text_thickness": 0.12,
-          "min_copper_edge_clearance": 0.3, "min_connection": 0.0, "min_resolved_spokes": 1, "solder_mask_clearance": 0.0, "solder_mask_min_width": 0.0, "solder_mask_to_copper_clearance": 0.0}
+          "min_copper_edge_clearance": 0.3, "min_connection": 0.1, "min_resolved_spokes": 1, "solder_mask_clearance": 0.0, "solder_mask_min_width": 0.0, "solder_mask_to_copper_clearance": 0.0}
+# min_connection: KiCad measures the web between any two holes, in the ground planes too, and knows a finding only by the parts beside it, not by the net it is on. At 0.25 mm it stops
+# counting at 199 places, webs between neighbouring vias and lines that are 0.12 to 0.15 mm wide by choice; the one true neck of 2026-12-25 (0.14 mm, all of the core's current) stood among
+# them as 0.21. So here is only a floor, 0.1 mm everywhere and by the rule below 0.145 on the supplies' layer; the necks are tools/neck_check.py's.
 # name, track, clearance, via diameter, via drill, pair width, pair gap
 CLASSES = [("Default", 0.15, 0.127, 0.45, 0.25, 0.15, 0.15), ("Pair", PAIR[0], 0.127, 0.45, 0.25, *PAIR), ("USB", PAIR_USB[0], 0.127, 0.45, 0.25, *PAIR_USB), ("Rail", 0.3, 0.127, 0.45, 0.25, 0.3, 0.2)]
 PAIRS = ["CLK", "CLK50", "CKA_", "CKB_", "CKA_%sC", "CKB_%sC", "MDI0", "MDI1", "MDI2", "MDI3"]
@@ -60,6 +63,12 @@ DRU = '''(version 1)
 (rule "among the FPGA's balls"
     (constraint clearance (min 0.1mm))
     (condition "A.intersectsCourtyard('U10') && A.Type != 'Zone' && B.Type != 'Zone'"))
+(rule "the core's plane among the balls' vias: 0.1 mm as for the lines there, so that the strips between them are 0.25 mm wide and not 0.15"
+    (constraint clearance (min 0.1mm))
+    (condition "A.Type == 'Zone' && A.NetName == '1V1' && A.Layer == 'In2.Cu' && B.Type == 'Via' && B.intersectsCourtyard('U10')"))
+(rule "no web of a supply's region is narrower than this; what the webs beside each other carry, tools/neck_check.py and sim/digitizer_supply_drop.py ask"
+    (layer "In2.Cu")
+    (constraint connection_width (min 0.145mm)))
 (rule "the Ethernet jack's courtyard reaches over a screw hole's: the jack is on the lower face, the screw's head and column were checked beside its body (mech/pod.py)"
     (severity ignore)
     (constraint courtyard_clearance (min 0mm))

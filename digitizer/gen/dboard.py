@@ -329,7 +329,11 @@ def write_stackup(path):
     """Into the saved file: pcbnew's Python has no way to set it, and without it the job file gives the factory KiCad's default dielectrics."""
     t, at = open(path, encoding="utf-8").read(), "\n\t(setup\n"
     assert t.count(at) == 1 and "(stackup" not in t
-    open(path, "w", encoding="utf-8").write(t.replace(at, at + stackup_text()))
+    t = t.replace(at, at + stackup_text())
+    for word in ("capping", "filling"):                                 # hundreds of vias stand in pads: filled with epoxy and plated over, all of them (the order says the same)
+        assert t.count("(%s no)" % word) == 1
+        t = t.replace("(%s no)" % word, "(%s yes)" % word)
+    open(path, "w", encoding="utf-8").write(t)
 
 
 def main():

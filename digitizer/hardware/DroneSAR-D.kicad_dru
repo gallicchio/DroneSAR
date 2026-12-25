@@ -6,6 +6,12 @@
 (rule "among the FPGA's balls"
     (constraint clearance (min 0.1mm))
     (condition "A.intersectsCourtyard('U10') && A.Type != 'Zone' && B.Type != 'Zone'"))
+(rule "the core's plane among the balls' vias: 0.1 mm as for the lines there, so that the strips between them are 0.25 mm wide and not 0.15"
+    (constraint clearance (min 0.1mm))
+    (condition "A.Type == 'Zone' && A.NetName == '1V1' && A.Layer == 'In2.Cu' && B.Type == 'Via' && B.intersectsCourtyard('U10')"))
+(rule "no web of a supply's region is narrower than this; what the webs beside each other carry, tools/neck_check.py and sim/digitizer_supply_drop.py ask"
+    (layer "In2.Cu")
+    (constraint connection_width (min 0.145mm)))
 (rule "the Ethernet jack's courtyard reaches over a screw hole's: the jack is on the lower face, the screw's head and column were checked beside its body (mech/pod.py)"
     (severity ignore)
     (constraint courtyard_clearance (min 0mm))

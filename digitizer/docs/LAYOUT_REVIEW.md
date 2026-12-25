@@ -62,7 +62,7 @@ Rules: ths4521 11.1, page 51.
 
 | the maker's rule | this board | |
 |---|---|---|
-| feedback short and direct | the farthest of eight resistors from its pins 1.7 mm | as asked: four cells alike |
+| feedback short and direct | the farthest of eight resistors from its pins 2.0 mm | as asked: four cells alike |
 | planes removed under input and output pins | ground under them: 100 % in In1 | **differs**: computed: 2 pF there turns the phase margin by 1 degree at a gain of a quarter and the band's edge by 0.03 dB; a hole would cut the return of the pair beside it |
 | an output resistor at each output pin | the farthest 0.7 mm | as asked: 47 ohm |
 | two 0.1 uF at the supply pins | one 100 nF, the farthest 0.5 mm | **differs**: one each: the second is for the negative supply, here ground |
@@ -89,7 +89,7 @@ Rules: cdclvd1204 11.1, pages 15 and 16.
 |---|---|---|
 | a pattern of vias in the thermal land | vias in U20's land: 4 | as asked |
 | supply capacitors at the VCC pins (10.2) | the farthest pin from its 100 nF 1.0 mm | as asked |
-| 100 ohm at the input, and at each receiver | R2001 to INP0 2.1, R2006 to the FPGA's ball 2.5, R2011 to U21's capacitor 0.5, R2021 to U22's 0.5 mm | as asked: the head's clock runs through R2001's pads to the pins |
+| 100 ohm at the input, and at each receiver | R2001 to INP0 2.0, R2006 to the FPGA's ball 2.5, R2011 to U21's capacitor 0.5, R2021 to U22's 0.5 mm | as asked: the head's clock runs through R2001's pads to the pins |
 
 ## RTL8211F (U40)
 

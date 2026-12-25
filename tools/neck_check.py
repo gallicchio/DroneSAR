@@ -25,6 +25,8 @@ from sexp import kid, kids, parse, val                                  # noqa: 
 BOARDS = [os.path.join(ROOT, *p) for p in (("head", "hardware", "DroneSAR-C.kicad_pcb"), ("digitizer", "hardware", "DroneSAR-D.kicad_pcb"))]
 AMPS = {"VBAT": 1.0, "VIN": 1.0, "VIN_F": 1.0, "VIN_P": 1.0, "V6": 2.0, "V6_S": 1.5, "V6H": 1.5, "5V_PA": 0.8, "1V1": 1.0, "3V3": 0.8, "5V_RX": 0.8}      # the most, estimates of docs/
 SMALL, LONE, STEP, UPTO = 0.5, 0.25, 0.02, 2.0
+FIELD, BALL = {"DroneSAR-D.kicad_pcb": "U10"}, 0.15                      # among a ball grid's vias no gap is wider than the pitch leaves (0.8 mm less the via and two clearances): there each gap needs
+#                                                                         BALL, and what they carry together is held against 2 A/mm by sim/digitizer_supply_drop.py
 BRANCH = 15.0                                                           # mm2: a smaller piece feeds one part, not the net
 
 
@@ -58,8 +60,15 @@ def read(path):
     return out
 
 
-def neck(g, pts):
-    """(width at which two or more points come off, where), (the same for one point alone); None where it holds to UPTO."""
+def field(path):
+    """The ball grid's own ground: the box round the middles of its pads, half a pitch wider."""
+    ref = FIELD.get(os.path.basename(path))
+    at = [j[2].centroid for js in copper(path)[1].values() for j in js if j[0] and j[0].split(".")[0] == ref] if ref else []
+    return box(min(p.x for p in at) - 0.4, min(p.y for p in at) - 0.4, max(p.x for p in at) + 0.4, max(p.y for p in at) + 0.4) if at else None
+
+
+def neck(g, pts, balls=None):
+    """(width at which two or more points come off, where), (the same for one point alone); None where it holds to UPTO. balls: a field in which only BALL is asked."""
     many = one = None
     w = STEP
     while w <= UPTO and not many:
@@ -74,6 +83,8 @@ def neck(g, pts):
             order = sorted(groups, key=lambda k: -len(groups[k]))
             for k in order[1:]:
                 a = nearest_points(parts[order[0]], parts[k])[1]
+                if balls and w > BALL + 1e-9 and balls.contains(a):
+                    continue
                 if len(groups[k]) > 1:
                     many = many or (w, a.x, a.y, len(groups[k]))
                 else:
@@ -83,9 +94,9 @@ def neck(g, pts):
 
 
 def check(path, talk=True, regions=None):
-    bad = 0
+    bad, balls = 0, field(path)
     for net, layer, g, pts in sorted(regions or read(path), key=lambda r: (r[0], -r[2].area)):
-        many, one = neck(g, pts)
+        many, one = neck(g, pts, balls)
         want = max(SMALL, 0.5 * AMPS.get(net, 0.0)) if g.area > BRANCH else SMALL
         fault = bool(many and many[0] < want - 1e-9) or bool(one and one[0] < LONE)
         bad += fault

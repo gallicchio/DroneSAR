@@ -5,6 +5,8 @@
 
 sim/supply_drop.py's network (squares of 0.1 mm, each via's barrel) on DroneSAR-D. The currents are those of the circuit's own power tree
 (digitizer/gen/circuit.py, typical), shared among the parts of a net as LOADS says; the FPGA's are the estimates of docs/DIGITIZER.md. Computed, not measured.
+The densest copper is held against 2 A/mm of inner copper (tools/neck_check.py's 0.5 mm an ampere) at the most amperes that file gives the net: what several gaps
+side by side carry together, as between the FPGA's vias, no width of one gap says.
 """
 import json
 import os
@@ -13,10 +15,12 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [os.path.join(ROOT, "sim"), os.path.join(ROOT, "tools")]
+import neck_check                                                       # noqa: E402
 import supply_drop                                                      # noqa: E402
 
 BOARD = os.environ.get("EM_BOARD") or os.path.join(ROOT, "digitizer", "hardware", "DroneSAR-D.kicad_pcb")
 BUILD = os.path.join(ROOT, "digitizer", "build")
+DENSEST = 2.0                                                           # A/mm of inner copper, 15 um thick
 SOUTH = 8.0                                                             # the file's board begins at y = -8 (digitizer/gen/dplace.py)
 # net: (where the current comes in, {load: A}, the most that may be lost, V)
 NETS = {
@@ -58,6 +62,10 @@ def main():
         if full:
             print("      the fullest vias: %s%s" % (", ".join("%.2f A at (%.1f, %.1f)" % (a, x, y - SOUTH) for a, x, y in full), "  TOO MUCH FOR ONE" if full[0][0] > supply_drop.MOST else ""))
             bad |= full[0][0] > supply_drop.MOST
+        k = max(1.0, neck_check.AMPS.get(net, 0.0) / sum(loads.values()))
+        j, layer, x, y = supply_drop.DENSE[0]
+        print("      the densest copper: %.2f A/mm on %s at (%.1f, %.1f) with %.2f A%s" % (j * k, layer, x, y - SOUTH, k * sum(loads.values()), "  TOO NARROW" if j * k > DENSEST else ""))
+        bad |= j * k > DENSEST
         if lost:
             print("      NOT REACHED: %s" % ", ".join(sorted(set(lost))))
         bad |= bool(lost) or -drop[worst] > most

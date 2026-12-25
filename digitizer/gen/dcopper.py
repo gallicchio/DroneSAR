@@ -26,21 +26,21 @@ MODEL = {"C_0402_BGA": STOCK % "Capacitor_SMD.3dshapes/C_0402_1005Metric", "XT60
          "Texas_HSOP-8-1EP_3.9x4.9mm_P1.27mm": STOCK % "Package_SO.3dshapes/HSOP-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.1mm"}
 
 # ---- In2: one region a supply, the first to hold a point owns it; 3.3 V has the rest -------------------------------------------------------
-_1V1 = [(42.5, 18.1), (53.6, 18.1), (53.6, 21.9), (61.25, 21.9), (61.25, 33.82), (64.5, 33.82), (64.5, 34.85), (70.2, 34.85), (70.2, 37.3), (63.4, 37.3), (62.95, 34.62), (59.7, 34.62), (59.7, 33.0),
-        (58.92, 32.2), (58.92, 29.9), (59.72, 29.9), (59.72, 27.5), (53.6, 27.5), (53.6, 22.5), (42.5, 22.5)]
+_1V1 = [(44.35, 18.1), (53.6, 18.1), (53.6, 21.9), (59.9, 21.9), (59.9, 25.0), (61.42, 25.0), (61.42, 33.82), (64.9, 33.82), (65.3, 33.2), (67.1, 33.2), (68.75, 34.85), (70.2, 34.85), (70.2, 37.3), (63.4, 37.3), (62.95, 34.62), (61.42, 34.62), (61.42, 34.78), (59.6, 34.78), (59.6, 34.62),
+        (58.78, 34.62), (58.78, 29.9), (59.58, 29.9), (59.58, 27.5), (53.6, 27.5), (53.6, 26.4), (50.9, 26.4), (50.9, 22.5), (44.35, 22.5)]           # two fields with 2 mm between them: they once met at a corner beside a via, 0.14 mm wide
 _1V8D = [(71.2, 12.3), (78.1, 12.3), (78.1, 24.4), (73.95, 27.2), (73.95, 33.4), (78.1, 34.4), (78.1, 46.5), (69.0, 46.5), (69.0, 34.85), (64.5, 34.85), (64.5, 33.82), (61.25, 33.82), (61.25, 32.2), (63.5, 32.2),
          (64.5, 31.3), (69.0, 31.3), (69.0, 15.4), (71.2, 15.4)]
 REGIONS = [
     ("VBAT", [(14.4, 6.3), (38.8, 6.3), (38.8, 10.3), (20.9, 10.3), (20.9, 25.5), (22.6, 25.5), (22.6, 28.0), (19.9, 28.9), (19.9, 29.4), (9.0, 29.4), (9.0, 25.5), (14.4, 25.5)]),
-    ("V6", [(40.2, 13.85), (50.9, 13.85), (50.9, 16.3), (52.0, 16.3), (52.0, 17.75), (42.15, 17.75), (42.15, 22.85), (49.4, 22.85), (49.4, 24.5), (48.35, 24.5), (48.35, 33.4), (45.5, 33.4), (45.5, 32.4), (30.2, 32.4),
+    ("V6", [(40.2, 13.85), (50.9, 13.85), (50.9, 16.3), (52.0, 16.3), (52.0, 17.75), (44.0, 17.75), (44.0, 22.85), (49.4, 22.85), (49.4, 24.5), (48.35, 24.5), (48.35, 33.4), (45.5, 33.4), (45.5, 32.4), (30.2, 32.4),
             (30.2, 25.5), (36.3, 21.6), (40.2, 21.6)]),
     ("1V1", _1V1), ("1V8D", _1V8D),                                      # the FPGA's core and its two banks: each reaches its balls between the other's
     ("1V8A", [(81.2, 26.6), (86.6, 26.6), (86.6, 35.4), (83.6, 35.4), (83.2, 33.2), (83.2, 28.6), (81.2, 28.6)]),
     ("1V8A_A", [(80.9, 33.7), (83.2, 33.7), (83.2, 35.7), (85.3, 35.7), (85.3, 46.8), (80.9, 46.8)]),
     ("1V8A_B", [(80.9, 13.0), (85.2, 13.0), (85.2, 26.2), (80.9, 26.2)]),
     ("3V3_DRV", [(90.9, 8.8), (93.4, 8.8), (93.4, 45.2), (90.9, 45.2), (90.9, 21.4), (87.3, 21.4), (87.3, 17.9), (90.9, 17.9)]),
-    ("1V0", [(28.62, 36.3), (39.8, 36.3), (39.8, 37.9), (31.75, 37.9), (31.75, 41.7), (33.0, 41.7), (33.0, 42.95), (28.7, 42.95), (28.7, 42.4), (27.05, 42.4), (27.05, 38.85), (28.62, 38.85)]),
-    ("3V3_ETH", [(25.1, 35.4), (28.4, 35.4), (28.4, 38.7), (26.85, 38.7), (26.85, 42.55), (28.5, 42.55), (28.5, 43.8), (25.1, 43.8)]),
+    ("1V0", [(28.62, 36.3), (39.8, 36.3), (39.8, 37.9), (31.75, 37.9), (31.75, 41.7), (33.0, 41.7), (33.0, 43.4), (28.7, 43.4), (28.7, 42.4), (27.05, 42.4), (27.05, 38.62), (28.62, 38.62)]),
+    ("3V3_ETH", [(24.4, 35.4), (28.4, 35.4), (28.4, 38.47), (26.85, 38.47), (26.85, 42.55), (28.5, 42.55), (28.5, 43.8), (24.4, 43.8)]),
     ("3V3", WHOLE),                                                     # and 3.3 V has the rest: the last, so every region above cuts it
 ]
 
@@ -108,7 +108,7 @@ class Vias:
 
     def free(self, net, x, y, size, gap=0.13):
         r = size[0] / 2
-        if not (0.35 + r < x < W - 0.35 - r and PL.SOUTH + 0.35 + r < y < H - 0.35 - r) or any(math.hypot(x - a, y - b) < 3.4 + r for a, b in PL.HOLES) and net != "GND":
+        if not (0.35 + r < x < W - 0.35 - r and PL.SOUTH + 0.35 + r < y < H - 0.35 - r) or any(math.hypot(x - a, y - b) < PL.SCREW + r for a, b in PL.HOLES) and net != "GND":
             return False
         if any(max(abs(x - a), abs(y - b)) < 1.2 + r for a, b in PL.FIDUCIALS) or (PL.MARKERS[0] - r < x < PL.MARKERS[2] + r and PL.MARKERS[1] - r < y < PL.MARKERS[3] + r):
             return False
@@ -148,6 +148,9 @@ def served_vias(v, pads):
             raise SystemExit("no room for the via between %s and %s.%s" % (ref, u, pin))
 
 
+NUDGED = {("R1013", "1"): (0.6, 0), ("U11", "8"): (0, 0.17)}            # pads whose via stands off their middle, and by how much: a line to the head runs under it on In3, or on the upper face
+
+
 def pad_vias(cu, v, pads):
     """One filled and capped via in every surface pad of a net whose plane runs under it; a grid of them in the big ones."""
     missed, behind = [], {(u, pin) for u, pin, *_ in PL.BEHIND.values()}
@@ -156,11 +159,17 @@ def pad_vias(cu, v, pads):
             continue
         if ref == "U10" or (ref, str(num)) in MEASURED or tht or not net or not plane_at(net, x, y) or min(w, h) < 0.19:
             continue
+        if (ref, str(num)) in NUDGED:
+            q = [a + b for a, b in zip((x, y), NUDGED[(ref, str(num))])]
+            if not v.put(net, *q, stack.VIA_FINE, 0.1):
+                raise SystemExit("no room for the via of %s.%s" % (ref, num))
+            cu.track(net, "F.Cu", (x, y), q, 0.25)
+            continue
         size = stack.VIA if min(w, h) >= 0.45 else stack.VIA_FINE
         if min(w, h) < 0.24 and max(w, h) < 0.7:
             size = stack.VIA_FINE
-        pitch = 1.2 if ref in ("U21", "U22") and num == "65" else 0.7 if (ref, str(num)) == ("U20", "17") else 0.85     # (four in the clock buffer's 1.68 mm: its data sheet, 11.1)
-        nx, ny = min(5, max(1, int((w - 0.25) // pitch))), min(5, max(1, int((h - 0.25) // pitch)))
+        pitch = 1.2 if ref in ("U21", "U22") and num == "65" else 0.7 if (ref, str(num)) == ("U20", "17") else 0.55 if (ref, str(num)) == ("FB1", "1") else 0.85     # (four in the clock buffer's 1.68 mm: its data sheet, 11.1; the bead's end takes the head's 2 A from the plane)
+        nx, ny = (2, 3) if (ref, str(num)) == ("FB1", "1") else (min(5, max(1, int((w - 0.25) // pitch))), min(5, max(1, int((h - 0.25) // pitch))))
         ok = 0
         for i in range(nx):
             for j in range(ny):
@@ -209,7 +218,7 @@ def ball_vias(v, pads, routed=False):
 
 # ---- pours on the front: (net, the parts or pins that must be on it; the pour is the hull of their pads and 0.25 mm; or the pour's corners) -------------------
 POURS = [
-    ("VIN", ["J1.2", "F1.1"]), ("VIN_F", ["F1.2", "Q1.2"]), ("VIN_P", ["Q1.3", "R102.1"]), ("VBAT", ["R102.2", "D1.1", "R706.1"]),
+    ("VIN", ["J1.2", "F1.1"]), ("VIN_F", ["F1.2", "Q1.2"]), ("VIN_P", ["Q1.3", "R102.1"]), ("VBAT", ["R102.2", "D1.1", "F2.1"]),
     ("VBAT", ["C101.1", "C103.1", "C102.1", "C104.1", "U1.2"]),
     ("U1_SW", [(25.8, 17.75), (28.6, 17.75), (28.6, 20.25), (34.85, 20.25), (34.85, 22.9), (28.6, 22.9), (28.05, 23.45), (28.05, 26.05), (26.15, 26.05), (26.15, 24.4), (24.55, 24.4), (24.55, 23.15), (25.8, 23.15)]), ("V6", ["L1.2", "C112.1", "C113.1", "C114.1", "C115.1"]),
     ("U2_SW", [(36.35, 14.8), (38.3, 14.8), (38.3, 15.85), (39.9, 15.85), (39.9, 16.25), (38.3, 16.25), (38.3, 17.8), (36.35, 17.8)]), ("V6", ["U2.6", "C203.1", "C202.1"]), ("3V3", ["L2.2", "C205.1", "C206.1"]), ("3V3", [(33.0, 15.1), (34.5, 15.1), (34.5, 17.9), (39.75, 17.9), (39.75, 19.35), (33.0, 19.35)]),
@@ -280,7 +289,7 @@ def sense(cu, v, by):
     for q in (a, b):
         if not v.put("VIN_P", *q, stack.VIA_FINE, 0.1):
             raise SystemExit("no room for the zener's via at %.2f %.2f" % q)
-    cu.track("VIN_P", "B.Cu", a, b, 0.2)
+    cu.track("VIN_P", "B.Cu", a, b, 0.25)
 
 
 def beside(pts, d):
@@ -404,7 +413,8 @@ def by_hand(cu, v, at):
     (x, y), (u, w_) = at["U3.1"], at["R302.1"]                          # U3's enable: out between its switch node and the pin round the corner
     line(cu, "U3_EN", "F.Cu", [(x, y), (x, 26.05), (x + 0.3, 25.75), (u - 0.75, 25.75), (u, w_)], 0.15)
     for net, pin, cap in (("3V3", "U2.3", "C204.1"), ("1V1", "U3.3", "C304.1")):              # each converter's sense pin to its first capacitor
-        line(cu, net, "F.Cu", [at[pin], (at[pin][0], at[cap][1]) if pin == "U2.3" else (at[cap][0], at[pin][1])], 0.2)
+        line(cu, net, "F.Cu", [at[pin], (at[pin][0], at[cap][1]) if pin == "U2.3" else (at[cap][0], at[pin][1])], 0.25)
+    memory(cu, via, at)
     p, r = at["U40.39"], at["R4032.1"]                                  # the Ethernet chip's reference resistor: 2 mm, before anything else may stand in its way
     line(cu, "U40_RSET", "F.Cu", [p, (p[0], p[1] - 1.0), (p[0] - (p[1] - 1.0 - r[1]), r[1]), r], 0.15)
     # its crystal, turned so that the two lines do not cross: one straight up from its pin, the other between the crystal's pads
@@ -431,6 +441,27 @@ def by_hand(cu, v, at):
     west("MDI3N", "U40.10", at["J3.8"][1] + 2 * d, "J3.9")
 
 
+def memory(cu, via, at):
+    """The FPGA's memory: the lines that share the 9 mm between it and its resistors. The clock keeps 1.1 mm of stub to its pull-up in all."""
+    f, w = "F.Cu", 0.15
+    at = {k: at[k] for k in at if k.split(".")[0] in ("U10", "U11", "R1008", "R1010", "R1012", "R1013", "R1014")}
+    (x, y), (u, t) = at["U11.6"], at["R1010.2"]                         # clock, behind its 33 ohm: round pin 5
+    line(cu, "FL_CLK_R", f, [(x, y), (x, 15.2), (x + 0.65, 14.55), (60.75, 14.55), (61.0, 14.8), (61.0, t - u + 61.0), (u, t)], w)
+    (x, y), (r, t) = at["R1012.2"], at["R1010.1"]                       # its pull-up at the FPGA's end of the 33 ohm, beside the line
+    line(cu, "FL_CLK", f, [(x, y), (61.525, y)], w)
+    (x, y), (u, t) = at["U11.5"], at["U10.T8"]
+    line(cu, "FL_D0", f, [(x, y), (x, 18.85), (57.23, 18.85 + x - 57.23), (57.23, 23.73), (57.55, 24.05), (u - t + 24.05, 24.05), (u, t)], w)
+    r = at["R1013.2"]                                                   # its pull-up stands beyond the clock, which goes round this pin: under it, on the other face
+    via("FL_D0", r[0], r[1])
+    via("FL_D0", x, y)
+    line(cu, "FL_D0", "B.Cu", [r, (r[0], y - (x - r[0])), (x, y)], w)
+    (x, y), (r, t), u = at["U11.2"], at["R1014.2"], at["U10.T7"]        # through its pull-up's pad
+    line(cu, "FL_D1", f, [(x, y), (x, 23.115), (x + t - 23.115, t), (r, t), (u[0], t + u[0] - r), u], w)
+    x, y = at["U11.3"]                                                  # round pin 4; the rest of its way is in routes.json
+    line(cu, "FL_D2", f, [(x, y), (x, 22.35), (x + 0.665, 21.685), (60.85, 21.685), (61.715, 22.55), (62.4, 22.55)], w)
+    line(cu, "FL_D3", f, [at["U11.7"], at["R1008.2"]], w)
+
+
 IN = (0.15, 0.15)                                                       # the baseband pairs on the board: leg and gap. Low impedance and slow: only their company matters
 
 
@@ -447,8 +478,11 @@ def receivers(cu, v, at):
         y, x = 7.05 + 0.7 * k, 99.1 - 0.8 * k                           # the lane's middle, along J2 and down the edge
         a, b = at["R%s11.1" % n], at["R%s21.1" % n]                     # P comes in below, N above
         c = 0.6
-        line(cu, net + "P", "B.Cu", [(px, py), (px + 0.5, py), (px + 1.27, py + 0.77), (px + 1.27, y - d - 0.3), (px + 1.57, y - d), (x + d - c, y - d), (x + d, y - d + c), (x + d, a[1] - 0.4), (x + d - 0.4, a[1]), a], w)
-        line(cu, net + "N", "B.Cu", [(nx, ny), (nx, y + d - 0.3), (nx + 0.3, y + d), (x - d - c, y + d), (x - d, y + d + c), (x - d, b[1] - 0.4), (x - d - 0.4, b[1]), b], w)
+        # beside the south-east screw all four step 0.7 mm north, so that the outermost stays clear of a washer; each leg a little earlier than the one before it: the gaps stay
+        step = lambda s: [(94.23 - 0.4142 * (0.7 * k + s + d), y + s), (94.93 - 0.4142 * (0.7 * k + s + d), y + s + 0.7)]          # noqa: E731
+        z = y + 0.7
+        line(cu, net + "P", "B.Cu", [(px, py), (px + 0.5, py), (px + 1.27, py + 0.77), (px + 1.27, y - d - 0.3), (px + 1.57, y - d), *step(-d), (x + d - c, z - d), (x + d, z - d + c), (x + d, a[1] - 0.4), (x + d - 0.4, a[1]), a], w)
+        line(cu, net + "N", "B.Cu", [(nx, ny), (nx, y + d - 0.3), (nx + 0.3, y + d), *step(d), (x - d - c, z + d), (x - d, z + d + c), (x - d, b[1] - 0.4), (x - d - 0.4, b[1]), b], w)
         for s, q in (("P", a), ("N", b)):
             if not v.put(net + s, *q, stack.VIA, 0.1):
                 raise SystemExit("no room for %s%s's via" % (net, s))
@@ -457,10 +491,11 @@ def receivers(cu, v, at):
             sum_pin, out_pin = at["%s.%d" % (u, 1 if up < 0 else 8)], at["%s.%d" % (u, 4 if up < 0 else 5)]
             x_net, o_net = "%s_X%s" % (net, s), "%s_%s" % (net, out)
             c1, r1, r2, c2 = at[cap + ".1"], at[res + ".1"], at[res + ".2"], at[cap + ".2"]
-            line(cu, x_net, f, [at[far + ".2"], sum_pin, (sum_pin[0] + 0.04, sum_pin[1] + up * 0.3), (sum_pin[0] + 0.04, c1[1] - up * 0.2), c1, r1], w)
+            q = sum_pin[0] + 0.04
+            line(cu, x_net, f, [at[far + ".2"], sum_pin, (q, sum_pin[1] + up * 0.3), (q, c1[1] - up * max(0.2, q - c1[0])), c1, r1], w)
             top = r2[1] + up * 0.525
             line(cu, o_net, f, [at["R%s%d3.1" % (n, 1 if up < 0 else 2)], out_pin, (r2[0] + 0.03, out_pin[1] + up * 0.3), (r2[0] + 0.03, r2[1]), (r2[0] + 0.03, top - up * 0.15), (r2[0] + 0.18, top),
-                                (c2[0] - 0.15, top), (c2[0], top - up * 0.15), c2], w)
+                                (c2[0] - 0.35, top), (c2[0], top - up * 0.35), c2], w)
             choke = "L%s%d1" % (n, 1 if up < 0 else 2)
             line(cu, "%s_R%s" % (net, "P" if up < 0 else "N"), f, [at["R%s%d3.2" % (n, 1 if up < 0 else 2)], at[choke + ".1"]], w)
             line(cu, "%s_A%s" % (net, "P" if up < 0 else "N"), f, [at[choke + ".2"], at["C%s31.%d" % (n, 1 if up < 0 else 2)]], w)
@@ -472,10 +507,10 @@ def planes(cu, fills=True):
     for name in stack.SIGNAL if fills else ():                          # not on the router's board: it would take them for obstacles
         cu.zone("GND", [name], WHOLE, 0, connect="tht", width=0.2, clearance=0.2, name="ground fill")
     for k, (net, poly) in enumerate(REGIONS):
-        cu.zone(net, [stack.SUPPLY], poly, 40 - k, clearance=0.15, width=0.15, connect="tht", name=net + " plane")
+        cu.zone(net, [stack.SUPPLY], poly, 40 - k, clearance=0.1 if net == "1V1" else 0.15, width=0.15, connect="tht", name=net + " plane")
 
 
-SCREW = 3.4                                                             # nothing but ground within this of a mounting hole's middle, on the outer faces
+SCREW = PL.SCREW                                                        # nothing but ground within this of a mounting hole's middle, on the outer faces
 
 
 PAIRS_WAY = (14.6, 37.2, 26.9, 47.0)                                    # on the upper face: one of the Ethernet pairs, and no line of another kind
@@ -494,12 +529,19 @@ FAST = re.compile(r"^(CLK(P|N|50[PN]|25)$|CK[AB]_|AD[AB]_|U2[12]_D|U2[12]_OR|ETH
 RINGS = sorted((math.hypot(i, j) / 20, i / 20, j / 20) for i in range(-38, 39) for j in range(-38, 39) if math.hypot(i, j) >= 10)          # every 0.05 mm, the nearest first
 
 
+CHANNELS = [(64.9, 32.9, 68.2, 34.6)]                                  # where a supply on In2 passes between the converters' data vias: no ground via of ours in its way
+
+
+def in_channel(x, y):
+    return any(x0 < x < x1 and y0 < y < y1 for x0, y0, x1, y1 in CHANNELS)
+
+
 def returns(v):
     """A ground via beside every via by which a fast line changes sides: its return current goes from In1 to In4 there. After the routes, before the grid."""
     n = 0
     for net, x, y, *_ in list(v.at):
         if FAST.search(net) and min((math.hypot(x - q[1], y - q[2]) for q in v.at if q[0] == "GND"), default=9) > 0.9:
-            n += any(v.put("GND", x + dx, y + dy, size, 0.13) for size, far in ((stack.VIA, 1.2), (stack.VIA_FINE, 1.9)) for d, dx, dy in RINGS if d <= far)
+            n += any(not in_channel(x + dx, y + dy) and v.put("GND", x + dx, y + dy, size, 0.13) for size, far in ((stack.VIA, 1.2), (stack.VIA_FINE, 1.9)) for d, dx, dy in RINGS if d <= far)
     return n
 
 
@@ -509,7 +551,7 @@ def stitches(v):
     n = returns(v)
     for i in range(1, int(W / 2.5)):
         for j in range(int(PL.SOUTH / 2.5), int(H / 2.5)):
-            if not any(inside(2.5 * i + dx, 2.5 * j + dy, h) for _, h in LAID for dx in (-0.4, 0, 0.4) for dy in (-0.4, 0, 0.4)):
+            if not in_channel(2.5 * i, 2.5 * j) and not any(inside(2.5 * i + dx, 2.5 * j + dy, h) for _, h in LAID for dx in (-0.4, 0, 0.4) for dy in (-0.4, 0, 0.4)):
                 n += v.put("GND", 2.5 * i, 2.5 * j, stack.VIA, 0.25)
     return n
 

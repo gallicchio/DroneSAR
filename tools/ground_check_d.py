@@ -9,6 +9,9 @@
 4. Under a fast line on the front lies In1, over one on the back In4: at least COVER of the line's length has solid ground there.
    (The head's serial clock and strobes run on In3 and are not among the fast: 8.3 MHz, gateware/README.md, with the FPGA's slow edges.)
 5. The two ground planes are whole: one piece each, and no hole in them longer than SLOT that a fast line crosses.
+6. On both outer faces nothing but ground lies within SCREW of a mounting hole's middle: a 7 mm washer, and half a millimetre for its play. Solder mask is no insulation under a screw.
+
+    ... ground_check_d.py prove          plants a line, a pad, a via and a pour beside the screws and sees that 6 finds each
 """
 import collections
 import os
@@ -25,12 +28,51 @@ from shapely.strtree import STRtree                                     # noqa: 
 
 FAST = re.compile(r"^(CLK(P|N|50[PN]|25)$|CK[AB]_|AD[AB]_|U2[12]_D|U2[12]_OR|ETH_[RT]X|PHY_|MDI|USB_[DJ]|FL_CLK)")
 REACH, BESIDE, COVER, SLOT = 0.6, 2.0, 0.90, 5.0
+SCREW = 4.0                                                             # mm, as digitizer/gen/dplace.py's
+OUTER = {"F.Cu", "B.Cu"}
 TIED = {"U21.47", "U21.48", "U22.47", "U22.48"}                         # static inputs of the converters, tied to their paddle by a short track
 PLANE = {"F.Cu": "In1.Cu", "B.Cu": "In4.Cu"}
 
 
+def screws(B):
+    """What lies too near a mounting hole on an outer face."""
+    holes = [p[4].centroid for p in B.items["pads"] if re.match(r"H\d+$", p[0])]
+    out = [] if len(holes) == 4 else ["%d mounting holes found, not 4" % len(holes)]
+    near = [("a line of " + t[1], t[1], {t[0]}, LineString([(t[2], t[3]), (t[4], t[5])]).buffer(t[6] / 2)) for t in B.items["tracks"]] + \
+           [("a via of " + v[4], v[4], OUTER, Point(v[0], v[1]).buffer(v[2] / 2)) for v in B.items["vias"]] + \
+           [("%s.%s" % p[:2], p[2], set(p[3]), p[4]) for p in B.items["pads"] if not re.match(r"H\d+$", p[0])] + \
+           [("a pour of " + net, net, {la}, g) for la, net, g in B.items["fills"]]
+    for h in holes:
+        for what, net, lays, g in near:
+            if net != "GND" and any(la in OUTER or "*" in la for la in lays) and g.distance(h) < SCREW - 0.001:
+                out.append("%s is %.2f mm from the middle of the screw hole at (%.1f, %.1f)" % (what, g.distance(h), h.x, h.y))
+    return out
+
+
+def prove(path):
+    B = board_geom.Board(path)
+    if screws(B):
+        print("the board itself has a fault: " + screws(B)[0])
+        return 1
+    h = [p[4].centroid for p in B.items["pads"] if re.match(r"H\d+$", p[0])]
+    plant = [("tracks", ("B.Cu", "I1P", h[0].x + 3.9, h[0].y - 5, h[0].x + 3.9, h[0].y + 5, 0.15)), ("vias", (h[1].x - 4.1, h[1].y, 0.45, 0.25, "X", ("F.Cu", "B.Cu"))),
+             ("pads", ("C1", "2", "X", ("F.Cu",), Point(h[2].x, h[2].y - 4.1).buffer(0.3), 0.0, "smd", (0, 0), 0)), ("fills", ("F.Cu", "V6", Point(h[3].x + 5, h[3].y).buffer(1.2)))]
+    missed = 0
+    for kind, item in plant:
+        B.items[kind].append(item)
+        hit = screws(B)
+        B.items[kind].pop()
+        missed += len(hit) != 1
+        print("  %-7s %s" % (kind, "found: " + hit[0] if hit else "MISSED"))
+    print("%d planted, %d missed" % (len(plant), missed))
+    return 1 if missed else 0
+
+
 def main():
-    path = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "digitizer", "hardware", "DroneSAR-D.kicad_pcb")
+    path = os.path.join(ROOT, "digitizer", "hardware", "DroneSAR-D.kicad_pcb")
+    if sys.argv[1:] == ["prove"]:
+        return prove(path)
+    path = sys.argv[1] if len(sys.argv) > 1 else path
     B, bad = board_geom.Board(path), []
     gv = [Point(v[0], v[1]) for v in B.items["vias"] if v[4] == "GND"] + [p[4].centroid for p in B.items["pads"] if p[2] == "GND" and p[5]]
     gt = STRtree(gv)
@@ -103,6 +145,7 @@ def main():
                     holes.append((max(x1 - x0, y1 - y0), la, (x0 + x1) / 2, (y0 + y1) / 2, over))
                     if over:
                         bad.append("%s has a hole of %.1f mm at (%.1f, %.1f) that these cross: %s" % (la, holes[-1][0], holes[-1][2], holes[-1][3], " ".join(over)))
+    bad += screws(B)
     for b in bad:
         print("  FAULT " + b)
     print("ground check: %d pieces of ground, %d ground pads, %d changes of side by fast lines (farthest ground via %.2f mm, %s)" % (n, pads, turns, *(max(far)[:2] if far else (0, "none"))))

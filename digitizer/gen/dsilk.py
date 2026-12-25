@@ -61,9 +61,9 @@ def draw(board, P, B, fps, c, at):
         # the battery: what it is, what it may be, which pin is which
         near("BATTERY", 16.4, 18.6, 1, 2, h=1.2, w=1.1, stroke=0.2, angle=90, **kw)
         if bottom:
-            near("4S-6S, 10.5-26 V", 17.9, 18.6, 1, 2, h=0.9, w=0.75, angle=90, **kw)
+            near("4S-6S, 12-26 V", 17.9, 18.6, 1, 2, h=0.9, w=0.75, angle=90, **kw)
         else:
-            near("4S-6S, 10.5-26 V", 12.5, 4.5, 4, 3, h=0.9, w=0.75, **kw)
+            near("4S-6S, 12-26 V", 12.5, 4.5, 4, 3, h=0.9, w=0.75, **kw)
         for n, s in (("2", "+"), ("1", "-")):
             x, y = pin("J1", n)
             near(s, x + 3.4, y + (2.2 if n == "2" else 1.0), 1.0, 3.4, h=1.8, stroke=0.35, **kw)
@@ -87,8 +87,9 @@ def draw(board, P, B, fps, c, at):
             text = {"USB_RST": "URST"}.get(net, net)
             for bottom in (False, True):
                 near(text, x, y + 1.95, 0.9 if text == "X3" else 0.2, 0.25, step=0.05, h=0.8, w=0.6 if len(text) > 3 else 0.7, bottom=bottom)
-    near("PROGRAM (JTAG, 3.3 V)", 70.5, -2.4, 6, 1.5, h=0.8, w=0.7)
-    near("SPARE LINES, 3.3 V", 36.0, -2.2, 4, 1.5, h=0.8, w=0.7, bottom=True)
+    near("never drive while off", 65.0, -1.2, 3, 0.5, h=0.8, w=0.65)
+    near("JTAG, 3.3 V: never drive while off", 70.5, -2.6, 6, 0.8, h=0.8, w=0.65, bottom=True)
+    near("SPARE, 3.3 V: never drive while off", 45.2, -2.6, 6, 0.8, h=0.8, w=0.65, bottom=True)
     for ref, name in zip(PL.LAMPS, ("1", "2", "3", "ERR", "PWR")):
         x, y, hx, hy = H.size(fps, ref, S)
         H.around(S, name, x, y, hx, hy, h=0.8, w=0.6)
@@ -121,7 +122,7 @@ def back(near, c):
     for text, y, h, st in ((BI.TITLE, 15.3, 2.6, 0.4), ("digitizer: four channels, 14 bits, 50 MS/s", 18.2, 1.0, 0.16), ("ECP5, gigabit Ethernet", 19.8, 1.0, 0.16),
                            ("Jason Gallicchio, with Claude", 21.8, 1.1, 0.18), (BI.DATE + "   rev " + BI.REV, 23.6, 1.1, 0.18), (BI.URL, 43.0, 1.1, 0.18), (BI.LICENCE, 44.8, 0.9, 0.15),
                            ("UPPER FACE: the RF head stands on this connector.", 47.5, 1.1, 0.18), ("Its supply is off until the FPGA switches it on.", 49.2, 1.0, 0.16),
-                           ("Never drive the spare lines while this board is off.", 50.9, 1.0, 0.16)):
+                           ("Never drive the JTAG or spare lines while this board is off.", 50.9, 1.0, 0.16)):
         near(text, X, y, 4, 1.2, h=h, stroke=st, **kw)
     # the connector: each pin's signal beside its own row, the odd pins' south of theirs and the even pins' north
     for n, net in c.parts["J2"].net.items():

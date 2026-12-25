@@ -25,6 +25,8 @@ THICK = {"F.Cu": 35e-6, "B.Cu": 35e-6}                  # m; the inner layers 15
 BARREL = RHO * 1.55e-3 / (np.pi * 0.25e-3 * 18e-6)      # a via's whole barrel, 18 um of plating (JLCPCB's figure for a mean): about 2 mohm
 LIMIT = 0.05                                            # V
 VIAS = []                                               # after solve(): [(A, x, y)] of every via, the fullest first
+DENSE = []                                              # after solve(): [(A/mm, layer, x, y)], the most in the copper of each layer; the outer layers' halved, they are twice as thick
+CROWD = lambda ref, pins: 1.5 if pins < 5 else 0.3      # mm round the middle of a source's or load's pad where the current crowds into the pad itself, whose size is the maker's (the power switches' are 2.4 mm long and 0.3 wide: half of that and 0.3); a ball's is small  # noqa: E731
 # net: (where the current comes in, {load: amperes})
 NETS = {
     "V6": (["J20.37", "J20.38", "J20.39"], {"U41": 0.85, "U42": 0.85}),
@@ -102,6 +104,21 @@ def solve(d, net):
     v = np.zeros(n)
     v[idx] = sl.spsolve(A[idx][:, idx].tocsc(), rhs[idx])
     VIAS[:] = sorted(((abs(v[p] - v[q]) / BARREL, x, y) for p, q, x, y in barrels), reverse=True)
+    DENSE.clear()
+    for L in layers:
+        g, a = THICK.get(L, 15.2e-6) / RHO, num[L].reshape(ny, nx)
+        va = np.where(a >= 0, v[a], np.nan)
+        flow = []
+        for ax in (0, 1):                               # through each square: the mean of what comes in and what goes out, along x and along y
+            step = np.nan_to_num(np.diff(va, axis=ax)) * g
+            flow.append((np.pad(step, [(1, 0) if k == ax else (0, 0) for k in (0, 1)]) + np.pad(step, [(0, 1) if k == ax else (0, 0) for k in (0, 1)])) / 2)
+        j = np.hypot(*flow) / STEP / (2 if L in ("F.Cu", "B.Cu") else 1)
+        for p in d["pads"]:
+            if p["ref"] in loads or p["ref"] + "." + p["num"] in src:
+                j[np.hypot(xs - p["at"][0], ys - p["at"][1]) < CROWD(p["ref"], sum(q["ref"] == p["ref"] for q in d["pads"]))] = 0
+        k = int(np.argmax(j))
+        DENSE.append((float(j.flat[k]), L, k % nx * STEP, k // nx * STEP))
+    DENSE.sort(reverse=True)
     return {ref: min(v[q] for name, k in pins.items() if name.split(".")[0] == ref for q in k) for ref in loads}, lost
 
 
