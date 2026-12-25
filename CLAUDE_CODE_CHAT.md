@@ -1267,7 +1267,7 @@ and [LCSC](https://www.lcsc.com/product-detail/C579152.html) for the ADL5380's e
 Both were found by reading the drawn sheets against the data sheets. No automatic check could have seen them.
 
 - **The FPGA could have switched off its own supply.** A bad image in its memory would have dropped the 3.3 V again and again, and the USB chip that would replace the image runs from the same 3.3 V. Mended with a capacitor in each of two lines.
-- **The 6 V converter would not have followed its clock.** The maker's figure wires it differently from how we read the text. The mending is one value and a rule for the FPGA's clock pulse; it is being checked now.
+- **The 6 V converter would not have followed its clock.** The maker's figure wires it differently from how we read the text. Mended with one value and a rule for the FPGA's clock pulse, and a check now refuses the old way.
 
 ### The pod
 
