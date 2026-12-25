@@ -30,7 +30,7 @@ def foot(part):
 def names():
     import circuit
     c = circuit.build()
-    return sorted({foot(p) for p in c.parts.values()} | {HOLE})
+    return sorted({foot(p) for p in c.parts.values()} | {HOLE, BI.NAME + ":C_0402_BGA"})
 
 
 def main():

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The four footprints of the digitizer that KiCad's library lacks or has wrong, written from the makers' drawings into hardware/lib/DroneSAR-D.pretty,
+"""The footprints of the digitizer that KiCad's library lacks or has wrong, written from the makers' drawings into hardware/lib/DroneSAR-D.pretty,
 and measured back against the drawings' numbers.
 
     python3 digitizer/gen/footprints_d.py           write them, then check them (no KiCad needed)
@@ -121,6 +121,17 @@ def xt60():
     f.save()
 
 
+def c0402_bga():
+    """A 0402 capacitor across two balls 0.8 mm apart, on the face behind them: each pad covers its ball's via (0.35 mm) and stops 0.3 mm short of the next
+    capacitor's. The part is 1.0 x 0.5 mm with ends of 0.25: the solder has 0.15 mm of toe."""
+    f = FP("C_0402_BGA", "0402 capacitor behind a BGA of 0.8 mm pitch", (0, -0.9), (0, 0.9))
+    for num, x in (("1", -0.425), ("2", 0.425)):
+        f.pad(num, x, 0, 0.45, 0.5, shape="roundrect", extra=" (roundrect_rratio 0.2)")
+    f.rect(-0.5, -0.25, 0.5, 0.25, "F.Fab", 0.1)
+    f.rect(-0.75, -0.35, 0.75, 0.35, "F.CrtYd")
+    f.save()
+
+
 # ---- the check: the drawings' numbers against the files -----------------------------------------------------------------
 def read(name):
     """[(number, x, y, w, h, drill)] and, for a custom pad, the box of its polygons."""
@@ -191,10 +202,10 @@ def check():
 def main():
     if "--check" not in sys.argv:
         os.makedirs(OUT, exist_ok=True)
-        for g in (lfcsp, rpw, rj45, xt60):
+        for g in (lfcsp, rpw, rj45, xt60, c0402_bga):
             g()
     bad = check()
-    print("\n".join(bad) or "four footprints agree with their drawings")
+    print("\n".join(bad) or "four footprints agree with their drawings (and the capacitor behind the balls is ours)")
     return 1 if bad else 0
 
 
