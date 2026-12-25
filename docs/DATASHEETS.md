@@ -50,7 +50,8 @@ Read on 2026-12-24 unless a row says otherwise. "Another board" means that the p
 | ISM330DHCX | `ism330dhcx_C2655101.pdf` | Pins in mode 1, supplies, noise |
 | XT60PW-M | `xt60pw-m_C98732.pdf` | A drawing. **Which pad is minus is to be held against it at layout** |
 | INA226 | `ina226_C49851.pdf` | Pins, limits (36 V in use, 40 V at most) |
-| RTL8211F, FT2232H, W25Q128JV, 93LC56B, USB4105, USBLC6, HR911130A, CO32H4 | by name | Pins from another board; from FTDI's sheet also the self-powered wiring |
+| RTL8211F, W25Q128JV, 93LC56B, USB4105, USBLC6, HR911130A, CO32H4 | by name | Pins from another board |
+| FT2232H | ft2232h_DS_v2.8.pdf (FT_000061) | The self-powered wiring; table 3.4 and figure 6.3: the memory's pull-up stands on the memory's own output, before the 2.2 k. **ft2232h_C27882.pdf, which the parts search gives for this code, is the sheet of FTDI's Mini Module and not of the chip** |
 | **Not read, only their listings** | | SMDJ26A, B560C, BZT52C12, B5819W, the fuse, the coils and beads: to be read before an order |
 
 ## Read and not used
