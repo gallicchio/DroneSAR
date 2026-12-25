@@ -2,7 +2,7 @@
 """The solved feed joined to the solved patches: which of the two sets the match at a jack, and how far it moves with what cannot be held. COMPUTED.
     PY=~/.local/micromamba/envs/em/bin/python
     $PY antenna/sim/join.py H|V FORWARD BACKWARD QUAD [WHOLE]     the parts, joined, against the panel solved whole
-    $PY antenna/sim/join.py H|V FORWARD BACKWARD QUAD WHOLE tol   with the permittivity, the air gap and the patch board's place changed (t_*.json: one patch each)
+    $PY antenna/sim/join.py H|V FORWARD BACKWARD QUAD WHOLE tol   with the permittivity, the air gap, the patch board's place and the mesh changed (t_*, m2_*, m3_*: one patch each)
 
 FORWARD: solve_panel.py feed, driven at the jack; BACKWARD: the same with ends=1, driven from the four slots' places together, as the patches do;
 QUAD: solve_panel.py quad, the four patches without a feed, all driven. The feed is then a two-port between the jack and "four slots alike": S11 and
@@ -88,12 +88,17 @@ def main(argv):
         lam = lambda er: feed.gamma(panel.P["w50"], dict(panel.P, er=er), 5.7875)[1].imag      # noqa: E731
         print("\nreturn loss at the jack, the worst in the band and where: the feed scaled with its lines' speed, the patch solved alone (its change added to the panel's)")
         for t, k in (("as drawn", None), ("permittivity 3.61", "erlo"), ("permittivity 3.71", "erhi"), ("air 2.9 mm", "gaplo"), ("air 3.1 mm", "gaphi"),
-                     ("patch board 0.2 mm along x", "px"), ("patch board 0.2 mm along y", "py")):
+                     ("patch board 0.2 mm along x", "px"), ("patch board 0.2 mm along y", "py"),
+                     ("the patch's mesh 1.4 times finer", "m2_"), ("the patch's mesh twice as fine", "m3_")):
             er = {"erlo": 3.61, "erhi": 3.71}.get(k, panel.P["er"])
-            zz = z0 + (patch("t_%s_%s" % (n, k), BAND) - base if k else 0)
+            name = k and (k + n if k.endswith("_") else "t_%s_%s" % (n, k))
+            if k and not os.path.exists(os.path.join(OUT, name + ".json")):
+                print("  %-34s not solved" % t)
+                continue
+            zz = z0 + (patch(name, BAND) - base if k else 0)
             g = db(B(lam(er) / lam(panel.P["er"]))(zz))
             i = int(np.argmax(g))
-            print("  %-28s %5.1f dB at %.3f GHz; at 5.650 / 5.7875 / 5.925: %.1f / %.1f / %.1f" % (t, -g[i], BAND[i], *(-np.interp(q, BAND, g) for q in (5.65, 5.7875, 5.925))))
+            print("  %-34s %5.1f dB at %.3f GHz; at 5.650 / 5.7875 / 5.925: %.1f / %.1f / %.1f" % (t, -g[i], BAND[i], *(-np.interp(q, BAND, g) for q in (5.65, 5.7875, 5.925))))
 
 
 if __name__ == "__main__":

@@ -13,7 +13,8 @@ One design, used four times or fewer: every panel has an H jack and a V jack and
 | 14 dB or better | 5.58 to 6.00 GHz | 5.60 to 6.02 GHz | 5.65 to 5.925 |
 | both again, on a finer mesh | 16.7 dB; 5.51 to 5.98 GHz | 16.9 dB; 5.62 to 6.05 GHz | |
 | H jack to V jack of one panel | -36 dB | -37 dB | |
-| **in the pod, 216 mm apart, with the fence** | @@PODH@@ | @@PODV@@ | -56 dB at 250 mW |
+| **two panels as the pod holds them, 216 mm apart, the fence between: into the other's same jack** | **-75 dB** | **-56.0 dB** | -56 dB at 250 mW, -52 at 100 |
+| the same, into the other's crossed jack | -74 dB | -70 dB | the same |
 
 ## Mechanics (settled)
 
