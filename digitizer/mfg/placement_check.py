@@ -26,8 +26,7 @@ TURNS = (0, 90, 180, 270)
 
 # JLCPCB's pad names that mean one of ours: {code: ((their pattern, ours), ...)}. Without them only the lamps' four pads of the Ethernet jack are compared.
 NAMES = {"C54408": ((r"P(\d+)", r"\1"), (r"SHIELD\d", "SH")),
-         "C5184243": ((r"([AB]\d+)-[AB]\d+", r"\1"), (r"[1-4]", "SH")),
-         "C3025063": ((r"([AB]\d+)-[AB]\d+", r"\1"), (r"[1-4]", "SH")),
+         "C3025063": ((r"([AB]\d+)-?[AB]\d+", r"\1"), (r"[1-4]", "SH")),
          "C133065": ((r"[78]", "MP"),),
          "C98732": ((r"[34]", ""),)}
 # compared by place and not by number, with the reason
