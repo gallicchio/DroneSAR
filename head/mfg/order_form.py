@@ -23,11 +23,35 @@ def remark(b):
             "Finished edge 1.45-1.70 mm thick over copper and mask: a 1.73 mm jack clamps it." % (b["sizes"], b["in_pads"]))
 
 
+V_CUT = 0.4                                                             # mm: JLCPCB's least from copper to a V-cut's line (their capabilities page)
+
+
+def rails_remark(b):
+    """How JLCPCB's rails are to be joined. b["rails"] is make_release.rails()."""
+    r = b["rails"]
+    if r["copper"] >= V_CUT and not r["zones"]:
+        return ""
+    return ("Edge rails on the two %g mm edges only, joined by tabs with a routed gap, NO V-cut: copper is %.1f mm from the edge. "
+            "No tab within 3 mm of pads that reach the edge (edge connectors, fitted later)." % (b["w"], r["copper"]))
+
+
+def panel_request(b):
+    """The same in full, as a text in the Gerber zip: the remark has room for no figures."""
+    r = b["rails"]
+    t = ["%s rev %s: PANEL REQUEST (Edge Rails/Fiducials: Added by JLCPCB)" % (b["name"], b["rev"]), "",
+         "Rails on the two %g mm edges only (top and bottom of the drawing), none on the %g mm edges." % (b["w"], b["h"]),
+         "Joined by tabs with a routed gap. No V-cut: copper comes to %.2f mm of the outline, and some pads reach it." % r["copper"],
+         "No tab in these stretches, mm from the left end of the edge, seen from the top side:"]
+    t += ["  %-7s %5.1f to %5.1f   (%s)" % (e, a, z, who) for e, a, z, who in r["zones"]]
+    return t + ["Those pads are for edge connectors, which we solder ourselves after the rails are off: the edge must be clean there.",
+                "Remove the rails before delivery."]
+
+
 def form(b):
     """[(section, [(field, value, the form's default if this is not it, why)])]"""
     no = lambda *f: [(x, "No", None, "") for x in f]                    # noqa: E731
     via = via_option(b["min_hole"])
-    text = remark(b)
+    text, rails = remark(b), rails_remark(b)
     return [
         ("PCB", [
             ("Base Material", "FR-4", None, ""),
@@ -65,7 +89,7 @@ def form(b):
             ("PCBA Type", "Standard", "Economic", ""),
             ("Assembly Side", "Top Side", None, ""),
             ("PCBA Qty", "%d" % b["assembled"], "%d" % b["boards"], ""),
-            ("Edge Rails/Fiducials", "Added by JLCPCB", None, "the board is under Standard's 70 mm; any two opposite edges will do"),
+            ("Edge Rails/Fiducials", "Added by JLCPCB", None, "how and where: the Assembly remark below"),
             ("Confirm Parts Placement", "Yes", "No", "they show the placement before they solder"),
             ("Stencil Storage", "No", None, ""),
             ("Fixture Storage", "No", None, ""),
@@ -76,7 +100,7 @@ def form(b):
             ("Packaging", "Antistatic bubble film", None, ""), ("Special stencil", "No", None, ""),
             ("Depanel boards & edge rail before delivery", "Yes", "No", "the edge jacks need the bare edge"), ("Solder Paste", "High temp.", None, "lead-free"),
             ("Flying Probe Test", "No", None, ""), ("Nitrogen reflow soldering", "No", None, ""),
-            ("Function test", "No", None, ""), ("Assembly remark", "No", None, "")]),
+            ("Function test", "No", None, ""), ("Assembly remark", '"%s"' % rails, "No", "%d characters: paste what stands between the quotes" % len(rails)) if rails else ("Assembly remark", "No", None, "")]),
         ("Stencil", [("Stencil", "Off", None, "the assembly makes its own")]),
         ("NEXT: the page Bill of Materials", [
             ("BOM", b["bom"], None, ""),

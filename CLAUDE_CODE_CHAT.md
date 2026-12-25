@@ -1152,3 +1152,32 @@ one review's report and one script.
 **One thing to decide before the first push:** `docs/reference/FORSTEN_SCHEMATIC.md` holds a part-by-part transcription of all 20 sheets of Forstén's schematic,
 some 2000 lines under a summary of 100. He published the PDF but not under an open licence. I'd publish the summary only and keep the transcription in the
 ignored `reference/` folder. Taking it out of the history is easy now and hard once it is public, because it means rewriting the commits.
+
+## Relayed by another session (2026-12-24, about 22:45)
+
+Not typed here: the session that had the head reviewed adds a point for the order. JLCPCB asks 0.4 mm from copper to a V-cut, and the head's copper comes to
+0.3 mm of its edges, so the Assembly remark should ask for rails joined by tabs instead of saying "No".
+
+## Response 16 2026-12-24 22:46 - 22:48 Claude Opus 5.6
+
+**The head's order now needs a second remark, so make the release again before you order.** The folder you have now still says "No" for the Assembly remark. I have
+not touched it, in case you are using it. Step 2 of your list, `python3 head/mfg/make_release.py`, writes the new one.
+
+The remark tells JLCPCB how to attach the rails it adds for assembly: on the two 100 mm edges only, joined by small tabs, not by a V-cut. A V-cut is a groove
+along the whole edge. I checked the point on the board file, and there are three reasons:
+
+- Copper comes to 0.30 mm of every edge, and JLCPCB wants 0.4 mm for a V-cut.
+- The centre lands of the four edge jacks run right to the edge, so a V-cut on those edges would cut through them.
+- On the right edge, ceramic capacitors stand 0.64 mm in, where breaking off a tab could crack them.
+
+What changes on the form: the Assembly remark is now a line to paste (196 characters). The PCB Remark stays as it was. The Gerber zip also gets `PANEL_REQUEST.txt`,
+which says where no tab may stand. When the production file comes, check the rails; if it shows a V-cut, don't confirm it.
+
+I tested this with a full release in a scratch folder, and the order-form check passes. What JLCPCB charges for tabs, if anything, I don't know: read it off the cart.
+
+Committed locally, nothing pushed. The question from Prompt 15 is still open: whether to take the transcription of Forstén's schematic out of the history before
+the first push.
+
+Sources: JLCPCB's [capabilities](https://jlcpcb.com/capabilities/Capabilities) (0.4 mm, by a web search's summary of the page),
+[edge rails](https://jlcpcb.com/help/article/how-to-add-edge-rails-fiducials-for-pcb-assembly-order) and
+[panels](https://jlcpcb.com/help/article/pcb-panelization), read today.

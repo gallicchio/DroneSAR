@@ -106,13 +106,14 @@ Before paying:
 2. **Make the release again on the day**: `python3 head/build.py --checks`, then `python3 head/mfg/make_release.py` (stock and prices are the day's;
    it stops if anything no longer agrees). It orders nothing. Do it before the order form is open: it rewrites the folder that is uploaded.
 3. **Upload** `DroneSAR-C_gerbers.zip`, `DroneSAR-C_bom.csv`, `DroneSAR-C_cpl_jlcpcb_upload.csv`, and set the form from top to bottom as `FABRICATION_NOTES.txt`
-   says: it follows JLCPCB's form line by line, and `>>` marks what is not the form's default. Paste its one PCB Remark (every small hole filled and capped; the
-   edge's thickness). Until the afternoon of 2026-12-24 there were two remarks, too long together for the box, which takes 200 characters; the release now stops
+   says: it follows JLCPCB's form line by line, and `>>` marks what is not the form's default. Paste its two remarks, each in its own box: the PCB Remark (every small hole filled and capped; the
+   edge's thickness) and, since the evening of 2026-12-24, the Assembly remark (how the rails are joined). Until the afternoon of 2026-12-24 there were two remarks, too long together for the box, which takes 200 characters; the release now stops
    on that, on a field that is missing or out of order, and on a Gerber zip without the impedance table (`tools/check_order_notes.py`).
 4. **In the placement preview**, go through `PLACEMENT_CHECKS.txt`: U45 first, then D1 and D2, then the rest. Write down what is wrong and by how much;
    it goes into `mfg/jlc_rotation.py` and the release is made again.
 5. **Read the drilling charge off the cart**, and ask whether 1091 holes on a board is accepted under Standard PCBA.
 6. **In the production file** ("confirm production file" is ticked): the holes under U11, U12, U13, U4, U21, U31 and in FL2's pads are among the filled
-   ones; the rails are on two opposite edges; the four jack lands reach the edge.
+   ones; the rails are on the two 100 mm edges, joined by tabs
+   and not by a V-cut, with no tab at the lands of J1 and J2 (`PANEL_REQUEST.txt`, in the Gerber zip); the four jack lands reach the edge.
 
 When the boards come: [BRINGUP.md](../BRINGUP.md), from step 0. Nothing radiates until section 9 of the plan is settled: loads and attenuators only.

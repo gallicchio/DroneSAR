@@ -6,7 +6,7 @@
 --boards is the number of bare boards ordered (JLCPCB's minimum, 5), --assembled how many of them JLCPCB fits parts to (their
 minimum, 2). Writes head/mfg/release/ (ignored by git: built again on the day of the order):
 
-    DroneSAR-C_gerbers.zip              Gerbers and drill files, and IMPEDANCE_TABLE.txt
+    DroneSAR-C_gerbers.zip              Gerbers and drill files, IMPEDANCE_TABLE.txt and PANEL_REQUEST.txt
     DroneSAR-C_bom.csv                  one line per LCSC code
     DroneSAR-C_cpl_jlcpcb_upload.csv    the placements to upload: turned and moved to JLCPCB's own drawings of the parts
     DroneSAR-C_cpl_kicad_native.csv     the same as KiCad has them, for reference: not uploaded
@@ -309,6 +309,45 @@ def placement_checks(rows, unchecked, fits, moved):
     return L
 
 
+def rails():
+    """What JLCPCB's rails meet on the two long edges, from the finished board: {"copper": mm from the outline to the nearest copper on any edge,
+    "zones": [(edge, from, to, parts)] where no tab may stand: 3 mm either side of a pad within 1 mm of the edge}. The short edges get no rail: the
+    receive jacks' lands and a track are on the right one, with ceramic capacitors 0.6 mm from it that a breaking tab would bend."""
+    doc = parse(open(PCB, encoding="utf-8").read())[0]
+    f = lambda n, i: float(val(n, i))                                   # noqa: E731
+    near = lambda x, y: min(x - PAGE[0], y - PAGE[1], PAGE[0] + RP.W - x, PAGE[1] + RP.H - y)      # noqa: E731
+    copper = min(near(f(pt, 1), f(pt, 2)) for z in kids(doc, "zone") for p in kids(z, "filled_polygon") for pt in kids(kid(p, "pts"), "xy"))
+    copper = min([copper] + [near(f(kid(s, e), 1), f(kid(s, e), 2)) - f(kid(s, "width"), 1) / 2 for s in kids(doc, "segment") for e in ("start", "end")])
+    zones = []
+    for fp in kids(doc, "footprint"):
+        ref = next((val(p, 2) for p in kids(fp, "property") if val(p) == "Reference"), "")
+        at = kid(fp, "at")
+        a = math.radians(f(at, 3) if len(at) > 3 else 0.0)
+        for p in kids(fp, "pad"):
+            if val(p, 2) == "np_thru_hole":
+                continue
+            q, s = kid(p, "at"), kid(p, "size")
+            t = math.radians(f(q, 3) if len(q) > 3 else 0.0)            # a pad's angle is the page's, not the footprint's
+            x = f(at, 1) + f(q, 1) * math.cos(a) + f(q, 2) * math.sin(a) - PAGE[0]
+            y = f(at, 2) - f(q, 1) * math.sin(a) + f(q, 2) * math.cos(a) - PAGE[1]
+            hx = (abs(f(s, 1) * math.cos(t)) + abs(f(s, 2) * math.sin(t))) / 2
+            hy = (abs(f(s, 1) * math.sin(t)) + abs(f(s, 2) * math.cos(t))) / 2
+            for edge, gap in (("top", y - hy), ("bottom", RP.H - y - hy)):
+                if gap < 1.0:
+                    zones.append([edge, x - hx - 3.0, x + hx + 3.0, {ref}])
+    out = []
+    for z in sorted(zones, key=lambda z: (z[0], z[1])):
+        if out and out[-1][0] == z[0] and z[1] <= out[-1][2]:
+            out[-1][2], out[-1][3] = max(out[-1][2], z[2]), out[-1][3] | z[3]
+        else:
+            out.append(z)
+    for edge in ("top", "bottom"):                                      # there must be room for the tabs: two of 5 mm with 40 mm between them
+        free = RP.W - sum(min(z[2], RP.W) - max(z[1], 0.0) for z in out if z[0] == edge)
+        if free < 50.0:
+            raise SystemExit("FAILED: only %.0f mm of the %s edge are free for a rail's tabs" % (free, edge))
+    return dict(copper=copper, zones=[(e, max(a, 0.0), min(b, RP.W), ", ".join(sorted(w))) for e, a, b, w in out])
+
+
 def controlled():
     """The finished board's 50 ohm track by layer, mm. It stops if any of it lies on an inner layer or if a line is mostly of another width."""
     doc = parse(open(PCB, encoding="utf-8").read())[0]
@@ -339,7 +378,8 @@ def export_gerbers():
     run(["pcb", "export", "drill", "-o", gerb + os.sep, "--format", "excellon", "--drill-origin", "plot",
          "--excellon-units", "mm", "--excellon-zeros-format", "decimal", "--excellon-separate-th",
          "--generate-map", "--map-format", "gerberx2", PCB])
-    b = dict(name=NAME, rev=BI.REV, stackup=BI.STACKUP, line_w=ST.LINE_W, line_gap=ST.LINE_GAP, rf=controlled())
+    b = dict(name=NAME, rev=BI.REV, stackup=BI.STACKUP, line_w=ST.LINE_W, line_gap=ST.LINE_GAP, rf=controlled(), w=RP.W, h=RP.H, rails=rails())
+    open(os.path.join(gerb, "PANEL_REQUEST.txt"), "w").write("\n".join(order_form.panel_request(b)) + "\n")
     open(os.path.join(gerb, "IMPEDANCE_TABLE.txt"), "w").write("\n".join(order_form.impedance_table(b)) + "\n")
     zpath = os.path.join(OUT, NAME + "_gerbers.zip")
     with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
@@ -591,7 +631,7 @@ def notes(smt, by, fits, unchecked, moved, boards, assembled, refresh, drc, nf, 
     per_m2 = vias / (RP.W * RP.H * 1e-6)
     plated = [d for (kind, d) in holes if kind == "PTH"]
     b = dict(zip=NAME + "_gerbers.zip", bom=NAME + "_bom.csv", cpl=NAME + "_cpl_jlcpcb_upload.csv", w=RP.W, h=RP.H, boards=boards, assembled=assembled, stackup=BI.STACKUP,
-             thickness=ST.THICKNESS, min_hole=min(plated), via_pad=ST.VIA_D, sizes=sizes, in_pads=sum(inpad.values()))
+             thickness=ST.THICKNESS, min_hole=min(plated), via_pad=ST.VIA_D, sizes=sizes, in_pads=sum(inpad.values()), rails=rails())
     N = ["%s rev %s: FABRICATION NOTES (written %s; design date %s)" % (NAME, BI.REV, datetime.date.today().isoformat(), BI.DATE), "",
          "BEFORE THE FORM: buy these parts and send them to JLCPCB (Parts Manager, consigned parts), and wait until they show there",
          "  (the figures are of the day named; today's are under THIN STOCK):",
@@ -600,10 +640,12 @@ def notes(smt, by, fits, unchecked, moved, boards, assembled, refresh, drc, nf, 
           "   Not in those files and soldered by hand afterwards (hand_solder.csv): %s." % ", ".join(by_hand),
           "4. The placement preview: hold every part in PLACEMENT_CHECKS.txt against it. Stop if a part stands off its pads or is turned.",
           "5. The production file, when it comes: all %d plated holes of %s mm are filled and capped, the %d in pads among them." % (small, sizes, sum(inpad.values())),
+          "   The rails stand on the two %g mm edges, joined by tabs with a routed gap, no V-cut, and no tab stands at the lands of J1 and J2." % RP.W,
+          "   If it shows a V-cut or a rail on a %g mm edge, do not confirm: send them PANEL_REQUEST.txt, which is in the zip." % RP.H,
           "6. The cart: %d drilled holes, %.0f thousand a square metre. Over 150 thousand JLCPCB adds a charge: read it there." % (vias, per_m2 / 1000), "",
           "IF JLCPCB ASKS",
           "  Pads that meet the board's edge are meant to: the four end-launch jacks'.",
-          "  Rails may stand on any two opposite edges: nothing they place stands on the outline (the nearest pad is %s's, %.1f mm inside)." % (edge[1], edge[0]),
+          "  Nothing they place stands on the outline: the nearest pad is %s's, %.1f mm inside." % (edge[1], edge[0]),
           "  Their tolerance of 10 %% on %.2f mm reaches %.2f mm before the mask: the remark asks for 1.70 at most, because the jacks' slot is 1.73." % (ST.THICKNESS, 1.1 * ST.THICKNESS),
           "  Holes by tool, mm: " + ", ".join("%s %g x %d" % (k[0], k[1], n) for k, n in sorted(holes.items())) + ".", "",
           "BY HAND, AFTERWARDS",
