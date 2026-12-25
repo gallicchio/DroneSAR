@@ -50,6 +50,7 @@ def main():
         d["violations"] = [v for v in d["violations"] if v["type"] not in ("via_dangling", "track_dangling")]
     elif itself:
         os.makedirs(BI.CHECKS, exist_ok=True)
+        d["date"], d["source"] = BI.DATE + "T00:00:00", os.path.basename(BI.PCB)             # the same board gives the same file
         json.dump(d, open(os.path.join(BI.CHECKS, "drc.json"), "w"), indent=1)
     n = collections.Counter()
     for group, items in (("", d["violations"]), ("unconnected ", d["unconnected_items"])):
