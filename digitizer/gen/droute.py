@@ -46,8 +46,8 @@ WIDE = ["--power-nets"] + RAILS + ["--power-nets-widths"] + [THIN.get(n, "0.3") 
 OTHER = re.compile("|".join(fnmatch.translate(n) for n in stack.RAILS + ["GND"]))
 BUS = ["ADA_*", "ADB_*", "U21_D*", "U22_D*", "U21_OR", "U22_OR", "ETH_TX*", "ETH_RX*", "PHY_*"]
 STAGES = {"usb": ("route_diff.py", ["USB_D?", "USB_J?"], OUTER + pair(stack.PAIR_USB)),
-          "pairs": ("route_diff.py", ["CKA_*", "CKB_*", "CLKP", "CLKN", "CLK50*", "MDI*"], OUTER + pair(stack.PAIR)),
-          "base": ("route_diff.py", ["I1?", "Q1?", "I2?", "Q2?", "I?_A?", "Q?_A?"], OUTER + pair((0.15, 0.2))),
+          "pairs": ("route_diff.py", ["CLKP", "CLKN", "CLK50*"], OUTER + pair(stack.PAIR)),
+          "base": ("route.py", ["I1?", "Q1?", "I2?", "Q2?", "I?_*", "Q?_*"], ["--layers", "F.Cu", "B.Cu", "--layer-costs", "1", "3"] + ONE),
           "near": ("route.py", lambda far: sorted(n for n, mm in far.items() if mm < 6 and not OTHER.match(n)), ALL + ONE),
           "bus": ("route.py", BUS, OUTER + ONE + ["--bus"]),
           "rails": ("route.py", RAILS, ALL + ONE + WIDE + ["--layer-costs", "1.5", "1", "1", "--rip-existing-nets", "*"]),

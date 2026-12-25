@@ -163,10 +163,11 @@ def pad_vias(cu, v, pads):
             ok = any(v.put(net, x + long[0] * t, y + long[1] * t, stack.VIA_FINE, 0.11) for t in (0, -0.15, 0.15, -0.3, 0.3, -0.45, 0.45) if abs(t) <= max(w, h) / 2 - 0.1)
         if not ok and net == "GND" and ref != "J4":                     # beside it, then, on a short track
             la = "B.Cu" if ref in PL.BEHIND else "F.Cu"
-            for r, k in itertools.product((0.5, 0.6, 0.7, 0.85, 1.0, 1.2), range(16)):
+            ways = range(16) if min(w, h) > 0.3 else (0, 8) if w > h else (4, 12)          # a chip's narrow pin is left along its own length
+            for r, k in itertools.product((0.5, 0.6, 0.7, 0.85, 1.0, 1.2), ways):
                 q = x + r * math.cos(k * math.pi / 8), y + r * math.sin(k * math.pi / 8)
                 if v.put(net, *q, stack.VIA_FINE, 0.13):
-                    cu.track(net, la, (x, y), q, 0.2)
+                    cu.track(net, la, (x, y), q, min(0.2, w, h))
                     ok = 1
                     break
         if not ok:
@@ -243,6 +244,106 @@ def sense(cu, v, by):
     cu.track("VIN_P", "B.Cu", a, b, 0.2)
 
 
+def beside(pts, d):
+    """The line d to the left of this one (y runs down the page), its corners mitred."""
+    out = []
+    for k, (x, y) in enumerate(pts):
+        n = []
+        for (x0, y0), (x1, y1) in ([(pts[k - 1], pts[k])] if k else []) + ([(pts[k], pts[k + 1])] if k + 1 < len(pts) else []):
+            s = math.hypot(x1 - x0, y1 - y0)
+            n.append(((y1 - y0) / s, -(x1 - x0) / s))
+        nx, ny = sum(q[0] for q in n) / len(n), sum(q[1] for q in n) / len(n)
+        m = nx * nx + ny * ny
+        out.append((round(x + d * nx / m, 4), round(y + d * ny / m, 4)))
+    return out
+
+
+def line(cu, net, layer, pts, w):
+    for a, b in zip(pts, pts[1:]):
+        cu.track(net, layer, a, b, w)
+
+
+def pair(cu, left, right, layer, middle, ends=((), (), (), ()), wg=stack.PAIR):
+    """A coupled pair along a middle line; `left` lies to the left of the way it is written. ends: the points each leg adds before and after (left before,
+    left after, right before, right after)."""
+    d = (wg[0] + wg[1]) / 2
+    line(cu, left, layer, list(ends[0]) + beside(middle, d) + list(ends[1]), wg[0])
+    line(cu, right, layer, list(ends[2]) + beside(middle, -d) + list(ends[3]), wg[0])
+
+
+def by_hand(cu, v, at):
+    """The converters' clocks and the Ethernet pairs. at: "ref.pin" -> its middle.
+
+    The clock buffer's outputs count counterclockwise, plus before minus, and so do the converters' inputs: seen from the board a pair between them always arrives
+    with its legs exchanged. Each clock therefore goes under the board once and changes sides at its first two vias, which stand one behind the other. The two
+    clocks have the same layers and the same count of vias. They run on the upper face, between ground and nothing, under the converters, and not on the
+    front beside the data lines."""
+    def via(net, x, y):
+        if not v.put(net, x, y, stack.VIA_FINE, 0.1):
+            raise SystemExit("no room for a via of %s at %.2f %.2f" % (net, x, y))
+    w = stack.PAIR[0]
+    # to U21: under U22 from north to south
+    x, y = 73.5, 12.85
+    (px, py), (nx, ny) = at["U20.9"], at["U20.10"]
+    line(cu, "CKA_P", "F.Cu", [(px, py), (px, y - 0.35), (x, y)], w)
+    line(cu, "CKA_N", "F.Cu", [(nx, ny), (nx, 12.25), (x + 0.42, 12.45), (x + 0.42, 13.1), (x, 13.55)], w)
+    via("CKA_P", x, y)
+    via("CKA_N", x, 13.55)
+    p, n = at["C2011.1"], at["C2012.1"]
+    pair(cu, "CKA_P", "CKA_N", "B.Cu", [(74.6, 13.9), (80.4, 13.9), (81.2, 14.7), (81.2, 32.4)], (((x, y),), ((p[0] + 0.3, 33.0), p), ((x, 13.55),), ((n[0], n[1] - 0.8), n)))
+    via("CKA_P", *p)
+    via("CKA_N", *n)
+    line(cu, "CKA_P", "F.Cu", [p, (p[0], p[1] - 0.45), at["R2011.1"]], w)
+    line(cu, "CKA_N", "F.Cu", [n, (n[0], n[1] - 0.45), at["R2011.2"]], w)
+    # to U22: a short way east
+    (px, py), (nx, ny) = at["U20.11"], at["U20.12"]
+    y = 12.3
+    line(cu, "CKB_N", "F.Cu", [(nx, ny), (nx + 0.28, y - 0.16), (75.3, y - 0.16), (75.56, y - 0.42), (76.2, y - 0.42), (76.62, y)], w)
+    line(cu, "CKB_P", "F.Cu", [(px, py), (px, y + 0.02), (px + 0.14, y + 0.16), (75.66, y + 0.16), (75.95, y)], w)
+    via("CKB_P", 75.95, y)
+    via("CKB_N", 76.62, y)
+    p, n = at["R2021.1"], at["R2021.2"]
+    line(cu, "CKB_P", "B.Cu", [(75.95, y), (75.95 + 0.42, y - 0.42), p], w)
+    line(cu, "CKB_N", "B.Cu", [(76.62, y), (77.4, y), (n[0] - 0.4, n[1]), n], w)
+    via("CKB_P", *p)
+    via("CKB_N", *n)
+    line(cu, "CKB_P", "F.Cu", [p, at["C2021.1"]], w)
+    line(cu, "CKB_N", "F.Cu", [n, at["C2022.1"]], w)
+    for tag, u in (("A", "U21"), ("B", "U22")):
+        for s, cap, pin in (("P", "1", "1"), ("N", "2", "2")):
+            a, b = at["C20%d%s.2" % (1 if tag == "A" else 2, cap)], at[u + "." + pin]
+            k = abs(b[0] - a[0])
+            line(cu, "CK%s_%sC" % (tag, s), "F.Cu", [a, (b[0], a[1] + k), b] if a[1] + k < b[1] - 0.4 else [a, (a[0], b[1] - 0.45 - k), (b[0], b[1] - 0.45), b], w)
+    for u in ("U21", "U22"):                                            # two pins held at ground, where the clock's lane leaves no room for their vias: to the chip's own pad
+        for pin in ("47", "48"):
+            (x, y), pad = at[u + "." + pin], at[u + ".65"]
+            line(cu, "GND", "F.Cu", [(x, y), (x, pad[1] + 2.9)], 0.2)
+    # Ethernet. In the jack pair 1 stands round pair 2, so pair 1 goes under the board; the other three stay on the front
+    d = (stack.PAIR[0] + stack.PAIR[1]) / 2
+
+    def west(net, pin, y0, hole, layer="F.Cu", x0=26.55, x1=20.6, start=None):
+        """From the chip's pin into the lane at y0 and on to the jack's hole."""
+        a, b = start or at[pin], at[hole]
+        pts = [a] if start else [a, (a[0] - 0.55, a[1])]
+        q = pts[-1]
+        pts += [(q[0] - abs(y0 - q[1]), y0)] if abs(y0 - q[1]) > 0.01 else []
+        k, turn = abs(b[1] - y0), b[0] if b[0] > 18 else 20.2           # the outer row's lines turn to their height before they pass the inner row
+        pts += [(turn + k, y0), (turn, b[1]), b]
+        line(cu, net, layer, pts, w)
+    west("MDI0P", "U40.1", 38.0, "J3.2")
+    west("MDI0N", "U40.2", 38.0 + 2 * d, "J3.3")
+    for net, pin, y in (("MDI1P", "U40.4", 39.85), ("MDI1N", "U40.5", 40.5)):
+        a = at[pin]
+        line(cu, net, "F.Cu", [a, (a[0] - 0.55, a[1]), (26.55, y)], w)
+        via(net, 26.55, y)
+    west("MDI1P", None, 40.3, "J3.4", "B.Cu", start=(26.55, 39.85))
+    west("MDI1N", None, 40.3 + 2 * d, "J3.7", "B.Cu", start=(26.55, 40.5))
+    west("MDI2P", "U40.6", 41.4, "J3.5")
+    west("MDI2N", "U40.7", 41.4 + 2 * d, "J3.6")
+    west("MDI3P", "U40.9", at["J3.8"][1], "J3.8")
+    west("MDI3N", "U40.10", at["J3.8"][1] + 2 * d, "J3.9")
+
+
 def planes(cu, fills=True):
     for name in stack.GROUND:
         cu.zone("GND", [name], WHOLE, 0, clearance=0.13, width=0.13, connect="tht", name="ground")
@@ -276,7 +377,9 @@ def planned(cu, pads, fills=True):
     ball_vias(v, pads)
     served_vias(v, pads)
     power_pours(cu, pads)
-    sense(cu, v, {"%s.%s" % (p[0], p[1]): p for p in pads})
+    by = {"%s.%s" % (p[0], p[1]): p for p in pads}
+    sense(cu, v, by)
+    by_hand(cu, v, {k: (p[3], p[4]) for k, p in by.items()})
     missed = pad_vias(cu, v, pads)
     print("   plane pads without a via of their own: %d%s" % (len(missed), (" (" + " ".join(missed[:80]) + ")") if missed else ""))
     return v

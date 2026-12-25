@@ -11,8 +11,8 @@ The balls inside a bank may be exchanged at layout; the bank, and the balls mark
 """
 VOLTS = {"0": "3.3", "1": "3.3", "2": "3.3", "3": "3.3", "6": "1.8", "7": "1.8", "8": "3.3"}
 
-_A = "B1 C1 D1 E1 F1 G1 B2 C2 E2 F2 G2 H2 C3 D3 E3".split()             # U21: D0 to D13, then the out-of-range line
-_B = "L1 N1 P1 R1 L2 M2 P2 R2 T2 L3 M3 N3 P3 R3 T3".split()             # U22
+_A = "E1 E2 E3 C2 D3 B1 B2 C3 C1 D1 F2 F1 G2 H2 G1".split()             # U21: D0 to D13, then the out-of-range line
+_B = "T3 R3 T2 R2 P3 P2 R1 P1 N3 N1 M3 L3 M2 L2 L1".split()             # U22
 BITS = ["D%d" % k for k in range(14)] + ["OR"]
 
 USE = {}
@@ -22,27 +22,27 @@ for tag, balls in (("A", _A), ("B", _B)):
 CLOCK_BALLS = {"CLK50P": "K1", "CLK50N": "K2", "ADA_DCO": "J1", "ADB_DCO": "M1", "ETH_RXC": "K16", "CLK25": "C8"}
 USE.update({
     "CLK50P": ("K1", "lvds"), "CLK50N": ("K2", "lvds"), "ADA_DCO": ("J1", "in"), "ADB_DCO": ("M1", "in"),
-    "ADC_SCLK": ("H5", "out"), "ADC_SDIO": ("J4", "io"), "ADC_CSA": ("J5", "out"), "ADC_CSB": ("K4", "out"),
+    "ADC_SCLK": ("J5", "out"), "ADC_SDIO": ("K4", "io"), "ADC_CSA": ("H5", "out"), "ADC_CSB": ("J4", "out"),
     # Ethernet
-    "ETH_RXC": ("K16", "in"), "ETH_RXD0": ("H15", "in"), "ETH_RXD1": ("G16", "in"), "ETH_RXD2": ("G15", "in"), "ETH_RXD3": ("F16", "in"),
-    "ETH_RXCTL": ("E16", "in"), "ETH_TXC": ("D16", "out"), "ETH_TXCTL": ("E15", "out"), "ETH_TXD0": ("C16", "out"), "ETH_TXD1": ("B16", "out"),
-    "ETH_TXD2": ("B15", "out"), "ETH_TXD3": ("C15", "out"), "ETH_MDC": ("F15", "out"), "ETH_MDIO": ("E14", "od"), "ETH_INT": ("F14", "in"),
-    "ETH_RST": ("D14", "od"),
+    "ETH_RXC": ("K16", "in"), "ETH_RXD0": ("F15", "in"), "ETH_RXD1": ("C16", "in"), "ETH_RXD2": ("D16", "in"), "ETH_RXD3": ("C15", "in"),
+    "ETH_RXCTL": ("G16", "in"), "ETH_TXC": ("E16", "out"), "ETH_TXCTL": ("F16", "out"), "ETH_TXD0": ("D14", "out"), "ETH_TXD1": ("B16", "out"),
+    "ETH_TXD2": ("B15", "out"), "ETH_TXD3": ("E14", "out"), "ETH_MDC": ("G15", "out"), "ETH_MDIO": ("F14", "od"), "ETH_INT": ("H15", "in"),
+    "ETH_RST": ("E15", "od"),
     # to the head
-    "SCK": ("A2", "out"), "MOSI": ("A3", "out"), "MISO": ("A4", "in"), "PLL_LE": ("B3", "out"), "ATT_LE": ("B4", "out"), "RAMP_TRIG": ("C4", "out"),
-    "RAMP_FLAG": ("A5", "in"), "LOCK": ("B5", "in"), "PA_EN": ("C5", "out"), "CAL_CHOP": ("A6", "out"), "TX_SEL0": ("B6", "out"), "TX_SEL1": ("C6", "out"),
-    "SDA": ("B7", "od"), "SCL": ("C7", "od"), "HEAD_EN": ("D4", "out"), "HEAD_FLT": ("D5", "in"),
+    "SCK": ("D4", "out"), "MOSI": ("B3", "out"), "MISO": ("B4", "in"), "PLL_LE": ("A4", "out"), "ATT_LE": ("D5", "out"), "RAMP_TRIG": ("C5", "out"),
+    "RAMP_FLAG": ("B5", "in"), "LOCK": ("D6", "in"), "PA_EN": ("C6", "out"), "CAL_CHOP": ("B6", "out"), "TX_SEL0": ("A6", "out"), "TX_SEL1": ("D7", "out"),
+    "SDA": ("C7", "od"), "SCL": ("B7", "od"), "HEAD_EN": ("A9", "out"), "HEAD_FLT": ("A7", "in"),
     # this board's own housekeeping
-    "DRV_EN": ("D6", "out"), "CLK_SEL": ("D7", "out"), "TEST_CLK": ("A7", "out"), "CLK25": ("C8", "in"),
-    "SYNC6": ("A9", "out"), "SYNC3": ("B9", "out"), "SYNC1": ("A10", "out"), "MON_SDA": ("B10", "od"), "MON_SCL": ("A11", "od"),
+    "DRV_EN": ("A2", "out"), "CLK_SEL": ("C4", "out"), "TEST_CLK": ("A3", "out"), "CLK25": ("C8", "in"),
+    "SYNC6": ("A13", "out"), "SYNC3": ("C12", "out"), "SYNC1": ("B10", "out"), "MON_SDA": ("A5", "od"), "MON_SCL": ("A12", "od"),
     # off the board
-    "GNSS_TX": ("B11", "out"), "GNSS_RX": ("A12", "in"), "GNSS_PPS": ("B12", "in"), "GNSS_MARK": ("C12", "out"), "AP_RX": ("A13", "in"),
+    "GNSS_TX": ("B11", "out"), "GNSS_RX": ("A10", "in"), "GNSS_PPS": ("B12", "in"), "GNSS_MARK": ("A11", "out"), "AP_RX": ("B9", "in"),
     # bank 3
-    "UART_TXD": ("P13", "in"), "UART_RXD": ("R12", "out"), "UART_RTS": ("T13", "in"),
-    "IMU_SCK": ("L16", "out"), "IMU_SDI": ("L15", "out"), "IMU_SDO": ("M15", "in"), "IMU_CS": ("M16", "out"), "IMU_INT1": ("N16", "in"), "IMU_INT2": ("P16", "in"),
-    "LED1": ("N14", "out"), "LED2": ("N13", "out"), "LED3": ("M14", "out"), "LED4": ("M13", "out"),
+    "UART_TXD": ("P15", "in"), "UART_RXD": ("M14", "out"), "UART_RTS": ("N14", "in"),
+    "IMU_SCK": ("M15", "out"), "IMU_SDI": ("M16", "out"), "IMU_SDO": ("N16", "in"), "IMU_CS": ("L15", "out"), "IMU_INT1": ("P16", "in"), "IMU_INT2": ("L16", "in"),
+    "LED1": ("M13", "out"), "LED2": ("R15", "out"), "LED3": ("N13", "out"), "LED4": ("P13", "out"),
     "FL_CS": ("N8", "out"), "FL_D0": ("T8", "out"), "FL_D1": ("T7", "in"), "FL_D2": ("M7", "io"), "FL_D3": ("N7", "io")})
-SPARE = dict(zip(("IO1", "IO2", "IO3", "IO4", "IO5", "IO6", "IO7", "IO8"), "P15 R16 R15 T15 T14 R14 P14 R13".split()))
+SPARE = dict(zip(("IO1", "IO2", "IO3", "IO4", "IO5", "IO6", "IO7", "IO8"), "R16 T15 P14 R14 T14 R13 T13 R12".split()))
 USE.update({k: (b, "io") for k, b in SPARE.items()})
 
 

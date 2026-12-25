@@ -57,6 +57,7 @@ FIXED = {
     "C5012": (42.88, 47.1, 180), "R5005": (42.88, 48.15, 180), "C5013": (42.88, 50.3, 180), "C5002": (42.88, 51.3, 180),
     "R5002": (45.75, 56.95, 180), "R5003": (47.8, 56.95, 0), "C5022": (49.8, 56.95, 0), "C5023": (53.4, 56.95, 180),     # the USB pair leaves between the middle two
     "U11": (58.5, 19.4, 90),
+    "C2207": (76.9, 13.3, 0),                                           # between the two clocks of the converters
     "C1041": (69.88, 32.1, 0), "C1045": (69.88, 33.2, 0), "C1044": (69.88, 34.3, 0), "C1009": (69.88, 35.4, 0), "C1003": (69.88, 36.5, 0),       # 1.8 V in one row, 1.1 V in the next: as their planes lie
     # the battery's way in: fuse, reverse-polarity transistor, shunt, suppressor
     "F1": (16.35, 11.0, 0), "Q1": (23.5, 7.9, 180), "R102": (31.2, 6.5, 270), "D1": (36.2, 3.6, 90), "C101": (8.9, 28.1, 180), "U8": (26.1, 13.75, 0),
@@ -406,7 +407,7 @@ def check(verbose=True):
         else:
             q = pad_boxes(b, c, F, at[b])[pb]
         d = min(gap(p, s) for p in pad_boxes(a, c, F, at[a])[pa] for s in q)
-        lim = 12 if a == "R5004" else 2.0 if a in ("R2101", "R2201") else 9.5 if b == "U10" else 5.0 if a == "C103" else 4.2 if (a, b) in (("D2", "U1"), ("L1", "U1")) else 1.6 if w >= 5 else 3.0 if w >= 4 else 5.0 if w >= 2.5 else 1e9
+        lim = 12 if a == "R5004" else 2.0 if a in ("R2101", "R2201") else 9.5 if b == "U10" else 5.0 if a == "C103" else 3.2 if a == "R206" else 4.2 if (a, b) in (("D2", "U1"), ("L1", "U1")) else 1.6 if w >= 5 else 3.0 if w >= 4 else 5.0 if w >= 2.5 else 1e9
         if d > lim:
             far.append("%s.%s is %.1f mm from %s.%s (wanted under %.1f)" % (a, pa, d, b, pb, lim))
     if verbose:
