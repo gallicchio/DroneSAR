@@ -1282,3 +1282,40 @@ Both were found by reading the drawn sheets against the data sheets. No automati
 - The README and the notes on the three parts to consign (Prompts 16 and 17) are done and committed. Apply to JLCPCB before buying the parts.
 
 The pictures with the antennas are still rendering in full quality; I'll send them when they are done.
+
+## Response 18 to 22, second part 2026-12-25 00:22 - 04:51 Claude Opus 5.6
+
+**The digitizer's schematic is finished and its board is routed: all 338 nets joined, KiCad's rules 0 errors and 0 warnings. Two reviewers who did not draw it are reading it now.** The antenna
+panel is solved whole with its final sizes, and the pod has a fence between the two panels. Nothing is ordered or pushed.
+
+### The digitizer
+
+- **The schematic**: 12 sheets and a block diagram, its netlist the circuit's pin for pin. A third fault came out of the last reading: the pull-up of the USB chip's memory stood on the wrong side of a
+  resistor, so a zero was read as up to 0.90 V where 0.8 is the limit. ECP5-2ADC-2DAC has the same.
+- **The board**: 100 by 66 mm, six layers. I checked it from a fresh copy with none of KiCad's rules switched off: no net differs from the schematic. Both ground planes are whole and the fast lines have
+  ground under them all the way. Its socket lies on the head's 40 pins, net for net, and the pod has no clash with it.
+- **It was held against the data sheets' layout sections**, with distances measured in the file: 53 rules, 13 not followed, each with its reason (`digitizer/docs/LAYOUT_REVIEW.md`).
+- **The FPGA's balls were tried with the real tools**: a design that uses all 109 signal lines is placed, routed and packed, and six planted faults are refused (`gateware/digitizer_pins.py`). The tools
+  accept double-rate cells on balls that have none, so the script checks that itself.
+- **What I had to send back**: the project file held none of the board's rules, 15 capacitors had another footprint in the schematic, and one clock line changed sides 3 mm from the nearest ground via.
+- **The battery lead needs a fuse of its own at the pack.** The digitizer's fuse can break 50 A at most, and a flight pack gives more than that into a short.
+
+### The antennas and the pod
+
+- **Two panels side by side do not keep V from V well enough.** Computed at 216 mm: 50 dB from V to V where 56 is asked, 67 or more in the other three ways. In the image that is 1.5 to 2 dB more noise in one
+  channel of four, because the leads are short and most of the leaked noise cancels in the mixer.
+- **A fence cures it**: an aluminium sheet of 90 by 43 by 1 mm on the two tubes. Two panels solved whole at 150 mm have 47 dB without it and 57 with it. At the pod's own 216 mm it is being solved.
+- **The V jack's match**: 10.7 dB at the band's low edge at first; the feed's own reflection was the cause, and with the feed mended it is 16.8 dB or better over the band, the H jack 15.7.
+- The pod is now 320 by 125 by 99 mm and 514 g, half of that from estimates. Two checks are new: no metal within 13 mm of a panel's back, where the lines are bare, and the fence itself. Ten planted
+  faults are found.
+
+### Under way
+
+The two reviews (a fresh Claude agent, and Kimi K3.1 Pro with a cap of $8), the digitizer's order package, and the antenna solver's own error held against a measured antenna. Then the final pictures.
+
+Lessons from this went to ai-pcb-design in two local commits.
+
+Sources: the makers' data sheets, listed in docs/DATASHEETS.md; the solver's results in `antenna/sim/results/`; [Multicomp's RG-402](https://www.farnell.com/datasheets/3759376.pdf),
+[Pasternack's](https://www.pasternack.com/images/ProductPDF/RG402-U-FT.pdf) and [Fairview's RG316-DS](https://fairviewmicrowave.com/images/productPDF/RG316-DS.pdf) for the leads;
+[SparkFun's ZED-F9P](https://www.sparkfun.com/products/16481); [a listing of the Tarot X6](https://rcdrone.top/products/tarot-x6-tl6x001-hexarotor-frame);
+[Raspberry Pi's M.2 HAT+](https://www.raspberrypi.com/documentation/accessories/m2-hat-plus.html).
