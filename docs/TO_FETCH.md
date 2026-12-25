@@ -56,7 +56,7 @@ Each with why it matters and what waits on it. Papers and other people's files g
 |---|---|
 | The Tarot X6's rails: diameter, distance between them, length, and how far the legs' tops stand from the middle; what hangs there now | The pod's top plate has slots for clamps and no clamps yet; no shop's page gives the rails ([MECHANICS.md](MECHANICS.md)) |
 | The SparkFun ZED-F9P module you would fly: its holes, and which way its SMA looks | It is drawn from the shop's outline, 43.5 by 43.2 mm; the holes are a guess |
-| A straight and a right-angle SMA plug for 0.141 in cable: length from the nut's face to where the cable comes out | The leads' lengths rest on 10 and 12 mm, estimates |
+| A straight and a right-angle SMA plug for 0.141 in cable: length from the nut's face to where the cable comes out | The leads' lengths rest on estimates: 12 mm for the straight plug; 8.6 mm up and 8 mm out for the right-angle one |
 
 ## To buy
 

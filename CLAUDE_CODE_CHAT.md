@@ -1230,3 +1230,55 @@ Two lessons went to ai-pcb-design (local commit): how to make such pictures, and
 
 Sources: JLCPCB's parts search, 23:20; [Newark](https://canada.newark.com/analog-devices/adl5380acpz-r7/i-q-demodulator-400mhz-6ghz-lfcsp/dp/49AK8460), [Farnell](https://no.farnell.com/en-NO/analog-devices/adl5380acpz-r7/i-q-demodulator-400mhz-6ghz-lfcsp/dp/4030629)
 and [LCSC](https://www.lcsc.com/product-detail/C579152.html) for the ADL5380's export number, a web search's summary for the HMC431's, which did not say which listing, [Future Electronics](https://www.futureelectronics.com/p/9126060) for the balun's.
+
+## Prompt 18 (2026-12-24, 23:23)
+
+> Make a 3D renter of the whole stack: Raspberry Pi, ECP5 digital board, and this analog top part.
+
+## Prompt 19 (2026-12-24, 23:27)
+
+> Has the digitizer board been design and a PCB made? What about the antennas? What about how everything will connect together mechanically, especially antenna placement and cabling? If not, start all of those things now.
+
+## Prompt 20 (2026-12-24, 23:30)
+
+> As you design, remember that you should use ~/pcbs/ai-pcb-design and update it as you learn things. Don't repeat past mistakes.
+
+## Prompt 21 (2026-12-24, 23:57)
+
+> Great stack rendering. Keep going with that and with renderings that include the antennas.
+
+## Prompt 22 (2026-12-25, 00:00)
+
+> Spend the time you need to spend to get the digital board's schematic and PCB right.
+
+## Response 18 to 22, first part 2026-12-24 23:24 - 2026-12-25 00:22 Claude Opus 5.6
+
+**No to all three, when you asked: the digitizer had a checked circuit and no drawing or board, the antennas had one patch solved, and nothing said how it all goes together. All three are under way now, and the work goes on.** Nothing is ordered or pushed.
+
+| | where it is now |
+|---|---|
+| Digitizer, schematic | Drawn: 12 sheets and a block diagram. KiCad's electrical check has no errors, and its netlist matches the circuit pin for pin. The review against the data sheets goes on |
+| Digitizer, board | Every part placed once, nothing routed. It was too tight, so it is being placed again on a board 8 mm deeper, 100 by 66 mm; the head's connector and the four holes stay where they are |
+| Antennas | The copper of both boards of a panel is generated. The feed works on paper; the solver has no result for the whole panel yet, nor for how much one panel leaks into the other |
+| Mechanics | The whole pod is drawn and tested for clashes at three leans of the antennas: none. It was tested with the digitizer's first placement and with a trial of the deeper board |
+
+### Two faults in the digitizer's circuit
+
+Both were found by reading the drawn sheets against the data sheets. No automatic check could have seen them.
+
+- **The FPGA could have switched off its own supply.** A bad image in its memory would have dropped the 3.3 V again and again, and the USB chip that would replace the image runs from the same 3.3 V. Mended with a capacitor in each of two lines.
+- **The 6 V converter would not have followed its clock.** The maker's figure wires it differently from how we read the text. The mending is one value and a rule for the FPGA's clock pulse; it is being checked now.
+
+### The pod
+
+- Two equal antenna panels stand 216 mm apart on two tubes, with the three boards between them, looking sideways and 12 degrees down (8 to 20 can be set). The aircraft flies sideways, so its legs stay out of the beam.
+- The four coaxial leads are 4 to 9 cm long.
+- It is 320 x 108 x 95 mm and about 500 g, half of that from estimates. That is fine for the Tarot, and too heavy for the 350 g I had set for a 7-inch aircraft.
+- An aluminium plate takes the heat from the head's back. The amplifier then comes to 148 C computed, limit 170. My earlier 128 C rested on a guessed plate. An amplifier at the top of its data sheet's current would still pass the limit.
+
+### Yours, when you have time
+
+- Measure the Tarot's rails: diameter, distance apart, length. The pod's top plate has slots for clamps but no clamps yet.
+- The README and the notes on the three parts to consign (Prompts 16 and 17) are done and committed. Apply to JLCPCB before buying the parts.
+
+The pictures with the antennas are still rendering in full quality; I'll send them when they are done.
