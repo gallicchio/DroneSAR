@@ -170,7 +170,7 @@ What they say:
   2026-12-24: the first version of this line said a tenth of a watt was enough everywhere.) With 10 dBi antennas the ground at 1 km is
   some 3 to 5 dB over the noise co-polarized and under it cross-polarized, so the quad-pol picture ends near 600 to 700 m. Four times
   the power buys only 4 dB, because the leakage's noise rises with it. **Antennas of 14 dBi buy 8 dB**, and better isolation buys
-  back what the leakage took. Both are free today: no antenna has been designed.
+  back what the leakage took. (Our own panel, as solved on 2026-12-25: 13.4 to 14.2 dBi, and 56 dB between two of them on the pod.)
 - **The amplifier's heat hardly follows its power**: 1.75 W idle, 2.3 W at 100 mW, 2.8 W at 250 mW (its data sheet's efficiency
   curve). Backing it off helps the neighbours and the leakage, not the heat.
 - **The data rate is small** once the FPGA decimates: 24 MB/s, against Forstén's 75 MB/s of
@@ -285,8 +285,9 @@ still not ordered: it found two that wanted an answer in writing and none that c
   the amplifier has no isolator. (10 dBi and 50 by 60° were his horn's figures, carried over.)
   **Begun on 2026-12-24** ([docs/ANTENNA.md](docs/ANTENNA.md)): square patches over 3 mm of air, each fed through two slots in the
   ground of a feed board behind it, one slot a polarization; four of them, 2 by 2, as a panel of about 13.5 dBi and 37 by 36°,
-  and eight, 4 by 2, as one of 16 dBi and 19 by 36° (`sim/antenna_plan.py`; one patch is solved in `antenna/sim/element.py`, with its two ports 45 dB
-  apart and a match as wide as the band, not yet centred on it; the panel is not). A vertical baseline of 0.2 m gives
+  and eight, 4 by 2, as one of 16 dBi and 19 by 36° (`sim/antenna_plan.py`). **The panel of four is drawn as two boards and solved whole (2026-12-25)**: 13.9 to
+  14.2 dBi for H and 13.4 to 13.5 for V, return loss 16 dB or better over the band, all computed. The first two are a trial, and can be trimmed with shims.
+  A vertical baseline of 0.2 m gives
   heights good to a few metres only (the height of one fringe is 126 m at 500 m): single-pass interferometry is a demonstration,
   and repeat passes are the instrument.
 - **Navigation.** RTK or PPK from the payload's own receiver; the Cube Orange's log for
@@ -491,10 +492,9 @@ Tasks 1 to 5 (stage 0's models, the survey, the interface, the schematic) were d
    [HEAD_INTERFACE.md](docs/HEAD_INTERFACE.md) lists what it must do: 50 MS/s, three more low-pass poles, the synthesizer's rules, a way out for the head's heat.
    Its power comes in on one XT60 from a 4S to 6S pack (12.0 to 25.2 V): a fuse and a suppressor there, one switching converter to
    6 V kept out of 50 kHz to 5.6 MHz, and the filtered battery passed to the head's V12 pin as it is.
-3b. The antennas ([docs/ANTENNA.md](docs/ANTENNA.md)), the largest lever left on the image. Begun: the plan's numbers and one patch in the
-   field solver, its two ports 45 dB apart and both matched to 14 dB over the whole band (a model, on a mesh that sets its
-   frequency to a third of a percent; the patch is 18.17 by 18.39 mm). Next: the panel of four with its two feed networks, what it radiates
-   backwards, and two panels side by side for the isolation between them; then boards generated as the head's are.
+3b. The antennas ([docs/ANTENNA.md](docs/ANTENNA.md)), the largest lever left on the image: **the panel of four has its two boards, drawn from a generator and
+   solved whole, and so has the pair as the pod holds it (2026-12-25).** All computed. Next: a price for the feed board on RO4350B; two panels ordered **as a trial**, with spacers of
+   2.5 mm and shims beside the 3.0 mm ones; both jacks on the network analyzer, trimmed as ANTENNA.md says; then TX V into RX 2 on the pod, with the fence and without.
 3c. The X-band head ([docs/XBAND.md](docs/XBAND.md)). Begun: the plan and the candidate parts. **First its passive hardware, for the
    8720ES while Jason has it (until May 2027): the X-band panel, and a coupon of the head's six layers with a line, two launches, the
    divider and the filters' lands.** The head's schematic waits on one data sheet nobody could open; its receiver chip is taken at
