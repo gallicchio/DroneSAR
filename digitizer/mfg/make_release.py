@@ -69,6 +69,7 @@ H = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(H)
 import footprint_check as FC                                            # noqa: E402
 import jlc_api                                                          # noqa: E402
+import parts_survey                                                     # noqa: E402
 import kienv                                                            # noqa: E402
 import check_order_notes                                                # noqa: E402
 from sexp import parse, kids, kid, val                                  # noqa: E402
@@ -91,7 +92,7 @@ THROUGH = {"XT60PW": "JLCPCB. The battery's plug: two 2.9 mm pins on wide copper
            "RJ45": "JLCPCB. Keyed by its two posts, so it cannot stand wrong",
            "USB_C": "JLCPCB, with the surface parts: its four stakes are soldered by the paste in their slots",
            "PinHeader": "JLCPCB. A header of its own length, cents; either way round"}
-FEW = 1000                                              # fewer free than this: ask again within the hour, and tools/consign.py shows it
+FEW = 1000                                              # fewer free than this: tools/consign.py shows it
 NEAR = 3.0                                                              # mm from the edge within which a surface-mounted part forbids a tab beside it
 TAB = 5.0                                                               # mm: a stretch shorter than this takes none
 
@@ -283,18 +284,21 @@ def values(smt, refresh):
     return bad + H.ratings(milli, C, ask)
 
 
+def ask(codes):
+    """Every answer older than an hour is asked again, four at a time. A free number can change by hundreds in hours (2026-12-25: the FT2232HL from 100 fewer than none to 893,
+    the INA226 from 804 to 39), and a part of which there were plenty this morning is not asked after by a rule that looks at the thin ones."""
+    now = datetime.datetime.now().astimezone()
+    old = [c for c in sorted(set(codes)) if (now - datetime.datetime.fromisoformat(jlc_api.by_code(c)[1])).total_seconds() > 3600]
+    if old:
+        parts_survey.fetch(old, refresh=True, page=5)
+
+
 def supply(c, a_board, boards):
-    """(record, when it was asked, how many are free, how many an order must take). "Free" is the shelf less what other orders hold; an order can have no more. It can change by
-    hundreds in hours (2026-12-25: the FT2232HL from 100 fewer than none to 893, the INA226 from 804 to 39), so a code of which there are few is asked anew if the answer is an hour old."""
-    for fresh in (False, True):
-        p, ts = jlc_api.by_code(c, refresh=fresh)
-        p = p or {}
-        buy = max(jlc_api.order_qty(p, a_board * boards), int(p.get("leastPatchNumber") or 0))
-        shelf = int(p.get("stockCount") or 0)
-        free = min(shelf, int(p["canPresaleNumber"]) if p.get("canPresaleNumber") is not None else shelf)
-        if free >= max(FEW, 20 * buy) or (datetime.datetime.now().astimezone() - datetime.datetime.fromisoformat(ts)).total_seconds() < 3600:
-            break
-    return p, ts, free, buy
+    """(record, when it was asked, how many are free, how many an order must take). "Free" is the shelf less what other orders hold; an order can have no more."""
+    p, ts = jlc_api.by_code(c)
+    p = p or {}
+    shelf = int(p.get("stockCount") or 0)
+    return p, ts, min(shelf, int(p["canPresaleNumber"]) if p.get("canPresaleNumber") is not None else shelf), max(jlc_api.order_qty(p, a_board * boards), int(p.get("leastPatchNumber") or 0))
 
 
 def stock(smt, assembled):
@@ -563,6 +567,7 @@ def build(boards=5, assembled=2, refresh=False, pcb=None, netlist=None, out=None
     plant("parts", out, rows)
     smt, by = H.write_bom([r for r in rows if r["cls"] == "smt"])
     os.remove(os.path.join(out, "hand_solder.csv"))                     # nothing is left for a hand
+    gather("asking JLCPCB", ask, [r["lcsc"] for r in smt], default=None)
     faults += gather("reading JLCPCB's records", values, smt, refresh, default=[])
     short, few = gather("asking the stock", stock, smt, assembled, default=([], []))
     faults += short
@@ -631,6 +636,7 @@ def stale():
 def shelf(boards=2):
     """The parts of which JLCPCB has few, asked now: tools/consign.py prints this under the head's."""
     codes = collections.Counter(p.type.lcsc for r, p in CI.build().parts.items() if p.type.prefix != "TP" and not p.dnp)
+    ask(codes)
     for c, n in sorted(codes.items()):
         p, ts, free, buy = supply(c, n, boards)
         if free < max(FEW, 20 * buy):

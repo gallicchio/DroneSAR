@@ -92,13 +92,13 @@ def digitizer(boards):
     """Every line with what is on JLCPCB's shelf and what of that is free to order: the two are not the same, and an order can have only the second."""
     sys.path.insert(0, os.path.join(ROOT, "digitizer", "mfg"))
     import jlc_api
-    import make_release as R                                            # its question to the shelf, asked anew where there are few
+    import make_release as R                                            # its question to the shelf: no answer older than an hour
     c, lines = circuit.build(), collections.OrderedDict()
     for ref, p in c.parts.items():
         if p.type.prefix == "TP" or p.dnp:
             continue
         lines.setdefault((p.type.lcsc, p.type.mpn, p.type.footprint.split(":")[-1]), []).append((ref, p.value))
-    S.fetch(sorted({k[0] for k in lines}), page=5)                      # four at a time into the day's cache
+    R.ask([k[0] for k in lines])
     count = collections.Counter()
     for (code, _, _), who in lines.items():
         count[code] += len(who)
