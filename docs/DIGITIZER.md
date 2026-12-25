@@ -3,12 +3,15 @@
 The board under the radio head. It takes the head's four signals, turns them into numbers at 50 MS/s, thins them out, and sends them to the
 recorder by Ethernet with the time and the motion they belong to. It also feeds and commands the head.
 
-**Status, 2026-12-24: the circuit exists as a checked netlist (`digitizer/gen/circuit.py`, 431 parts). There is no drawn schematic, no layout and
-no FPGA design for this board yet, and nothing is ordered. Every number here is computed or from a data sheet; nothing is measured.**
+**Status, 2026-12-25: the circuit is checked (`digitizer/gen/circuit.py`, 433 parts, 338 nets) and drawn: 12 sheets and a block diagram
+(`digitizer/hardware/DroneSAR-D.kicad_sch`), KiCad's rules 0 errors and 0 warnings, its netlist the same as the circuit's, pin for pin. The board is placed and
+not routed. There is no FPGA design for this board yet, and nothing is ordered. Every number here is computed or from a data sheet; nothing is measured.**
 Parts for one board cost $149 at JLCPCB's prices that day, half of it the two converters.
 
     python3 digitizer/gen/circuit.py            the circuit's own checks, and the power tree
-    python3 tools/prove_digitizer.py            can those checks fail? 45 planted faults; "sweep": every neighbouring pin pair exchanged
+    python3 tools/prove_digitizer.py            can those checks fail? 49 planted faults; "sweep": every neighbouring pin pair exchanged
+    python3 digitizer/gen/draw.py               the drawn schematic, KiCad's rules, its netlist against the circuit (30 s); --only NAME: one sheet as a picture
+    python3 digitizer/gen/prove_draw.py         ten faults planted in copies of the sheets (15 s)
     $EM sim/digitizer_frontend.py               from the head's pair to the converter
     python3 sim/digitizer_power.py              the supplies: ripple, stability, heat
 
@@ -55,6 +58,8 @@ transmitter's own leakage does. Until the FPGA runs, each converter runs on a re
 Computed: 0.05 mV of ripple at the head, where 10 mV is allowed; 41 mV of dip when the amplifier is keyed; 14 W from the battery in use, 20 W at most.
 Many of the loads behind that are estimates, marked in the script.
 
+- **The lead needs a fuse of its own at the pack.** F1 on this board breaks at most 50 A, and a flight pack gives more than that into a short. F1 protects the board; the
+  fuse at the pack protects the lead and the aircraft.
 - **The reverse protection stands before the suppressor**, so a battery put in backwards blows no fuse: the transistor simply stays off.
 - **The head's 6 V has a switch** (TPS259470): off until the FPGA asks, limited to about 2.5 A, and off above 6.4 to 6.9 V, since the head stands 7.0 V.
 - **Every supply can be read** over one bus, with the battery's voltage and current. ECP5-2ADC-2DAC had nothing of the kind.
@@ -84,19 +89,41 @@ test is the mechanical one: of 521 exchanges of neighbouring pins 512 are found 
 all 204 omissions of a resistor, coil or bead. The pin tables of ten chips were also held against KiCad's own symbols, and agree.
 
 **What none of this sees**: a missing bypass capacitor, a wrong footprint, a data sheet misread the same way twice, and whether the parts do what their
-sheets say. The AD9251, TPS259470 and HR911130A have no exact footprint in KiCad; theirs are still to be drawn from the makers' drawings.
+sheets say. The AD9251, TPS259470 and HR911130A have no exact footprint in KiCad; theirs and the XT60's are drawn from
+the makers' drawings and measured back (`digitizer/gen/footprints_d.py`).
+
+### What reading the drawn sheets found
+
+On 2026-12-25 each sheet was read against the data sheets, block by block, and three faults came out that no rule had caught. All three are mended, each is a check now, and each check was tried on a
+planted fault.
+
+| fault | what would have happened | mended by |
+|---|---|---|
+| The FPGA's lines SYNC3 and SYNC1 went straight to the enable pins of the converters that feed the FPGA | An image in the flash whose pin rests low for 10 us switches the 3.3 V off, loads again and does it again. The USB chip that would replace the image runs from the same 3.3 V | a capacitor in each line (C207, C307) and another divider: the pin comes back over its threshold within 6.6 us, whatever the FPGA does |
+| SYNC6 reached the 6 V converter through 10 pF as a square | A square through a capacitor centres on 0 V: 1.0 V high where up to 2.0 is needed, -1.7 V low where -0.3 is allowed. The converter would not have followed, and its ripple would have stood among the echoes | 18 pF, and narrow pulses instead of a square (rule 4) |
+| The pull-up of the USB chip's memory stood on the wrong side of the 2.2 k | A zero read as up to 0.90 V where 0.8 V is the limit | the resistor moved to the memory's side. ECP5-2ADC-2DAC has it as ours had |
+
+**Two of the three had passed a reading of the text and showed in the maker's figure.** The first two are one lesson: ask of every pin of the FPGA whether it can take away what the FPGA needs to be loaded again.
 
 ## Rules for the FPGA's design
 
 1. The drivers (`DRV_EN`) stay off until the converters have their supply.
 2. The head's switch (`HEAD_EN`) comes on first, and only then may any line to the head go high: `gateware/rtl/head_ctrl.v` keeps that rule already.
 3. The converters are set over the serial port before use, and each group of settings needs a write of 0x01 to register 0xFF to take effect. The port then stays silent while recording.
-4. The clocks to the three supplies start once the 50 MHz is steady, at 45 to 55 % duty, and go back to floating if it stops.
+4. The clocks to the three supplies start once the 50 MHz is steady. **SYNC3 and SYNC1 are 50 % squares, 50 MHz over 50. SYNC6 is a pulse of 60 to 100 ns every 2 us, never a square**; its converter
+   switches on at the pulse's end. When the 50 MHz stops they rest, high or low: the capacitors make either harmless.
 5. The bench clock is off whenever the head's is in use.
 6. A pin that is only read is an `input`, never an `inout` left alone or assigned a plain `1'bz`: yosys ties such a bit to 0, and the FPGA then drives the pin low. The build
    stops on it with `gateware/check_inout.py`, as the head's does. (Found on ECP5-2ADC-2DAC, 2026-12-24; tried here with the same yosys)
+7. After `HEAD_EN` the head's lines wait 30 ms. After an overvoltage the head's switch raises no flag: take `HEAD_EN` low and lift it again.
+8. `ETH_RST` low for 10 ms, then 50 ms before the first word. The gigabit lines need `SLEWRATE=FAST` and a delay on the receiving side.
+9. No pull-up on `IMU_INT1`: the motion sensor reads that pin as it wakes. At most 8 global clocks.
+10. The headers J7 and J8 are not on the FPGA's top side: drive nothing into them while the board is off.
 
 ## Next
 
-The drawn schematic, the three footprints, then the layout: the head's outline (100 by 58 mm), holes and connector are fixed, and the converters go beside the
-FPGA's left edge. Before that, Jason reads this page and asks.
+The layout. The holes, the connector and the north edge are the head's; the board is 8 mm deeper to the south (100 by 66 mm), because at 58 the parts fitted only on paper and left no room for vias and
+copper. Nearly everything stands on the lower face, and the file is drawn as seen from there; 27 small capacitors stand on the upper face behind the chips they serve. Then the gateware. Jason reads this page and asks.
+
+On the bench: how steeply the FPGA's 2.5 V rises (30 mV/us at most), the levels at the three converters' clock pins, the order in which the supplies start. The pin of the 6 V converter is
+taken as 2 to 6 pF, an estimate, and its first pulse comes within 0.03 V of the pin's rating.

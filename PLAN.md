@@ -486,8 +486,7 @@ Tasks 1 to 5 (stage 0's models, the survey, the interface, the schematic) were d
    [docs/reviews/2026-12-24-before-the-order.md](docs/reviews/2026-12-24-before-the-order.md). In short: buy the three parts to consign and the
    jacks, frames and header that are soldered by hand ([docs/PARTS.md](docs/PARTS.md)); build the release again on the day; read the placement
    preview against `PLACEMENT_CHECKS.txt`; read the drilling charge off the cart; look for the filled holes in the production file.
-3. The digitizer, DroneSAR-D: **its circuit is made and checked (2026-12-24, [docs/DIGITIZER.md](docs/DIGITIZER.md)); next its drawn schematic, three
-   footprints and the layout.** The head's outline, holes and connector are fixed now, and
+3. The digitizer, DroneSAR-D: **its circuit is made, checked and drawn (2026-12-25, [docs/DIGITIZER.md](docs/DIGITIZER.md)); its layout is under way.** The head's outline, holes and connector are fixed now, and
    [HEAD_INTERFACE.md](docs/HEAD_INTERFACE.md) lists what it must do: 50 MS/s, three more low-pass poles, the synthesizer's rules, a way out for the head's heat.
    Its power comes in on one XT60 from a 4S to 6S pack (12.0 to 25.2 V): a fuse and a suppressor there, one switching converter to
    6 V kept out of 50 kHz to 5.6 MHz, and the filtered battery passed to the head's V12 pin as it is.

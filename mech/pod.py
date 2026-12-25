@@ -316,6 +316,8 @@ def copper(rings, z0, z1):
     for x in (-q, q):
         for y in (-q, q):
             s = s.cut(P.rod(3.2, (x, y, -1), (x, y, 1)))
+    e = PANEL["size"] / 2
+    s = s.common(P.box(-e, -e, -1, e, e, 1, PANEL["corner"]))            # the laminate's round corners
     s.translate(V(0, 0, z0))
     return s
 
@@ -337,8 +339,7 @@ def arm():
         r = GLASS["d"] / 2 + 3.5
         ear = -1 if v > 0 else 1                                        # the pinch screws' ears toward the panel's middle
         ring = Part.makeCylinder(r, 12, V(-6, v, TUBE_W), V(1, 0, 0)).fuse(P.box(-6, v - r, TUBE_W, 6, v + r, -h - 0.5))
-        ring = ring.fuse(P.box(-6, *sorted((v, v + ear * (r + 7))), TUBE_W - 4, 6, sorted((v, v + ear * (r + 7)))[1], TUBE_W + 4) if False else
-                         P.box(-6, min(v, v + ear * (r + 7)), TUBE_W - 4, 6, max(v, v + ear * (r + 7)), TUBE_W + 4))
+        ring = ring.fuse(P.box(-6, min(v, v + ear * (r + 7)), TUBE_W - 4, 6, max(v, v + ear * (r + 7)), TUBE_W + 4))
         s = s.fuse(ring)
         s = s.cut(Part.makeCylinder(GLASS["d"] / 2 + 0.1, 14, V(-7, v, TUBE_W), V(1, 0, 0)))
         s = s.cut(P.box(-7, min(v, v + ear * 40), TUBE_W - 0.6, 7, max(v, v + ear * 40), TUBE_W + 0.6))

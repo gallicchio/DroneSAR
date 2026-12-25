@@ -28,7 +28,7 @@ LOOK = {
     "tube": ((0.60, 0.58, 0.44), 0, 0.35, 0), "laminate": ((0.62, 0.58, 0.42), 0, 0.5, 0), "thin board": ((0.012, 0.16, 0.06), 0, 0.30, 0), "patch": ((0.93, 0.62, 0.35), 1, 0.30, 0), "airframe": ((0.13, 0.14, 0.16), 0, 0.42, 0), "beam": ((0.10, 0.45, 0.95), 0, 0.6, 0), "propeller": ((0.05, 0.05, 0.06), 0, 0.5, 0), "carbon": ((0.02, 0.02, 0.022), 0, 0.35, 0), "red wire": ((0.55, 0.01, 0.01), 0, 0.5, 0),
 }
 # view -> azimuth of the camera (0: from the header's edge, the south; 90: from the receive jacks, the east), its height, lens in mm
-VIEWS = {"above": (-38, 27, 90), "below": (-38, -28, 90), "side": (-90, 4, 120), "pod": (150, 22, 90), "podback": (-30, 24, 90), "podside": (90, 2, 120), "flying": (142, 5, 70), "apart": (-38, -30, 90), "panel": (36, 18, 100), "panelback": (152, 16, 100)}
+VIEWS = {"above": (-38, 27, 90), "below": (-38, -28, 90), "side": (-90, 4, 120), "pod": (150, 22, 90), "podback": (-30, 24, 90), "podside": (90, 2, 120), "flying": (142, 11, 70), "apart": (-38, -30, 90), "panel": (36, 18, 100), "panelback": (152, 16, 100)}
 # the picture "apart": how far each thing is moved up or down, by the beginning of its name; a board by its own name
 APART = {"head": 62, "header": 62, "heat": 34, "washer": 34, "standoff head": 16, "digitizer": 0, "socket": 0, "J": 0, "standoff digitizer": -26, "carrier": -40, "standoff pi": -52,
          "screw pi low": -92, "screw pi": -30, "nut": -54, "converter": -52, "pi ": -72}

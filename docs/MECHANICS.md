@@ -119,7 +119,7 @@ air's part is a guess), with 40 C around it:
 
 | other leads | from | to |
 |---|---|---|
-| battery | an XT60 split off the aircraft's 4S to 6S pack | the digitizer's XT60 at the west edge, and the Raspberry Pi's converter |
+| battery | an XT60 split off the aircraft's 4S to 6S pack, **with a fuse of its own at the pack** (the digitizer's breaks 50 A, a pack gives more) | the digitizer's XT60 at the west edge, and the Raspberry Pi's converter |
 | 5 V | converter | the Raspberry Pi's USB-C, south side, 10 cm |
 | Ethernet | the digitizer, west edge | the Raspberry Pi, west edge: a loop that stands 37 mm out with short boots |
 | GNSS | the digitizer's 6-pin plug | the ZED-F9P module under the mount |
@@ -169,8 +169,8 @@ It has found, so far: the sketch's Ethernet jack and XT60 facing into the board;
 
 ## Open
 
-1. **The digitizer is still being laid out.** The check runs on its board file as it is each time; when a connector or its edge moves, run it again. A board 8 mm deeper to the south, which
-   its layout asks for, was tried and fits.
+1. **The digitizer is still being laid out.** The check runs on its board file as it is each time; when a connector or its edge moves, run it again. The board is 8 mm deeper to the south than the head
+   (100 by 66 mm), and fits.
 2. The rails of the Tarot; the frame of a 7-inch aircraft if one is chosen.
 3. The plugs, the converter, a drive for the Raspberry Pi (its board goes under the Raspberry Pi and adds some 22 mm): choose, measure, put into `mech/parts.py`.
 4. A cover against rain and dust. None is drawn; it must not close the gap's north side, nor lie in front of the panels.
