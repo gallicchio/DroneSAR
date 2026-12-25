@@ -2,7 +2,7 @@
 """The solved feed joined to the solved patches: which of the two sets the match at a jack, and how far it moves with what cannot be held. COMPUTED.
     PY=~/.local/micromamba/envs/em/bin/python
     $PY antenna/sim/join.py H|V FORWARD BACKWARD QUAD [WHOLE]     the parts, joined, against the panel solved whole
-    $PY antenna/sim/join.py H|V FORWARD BACKWARD QUAD tol         with the permittivity, the air gap and the patch board's place changed
+    $PY antenna/sim/join.py H|V FORWARD BACKWARD QUAD WHOLE tol   with the permittivity, the air gap and the patch board's place changed (t_*.json: one patch each)
 
 FORWARD: solve_panel.py feed, driven at the jack; BACKWARD: the same with ends=1, driven from the four slots' places together, as the patches do;
 QUAD: solve_panel.py quad, the four patches without a feed, all driven. The feed is then a two-port between the jack and "four slots alike": S11 and
@@ -77,14 +77,14 @@ def main(argv):
     row("the feed alone, from the slots, dB", cd(F.s22))
     row("a slot, four patches driven, ohm", cz(z))
     row("joined: at the jack, dB", cd(F.jack(z)))
-    if len(argv) > 4 and argv[4] != "tol":
+    if len(argv) > 4:
         r = load(argv[4])
         s = at(r["s11"], r, SHOW)
         row("solved whole, dB", cd(s))
         row("  a slot, as that has it, ohm", cz(F.slots(s)))
-    if argv[4:] == ["tol"]:
+    if argv[5:] == ["tol"]:
         B = lambda k: Feed(fw, bw, n, BAND * k).jack                               # noqa: E731    a permittivity off by 1 % makes the lines 0.44 % slower (feed.gamma)
-        z0, base = patch(qd, BAND), patch("t_%s_base" % n, BAND)
+        z0, base = Feed(fw, bw, n, BAND).slots(at(r["s11"], r, BAND)), patch("t_%s_base" % n, BAND)      # the slots as the whole panel has them
         lam = lambda er: feed.gamma(panel.P["w50"], dict(panel.P, er=er), 5.7875)[1].imag      # noqa: E731
         print("\nreturn loss at the jack, the worst in the band and where: the feed scaled with its lines' speed, the patch solved alone (its change added to the panel's)")
         for t, k in (("as drawn", None), ("permittivity 3.61", "erlo"), ("permittivity 3.71", "erhi"), ("air 2.9 mm", "gaplo"), ("air 3.1 mm", "gaphi"),

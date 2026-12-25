@@ -237,15 +237,21 @@ price of a splitter made of nothing but copper, small while all four patches ref
 found it 4 to 6 degrees short as first drawn (a bend and a split are not where a line's middle is), and 0.35 mm of line put it right.
 
 **The wide quarter wave has to be drawn 1.2 mm longer than a quarter wave.** Where a wide line leaves a T, it begins electrically some 1.3 mm out from the
-crossing line's middle. Drawn by the formula (7.45 mm) the V feed had 13 dB of return loss at its jack at worst; at 8.65 mm it has 21
-(`antenna/sim/split.py`, twenty seconds a length: the split alone gives 21 dB at 7.45 mm, 31 to 33 at 8.3 to 8.75). The H network's T has the same fault and a step
-from wide to narrow that happens to cancel it: solved, it is 39 dB or better, so it stays.
+crossing line's middle (`antenna/sim/split.py`, twenty seconds a length: the split alone returns 21 dB when drawn by the formula, 7.45 mm, and 31 to 33 at
+8.3 to 8.75). It is drawn 8.65 mm in V. The H network's T has the same fault and a step from wide to narrow that happens to cancel it, so it stays.
 
-Solved without the patches, each network splits the power into four within 0.2 dB and keeps the halves in step to 6 degrees over the band. With the jack in front:
-H 19 to 20 dB of return loss, V 21 to 30 (`f_e_H.json`, `f_f_V.json`).
+**V's narrow quarter waves are 0.80 mm wide, not the 0.60 of 70.7 ohm, and its stubs past the slots 2.05 mm long.** With the sizes that suited one patch, the whole panel
+returned only 10.7 dB at V's lower edge. Three things could do that, and each was solved by itself (`antenna/sim/join.py` puts them together):
 
-**A stub to ground at each jack**, 0.25 mm wide and a quarter wave long. At 5.8 GHz it is an open circuit and does nothing; for a charge in dry wind it
-is a wire to ground. So **an ohmmeter from pin to shell reads a short, and that is right.** The head's own capacitors see to it that nothing else minds.
+| what | solved | V slot at 5.65, 5.80, 5.925 GHz | verdict |
+|---|---|---|---|
+| the mesh | one patch on the panel's own mesh (`o_g_V`) | 70-9j, 46-10j, 33-3j ohm; on the patch's mesh 71-3j, 51-8j, 38-3j | no: 6 ohm |
+| the neighbours | the four patches, each with a port of its own, all driven, no feed (`q4_n_V`) | 68+9j, 52+2j, 41+5j | hardly: 10 ohm of reactance |
+| **the feed** | the V network alone, from its jack and then from the four slots' places (`f_i_V`, `b_f_V`) | | **yes: it returned 13.7 dB itself at the lower edge, and seen from the slots only 11** |
+
+The feed's reflection and the patches' add at the lower edge and cancel at the upper one, so the match looked shifted up when nothing had shifted. Joined, the two solved
+halves give the whole panel's match back within 2 dB below 5.80 GHz. A wider narrow line takes the reflection off the lower edge (23.6 dB there, 15 at the upper), and a longer
+stub does the rest. A circuit of ideal lines (`feed.py`) had the feed's reflection wrong by 10 dB, and the first trim made with it went the wrong way.
 
 ### The jacks stand on the back, and that is harder than it looks
 
