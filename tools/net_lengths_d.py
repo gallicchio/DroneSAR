@@ -5,7 +5,8 @@
 
 A line in outer copper on 0.1 mm of prepreg runs at 5.9 ps a millimetre (er 4.1 under, mask and air over: effective about 3.1). Limits and why:
 the RGMII groups 25 mm (0.15 ns of a 2 ns half bit: the transceiver and the FPGA shift the clock themselves); the converters' data 40 mm (0.24 ns of the
-10 ns a word stands at 50 MHz double rate); a clock pair 2.0 mm (12 ps, against edges of 100 ps and more); an Ethernet pair 2.0 mm (12 ps of the 8 ns symbol).
+10 ns a word stands at 50 MHz double rate); a clock pair 2.0 mm (12 ps, against edges of 100 ps and more); an Ethernet pair 3.0 mm (18 ps of the
+8 ns symbol: the jack's own two rows of pins set 1.3 to 2.9 mm of it); USB 3.8 mm (150 mil, the usual limit for 480 Mbit/s); a baseband pair 8 mm (47 ps at 5 MHz).
 The length is the copper's whole length: a net with a branch reads long. Vias count by number, not by height.
 """
 import collections
@@ -24,8 +25,8 @@ GROUPS = [("RGMII to the transceiver", ["ETH_TXD%d+PHY_TXD%d" % (k, k) for k in 
           ("RGMII from it", ["PHY_RXD%d+ETH_RXD%d" % (k, k) for k in range(4)] + ["PHY_RXCTL+ETH_RXCTL", "PHY_RXC+ETH_RXC"], 25),
           ("converter A's data", ["U21_D%d+ADA_D%d" % (k, k) for k in range(14)] + ["U21_OR+ADA_OR", "U21_DCO+ADA_DCO"], 40),
           ("converter B's data", ["U22_D%d+ADB_D%d" % (k, k) for k in range(14)] + ["U22_OR+ADB_OR", "U22_DCO+ADB_DCO"], 40)]
-PAIRS = [("CLKP", "CLKN", 2), ("CLK50P", "CLK50N", 2), ("CKA_P", "CKA_N", 2), ("CKB_P", "CKB_N", 2)] + [("MDI%dP" % k, "MDI%dN" % k, 2) for k in range(4)] + [("USB_DP", "USB_DM", 3)] + \
-        [("%s%sP" % (a, b), "%s%sN" % (a, b), 6) for b in "12" for a in "IQ"]
+PAIRS = [("CLKP", "CLKN", 2), ("CLK50P", "CLK50N", 2), ("CKA_P", "CKA_N", 2), ("CKB_P", "CKB_N", 2)] + [("MDI%dP" % k, "MDI%dN" % k, 3) for k in range(4)] + [("USB_DP", "USB_DM", 3.8)] + \
+        [("%s%sP" % (a, b), "%s%sN" % (a, b), 8) for b in "12" for a in "IQ"]
 
 
 def main():

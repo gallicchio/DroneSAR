@@ -47,7 +47,7 @@ OTHER = re.compile("|".join(fnmatch.translate(n) for n in stack.RAILS + ["GND"])
 BUS = ["ADA_*", "ADB_*", "U21_D*", "U22_D*", "U21_OR", "U22_OR"]
 LAID = re.compile(r"^(ETH_[RT]X|PHY_)")                                 # the rgmii stage's: no later stage may move them
 STAGES = {"rgmii": (None, None, None),                                  # drgmii.py, by plan
-          "pairs": ("route_diff.py", ["CLKP", "CLKN", "CLK50*"], OUTER + pair(stack.PAIR)),
+          "pairs": ("route_diff.py", ["CLK50*"], OUTER + pair(stack.PAIR)),
           "base": ("route.py", ["I1?", "Q1?", "I2?", "Q2?", "I?_*", "Q?_*"], ["--layers", "F.Cu", "B.Cu", "--layer-costs", "1", "3"] + ONE),
           "near": ("route.py", lambda far: sorted(n for n, mm in far.items() if mm < 6 and not OTHER.match(n) and not LAID.match(n)), ALL + ONE),
           "bus": ("route.py", BUS, OUTER + ONE + ["--bus"]),
