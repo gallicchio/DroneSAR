@@ -36,7 +36,10 @@ check on the day), and two 2x20 headers, 2.54 mm. The header stands on the back:
 ## To buy
 
 For two assembled boards, with one spare of each expensive part and a few of each small one. The first three are sent to JLCPCB (consigned), and
-the order waits until they show in the account there. The jacks, the frames and the header are soldered by hand and stay at home.
+the order waits until they show in the account there. **Apply before buying** (JLCPCB's terms say a part with an export number may be sent back or
+thrown away, and its representative asked for an application first: ai-pcb-design's sourcing page, 2026-12-24). Name the number: sellers list the ADL5380 as
+ECCN 5A991 (.b at Newark, .b.1 at LCSC, .g at Farnell) and the other two as EAR99; web searches of 2026-12-24, not the makers' word. `python3 tools/consign.py` says
+whether each is still needed; `~/pcbs/CONSIGNMENT.md` gathers them with those of the other boards. The jacks, the frames and the header are soldered by hand and stay at home.
 
 | part | a board | buy | why not from JLCPCB | from |
 |---|---|---|---|---|

@@ -82,12 +82,14 @@ each step himself.
     gateware/run_tests.sh            the head's controller and the host's driver, simulated (4 min; all: the driver against the chips' models, 15 min more)
     gateware/build.sh                the bench bitstream for ECP5-2ADC-2DAC (1 min; yosys, nextpnr-ecp5, ecppack)
     cd firmware && python3 -m dronesar_head.lmx2491     the synthesizer's registers for the sweep, and the quiet start frequencies
-    python3 tools/render.py          the pictures in docs/images of the board as it is now
+    python3 tools/render.py          the README's pictures of the board as it is now, by KiCad's export and Blender (minutes; quick: rough ones in head/build/render; sheets: the schematic's)
     python3 digitizer/gen/circuit.py the digitizer's circuit: checks, power tree (1 s)
     python3 tools/prove_digitizer.py plants faults in it (5 s); sweep: exchanges every two neighbouring pins (15 s)
     $EM sim/digitizer_frontend.py    the digitizer from the head's pair to the converter (10 s); search: other values
     python3 sim/digitizer_power.py   its supplies: ripple, stability, heat (1 s)
     python3 tools/pick_passives.py   (or with: digitizer) a JLCPCB code for every resistor, capacitor and inductor (network)
+    python3 tools/consign.py         which parts Jason must still buy and send to JLCPCB, asked of the circuit and of their shelf (10 s, network). **When one is applied for, bought,
+                                     sent, or the head is ordered, say so at its top (STATE, ORDERED)**: ~/pcbs/CONSIGNMENT.md, for all his boards, points here
     python3 tools/bom.py             the bill of materials with today's stock and price (network)
 
 **The digitizer is `digitizer/gen/`**: `circuit.py`, `dlib.py` (parts), `fpga.py` (balls), `wires.py` (the connections again, by pin number); it uses the head's `model.py` and `lib.py`,
@@ -160,7 +162,7 @@ and what the router is told). `gen/route_first.json` holds the nets the router h
 
 ## Git
 
-- This is its own repository. Its remote is `git@github.com:gallicchio/DroneSAR.git` (set 2026-12-24), **which is public**. Commit
+- This is its own repository. Its remote is `git@github.com:gallicchio/DroneSAR.git` (set and first pushed 2026-12-24), **which is public**. Commit
   often. Push only when Jason asks or at a milestone.
 - **A push publishes.** Before each one check for vendors' files (`datasheets/` and
   `reference/` are ignored: keep them so), and for anything that names a place on one
