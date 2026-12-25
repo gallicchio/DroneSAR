@@ -108,9 +108,10 @@ def form(b):
     ]
 
 
-def lines(b):
+def lines(b, asked=None):
+    """asked: another board's form() (digitizer/mfg/order_form_d.py); None is the head's."""
     out = ["1. Upload %s." % b["zip"], "2. Set the form from top to bottom. A line marked >> is not the form's default.", ""]
-    for section, rows in form(b):
+    for section, rows in asked or form(b):
         out.append("  " + section)
         for field, value, default, why in rows:
             say = " ".join(x for x in ("NOT %s." % default if default else "", why) if x)

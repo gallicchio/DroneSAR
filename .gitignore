@@ -56,3 +56,6 @@ __pycache__/
 
 # The mechanics: meshes for the check and the pictures; mech/print/ is kept.
 /mech/build/
+
+# The digitizer's order files: made again on the day of the order.
+/digitizer/mfg/release/
