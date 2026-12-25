@@ -124,7 +124,8 @@ and so are several of the loads.
 | the same, every part at its most at once | 6.5 W | 79, 93 C | 103 C | 94 C | 100 C | 91 C | 95 C | 78 C | 85 C | U10: 100 of 100 C **over: U10** |
 | in the stack with no fan, 40 C, the plate at 110 C | 4.0 W | 104, 114 C | 121 C | 114 C | 114 C | 117 C | 116 C | 104 C | 107 C | U60: 107 of 85 C **over: U10 U21 U22 U50 U20 U60 Y1** |
 
-- **On the bench it needs no fan. In the stack it needs the same moving air as the head**: most of its warmth there comes from the head's plate, 6 mm over it, and not from its own 4 W.
+- **On the bench it needs no fan. In the stack it needs the same moving air as the head**: with it the board stands 26 degrees over the air, some 20 from its own 4 W and 6 from the head's plate over it.
+  Without it the lower face cannot give those 4 W away and seven parts pass their limits.
 - **The FPGA is the one to watch.** Its limit is 100 C, and with a full design and every other part at its most it gets there. The ECP5 has a thermometer of its own (the DTR block): the gateware reads it,
   reports it, and takes the head's supply away at 95 C.
 - The Ethernet chip's sheet also asks for air of no more than 70 C. In the gap beside the plate that is not far off, which is one more reason to keep the gap's north side open.
