@@ -24,14 +24,15 @@ RX = ["RXD0", "RXD1", "RXD2", "RXD3"]
 F, B = ["F.Cu"], ["B.Cu"]
 
 
-def widest(new_board):
-    """The lines as far from each other as all twelve find a way: (board, names that found none, the gap)."""
+def plan(new_board):
+    """The lines as far from each other as all twelve find a way: (board, names that found none)."""
     for clear in (0.25, 0.22, 0.19, 0.16, 0.132):
         b = new_board()
         lost = lay(b, clear)
         if not lost:
             break
-    return b, lost, clear
+    print("        %.3f mm between two lines" % clear)
+    return b, lost
 
 
 def lay(board, clear):
@@ -111,5 +112,4 @@ def lay(board, clear):
 if __name__ == "__main__":
     import onenet
     onenet.dump(os.path.join(onenet.ROOT, "build", "route", "in.kicad_pcb"))
-    b, lost, clear = widest(onenet.Board)
-    print("%.3f mm between lines; no way: %s" % (clear, " ".join(lost) or "none"))
+    print("no way: %s" % (" ".join(plan(onenet.Board)[1]) or "none"))

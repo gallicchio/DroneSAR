@@ -11458,7 +11458,7 @@
 						)
 					)
 				)
-				(number "A3"
+				(number "B4"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -11476,7 +11476,7 @@
 						)
 					)
 				)
-				(number "C4"
+				(number "C5"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -11566,7 +11566,7 @@
 						)
 					)
 				)
-				(number "A2"
+				(number "A3"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -11613,7 +11613,7 @@
 						)
 					)
 				)
-				(number "A9"
+				(number "A5"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -11631,7 +11631,7 @@
 						)
 					)
 				)
-				(number "A7"
+				(number "B5"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -11649,7 +11649,7 @@
 						)
 					)
 				)
-				(number "D4"
+				(number "A2"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -11685,7 +11685,7 @@
 						)
 					)
 				)
-				(number "A4"
+				(number "D4"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -11721,7 +11721,7 @@
 						)
 					)
 				)
-				(number "C5"
+				(number "D6"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -11739,7 +11739,7 @@
 						)
 					)
 				)
-				(number "C6"
+				(number "B9"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -11757,7 +11757,7 @@
 						)
 					)
 				)
-				(number "B6"
+				(number "B10"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -11775,7 +11775,7 @@
 						)
 					)
 				)
-				(number "A6"
+				(number "B11"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -11793,7 +11793,7 @@
 						)
 					)
 				)
-				(number "D7"
+				(number "C12"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -11811,7 +11811,7 @@
 						)
 					)
 				)
-				(number "C7"
+				(number "B12"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -11829,7 +11829,7 @@
 						)
 					)
 				)
-				(number "B7"
+				(number "A13"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -11847,7 +11847,7 @@
 						)
 					)
 				)
-				(number "B4"
+				(number "C4"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -11865,7 +11865,7 @@
 						)
 					)
 				)
-				(number "B5"
+				(number "D7"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -11883,7 +11883,7 @@
 						)
 					)
 				)
-				(number "D6"
+				(number "A9"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -12330,7 +12330,7 @@
 						)
 					)
 				)
-				(number "B11"
+				(number "B7"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -12348,7 +12348,7 @@
 						)
 					)
 				)
-				(number "A10"
+				(number "A6"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -12366,7 +12366,7 @@
 						)
 					)
 				)
-				(number "B12"
+				(number "A7"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -12384,7 +12384,7 @@
 						)
 					)
 				)
-				(number "A11"
+				(number "A10"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -12402,7 +12402,7 @@
 						)
 					)
 				)
-				(number "B9"
+				(number "C6"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -12526,7 +12526,7 @@
 					)
 				)
 			)
-			(text "banks 1, 3: 3.3 V"
+			(text "banks 0, 1, 3: 3.3 V"
 				(at 0 72.70 0)
 				(effects
 					(font
@@ -12557,7 +12557,7 @@
 						)
 					)
 				)
-				(number "A13"
+				(number "A12"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -12575,7 +12575,7 @@
 						)
 					)
 				)
-				(number "C12"
+				(number "B6"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -12593,7 +12593,7 @@
 						)
 					)
 				)
-				(number "B10"
+				(number "C7"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -12609,7 +12609,7 @@
 					)
 				)
 			)
-			(text "bank 1: 3.3 V"
+			(text "banks 0, 1: 3.3 V"
 				(at 0 9.20 0)
 				(effects
 					(font
@@ -12640,7 +12640,7 @@
 						)
 					)
 				)
-				(number "A12"
+				(number "A11"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -12658,7 +12658,7 @@
 						)
 					)
 				)
-				(number "A5"
+				(number "A4"
 					(effects
 						(font
 							(size 1.02 1.02)

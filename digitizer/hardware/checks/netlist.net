@@ -2494,10 +2494,10 @@
 							(num "K2")
 						)
 						(pin
-							(num "A3")
+							(num "B4")
 						)
 						(pin
-							(num "C4")
+							(num "C5")
 						)
 						(pin
 							(num "J5")
@@ -2512,7 +2512,7 @@
 							(num "J4")
 						)
 						(pin
-							(num "A2")
+							(num "A3")
 						)
 					)
 				)
@@ -2520,52 +2520,52 @@
 					(name "G")
 					(pins
 						(pin
-							(num "A9")
-						)
-						(pin
-							(num "A7")
-						)
-						(pin
-							(num "D4")
-						)
-						(pin
-							(num "B3")
-						)
-						(pin
-							(num "A4")
-						)
-						(pin
-							(num "D5")
-						)
-						(pin
-							(num "C5")
-						)
-						(pin
-							(num "C6")
-						)
-						(pin
-							(num "B6")
-						)
-						(pin
-							(num "A6")
-						)
-						(pin
-							(num "D7")
-						)
-						(pin
-							(num "C7")
-						)
-						(pin
-							(num "B7")
-						)
-						(pin
-							(num "B4")
+							(num "A5")
 						)
 						(pin
 							(num "B5")
 						)
 						(pin
+							(num "A2")
+						)
+						(pin
+							(num "B3")
+						)
+						(pin
+							(num "D4")
+						)
+						(pin
+							(num "D5")
+						)
+						(pin
 							(num "D6")
+						)
+						(pin
+							(num "B9")
+						)
+						(pin
+							(num "B10")
+						)
+						(pin
+							(num "B11")
+						)
+						(pin
+							(num "C12")
+						)
+						(pin
+							(num "B12")
+						)
+						(pin
+							(num "A13")
+						)
+						(pin
+							(num "C4")
+						)
+						(pin
+							(num "D7")
+						)
+						(pin
+							(num "A9")
 						)
 					)
 				)
@@ -2640,19 +2640,19 @@
 					(name "J")
 					(pins
 						(pin
-							(num "B11")
+							(num "B7")
+						)
+						(pin
+							(num "A6")
+						)
+						(pin
+							(num "A7")
 						)
 						(pin
 							(num "A10")
 						)
 						(pin
-							(num "B12")
-						)
-						(pin
-							(num "A11")
-						)
-						(pin
-							(num "B9")
+							(num "C6")
 						)
 						(pin
 							(num "L15")
@@ -2678,13 +2678,13 @@
 					(name "K")
 					(pins
 						(pin
-							(num "A13")
+							(num "A12")
 						)
 						(pin
-							(num "C12")
+							(num "B6")
 						)
 						(pin
-							(num "B10")
+							(num "C7")
 						)
 					)
 				)
@@ -2692,10 +2692,10 @@
 					(name "L")
 					(pins
 						(pin
-							(num "A12")
+							(num "A11")
 						)
 						(pin
-							(num "A5")
+							(num "A4")
 						)
 					)
 				)
@@ -30506,32 +30506,32 @@
 				)
 				(pin
 					(num "A2")
-					(name "DRV_EN")
+					(name "SCK")
 					(type "tri_state")
 				)
 				(pin
 					(num "A3")
-					(name "TEST_CLK")
+					(name "DRV_EN")
 					(type "tri_state")
 				)
 				(pin
 					(num "A4")
-					(name "PLL_LE")
-					(type "tri_state")
-				)
-				(pin
-					(num "A5")
 					(name "MON_SDA")
 					(type "open_collector")
 				)
 				(pin
-					(num "A6")
-					(name "TX_SEL0")
+					(num "A5")
+					(name "HEAD_EN")
 					(type "tri_state")
 				)
 				(pin
+					(num "A6")
+					(name "GNSS_RX")
+					(type "input")
+				)
+				(pin
 					(num "A7")
-					(name "HEAD_FLT")
+					(name "GNSS_PPS")
 					(type "input")
 				)
 				(pin
@@ -30541,28 +30541,28 @@
 				)
 				(pin
 					(num "A9")
-					(name "HEAD_EN")
-					(type "tri_state")
-				)
-				(pin
-					(num "A10")
-					(name "GNSS_RX")
+					(name "LOCK")
 					(type "input")
 				)
 				(pin
-					(num "A11")
+					(num "A10")
 					(name "GNSS_MARK")
 					(type "tri_state")
 				)
 				(pin
-					(num "A12")
+					(num "A11")
 					(name "MON_SCL")
 					(type "open_collector")
 				)
 				(pin
-					(num "A13")
+					(num "A12")
 					(name "SYNC6")
 					(type "tri_state")
+				)
+				(pin
+					(num "A13")
+					(name "SCL")
+					(type "open_collector")
 				)
 				(pin
 					(num "A14")
@@ -30596,23 +30596,23 @@
 				)
 				(pin
 					(num "B4")
-					(name "MISO")
-					(type "input")
+					(name "TEST_CLK")
+					(type "tri_state")
 				)
 				(pin
 					(num "B5")
-					(name "RAMP_FLAG")
+					(name "HEAD_FLT")
 					(type "input")
 				)
 				(pin
 					(num "B6")
-					(name "CAL_CHOP")
+					(name "SYNC3")
 					(type "tri_state")
 				)
 				(pin
 					(num "B7")
-					(name "SCL")
-					(type "open_collector")
+					(name "GNSS_TX")
+					(type "tri_state")
 				)
 				(pin
 					(num "B8")
@@ -30621,23 +30621,23 @@
 				)
 				(pin
 					(num "B9")
-					(name "AP_RX")
-					(type "input")
+					(name "PA_EN")
+					(type "tri_state")
 				)
 				(pin
 					(num "B10")
-					(name "SYNC1")
+					(name "CAL_CHOP")
 					(type "tri_state")
 				)
 				(pin
 					(num "B11")
-					(name "GNSS_TX")
+					(name "TX_SEL0")
 					(type "tri_state")
 				)
 				(pin
 					(num "B12")
-					(name "GNSS_PPS")
-					(type "input")
+					(name "SDA")
+					(type "open_collector")
 				)
 				(pin
 					(num "B13")
@@ -30676,23 +30676,23 @@
 				)
 				(pin
 					(num "C4")
+					(name "MISO")
+					(type "input")
+				)
+				(pin
+					(num "C5")
 					(name "CLK_SEL")
 					(type "tri_state")
 				)
 				(pin
-					(num "C5")
-					(name "RAMP_TRIG")
-					(type "tri_state")
-				)
-				(pin
 					(num "C6")
-					(name "PA_EN")
-					(type "tri_state")
+					(name "AP_RX")
+					(type "input")
 				)
 				(pin
 					(num "C7")
-					(name "SDA")
-					(type "open_collector")
+					(name "SYNC1")
+					(type "tri_state")
 				)
 				(pin
 					(num "C8")
@@ -30716,7 +30716,7 @@
 				)
 				(pin
 					(num "C12")
-					(name "SYNC3")
+					(name "TX_SEL1")
 					(type "tri_state")
 				)
 				(pin
@@ -30756,7 +30756,7 @@
 				)
 				(pin
 					(num "D4")
-					(name "SCK")
+					(name "PLL_LE")
 					(type "tri_state")
 				)
 				(pin
@@ -30766,13 +30766,13 @@
 				)
 				(pin
 					(num "D6")
-					(name "LOCK")
-					(type "input")
+					(name "RAMP_TRIG")
+					(type "tri_state")
 				)
 				(pin
 					(num "D7")
-					(name "TX_SEL1")
-					(type "tri_state")
+					(name "RAMP_FLAG")
+					(type "input")
 				)
 				(pin
 					(num "D8")
@@ -34865,8 +34865,8 @@
 			(class "Default")
 			(node
 				(ref "U10")
-				(pin "B9")
-				(pinfunction "AP_RX_B9")
+				(pin "C6")
+				(pinfunction "AP_RX_C6")
 				(pintype "input")
 			)
 			(node
@@ -34905,8 +34905,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "B6")
-				(pinfunction "CAL_CHOP_B6")
+				(pin "B10")
+				(pinfunction "CAL_CHOP_B10")
 				(pintype "tri_state")
 			)
 		)
@@ -35205,8 +35205,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "C4")
-				(pinfunction "CLK_SEL_C4")
+				(pin "C5")
+				(pinfunction "CLK_SEL_C5")
 				(pintype "tri_state")
 			)
 		)
@@ -35237,8 +35237,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "A2")
-				(pinfunction "DRV_EN_A2")
+				(pin "A3")
+				(pinfunction "DRV_EN_A3")
 				(pintype "tri_state")
 			)
 			(node
@@ -37572,8 +37572,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "A11")
-				(pinfunction "GNSS_MARK_A11")
+				(pin "A10")
+				(pinfunction "GNSS_MARK_A10")
 				(pintype "tri_state")
 			)
 		)
@@ -37593,8 +37593,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "B12")
-				(pinfunction "GNSS_PPS_B12")
+				(pin "A7")
+				(pinfunction "GNSS_PPS_A7")
 				(pintype "input")
 			)
 		)
@@ -37614,8 +37614,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "A10")
-				(pinfunction "GNSS_RX_A10")
+				(pin "A6")
+				(pinfunction "GNSS_RX_A6")
 				(pintype "input")
 			)
 		)
@@ -37630,8 +37630,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "B11")
-				(pinfunction "GNSS_TX_B11")
+				(pin "B7")
+				(pinfunction "GNSS_TX_B7")
 				(pintype "tri_state")
 			)
 		)
@@ -37668,8 +37668,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "A9")
-				(pinfunction "HEAD_EN_A9")
+				(pin "A5")
+				(pinfunction "HEAD_EN_A5")
 				(pintype "tri_state")
 			)
 			(node
@@ -37690,8 +37690,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "A7")
-				(pinfunction "HEAD_FLT_A7")
+				(pin "B5")
+				(pinfunction "HEAD_FLT_B5")
 				(pintype "input")
 			)
 			(node
@@ -38665,8 +38665,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "D6")
-				(pinfunction "LOCK_D6")
+				(pin "A9")
+				(pinfunction "LOCK_A9")
 				(pintype "input")
 			)
 		)
@@ -38823,8 +38823,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "B4")
-				(pinfunction "MISO_B4")
+				(pin "C4")
+				(pinfunction "MISO_C4")
 				(pintype "input")
 			)
 		)
@@ -38839,8 +38839,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "A12")
-				(pinfunction "MON_SCL_A12")
+				(pin "A11")
+				(pinfunction "MON_SCL_A11")
 				(pintype "open_collector")
 			)
 			(node
@@ -38879,8 +38879,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "A5")
-				(pinfunction "MON_SDA_A5")
+				(pin "A4")
+				(pinfunction "MON_SDA_A4")
 				(pintype "open_collector")
 			)
 			(node
@@ -39120,8 +39120,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "C6")
-				(pinfunction "PA_EN_C6")
+				(pin "B9")
+				(pinfunction "PA_EN_B9")
 				(pintype "tri_state")
 			)
 		)
@@ -39344,8 +39344,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "A4")
-				(pinfunction "PLL_LE_A4")
+				(pin "D4")
+				(pinfunction "PLL_LE_D4")
 				(pintype "tri_state")
 			)
 		)
@@ -39833,8 +39833,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "B5")
-				(pinfunction "RAMP_FLAG_B5")
+				(pin "D7")
+				(pinfunction "RAMP_FLAG_D7")
 				(pintype "input")
 			)
 		)
@@ -39850,8 +39850,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "C5")
-				(pinfunction "RAMP_TRIG_C5")
+				(pin "D6")
+				(pinfunction "RAMP_TRIG_D6")
 				(pintype "tri_state")
 			)
 		)
@@ -39867,8 +39867,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "D4")
-				(pinfunction "SCK_D4")
+				(pin "A2")
+				(pinfunction "SCK_A2")
 				(pintype "tri_state")
 			)
 		)
@@ -39884,8 +39884,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "B7")
-				(pinfunction "SCL_B7")
+				(pin "A13")
+				(pinfunction "SCL_A13")
 				(pintype "open_collector")
 			)
 		)
@@ -39901,8 +39901,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "C7")
-				(pinfunction "SDA_C7")
+				(pin "B12")
+				(pinfunction "SDA_B12")
 				(pintype "open_collector")
 			)
 		)
@@ -39917,8 +39917,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "B10")
-				(pinfunction "SYNC1_B10")
+				(pin "C7")
+				(pinfunction "SYNC1_C7")
 				(pintype "tri_state")
 			)
 		)
@@ -39933,8 +39933,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "C12")
-				(pinfunction "SYNC3_C12")
+				(pin "B6")
+				(pinfunction "SYNC3_B6")
 				(pintype "tri_state")
 			)
 		)
@@ -39949,8 +39949,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "A13")
-				(pinfunction "SYNC6_A13")
+				(pin "A12")
+				(pinfunction "SYNC6_A12")
 				(pintype "tri_state")
 			)
 		)
@@ -40041,8 +40041,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "A3")
-				(pinfunction "TEST_CLK_A3")
+				(pin "B4")
+				(pinfunction "TEST_CLK_B4")
 				(pintype "tri_state")
 			)
 		)
@@ -40106,8 +40106,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "A6")
-				(pinfunction "TX_SEL0_A6")
+				(pin "B11")
+				(pinfunction "TX_SEL0_B11")
 				(pintype "tri_state")
 			)
 		)
@@ -40123,8 +40123,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "D7")
-				(pinfunction "TX_SEL1_D7")
+				(pin "C12")
+				(pinfunction "TX_SEL1_C12")
 				(pintype "tri_state")
 			)
 		)

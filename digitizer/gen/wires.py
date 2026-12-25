@@ -34,9 +34,9 @@ WIRES = [
     # the motion sensor (ism330dhcx table 1: 1 data out, 12 select, 13 clock, 14 data in)
     ("U60", 1, "U10", "N16", 0), ("U60", 12, "U10", "L15", 0), ("U60", 13, "U10", "M15", 0), ("U60", 14, "U10", "M16", 0),
     # the two plugs, numbered as an autopilot's: 2 is what the plug's owner on that side sends (J6), or what this board sends (J5)
-    ("J5", 2, "U10", "B11", 1), ("J5", 3, "U10", "A10", 1), ("J5", 4, "U10", "B12", 1), ("J5", 5, "U10", "A11", 1), ("J6", 2, "U64", 2, 1), ("U64", 4, "U10", "B9", 0),
+    ("J5", 2, "U10", "B7", 1), ("J5", 3, "U10", "A6", 1), ("J5", 4, "U10", "A7", 1), ("J5", 5, "U10", "A10", 1), ("J6", 2, "U64", 2, 1), ("U64", 4, "U10", "C6", 0),
     # the two small converters' clock: through a capacitor and a resistor, so two parts (tps62913 table 5-1, pin 1)
-    ("U10", "C12", "U2", 1, 2), ("U10", "B10", "U3", 1, 2),
+    ("U10", "B6", "U2", 1, 2), ("U10", "C7", "U3", 1, 2),
     # the battery monitor across the shunt: IN+ (10) on the transistor's source, IN- (9) on what the converter takes
     ("U8", 10, "Q1", 3, 1), ("U8", 9, "U1", 2, 1)]
 WIRES += [("U21", a, "U10", b, 1) for a, b in zip(_AD, _UA)] + [("U22", a, "U10", b, 1) for a, b in zip(_AD, _UB)]

@@ -29,14 +29,14 @@ USE.update({
     "ETH_TXD2": ("B16", "out"), "ETH_TXD3": ("B15", "out"), "ETH_MDC": ("G15", "out"), "ETH_MDIO": ("F14", "od"), "ETH_INT": ("H15", "in"),
     "ETH_RST": ("E15", "od"),
     # to the head
-    "SCK": ("D4", "out"), "MOSI": ("B3", "out"), "MISO": ("B4", "in"), "PLL_LE": ("A4", "out"), "ATT_LE": ("D5", "out"), "RAMP_TRIG": ("C5", "out"),
-    "RAMP_FLAG": ("B5", "in"), "LOCK": ("D6", "in"), "PA_EN": ("C6", "out"), "CAL_CHOP": ("B6", "out"), "TX_SEL0": ("A6", "out"), "TX_SEL1": ("D7", "out"),
-    "SDA": ("C7", "od"), "SCL": ("B7", "od"), "HEAD_EN": ("A9", "out"), "HEAD_FLT": ("A7", "in"),
+    "SCK": ("A2", "out"), "MOSI": ("B3", "out"), "MISO": ("C4", "in"), "PLL_LE": ("D4", "out"), "ATT_LE": ("D5", "out"), "RAMP_TRIG": ("D6", "out"),
+    "RAMP_FLAG": ("D7", "in"), "LOCK": ("A9", "in"), "PA_EN": ("B9", "out"), "CAL_CHOP": ("B10", "out"), "TX_SEL0": ("B11", "out"), "TX_SEL1": ("C12", "out"),
+    "SDA": ("B12", "od"), "SCL": ("A13", "od"), "HEAD_EN": ("A5", "out"), "HEAD_FLT": ("B5", "in"),
     # this board's own housekeeping
-    "DRV_EN": ("A2", "out"), "CLK_SEL": ("C4", "out"), "TEST_CLK": ("A3", "out"), "CLK25": ("C8", "in"),
-    "SYNC6": ("A13", "out"), "SYNC3": ("C12", "out"), "SYNC1": ("B10", "out"), "MON_SDA": ("A5", "od"), "MON_SCL": ("A12", "od"),
+    "DRV_EN": ("A3", "out"), "CLK_SEL": ("C5", "out"), "TEST_CLK": ("B4", "out"), "CLK25": ("C8", "in"),
+    "SYNC6": ("A12", "out"), "SYNC3": ("B6", "out"), "SYNC1": ("C7", "out"), "MON_SDA": ("A4", "od"), "MON_SCL": ("A11", "od"),
     # off the board
-    "GNSS_TX": ("B11", "out"), "GNSS_RX": ("A10", "in"), "GNSS_PPS": ("B12", "in"), "GNSS_MARK": ("A11", "out"), "AP_RX": ("B9", "in"),
+    "GNSS_TX": ("B7", "out"), "GNSS_RX": ("A6", "in"), "GNSS_PPS": ("A7", "in"), "GNSS_MARK": ("A10", "out"), "AP_RX": ("C6", "in"),
     # bank 3
     "UART_TXD": ("P15", "in"), "UART_RXD": ("M14", "out"), "UART_RTS": ("N14", "in"),
     "IMU_SCK": ("M15", "out"), "IMU_SDI": ("M16", "out"), "IMU_SDO": ("N16", "in"), "IMU_CS": ("L15", "out"), "IMU_INT1": ("P16", "in"), "IMU_INT2": ("L16", "in"),
