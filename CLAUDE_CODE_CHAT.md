@@ -1485,3 +1485,24 @@ What this rests on: a photograph and the file beside it. I take it that the boar
 The generator's note and `docs/DIGITIZER.md` now say this, and the way of finding out is in ai-pcb-design (local commit). The order files have not changed.
 
 Source: [GigEth-Shield-Board](https://github.com/marsohod4you/GigEth-Shield-Board), its photograph and `kicad/gig_E.kicad_pcb`.
+
+## Prompt 25 (2026-12-25, 11:46)
+
+> Sorry, I did some pulling and pushing by accident before I saw this. Could you make sure that the DroneSAR on bell is in the right state to run your "git push --force-with-lease origin main"
+
+## Response 25 2026-12-25 11:46 - 11:46 Claude Opus 5.6
+
+**Yes, it is ready to push now, and nothing was lost.**
+
+- **What had happened:** the pull began to replay the new commits on top of the old history and stopped at the first conflict, in eight files. The `main` branch itself was never
+  changed, and nothing reached GitHub: it still has the old history.
+- **What I did:** checked that you had edited nothing in the meantime, then gave up the half-done replay (`git rebase --abort`). The folder is clean and on `main`.
+- **What I checked:** none of the transcription's 844 long lines is in any version of any file on `main`. I also rehearsed the push on a throwaway copy of what GitHub holds: a
+  plain push is refused, the one with the lease goes through, and no commit there has the transcription afterwards.
+
+Run this, with nothing before it:
+
+    git push --force-with-lease origin main
+
+Git's own advice will mislead you until then: `git status` says the branches have diverged and suggests `git pull`. After the push, pulling here is safe again. A copy of DroneSAR on any
+other computer should be deleted and cloned again: a push from there could bring the old history back.
