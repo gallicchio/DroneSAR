@@ -176,8 +176,9 @@ routes and packs it; the slowest margin is 153 MHz where 100 is asked. nextpnr a
 Jason reads this page and the sheets and asks; then the gateware, which does not exist, and the order, whose files are ready (`digitizer/mfg/`). The reviewers' findings are answered in
 [`design_reviews/`](../design_reviews/README.md).
 
-**If an HR911130A is at hand before the order, look at its four lamp pins.** The inner two should be 8.2 mm apart, centre to centre, as the maker's drawing says in numbers; its view from
-below draws them 9.0 apart, and then they would miss our 1.2 mm holes by 0.1 mm (they would need 1.5). KiCad's footprint for the maker's sister jack has the written numbers, so we expect them to fit.
+**The Ethernet jack needs no measuring before the order.** The maker's drawing contradicts itself on the four lamp pins (the inner two 8.17 mm apart in numbers, 9.0 in its view from below,
+which would miss our holes). A [published board](https://github.com/marsohod4you/GigEth-Shield-Board) settles it: its photograph shows a real HR911130A soldered in, and its file has
+1.02 mm holes at the written places, where ours are 1.2 mm.
 
 On the bench: how steeply the FPGA's 2.5 V rises (30 mV/us at most), the levels at the three converters' clock pins, the order in which the supplies start. The pin of the 6 V converter is
 taken as 2 to 6 pF, an estimate, and its first pulse comes within 0.03 V of the pin's rating.

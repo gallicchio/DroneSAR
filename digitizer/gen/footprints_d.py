@@ -13,7 +13,8 @@ and measured back against the drawings' numbers.
 The jack's drawing contradicts itself on its four LED pins: it writes 13.25 mm between the outer two and draws 12.7 (measured against the 11.43 beside it); its
 view of the body from below has them 13.56 apart, and the inner two 9.0 where the written numbers make 8.17 (measured on the page). JLCPCB's own land has 13.26, and
 KiCad's HR911105A, the same maker's jack with the same posts, has 13.25 and 8.17. We take the written numbers and a 1.2 mm hole. A 0.5 mm square pin (drawn, not written)
-needs 0.71 mm there and 1.16 with the outer two at 12.70; **inner pins at 9.0 would need 1.42 and not go in**. No jack has been measured.
+needs 0.71 mm there and 1.16 with the outer two at 12.70; inner pins at 9.0 would need 1.42 and not go in. **The written numbers are the true ones**: github.com/marsohod4you/GigEth-Shield-Board shows a real jack
+(date code 2342) soldered on its board, whose file has 1.02 mm holes at exactly these places (all 18 holes within 0.005 mm of ours, none of ours smaller; 2026-12-25).
 DroneChirp-ECP5's footprint had 12.70 with 1.0 mm holes until 2026-12-25.
 """
 import math

@@ -1464,3 +1464,24 @@ JLCPCB's own pattern has 13.26. Nobody has measured a jack, though. If you have 
 If it is 9.0, the inner holes must grow to 1.5 mm first. Without one at hand I would order anyway. The note in the generator and `docs/DIGITIZER.md` now say this.
 
 Source: the maker's drawing (HR911130A, page 2), listed in docs/DATASHEETS.md.
+
+## Prompt 24 (2026-12-25, 11:25)
+
+> I do not have a HR911130A to measure
+
+## Response 24 2026-12-25 11:25 - 11:27 Claude Opus 5.6
+
+**You don't need one: the jack fits, and the board stays as it is.** Somebody has already built a board that answers the question.
+
+- [Marsohod's gigabit shield](https://github.com/marsohod4you/GigEth-Shield-Board) publishes its KiCad file and a photograph of the finished board, with a real HR911130A
+  (date code 2342) sitting flat on it.
+- Its four holes for the lamp pins are where ours are, and smaller: 1.02 mm against our 1.2 mm. If the inner pins stood 9.0 mm apart, as the drawing's view from below has them,
+  the jack could not have gone in.
+- All 18 holes of the jack agree with ours to 0.005 mm, and none of ours is smaller.
+- Another 58 published footprints that I could read use the same numbers. That proves less, since such files are copied from one another.
+
+What this rests on: a photograph and the file beside it. I take it that the board was made from that file.
+
+The generator's note and `docs/DIGITIZER.md` now say this, and the way of finding out is in ai-pcb-design (local commit). The order files have not changed.
+
+Source: [GigEth-Shield-Board](https://github.com/marsohod4you/GigEth-Shield-Board), its photograph and `kicad/gig_E.kicad_pcb`.
