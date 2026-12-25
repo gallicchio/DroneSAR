@@ -1131,3 +1131,24 @@ also in the digitizer's list, in `docs/DIGITIZER.md`.
 Nothing here touches the head's order. Committed locally, not pushed.
 
 Sources: ECP5-2ADC-2DAC commit `b05b15d`; ai-pcb-design's `guide/firmware/fpga-tools.md`.
+
+## Prompt 15 (2026-12-24, 21:28)
+
+> Set the remote to git@github.com:gallicchio/DroneSAR.git
+
+## Response 15 2026-12-24 21:28 - 21:29 Claude Opus 5.6
+
+**The remote is set, as `origin`; nothing has been pushed.** The repository on GitHub is there, empty and already public, so the first push publishes
+everything, with the whole history and this chat log.
+
+I couldn't test it over SSH: GitHub refused this session, because the key agent it was started with is gone. The address is right (GitHub's own tool finds the
+repository). From a terminal where your other boards push, it is:
+
+    git push -u origin main
+
+I ran the checks for a first push over the files and every commit: no private project names, no keys, no data sheets. A few harmless path fragments remain in
+one review's report and one script.
+
+**One thing to decide before the first push:** `docs/reference/FORSTEN_SCHEMATIC.md` holds a part-by-part transcription of all 20 sheets of Forstén's schematic,
+some 2000 lines under a summary of 100. He published the PDF but not under an open licence. I'd publish the summary only and keep the transcription in the
+ignored `reference/` folder. Taking it out of the history is easy now and hard once it is public, because it means rewriting the commits.

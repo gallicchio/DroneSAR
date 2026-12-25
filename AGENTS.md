@@ -160,8 +160,8 @@ and what the router is told). `gen/route_first.json` holds the nets the router h
 
 ## Git
 
-- This is its own repository and will be public; it has no remote yet. Commit often. Push
-  only when Jason asks or at a milestone once a remote exists.
+- This is its own repository. Its remote is `git@github.com:gallicchio/DroneSAR.git` (set 2026-12-24), **which is public**. Commit
+  often. Push only when Jason asks or at a milestone.
 - **A push publishes.** Before each one check for vendors' files (`datasheets/` and
   `reference/` are ignored: keep them so), and for anything that names a place on one
   machine: `git grep -I -n -E '/home/|/Users/|/tmp/|/mnt/'`. Paths outside this repository
