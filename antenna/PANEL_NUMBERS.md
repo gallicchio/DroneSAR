@@ -34,46 +34,59 @@ board is 0.5 mm thick.
 **Keep metal away from the back**, except the four corners: the feed's lines are on that face, unshielded. A plate has to be 13 mm behind
 it or more (not solved yet). Carbon fibre counts as metal.
 
+## Where to put two panels: the short answer
+
+**Corner to corner: the receiving panel at least 110 mm along the track and 110 mm up (or down) from the sending one, better 150 and 150.** Then
+all four ways from jack to jack are 56 dB down (at 110) or 62 dB (at 150) with nothing between the panels. The two obvious places each spoil one
+polarization, because a panel throws its field sideways where that field lies in the panel's own plane: H above and below, V along the track.
+
+Worst frequency of the band, free space (no aircraft, no mount, no cables). Asked: 56 dB at 250 mW, 52 at 100 mW. The mixer overloads only near 42.
+
+| the second panel's centre from the first's | H to H | V to V | H to V | V to H |
+|---|---|---|---|---|
+| **110 mm along and 110 mm up** | -56 | -60 | -60 | -57 |
+| **150 mm along and 150 mm up** | -62 | -71 | -68 | -63 |
+| 200 mm along and 200 mm up | -68 | -76 | -73 | -69 |
+| 200 mm along and 110 mm up | -66 | -60 | -62 | -67 |
+| beside it, 110 mm along the track | -54 | **-43** | -59 | -61 |
+| beside it, 150 mm | -58 | **-46** | -61 | -67 |
+| beside it, 200 mm | -68 | **-49** | -66 | -70 |
+| beside it, 300 mm | -72 | **-53** | -74 | -74 |
+| beside it, 400 mm | -73 | -56 | -76 | -77 |
+| above it, 110 mm | **-39** | -46 | -47 | -48 |
+| above it, 150 mm | **-43** | -56 | -53 | -56 |
+| above it, 200 mm | **-46** | -59 | -58 | -63 |
+| above it, 300 mm | **-51** | -63 | -64 | -70 |
+| above it, 400 mm | **-53** | -66 | -67 | -74 |
+
+From the solved near field of one panel, by reciprocity (`antenna/sim/couple.py`; its arithmetic agrees with dipoles in closed form to 0.01 dB, and
+with Friis at 30 m to 0.01 dB). A full solve of two panels, with and without a metal fence between them, is running to check it.
+
 ## What it radiates
 
-First coarse solve, the H jack (`antenna/sim/results/p_a_H.json`, 2.1 million cells). **The V jack is still being solved.** The jacks' transition
-has been improved since, which changes the match and not the pattern.
+First coarse solves (`antenna/sim/results/p_a_H.json` and `p_b_V.json`, 2.1 million cells). The jacks' transition has been improved since, which
+changes the match and not the pattern.
 
-| 5650 to 5925 MHz | H jack | asked |
+| 5650 to 5925 MHz | H jack | V jack | asked |
+|---|---|---|---|
+| gain straight ahead, referred to the wave into the jack, without copper loss | 13.7 to 14.0 dBi | 13.3 to 13.6 dBi | about 14 |
+| copper loss to take off that (estimate, 0.03 dB a cm) | 0.1 dB | 0.3 dB | |
+| beam along the track (x) | 33 to 35 deg | 37 to 38 deg | 20 to 40 |
+| beam up and down (y) | 35 to 38 deg | 32 to 33 deg | about 35 |
+| crossed polarization straight ahead; worst within 20 deg | -48 dB; -24 dB | -37 dB; -24 dB | -25 dB |
+| H jack to V jack | -36 dB | -36 dB | |
+| **straight back** | **-2 to 0 dBi** | **+3 to +4 dBi** | |
+
+The V jack's long lines lie on the back and radiate there: V is only 10 dB weaker backwards than forwards, H 14 to 16 dB.
+
+**In the panel's own plane**, dBi, the worst of the band:
+
+| towards | H jack: field square to the face / in the plane | V jack: square to the face / in the plane |
 |---|---|---|
-| gain straight ahead, referred to the wave into the jack, without copper loss | 13.7 to 14.0 dBi | about 14 |
-| copper loss to take off that | 0.1 dB | |
-| beam along the track (x) | 33 to 35 deg | 20 to 40 |
-| beam up and down (y) | 35 to 38 deg | about 35 |
-| crossed polarization straight ahead; worst within 20 deg | -48 dB; -24 dB | -25 dB |
-| H jack to V jack | -36 dB | |
-| **straight back** | **-2 to 0 dBi**: 14 to 16 dB below the front | |
-
-**In the panel's own plane** (what one panel throws at its neighbour), dBi, the worst of the band:
-
-| towards | field square to the panel's face | field in the panel's plane |
-|---|---|---|
-| +x (along the track) | -15 | -27 |
-| -x | -13 | -31 |
-| +y (above) | -12 | -8 |
-| -y (below) | -16 | -6 |
-
-So **H panels belong side by side along the track, not one above the other**: 12 to 15 dB better per pair of panels. For V expect the reverse, which
-is why the V solve decides the placement.
-
-## From one panel's jack to the other's
-
-From the solved near field of one panel, by reciprocity (`antenna/sim/couple.py`; the arithmetic checked against dipoles in closed form to 0.01 dB
-and against Friis at 30 m to 0.01 dB). Free space: no aircraft, no mount, no cables. The head asks 56 dB. Worst frequency of the band:
-
-| centres apart, side by side along the track | H jack to H jack |
-|---|---|
-| 110 mm | -54 dB |
-| 150 mm | -59 dB |
-| 200 mm | -68 dB |
-| 250 to 400 mm | -72 dB |
-
-One above the other, and everything with V: being computed.
+| +x (along the track) | -15 / -27 | -21 / **-6** |
+| -x | -13 / -31 | -22 / -11 |
+| +y (above) | -12 / **-8** | -12 / -22 |
+| -y (below) | -16 / **-6** | -17 / -27 |
 
 ## How far to trust it
 

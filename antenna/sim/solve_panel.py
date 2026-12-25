@@ -4,6 +4,7 @@
     PY=~/.local/micromamba/envs/em/bin/python
     nice -n 19 $PY antenna/sim/solve_panel.py coax  NAME [key=value ...]        the jack's own port and coax alone (a minute): is it 50 ohm?
     nice -n 19 $PY antenna/sim/solve_panel.py launch NAME [...]           a jack, its coplanar line, its via and 9 mm of 50 ohm line (2 minutes)
+    nice -n 19 $PY antenna/sim/solve_panel.py pair  NAME pair_x=150 [fence=20]   two whole panels, the first one driven
     nice -n 19 $PY antenna/sim/solve_panel.py feed  NAME [drive=2] [...]        one feed network without slots or patches, 50 ohm where each
                                                                           slot's middle would be (minutes): match, balance, phase
     nice -n 19 $PY antenna/sim/solve_panel.py whole NAME [drive=2] [...]        everything: match, port to port, beams, sideways, backwards
@@ -478,6 +479,8 @@ def solve(mode, name, s, p, dry=False):
     res = dict(name=name, mode=mode, s=s, p=p, cells=cells, seconds=round(took), f=f.tolist(), s11=cj(ref / inc))
     if mode in ("feed", "launch"):
         res["ends"] = [dict(at=at, s=cj(q.uf_ref / inc)) for at, q in ends]
+    elif mode == "pair":                                                            # what comes out of the other three jacks: X the same panel's, H2 and V2 the second's
+        res["out"] = {k: cj(waves(q, f, s["port_l"])[1] / inc) for k, q in ports.items() if k != n}
     else:
         o = ports["HV"[1 - "HV".index(n)]]
         out2 = waves(o, f, s["port_l"])[1]
@@ -564,6 +567,12 @@ def summary(r):
             row = ["%.2f dB %+.1f deg" % (np.interp(q, f, db(s)), np.degrees(np.angle(np.interp(q, f, (s / ref).real) + 1j * np.interp(q, f, (s / ref).imag)))) for q in (5.65, 5.7875, 5.925)]
             out.append("  patch at %+d %+d: %s" % (e["at"][0], e["at"][1], "; ".join(row)))
         out.append("  all four together: " + ", ".join("%.2f dB" % (10 * np.log10(np.interp(q, f, tot))) for q in (5.65, 5.7875, 5.925)))
+        return "\n".join(out)
+    if r["mode"] == "pair":
+        for k in ("H2", "V2"):
+            s = db(c(r["out"][k]))
+            out.append("  %s jack to the second panel's %s jack, %.0f mm along and %.0f mm up, fence %.0f mm: %.1f dB at worst in the band; at 5.65, 5.7875, 5.925 GHz: %s"
+                       % (n, k[0], r["s"]["pair_x"], r["s"]["pair_y"], r["s"]["fence"], s[band].max(), ", ".join("%.1f" % np.interp(q, f, s) for q in (5.65, 5.7875, 5.925))))
         return "\n".join(out)
     s21 = db(c(r["s21"]))
     out.append("  H jack to V jack in the band: %.1f dB at worst" % s21[band].max())

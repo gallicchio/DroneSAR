@@ -31,6 +31,7 @@ C0, ETA = 299792458.0, 376.730313
 # what: (shift of the second panel from the first, mm: along x (the track), y (up), z (the way they look); turned in its own plane by, degrees)
 PLACES = [("side by side along the track, %d mm between centres" % d, (d, 0, 0), 0) for d in (110, 150, 200, 250, 300, 400)] + \
          [("one above the other, %d mm between centres" % d, (0, d, 0), 0) for d in (110, 150, 200, 250, 300, 400)] + \
+         [("corner to corner: %d mm along, %d mm up" % d, (d[0], d[1], 0), 0) for d in ((110, 110), (150, 150), (200, 200), (200, 110), (110, 200), (300, 150))] + \
          [("side by side, 150 mm, the second turned half round", (150, 0, 0), 180), ("one above the other, 150 mm, the second turned half round", (0, 150, 0), 180),
           ("on opposite sides of the aircraft, back to back, 150 mm", (0, 0, -150), "back"), ("back to back, 250 mm", (0, 0, -250), "back")]
 
@@ -207,9 +208,9 @@ def test(names):
 
 def table(nh, nv=None):
     """The worst of the five frequencies for every placement. With one case only: that jack to the same jack."""
-    B = {"H": Box(nh)}
+    B = {"H": Box(nh, 3)}                                                           # every third sample: 0.06 dB from every one (test)
     if nv:
-        B["V"] = Box(nv)
+        B["V"] = Box(nv, 3)
     pairs = [q for q in ("HH", "VV", "HV", "VH") if set(q) <= set(B)]
     print("| the second panel | " + " | ".join("%s to %s" % tuple(q) for q in pairs) + " |   (dB, the worst of five frequencies in the band)")
     print("|---|" + "---|" * len(pairs))
