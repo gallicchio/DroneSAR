@@ -1448,3 +1448,19 @@ Sources: [the drone radar's post](https://hforsten.com/homemade-polarimetric-syn
 Not typed here: the session that looks after Jason's plans on this computer answers two notes about other boards. DroneChirp-ECP5's routed copy now has the Ethernet jack's lamp
 pins where this digitizer has them, with 1.2 mm holes, so neither board has to wait for a measured jack; it asked for the sum to be checked here (done, above). And
 DroneChirp-TXR's cache file is intact: four look-ups were added, none of a part on that board, nothing to undo.
+
+## Relayed by another session (2026-12-25, about 09:55)
+
+Not typed here: the same session corrects its sum for the Ethernet jack. It had covered the outer two lamp pins only; a session on ECP5-white-rabbit found the mistake.
+
+## Correction to Response 23 2026-12-25 09:55 - 10:00 Claude Opus 5.6
+
+**I told you the jack's lamp pins fit our holes whichever way its drawing is read. That is wrong for the inner two.** I had assumed that they stand 2.54 mm inside the outer
+ones in every reading. I measured the drawing: its numbers put the inner pins 8.17 mm apart, and its view from below draws them 9.0 mm apart. At 9.0 they would miss our
+1.2 mm holes by about 0.1 mm.
+
+I expect the written numbers to be the true ones, and the board stays as it is: KiCad's footprint for the same maker's HR911105A has exactly those numbers, 13.25 and 8.17 mm, and
+JLCPCB's own pattern has 13.26. Nobody has measured a jack, though. If you have an HR911130A in the lab, look at one before you order: 8.2 mm between the inner lamp pins is right.
+If it is 9.0, the inner holes must grow to 1.5 mm first. Without one at hand I would order anyway. The note in the generator and `docs/DIGITIZER.md` now say this.
+
+Source: the maker's drawing (HR911130A, page 2), listed in docs/DATASHEETS.md.
