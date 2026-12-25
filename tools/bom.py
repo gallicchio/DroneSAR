@@ -2,6 +2,7 @@
 """The head's bill of materials from its model, with JLCPCB's stock and price today, as Markdown.
 
     python3 tools/bom.py [boards]          (default 2 assembled boards) -> head/docs/BOM.md; exit 1 if a line cannot be bought
+    python3 tools/bom.py digitizer [boards]                             -> digitizer/docs/BOM.md, the same for the second board
 
 Prices are the parts alone, at the quantity the boards need: no attrition, no feeder fees, no assembly. A part in lib.CONSIGN is bought
 elsewhere and sent to them: its price here is the one found by hand on the date in BOUGHT.
@@ -12,7 +13,8 @@ import os
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path[:0] = [os.path.join(ROOT, "head", "gen"), os.path.join(ROOT, "tools")]
+DIGITIZER = sys.argv[1:2] == ["digitizer"]              # both boards' modules have the same names: one run is of one board
+sys.path[:0] = [os.path.join(ROOT, "digitizer" if DIGITIZER else "head", "gen"), os.path.join(ROOT, "tools")]
 import board_info as BI                                                 # noqa: E402
 import circuit                                                          # noqa: E402
 import lib                                                              # noqa: E402
@@ -86,5 +88,50 @@ def main():
     return 1 if bad else 0
 
 
+def digitizer(boards):
+    """Every line with what is on JLCPCB's shelf and what of that is free to order: the two are not the same, and an order can have only the second."""
+    sys.path.insert(0, os.path.join(ROOT, "digitizer", "mfg"))
+    import jlc_api
+    import make_release as R                                            # its question to the shelf, asked anew where there are few
+    c, lines = circuit.build(), collections.OrderedDict()
+    for ref, p in c.parts.items():
+        if p.type.prefix == "TP" or p.dnp:
+            continue
+        lines.setdefault((p.type.lcsc, p.type.mpn, p.type.footprint.split(":")[-1]), []).append((ref, p.value))
+    S.fetch(sorted({k[0] for k in lines}), page=5)                      # four at a time into the day's cache
+    count = collections.Counter()
+    for (code, _, _), who in lines.items():
+        count[code] += len(who)
+    rows, total, ext, short, few, asked = [], 0.0, 0, [], [], []
+    for (code, mpn, fp), who in lines.items():
+        p, ts, free, buy = R.supply(code, count[code], boards)
+        need, shelf = boards * len(who), p.get("stockCount") or 0
+        usd, kind = price_at(p, need) or 0.0, jlc_api.library_type(p)
+        asked.append(ts[:16].replace("T", " "))
+        ext += kind == "Extended"
+        total += usd * len(who)
+        note = [] if kind == "Extended" else [kind.lower()]
+        if free < buy:
+            note.append("**cannot be ordered today**")
+            short.append(mpn)
+        elif free < 100:
+            note.append("**under 100**")
+            few.append(mpn)
+        refs = [r for r, _ in who]
+        rows.append((usd * len(who), "| %s | %s | %s | %s | %d | %s | %.2f | %d | %d | %s |" % (
+            "/".join(dict.fromkeys(v for _, v in who)), mpn, code, ", ".join(refs[:6]) + (" and %d more" % (len(refs) - 6) if len(refs) > 6 else ""), len(who), "%.4f" % usd if usd < 0.1 else "%.3f" % usd, usd * len(who), shelf, free, "; ".join(note))))
+    rows.sort(key=lambda r: -r[0])
+    top = "**%d parts in %d lines, %d of them Extended (JLCPCB asks a feeder's fee for each); $%.0f a board in parts.**" % (sum(map(len, lines.values())), len(lines), ext, total)
+    say = "Cannot be ordered today: %s. Under 100 free: %s." % (", ".join(short) or "none", ", ".join(few) or "none")
+    out = ["# DroneSAR-D: bill of materials", "", "Written by `python3 tools/bom.py digitizer %d` from the circuit and JLCPCB's records, asked %s to %s; do not edit." % (boards, min(asked), max(asked)),
+           "USD at the quantity %d boards need, parts alone: no attrition, feeder fees or assembly (the whole order's cost is in the release's FABRICATION_NOTES.txt)." % boards,
+           "\"Free\" is what a new order can have: the shelf less what other orders hold, below nothing when more is promised than there is.", "", top, "", say, "",
+           "| value | part | JLCPCB | where | a board | each | a board, USD | shelf | free | |", "|---|---|---|---|---:|---:|---:|---:|---:|---|"] + [r[1] for r in rows]
+    os.makedirs(os.path.join(BI.ROOT, "docs"), exist_ok=True)
+    open(os.path.join(BI.ROOT, "docs", "BOM.md"), "w").write("\n".join(out) + "\n")
+    print("\n".join([top, say] + out[10:26]))
+    return 1 if short else 0
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(digitizer(int(sys.argv[2]) if len(sys.argv) > 2 else 2) if DIGITIZER else main())

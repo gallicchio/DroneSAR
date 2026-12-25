@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Does make_release.py stop on a fault? Plants one at a time, in copies, and asks that the release stops and names it.
 
-    python3 digitizer/mfg/prove_release.py [WORD]       all of them, or those with WORD in their name (4 min); exit 1 if one gets through
+    python3 digitizer/mfg/prove_release.py [WORD]       all of them, or those with WORD in their name (7 min); exit 1 if one gets through
 
 Nothing here touches the board, digitizer/mfg/release or the head's: the releases are made in digitizer/build/mfg/prove. JLCPCB is asked only for what the day's
 cache has not. KiCad's rules, the slowest step, run only where the board is the thing that is wrong.
@@ -80,8 +80,9 @@ def notes(a, b):
 
 
 def copy(name, change=lambda t: t, src=None):
-    os.makedirs(WORK, exist_ok=True)
-    p = os.path.join(WORK, name)
+    """In a folder of its own, under the board's own name: the plots are named after it, and a copy must differ in its fault alone."""
+    p = os.path.join(WORK, name, os.path.basename(src or R.BI.PCB))
+    os.makedirs(os.path.dirname(p), exist_ok=True)
     t = open(src or R.BI.PCB, encoding="utf-8").read()
     new = change(t)
     open(p, "w", encoding="utf-8").write(new)
@@ -90,8 +91,8 @@ def copy(name, change=lambda t: t, src=None):
 
 def old_board():
     """The board as first routed (8bc5203, 2026-12-24): the Ethernet chip's crystal still stood the other way."""
-    p = os.path.join(WORK, "old.kicad_pcb")
-    os.makedirs(WORK, exist_ok=True)
+    p = os.path.join(WORK, "old", os.path.basename(R.BI.PCB))
+    os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, "wb").write(subprocess.run(["git", "-C", R.REPO, "show", "8bc5203:digitizer/hardware/%s.kicad_pcb" % R.NAME], capture_output=True, check=True).stdout)
     return p
 
@@ -117,7 +118,7 @@ def netlist_code(ref, c):
 
 
 def during(out, smt):
-    open(os.path.join(WORK, "same.kicad_pcb"), "a").write("\n")
+    open(os.path.join(WORK, "same", os.path.basename(R.BI.PCB)), "a").write("\n")
 
 
 def patched(obj, name, new):
@@ -159,11 +160,11 @@ CASES = [
     ("a part of which JLCPCB has no drawing", r"no drawing of C187932", dict(patch=patched(R.FC, "land_pattern", LANDS("C187932")))),
     ("a part sold ahead of its stock", r"not enough to be had: C653380", dict(patch=patched(R.jlc_api, "by_code", shelf("C653380", 1)))),
     ("an old board file", r"not the committed one", dict(pcb=old_board, rules=True)),
-    ("two nets exchanged on a pad", r"U8 pad 4 is on GND", dict(pcb=lambda: copy("net.kicad_pcb", pad_net("U8", "4", "GND")))),
-    ("a board without its pours", r"no filled zones", dict(pcb=lambda: copy("bare.kicad_pcb", lambda t: re.sub(r"\(filled_polygon.*?\n\t\t\)", "", t, flags=re.S)))),
-    ("a track drawn across another", r"KiCad's rules", dict(pcb=lambda: copy("short.kicad_pcb", lambda t: t.rstrip()[:-1] + '\t(segment (start 160 110) (end 240 140) (width 0.15) (layer "F.Cu") (net "GND"))\n)\n'), rules=True)),
-    ("the board saved again during the run", r"changed while the release was made", dict(pcb=lambda: copy("same.kicad_pcb"), plant=at("notes", during))),
-    ("a netlist with another code", r"C101 has the code C1525", dict(netlist=lambda: copy("code.net", netlist_code("C101", "C1525"), R.BI.NETLIST))),
+    ("two nets exchanged on a pad", r"U8 pad 4 is on GND", dict(pcb=lambda: copy("net", pad_net("U8", "4", "GND")))),
+    ("a board without its pours", r"no filled zones", dict(pcb=lambda: copy("bare", lambda t: re.sub(r"\(filled_polygon.*?\n\t\t\)", "", t, flags=re.S)))),
+    ("a track drawn across another", r"KiCad's rules", dict(pcb=lambda: copy("short", lambda t: t.rstrip()[:-1] + '\t(segment (start 160 110) (end 240 140) (width 0.15) (layer "F.Cu") (net "GND"))\n)\n'), rules=True)),
+    ("the board saved again during the run", r"changed while the release was made", dict(pcb=lambda: copy("same"), plant=at("notes", during))),
+    ("a netlist with another code", r"C101 has the code C1525", dict(netlist=lambda: copy("code", netlist_code("C101", "C1525"), R.BI.NETLIST))),
     ("the head's stack-up", r"job file says stack-up", dict(patch=patched(sys.modules["stack"], "STACKUP", lambda was: OTHER))),
     ("no impedance table in the zip", r"no impedance table", dict(plant=rezip(lambda n: "IMPEDANCE" not in n))),
     ("a copper layer missing from the zip", r"lacks DroneSAR-D-In3_Cu", dict(plant=rezip(lambda n: "In3_Cu" not in n))),

@@ -9,6 +9,7 @@
 two things no program can see. They are written below by hand, by whoever learns of them: ORDERED and STATE.
 """
 import os
+import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -18,6 +19,7 @@ BOARDS = 2                                              # assembled boards in th
 ORDERED = ""                                            # the day the head was ordered from JLCPCB, as 2027-01-31: from then on nothing here is needed
 # mpn -> how many to buy (the boards' and the spares), and how far it is: "to buy", "applied", "bought", "sent", "at JLCPCB"
 STATE = {"HMC431LP4ETR": (3, "to buy"), "ADL5380ACPZ-R7": (5, "to buy"), "HHM1907B1": (12, "to buy")}
+ORDERED_D = ""                                          # the same for the digitizer. It consigns nothing (2026-12-25); its short and thin parts are asked of its own release script
 THIN = {"LMX2491RTWR": 3, "LFCN-6000+": 3}                # on JLCPCB's shelf, but few: how many must be free there, one spare among them, or they are sent in too
 
 
@@ -78,6 +80,11 @@ def main():
             continue
         n = free(code)
         print("%-10s %-15s %-8s %s" % ("shelf ok" if n >= want else "NEEDED", mpn, code, "%d free at JLCPCB, %d wanted%s" % (n, want, "" if n >= want else ": the shelf no longer covers it")))
+
+    if "--offline" not in sys.argv:
+        print("the digitizer (digitizer/mfg/make_release.py --shelf):" + (" ordered on %s, nothing is needed" % ORDERED_D if ORDERED_D else ""), flush=True)
+        if not ORDERED_D:                                               # another process: its modules have the head's names
+            subprocess.run([sys.executable, os.path.join(ROOT, "digitizer", "mfg", "make_release.py"), "--shelf"])
 
 
 if __name__ == "__main__":

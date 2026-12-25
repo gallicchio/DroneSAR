@@ -30,7 +30,7 @@ zones, the rule check, a hole the board lacks, a wrong stack-up in the job file,
   - JLCPCB's drawing of a part does not lie on the board's pads as the finished upload file places it, or a + lies on a -; or the check of that is blind to
     a part turned, moved off, or not moved to their zero;
   - vias stand in solder pads and the notes do not order every via filled and capped (IPC-4761 type VII), in the form's field and in the remark;
-  - fewer parts are free to order than the order needs, and BUY does not say what is done about it.
+  - fewer parts are free to order than the order needs.
 prove_release.py plants faults and sees each one stop it.
 """
 import collections
@@ -85,17 +85,13 @@ H.ROOT = ROOT                                                           # its sc
 H.HAND, H.DNP = {}, {r for r, p in CI.build().parts.items() if p.dnp}
 H.VOLTS = dict({n: 26.0 for n in ("VIN", "VIN_F", "VIN_P", "VBAT", "VBAT_H", "U1_SW")}, V6=6.5, V6_S=6.5, V6H=6.5)          # the most a rail has; every other net 5.25 V or less
 
-# For a part to which the circuit gives no code, by its footprint: straight 2.54 mm headers of exactly their length, 6 mm above and 3 mm below.
-CODES = {"PinHeader_1x07_P2.54mm_Vertical": ("C492406", "PZ254V-11-07P"), "PinHeader_1x10_P2.54mm_Vertical": ("C492409", "PZ254V-11-10P")}
-# Parts that JLCPCB could not sell on the day this was written, and what to do. Each is said in the notes for as long as it is so; any other shortage stops the release.
-BUY = {"C5184243": "the USB-C jack USB4105-GF-A-120. The same jack with 0.60 mm stakes instead of 1.20, USB4105-GF-A-060, is C3025063: GCT's sheet has one drawing for both, "
-                   "and JLCPCB's drawing of C3025063 lies on the same pads to 0.001 mm. Change the circuit's code (digitizer/gen/dlib.py), or buy the -120 and consign it"}
 # Every part with leads through the board, by footprint: who solders it, and why. One that is not here stops the release until somebody has decided.
 THROUGH = {"XT60PW": "JLCPCB. The battery's plug: two 2.9 mm pins on wide copper want a hot iron for a long time, and a cold joint here is the one that burns",
            "PinSocket_2x20": "JLCPCB, because the bottom is assembled for the capacitors anyway. Its joints are among small parts: with a fine tip, whoever does it",
            "RJ45": "JLCPCB. Keyed by its two posts, so it cannot stand wrong",
            "USB_C": "JLCPCB, with the surface parts: its four stakes are soldered by the paste in their slots",
            "PinHeader": "JLCPCB. A header of its own length, cents; either way round"}
+FEW = 1000                                              # fewer free than this: ask again within the hour, and tools/consign.py shows it
 NEAR = 3.0                                                              # mm from the edge within which a surface-mounted part forbids a tab beside it
 TAB = 5.0                                                               # mm: a stretch shorter than this takes none
 
@@ -157,7 +153,7 @@ def same_circuit(B, codes):
         p = C.parts[r]
         if foot(p).split(":")[-1] != B["fps"][r]["short"]:
             bad.append("%s stands on %s, the circuit has %s" % (r, B["fps"][r]["short"], foot(p)))
-        want = p.type.lcsc or CODES.get(B["fps"][r]["short"], ("",))[0]
+        want = p.type.lcsc
         if codes.get(r, "") != (want or ""):
             bad.append("%s has the code %s, the circuit %s" % (r, codes.get(r), want))
         for n in sorted({n for q, n in B["nets"] if q == r}):
@@ -263,7 +259,7 @@ def values(smt, refresh):
     bad += wrong + unasked
     done = set()
     for r in smt:
-        want = C.parts[r["ref"]].type.mpn if C.parts[r["ref"]].type.lcsc else CODES[r["fp"]][1]
+        want = C.parts[r["ref"]].type.mpn
         if (r["lcsc"], want, r["value"]) in done:                       # not the code alone: a wrong part can carry a code that is right elsewhere on the board
             continue
         done.add((r["lcsc"], want, r["value"]))
@@ -287,25 +283,32 @@ def values(smt, refresh):
     return bad + H.ratings(milli, C, ask)
 
 
+def supply(c, a_board, boards):
+    """(record, when it was asked, how many are free, how many an order must take). "Free" is the shelf less what other orders hold; an order can have no more. It can change by
+    hundreds in hours (2026-12-25: the FT2232HL from 100 fewer than none to 893, the INA226 from 804 to 39), so a code of which there are few is asked anew if the answer is an hour old."""
+    for fresh in (False, True):
+        p, ts = jlc_api.by_code(c, refresh=fresh)
+        p = p or {}
+        buy = max(jlc_api.order_qty(p, a_board * boards), int(p.get("leastPatchNumber") or 0))
+        shelf = int(p.get("stockCount") or 0)
+        free = min(shelf, int(p["canPresaleNumber"]) if p.get("canPresaleNumber") is not None else shelf)
+        if free >= max(FEW, 20 * buy) or (datetime.datetime.now().astimezone() - datetime.datetime.fromisoformat(ts)).total_seconds() < 3600:
+            break
+    return p, ts, free, buy
+
+
 def stock(smt, assembled):
-    """[faults], [what the notes say of the parts in BUY], [(code, free, to buy)]. The record of a code of which there are few is asked anew: at five in the morning
-    of 2026-12-25 the FT2232HL had 57 on the shelf and 100 fewer than none free, three hours later 893 free."""
-    bad, say, few = [], [], []
+    """[faults], [the parts of which there are few]."""
+    bad, few = [], []
     for c, n in collections.Counter(r["lcsc"] for r in smt).items():
-        for fresh in (False, True):
-            p, ts = jlc_api.by_code(c, refresh=fresh)
-            buy = max(jlc_api.order_qty(p, n * assembled), int(p.get("leastPatchNumber") or 0))
-            free = min(int(p.get("stockCount") or 0), int(p["canPresaleNumber"]) if p.get("canPresaleNumber") is not None else 10 ** 9)
-            age = (datetime.datetime.now().astimezone() - datetime.datetime.fromisoformat(ts)).total_seconds() / 3600
-            if free >= max(100, 20 * buy) or age < 1.0:
-                break
-        who = ",".join(r["ref"] for r in smt if r["lcsc"] == c)
-        what = "%s %s (%s): %d free of %d on the shelf, %d to buy, asked %s" % (c, p.get("componentModelEn"), who, free, p.get("stockCount") or 0, buy, ts[:16].replace("T", " "))
+        p, ts, free, buy = supply(c, n, assembled)
+        what = "%s %s (%s): %d free of %d on the shelf, %d to buy, asked %s" % (c, p.get("componentModelEn"), ",".join(r["ref"] for r in smt if r["lcsc"] == c), free, p.get("stockCount") or 0, buy,
+                                                                                ts[:16].replace("T", " "))
         if free < buy:
-            (say if c in BUY else bad).append(what if c not in BUY else "%s\n      %s" % (what, BUY[c]))
-        if free < max(100, 10 * buy):
+            bad.append("not enough to be had: " + what)
+        elif free < max(100, 10 * buy):
             few.append(what)
-    return ["not enough to be had: " + b for b in bad], say, few
+    return bad, few
 
 
 # ---- cost ----------------------------------------------------------------------------------------------------------------------------------------------
@@ -461,7 +464,7 @@ def placement_checks(out, smt, B, decided, moved, users):
     open(os.path.join(out, "PLACEMENT_CHECKS.txt"), "w").write("\n".join(L) + "\n")
 
 
-def notes(out, B, smt, by, edge, table, pairs, boards, assembled, drc, say, few, gfiles, seen):
+def notes(out, B, smt, by, edge, table, pairs, boards, assembled, drc, few, gfiles, seen):
     two, lines, ext = money(B, smt, 2, boards, assembled)
     one, _, _ = money(B, smt, 1, boards, assembled)
     with open(os.path.join(out, "cost_estimate.csv"), "w", newline="", encoding="utf-8") as f:
@@ -474,8 +477,7 @@ def notes(out, B, smt, by, edge, table, pairs, boards, assembled, drc, say, few,
     m2 = total / (W * H_MM * 1e-6)
     sock = next(r["ref"] for r in smt if r["fp"].startswith("PinSocket"))
     N = ["%s rev %s: FABRICATION NOTES (written %s; design date %s)" % (NAME, BI.REV, datetime.date.today().isoformat(), BI.DATE), "",
-         "BEFORE THE FORM:" + ("" if say else " every part is free to order at JLCPCB in the numbers needed.")]
-    N += ["    NOT TO BE HAD at JLCPCB now, settle it first: " + s for s in say]
+         "BEFORE THE FORM: every part is free to order at JLCPCB in the numbers needed."]
     N += ["", "THE ORDER FORM, line by line", ""] + OF.lines(b)
     N += ["3. The parts page must say %d codes (%d of them Extended) for %d placements, all confirmed, no shortage. Nothing is left for a hand to solder." % (len(by), ext, len(smt)),
           "4. The placement preview: hold it against PLACEMENT_CHECKS.txt, the bottom too. Stop if a part stands off its pads or is turned.",
@@ -556,16 +558,13 @@ def build(boards=5, assembled=2, refresh=False, pcb=None, netlist=None, out=None
     bad, drc = rules(B)
     faults += bad
     rows = H.components()
-    for r in rows:
-        if r["cls"] == "nocode" and r["fp"] in CODES:
-            r.update(lcsc=CODES[r["fp"]][0], cls="smt")
     faults += ["%s has no code" % r["ref"] for r in rows if r["cls"] == "nocode"]
     faults += same_circuit(B, {r["ref"]: r["lcsc"] for r in rows if r["lcsc"]})
     plant("parts", out, rows)
     smt, by = H.write_bom([r for r in rows if r["cls"] == "smt"])
     os.remove(os.path.join(out, "hand_solder.csv"))                     # nothing is left for a hand
     faults += gather("reading JLCPCB's records", values, smt, refresh, default=[])
-    short, say, few = gather("asking the stock", stock, smt, assembled, default=([], [], []))
+    short, few = gather("asking the stock", stock, smt, assembled, default=([], []))
     faults += short
     # the placements
     decided, users = {}, collections.defaultdict(list)
@@ -604,7 +603,7 @@ def build(boards=5, assembled=2, refresh=False, pcb=None, netlist=None, out=None
     faults += ["the placement check is blind to " + m for m in missed]
     if faults:                                                          # the notes would say that these passed
         raise SystemExit("FAILED:\n  " + "\n  ".join(faults))
-    text = notes(out, B, smt, by, edge, table, pairs, boards, assembled, drc, say, few, gfiles, seen)
+    text = notes(out, B, smt, by, edge, table, pairs, boards, assembled, drc, few, gfiles, seen)
     plant("notes", out, smt)
     faults += check_notes(out, b)
     if hashlib.sha256(open(pcb, "rb").read()).hexdigest() != B["sha"]:
@@ -631,16 +630,12 @@ def stale():
 
 def shelf(boards=2):
     """The parts of which JLCPCB has few, asked now: tools/consign.py prints this under the head's."""
-    codes = collections.Counter(p.type.lcsc or CODES[foot(p).split(":")[-1]][0] for r, p in CI.build().parts.items() if p.type.prefix != "TP" and not p.dnp)
+    codes = collections.Counter(p.type.lcsc for r, p in CI.build().parts.items() if p.type.prefix != "TP" and not p.dnp)
     for c, n in sorted(codes.items()):
-        for fresh in (False, True):
-            p = jlc_api.by_code(c, refresh=fresh)[0] or {}
-            buy = max(jlc_api.order_qty(p, n * boards), int(p.get("leastPatchNumber") or 0))
-            free = min(int(p.get("stockCount") or 0), int(p["canPresaleNumber"]) if p.get("canPresaleNumber") is not None else 10 ** 9)
-            if free >= max(1000, 20 * buy):
-                break
-        else:
-            print("%-10s %-15s %-8s %d free at JLCPCB, %d to buy%s" % ("shelf ok" if free >= buy else "NEEDED", p.get("componentModelEn"), c, free, buy, "" if free >= buy else ". " + BUY.get(c, "Buy and consign it, or change it")))
+        p, ts, free, buy = supply(c, n, boards)
+        if free < max(FEW, 20 * buy):
+            print("%-10s %-15s %-8s %d free at JLCPCB, %d to buy, asked %s%s" % ("shelf ok" if free >= buy else "NEEDED", p.get("componentModelEn"), c, free, buy, ts[:16].replace("T", " "),
+                                                                                "" if free >= buy else ". Buy and consign it, or change it"))
     return 0
 
 
