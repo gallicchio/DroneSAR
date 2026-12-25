@@ -6,9 +6,9 @@ beside it, by day or by night, through haze or smoke.
 
 [![The RF head, DroneSAR-C, rendered from its KiCad files](docs/images/head_3d.png)](docs/images/head_3d.png)
 
-> **Status, 2026-12-24: nothing is built or measured yet.** The RF head above has a schematic and a routed six-layer board. It passes its
-> checks, and the eight reviews it has had, all by AI models, are answered; it is ready to order and has not been ordered. The digitizer has a
-> checked circuit and no board. The pictures are renders (chips without a maker's 3D model are plain blocks of the right size), and every figure below is
+> **Status, 2026-12-25: nothing is ordered, built or measured yet.** Both boards, the RF head above and the digitizer under it, have a schematic, a
+> routed six-layer board and order files. They pass their checks, and the reviews they have had (eight and two, all by AI models) are answered.
+> The antenna panel is drawn as two boards and solved in 3D. The digitizer's FPGA has no design yet. The pictures are renders (chips without a maker's 3D model are plain blocks of the right size), and every figure below is
 > computed or from a data sheet.
 
 | the front, shield frames left off | the back |
@@ -35,6 +35,32 @@ Two boards, stacked on one connector with no cable between them. **The head** ho
 another head. **The digitizer** holds everything that does not. One clock, the head's, makes the sweep, samples the echoes and counts the
 satellites' second. Nothing the aircraft needs in order to fly passes through either.
 
+| the head on the digitizer on a Raspberry Pi 5 | the same drawn apart, seen from underneath |
+|---|---|
+| [![The three boards on each other](docs/images/stack_above.png)](docs/images/stack_above.png) | [![The three boards drawn apart](docs/images/stack_apart.png)](docs/images/stack_apart.png) |
+
+*Both are drawn from their finished board files. The digitizer hangs with its parts downward, so that its own ground stands between its switching converters
+and the head. The aluminium plate between the two takes the head's heat out past the edge.*
+
+### In the air
+
+[![The pod: the boards between two antenna panels](docs/images/pod_front.png)](docs/images/pod_front.png)
+
+Two equal antenna panels, one to send and one to receive, look sideways and 12 degrees down from two tubes, with the electronics between them, so
+that the four coaxial leads are 4 to 9 cm long. The aluminium sheet between the panels keeps what one sends out of the other. Each panel is two boards with 3 mm of air between: four patches in front, and behind them a ground plane with a slot
+for each patch and polarization, fed from the back.
+
+| one panel drawn apart: four patches, the slots behind them | from behind: one network of lines for each polarization |
+|---|---|
+| [![An antenna panel from the front](docs/images/panel_front.png)](docs/images/panel_front.png) | [![An antenna panel from the back](docs/images/panel_back.png)](docs/images/panel_back.png) |
+
+| the pod from behind | under a hexacopter that flies sideways, the half-power beams in blue (a sketch) |
+|---|---|
+| [![The pod from behind](docs/images/pod_back.png)](docs/images/pod_back.png) | [![The pod under a hexacopter](docs/images/pod_flying.png)](docs/images/pod_flying.png) |
+
+The solids in these pictures are the ones that a script tests for clashes. [docs/MECHANICS.md](docs/MECHANICS.md) has the choices, the leads, the
+heat and the weight.
+
 ## The numbers
 
 | | designed for | computed | measured | from |
@@ -52,8 +78,10 @@ satellites' second. Nothing the aircraft needs in order to fly passes through ei
 | Data to the recorder | | 24 MB/s | TBD | the same |
 | Power from the battery, 4S to 6S | | 14 W, 20 at most, without the recorder | TBD | [`digitizer_power.py`](sim/digitizer_power.py) |
 | Size of the head | | 100 by 58 mm, six layers, 333 parts | | [docs/LAYOUT.md](docs/LAYOUT.md), [`circuit.py`](head/gen/circuit.py) |
-| Mass in the air, all of it | 350 g | 360 g (estimate) | TBD | [PLAN.md](PLAN.md), section 8 |
-| Cost of a first system | a few thousand dollars | $2,400 to $3,200 (estimate), of which five heads, two of them assembled, $1,050 | | [PLAN.md](PLAN.md), section 12 |
+| Leakage from the sending antennas into the receiving ones | 56 dB down at 250 mW | 56 dB from V to V with the fence between them, 70 or more the other ways | TBD | [`antenna/PANEL_NUMBERS.md`](antenna/PANEL_NUMBERS.md) |
+| Size of the digitizer | | 100 by 66 mm, six layers, 436 parts | | [docs/DIGITIZER.md](docs/DIGITIZER.md) |
+| Mass in the air, all of it | 350 g for a 7-inch aircraft; no limit that matters on a large one | 514 g, half of it from estimates | TBD | [docs/MECHANICS.md](docs/MECHANICS.md) |
+| Cost of a first system | a few thousand dollars | $2,700 to $3,200 (estimate), of which five of each board, two of them assembled: heads $1,050, digitizers $965 | | [PLAN.md](PLAN.md), section 12 |
 
 ## A look inside
 
@@ -67,7 +95,8 @@ positioning at its best. On the right, autofocus has found most of that error fr
 [![Schematic of the first receiver](docs/images/sheet_receiver.png)](docs/DroneSAR-C_schematic.pdf)
 
 **One of the two receivers.** Filter, one low-noise amplifier, and a mixer whose oscillator is the sweep being sent, so that an echo comes
-out as a tone. The notes on each sheet say why a part is there. [The whole schematic, 11 pages](docs/DroneSAR-C_schematic.pdf).
+out as a tone. The notes on each sheet say why a part is there. [The head's whole schematic, 11 pages](docs/DroneSAR-C_schematic.pdf),
+and [the digitizer's, 13](docs/DroneSAR-D_schematic.pdf).
 
 ![The top copper of the RF head](docs/images/head_top.png)
 
@@ -86,9 +115,10 @@ layout choice by choice.
 |---|---|
 | **DroneSAR-C**, the RF head | schematic, board and order files made; next is the order, then [the bench, step by step](docs/BRINGUP.md) |
 | **Its controller and driver** | in Verilog and Python, tested against models of the head's chips; never run on hardware ([gateware/](gateware/README.md)) |
-| **DroneSAR-D**, the digitizer | circuit generated and checked; schematic and layout to do ([docs/DIGITIZER.md](docs/DIGITIZER.md)) |
-| **Antennas** | one patch solved; panel to do ([docs/ANTENNA.md](docs/ANTENNA.md)) |
+| **DroneSAR-D**, the digitizer | schematic, board and order files made ([docs/DIGITIZER.md](docs/DIGITIZER.md)); no design for its FPGA yet, but every pin of it tried with the open tools |
+| **Antennas** | a panel of four patches drawn and solved, and two of them side by side; not ordered ([docs/ANTENNA.md](docs/ANTENNA.md)) |
 | **DroneSAR-X**, a head for 10 GHz | a plan and candidate parts ([docs/XBAND.md](docs/XBAND.md)) |
+| **The pod** that carries it all | drawn, checked for clashes, not printed ([docs/MECHANICS.md](docs/MECHANICS.md)) |
 | **Flight** | first on a Tarot X6, once it works on the bench and on the ground |
 
 ## Find your way
@@ -98,13 +128,13 @@ layout choice by choice.
 | see the plan, the decisions and the risks | [PLAN.md](PLAN.md) |
 | follow the numbers | [docs/SYSTEM.md](docs/SYSTEM.md) |
 | know why each part was chosen, and what it costs | [docs/PARTS.md](docs/PARTS.md), [the bill of materials](head/docs/BOM.md) |
-| open the board | [`head/hardware/`](head/hardware), in KiCad 10 |
-| change the board | [`head/gen/`](head/gen): the circuit, the drawing and the layout are Python, and the KiCad files are written from them |
+| open the boards | [`head/hardware/`](head/hardware), [`digitizer/hardware/`](digitizer/hardware), [`antenna/hardware/`](antenna/hardware), in KiCad 10 |
+| change a board | [`head/gen/`](head/gen), [`digitizer/gen/`](digitizer/gen): the circuit, the drawing and the layout are Python, and the KiCad files are written from them |
 | build a head or a digitizer of your own that fits | [docs/HEAD_INTERFACE.md](docs/HEAD_INTERFACE.md) |
 | see what reviewers found, and what was done | [design_reviews/](design_reviews/README.md), [docs/reviews/](docs/reviews/) |
 
 `python3 head/build.py` makes the head from its Python and runs every check on it, in one to two minutes. The commands for everything else are in
-[AGENTS.md](AGENTS.md); `python3 tools/render.py` makes the pictures above from the board as it is.
+[AGENTS.md](AGENTS.md); `python3 tools/render.py` and `tools/render_stack.py` make the pictures above from the files as they are.
 
 ## It transmits
 
