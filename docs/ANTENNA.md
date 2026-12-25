@@ -317,7 +317,7 @@ The generator's copper, both boards, spacers, screws and jacks, read into openEM
 - **All that was asked, but for 1 dB of crossed polarization at the beam's edge** and half a decibel of gain in V, whose lines are three times as long.
 - **V sends a tenth of what it sends forward straight back.** Its long lines lie bare on the back. A metal plate 13 mm behind would turn that round and was not solved: the two
   panels do not need it (below), and it costs depth.
-- **How long a solve must run.** A feed without resistors rings on after the pulse, and a solve stopped while it rings has ripples in its match. These ran until a five-hundredth of the energy was left, 4 ns for H and 7 for V.
+- **How long a solve must run.** A feed without resistors rings on after the pulse, and a solve stopped while it rings may show ripples that are not there. These ran until a five-hundredth of the energy was left, 4 ns for H and 7 for V.
 
 ## How far to trust the frequency, and how to trim a built panel
 
@@ -378,10 +378,10 @@ stubs' lengths, and that board is made again.
 - **A panel throws its field sideways where that field lies in the panel's own plane**: H above and below it, V along the track. Side by side at 150 mm V to V is -46 dB; one above the other
   H to H is -43. Corner to corner, 150 mm along and 150 up, all four ways are -59 or better.
 - **A fence cures it side by side.** A metal sheet half way between the panels, reaching 20 mm in front of them, took V to V at 150 mm from -47 to -57 dB (solved whole, an earlier copper).
-
 - **As the pod holds them, 216 mm apart with a sheet between (two solves of 12 million cells): V to V -56.0 dB, H to H -75, crossed -70 and -74.** The sheet is worth 6 dB for V to V there, less than the
   10 at 150 mm: what comes round its front edge does not shrink as the direct way does. It costs the sending panel nothing: gain within 0.1 dB, beam within 2 degrees, its middle within 1.
-  **So 56 dB is met with nothing over at 250 mW, and with 4 dB over at 100 mW.** The tubes, the plastic, the cables and the aircraft are not in the model; the bench has the last word.
+  **So 56 dB is met with nothing over at 250 mW, and with 4 dB over at 100 mW.** The tubes, the plastic, the cables and the aircraft are not in the model, and
+  the panels in it are those before the last trim (V to V without a sheet is the same for both to 0.2 dB); the bench has the last word.
   (A network analyzer on a panel sends its milliwatt into the air: section 9 of [PLAN.md](../PLAN.md) comes before that too.)
 
 ## Where to point it
