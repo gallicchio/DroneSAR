@@ -1390,3 +1390,61 @@ Lessons went to ai-pcb-design in local commits: supplies on a strip, gates walke
 
 Sources: the makers' data sheets, listed in docs/DATASHEETS.md; the solver's results in `antenna/sim/results/`; [JLCPCB's capabilities](https://jlcpcb.com/capabilities/pcb-capabilities) for holes to inner copper;
 Sullivan and Schaubert, report RADC-TR-85-274 (1985), and a master's thesis of the Middle East Technical University (2012), both read in the Internet Archive's copies, for the measured antennas.
+
+## Prompt 23 (2026-12-25, 09:38)
+
+> Is our public version of FORSTEN_SCHEMATIC.md consistent with the original project's licence? If so, that's fine to keep. If not, rewrite history to remove it.
+
+## Response 23 2026-12-25 09:38 - 09:49 Claude Opus 5.6
+
+**No, it was not, so it is out of every commit in your local copy. GitHub still has it until you force-push.**
+
+### Why not
+
+There is no licence to be consistent with, and without one nobody has permission to copy.
+
+- The schematic PDF has no licence or copyright notice, in its title block or in the file's data.
+- The post that links it says only that the schematic is available. The site's footer is "© 2026 Henrik Forstén".
+- His 2026 post puts the MIT licence on the processing code only, and says the hardware is not for sale.
+- None of his 33 public repositories is this radar. `fmcw3` is Apache-2.0, but it is an earlier, different board.
+
+Our file went through all 20 sheets pin by pin, with his notes word for word, in a repository we offer under CERN-OHL-P. Part numbers and values are facts anyone may state;
+a whole schematic retyped is, in my reading, a copy. That is a careful reading and not legal advice.
+
+### What I did
+
+- **Rewrote all 134 commits without the file.** Dates, authors and messages are the same, and so is every other file, except where one names a commit of ours: those hashes now
+  point to the new commits. A test of the digitizer's release fetches an old board by its hash, so it would have broken otherwise.
+- **Checked it with separate scripts:** all 134 commit pairs compared, no fault. None of the transcription's 844 long lines is in any version of any file (the same search
+  finds 842 of them in the old history). The head's board file is unchanged. The release's own
+  test still stops all 28 planted faults.
+- **Kept for you, in `reference/forsten/`, which git ignores:** the transcription, and a bundle of the history as it was.
+- **Put a short summary in its place**, in our own words, in `docs/reference/FORSTEN_BLOG.md`: which parts he uses, what is missing, what it told our design.
+- **Corrected the shared guide.** It said "the transcription is ours, the drawing is not", which I wrote and which is wrong. It now says to find the licence first (local commit
+  in ai-pcb-design). The commit named in DroneSAR's section of `CONSIGNMENT.md` is updated too.
+
+### What is left for you
+
+1. **Do not `git pull` here:** it would merge the old history back in. From your terminal:
+
+       git push --force-with-lease origin main
+
+2. **The old commits can still be opened on GitHub afterwards by anyone who knows a hash**, says GitHub's documentation. To be rid of them, ask GitHub Support, or delete the
+   repository there and push it afresh. It has no forks, stars, issues or pull requests, so little would be lost.
+3. Any other clone of DroneSAR should be cloned again, not pulled.
+
+### One correction to my last message
+
+You need not measure an Ethernet jack before ordering. Another of your sessions pointed out, and I checked on our board, that the 1.2 mm holes take the lamp pins at any of the
+three spacings in the maker's drawing. The worst case, 12.70 mm, needs 1.16 mm; JLCPCB may drill as small as 1.12 mm, so at the very worst a pin would rub. That session says
+DroneChirp-ECP5's routed copy now has the same holes.
+
+Sources: [the drone radar's post](https://hforsten.com/homemade-polarimetric-synthetic-aperture-radar-drone.html), [its schematic](https://hforsten.com/img/sar_fmcw/sar_fmcw.pdf),
+[the 2026 post](https://hforsten.com/interferometric-synthetic-aperture-radar-drone.html), [his repositories](https://github.com/Ttl?tab=repositories),
+[GitHub on removing data from a repository](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository).
+
+## Relayed by another session (2026-12-25, about 09:48)
+
+Not typed here: the session that looks after Jason's plans on this computer answers two notes about other boards. DroneChirp-ECP5's routed copy now has the Ethernet jack's lamp
+pins where this digitizer has them, with 1.2 mm holes, so neither board has to wait for a measured jack; it asked for the sum to be checked here (done, above). And
+DroneChirp-TXR's cache file is intact: four look-ups were added, none of a part on that board, nothing to undo.

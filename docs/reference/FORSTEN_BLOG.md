@@ -3,8 +3,7 @@
 Notes on the blog that this project starts from, <https://hforsten.com/>, read on 2026-12-23.
 These are our paraphrased notes, with the numbers the posts give; the posts and their
 pictures are his. Where a post does not state something, it says "not stated" here rather
-than a guess. [FORSTEN_SCHEMATIC.md](FORSTEN_SCHEMATIC.md) is the parts-level reading of
-the drone radar's schematic PDF.
+than a guess. What we took from the drone radar's schematic PDF is the section "Its parts" below.
 
 **How it was read.** Each post was fetched by an agent and digested. Three long posts came
 back partly as text and partly as a machine summary of the tail; facts that rest only on a
@@ -112,6 +111,28 @@ optimizing velocity.
 - Next time: a DDS, an I/Q receiver or two receivers (which would remove the receive switch
   and halve the sweeps needed), storage on the fabric side from the start, an autopilot with
   more flash, a stiffer horn.
+
+### Its parts, as we read them in the schematic PDF
+
+The PDF (<https://hforsten.com/img/sar_fmcw/sar_fmcw.pdf>, twenty sheets) is linked from the post. **It carries no licence, and neither does the site ("© 2026 Henrik
+Forstén")**, so only facts in our own words are here. The full reading, sheet by sheet, was a copy of his work in another form: it was in this repository until 2026-12-25
+and was then taken out of every commit. For a value or a pin, open his PDF.
+
+| block | what he uses |
+|---|---|
+| sweep | LMX2491 PLL with an op-amp in its loop filter, HMC431 VCO, a BGU7258 as buffer, a PE43205 step attenuator |
+| transmitter | SE5004L Wi-Fi amplifier, a coupler and a detector behind it, a MASW-007588 switch to the H and V jacks |
+| receiver | two BGU7258 low-noise amplifiers, an ADL5801 mixer with baluns, an ADA4939-1 amplifier, one LTC2228 converter (12 bit, 65 MS/s) |
+| digital | Zynq XC7Z020 with DDR3 and eMMC, FT600Q for USB 3, an LSM6DSO motion sensor, a Si5351A on a plain crystal as the clock |
+
+**What is not there:** a filter before the first amplifier or after the last, a second receiver, I/Q, shield cans, test jacks on the radio chain, GNSS on the board.
+
+**What it told our design.**
+- His mixer's LO is taken behind the power amplifier. The amplifier's phase noise is then common to both and cancels, but there is no LO with the amplifier off, and less
+  transmit power is less LO drive.
+- The radio parts are nearly all Wi-Fi parts for 5 GHz; the PLL, the VCO and the mixer are not.
+- An image rests on phase held for seconds, so a better reference than a plain crystal is the first thing to change.
+- One fast converter with every sample kept is what made storage his bottleneck. A 1.5 km swath needs far less, so the FPGA should decimate.
 
 ## Autofocus and calibration (2025-10-07)
 

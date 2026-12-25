@@ -50,8 +50,7 @@ each step himself.
 | [`docs/reviews/`](docs/reviews/) | What outside readers found, and what was done about each. **`2026-12-24-before-the-order.md`**: every gate with what it cannot see, the likeliest ways the first board fails, and the steps before paying |
 | [`design_reviews/`](design_reviews/README.md) | Reviews by other models, each run alone in its own directory: the brief, how one is started and capped, what each found and what was done. [`2026-12-24_Claude-Fable_paths/PATHS.md`](design_reviews/2026-12-24_Claude-Fable_paths/PATHS.md): every signal path hop by hop and every pin, from the netlist |
 | [`docs/PARTS.md`](docs/PARTS.md), [`docs/DATASHEETS.md`](docs/DATASHEETS.md) | Each part and why; what was read. [`head/docs/BOM.md`](head/docs/BOM.md) and [`digitizer/docs/BOM.md`](digitizer/docs/BOM.md) are the priced lists |
-| [`docs/reference/FORSTEN_SCHEMATIC.md`](docs/reference/FORSTEN_SCHEMATIC.md) | His radar's schematic, transcribed from the PDF: every part, value and note. A summary, then all 20 sheets |
-| [`docs/reference/FORSTEN_BLOG.md`](docs/reference/FORSTEN_BLOG.md) | His 14 radar posts, digested: what he built, measured and got wrong |
+| [`docs/reference/FORSTEN_BLOG.md`](docs/reference/FORSTEN_BLOG.md) | His 14 radar posts, digested: what he built, measured and got wrong; and the parts his schematic names |
 | [`docs/reference/PRIOR_ART.md`](docs/reference/PRIOR_ART.md) | Other drone SARs, software, data and courses, each marked with how far it was checked |
 | [`docs/reference/REGULATORY.md`](docs/reference/REGULATORY.md) | What may be transmitted, under which rule, and the point still to confirm |
 | [`docs/TO_FETCH.md`](docs/TO_FETCH.md) | What only a person can fetch or settle |
@@ -163,7 +162,8 @@ and what the router is told). `gen/route_first.json` holds the nets the router h
   that had none (10 dBi, 50 dB, 110 m, 5 m/s, the quarter-wavelength rule, a 1 W linear amplifier). Ask of each: what would the
   requirement alone have chosen?
 - **Forstén's hardware is not open.** Learn from the schematic; do not copy his drawing or
-  layout. torchbp and `fmcw3` are licensed for reuse (MIT, Apache-2.0); `ckflight/FMCW3` is
+  layout. **His PDF has no licence, and a sheet-by-sheet transcription is a copy too**: it was taken out of the whole history on 2026-12-25 (Prompt 23) and lives in
+  `reference/forsten/`, which git ignores. Before anything made from another person's work is committed, find its licence; none found means facts in our own words and a link. torchbp and `fmcw3` are licensed for reuse (MIT, Apache-2.0); `ckflight/FMCW3` is
   GPL: read, do not copy.
 - **What an agent reports is filed the same hour**, with its sources and how far each was
   checked, as `docs/reference/PRIOR_ART.md` is.

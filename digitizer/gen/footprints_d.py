@@ -12,7 +12,7 @@ and measured back against the drawings' numbers.
 
 The jack's drawing contradicts itself on its four LED pins: it writes 13.25 mm between the outer two and draws 12.7 (measured against the 11.43 beside it); its
 view of the body from below has them 13.5 apart. JLCPCB's own land has 13.26. We take the written number and a 1.2 mm hole, 0.7 more than the 0.5 mm pin, which
-lets any of the three in. DroneChirp-ECP5's footprint has 12.70 with 1.0 mm holes.
+lets any of the three in (12.70 asks the most: 1.16 mm for a square pin). DroneChirp-ECP5's footprint had 12.70 with 1.0 mm holes until 2026-12-25.
 """
 import math
 import os
