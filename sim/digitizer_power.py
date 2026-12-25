@@ -32,6 +32,9 @@ RC, CC, CP = 22.1e3, 4.7e-9, 22e-12                     # the compensation: ohm,
 RTOP, RBOT = 66.5e3, 10e3                               # what sets V6: 0.8 V (1 + 66.5 / 10) = 6.12 V
 RDSON_HOT, VD, TRISE = 0.150, 0.5, 4.9e-9               # ohm (0.092 at 25 C, 0.190 at most), the diode's V, s
 TON_MIN = 135e-9
+# the 6 V converter's RT/CLK: the FPGA's pulse through CRT, RRT to ground; the pin's own capacitance is not in the data sheet
+RRT, CRT, CPIN = 200e3, 18e-12, (2e-12, 4e-12, 6e-12)   # ohm, F, F (est.)
+PULSE = (60e-9, 100e-9)                                 # s high in each cycle: 3 to 5 counts of 50 MHz
 # the two small converters' EN/SYNC: V6 - RE1 - pin - RE2 - ground, and the FPGA's square through CS and RS
 RE1, RE2, RS, CS = 5.1e3, 1.78e3, 100.0, 3.3e-9          # ohm, ohm, ohm, F
 
@@ -135,6 +138,18 @@ def sync(re1, re2, cs, v6, vh, duty):
     return rest, min(hi), max(lo), min(a for a, b in seen), max(a for a, b in seen), stop
 
 
+def rtclk(cs, cp, r, vh, high):
+    """RT/CLK of the 6 V converter once it follows the clock and lets go of the pin: (least V while high, least V while low, most V while low, the first
+    pulse's top, on the 0.5 V that the pin holds until then)."""
+    t, s, tau = DIV6 / CLK, vh * cs / (cs + cp), r * (cs + cp)
+    v = 0.0
+    for _ in range(200):
+        v = (v + s) * math.exp(-high / tau)
+        top, v = v, v - s
+        low, v = v, v * math.exp(-(t - high) / tau)
+    return top, low, v, 0.5 + s
+
+
 def main():
     print("Clock: %d Hz from the head; the 6 V converter takes it over %d, the two small ones over %d\n" % (CLK, DIV6, DIV3))
     for name, div in (("6 V", DIV6), ("3.3 and 1.1 V", DIV3)):
@@ -190,7 +205,15 @@ def main():
     back = 2 * i1 * zc * abs(par(1 / (2j * math.pi * f * (C1 + C2)), 1)) / zb
     line(back < 3.3e-3, "their 1 MHz at the head's V6, through their own capacitors and a bead", "%.2f mV" % (back * 1e3))
 
-    print("\nTheir clock from the FPGA, through a capacitor: a pin of the FPGA that rests low must not switch off the supply it lives on")
+    print("\nThe 6 V converter's clock from the FPGA: a pulse of 60 to 100 ns, through 18 pF; it switches on at the pulse's end")
+    ends = lambda highs: [rtclk(CRT * a, cp, RRT * b, v, h) for a in (0.95, 1.05) for b in (0.99, 1.01) for cp in CPIN for v in (3.15, 3.4) for h in highs]
+    w, sq = ends(PULSE), ends((1e-6,))
+    line(min(x[0] for x in w) > 2.0 and max(x[2] for x in w) < 0.5, "high over 2.0 V, low under 0.5 V", "%.2f V, %.2f V" % (min(x[0] for x in w), max(x[2] for x in w)))
+    line(min(x[1] for x in w) > -0.3 and max(x[3] for x in w) < 3.6, "never outside the pin's rating (-0.3 to 3.6 V), the first pulse counted", "%.2f to %.2f V" % (min(x[1] for x in w), max(x[3] for x in w)))
+    line(min(PULSE) > 15e-9, "longer than the 15 ns it asks", "%.0f ns" % (min(PULSE) * 1e9))
+    line(min(x[1] for x in sq) < -0.3 and min(x[0] for x in sq) < 2.0, "and the same sum refuses a square wave, half the time high", "high %.2f V, low %.2f V" % (min(x[0] for x in sq), min(x[1] for x in sq)))
+
+    print("\nThe small converters' clock from the FPGA, through a capacitor: a pin of the FPGA that rests low must not switch off the supply it lives on")
     w = [sync(RE1 * a, RE2 * (2 - a), CS * b, v, h, d) for a in (0.99, 1.01) for b in (0.9, 1.1) for v in (5.9, 6.3) for h in (3.15, 3.4) for d in (0.49, 0.51)]
     line(min(x[0] for x in w) > 1.04 * 1.2, "at rest, whatever the FPGA's pin does (on above 1.04 V)", "%.2f to %.2f V" % (min(x[0] for x in w), max(x[0] for x in w)))
     line(max(x[2] for x in w) < 0.4 and min(x[1] for x in w) > 1.1, "clocked, 49 to 51 % high: low under 0.4 V, high over 1.1 V", "%.2f V, %.2f V" % (max(x[2] for x in w), min(x[1] for x in w)))

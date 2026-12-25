@@ -7528,10 +7528,10 @@
 		)
 		(uuid "3f4a9f46-9b75-aef6-1af0-263124865705")
 	)
-	(text_box "TPS259470, a switch with a current limit:\nnothing on the head is alive until the FPGA\nsays so, and a short there does not take this\nboard down with it.\n- Limit 2.5 A (3334 / 1.33 k).\n- Off above 6.4 to 6.9 V: the head stands 7.0.\n- 3.3 nF makes the 6 V rise slowly; 2.2 nF\n  lets a short peak pass.\n- 10 k holds HEAD_EN low while the FPGA is not\n  configured.\n- FB1 keeps the converter's edges from the\n  head; the capacitors after it feed the\n  amplifier's steps."
+	(text_box "TPS259470, a switch with a current limit:\nnothing on the head is alive until the FPGA\nsays so, and a short there does not take this\nboard down with it.\n- Limit 2.5 A (3334 / 1.33 k).\n- Off above 6.4 to 6.9 V: the head stands 7.0.\n  It then waits for less than 6.0 V and raises\n  no flag, so the FPGA must take HEAD_EN low\n  and lift it again.\n- 3.3 nF makes the 6 V rise in 10 ms, 27 at\n  the slowest; 2.2 nF lets a short peak pass.\n- 10 k holds HEAD_EN low while the FPGA is not\n  configured.\n- FB1 keeps the converter's edges from the\n  head; the capacitors after it feed the\n  amplifier's steps."
 		(exclude_from_sim no)
 		(at 20.32 127 0)
-		(size 55.88 29.21)
+		(size 55.88 34.29)
 		(margins 0.9525 0.9525 0.9525 0.9525)
 		(stroke
 			(width 0)
@@ -7591,7 +7591,7 @@
 		)
 		(uuid "11808e41-c19c-83fa-e793-3eea2dee712d")
 	)
-	(text_box "Rules for the FPGA's design\n(docs/HEAD_INTERFACE.md): HEAD_EN first, and\nonly then may a line to the head go high,\nsince a chip without supply takes no voltage\nat its inputs. SDA and SCL are lifted on the\nhead. With the head off, 100 k holds the three\nlines that come back."
+	(text_box "Rules for the FPGA's design\n(docs/HEAD_INTERFACE.md): HEAD_EN first, and\nonly 30 ms later may a line to the head go\nhigh, since a chip without supply takes no\nvoltage at its inputs. SDA and SCL are lifted\non the head. With the head off, 100 k holds\nthe three lines that come back."
 		(exclude_from_sim no)
 		(at 20.32 210.82 0)
 		(size 52.07 16.51)

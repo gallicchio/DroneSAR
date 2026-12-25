@@ -73,7 +73,9 @@ def power(c):
     c.two("C116", C("4n7"), "U1_CC", "GND")
     c.two("C117", C("22p"), "U1_COMP", "GND")
     c.two("R116", R("200k"), "U1_RT", "GND")
-    c.two("C118", C("10p"), "SYNC6", "U1_RT")
+    # a pulse of 60 to 100 ns and not a square: through a capacitor a square centres on ground, and falls 1.4 V under the pin's rating. No part leads from
+    # the FPGA's pin to R116 but this one, so that a pin resting high or low does nothing (figure 27 of tps54560 would let it hold the 6 V converter's timing)
+    c.two("C118", C("18p"), "SYNC6", "U1_RT")
     # the two small ones
     for ref, rail, volts, top, ma, l, code in (("U2", "3V3", 3.3, "14k7", 3000, "FXL0420-4R7-M", "C167208"), ("U3", "1V1", 1.1, "1k78", 3000, "FXL0420-2R2-M", "C167206")):
         n = int(ref[1:]) * 100
@@ -508,7 +510,7 @@ def settings(c):
         say("wires", p)
     # the values the two simulations were run with are the ones on the board
     for path, names in (("digitizer_frontend.py", {"Rg": "R3111", "Rf": "R3112", "Cf": "C3111", "Rs": "R3113", "L": "L3111", "C": "C3131"}),
-                        ("digitizer_power.py", {"RC": "R115", "CC": "C116", "CP": "C117", "RTOP": "R113", "RBOT": "R114", "L1": "L1", "RE1": "R201 R301", "RE2": "R202 R302",
+                        ("digitizer_power.py", {"RC": "R115", "CC": "C116", "CP": "C117", "RTOP": "R113", "RBOT": "R114", "L1": "L1", "RRT": "R116", "CRT": "C118", "RE1": "R201 R301", "RE2": "R202 R302",
                                                 "RS": "R203 R303", "CS": "C207 C307"})):
         text = open(os.path.join(D.ROOT, "sim", path)).read()
         for name, ref in ((name, ref) for name, refs in names.items() for ref in refs.split()):

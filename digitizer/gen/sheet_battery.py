@@ -139,9 +139,9 @@ def draw(c):
     down("C116", *e, text="left")
     finish(u)
     # words
-    sig(20.32, y - 15 * G, "4S to 6S: 12.0 to 25.2 V. 1.1 A in use and 1.7 A at most from an empty 4S pack (computed).", cols=30)
+    sig(20.32, y - 15 * G, "4S to 6S: 12.0 to 25.2 V. 1.1 A in use and 1.7 A at most from an empty 4S pack (computed). F1 can break 50 A and a pack can give more: the lead has a fuse of its own at the pack.", cols=30)
     sig(xf - 18 * G, sw[1] - 12 * G, "V6: 6.12 V, 500 kHz. 0.5 A here and 1.5 A to the head; 2.8 A at most.", cols=30)
-    sig(d[0] - 17 * G, rt[1] + 4 * G, "500 kHz from the FPGA: the head's 50 MHz over 100", cols=22)
+    sig(d[0] - 17 * G, rt[1] + 4 * G, "From the FPGA: a pulse of 60 to 100 ns every 2 us, the head's 50 MHz over 100", cols=36)
     note(20.32, y + 38 * G, "Q1, a P-channel transistor, 60 V, the drain to the battery: its own diode conducts first, then the gate is pulled 12 V below the source and the channel takes over. "
          "A pack plugged in backwards finds both shut.\n"
          "- D3 is there because the gate stands 20 V and a full 6S pack is 25.\n"
@@ -151,6 +151,8 @@ def draw(c):
              "- R111 and R112: starts at 10.7 V, stops at 9.7, so that a 4S pack is not run flat.\n"
              "- R116 sets it near 500 kHz alone. Once the FPGA sends SYNC6 it follows that: 550 whole cycles in a sweep of 1100 us, so its ripple is the same in every "
              "sweep and goes away with the average sweep.\n"
+             "- C118: only edges pass, so a pin that rests high or low does nothing to the supply the FPGA lives on. Behind a capacitor a wave centres on "
+             "ground: a square would go 1.7 V under it, where the pin stands 0.3; a pulse of 3 to 5 % stays within, and U1 switches on at its end.\n"
              "- D2 is the hotter part of the two: 0.7 W.\n"
              "- 66.5 k over 10 k on 0.8 V: 6.12 V. The head takes 5.7 to 6.5.", cols=62, dy=22 * G)
     note(v[0] + 6 * G, yu + G, "INA226, the battery's voltage and its current, on the monitor's bus at 0x40. 10 milliohm: 1.7 A is 17 mV. It counts what this board, the head and nothing else take. "

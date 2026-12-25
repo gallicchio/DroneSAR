@@ -22583,11 +22583,11 @@
 		)
 		(comp
 			(ref "C118")
-			(value "10p")
+			(value "18p")
 			(footprint "Capacitor_SMD:C_0402_1005Metric")
 			(fields
 				(field
-					(name "LCSC") "C1545")
+					(name "LCSC") "C1549")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0402_1005Metric")
 				(field
@@ -22604,7 +22604,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C1545")
+				(value "C1549")
 			)
 			(property
 				(name "Sheetname")

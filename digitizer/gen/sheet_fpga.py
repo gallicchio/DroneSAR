@@ -82,7 +82,7 @@ def draw(c):
     finish(j)
     finish(f2)
     sig(20.32, y2 + 5 * G, "25 MHz: Ethernet, and a watch on the head's clock", cols=26)
-    sig(xy(j, "X1")[0] + 14 * G, y2 + 13 * G, "3.3 V only. 100 ohm a pin: a slip of the probe costs a resistor.", cols=26)
+    sig(xy(j, "X1")[0] + 14 * G, y2 + 13 * G, "3.3 V only, and nothing may drive these while the board has no supply: this side of the FPGA does not stand it. 100 ohm a pin, for a slip of the probe.", cols=26)
     note(314.96, 55.88, "LFE5U-25F, 256 balls: as on ECP5-2ADC-2DAC, whose configuration this is. On these sheets the chip is drawn in twelve parts, each beside what it serves, so that "
          "its lines are wires and not names to look for on another page. Its supplies have a sheet of their own.\n"
          "- CFG = 010: it is the master and reads its memory over the serial port.\n"

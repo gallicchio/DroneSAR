@@ -93,9 +93,9 @@ def draw(c):
     sig(xy(p, "SCK")[0] + 6 * G, y0 - 9 * G, "3.3 V logic. On the head each line it takes has 330 ohm in series and 10 k to ground; SDA and SCL are open drain, with their pull-ups there.", cols=30)
     note(20.32, 127.0, "TPS259470, a switch with a current limit: nothing on the head is alive until the FPGA says so, and a short there does not take this board "
          "down with it.\n"
-         "- Limit 2.5 A (3334 / 1.33 k).\n- Off above 6.4 to 6.9 V: the head stands 7.0.\n- 3.3 nF makes the 6 V rise slowly; 2.2 nF lets a short peak pass.\n"
+         "- Limit 2.5 A (3334 / 1.33 k).\n- Off above 6.4 to 6.9 V: the head stands 7.0. It then waits for less than 6.0 V and raises no flag, so the FPGA must take HEAD_EN low and lift it again.\n- 3.3 nF makes the 6 V rise in 10 ms, 27 at the slowest; 2.2 nF lets a short peak pass.\n"
          "- 10 k holds HEAD_EN low while the FPGA is not configured.\n"
          "- FB1 keeps the converter's edges from the head; the capacitors after it feed the amplifier's steps.", cols=46)
-    note(20.32, 210.82, "Rules for the FPGA's design (docs/HEAD_INTERFACE.md): HEAD_EN first, and only then may a line to the head go high, since a chip without supply "
+    note(20.32, 210.82, "Rules for the FPGA's design (docs/HEAD_INTERFACE.md): HEAD_EN first, and only 30 ms later may a line to the head go high, since a chip without supply "
          "takes no voltage at its inputs. SDA and SCL are lifted on the head. With the head off, 100 k holds the three lines that come back.", cols=46)
     note(x - 9 * G, k[1] - 13 * G, "Pin 40 is the battery itself, for the head's tuning supply: 5 to 10 mA. A short to the pin next to it burns R706 and no track.", cols=40)

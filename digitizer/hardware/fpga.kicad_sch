@@ -6738,6 +6738,27 @@
 		)
 		(uuid "f122cd25-04e3-c48f-5298-9d445f413165")
 	)
+	(text_box "3.3 V only, and nothing\nmay drive these while the\nboard has no supply: this\nside of the FPGA does not\nstand it. 100 ohm a pin,\nfor a slip of the probe."
+		(exclude_from_sim no)
+		(at 284.48 218.44 0)
+		(size 30.48 13.97)
+		(margins 0.9525 0.9525 0.9525 0.9525)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill
+			(type color)
+			(color 214 236 255 1)
+		)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "067f2374-997e-e324-8109-0fd0b529be0a")
+	)
 	(text_box "LFE5U-25F, 256 balls: as on ECP5-2ADC-2DAC,\nwhose configuration this is. On these sheets\nthe chip is drawn in twelve parts, each\nbeside what it serves, so that its lines are\nwires and not names to look for on another\npage. Its supplies have a sheet of their\nown.\n- CFG = 010: it is the master and reads its\n  memory over the serial port.\n- W25Q128, 128 Mbit: one design takes less\n  than 6, and the rest is free.\n- 4.7 k lifts PROGRAMN, INITN and DONE. A\n  low on PROGRAMN makes it start again: the\n  100 nF is there so that a spark does not.\n- 33 ohm in the memory's clock, at the FPGA:\n  one clean edge and no echo."
 		(exclude_from_sim no)
 		(at 314.96 55.88 0)
@@ -6800,27 +6821,6 @@
 			(justify left top)
 		)
 		(uuid "bd2ab349-bf88-dfde-f7fc-9beada1043e3")
-	)
-	(text_box "3.3 V only. 100 ohm a pin:\na slip of the probe costs\na resistor."
-		(exclude_from_sim no)
-		(at 284.48 218.44 0)
-		(size 31.75 8.89)
-		(margins 0.9525 0.9525 0.9525 0.9525)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(fill
-			(type color)
-			(color 214 236 255 1)
-		)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "c8c6afdc-bfee-42c3-bfea-e985809ffff3")
 	)
 	(junction
 		(at 189.23 68.58)
