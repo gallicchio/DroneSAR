@@ -389,6 +389,9 @@ def by_hand(cu, v, at):
     line(cu, "U3_EN", "F.Cu", [(x, y), (x, 26.05), (x + 0.3, 25.75), (u - 0.75, 25.75), (u, w_)], 0.15)
     for net, pin, cap in (("3V3", "U2.3", "C204.1"), ("1V1", "U3.3", "C304.1")):              # each converter's sense pin to its first capacitor
         line(cu, net, "F.Cu", [at[pin], (at[pin][0], at[cap][1]) if pin == "U2.3" else (at[cap][0], at[pin][1])], 0.2)
+    for q in (at["U7.10"], at["C705.1"]):                               # the head's switch: its timer's capacitor lies beyond the 6 V it switches, so its line goes under it
+        via("U7_ITIMER", *q)
+    line(cu, "U7_ITIMER", "B.Cu", [at["U7.10"], (at["C705.1"][0] + at["U7.10"][1] - at["C705.1"][1], at["U7.10"][1]), at["C705.1"]], 0.15)
     # the head's clock: from the socket round pin 16's side, so that its legs arrive as the buffer's pins stand, and through the pads of its 100 ohm
     (xp, yp), (xn, yn), (rp, yr), (rn, _) = at["J2.17"], at["J2.18"], at["R2001.1"], at["R2001.2"]
     line(cu, "CLKP", "F.Cu", [(xp, yp), (71.25, yp + 71.25 - xp), (71.25, 6.4), (rp - 0.15, 6.4 + rp - 0.15 - 71.25), (rp, yr)], w)
@@ -399,6 +402,7 @@ def by_hand(cu, v, at):
     # the FPGA's clock: from its 100 ohm to the two balls, the inner one between the balls of the outer row
     (xp, yp), (xn, yn), k1, k2 = at["R2006.1"], at["R2006.2"], at["U10.K1"], at["U10.K2"]
     line(cu, "CLK50N", "F.Cu", [(xn, yn), (xn - k1[1] + 0.4 + yn, k1[1] - 0.4), (k2[0] + 0.4, k1[1] - 0.4), k2], w)
+    via("GND", xp + 0.85, (yp + yn) / 2)                                # their way back, where they come up from the other side
     line(cu, "CLK50P", "F.Cu", [(xp, yp), (xp - k1[1] + 0.08 + yp, k1[1] - 0.08), (k1[0] + 0.1, k1[1] - 0.08), k1], w)
     west("MDI3P", "U40.9", at["J3.8"][1], "J3.8")
     west("MDI3N", "U40.10", at["J3.8"][1] + 2 * d, "J3.9")
@@ -457,7 +461,7 @@ def guards():
            [("F.Cu", (0.3, 34.3, 15.2, 50.2), False), ("F.Cu", (23.6, 51.4, 33.2, 57.7), True)]             # under the jacks' metal: nothing of another net
 
 
-FAST = re.compile(r"^(CLK|CK[AB]_|AD[AB]_|U2[12]_D|U2[12]_OR|ETH_[RT]X|PHY_|MDI|USB_[DJ]|FL_CLK|SCK$|[IQ][12][PN]$)")
+FAST = re.compile(r"^(CLK(P|N|50[PN]|25)$|CK[AB]_|AD[AB]_|U2[12]_D|U2[12]_OR|ETH_[RT]X|PHY_|MDI|USB_[DJ]|FL_CLK|[IQ][12][PN]$)")
 
 
 def returns(v):

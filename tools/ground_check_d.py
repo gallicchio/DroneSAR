@@ -7,6 +7,7 @@
 2. Every ground pad of a part has a ground via within REACH of its edge.
 3. Beside every via by which a fast line changes sides stands a ground via within BESIDE: its return current changes from In1 to In4 there.
 4. Under a fast line on the front lies In1, over one on the back In4: at least COVER of the line's length has solid ground there.
+   (The head's serial clock and strobes run on In3 and are not among the fast: 8.3 MHz, gateware/README.md, with the FPGA's slow edges.)
 5. The two ground planes are whole: one piece each, and no hole in them longer than SLOT that a fast line crosses.
 """
 import collections
@@ -22,7 +23,7 @@ from shapely.geometry import LineString, Point, Polygon                 # noqa: 
 from shapely.ops import unary_union                                     # noqa: E402
 from shapely.strtree import STRtree                                     # noqa: E402
 
-FAST = re.compile(r"^(CLK|CK[AB]_|AD[AB]_|U2[12]_D|U2[12]_OR|ETH_[RT]X|PHY_|MDI|USB_[DJ]|FL_CLK|SCK$|CLK_)")
+FAST = re.compile(r"^(CLK(P|N|50[PN]|25)$|CK[AB]_|AD[AB]_|U2[12]_D|U2[12]_OR|ETH_[RT]X|PHY_|MDI|USB_[DJ]|FL_CLK)")
 REACH, BESIDE, COVER, SLOT = 0.6, 2.0, 0.90, 5.0
 TIED = {"U21.47", "U21.48", "U22.47", "U22.48"}                         # static inputs of the converters, tied to their paddle by a short track
 PLANE = {"F.Cu": "In1.Cu", "B.Cu": "In4.Cu"}

@@ -47,6 +47,8 @@ def main():
         print("   %-10s %s" % (s, "%s (was %s)" % (ch.new.get(s), fpga.USE[s][0]) if ok else "no ball reached"), flush=True)
         lost += [] if ok else [s]
     lost = [n for n in sorted({p[0] for p in b.o["pads"] if p[0]} - {"GND"}) if sum(p[0] == n for p in b.o["pads"]) > 1 and open_(n) or n in choose and n not in ch.new]
+    for n in sorted({t[0] for k in ("tracks", "vias") for t in b.o[k] if not t[-1] and t[0] != "GND"}):
+        b.prune(n)                                                      # loose ends that the pushing left
     ch.rest(choose)
     dballs.write(ch.new)
     b.save()

@@ -1931,40 +1931,40 @@
 							(num "C8")
 						)
 						(pin
-							(num "M13")
+							(num "A10")
 						)
 						(pin
-							(num "R15")
+							(num "A5")
 						)
 						(pin
-							(num "N13")
+							(num "A7")
 						)
 						(pin
-							(num "P13")
+							(num "A6")
 						)
 						(pin
-							(num "R16")
+							(num "M14")
 						)
 						(pin
-							(num "T15")
-						)
-						(pin
-							(num "P14")
+							(num "L14")
 						)
 						(pin
 							(num "R14")
 						)
 						(pin
-							(num "T14")
+							(num "R15")
 						)
 						(pin
-							(num "R13")
-						)
-						(pin
-							(num "T13")
+							(num "T15")
 						)
 						(pin
 							(num "R12")
+						)
+						(pin
+							(num "G15")
+						)
+						(pin
+							(num "T14")
 						)
 					)
 				)
@@ -1972,25 +1972,25 @@
 					(name "C")
 					(pins
 						(pin
-							(num "J12")
+							(num "K4")
 						)
 						(pin
-							(num "A8")
+							(num "A4")
 						)
 						(pin
 							(num "A1")
 						)
 						(pin
-							(num "J13")
+							(num "K12")
 						)
 						(pin
-							(num "A14")
+							(num "B4")
 						)
 						(pin
-							(num "J14")
+							(num "K13")
 						)
 						(pin
-							(num "A15")
+							(num "B6")
 						)
 						(pin
 							(num "A16")
@@ -1999,16 +1999,16 @@
 							(num "G6")
 						)
 						(pin
-							(num "J15")
+							(num "K14")
 						)
 						(pin
-							(num "B8")
+							(num "C5")
 						)
 						(pin
-							(num "J16")
+							(num "K15")
 						)
 						(pin
-							(num "B13")
+							(num "C6")
 						)
 						(pin
 							(num "D2")
@@ -2017,13 +2017,13 @@
 							(num "G7")
 						)
 						(pin
-							(num "K3")
+							(num "L3")
 						)
 						(pin
-							(num "B14")
+							(num "C7")
 						)
 						(pin
-							(num "K5")
+							(num "L4")
 						)
 						(pin
 							(num "C9")
@@ -2035,16 +2035,16 @@
 							(num "G9")
 						)
 						(pin
-							(num "K12")
-						)
-						(pin
-							(num "C10")
-						)
-						(pin
-							(num "K13")
+							(num "L12")
 						)
 						(pin
 							(num "C11")
+						)
+						(pin
+							(num "L13")
+						)
+						(pin
+							(num "C13")
 						)
 						(pin
 							(num "F8")
@@ -2053,16 +2053,16 @@
 							(num "L8")
 						)
 						(pin
-							(num "K14")
+							(num "M4")
 						)
 						(pin
-							(num "C13")
+							(num "D9")
 						)
 						(pin
-							(num "K15")
+							(num "M5")
 						)
 						(pin
-							(num "C14")
+							(num "D10")
 						)
 						(pin
 							(num "F9")
@@ -2071,16 +2071,16 @@
 							(num "L9")
 						)
 						(pin
-							(num "L4")
+							(num "M6")
 						)
 						(pin
-							(num "D8")
+							(num "D11")
 						)
 						(pin
-							(num "L5")
+							(num "M8")
 						)
 						(pin
-							(num "D9")
+							(num "D12")
 						)
 						(pin
 							(num "G8")
@@ -2089,31 +2089,31 @@
 							(num "L10")
 						)
 						(pin
-							(num "L12")
+							(num "M9")
 						)
 						(pin
-							(num "D10")
+							(num "E2")
 						)
 						(pin
-							(num "L13")
+							(num "M11")
 						)
 						(pin
-							(num "D11")
+							(num "E4")
 						)
 						(pin
 							(num "G10")
 						)
 						(pin
-							(num "L14")
+							(num "M12")
 						)
 						(pin
-							(num "D12")
+							(num "E5")
 						)
 						(pin
-							(num "M4")
+							(num "M13")
 						)
 						(pin
-							(num "D13")
+							(num "E6")
 						)
 						(pin
 							(num "H1")
@@ -2122,16 +2122,16 @@
 							(num "G11")
 						)
 						(pin
-							(num "M5")
+							(num "N4")
 						)
 						(pin
-							(num "E4")
+							(num "E7")
 						)
 						(pin
-							(num "M6")
+							(num "N5")
 						)
 						(pin
-							(num "E5")
+							(num "E8")
 						)
 						(pin
 							(num "H8")
@@ -2140,31 +2140,31 @@
 							(num "L7")
 						)
 						(pin
-							(num "M8")
+							(num "N6")
 						)
 						(pin
-							(num "E6")
+							(num "E9")
 						)
 						(pin
-							(num "M9")
+							(num "N11")
 						)
 						(pin
-							(num "E7")
+							(num "E10")
 						)
 						(pin
 							(num "H9")
 						)
 						(pin
-							(num "M11")
+							(num "N12")
 						)
 						(pin
-							(num "E8")
+							(num "E11")
 						)
 						(pin
-							(num "M12")
+							(num "N13")
 						)
 						(pin
-							(num "E9")
+							(num "E12")
 						)
 						(pin
 							(num "H10")
@@ -2173,16 +2173,16 @@
 							(num "F6")
 						)
 						(pin
-							(num "N4")
+							(num "N14")
 						)
 						(pin
-							(num "E10")
+							(num "F2")
 						)
 						(pin
-							(num "N5")
+							(num "P4")
 						)
 						(pin
-							(num "E11")
+							(num "F3")
 						)
 						(pin
 							(num "H16")
@@ -2191,16 +2191,16 @@
 							(num "F7")
 						)
 						(pin
-							(num "N6")
+							(num "P5")
 						)
 						(pin
-							(num "E12")
+							(num "G3")
 						)
 						(pin
-							(num "N11")
+							(num "P6")
 						)
 						(pin
-							(num "E13")
+							(num "G12")
 						)
 						(pin
 							(num "J8")
@@ -2209,16 +2209,16 @@
 							(num "F10")
 						)
 						(pin
-							(num "N12")
+							(num "P7")
 						)
 						(pin
-							(num "F3")
+							(num "G13")
 						)
 						(pin
-							(num "P4")
+							(num "P8")
 						)
 						(pin
-							(num "F4")
+							(num "G14")
 						)
 						(pin
 							(num "J9")
@@ -2227,16 +2227,16 @@
 							(num "F11")
 						)
 						(pin
-							(num "P5")
+							(num "P11")
 						)
 						(pin
-							(num "F5")
+							(num "H3")
 						)
 						(pin
-							(num "P6")
+							(num "P12")
 						)
 						(pin
-							(num "F12")
+							(num "H4")
 						)
 						(pin
 							(num "J10")
@@ -2245,16 +2245,16 @@
 							(num "H11")
 						)
 						(pin
-							(num "P7")
+							(num "P13")
 						)
 						(pin
-							(num "F13")
+							(num "H5")
 						)
 						(pin
-							(num "P8")
+							(num "P14")
 						)
 						(pin
-							(num "G3")
+							(num "H12")
 						)
 						(pin
 							(num "K6")
@@ -2263,16 +2263,16 @@
 							(num "J11")
 						)
 						(pin
-							(num "P11")
+							(num "P15")
 						)
 						(pin
-							(num "G4")
+							(num "H13")
 						)
 						(pin
-							(num "P12")
+							(num "R4")
 						)
 						(pin
-							(num "G5")
+							(num "H14")
 						)
 						(pin
 							(num "K7")
@@ -2281,16 +2281,16 @@
 							(num "K11")
 						)
 						(pin
-							(num "R4")
-						)
-						(pin
-							(num "G12")
-						)
-						(pin
 							(num "R5")
 						)
 						(pin
-							(num "G13")
+							(num "H15")
+						)
+						(pin
+							(num "R6")
+						)
+						(pin
+							(num "J2")
 						)
 						(pin
 							(num "K8")
@@ -2299,16 +2299,16 @@
 							(num "L11")
 						)
 						(pin
-							(num "R6")
-						)
-						(pin
-							(num "G14")
-						)
-						(pin
 							(num "R7")
 						)
 						(pin
-							(num "H3")
+							(num "J3")
+						)
+						(pin
+							(num "R8")
+						)
+						(pin
+							(num "J4")
 						)
 						(pin
 							(num "K9")
@@ -2317,28 +2317,28 @@
 							(num "L6")
 						)
 						(pin
-							(num "R8")
+							(num "R13")
 						)
 						(pin
-							(num "H4")
-						)
-						(pin
-							(num "T4")
-						)
-						(pin
-							(num "H12")
-						)
-						(pin
-							(num "K10")
+							(num "J5")
 						)
 						(pin
 							(num "T6")
 						)
 						(pin
-							(num "H13")
+							(num "J12")
 						)
 						(pin
-							(num "H14")
+							(num "K10")
+						)
+						(pin
+							(num "T13")
+						)
+						(pin
+							(num "J13")
+						)
+						(pin
+							(num "J14")
 						)
 						(pin
 							(num "N2")
@@ -2347,10 +2347,10 @@
 							(num "J6")
 						)
 						(pin
-							(num "J2")
+							(num "J15")
 						)
 						(pin
-							(num "J3")
+							(num "K3")
 						)
 						(pin
 							(num "N15")
@@ -2382,49 +2382,49 @@
 					(name "D")
 					(pins
 						(pin
-							(num "E1")
-						)
-						(pin
-							(num "E2")
-						)
-						(pin
-							(num "E3")
-						)
-						(pin
-							(num "C2")
-						)
-						(pin
-							(num "D3")
-						)
-						(pin
 							(num "B1")
-						)
-						(pin
-							(num "B2")
-						)
-						(pin
-							(num "C3")
 						)
 						(pin
 							(num "C1")
 						)
 						(pin
-							(num "D1")
-						)
-						(pin
-							(num "F2")
-						)
-						(pin
-							(num "F1")
-						)
-						(pin
-							(num "G2")
+							(num "B2")
 						)
 						(pin
 							(num "H2")
 						)
 						(pin
+							(num "D1")
+						)
+						(pin
+							(num "F1")
+						)
+						(pin
+							(num "C3")
+						)
+						(pin
+							(num "E1")
+						)
+						(pin
 							(num "G1")
+						)
+						(pin
+							(num "E3")
+						)
+						(pin
+							(num "D3")
+						)
+						(pin
+							(num "C2")
+						)
+						(pin
+							(num "G2")
+						)
+						(pin
+							(num "F5")
+						)
+						(pin
+							(num "G5")
 						)
 						(pin
 							(num "J1")
@@ -2435,49 +2435,49 @@
 					(name "E")
 					(pins
 						(pin
-							(num "T3")
-						)
-						(pin
-							(num "R3")
-						)
-						(pin
 							(num "T2")
 						)
 						(pin
 							(num "R2")
 						)
 						(pin
-							(num "P3")
+							(num "T3")
 						)
 						(pin
 							(num "P2")
 						)
 						(pin
-							(num "R1")
+							(num "L1")
 						)
 						(pin
 							(num "P1")
 						)
 						(pin
-							(num "N3")
-						)
-						(pin
 							(num "N1")
-						)
-						(pin
-							(num "M3")
-						)
-						(pin
-							(num "L3")
 						)
 						(pin
 							(num "M2")
 						)
 						(pin
+							(num "M3")
+						)
+						(pin
+							(num "K5")
+						)
+						(pin
+							(num "P3")
+						)
+						(pin
+							(num "L5")
+						)
+						(pin
 							(num "L2")
 						)
 						(pin
-							(num "L1")
+							(num "N3")
+						)
+						(pin
+							(num "R1")
 						)
 						(pin
 							(num "M1")
@@ -2494,22 +2494,22 @@
 							(num "K2")
 						)
 						(pin
-							(num "B4")
+							(num "A11")
 						)
 						(pin
-							(num "C5")
+							(num "A8")
 						)
 						(pin
-							(num "J5")
+							(num "F4")
 						)
 						(pin
-							(num "K4")
+							(num "T4")
 						)
 						(pin
-							(num "H5")
+							(num "G4")
 						)
 						(pin
-							(num "J4")
+							(num "R3")
 						)
 						(pin
 							(num "A3")
@@ -2520,10 +2520,10 @@
 					(name "G")
 					(pins
 						(pin
-							(num "A5")
+							(num "A14")
 						)
 						(pin
-							(num "B5")
+							(num "B13")
 						)
 						(pin
 							(num "A2")
@@ -2609,16 +2609,16 @@
 							(num "C15")
 						)
 						(pin
-							(num "G15")
-						)
-						(pin
 							(num "F14")
 						)
 						(pin
-							(num "H15")
+							(num "L15")
 						)
 						(pin
-							(num "E15")
+							(num "R16")
+						)
+						(pin
+							(num "F13")
 						)
 					)
 				)
@@ -2626,13 +2626,13 @@
 					(name "I")
 					(pins
 						(pin
-							(num "P15")
+							(num "F12")
 						)
 						(pin
-							(num "M14")
+							(num "E15")
 						)
 						(pin
-							(num "N14")
+							(num "C14")
 						)
 					)
 				)
@@ -2640,22 +2640,22 @@
 					(name "J")
 					(pins
 						(pin
+							(num "C10")
+						)
+						(pin
+							(num "B8")
+						)
+						(pin
 							(num "B7")
 						)
 						(pin
-							(num "A6")
+							(num "B5")
 						)
 						(pin
-							(num "A7")
+							(num "B14")
 						)
 						(pin
-							(num "A10")
-						)
-						(pin
-							(num "C6")
-						)
-						(pin
-							(num "L15")
+							(num "J16")
 						)
 						(pin
 							(num "M15")
@@ -2681,10 +2681,10 @@
 							(num "A12")
 						)
 						(pin
-							(num "B6")
+							(num "A15")
 						)
 						(pin
-							(num "C7")
+							(num "E13")
 						)
 					)
 				)
@@ -2692,10 +2692,10 @@
 					(name "L")
 					(pins
 						(pin
-							(num "A11")
+							(num "D13")
 						)
 						(pin
-							(num "A4")
+							(num "D8")
 						)
 					)
 				)
@@ -30516,28 +30516,28 @@
 				)
 				(pin
 					(num "A4")
-					(name "MON_SDA")
-					(type "open_collector")
+					(name "PT6B")
+					(type "no_connect")
 				)
 				(pin
 					(num "A5")
-					(name "HEAD_EN")
+					(name "LED2")
 					(type "tri_state")
 				)
 				(pin
 					(num "A6")
-					(name "GNSS_RX")
-					(type "input")
+					(name "LED4")
+					(type "tri_state")
 				)
 				(pin
 					(num "A7")
-					(name "GNSS_PPS")
-					(type "input")
+					(name "LED3")
+					(type "tri_state")
 				)
 				(pin
 					(num "A8")
-					(name "PT29B")
-					(type "no_connect")
+					(name "CLK_SEL")
+					(type "tri_state")
 				)
 				(pin
 					(num "A9")
@@ -30546,13 +30546,13 @@
 				)
 				(pin
 					(num "A10")
-					(name "GNSS_MARK")
+					(name "LED1")
 					(type "tri_state")
 				)
 				(pin
 					(num "A11")
-					(name "MON_SCL")
-					(type "open_collector")
+					(name "TEST_CLK")
+					(type "tri_state")
 				)
 				(pin
 					(num "A12")
@@ -30566,13 +30566,13 @@
 				)
 				(pin
 					(num "A14")
-					(name "PT65B")
-					(type "no_connect")
+					(name "HEAD_EN")
+					(type "tri_state")
 				)
 				(pin
 					(num "A15")
-					(name "PT67B")
-					(type "no_connect")
+					(name "SYNC3")
+					(type "tri_state")
 				)
 				(pin
 					(num "A16")
@@ -30581,12 +30581,12 @@
 				)
 				(pin
 					(num "B1")
-					(name "ADA_D5")
+					(name "ADA_D0")
 					(type "input")
 				)
 				(pin
 					(num "B2")
-					(name "ADA_D6")
+					(name "ADA_D2")
 					(type "input")
 				)
 				(pin
@@ -30596,28 +30596,28 @@
 				)
 				(pin
 					(num "B4")
-					(name "TEST_CLK")
-					(type "tri_state")
+					(name "PT11B")
+					(type "no_connect")
 				)
 				(pin
 					(num "B5")
-					(name "HEAD_FLT")
-					(type "input")
+					(name "GNSS_MARK")
+					(type "tri_state")
 				)
 				(pin
 					(num "B6")
-					(name "SYNC3")
-					(type "tri_state")
+					(name "PT22B")
+					(type "no_connect")
 				)
 				(pin
 					(num "B7")
-					(name "GNSS_TX")
-					(type "tri_state")
+					(name "GNSS_PPS")
+					(type "input")
 				)
 				(pin
 					(num "B8")
-					(name "PT35B")
-					(type "no_connect")
+					(name "GNSS_RX")
+					(type "input")
 				)
 				(pin
 					(num "B9")
@@ -30641,13 +30641,13 @@
 				)
 				(pin
 					(num "B13")
-					(name "PT60A")
-					(type "no_connect")
+					(name "HEAD_FLT")
+					(type "input")
 				)
 				(pin
 					(num "B14")
-					(name "PT67A")
-					(type "no_connect")
+					(name "AP_RX")
+					(type "input")
 				)
 				(pin
 					(num "B15")
@@ -30661,17 +30661,17 @@
 				)
 				(pin
 					(num "C1")
-					(name "ADA_D8")
+					(name "ADA_D1")
 					(type "input")
 				)
 				(pin
 					(num "C2")
-					(name "ADA_D3")
+					(name "ADA_D11")
 					(type "input")
 				)
 				(pin
 					(num "C3")
-					(name "ADA_D7")
+					(name "ADA_D6")
 					(type "input")
 				)
 				(pin
@@ -30681,18 +30681,18 @@
 				)
 				(pin
 					(num "C5")
-					(name "CLK_SEL")
-					(type "tri_state")
+					(name "PT15A")
+					(type "no_connect")
 				)
 				(pin
 					(num "C6")
-					(name "AP_RX")
-					(type "input")
+					(name "PT22A")
+					(type "no_connect")
 				)
 				(pin
 					(num "C7")
-					(name "SYNC1")
-					(type "tri_state")
+					(name "PT27A")
+					(type "no_connect")
 				)
 				(pin
 					(num "C8")
@@ -30706,8 +30706,8 @@
 				)
 				(pin
 					(num "C10")
-					(name "PT44B")
-					(type "no_connect")
+					(name "GNSS_TX")
+					(type "tri_state")
 				)
 				(pin
 					(num "C11")
@@ -30726,8 +30726,8 @@
 				)
 				(pin
 					(num "C14")
-					(name "PR2C")
-					(type "no_connect")
+					(name "UART_RTS")
+					(type "input")
 				)
 				(pin
 					(num "C15")
@@ -30741,7 +30741,7 @@
 				)
 				(pin
 					(num "D1")
-					(name "ADA_D9")
+					(name "ADA_D4")
 					(type "input")
 				)
 				(pin
@@ -30751,7 +30751,7 @@
 				)
 				(pin
 					(num "D3")
-					(name "ADA_D4")
+					(name "ADA_D10")
 					(type "input")
 				)
 				(pin
@@ -30776,8 +30776,8 @@
 				)
 				(pin
 					(num "D8")
-					(name "PT33B")
-					(type "no_connect")
+					(name "MON_SDA")
+					(type "open_collector")
 				)
 				(pin
 					(num "D9")
@@ -30801,8 +30801,8 @@
 				)
 				(pin
 					(num "D13")
-					(name "PT62A")
-					(type "no_connect")
+					(name "MON_SCL")
+					(type "open_collector")
 				)
 				(pin
 					(num "D14")
@@ -30821,17 +30821,17 @@
 				)
 				(pin
 					(num "E1")
-					(name "ADA_D0")
+					(name "ADA_D7")
 					(type "input")
 				)
 				(pin
 					(num "E2")
-					(name "ADA_D1")
-					(type "input")
+					(name "PL8B")
+					(type "no_connect")
 				)
 				(pin
 					(num "E3")
-					(name "ADA_D2")
+					(name "ADA_D9")
 					(type "input")
 				)
 				(pin
@@ -30881,8 +30881,8 @@
 				)
 				(pin
 					(num "E13")
-					(name "PT62B")
-					(type "no_connect")
+					(name "SYNC1")
+					(type "tri_state")
 				)
 				(pin
 					(num "E14")
@@ -30891,8 +30891,8 @@
 				)
 				(pin
 					(num "E15")
-					(name "ETH_RST")
-					(type "open_collector")
+					(name "UART_RXD")
+					(type "tri_state")
 				)
 				(pin
 					(num "E16")
@@ -30901,13 +30901,13 @@
 				)
 				(pin
 					(num "F1")
-					(name "ADA_D11")
+					(name "ADA_D5")
 					(type "input")
 				)
 				(pin
 					(num "F2")
-					(name "ADA_D10")
-					(type "input")
+					(name "PL11C")
+					(type "no_connect")
 				)
 				(pin
 					(num "F3")
@@ -30916,13 +30916,13 @@
 				)
 				(pin
 					(num "F4")
-					(name "PL8C")
-					(type "no_connect")
+					(name "ADC_SCLK")
+					(type "tri_state")
 				)
 				(pin
 					(num "F5")
-					(name "PL8D")
-					(type "no_connect")
+					(name "ADA_D13")
+					(type "input")
 				)
 				(pin
 					(num "F6")
@@ -30956,18 +30956,18 @@
 				)
 				(pin
 					(num "F12")
-					(name "PR8D")
-					(type "no_connect")
+					(name "UART_TXD")
+					(type "input")
 				)
 				(pin
 					(num "F13")
-					(name "PR8C")
-					(type "no_connect")
+					(name "ETH_RST")
+					(type "open_collector")
 				)
 				(pin
 					(num "F14")
-					(name "ETH_MDIO")
-					(type "open_collector")
+					(name "ETH_MDC")
+					(type "tri_state")
 				)
 				(pin
 					(num "F15")
@@ -30981,7 +30981,7 @@
 				)
 				(pin
 					(num "G1")
-					(name "ADA_OR")
+					(name "ADA_D8")
 					(type "input")
 				)
 				(pin
@@ -30996,13 +30996,13 @@
 				)
 				(pin
 					(num "G4")
-					(name "PL11B")
-					(type "no_connect")
+					(name "ADC_CSA")
+					(type "tri_state")
 				)
 				(pin
 					(num "G5")
-					(name "PL11A")
-					(type "no_connect")
+					(name "ADA_OR")
+					(type "input")
 				)
 				(pin
 					(num "G6")
@@ -31051,8 +31051,8 @@
 				)
 				(pin
 					(num "G15")
-					(name "ETH_MDC")
-					(type "tri_state")
+					(name "IO7")
+					(type "bidirectional")
 				)
 				(pin
 					(num "G16")
@@ -31066,7 +31066,7 @@
 				)
 				(pin
 					(num "H2")
-					(name "ADA_D13")
+					(name "ADA_D3")
 					(type "input")
 				)
 				(pin
@@ -31081,8 +31081,8 @@
 				)
 				(pin
 					(num "H5")
-					(name "ADC_CSA")
-					(type "tri_state")
+					(name "PL17A")
+					(type "no_connect")
 				)
 				(pin
 					(num "H6")
@@ -31131,8 +31131,8 @@
 				)
 				(pin
 					(num "H15")
-					(name "ETH_INT")
-					(type "input")
+					(name "PR20B")
+					(type "no_connect")
 				)
 				(pin
 					(num "H16")
@@ -31156,13 +31156,13 @@
 				)
 				(pin
 					(num "J4")
-					(name "ADC_CSB")
-					(type "tri_state")
+					(name "PL17C")
+					(type "no_connect")
 				)
 				(pin
 					(num "J5")
-					(name "ADC_SCLK")
-					(type "tri_state")
+					(name "PL17D")
+					(type "no_connect")
 				)
 				(pin
 					(num "J6")
@@ -31216,8 +31216,8 @@
 				)
 				(pin
 					(num "J16")
-					(name "PR23A")
-					(type "no_connect")
+					(name "IMU_CS")
+					(type "tri_state")
 				)
 				(pin
 					(num "K1")
@@ -31236,13 +31236,13 @@
 				)
 				(pin
 					(num "K4")
-					(name "ADC_SDIO")
-					(type "bidirectional")
+					(name "PL29A")
+					(type "no_connect")
 				)
 				(pin
 					(num "K5")
-					(name "PL29B")
-					(type "no_connect")
+					(name "ADB_D9")
+					(type "input")
 				)
 				(pin
 					(num "K6")
@@ -31301,18 +31301,18 @@
 				)
 				(pin
 					(num "L1")
-					(name "ADB_OR")
+					(name "ADB_D4")
 					(type "input")
 				)
 				(pin
 					(num "L2")
-					(name "ADB_D13")
+					(name "ADB_D12")
 					(type "input")
 				)
 				(pin
 					(num "L3")
-					(name "ADB_D11")
-					(type "input")
+					(name "PL32C")
+					(type "no_connect")
 				)
 				(pin
 					(num "L4")
@@ -31321,8 +31321,8 @@
 				)
 				(pin
 					(num "L5")
-					(name "PL29D")
-					(type "no_connect")
+					(name "ADB_D11")
+					(type "input")
 				)
 				(pin
 					(num "L6")
@@ -31366,13 +31366,13 @@
 				)
 				(pin
 					(num "L14")
-					(name "PR32C")
-					(type "no_connect")
+					(name "IO2")
+					(type "bidirectional")
 				)
 				(pin
 					(num "L15")
-					(name "IMU_CS")
-					(type "tri_state")
+					(name "ETH_MDIO")
+					(type "open_collector")
 				)
 				(pin
 					(num "L16")
@@ -31386,12 +31386,12 @@
 				)
 				(pin
 					(num "M2")
-					(name "ADB_D12")
+					(name "ADB_D7")
 					(type "input")
 				)
 				(pin
 					(num "M3")
-					(name "ADB_D10")
+					(name "ADB_D8")
 					(type "input")
 				)
 				(pin
@@ -31441,13 +31441,13 @@
 				)
 				(pin
 					(num "M13")
-					(name "LED1")
-					(type "tri_state")
+					(name "PR35C")
+					(type "no_connect")
 				)
 				(pin
 					(num "M14")
-					(name "UART_RXD")
-					(type "tri_state")
+					(name "IO1")
+					(type "bidirectional")
 				)
 				(pin
 					(num "M15")
@@ -31461,7 +31461,7 @@
 				)
 				(pin
 					(num "N1")
-					(name "ADB_D9")
+					(name "ADB_D6")
 					(type "input")
 				)
 				(pin
@@ -31471,7 +31471,7 @@
 				)
 				(pin
 					(num "N3")
-					(name "ADB_D8")
+					(name "ADB_D13")
 					(type "input")
 				)
 				(pin
@@ -31521,13 +31521,13 @@
 				)
 				(pin
 					(num "N13")
-					(name "LED3")
-					(type "tri_state")
+					(name "PR38A")
+					(type "no_connect")
 				)
 				(pin
 					(num "N14")
-					(name "UART_RTS")
-					(type "input")
+					(name "PR35D")
+					(type "no_connect")
 				)
 				(pin
 					(num "N15")
@@ -31541,17 +31541,17 @@
 				)
 				(pin
 					(num "P1")
-					(name "ADB_D7")
-					(type "input")
-				)
-				(pin
-					(num "P2")
 					(name "ADB_D5")
 					(type "input")
 				)
 				(pin
+					(num "P2")
+					(name "ADB_D3")
+					(type "input")
+				)
+				(pin
 					(num "P3")
-					(name "ADB_D4")
+					(name "ADB_D10")
 					(type "input")
 				)
 				(pin
@@ -31601,18 +31601,18 @@
 				)
 				(pin
 					(num "P13")
-					(name "LED4")
-					(type "tri_state")
+					(name "PR41A")
+					(type "no_connect")
 				)
 				(pin
 					(num "P14")
-					(name "IO3")
-					(type "bidirectional")
+					(name "PR38B")
+					(type "no_connect")
 				)
 				(pin
 					(num "P15")
-					(name "UART_TXD")
-					(type "input")
+					(name "PR32B")
+					(type "no_connect")
 				)
 				(pin
 					(num "P16")
@@ -31621,18 +31621,18 @@
 				)
 				(pin
 					(num "R1")
-					(name "ADB_D6")
+					(name "ADB_OR")
 					(type "input")
 				)
 				(pin
 					(num "R2")
-					(name "ADB_D3")
+					(name "ADB_D1")
 					(type "input")
 				)
 				(pin
 					(num "R3")
-					(name "ADB_D1")
-					(type "input")
+					(name "ADC_CSB")
+					(type "tri_state")
 				)
 				(pin
 					(num "R4")
@@ -31676,28 +31676,28 @@
 				)
 				(pin
 					(num "R12")
-					(name "IO8")
-					(type "bidirectional")
-				)
-				(pin
-					(num "R13")
 					(name "IO6")
 					(type "bidirectional")
 				)
 				(pin
+					(num "R13")
+					(name "PR41C")
+					(type "no_connect")
+				)
+				(pin
 					(num "R14")
-					(name "IO4")
+					(name "IO3")
 					(type "bidirectional")
 				)
 				(pin
 					(num "R15")
-					(name "LED2")
-					(type "tri_state")
+					(name "IO4")
+					(type "bidirectional")
 				)
 				(pin
 					(num "R16")
-					(name "IO1")
-					(type "bidirectional")
+					(name "ETH_INT")
+					(type "input")
 				)
 				(pin
 					(num "T1")
@@ -31706,18 +31706,18 @@
 				)
 				(pin
 					(num "T2")
-					(name "ADB_D2")
-					(type "input")
-				)
-				(pin
-					(num "T3")
 					(name "ADB_D0")
 					(type "input")
 				)
 				(pin
+					(num "T3")
+					(name "ADB_D2")
+					(type "input")
+				)
+				(pin
 					(num "T4")
-					(name "PL44B")
-					(type "no_connect")
+					(name "ADC_SDIO")
+					(type "bidirectional")
 				)
 				(pin
 					(num "T5")
@@ -31761,17 +31761,17 @@
 				)
 				(pin
 					(num "T13")
-					(name "IO7")
-					(type "bidirectional")
+					(name "PR44B")
+					(type "no_connect")
 				)
 				(pin
 					(num "T14")
-					(name "IO5")
+					(name "IO8")
 					(type "bidirectional")
 				)
 				(pin
 					(num "T15")
-					(name "IO2")
+					(name "IO5")
 					(type "bidirectional")
 				)
 				(pin
@@ -34268,8 +34268,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "E1")
-				(pinfunction "ADA_D0_E1")
+				(pin "B1")
+				(pinfunction "ADA_D0_B1")
 				(pintype "input")
 			)
 		)
@@ -34284,8 +34284,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "E2")
-				(pinfunction "ADA_D1_E2")
+				(pin "C1")
+				(pinfunction "ADA_D1_C1")
 				(pintype "input")
 			)
 		)
@@ -34300,8 +34300,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "E3")
-				(pinfunction "ADA_D2_E3")
+				(pin "B2")
+				(pinfunction "ADA_D2_B2")
 				(pintype "input")
 			)
 		)
@@ -34316,8 +34316,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "C2")
-				(pinfunction "ADA_D3_C2")
+				(pin "H2")
+				(pinfunction "ADA_D3_H2")
 				(pintype "input")
 			)
 		)
@@ -34332,8 +34332,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "D3")
-				(pinfunction "ADA_D4_D3")
+				(pin "D1")
+				(pinfunction "ADA_D4_D1")
 				(pintype "input")
 			)
 		)
@@ -34348,8 +34348,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "B1")
-				(pinfunction "ADA_D5_B1")
+				(pin "F1")
+				(pinfunction "ADA_D5_F1")
 				(pintype "input")
 			)
 		)
@@ -34364,8 +34364,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "B2")
-				(pinfunction "ADA_D6_B2")
+				(pin "C3")
+				(pinfunction "ADA_D6_C3")
 				(pintype "input")
 			)
 		)
@@ -34380,8 +34380,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "C3")
-				(pinfunction "ADA_D7_C3")
+				(pin "E1")
+				(pinfunction "ADA_D7_E1")
 				(pintype "input")
 			)
 		)
@@ -34396,8 +34396,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "C1")
-				(pinfunction "ADA_D8_C1")
+				(pin "G1")
+				(pinfunction "ADA_D8_G1")
 				(pintype "input")
 			)
 		)
@@ -34412,8 +34412,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "D1")
-				(pinfunction "ADA_D9_D1")
+				(pin "E3")
+				(pinfunction "ADA_D9_E3")
 				(pintype "input")
 			)
 		)
@@ -34428,8 +34428,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "F2")
-				(pinfunction "ADA_D10_F2")
+				(pin "D3")
+				(pinfunction "ADA_D10_D3")
 				(pintype "input")
 			)
 		)
@@ -34444,8 +34444,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "F1")
-				(pinfunction "ADA_D11_F1")
+				(pin "C2")
+				(pinfunction "ADA_D11_C2")
 				(pintype "input")
 			)
 		)
@@ -34476,8 +34476,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "H2")
-				(pinfunction "ADA_D13_H2")
+				(pin "F5")
+				(pinfunction "ADA_D13_F5")
 				(pintype "input")
 			)
 		)
@@ -34508,8 +34508,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "G1")
-				(pinfunction "ADA_OR_G1")
+				(pin "G5")
+				(pinfunction "ADA_OR_G5")
 				(pintype "input")
 			)
 		)
@@ -34524,8 +34524,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "T3")
-				(pinfunction "ADB_D0_T3")
+				(pin "T2")
+				(pinfunction "ADB_D0_T2")
 				(pintype "input")
 			)
 		)
@@ -34540,8 +34540,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "R3")
-				(pinfunction "ADB_D1_R3")
+				(pin "R2")
+				(pinfunction "ADB_D1_R2")
 				(pintype "input")
 			)
 		)
@@ -34556,8 +34556,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "T2")
-				(pinfunction "ADB_D2_T2")
+				(pin "T3")
+				(pinfunction "ADB_D2_T3")
 				(pintype "input")
 			)
 		)
@@ -34572,8 +34572,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "R2")
-				(pinfunction "ADB_D3_R2")
+				(pin "P2")
+				(pinfunction "ADB_D3_P2")
 				(pintype "input")
 			)
 		)
@@ -34588,8 +34588,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "P3")
-				(pinfunction "ADB_D4_P3")
+				(pin "L1")
+				(pinfunction "ADB_D4_L1")
 				(pintype "input")
 			)
 		)
@@ -34604,8 +34604,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "P2")
-				(pinfunction "ADB_D5_P2")
+				(pin "P1")
+				(pinfunction "ADB_D5_P1")
 				(pintype "input")
 			)
 		)
@@ -34620,8 +34620,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "R1")
-				(pinfunction "ADB_D6_R1")
+				(pin "N1")
+				(pinfunction "ADB_D6_N1")
 				(pintype "input")
 			)
 		)
@@ -34636,8 +34636,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "P1")
-				(pinfunction "ADB_D7_P1")
+				(pin "M2")
+				(pinfunction "ADB_D7_M2")
 				(pintype "input")
 			)
 		)
@@ -34652,8 +34652,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "N3")
-				(pinfunction "ADB_D8_N3")
+				(pin "M3")
+				(pinfunction "ADB_D8_M3")
 				(pintype "input")
 			)
 		)
@@ -34668,8 +34668,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "N1")
-				(pinfunction "ADB_D9_N1")
+				(pin "K5")
+				(pinfunction "ADB_D9_K5")
 				(pintype "input")
 			)
 		)
@@ -34684,8 +34684,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "M3")
-				(pinfunction "ADB_D10_M3")
+				(pin "P3")
+				(pinfunction "ADB_D10_P3")
 				(pintype "input")
 			)
 		)
@@ -34700,8 +34700,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "L3")
-				(pinfunction "ADB_D11_L3")
+				(pin "L5")
+				(pinfunction "ADB_D11_L5")
 				(pintype "input")
 			)
 		)
@@ -34716,8 +34716,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "M2")
-				(pinfunction "ADB_D12_M2")
+				(pin "L2")
+				(pinfunction "ADB_D12_L2")
 				(pintype "input")
 			)
 		)
@@ -34732,8 +34732,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "L2")
-				(pinfunction "ADB_D13_L2")
+				(pin "N3")
+				(pinfunction "ADB_D13_N3")
 				(pintype "input")
 			)
 		)
@@ -34764,8 +34764,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "L1")
-				(pinfunction "ADB_OR_L1")
+				(pin "R1")
+				(pinfunction "ADB_OR_R1")
 				(pintype "input")
 			)
 		)
@@ -34780,8 +34780,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "H5")
-				(pinfunction "ADC_CSA_H5")
+				(pin "G4")
+				(pinfunction "ADC_CSA_G4")
 				(pintype "tri_state")
 			)
 			(node
@@ -34802,8 +34802,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "J4")
-				(pinfunction "ADC_CSB_J4")
+				(pin "R3")
+				(pinfunction "ADC_CSB_R3")
 				(pintype "tri_state")
 			)
 			(node
@@ -34819,8 +34819,8 @@
 			(class "Default")
 			(node
 				(ref "U10")
-				(pin "J5")
-				(pinfunction "ADC_SCLK_J5")
+				(pin "F4")
+				(pinfunction "ADC_SCLK_F4")
 				(pintype "tri_state")
 			)
 			(node
@@ -34842,8 +34842,8 @@
 			(class "Default")
 			(node
 				(ref "U10")
-				(pin "K4")
-				(pinfunction "ADC_SDIO_K4")
+				(pin "T4")
+				(pinfunction "ADC_SDIO_T4")
 				(pintype "bidirectional")
 			)
 			(node
@@ -34865,8 +34865,8 @@
 			(class "Default")
 			(node
 				(ref "U10")
-				(pin "C6")
-				(pinfunction "AP_RX_C6")
+				(pin "B14")
+				(pinfunction "AP_RX_B14")
 				(pintype "input")
 			)
 			(node
@@ -35205,8 +35205,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "C5")
-				(pinfunction "CLK_SEL_C5")
+				(pin "A8")
+				(pinfunction "CLK_SEL_A8")
 				(pintype "tri_state")
 			)
 		)
@@ -35364,8 +35364,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "H15")
-				(pinfunction "ETH_INT_H15")
+				(pin "R16")
+				(pinfunction "ETH_INT_R16")
 				(pintype "input")
 			)
 			(node
@@ -35439,8 +35439,8 @@
 			(class "Default")
 			(node
 				(ref "U10")
-				(pin "G15")
-				(pinfunction "ETH_MDC_G15")
+				(pin "F14")
+				(pinfunction "ETH_MDC_F14")
 				(pintype "tri_state")
 			)
 			(node
@@ -35461,8 +35461,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "F14")
-				(pinfunction "ETH_MDIO_F14")
+				(pin "L15")
+				(pinfunction "ETH_MDIO_L15")
 				(pintype "open_collector")
 			)
 			(node
@@ -35488,8 +35488,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "E15")
-				(pinfunction "ETH_RST_E15")
+				(pin "F13")
+				(pinfunction "ETH_RST_F13")
 				(pintype "open_collector")
 			)
 			(node
@@ -37572,8 +37572,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "A10")
-				(pinfunction "GNSS_MARK_A10")
+				(pin "B5")
+				(pinfunction "GNSS_MARK_B5")
 				(pintype "tri_state")
 			)
 		)
@@ -37593,8 +37593,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "A7")
-				(pinfunction "GNSS_PPS_A7")
+				(pin "B7")
+				(pinfunction "GNSS_PPS_B7")
 				(pintype "input")
 			)
 		)
@@ -37614,8 +37614,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "A6")
-				(pinfunction "GNSS_RX_A6")
+				(pin "B8")
+				(pinfunction "GNSS_RX_B8")
 				(pintype "input")
 			)
 		)
@@ -37630,8 +37630,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "B7")
-				(pinfunction "GNSS_TX_B7")
+				(pin "C10")
+				(pinfunction "GNSS_TX_C10")
 				(pintype "tri_state")
 			)
 		)
@@ -37668,8 +37668,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "A5")
-				(pinfunction "HEAD_EN_A5")
+				(pin "A14")
+				(pinfunction "HEAD_EN_A14")
 				(pintype "tri_state")
 			)
 			(node
@@ -37690,8 +37690,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "B5")
-				(pinfunction "HEAD_FLT_B5")
+				(pin "B13")
+				(pinfunction "HEAD_FLT_B13")
 				(pintype "input")
 			)
 			(node
@@ -38136,8 +38136,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "L15")
-				(pinfunction "IMU_CS_L15")
+				(pin "J16")
+				(pinfunction "IMU_CS_J16")
 				(pintype "tri_state")
 			)
 			(node
@@ -38259,8 +38259,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "R16")
-				(pinfunction "IO1_R16")
+				(pin "M14")
+				(pinfunction "IO1_M14")
 				(pintype "bidirectional")
 			)
 		)
@@ -38275,8 +38275,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "T15")
-				(pinfunction "IO2_T15")
+				(pin "L14")
+				(pinfunction "IO2_L14")
 				(pintype "bidirectional")
 			)
 		)
@@ -38291,8 +38291,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "P14")
-				(pinfunction "IO3_P14")
+				(pin "R14")
+				(pinfunction "IO3_R14")
 				(pintype "bidirectional")
 			)
 		)
@@ -38307,8 +38307,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "R14")
-				(pinfunction "IO4_R14")
+				(pin "R15")
+				(pinfunction "IO4_R15")
 				(pintype "bidirectional")
 			)
 		)
@@ -38323,8 +38323,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "T14")
-				(pinfunction "IO5_T14")
+				(pin "T15")
+				(pinfunction "IO5_T15")
 				(pintype "bidirectional")
 			)
 		)
@@ -38339,8 +38339,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "R13")
-				(pinfunction "IO6_R13")
+				(pin "R12")
+				(pinfunction "IO6_R12")
 				(pintype "bidirectional")
 			)
 		)
@@ -38355,8 +38355,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "T13")
-				(pinfunction "IO7_T13")
+				(pin "G15")
+				(pinfunction "IO7_G15")
 				(pintype "bidirectional")
 			)
 		)
@@ -38371,8 +38371,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "R12")
-				(pinfunction "IO8_R12")
+				(pin "T14")
+				(pinfunction "IO8_T14")
 				(pintype "bidirectional")
 			)
 		)
@@ -38515,8 +38515,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "M13")
-				(pinfunction "LED1_M13")
+				(pin "A10")
+				(pinfunction "LED1_A10")
 				(pintype "tri_state")
 			)
 		)
@@ -38547,8 +38547,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "R15")
-				(pinfunction "LED2_R15")
+				(pin "A5")
+				(pinfunction "LED2_A5")
 				(pintype "tri_state")
 			)
 		)
@@ -38579,8 +38579,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "N13")
-				(pinfunction "LED3_N13")
+				(pin "A7")
+				(pinfunction "LED3_A7")
 				(pintype "tri_state")
 			)
 		)
@@ -38611,8 +38611,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "P13")
-				(pinfunction "LED4_P13")
+				(pin "A6")
+				(pinfunction "LED4_A6")
 				(pintype "tri_state")
 			)
 		)
@@ -38839,8 +38839,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "A11")
-				(pinfunction "MON_SCL_A11")
+				(pin "D13")
+				(pinfunction "MON_SCL_D13")
 				(pintype "open_collector")
 			)
 			(node
@@ -38879,8 +38879,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "A4")
-				(pinfunction "MON_SDA_A4")
+				(pin "D8")
+				(pinfunction "MON_SDA_D8")
 				(pintype "open_collector")
 			)
 			(node
@@ -39917,8 +39917,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "C7")
-				(pinfunction "SYNC1_C7")
+				(pin "E13")
+				(pinfunction "SYNC1_E13")
 				(pintype "tri_state")
 			)
 		)
@@ -39933,8 +39933,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "B6")
-				(pinfunction "SYNC3_B6")
+				(pin "A15")
+				(pinfunction "SYNC3_A15")
 				(pintype "tri_state")
 			)
 		)
@@ -40041,8 +40041,8 @@
 			)
 			(node
 				(ref "U10")
-				(pin "B4")
-				(pinfunction "TEST_CLK_B4")
+				(pin "A11")
+				(pinfunction "TEST_CLK_A11")
 				(pintype "tri_state")
 			)
 		)
@@ -41352,8 +41352,8 @@
 			(class "Default")
 			(node
 				(ref "U10")
-				(pin "N14")
-				(pinfunction "UART_RTS_N14")
+				(pin "C14")
+				(pinfunction "UART_RTS_C14")
 				(pintype "input")
 			)
 			(node
@@ -41369,8 +41369,8 @@
 			(class "Default")
 			(node
 				(ref "U10")
-				(pin "M14")
-				(pinfunction "UART_RXD_M14")
+				(pin "E15")
+				(pinfunction "UART_RXD_E15")
 				(pintype "tri_state")
 			)
 			(node
@@ -41386,8 +41386,8 @@
 			(class "Default")
 			(node
 				(ref "U10")
-				(pin "P15")
-				(pinfunction "UART_TXD_P15")
+				(pin "F12")
+				(pinfunction "UART_TXD_F12")
 				(pintype "input")
 			)
 			(node
@@ -42396,50 +42396,28 @@
 		)
 		(net
 			(code "360")
-			(name "unconnected-(U10C-PL8C-PadF4)")
+			(name "unconnected-(U10C-PL8B-PadE2)")
 			(class "Default")
 			(node
 				(ref "U10")
-				(pin "F4")
-				(pinfunction "PL8C_F4")
+				(pin "E2")
+				(pinfunction "PL8B_E2")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "361")
-			(name "unconnected-(U10C-PL8D-PadF5)")
+			(name "unconnected-(U10C-PL11C-PadF2)")
 			(class "Default")
 			(node
 				(ref "U10")
-				(pin "F5")
-				(pinfunction "PL8D_F5")
+				(pin "F2")
+				(pinfunction "PL11C_F2")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "362")
-			(name "unconnected-(U10C-PL11A-PadG5)")
-			(class "Default")
-			(node
-				(ref "U10")
-				(pin "G5")
-				(pinfunction "PL11A_G5")
-				(pintype "no_connect")
-			)
-		)
-		(net
-			(code "363")
-			(name "unconnected-(U10C-PL11B-PadG4)")
-			(class "Default")
-			(node
-				(ref "U10")
-				(pin "G4")
-				(pinfunction "PL11B_G4")
-				(pintype "no_connect")
-			)
-		)
-		(net
-			(code "364")
 			(name "unconnected-(U10C-PL14C-PadG3)")
 			(class "Default")
 			(node
@@ -42450,7 +42428,7 @@
 			)
 		)
 		(net
-			(code "365")
+			(code "363")
 			(name "unconnected-(U10C-PL14D-PadH3)")
 			(class "Default")
 			(node
@@ -42461,7 +42439,18 @@
 			)
 		)
 		(net
-			(code "366")
+			(code "364")
+			(name "unconnected-(U10C-PL17A-PadH5)")
+			(class "Default")
+			(node
+				(ref "U10")
+				(pin "H5")
+				(pinfunction "PL17A_H5")
+				(pintype "no_connect")
+			)
+		)
+		(net
+			(code "365")
 			(name "unconnected-(U10C-PL17B-PadH4)")
 			(class "Default")
 			(node
@@ -42472,7 +42461,29 @@
 			)
 		)
 		(net
+			(code "366")
+			(name "unconnected-(U10C-PL17C-PadJ4)")
+			(class "Default")
+			(node
+				(ref "U10")
+				(pin "J4")
+				(pinfunction "PL17C_J4")
+				(pintype "no_connect")
+			)
+		)
+		(net
 			(code "367")
+			(name "unconnected-(U10C-PL17D-PadJ5)")
+			(class "Default")
+			(node
+				(ref "U10")
+				(pin "J5")
+				(pinfunction "PL17D_J5")
+				(pintype "no_connect")
+			)
+		)
+		(net
+			(code "368")
 			(name "unconnected-(U10C-PL20C-PadJ3)")
 			(class "Default")
 			(node
@@ -42483,7 +42494,7 @@
 			)
 		)
 		(net
-			(code "368")
+			(code "369")
 			(name "unconnected-(U10C-PL20D-PadK3)")
 			(class "Default")
 			(node
@@ -42494,7 +42505,7 @@
 			)
 		)
 		(net
-			(code "369")
+			(code "370")
 			(name "unconnected-(U10C-PL23B-PadJ2)")
 			(class "Default")
 			(node
@@ -42505,18 +42516,18 @@
 			)
 		)
 		(net
-			(code "370")
-			(name "unconnected-(U10C-PL29B-PadK5)")
+			(code "371")
+			(name "unconnected-(U10C-PL29A-PadK4)")
 			(class "Default")
 			(node
 				(ref "U10")
-				(pin "K5")
-				(pinfunction "PL29B_K5")
+				(pin "K4")
+				(pinfunction "PL29A_K4")
 				(pintype "no_connect")
 			)
 		)
 		(net
-			(code "371")
+			(code "372")
 			(name "unconnected-(U10C-PL29C-PadL4)")
 			(class "Default")
 			(node
@@ -42527,18 +42538,18 @@
 			)
 		)
 		(net
-			(code "372")
-			(name "unconnected-(U10C-PL29D-PadL5)")
+			(code "373")
+			(name "unconnected-(U10C-PL32C-PadL3)")
 			(class "Default")
 			(node
 				(ref "U10")
-				(pin "L5")
-				(pinfunction "PL29D_L5")
+				(pin "L3")
+				(pinfunction "PL32C_L3")
 				(pintype "no_connect")
 			)
 		)
 		(net
-			(code "373")
+			(code "374")
 			(name "unconnected-(U10C-PL35C-PadM4)")
 			(class "Default")
 			(node
@@ -42549,7 +42560,7 @@
 			)
 		)
 		(net
-			(code "374")
+			(code "375")
 			(name "unconnected-(U10C-PL38A-PadN4)")
 			(class "Default")
 			(node
@@ -42560,7 +42571,7 @@
 			)
 		)
 		(net
-			(code "375")
+			(code "376")
 			(name "unconnected-(U10C-PL41A-PadP4)")
 			(class "Default")
 			(node
@@ -42571,7 +42582,7 @@
 			)
 		)
 		(net
-			(code "376")
+			(code "377")
 			(name "unconnected-(U10C-PL41C-PadR4)")
 			(class "Default")
 			(node
@@ -42582,24 +42593,13 @@
 			)
 		)
 		(net
-			(code "377")
+			(code "378")
 			(name "unconnected-(U10C-PL44A-PadR5)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "R5")
 				(pinfunction "PL44A_R5")
-				(pintype "no_connect")
-			)
-		)
-		(net
-			(code "378")
-			(name "unconnected-(U10C-PL44B-PadT4)")
-			(class "Default")
-			(node
-				(ref "U10")
-				(pin "T4")
-				(pinfunction "PL44B_T4")
 				(pintype "no_connect")
 			)
 		)
@@ -42671,39 +42671,6 @@
 		)
 		(net
 			(code "385")
-			(name "unconnected-(U10C-PR2C-PadC14)")
-			(class "Default")
-			(node
-				(ref "U10")
-				(pin "C14")
-				(pinfunction "PR2C_C14")
-				(pintype "no_connect")
-			)
-		)
-		(net
-			(code "386")
-			(name "unconnected-(U10C-PR8C-PadF13)")
-			(class "Default")
-			(node
-				(ref "U10")
-				(pin "F13")
-				(pinfunction "PR8C_F13")
-				(pintype "no_connect")
-			)
-		)
-		(net
-			(code "387")
-			(name "unconnected-(U10C-PR8D-PadF12)")
-			(class "Default")
-			(node
-				(ref "U10")
-				(pin "F12")
-				(pinfunction "PR8D_F12")
-				(pintype "no_connect")
-			)
-		)
-		(net
-			(code "388")
 			(name "unconnected-(U10C-PR11A-PadG12)")
 			(class "Default")
 			(node
@@ -42714,7 +42681,7 @@
 			)
 		)
 		(net
-			(code "389")
+			(code "386")
 			(name "unconnected-(U10C-PR11B-PadG13)")
 			(class "Default")
 			(node
@@ -42725,7 +42692,7 @@
 			)
 		)
 		(net
-			(code "390")
+			(code "387")
 			(name "unconnected-(U10C-PR14C-PadG14)")
 			(class "Default")
 			(node
@@ -42736,7 +42703,7 @@
 			)
 		)
 		(net
-			(code "391")
+			(code "388")
 			(name "unconnected-(U10C-PR14D-PadH14)")
 			(class "Default")
 			(node
@@ -42747,7 +42714,7 @@
 			)
 		)
 		(net
-			(code "392")
+			(code "389")
 			(name "unconnected-(U10C-PR17A-PadH12)")
 			(class "Default")
 			(node
@@ -42758,7 +42725,7 @@
 			)
 		)
 		(net
-			(code "393")
+			(code "390")
 			(name "unconnected-(U10C-PR17B-PadH13)")
 			(class "Default")
 			(node
@@ -42769,7 +42736,7 @@
 			)
 		)
 		(net
-			(code "394")
+			(code "391")
 			(name "unconnected-(U10C-PR17C-PadJ13)")
 			(class "Default")
 			(node
@@ -42780,7 +42747,7 @@
 			)
 		)
 		(net
-			(code "395")
+			(code "392")
 			(name "unconnected-(U10C-PR17D-PadJ12)")
 			(class "Default")
 			(node
@@ -42791,7 +42758,18 @@
 			)
 		)
 		(net
-			(code "396")
+			(code "393")
+			(name "unconnected-(U10C-PR20B-PadH15)")
+			(class "Default")
+			(node
+				(ref "U10")
+				(pin "H15")
+				(pinfunction "PR20B_H15")
+				(pintype "no_connect")
+			)
+		)
+		(net
+			(code "394")
 			(name "unconnected-(U10C-PR20C-PadJ14)")
 			(class "Default")
 			(node
@@ -42802,7 +42780,7 @@
 			)
 		)
 		(net
-			(code "397")
+			(code "395")
 			(name "unconnected-(U10C-PR20D-PadK14)")
 			(class "Default")
 			(node
@@ -42813,18 +42791,7 @@
 			)
 		)
 		(net
-			(code "398")
-			(name "unconnected-(U10C-PR23A-PadJ16)")
-			(class "Default")
-			(node
-				(ref "U10")
-				(pin "J16")
-				(pinfunction "PR23A_J16")
-				(pintype "no_connect")
-			)
-		)
-		(net
-			(code "399")
+			(code "396")
 			(name "unconnected-(U10C-PR23B-PadJ15)")
 			(class "Default")
 			(node
@@ -42835,7 +42802,7 @@
 			)
 		)
 		(net
-			(code "400")
+			(code "397")
 			(name "unconnected-(U10C-PR23D-PadK15)")
 			(class "Default")
 			(node
@@ -42846,7 +42813,7 @@
 			)
 		)
 		(net
-			(code "401")
+			(code "398")
 			(name "unconnected-(U10C-PR29A-PadK13)")
 			(class "Default")
 			(node
@@ -42857,7 +42824,7 @@
 			)
 		)
 		(net
-			(code "402")
+			(code "399")
 			(name "unconnected-(U10C-PR29B-PadK12)")
 			(class "Default")
 			(node
@@ -42868,7 +42835,7 @@
 			)
 		)
 		(net
-			(code "403")
+			(code "400")
 			(name "unconnected-(U10C-PR29C-PadL13)")
 			(class "Default")
 			(node
@@ -42879,7 +42846,7 @@
 			)
 		)
 		(net
-			(code "404")
+			(code "401")
 			(name "unconnected-(U10C-PR29D-PadL12)")
 			(class "Default")
 			(node
@@ -42890,18 +42857,95 @@
 			)
 		)
 		(net
-			(code "405")
-			(name "unconnected-(U10C-PR32C-PadL14)")
+			(code "402")
+			(name "unconnected-(U10C-PR32B-PadP15)")
 			(class "Default")
 			(node
 				(ref "U10")
-				(pin "L14")
-				(pinfunction "PR32C_L14")
+				(pin "P15")
+				(pinfunction "PR32B_P15")
+				(pintype "no_connect")
+			)
+		)
+		(net
+			(code "403")
+			(name "unconnected-(U10C-PR35C-PadM13)")
+			(class "Default")
+			(node
+				(ref "U10")
+				(pin "M13")
+				(pinfunction "PR35C_M13")
+				(pintype "no_connect")
+			)
+		)
+		(net
+			(code "404")
+			(name "unconnected-(U10C-PR35D-PadN14)")
+			(class "Default")
+			(node
+				(ref "U10")
+				(pin "N14")
+				(pinfunction "PR35D_N14")
+				(pintype "no_connect")
+			)
+		)
+		(net
+			(code "405")
+			(name "unconnected-(U10C-PR38A-PadN13)")
+			(class "Default")
+			(node
+				(ref "U10")
+				(pin "N13")
+				(pinfunction "PR38A_N13")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "406")
+			(name "unconnected-(U10C-PR38B-PadP14)")
+			(class "Default")
+			(node
+				(ref "U10")
+				(pin "P14")
+				(pinfunction "PR38B_P14")
+				(pintype "no_connect")
+			)
+		)
+		(net
+			(code "407")
+			(name "unconnected-(U10C-PR41A-PadP13)")
+			(class "Default")
+			(node
+				(ref "U10")
+				(pin "P13")
+				(pinfunction "PR41A_P13")
+				(pintype "no_connect")
+			)
+		)
+		(net
+			(code "408")
+			(name "unconnected-(U10C-PR41C-PadR13)")
+			(class "Default")
+			(node
+				(ref "U10")
+				(pin "R13")
+				(pinfunction "PR41C_R13")
+				(pintype "no_connect")
+			)
+		)
+		(net
+			(code "409")
+			(name "unconnected-(U10C-PR44B-PadT13)")
+			(class "Default")
+			(node
+				(ref "U10")
+				(pin "T13")
+				(pinfunction "PR44B_T13")
+				(pintype "no_connect")
+			)
+		)
+		(net
+			(code "410")
 			(name "unconnected-(U10C-PR44C-PadM12)")
 			(class "Default")
 			(node
@@ -42912,7 +42956,7 @@
 			)
 		)
 		(net
-			(code "407")
+			(code "411")
 			(name "unconnected-(U10C-PR44D-PadN12)")
 			(class "Default")
 			(node
@@ -42923,7 +42967,7 @@
 			)
 		)
 		(net
-			(code "408")
+			(code "412")
 			(name "unconnected-(U10C-PR47A-PadM11)")
 			(class "Default")
 			(node
@@ -42934,7 +42978,7 @@
 			)
 		)
 		(net
-			(code "409")
+			(code "413")
 			(name "unconnected-(U10C-PR47B-PadN11)")
 			(class "Default")
 			(node
@@ -42945,7 +42989,7 @@
 			)
 		)
 		(net
-			(code "410")
+			(code "414")
 			(name "unconnected-(U10C-PR47C-PadP11)")
 			(class "Default")
 			(node
@@ -42956,7 +43000,7 @@
 			)
 		)
 		(net
-			(code "411")
+			(code "415")
 			(name "unconnected-(U10C-PR47D-PadP12)")
 			(class "Default")
 			(node
@@ -42967,7 +43011,18 @@
 			)
 		)
 		(net
-			(code "412")
+			(code "416")
+			(name "unconnected-(U10C-PT6B-PadA4)")
+			(class "Default")
+			(node
+				(ref "U10")
+				(pin "A4")
+				(pinfunction "PT6B_A4")
+				(pintype "no_connect")
+			)
+		)
+		(net
+			(code "417")
 			(name "unconnected-(U10C-PT9A-PadE4)")
 			(class "Default")
 			(node
@@ -42978,7 +43033,18 @@
 			)
 		)
 		(net
-			(code "413")
+			(code "418")
+			(name "unconnected-(U10C-PT11B-PadB4)")
+			(class "Default")
+			(node
+				(ref "U10")
+				(pin "B4")
+				(pinfunction "PT11B_B4")
+				(pintype "no_connect")
+			)
+		)
+		(net
+			(code "419")
 			(name "unconnected-(U10C-PT13A-PadE5)")
 			(class "Default")
 			(node
@@ -42989,7 +43055,18 @@
 			)
 		)
 		(net
-			(code "414")
+			(code "420")
+			(name "unconnected-(U10C-PT15A-PadC5)")
+			(class "Default")
+			(node
+				(ref "U10")
+				(pin "C5")
+				(pinfunction "PT15A_C5")
+				(pintype "no_connect")
+			)
+		)
+		(net
+			(code "421")
 			(name "unconnected-(U10C-PT20A-PadE6)")
 			(class "Default")
 			(node
@@ -43000,7 +43077,29 @@
 			)
 		)
 		(net
-			(code "415")
+			(code "422")
+			(name "unconnected-(U10C-PT22A-PadC6)")
+			(class "Default")
+			(node
+				(ref "U10")
+				(pin "C6")
+				(pinfunction "PT22A_C6")
+				(pintype "no_connect")
+			)
+		)
+		(net
+			(code "423")
+			(name "unconnected-(U10C-PT22B-PadB6)")
+			(class "Default")
+			(node
+				(ref "U10")
+				(pin "B6")
+				(pinfunction "PT22B_B6")
+				(pintype "no_connect")
+			)
+		)
+		(net
+			(code "424")
 			(name "unconnected-(U10C-PT24A-PadE7)")
 			(class "Default")
 			(node
@@ -43011,18 +43110,18 @@
 			)
 		)
 		(net
-			(code "416")
-			(name "unconnected-(U10C-PT29B-PadA8)")
+			(code "425")
+			(name "unconnected-(U10C-PT27A-PadC7)")
 			(class "Default")
 			(node
 				(ref "U10")
-				(pin "A8")
-				(pinfunction "PT29B_A8")
+				(pin "C7")
+				(pinfunction "PT27A_C7")
 				(pintype "no_connect")
 			)
 		)
 		(net
-			(code "417")
+			(code "426")
 			(name "unconnected-(U10C-PT33A-PadE8)")
 			(class "Default")
 			(node
@@ -43033,29 +43132,7 @@
 			)
 		)
 		(net
-			(code "418")
-			(name "unconnected-(U10C-PT33B-PadD8)")
-			(class "Default")
-			(node
-				(ref "U10")
-				(pin "D8")
-				(pinfunction "PT33B_D8")
-				(pintype "no_connect")
-			)
-		)
-		(net
-			(code "419")
-			(name "unconnected-(U10C-PT35B-PadB8)")
-			(class "Default")
-			(node
-				(ref "U10")
-				(pin "B8")
-				(pinfunction "PT35B_B8")
-				(pintype "no_connect")
-			)
-		)
-		(net
-			(code "420")
+			(code "427")
 			(name "unconnected-(U10C-PT38B-PadC9)")
 			(class "Default")
 			(node
@@ -43066,7 +43143,7 @@
 			)
 		)
 		(net
-			(code "421")
+			(code "428")
 			(name "unconnected-(U10C-PT40A-PadD9)")
 			(class "Default")
 			(node
@@ -43077,7 +43154,7 @@
 			)
 		)
 		(net
-			(code "422")
+			(code "429")
 			(name "unconnected-(U10C-PT40B-PadE9)")
 			(class "Default")
 			(node
@@ -43088,18 +43165,7 @@
 			)
 		)
 		(net
-			(code "423")
-			(name "unconnected-(U10C-PT44B-PadC10)")
-			(class "Default")
-			(node
-				(ref "U10")
-				(pin "C10")
-				(pinfunction "PT44B_C10")
-				(pintype "no_connect")
-			)
-		)
-		(net
-			(code "424")
+			(code "430")
 			(name "unconnected-(U10C-PT47A-PadD10)")
 			(class "Default")
 			(node
@@ -43110,7 +43176,7 @@
 			)
 		)
 		(net
-			(code "425")
+			(code "431")
 			(name "unconnected-(U10C-PT47B-PadE10)")
 			(class "Default")
 			(node
@@ -43121,7 +43187,7 @@
 			)
 		)
 		(net
-			(code "426")
+			(code "432")
 			(name "unconnected-(U10C-PT49B-PadC11)")
 			(class "Default")
 			(node
@@ -43132,7 +43198,7 @@
 			)
 		)
 		(net
-			(code "427")
+			(code "433")
 			(name "unconnected-(U10C-PT51A-PadD11)")
 			(class "Default")
 			(node
@@ -43143,7 +43209,7 @@
 			)
 		)
 		(net
-			(code "428")
+			(code "434")
 			(name "unconnected-(U10C-PT51B-PadE11)")
 			(class "Default")
 			(node
@@ -43154,7 +43220,7 @@
 			)
 		)
 		(net
-			(code "429")
+			(code "435")
 			(name "unconnected-(U10C-PT58A-PadD12)")
 			(class "Default")
 			(node
@@ -43165,7 +43231,7 @@
 			)
 		)
 		(net
-			(code "430")
+			(code "436")
 			(name "unconnected-(U10C-PT58B-PadE12)")
 			(class "Default")
 			(node
@@ -43176,79 +43242,13 @@
 			)
 		)
 		(net
-			(code "431")
-			(name "unconnected-(U10C-PT60A-PadB13)")
-			(class "Default")
-			(node
-				(ref "U10")
-				(pin "B13")
-				(pinfunction "PT60A_B13")
-				(pintype "no_connect")
-			)
-		)
-		(net
-			(code "432")
+			(code "437")
 			(name "unconnected-(U10C-PT60B-PadC13)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "C13")
 				(pinfunction "PT60B_C13")
-				(pintype "no_connect")
-			)
-		)
-		(net
-			(code "433")
-			(name "unconnected-(U10C-PT62A-PadD13)")
-			(class "Default")
-			(node
-				(ref "U10")
-				(pin "D13")
-				(pinfunction "PT62A_D13")
-				(pintype "no_connect")
-			)
-		)
-		(net
-			(code "434")
-			(name "unconnected-(U10C-PT62B-PadE13)")
-			(class "Default")
-			(node
-				(ref "U10")
-				(pin "E13")
-				(pinfunction "PT62B_E13")
-				(pintype "no_connect")
-			)
-		)
-		(net
-			(code "435")
-			(name "unconnected-(U10C-PT65B-PadA14)")
-			(class "Default")
-			(node
-				(ref "U10")
-				(pin "A14")
-				(pinfunction "PT65B_A14")
-				(pintype "no_connect")
-			)
-		)
-		(net
-			(code "436")
-			(name "unconnected-(U10C-PT67A-PadB14)")
-			(class "Default")
-			(node
-				(ref "U10")
-				(pin "B14")
-				(pinfunction "PT67A_B14")
-				(pintype "no_connect")
-			)
-		)
-		(net
-			(code "437")
-			(name "unconnected-(U10C-PT67B-PadA15)")
-			(class "Default")
-			(node
-				(ref "U10")
-				(pin "A15")
-				(pinfunction "PT67B_A15")
 				(pintype "no_connect")
 			)
 		)

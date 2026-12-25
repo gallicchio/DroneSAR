@@ -10,8 +10,8 @@ import fpga
 import model
 
 _AD = [27, 29, 30, 31, 32, 33, 34, 35, 36, 38, 39, 40, 41, 42, 43, 24]                          # ad9251 table 8: D0A to D13A, ORA, DCOA
-_UA = "B1 C1 B2 H2 E3 E1 C3 D1 F1 F4 C2 J2 F5 D3 G5 J1".split()
-_UB = "T3 R1 T2 T4 M4 P1 M2 L4 R2 P2 M3 K5 N1 L3 L1 M1".split()
+_UA = "B1 C1 B2 H2 D1 F1 C3 E1 G1 E3 D3 C2 G2 F5 G5 J1".split()
+_UB = "T2 R2 T3 P2 L1 P1 N1 M2 M3 K5 P3 L5 L2 N3 R1 M1".split()
 
 WIRES = [
     # the head's 50 MHz (HEAD_INTERFACE pins 17, 18) to the buffer, its copies to the converters and the FPGA (cdclvd1204 figure 4-1; ad9251 pins 1, 2)
@@ -22,21 +22,21 @@ WIRES = [
     # the USB chip in its JTAG mode: ADBUS0 TCK, 1 to TDI, 2 from TDO, 3 TMS (ds_ft2232h table 3.5); its DM is pin 7 and DP pin 8
     ("U50", 16, "U10", "T10", 1), ("U50", 17, "U10", "R11", 1), ("U50", 18, "U10", "M10", 1), ("U50", 19, "U10", "T11", 1),
     ("U50", 7, "J4", "A7", 1), ("U50", 8, "J4", "A6", 1), ("U50", 7, "J4", "B7", 1), ("U50", 8, "J4", "B6", 1),
-    ("U50", 38, "U10", "F12", 0), ("U50", 39, "U10", "F13", 0), ("U51", 1, "U50", 61, 1), ("U51", 3, "U50", 61, 0), ("U51", 4, "U50", 62, 0), ("U51", 5, "U50", 63, 0),
+    ("U50", 38, "U10", "F12", 0), ("U50", 39, "U10", "E15", 0), ("U51", 1, "U50", 61, 1), ("U51", 3, "U50", 61, 0), ("U51", 4, "U50", 62, 0), ("U51", 5, "U50", 63, 0),
     # Ethernet: the four pairs (rtl8211f pins 1 to 10; hr911130a pins 2, 3, 4, 7, 5, 6, 8, 9), then RGMII
     ("U40", 1, "J3", 2, 0), ("U40", 2, "J3", 3, 0), ("U40", 4, "J3", 4, 0), ("U40", 5, "J3", 7, 0), ("U40", 6, "J3", 5, 0), ("U40", 7, "J3", 6, 0),
     ("U40", 9, "J3", 8, 0), ("U40", 10, "J3", 9, 0),
     ("U40", 18, "U10", "E14", 1), ("U40", 17, "U10", "D14", 1), ("U40", 16, "U10", "B16", 1), ("U40", 15, "U10", "B15", 1), ("U40", 19, "U10", "E16", 1),
     ("U40", 20, "U10", "F16", 1), ("U40", 25, "U10", "F15", 1), ("U40", 24, "U10", "D16", 1), ("U40", 23, "U10", "C16", 1), ("U40", 22, "U10", "C15", 1),
-    ("U40", 26, "U10", "G16", 1), ("U40", 27, "U10", "K16", 1), ("U40", 13, "U10", "G12", 0), ("U40", 14, "U10", "R16", 0),
+    ("U40", 26, "U10", "G16", 1), ("U40", 27, "U10", "K16", 1), ("U40", 13, "U10", "F14", 0), ("U40", 14, "U10", "L15", 0),
     # the converters' serial port (ad9251: 45 clock, 44 data, 46 select)
-    ("U21", 45, "U10", "G4", 0), ("U22", 45, "U10", "G4", 0), ("U21", 44, "U10", "R3", 0), ("U22", 44, "U10", "R3", 0), ("U21", 46, "U10", "P6", 0), ("U22", 46, "U10", "G1", 0),
+    ("U21", 45, "U10", "F4", 0), ("U22", 45, "U10", "F4", 0), ("U21", 44, "U10", "T4", 0), ("U22", 44, "U10", "T4", 0), ("U21", 46, "U10", "G4", 0), ("U22", 46, "U10", "R3", 0),
     # the motion sensor (ism330dhcx table 1: 1 data out, 12 select, 13 clock, 14 data in)
     ("U60", 1, "U10", "N16", 0), ("U60", 12, "U10", "J16", 0), ("U60", 13, "U10", "M15", 0), ("U60", 14, "U10", "M16", 0),
     # the two plugs, numbered as an autopilot's: 2 is what the plug's owner on that side sends (J6), or what this board sends (J5)
-    ("J5", 2, "U10", "D11", 1), ("J5", 3, "U10", "E10", 1), ("J5", 4, "U10", "E11", 1), ("J5", 5, "U10", "D12", 1), ("J6", 2, "U64", 2, 1), ("U64", 4, "U10", "E12", 0),
+    ("J5", 2, "U10", "C10", 1), ("J5", 3, "U10", "B8", 1), ("J5", 4, "U10", "B7", 1), ("J5", 5, "U10", "B5", 1), ("J6", 2, "U64", 2, 1), ("U64", 4, "U10", "B14", 0),
     # the two small converters' clock: through a capacitor and a resistor, so two parts (tps62913 table 5-1, pin 1)
-    ("U10", "A12", "U2", 1, 2), ("U10", "E13", "U3", 1, 2),
+    ("U10", "A15", "U2", 1, 2), ("U10", "E13", "U3", 1, 2),
     # the battery monitor across the shunt: IN+ (10) on the transistor's source, IN- (9) on what the converter takes
     ("U8", 10, "Q1", 3, 1), ("U8", 9, "U1", 2, 1)]
 WIRES += [("U21", a, "U10", b, 1) for a, b in zip(_AD, _UA)] + [("U22", a, "U10", b, 1) for a, b in zip(_AD, _UB)]

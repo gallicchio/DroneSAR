@@ -11,8 +11,8 @@ The balls inside a bank may be exchanged at layout; the bank, and the balls mark
 """
 VOLTS = {"0": "3.3", "1": "3.3", "2": "3.3", "3": "3.3", "6": "1.8", "7": "1.8", "8": "3.3"}
 
-_A = "B1 C1 B2 H2 E3 E1 C3 D1 F1 F4 C2 J2 F5 D3 G5".split()             # U21: D0 to D13, then the out-of-range line
-_B = "T3 R1 T2 T4 M4 P1 M2 L4 R2 P2 M3 K5 N1 L3 L1".split()             # U22
+_A = "B1 C1 B2 H2 D1 F1 C3 E1 G1 E3 D3 C2 G2 F5 G5".split()             # U21: D0 to D13, then the out-of-range line
+_B = "T2 R2 T3 P2 L1 P1 N1 M2 M3 K5 P3 L5 L2 N3 R1".split()             # U22
 BITS = ["D%d" % k for k in range(14)] + ["OR"]
 
 USE = {}
@@ -22,27 +22,27 @@ for tag, balls in (("A", _A), ("B", _B)):
 CLOCK_BALLS = {"CLK50P": "K1", "CLK50N": "K2", "ADA_DCO": "J1", "ADB_DCO": "M1", "ETH_RXC": "K16", "CLK25": "C8"}
 USE.update({
     "CLK50P": ("K1", "lvds"), "CLK50N": ("K2", "lvds"), "ADA_DCO": ("J1", "in"), "ADB_DCO": ("M1", "in"),
-    "ADC_SCLK": ("G4", "out"), "ADC_SDIO": ("R3", "io"), "ADC_CSA": ("P6", "out"), "ADC_CSB": ("G1", "out"),
+    "ADC_SCLK": ("F4", "out"), "ADC_SDIO": ("T4", "io"), "ADC_CSA": ("G4", "out"), "ADC_CSB": ("R3", "out"),
     # Ethernet
     "ETH_RXC": ("K16", "in"), "ETH_RXD0": ("F15", "in"), "ETH_RXD1": ("D16", "in"), "ETH_RXD2": ("C16", "in"), "ETH_RXD3": ("C15", "in"),
     "ETH_RXCTL": ("G16", "in"), "ETH_TXC": ("F16", "out"), "ETH_TXCTL": ("E16", "out"), "ETH_TXD0": ("E14", "out"), "ETH_TXD1": ("D14", "out"),
-    "ETH_TXD2": ("B16", "out"), "ETH_TXD3": ("B15", "out"), "ETH_MDC": ("G12", "out"), "ETH_MDIO": ("R16", "od"), "ETH_INT": ("G15", "in"),
-    "ETH_RST": ("F14", "od"),
+    "ETH_TXD2": ("B16", "out"), "ETH_TXD3": ("B15", "out"), "ETH_MDC": ("F14", "out"), "ETH_MDIO": ("L15", "od"), "ETH_INT": ("R16", "in"),
+    "ETH_RST": ("F13", "od"),
     # to the head
     "SCK": ("A2", "out"), "MOSI": ("B3", "out"), "MISO": ("C4", "in"), "PLL_LE": ("D4", "out"), "ATT_LE": ("D5", "out"), "RAMP_TRIG": ("D6", "out"),
     "RAMP_FLAG": ("D7", "in"), "LOCK": ("A9", "in"), "PA_EN": ("B9", "out"), "CAL_CHOP": ("B10", "out"), "TX_SEL0": ("B11", "out"), "TX_SEL1": ("C12", "out"),
-    "SDA": ("B12", "od"), "SCL": ("A13", "od"), "HEAD_EN": ("A11", "out"), "HEAD_FLT": ("A14", "in"),
+    "SDA": ("B12", "od"), "SCL": ("A13", "od"), "HEAD_EN": ("A14", "out"), "HEAD_FLT": ("B13", "in"),
     # this board's own housekeeping
-    "DRV_EN": ("B4", "out"), "CLK_SEL": ("A8", "out"), "TEST_CLK": ("B8", "out"), "CLK25": ("C8", "in"),
-    "SYNC6": ("D13", "out"), "SYNC3": ("A12", "out"), "SYNC1": ("E13", "out"), "MON_SDA": ("A3", "od"), "MON_SCL": ("A15", "od"),
+    "DRV_EN": ("A3", "out"), "CLK_SEL": ("A8", "out"), "TEST_CLK": ("A11", "out"), "CLK25": ("C8", "in"),
+    "SYNC6": ("A12", "out"), "SYNC3": ("A15", "out"), "SYNC1": ("E13", "out"), "MON_SDA": ("D8", "od"), "MON_SCL": ("D13", "od"),
     # off the board
-    "GNSS_TX": ("D11", "out"), "GNSS_RX": ("E10", "in"), "GNSS_PPS": ("E11", "in"), "GNSS_MARK": ("D12", "out"), "AP_RX": ("E12", "in"),
+    "GNSS_TX": ("C10", "out"), "GNSS_RX": ("B8", "in"), "GNSS_PPS": ("B7", "in"), "GNSS_MARK": ("B5", "out"), "AP_RX": ("B14", "in"),
     # bank 3
-    "UART_TXD": ("F12", "in"), "UART_RXD": ("F13", "out"), "UART_RTS": ("C14", "in"),
-    "IMU_SCK": ("M15", "out"), "IMU_SDI": ("M16", "out"), "IMU_SDO": ("N16", "in"), "IMU_CS": ("J16", "out"), "IMU_INT1": ("P16", "in"), "IMU_INT2": ("H15", "in"),
+    "UART_TXD": ("F12", "in"), "UART_RXD": ("E15", "out"), "UART_RTS": ("C14", "in"),
+    "IMU_SCK": ("M15", "out"), "IMU_SDI": ("M16", "out"), "IMU_SDO": ("N16", "in"), "IMU_CS": ("J16", "out"), "IMU_INT1": ("P16", "in"), "IMU_INT2": ("L16", "in"),
     "LED1": ("A10", "out"), "LED2": ("A5", "out"), "LED3": ("A7", "out"), "LED4": ("A6", "out"),
     "FL_CS": ("N8", "out"), "FL_D0": ("T8", "out"), "FL_D1": ("T7", "in"), "FL_D2": ("M7", "io"), "FL_D3": ("N7", "io")})
-SPARE = dict(zip(("IO1", "IO2", "IO3", "IO4", "IO5", "IO6", "IO7", "IO8"), "K15 R15 R12 L16 T13 R13 T14 T15".split()))
+SPARE = dict(zip(("IO1", "IO2", "IO3", "IO4", "IO5", "IO6", "IO7", "IO8"), "M14 L14 R14 R15 T15 R12 G15 T14".split()))
 USE.update({k: (b, "io") for k, b in SPARE.items()})
 
 

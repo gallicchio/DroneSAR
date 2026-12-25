@@ -198,7 +198,12 @@ class Board:
                 put("poly", sum(1 << LAYERS.index(l) for l in ls if l in LAYERS) if tr else 0, w / 2 if tr else 0, via[0] / 2 if vi else 0, [v for q in P for v in q])
         for n, l, P in self.o["pours"]:                                                      # a supply's planned copper is dear to cross
             if n != net and l in LAYERS and hit([q[0] for q in P], [q[1] for q in P]):
-                put("dear", 1 << LAYERS.index(l), dear, 0, [v for q in P for v in q])
+                P = [v for q in P for v in q]
+                if n.endswith("_SW"):                                                       # and a switching node's is not crossed at all, nor pierced
+                    put("poly", 1 << LAYERS.index(l), w / 2 + 0.15, via[0] / 2 + 0.15, P)
+                else:
+                    put("dear", 1 << LAYERS.index(l), dear, 0, P)
+                    put("spoly", 0, 0, 0.1, P + [8.0])
         for k, S in (("from", A), ("to", B)):
             for m, q in S:
                 q = [p for p in q if x0 < p[0] < x1 and y0 < p[1] < y1]
