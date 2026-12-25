@@ -16,7 +16,7 @@ ROOT = os.path.dirname(HERE)
 LAYERS = ["F.Cu", "In3.Cu", "B.Cu"]
 EXE = os.path.join(ROOT, "build", "maze")
 APART = re.compile(r"^(CLK|CLK50|CKA_|CKB_|MDI\d|[IQ][12])[PN]?C?$|^[IQ][12]_")          # these keep 0.15 mm
-STILL = re.compile(r"^(CLK|CKA|CKB|MDI|[IQ][12]|USB_[DJ]|U\d+_|VOCM|VREF|GND$|AD[AB]_DCO|ETH_[RT]XC|PHY_|Y\d_)")      # push() never moves these
+STILL = re.compile(r"^(\dV\d|V6|VBUS|VBAT|CLK|CKA|CKB|MDI|[IQ][12]|USB_[DJ]|U\d+_|VOCM|VREF|GND$|AD[AB]_DCO|ETH_[RT]XC|PHY_|Y\d_)")      # push() never moves these
 FAST = re.compile(r"^(AD[AB]_|U2[12]_|ETH_[RT]X|PHY_|Y\d_|FL_|CLK)")                 # only on the outer layers, over a solid ground: In3 lies beside the supplies
 
 

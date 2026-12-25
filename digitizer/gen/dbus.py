@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """The two converters' data lines, from their series resistors to the FPGA, each to the ball it reaches (dchoose.py): droute.py's stage "bus".
 
-Converter A keeps to bank 7 and B to bank 6, each with its own clock on that bank's clock ball. The order in which the lines are laid decides how well they
-lie; so several orders are tried, a line that found no way goes first in the next, and the best is kept: fewest open, then fewest vias, then shortest.
+Converter A keeps to bank 7 and B to bank 6, each with its own clock on that bank's clock ball. A line that finds no way pushes others aside, which
+look for a way and a ball again. The order in which the lines are laid decides how well they lie; so several are tried and the best is kept: fewest open,
+then fewest vias, then shortest.
 """
 import copy
 import math
@@ -24,17 +25,20 @@ def banks(s):
     return "7" if s.startswith("ADA") else "6"
 
 
-def one(fresh, order, tag):
+def one(fresh, order, tag, balls):
     b = copy.deepcopy(fresh)
-    ch = dchoose.Chooser(b, order, banks)
+    ch = dchoose.Chooser(b, order, banks, balls)
     lost = [] if b.join("AD%s_DCO" % tag, layers=OUTER, log=False, via=(0.35, 0.2)) else ["AD%s_DCO" % tag]
-    lost += [s for s in order if not ch.lay(s, OUTER, clears=(0.2, 0.132), margins=(6,))]
+    lost += ch.contest(order, OUTER, (0.2, 0.132), margins=(6,))
     mm = sum(math.dist(t[2:4], t[4:6]) for t in b.new["tracks"])
     return (len(lost), 4 * len(b.new["vias"]) + mm), b, ch, lost
 
 
 def plan(new_board):
-    b, new, open_ = new_board(), {}, []
+    b, open_ = new_board(), []
+    for kind in ("tracks", "vias"):                                     # what lies stays: only these lines push each other
+        for t in b.o[kind]:
+            t[-1] = True
     new = {s: u for s, (u, _) in fpga.USE.items()}
     random.seed(3)
     for tag in "AB":
@@ -44,21 +48,17 @@ def plan(new_board):
         order = sorted(sig, key=lambda s: math.dist(end[s], U))
         best = None
         for k in range(ROUNDS):
-            r = one(b, order, tag)
+            r = one(b, order, tag, new)
             print("        %s, order %d: %d open, %.0f" % (tag, k + 1, len(r[3]), r[0][1]), flush=True)
             if best is None or r[0] < best[0]:
                 best, kept = r, list(order)
-            if r[3]:
-                first = [s for s in r[3] if s in order]
-                order = first + [s for s in order if s not in first]
-            else:
-                order = list(kept)
+            order = list(kept)
+            for _ in range(2):
                 i = random.randrange(len(order) - 1)
-                j = min(len(order) - 1, i + random.randint(1, 3))
-                order.insert(j, order.pop(i))
+                order.insert(min(len(order) - 1, i + random.randint(1, 4)), order.pop(i))
         _, b, ch, lost = best
         ch.rest(sig)
-        new.update({s: ch.new[s] for s in sig})
+        new = ch.new                                                    # B's lines may have pushed some of A's to other balls
         open_ += lost
     dballs.write(new)
     return b, open_

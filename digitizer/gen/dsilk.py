@@ -92,10 +92,10 @@ def draw(board, P, B, fps, c, at):
     for k in range(1, 10):
         x, y = pin("TP%d" % k, "1")
         H.around(S, c.parts["TP%d" % k].net["1"], x, y + SHIFT, 0.6, 0.6, h=0.8, w=0.7)
-    near(BI.TITLE, 68.2, 51.0, 3, 4, h=1.3, stroke=0.22)
-    near("rev " + BI.REV + "  " + BI.DATE, 66.5, 53.2, 3, 3, h=1.0, stroke=0.16)
-    near("Jason Gallicchio, with Claude", 66.0, 57.0, 3, 1, h=0.8, w=0.75)
-    near("LOWER FACE", 89.5, 54.5, 4, 3, h=1.0, stroke=0.18)
+    near(BI.TITLE, 79.5, 51.6, 3, 4, h=1.3, stroke=0.22)
+    near("rev " + BI.REV + "  " + BI.DATE, 79.5, 53.6, 3, 3, h=1.0, stroke=0.16)
+    near("Jason Gallicchio, with Claude", 81.5, 55.6, 3, 1.5, h=0.8, w=0.75)
+    near("LOWER FACE", 89.5, 54.9, 5, 3.5, h=1.0, stroke=0.18)
     lost = [p for p in S.problems if p.startswith("label")]
     n = len(S.problems)
     for ref, what in WHAT.items():

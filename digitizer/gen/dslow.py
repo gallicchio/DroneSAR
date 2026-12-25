@@ -42,14 +42,16 @@ def main():
     print("left of the first: %s" % (" ".join(left) or "none"), flush=True)
     lost = []
     for s in sorted(choose, key=lambda s: min(math.dist(p[3:5], (59.7, 33.0)) for p in b.o["pads"] if p[0] == s)):
-        ok = b.join(s, log=False) and ch.lay(s, onenet.LAYERS)          # its other ends among themselves, then to a ball
-        print("   %-10s %s" % (s, "%s (was %s)" % (ch.new[s], fpga.USE[s][0]) if ok else "no ball reached"), flush=True)
+        b.join(s, log=False) or b.push([s], tries=30)                   # its other ends among themselves, then to a ball
+        ok = ch.lay(s, onenet.LAYERS) or ch.force(s, onenet.LAYERS)
+        print("   %-10s %s" % (s, "%s (was %s)" % (ch.new.get(s), fpga.USE[s][0]) if ok else "no ball reached"), flush=True)
         lost += [] if ok else [s]
+    lost = [n for n in sorted({p[0] for p in b.o["pads"] if p[0]} - {"GND"}) if sum(p[0] == n for p in b.o["pads"]) > 1 and open_(n) or n in choose and n not in ch.new]
     ch.rest(choose)
     dballs.write(ch.new)
     b.save()
-    print("left: %s" % (" ".join(left + lost) or "none"))
-    return bool(left + lost)
+    print("left: %s" % (" ".join(lost) or "none"))
+    return bool(lost)
 
 
 if __name__ == "__main__":

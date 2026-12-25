@@ -106,7 +106,7 @@ UNDER = {"C1004": "L10 K10", "C1002": "L9 K9", "C1005": "L8 K8", "C1006": "G9 H9
          "C1026": "F7 F8", "C1027": "F10 F9", "C1028": "P10 N10", "C1042": "J7 J8", "C1043": "H7 H8"}
 BEHIND = {"C2109": ("U21", "28", 0), "C2110": ("U21", "37", 90), "C2209": ("U22", "28", 0), "C2210": ("U22", "37", 90),
           # the Ethernet chip's: its left side is full of pairs, its right of data lines
-          "C4002": ("U40", "3", 0), "C4003": ("U40", "8", 0), "C4012": ("U40", "11", 270), "C4004": ("U40", "21", 180), "C4021": ("U40", "28", 180, 0.44), "C4013": ("U40", "29", 0, 0.5),
+          "C4002": ("U40", "3", 0), "C4003": ("U40", "8", 0), "C4012": ("U40", "11", 180), "C4004": ("U40", "21", 180), "C4021": ("U40", "28", 180, 0.44), "C4013": ("U40", "29", 0, 0.5),
           "C4005": ("U40", "38", 90), "C4014": ("U40", "40", 90, 0, 0.22)}         # (how much further from the pin, and to the left of that way)
 UNDER_FP = BI.NAME + ":C_0402_BGA"                                      # the same capacitor on pads that keep 0.3 mm from their neighbours' at the balls' pitch
 

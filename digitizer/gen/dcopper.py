@@ -116,7 +116,7 @@ class Vias:
             dx, dy = max(0, abs(x - q[3]) - q[5] / 2), max(0, abs(y - q[4]) - q[6] / 2)
             if q[2] != net and math.hypot(dx, dy) < r + gap:
                 return False
-            if q[7] and math.hypot(x - q[3], y - q[4]) < (size[1] + q[7]) / 2 + 0.27:
+            if q[7] and (math.hypot(x - q[3], y - q[4]) < (size[1] + q[7]) / 2 + 0.27 or math.hypot(dx, dy) < r + 0.1):       # nor in a pin's own soldered ring
                 return False
         if any(n != net and any(inside(x + dx, y + dy, h) for dx in (-r, 0, r) for dy in (-r, 0, r)) for n, h in LAID) and \
                 not any(q[2] == net and abs(x - q[3]) <= q[5] / 2 and abs(y - q[4]) <= q[6] / 2 for q in self.grid[int(x // 2), int(y // 2)]):          # not through another net's pour

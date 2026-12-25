@@ -44,7 +44,7 @@ RAILS = [n for n in stack.RAILS if not n.endswith("_SW")]
 THIN = {"1V8A_A": "0.2", "1V8A_B": "0.2", "2V5_CLK": "0.2", "1V8_USB": "0.2", "3V3_USB": "0.2", "3V3_ETH": "0.2", "1V0": "0.2", "2V5": "0.2", "VBAT_H": "0.2"}
 WIDE = ["--power-nets"] + RAILS + ["--power-nets-widths"] + [THIN.get(n, "0.3") for n in RAILS]
 OTHER = re.compile("|".join(fnmatch.translate(n) for n in stack.RAILS + ["GND"]))
-LAID = re.compile(r"^(ETH_[RT]X|PHY_)")                                 # the rgmii stage's: no later stage may move them
+LAID = re.compile(r"^(ETH_[RT]X|PHY_|AD[AB]_)")                         # what stages of our own lay: not the router's, however short
 STAGES = {"rgmii": ("drgmii", None, None),                              # laid by plan: that file's plan(), no router
           "head": ("dhead", None, None),
           "pairs": ("route_diff.py", ["CLK50*"], OUTER + pair(stack.PAIR)),
