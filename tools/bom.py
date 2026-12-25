@@ -19,8 +19,8 @@ import lib                                                              # noqa: 
 import parts_survey as S                                                # noqa: E402
 
 # parts bought elsewhere: USD each, where, when
-BOUGHT = {"HMC431LP4ETR": (30.0, "DigiKey 29.99, Newark about 25 to 31, 2026-12-23"), "ADL5380ACPZ-R7": (None, "not priced elsewhere yet"),
-          "HHM1907B1": (None, "not priced elsewhere yet")}
+BOUGHT = {"HMC431LP4ETR": (30.0, "DigiKey 29.99, Newark about 25 to 31, 2026-12-23"), "ADL5380ACPZ-R7": (17.96, "DigiKey 17.96, 2026-12-24"),
+          "HHM1907B1": (0.22, "DigiKey 0.22 from ten, 2026-12-24")}
 # soldered by hand: frame and cover together, USD, from listings a web search showed on 2026-12-24 (DigiKey, element14): to check when ordering
 HAND_NOTE = "DigiKey's list, thousands in stock; single frames up to 2.5 elsewhere; 2026-12-24"
 HAND_USD = {"BMI-S-203-F": (1.35 + 0.72, HAND_NOTE), "BMI-S-205-F": (1.24 + 0.66, HAND_NOTE),

@@ -43,9 +43,9 @@ whether each is still needed; `~/pcbs/CONSIGNMENT.md` gathers them with those of
 
 | part | a board | buy | why not from JLCPCB | from |
 |---|---|---|---|---|
-| HMC431LP4E | 1 | 3 | 2 in stock | DigiKey, $29.99; Newark had 37 |
-| ADL5380ACPZ | 2 | 5 | 4 in stock | not priced yet |
-| HHM1907B1 | 4 | 12 | 7 in stock | not priced yet |
+| HMC431LP4ETR | 1 | 3 | 2 in stock | DigiKey, $29.99; Newark had 37 |
+| ADL5380ACPZ-R7 | 2 | 5 | 4 in stock, 3 free | DigiKey, $17.96 |
+| HHM1907B1 | 4 | 12 | 7 in stock, 6 free | DigiKey, $0.22 from 10 |
 | Amphenol 132322 | 4 | 10 | soldered by hand (2026-12-24): they stand past two adjacent edges, where JLCPCB rails two opposite ones, and they had 1 | not priced yet; JLCPCB's shop asked $3.76 |
 | Laird BMI-S-205-F and its cover -C | 2 | 5 | soldered by hand after the first tests | DigiKey, about $1.90 the pair |
 | Laird BMI-S-203-F and its cover -C | 1 | 3 | the same | DigiKey, about $2.07 the pair |

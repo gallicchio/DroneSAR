@@ -1181,3 +1181,52 @@ the first push.
 Sources: JLCPCB's [capabilities](https://jlcpcb.com/capabilities/Capabilities) (0.4 mm, by a web search's summary of the page),
 [edge rails](https://jlcpcb.com/help/article/how-to-add-edge-rails-fiducials-for-pcb-assembly-order) and
 [panels](https://jlcpcb.com/help/article/pcb-panelization), read today.
+
+## Prompt 16 (2026-12-24, about 23:00)
+
+> This needs a better README.md with a proper rendering.
+
+## Prompt 17 (2026-12-24, 23:18)
+
+> Add everything you know that we need to consign in ~/pcbs/CONSIGNMENT.md with a reference to your project and a way for an agent to verify that this part is, in fact, still needed in your project if ~/pcbs/CONSIGNMENT.md gets stale.
+
+## Relayed by another session (2026-12-24, 23:21)
+
+Not typed here: the session that looks after several of Jason's boards had already written a DroneSAR section in that file from our `docs/PARTS.md`, handed it over, asked that its table keep
+its columns, and gave DigiKey's prices of the evening for two of the parts.
+
+## Response 17 2026-12-24 23:01 - 23:23 Claude Opus 5.6
+
+**The README is rewritten around new pictures of the head, and our three parts to consign are in `~/pcbs/CONSIGNMENT.md` with a check that asks the design itself.** All of it is committed here; nothing is pushed.
+
+### The README
+
+- **It now opens with the board and one plain statement: nothing is built or measured yet.** Then the front and back, why, a block diagram, a table of what is computed with an empty "measured" column, a gallery (the simulated
+  image, one receiver's schematic, the copper, the sweep, the antenna patch), where each part of the project stands, and where to find what. The whole schematic is there as a PDF.
+- **The old picture was wrong, not only plain.** Eight parts were missing from it, both mixers and all four baseband amplifiers among them, because KiCad has no 3D body for them and doesn't say so. The new script stops if a body is missing.
+- **How they are made:** KiCad exports the board and Blender lights it. `python3 tools/render.py` makes them again in a few minutes. The shield frames and jacks are redrawn from their makers' dimensions; chips without a maker's
+  model are plain blocks, and the README says so. The board file is unchanged and its checks pass.
+- For questions it points to GitHub issues, not to an address of yours. Say if you want one there.
+
+### Parts to consign
+
+| part | two boards take | send | free at JLCPCB tonight |
+|---|---|---|---|
+| HMC431LP4ETR, the oscillator | 2 | 3 | 2 |
+| ADL5380ACPZ-R7, the mixers | 4 | 5 | 3 |
+| HHM1907B1, the baluns | 8 | 12 | 6 |
+
+- **The check is `python3 ~/pcbs/DroneSAR/tools/consign.py`.** It reads the circuit and asks JLCPCB's stock, then says for each part whether it is needed and why. It can't see what you have bought or ordered: tell me, or write it at the top of
+  that script.
+- **Apply to JLCPCB before you buy.** Its terms say that parts with an export number may be sent back or thrown away. Sellers list the ADL5380 as ECCN 5A991 and the other two as EAR99; I have that from web searches, not from the makers.
+- CostasLink-FMC will take most of the ADL5380s and baluns that JLCPCB has left.
+
+### Already public
+
+The repository was pushed at 21:34, up to the commit that set the remote. So the transcription of Forstén's schematic, which I had asked about before the first push, is public now. Taking it out still works, but it now means
+replacing the history on GitHub.
+
+Two lessons went to ai-pcb-design (local commit): how to make such pictures, and that KiCad's own footprints name bodies it does not have.
+
+Sources: JLCPCB's parts search, 23:20; [Newark](https://canada.newark.com/analog-devices/adl5380acpz-r7/i-q-demodulator-400mhz-6ghz-lfcsp/dp/49AK8460), [Farnell](https://no.farnell.com/en-NO/analog-devices/adl5380acpz-r7/i-q-demodulator-400mhz-6ghz-lfcsp/dp/4030629)
+and [LCSC](https://www.lcsc.com/product-detail/C579152.html) for the ADL5380's export number, a web search's summary for the HMC431's, which did not say which listing, [Future Electronics](https://www.futureelectronics.com/p/9126060) for the balun's.

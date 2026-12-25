@@ -1,10 +1,22 @@
 #!/usr/bin/env python3
-"""Pictures of the board for the documents: python3 tools/render.py [quick]   -> docs/images/head_3d.png, head_back.png, head_top.png (a minute or two)
+"""Pictures of the board as it is now, for the README: python3 tools/render.py [quick]
 
-The first two are KiCad's renderer with the parts' 3D models; the shield frames are drawn without their covers. head_top.png is the top copper."""
+    docs/images/head_3d.png     from above and to one side, the shield frames on
+    docs/images/head_front.png  straight from above, the frames left off: every part
+    docs/images/head_back.png   from below
+    docs/images/head_top.png    the top copper, from the plots
+    docs/images/sheet_receiver.png, docs/DroneSAR-C_schematic.pdf    one sheet of the schematic, and all of them; these alone: render.py sheets
+
+KiCad exports the copper, the mask, the print and the parts' bodies as one scene; Blender lights it and traces the light (tools/render_scene.py). Three
+Blenders run at once on 7 threads each, niced: 2 to 5 minutes, by what else the machine is doing. quick: rough pictures in head/build/render/ only, half a minute to one. The board file is
+read and never written: the bodies are exchanged in a copy. A part without a body stops the script, or it would be a bare pad in the picture and
+nobody would notice (four were, until 2026-12-24)."""
 import os
+import re
+import shutil
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -13,18 +25,109 @@ import board_info as BI                                                 # noqa: 
 import kienv                                                            # noqa: E402
 
 OUT = os.path.join(ROOT, "docs", "images")
-VIEWS = {"head_3d": ["--side", "top", "--rotate", "-35,0,20", "--zoom", "0.85"], "head_back": ["--side", "bottom", "--zoom", "0.95"]}
+WORK = os.path.join(ROOT, "head", "build", "render")
+STOCK, OURS = "${KICAD10_3DMODEL_DIR}/", "${KIPRJMOD}/lib/DroneSAR-C.3dshapes/"
+# bodies the footprints name and KiCad's library does not have -> one of the same outline and pin pitch (only the pad underneath differs)
+INSTEAD = {
+    STOCK + "Package_DFN_QFN.3dshapes/TQFN-24-1EP_4x4mm_P0.5mm_EP2.1x2.1mm.step": STOCK + "Package_DFN_QFN.3dshapes/QFN-24-1EP_4x4mm_P0.5mm_EP2.6x2.6mm.step",
+    STOCK + "Package_DFN_QFN.3dshapes/VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm.step": STOCK + "Package_DFN_QFN.3dshapes/WQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm.step",
+    STOCK + "Package_SO.3dshapes/HVSSOP-8-1EP_3x3mm_P0.65mm_EP1.57x1.89mm.step": STOCK + "Package_SO.3dshapes/MSOP-8-1EP_3x3mm_P0.65mm_EP1.68x1.88mm.step",
+    STOCK + "Oscillator.3dshapes/Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm.step": OURS + "OSC_3.2x2.5.wrl",
+}
+VIEWS = {"angle": ("head_3d", 1800, 1200), "top": ("head_front", 1800, 1140), "bottom": ("head_back", 1800, 1140)}
+
+
+def without_vias(s):
+    out, inside = [], False
+    for line in s.split("\n"):                                          # KiCad writes one item to a tab's depth: "\t(via" to "\t)"
+        if line == "\t(via":
+            inside = True
+        if not inside:
+            out.append(line)
+        if line == "\t)":
+            inside = False
+    if len(out) > len(s.split("\n")) - 9:
+        raise SystemExit("no via found in the board file: has its format changed?")
+    return "\n".join(out)
+
+
+def scene():
+    """The copy with every body in place, exported, and the print by itself from a copy without vias. Returns the two paths."""
+    os.makedirs(WORK, exist_ok=True)
+    s = open(BI.PCB, encoding="utf-8").read()
+    for a, b in INSTEAD.items():
+        s = s.replace(a, b)
+    s = s.replace("${KIPRJMOD}", os.path.dirname(BI.PCB))
+    stock = os.path.join(kienv.share(), "3dmodels") + "/"
+    missing = sorted({m for m in re.findall(r'\(model "([^"]+)"', s) if not os.path.exists(m.replace(STOCK, stock))})
+    if missing:
+        raise SystemExit("no such body, so the part would be missing from the picture:\n  " + "\n  ".join(missing))
+    copy, glb = os.path.join(WORK, "board.kicad_pcb"), os.path.join(WORK, "board.glb")
+    open(copy, "w", encoding="utf-8").write(s)
+    bare, ink = os.path.join(WORK, "novias.kicad_pcb"), os.path.join(WORK, "print.glb")
+    open(bare, "w", encoding="utf-8").write(without_vias(s))
+    jobs = [["-o", ink, "--include-silkscreen", "--no-components", "--no-board-body", bare],
+            ["-o", glb, "--include-tracks", "--include-pads", "--include-zones", "--include-silkscreen", "--include-soldermask", "--fill-all-vias", copy]]
+    with ThreadPoolExecutor(2) as pool:
+        said = "".join(pool.map(lambda j: kienv.run_cli(["pcb", "export", "glb", "-f"] + j), jobs))
+    if "Could not add" in said or "not found" in said:
+        raise SystemExit(said)
+    return glb, ink
+
+
+def sheets():
+    """The schematic as a PDF, and the first receiver's sheet as a picture, cut to what is drawn on it."""
+    from PIL import Image
+    os.makedirs(WORK, exist_ok=True)
+    hw = os.path.dirname(BI.PCB)
+    kienv.run_cli(["sch", "export", "pdf", "-o", os.path.join(ROOT, "docs", "DroneSAR-C_schematic.pdf"), os.path.join(hw, "DroneSAR-C.kicad_sch")])
+    one = os.path.join(WORK, "receiver")
+    kienv.run_cli(["sch", "export", "pdf", "--exclude-drawing-sheet", "-o", one + ".pdf", os.path.join(hw, "receiver_1.kicad_sch")])
+    subprocess.run(["pdftoppm", "-r", "150", "-png", "-singlefile", one + ".pdf", one], check=True)
+    im = Image.open(one + ".png").convert("RGB")
+    back = im.getpixel((2, 2))
+    ink = im.convert("L").point(lambda v, b=sum(back) // 3: 255 if abs(v - b) > 24 else 0).getbbox()
+    dark = im.convert("L").point(lambda v, b=sum(back) // 3: 255 if abs(v - b) > 24 else 0)
+    rows = [y for y in range(ink[1], ink[3]) if dark.crop((0, y, im.width, y + 1)).getbbox()]
+    gap, top = max((b - a, b) for a, b in zip(rows, rows[1:]))          # the title stands far above the circuit: begin under it
+    im = im.crop((max(ink[0] - 30, 0), (top if gap > 200 else ink[1]) - 30, ink[2] + 30, ink[3] + 30))
+    im.convert("P", palette=Image.ADAPTIVE, colors=48).save(os.path.join(OUT, "sheet_receiver.png"), optimize=True)
+    print("sheet_receiver %d x %d" % im.size)
 
 
 def main():
-    q = "basic" if "quick" in sys.argv else "high"
-    for name, view in VIEWS.items():
-        kienv.run_cli(["pcb", "render", "--quality", q, "-w", "1600", "-h", "1100", "--background", "opaque"] + view + ["-o", os.path.join(OUT, name + ".png"), BI.PCB])
-        print(name)
-    subprocess.run([sys.executable, os.path.join(HERE, "plot_layers.py")], check=True, stdout=subprocess.DEVNULL)
+    if "sheets" in sys.argv:
+        return sheets()
+    quick = "quick" in sys.argv
+    blender = shutil.which("blender") or sys.exit("blender is not installed (5.0 was used)")
+    (glb, ink), runs = scene(), []
+    for view, (name, w, h) in VIEWS.items():
+        raw = os.path.join(WORK, name + ".png")
+        if os.path.exists(raw):
+            os.remove(raw)
+        size, samples = ("%dx%d" % (w // 2, h // 2), "24") if quick else ("%dx%d" % (w, h), "128")
+        log = open(os.path.join(WORK, view + ".log"), "w")
+        runs.append((name, raw, subprocess.Popen(["nice", "-n", "19", blender, "-b", "-t", "7", "--python-exit-code", "1", "--python", os.path.join(HERE, "render_scene.py"), "--",
+                                                  glb, ink, samples, "%s=%s@%s" % (view, raw, size)], stdout=log, stderr=subprocess.STDOUT)))
     from PIL import Image
+    for name, raw, p in runs:
+        if p.wait() or not os.path.exists(raw):
+            raise SystemExit("Blender failed on %s: see %s/*.log" % (name, WORK))
+        im = Image.open(raw)
+        im = im.crop(im.getchannel("A").point(lambda a: 255 if a > 8 else 0).getbbox())
+        if not quick:                                                   # smaller, and the last bits of the noise rounded off: a quarter of the bytes, the same picture
+            im = im.resize((1400, round(im.height * 1400 / im.width)), Image.LANCZOS).point(lambda v: min(255, (v + 3) // 6 * 6))
+        out = os.path.join(WORK if quick else OUT, name + (".quick.png" if quick else ".png"))
+        im.save(out, optimize=True)
+        print("%-10s %d x %d, %.1f MB" % (name, im.width, im.height, os.path.getsize(out) / 1e6))
+    notes = [line for v in VIEWS for line in open(os.path.join(WORK, v + ".log")) if line.startswith("NOTE")]
+    print("".join(sorted(set(notes))), end="")
+    if quick:
+        return
+    subprocess.run([sys.executable, os.path.join(HERE, "plot_layers.py")], check=True, stdout=subprocess.DEVNULL)
     Image.open(os.path.join(ROOT, "head", "build", "pdf", "f.png")).convert("P", palette=Image.ADAPTIVE, colors=64).save(os.path.join(OUT, "head_top.png"), optimize=True)
     print("head_top")
+    sheets()
 
 
 if __name__ == "__main__":
