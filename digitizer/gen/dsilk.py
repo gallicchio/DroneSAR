@@ -49,6 +49,9 @@ def draw(board, P, B, fps, c, at):
         return any_(text, [q + ((ang,) if ang is not None else ()) for q in s], **kw)
     S.obstacles(fps)
     S.keep_graphics(fps)
+    import pcbnew
+    for face in (pcbnew.F_SilkS, pcbnew.B_SilkS):                       # no text in a fiducial's opening in the mask
+        S.blocked[face] += [(x - 1.15, y - 1.15 + SHIFT, x + 1.15, y + 1.15 + SHIFT, "fiducial") for x, y in PL.FIDUCIALS]
 
     def pin(ref, n):
         x, y = B(fps[ref].FindPadByNumber(str(n)).GetPosition())
@@ -95,7 +98,7 @@ def draw(board, P, B, fps, c, at):
     near(BI.TITLE, 79.5, 51.6, 3, 4, h=1.3, stroke=0.22)
     near("rev " + BI.REV + "  " + BI.DATE, 79.5, 53.6, 3, 3, h=1.0, stroke=0.16)
     near("Jason Gallicchio, with Claude", 81.5, 55.6, 3, 1.5, h=0.8, w=0.75)
-    near("LOWER FACE", 89.5, 54.9, 5, 3.5, h=1.0, stroke=0.18)
+    near("LOWER FACE", 89.0, 53.5, 8, 5.5, h=1.0, stroke=0.18)
     lost = [p for p in S.problems if p.startswith("label")]
     n = len(S.problems)
     for ref, what in WHAT.items():

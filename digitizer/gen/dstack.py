@@ -21,6 +21,12 @@ having. The price: the 100 ohm pairs are 0.12 mm wide, near what JLCPCB etches w
 The widths are from a two-dimensional field solve (ECP5-white-rabbit's sim/pairs.py with this table; computed, not measured): prepreg 4.1, mask 3.8.
 The thicknesses are JLCPCB's own table for this stack-up (jlcpcb.com/impedance, read 2026-12-24): 1.5384 mm of copper and dielectric.
 """
+import copy
+import json
+import os
+
+import board_info as BI
+
 NAME = "JLC06161H-3313"
 LAYERS = [("F.Cu", "copper", 0.035), ("dielectric 1", "prepreg", 0.0994), ("In1.Cu", "copper", 0.0152), ("dielectric 2", "core", 0.55), ("In2.Cu", "copper", 0.0152),
           ("dielectric 3", "prepreg", 0.1088), ("In3.Cu", "copper", 0.0152), ("dielectric 4", "core", 0.55), ("In4.Cu", "copper", 0.0152), ("dielectric 5", "prepreg", 0.0994), ("B.Cu", "copper", 0.035)]
@@ -54,6 +60,10 @@ DRU = '''(version 1)
 (rule "among the FPGA's balls"
     (constraint clearance (min 0.1mm))
     (condition "A.intersectsCourtyard('U10') && A.Type != 'Zone' && B.Type != 'Zone'"))
+(rule "the Ethernet jack's courtyard reaches over a screw hole's: the jack is on the lower face, the screw's head and column were checked beside its body (mech/pod.py)"
+    (severity ignore)
+    (constraint courtyard_clearance (min 0mm))
+    (condition "(A.Reference == 'H3' && B.Reference == 'J3') || (A.Reference == 'J3' && B.Reference == 'H3')"))
 (rule "among fine-pitch leads"
     (constraint clearance (min 0.1mm))
     (condition "A.intersectsCourtyard('U*') && B.intersectsCourtyard('U*') && A.Type != 'Zone' && B.Type != 'Zone'"))
@@ -61,16 +71,17 @@ DRU = '''(version 1)
 
 
 def apply(pro, filename):
-    """This board's limits, net classes and severities put into a project file's contents, everything else in it kept."""
+    """This board's limits, net classes, severities and text variables put into a project file's contents, everything else in it kept."""
     pro.setdefault("meta", {"version": 3})["filename"] = filename
+    pro["text_variables"] = {"REV": BI.REV, "DATE": BI.DATE}
     ds = pro.setdefault("board", {}).setdefault("design_settings", {})
     ds.setdefault("rules", {}).update(LIMITS)
     ds.setdefault("defaults", {})
     ds["track_widths"] = [0.0, LINE, PAIR[0], 0.3, 0.5]
     ds["via_dimensions"] = [{"diameter": 0.0, "drill": 0.0}] + [{"diameter": a, "drill": b} for a, b in (VIA, VIA_FINE)]
     sev = ds.setdefault("rule_severities", {})
-    for k in ("lib_footprint_issues", "lib_footprint_mismatch", "footprint_symbol_mismatch", "silk_overlap", "silk_over_copper", "silk_edge_clearance", "text_height", "text_thickness", "courtyards_overlap"):
-        sev[k] = "ignore"
+    sev.clear()                                                         # KiCad's own severities, and these:
+    sev["lib_footprint_mismatch"] = "ignore"                            # the board's copies have their own joints to the pours and their own silkscreen (gen/dcopper.py, dsilk.py)
     ns = pro.setdefault("net_settings", {})
     ns["classes"] = [{"name": n, "track_width": tw, "clearance": cl, "via_diameter": vd, "via_drill": vr, "diff_pair_width": dw, "diff_pair_gap": dg, "diff_pair_via_gap": dg, "bus_width": 12, "line_style": 0,
                       "microvia_diameter": 0.3, "microvia_drill": 0.1, "pcb_color": "rgba(0, 0, 0, 0.000)", "schematic_color": "rgba(0, 0, 0, 0.000)", "wire_width": 6,
@@ -78,3 +89,22 @@ def apply(pro, filename):
     ns.setdefault("meta", {"version": 4})
     ns["netclass_patterns"] = [{"netclass": c, "pattern": p} for c, p in PATTERNS]
     return pro
+
+
+def write(hw):
+    """The project file that is kept, and the rules beside it. The sheets' drawing (draw.py) and the board's (dboard.py) both end with this, so either may run last."""
+    path = os.path.join(hw, BI.NAME + ".kicad_pro")
+    pro = json.load(open(path)) if os.path.exists(path) else {"schematic": {"legacy_lib_dir": "", "legacy_lib_list": []}, "libraries": {"pinned_footprint_libs": [], "pinned_symbol_libs": []}, "sheets": []}
+    text = json.dumps(apply(pro, BI.NAME + ".kicad_pro"), indent=2) + "\n"
+    open(path, "w").write(text)
+    open(os.path.join(hw, BI.NAME + ".kicad_dru"), "w").write(DRU)
+
+
+def lacks(hw):
+    """What the kept project file and rules lack of what is written here: a list of words, empty when they have it all."""
+    path = os.path.join(hw, BI.NAME + ".kicad_pro")
+    pro = json.load(open(path)) if os.path.exists(path) else {}
+    want = apply(copy.deepcopy(pro), BI.NAME + ".kicad_pro")
+    bad = ["%s: %s differs from gen/dstack.py" % (BI.NAME + ".kicad_pro", k) for k in want if want[k] != pro.get(k)]
+    dru = os.path.join(hw, BI.NAME + ".kicad_dru")
+    return bad + (["%s.kicad_dru differs from gen/dstack.py" % BI.NAME] if not os.path.exists(dru) or open(dru).read() != DRU else [])

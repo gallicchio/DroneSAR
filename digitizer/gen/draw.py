@@ -28,6 +28,7 @@ sys.path.insert(0, HERE)
 import board_info as BI                                                 # noqa: E402
 import sch_more                                                         # noqa: E402
 import circuit                                                          # noqa: E402
+import dstack                                                           # noqa: E402
 import kienv                                                            # noqa: E402
 import kisch                                                            # noqa: E402
 import sch                                                              # noqa: E402
@@ -211,11 +212,7 @@ def libraries(c, share):
             row % (l, "${KIPRJMOD}/lib" if l == NAME else "${KICAD10_FOOTPRINT_DIR}", l, "this board's" if l == NAME else "KiCad's own")
             for l in fplibs) + ")\n")
     has = set(re.findall(r'\(name "([^"]+)"\)', open(table).read()))
-    pro = os.path.join(HW, NAME + ".kicad_pro")           # KiCad reads a project's own library tables only with this
-    if not os.path.exists(pro):
-        json.dump({"meta": {"filename": NAME + ".kicad_pro", "version": 3}, "schematic": {"legacy_lib_dir": "", "legacy_lib_list": []},
-                   "libraries": {"pinned_footprint_libs": [], "pinned_symbol_libs": []}, "sheets": [], "text_variables": {}},
-                  open(pro, "w"), indent=2)
+    dstack.write(HW)                                      # the project file: KiCad reads a project's own library tables only with this; the board's rules are in it
 
     def path(f):
         lib_, name = f.split(":")

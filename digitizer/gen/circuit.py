@@ -13,6 +13,7 @@ References. A part that serves one chip carries its number: C2101 and R2102 are 
   U10 FPGA, U11 its memory, Y1 its own 25 MHz; U40 Ethernet with Y2, J3 its jack; U50 USB with Y3, U51 its settings, J4 the cable
   U60 motion sensor, U61 and U62 slow ADCs, U63 serial number; J5 GNSS, J6 autopilot (listening only), U64 its buffer; J7 JTAG, J8 spare
 """
+import copy
 import os
 import re
 import sys
@@ -535,10 +536,21 @@ def settings(c):
     return bad
 
 
+# The capacitors straight behind the FPGA, each across a supply ball and the ground ball beside it (dplace.UNDER says which balls): the same 0402 part as
+# everywhere, on pads that keep 0.3 mm from their neighbours' at the balls' 0.8 mm pitch. Said here, so that the sheets and the board name one footprint.
+BEHIND_FPGA = "C1002 C1004 C1005 C1006 C1007 C1012 C1013 C1023 C1024 C1025 C1026 C1027 C1028 C1042 C1043".split()
+
+
 def build():
     c = model.Circuit("DroneSAR-D")
     for blk in (rails, power, head_supply, head_connector, clock, receivers, converters, brain, ethernet, usb, navigation, housekeeping):
         blk(c)
+    for ref in BEHIND_FPGA:
+        p = c.parts[ref]
+        if p.type.footprint != "0402":
+            raise ValueError("%s stands behind the FPGA and is no 0402" % ref)
+        p.type = copy.copy(p.type)
+        p.type.footprint = "DroneSAR-D:C_0402_BGA"
     return c
 
 

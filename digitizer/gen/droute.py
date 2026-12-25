@@ -44,17 +44,26 @@ RAILS = [n for n in stack.RAILS if not n.endswith("_SW")]
 THIN = {"1V8A_A": "0.2", "1V8A_B": "0.2", "2V5_CLK": "0.2", "1V8_USB": "0.2", "3V3_USB": "0.2", "3V3_ETH": "0.2", "1V0": "0.2", "2V5": "0.2", "VBAT_H": "0.2"}
 WIDE = ["--power-nets"] + RAILS + ["--power-nets-widths"] + [THIN.get(n, "0.3") for n in RAILS]
 OTHER = re.compile("|".join(fnmatch.translate(n) for n in stack.RAILS + ["GND"]))
-LAID = re.compile(r"^(ETH_[RT]X|PHY_|AD[AB]_|U2[12]_(D\d|OR))")                         # what stages of our own lay: not the router's, however short
+LAID = re.compile(r"^(ETH_[RT]X|PHY_|AD[AB]_|U2[12]_(D\d|OR)|FL_)")                         # what stages of our own lay: not the router's, however short
 STAGES = {"rgmii": ("drgmii", None, None),                              # laid by plan: that file's plan(), no router
           "head": ("dhead", None, None),
           "pairs": ("route_diff.py", ["CLK50*"], OUTER + pair(stack.PAIR)),
           "base": ("route.py", ["I1?", "Q1?", "I2?", "Q2?", "I?_*", "Q?_*"], ["--layers", "F.Cu", "B.Cu", "--layer-costs", "1", "3"] + ONE),
-          "leads": ("route.py", ["U21_D*", "U21_OR", "U22_D*", "U22_OR"], OUTER + ONE),              # the converters' pins to their resistors
+          "leads": ("route.py", ["U21_D*", "U21_OR", "U22_D*", "U22_OR", "FL_*"], OUTER + ONE),      # the converters' pins to their resistors; the flash
           "near": ("route.py", lambda far: sorted(n for n, mm in far.items() if mm < 6 and not OTHER.match(n) and not LAID.match(n)), ALL + ONE),
           "bus": ("dbus", None, None),                                  # by the search that chooses their balls
           "rails": ("route.py", RAILS, ALL + ONE + WIDE + ["--layer-costs", "1.5", "1", "1", "--rip-existing-nets", "*"]),
           "rest": ("route.py", ["*", "!GND"], ALL + ONE + WIDE + ["--rip-existing-nets", "*"])}
 MOVES = {"rails": ["near"], "rest": ["near", "rails"]}    # the stages whose copper this one may move; it then holds theirs too
+
+
+def full(copper):
+    """Without the nets that the router laid thinner than any class of this board: where it finds no way at the asked width it takes a narrower one, down to the fab's least,
+    with the clearance to match, and says so only in its log. Those nets are left open for dslow.py, which keeps the width."""
+    thin = {t[0] for t in copper["tracks"] if t[6] < stack.PAIR[0] - 1e-6}
+    if thin:
+        print("        laid too thin, and so left open: " + " ".join(sorted(thin)), flush=True)
+    return {k: [q for q in v if q[0] not in thin] for k, v in copper.items()}
 
 
 def num(e):
@@ -151,7 +160,7 @@ def run(stage, loud, extra=None):
         raise SystemExit("%s: the router wrote no board; see %s" % (stage, os.path.relpath(log, BI.REPO)))
     kept = {s: kept[s] for s in before}
     gone = MOVES.get(stage, [])
-    kept[stage] = dict(new_copper(b), **({"replaces": gone} if gone else {}))
+    kept[stage] = dict(full(new_copper(b)), **({"replaces": gone} if gone else {}))
     write(kept)
     print("%-7s %4d tracks, %3d vias, %4.0f s" % (stage, len(kept[stage]["tracks"]), len(kept[stage]["vias"]), time.time() - t), flush=True)
     for line in open(log):

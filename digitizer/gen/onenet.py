@@ -48,7 +48,9 @@ def inside(x, y, P):
 class Board:
     def __init__(self, dump=os.path.join(ROOT, "build", "copper.json"), state=None):
         self.o = json.load(open(dump)); self.new, self.gone = {"tracks": [], "vias": []}, []
-        self.walls = []                                                                        # (layer, polygon): no track of ours there
+        import dcopper
+        x0, y0, x1, y1 = dcopper.PAIRS_WAY
+        self.walls = [("B.Cu", [(x0, y0), (x1, y0), (x1, y1), (x0, y1)])]                      # (layer, polygon): no track of ours there
         path = os.path.join(HERE, "routes.json")
         kept = json.load(open(path)) if os.path.exists(path) else {}
         kept = kept or {"none": {"tracks": [], "vias": []}}                                    # only the last stage's copper is ours to move: the rest is planned or kept

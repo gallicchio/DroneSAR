@@ -375,7 +375,7 @@ def main():
     tb.SetDate(BI.DATE)
     board.SetFileName(path)
     keep = os.path.splitext(path)[0] + ".kicad_pro"
-    ours = open(keep).read() if os.path.exists(keep) else None          # saving a board may write its project file again: the schematic's is put back
+    ours = open(keep).read() if os.path.exists(keep) else None          # saving a board may write its project file again: the one there was is put back
     board.Save(path)
     write_stackup(path)
     if path == BI.PCB:
@@ -383,7 +383,7 @@ def main():
             open(keep, "w").write(ours)
         elif os.path.exists(keep):
             os.remove(keep)
-        open(os.path.join(BI.HW, BI.NAME + ".kicad_dru"), "w").write(stack.DRU)
+        stack.write(BI.HW)
     else:
         json.dump(stack.apply({}, os.path.basename(keep)), open(keep, "w"), indent=2)
     print("board: %d parts, %d tracks, %d vias, %d zones -> %s" % (len(fps), cu.n["track"], cu.n["via"], cu.n["zone"], os.path.relpath(path, BI.REPO)))

@@ -3038,29 +3038,29 @@
     "C2": "ADA_D11",
     "G2": "ADA_D12",
     "F5": "ADA_D13",
-    "G5": "ADA_OR",
-    "T2": "ADB_D0",
-    "R2": "ADB_D1",
-    "T3": "ADB_D2",
-    "P2": "ADB_D3",
-    "L1": "ADB_D4",
+    "J2": "ADA_OR",
+    "R2": "ADB_D0",
+    "T3": "ADB_D1",
+    "R1": "ADB_D2",
+    "T2": "ADB_D3",
+    "R4": "ADB_D4",
     "P1": "ADB_D5",
     "N1": "ADB_D6",
-    "M2": "ADB_D7",
-    "M3": "ADB_D8",
-    "K5": "ADB_D9",
-    "P3": "ADB_D10",
-    "L5": "ADB_D11",
-    "L2": "ADB_D12",
-    "N3": "ADB_D13",
-    "R1": "ADB_OR",
+    "L3": "ADB_D7",
+    "M2": "ADB_D8",
+    "K4": "ADB_D9",
+    "N3": "ADB_D10",
+    "L2": "ADB_D11",
+    "L1": "ADB_D12",
+    "P2": "ADB_D13",
+    "M3": "ADB_OR",
     "K1": "CLK50P",
     "K2": "CLK50N",
     "J1": "ADA_DCO",
     "M1": "ADB_DCO",
     "F4": "ADC_SCLK",
-    "T4": "ADC_SDIO",
-    "G4": "ADC_CSA",
+    "G5": "ADC_SDIO",
+    "F3": "ADC_CSA",
     "R3": "ADC_CSB",
     "K16": "ETH_RXC",
     "F15": "ETH_RXD0",
@@ -3074,10 +3074,10 @@
     "D14": "ETH_TXD1",
     "B16": "ETH_TXD2",
     "B15": "ETH_TXD3",
-    "F14": "ETH_MDC",
-    "L15": "ETH_MDIO",
-    "R16": "ETH_INT",
-    "F13": "ETH_RST",
+    "G15": "ETH_MDC",
+    "R16": "ETH_MDIO",
+    "L15": "ETH_INT",
+    "J15": "ETH_RST",
     "A2": "SCK",
     "B3": "MOSI",
     "C4": "MISO",
@@ -3092,22 +3092,22 @@
     "C12": "TX_SEL1",
     "B12": "SDA",
     "A13": "SCL",
-    "A14": "HEAD_EN",
-    "B13": "HEAD_FLT",
-    "A3": "DRV_EN",
-    "A8": "CLK_SEL",
-    "A11": "TEST_CLK",
+    "D12": "HEAD_EN",
+    "D13": "HEAD_FLT",
+    "B4": "DRV_EN",
+    "B8": "CLK_SEL",
+    "A10": "TEST_CLK",
     "C8": "CLK25",
     "A12": "SYNC6",
     "A15": "SYNC3",
     "E13": "SYNC1",
-    "D8": "MON_SDA",
-    "D13": "MON_SCL",
-    "C10": "GNSS_TX",
-    "B8": "GNSS_RX",
-    "B7": "GNSS_PPS",
-    "B5": "GNSS_MARK",
-    "B14": "AP_RX",
+    "A3": "MON_SDA",
+    "E12": "MON_SCL",
+    "C9": "GNSS_TX",
+    "B7": "GNSS_RX",
+    "A11": "GNSS_PPS",
+    "B13": "GNSS_MARK",
+    "A14": "AP_RX",
     "F12": "UART_TXD",
     "E15": "UART_RXD",
     "C14": "UART_RTS",
@@ -3117,22 +3117,22 @@
     "J16": "IMU_CS",
     "P16": "IMU_INT1",
     "L16": "IMU_INT2",
-    "A10": "LED1",
-    "A5": "LED2",
-    "A7": "LED3",
-    "A6": "LED4",
+    "A7": "LED1",
+    "A8": "LED2",
+    "A5": "LED3",
+    "B6": "LED4",
     "N8": "FL_CS",
     "T8": "FL_D0",
     "T7": "FL_D1",
     "M7": "FL_D2",
     "N7": "FL_D3",
-    "M14": "IO1",
-    "L14": "IO2",
-    "R14": "IO3",
-    "R15": "IO4",
-    "T15": "IO5",
-    "R12": "IO6",
-    "G15": "IO7",
+    "R14": "IO1",
+    "M14": "IO2",
+    "H15": "IO3",
+    "P15": "IO4",
+    "R15": "IO5",
+    "P14": "IO6",
+    "T15": "IO7",
     "T14": "IO8",
     "G6": "1V1",
     "G7": "1V1",
@@ -3194,18 +3194,19 @@
     "H7": "1V8D",
     "L6": "3V3",
     "A4": null,
-    "B4": null,
-    "B6": null,
+    "A6": null,
+    "B5": null,
+    "B14": null,
     "C5": null,
     "C6": null,
     "C7": null,
-    "C9": null,
+    "C10": null,
     "C11": null,
     "C13": null,
+    "D8": null,
     "D9": null,
     "D10": null,
     "D11": null,
-    "D12": null,
     "E2": null,
     "E4": null,
     "E5": null,
@@ -3215,10 +3216,11 @@
     "E9": null,
     "E10": null,
     "E11": null,
-    "E12": null,
     "F2": null,
-    "F3": null,
+    "F13": null,
+    "F14": null,
     "G3": null,
+    "G4": null,
     "G12": null,
     "G13": null,
     "G14": null,
@@ -3228,25 +3230,23 @@
     "H12": null,
     "H13": null,
     "H14": null,
-    "H15": null,
-    "J2": null,
     "J3": null,
     "J4": null,
     "J5": null,
     "J12": null,
     "J13": null,
     "J14": null,
-    "J15": null,
     "K3": null,
-    "K4": null,
+    "K5": null,
     "K12": null,
     "K13": null,
     "K14": null,
     "K15": null,
-    "L3": null,
     "L4": null,
+    "L5": null,
     "L12": null,
     "L13": null,
+    "L14": null,
     "M4": null,
     "M5": null,
     "M6": null,
@@ -3262,6 +3262,7 @@
     "N12": null,
     "N13": null,
     "N14": null,
+    "P3": null,
     "P4": null,
     "P5": null,
     "P6": null,
@@ -3270,14 +3271,13 @@
     "P11": null,
     "P12": null,
     "P13": null,
-    "P14": null,
-    "P15": null,
-    "R4": null,
     "R5": null,
     "R6": null,
     "R7": null,
     "R8": null,
+    "R12": null,
     "R13": null,
+    "T4": null,
     "T6": null,
     "T13": null
    }
@@ -3300,7 +3300,7 @@
    "block": "fpga",
    "dnp": false,
    "lcsc": "C23733",
-   "footprint": "0402",
+   "footprint": "DroneSAR-D:C_0402_BGA",
    "pins": {
     "1": "1V1",
     "2": "GND"
@@ -3324,7 +3324,7 @@
    "block": "fpga",
    "dnp": false,
    "lcsc": "C1525",
-   "footprint": "0402",
+   "footprint": "DroneSAR-D:C_0402_BGA",
    "pins": {
     "1": "1V1",
     "2": "GND"
@@ -3336,7 +3336,7 @@
    "block": "fpga",
    "dnp": false,
    "lcsc": "C1525",
-   "footprint": "0402",
+   "footprint": "DroneSAR-D:C_0402_BGA",
    "pins": {
     "1": "1V1",
     "2": "GND"
@@ -3348,7 +3348,7 @@
    "block": "fpga",
    "dnp": false,
    "lcsc": "C1525",
-   "footprint": "0402",
+   "footprint": "DroneSAR-D:C_0402_BGA",
    "pins": {
     "1": "1V1",
     "2": "GND"
@@ -3360,7 +3360,7 @@
    "block": "fpga",
    "dnp": false,
    "lcsc": "C1525",
-   "footprint": "0402",
+   "footprint": "DroneSAR-D:C_0402_BGA",
    "pins": {
     "1": "1V1",
     "2": "GND"
@@ -3408,7 +3408,7 @@
    "block": "fpga",
    "dnp": false,
    "lcsc": "C1525",
-   "footprint": "0402",
+   "footprint": "DroneSAR-D:C_0402_BGA",
    "pins": {
     "1": "2V5",
     "2": "GND"
@@ -3420,7 +3420,7 @@
    "block": "fpga",
    "dnp": false,
    "lcsc": "C1525",
-   "footprint": "0402",
+   "footprint": "DroneSAR-D:C_0402_BGA",
    "pins": {
     "1": "2V5",
     "2": "GND"
@@ -3456,7 +3456,7 @@
    "block": "fpga",
    "dnp": false,
    "lcsc": "C1525",
-   "footprint": "0402",
+   "footprint": "DroneSAR-D:C_0402_BGA",
    "pins": {
     "1": "3V3",
     "2": "GND"
@@ -3468,7 +3468,7 @@
    "block": "fpga",
    "dnp": false,
    "lcsc": "C1525",
-   "footprint": "0402",
+   "footprint": "DroneSAR-D:C_0402_BGA",
    "pins": {
     "1": "3V3",
     "2": "GND"
@@ -3480,7 +3480,7 @@
    "block": "fpga",
    "dnp": false,
    "lcsc": "C1525",
-   "footprint": "0402",
+   "footprint": "DroneSAR-D:C_0402_BGA",
    "pins": {
     "1": "3V3",
     "2": "GND"
@@ -3492,7 +3492,7 @@
    "block": "fpga",
    "dnp": false,
    "lcsc": "C1525",
-   "footprint": "0402",
+   "footprint": "DroneSAR-D:C_0402_BGA",
    "pins": {
     "1": "3V3",
     "2": "GND"
@@ -3504,7 +3504,7 @@
    "block": "fpga",
    "dnp": false,
    "lcsc": "C1525",
-   "footprint": "0402",
+   "footprint": "DroneSAR-D:C_0402_BGA",
    "pins": {
     "1": "3V3",
     "2": "GND"
@@ -3516,7 +3516,7 @@
    "block": "fpga",
    "dnp": false,
    "lcsc": "C1525",
-   "footprint": "0402",
+   "footprint": "DroneSAR-D:C_0402_BGA",
    "pins": {
     "1": "3V3",
     "2": "GND"
@@ -3576,7 +3576,7 @@
    "block": "fpga",
    "dnp": false,
    "lcsc": "C1525",
-   "footprint": "0402",
+   "footprint": "DroneSAR-D:C_0402_BGA",
    "pins": {
     "1": "1V8D",
     "2": "GND"
@@ -3588,7 +3588,7 @@
    "block": "fpga",
    "dnp": false,
    "lcsc": "C1525",
-   "footprint": "0402",
+   "footprint": "DroneSAR-D:C_0402_BGA",
    "pins": {
     "1": "1V8D",
     "2": "GND"
@@ -8431,7 +8431,7 @@
    ],
    [
     "U10",
-    "B13"
+    "D13"
    ]
   ],
   "HEAD_EN": [
@@ -8445,7 +8445,7 @@
    ],
    [
     "U10",
-    "A14"
+    "D12"
    ]
   ],
   "VBAT_H": [
@@ -8873,7 +8873,7 @@
    ],
    [
     "U10",
-    "A8"
+    "B8"
    ]
   ],
   "TEST_CLK": [
@@ -8883,7 +8883,7 @@
    ],
    [
     "U10",
-    "A11"
+    "A10"
    ]
   ],
   "CKA_PC": [
@@ -9037,7 +9037,7 @@
    ],
    [
     "U10",
-    "A3"
+    "B4"
    ]
   ],
   "I1_XP": [
@@ -9643,7 +9643,7 @@
    ],
    [
     "U10",
-    "G4"
+    "F3"
    ]
   ],
   "ADC_SCLK": [
@@ -9671,7 +9671,7 @@
    ],
    [
     "U10",
-    "T4"
+    "G5"
    ]
   ],
   "U21_D0": [
@@ -9961,7 +9961,7 @@
    ],
    [
     "U10",
-    "G5"
+    "J2"
    ]
   ],
   "ADA_DCO": [
@@ -10247,7 +10247,7 @@
    ],
    [
     "U10",
-    "T2"
+    "R2"
    ]
   ],
   "ADB_D1": [
@@ -10257,7 +10257,7 @@
    ],
    [
     "U10",
-    "R2"
+    "T3"
    ]
   ],
   "ADB_D2": [
@@ -10267,7 +10267,7 @@
    ],
    [
     "U10",
-    "T3"
+    "R1"
    ]
   ],
   "ADB_D3": [
@@ -10277,7 +10277,7 @@
    ],
    [
     "U10",
-    "P2"
+    "T2"
    ]
   ],
   "ADB_D4": [
@@ -10287,7 +10287,7 @@
    ],
    [
     "U10",
-    "L1"
+    "R4"
    ]
   ],
   "ADB_D5": [
@@ -10317,7 +10317,7 @@
    ],
    [
     "U10",
-    "M2"
+    "L3"
    ]
   ],
   "ADB_D8": [
@@ -10327,7 +10327,7 @@
    ],
    [
     "U10",
-    "M3"
+    "M2"
    ]
   ],
   "ADB_D9": [
@@ -10337,7 +10337,7 @@
    ],
    [
     "U10",
-    "K5"
+    "K4"
    ]
   ],
   "ADB_D10": [
@@ -10347,7 +10347,7 @@
    ],
    [
     "U10",
-    "P3"
+    "N3"
    ]
   ],
   "ADB_D11": [
@@ -10357,7 +10357,7 @@
    ],
    [
     "U10",
-    "L5"
+    "L2"
    ]
   ],
   "ADB_D12": [
@@ -10367,7 +10367,7 @@
    ],
    [
     "U10",
-    "L2"
+    "L1"
    ]
   ],
   "ADB_D13": [
@@ -10377,7 +10377,7 @@
    ],
    [
     "U10",
-    "N3"
+    "P2"
    ]
   ],
   "ADB_OR": [
@@ -10387,7 +10387,7 @@
    ],
    [
     "U10",
-    "R1"
+    "M3"
    ]
   ],
   "ADB_DCO": [
@@ -10523,7 +10523,7 @@
   "ETH_MDC": [
    [
     "U10",
-    "F14"
+    "G15"
    ],
    [
     "U40",
@@ -10533,7 +10533,7 @@
   "ETH_MDIO": [
    [
     "U10",
-    "L15"
+    "R16"
    ],
    [
     "U40",
@@ -10547,7 +10547,7 @@
   "ETH_INT": [
    [
     "U10",
-    "R16"
+    "L15"
    ],
    [
     "U40",
@@ -10561,7 +10561,7 @@
   "ETH_RST": [
    [
     "U10",
-    "F13"
+    "J15"
    ],
    [
     "U40",
@@ -10589,7 +10589,7 @@
   "MON_SDA": [
    [
     "U10",
-    "D8"
+    "A3"
    ],
    [
     "R6101",
@@ -10615,7 +10615,7 @@
   "MON_SCL": [
    [
     "U10",
-    "D13"
+    "E12"
    ],
    [
     "R6102",
@@ -10641,7 +10641,7 @@
   "GNSS_TX": [
    [
     "U10",
-    "C10"
+    "C9"
    ],
    [
     "R6001",
@@ -10651,7 +10651,7 @@
   "GNSS_RX": [
    [
     "U10",
-    "B8"
+    "B7"
    ],
    [
     "R6002",
@@ -10665,7 +10665,7 @@
   "GNSS_PPS": [
    [
     "U10",
-    "B7"
+    "A11"
    ],
    [
     "R6003",
@@ -10679,7 +10679,7 @@
   "GNSS_MARK": [
    [
     "U10",
-    "B5"
+    "B13"
    ],
    [
     "R6004",
@@ -10689,7 +10689,7 @@
   "AP_RX": [
    [
     "U10",
-    "B14"
+    "A14"
    ],
    [
     "U64",
@@ -10793,7 +10793,7 @@
   "LED1": [
    [
     "U10",
-    "A10"
+    "A7"
    ],
    [
     "R1311",
@@ -10803,7 +10803,7 @@
   "LED2": [
    [
     "U10",
-    "A5"
+    "A8"
    ],
    [
     "R1321",
@@ -10813,7 +10813,7 @@
   "LED3": [
    [
     "U10",
-    "A7"
+    "A5"
    ],
    [
     "R1331",
@@ -10823,7 +10823,7 @@
   "LED4": [
    [
     "U10",
-    "A6"
+    "B6"
    ],
    [
     "R1341",
@@ -10895,7 +10895,7 @@
   "IO1": [
    [
     "U10",
-    "M14"
+    "R14"
    ],
    [
     "R1411",
@@ -10905,7 +10905,7 @@
   "IO2": [
    [
     "U10",
-    "L14"
+    "M14"
    ],
    [
     "R1421",
@@ -10915,7 +10915,7 @@
   "IO3": [
    [
     "U10",
-    "R14"
+    "H15"
    ],
    [
     "R1431",
@@ -10925,7 +10925,7 @@
   "IO4": [
    [
     "U10",
-    "R15"
+    "P15"
    ],
    [
     "R1441",
@@ -10935,7 +10935,7 @@
   "IO5": [
    [
     "U10",
-    "T15"
+    "R15"
    ],
    [
     "R1451",
@@ -10945,7 +10945,7 @@
   "IO6": [
    [
     "U10",
-    "R12"
+    "P14"
    ],
    [
     "R1461",
@@ -10955,7 +10955,7 @@
   "IO7": [
    [
     "U10",
-    "G15"
+    "T15"
    ],
    [
     "R1471",

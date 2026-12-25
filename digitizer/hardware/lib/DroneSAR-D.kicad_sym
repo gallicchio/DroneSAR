@@ -8005,7 +8005,7 @@
 						)
 					)
 				)
-				(number "A10"
+				(number "A7"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -8023,7 +8023,7 @@
 						)
 					)
 				)
-				(number "A5"
+				(number "A8"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -8041,7 +8041,7 @@
 						)
 					)
 				)
-				(number "A7"
+				(number "A5"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -8059,7 +8059,7 @@
 						)
 					)
 				)
-				(number "A6"
+				(number "B6"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -8077,7 +8077,7 @@
 						)
 					)
 				)
-				(number "M14"
+				(number "R14"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -8095,7 +8095,7 @@
 						)
 					)
 				)
-				(number "L14"
+				(number "M14"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -8113,7 +8113,7 @@
 						)
 					)
 				)
-				(number "R14"
+				(number "H15"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -8131,7 +8131,7 @@
 						)
 					)
 				)
-				(number "R15"
+				(number "P15"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -8149,7 +8149,7 @@
 						)
 					)
 				)
-				(number "T15"
+				(number "R15"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -8167,7 +8167,7 @@
 						)
 					)
 				)
-				(number "R12"
+				(number "P14"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -8185,7 +8185,7 @@
 						)
 					)
 				)
-				(number "G15"
+				(number "T15"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -9135,14 +9135,14 @@
 				(at -31.75 2.54 0)
 				(length 0)
 				(hide yes)
-				(name "PT11B"
+				(name "PT18B"
 					(effects
 						(font
 							(size 1.02 1.02)
 						)
 					)
 				)
-				(number "B4"
+				(number "A6"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -9154,14 +9154,14 @@
 				(at -30.48 2.54 0)
 				(length 0)
 				(hide yes)
-				(name "PT22B"
+				(name "PT15B"
 					(effects
 						(font
 							(size 1.02 1.02)
 						)
 					)
 				)
-				(number "B6"
+				(number "B5"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -9171,6 +9171,25 @@
 			)
 			(pin no_connect line
 				(at -29.21 2.54 0)
+				(length 0)
+				(hide yes)
+				(name "PT67A"
+					(effects
+						(font
+							(size 1.02 1.02)
+						)
+					)
+				)
+				(number "B14"
+					(effects
+						(font
+							(size 1.02 1.02)
+						)
+					)
+				)
+			)
+			(pin no_connect line
+				(at -27.94 2.54 0)
 				(length 0)
 				(hide yes)
 				(name "PT15A"
@@ -9189,7 +9208,7 @@
 				)
 			)
 			(pin no_connect line
-				(at -27.94 2.54 0)
+				(at -26.67 2.54 0)
 				(length 0)
 				(hide yes)
 				(name "PT22A"
@@ -9208,7 +9227,7 @@
 				)
 			)
 			(pin no_connect line
-				(at -26.67 2.54 0)
+				(at -25.40 2.54 0)
 				(length 0)
 				(hide yes)
 				(name "PT27A"
@@ -9227,17 +9246,17 @@
 				)
 			)
 			(pin no_connect line
-				(at -25.40 2.54 0)
+				(at -24.13 2.54 0)
 				(length 0)
 				(hide yes)
-				(name "PT38B"
+				(name "PT44B"
 					(effects
 						(font
 							(size 1.02 1.02)
 						)
 					)
 				)
-				(number "C9"
+				(number "C10"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -9246,7 +9265,7 @@
 				)
 			)
 			(pin no_connect line
-				(at -24.13 2.54 0)
+				(at -22.86 2.54 0)
 				(length 0)
 				(hide yes)
 				(name "PT49B"
@@ -9265,7 +9284,7 @@
 				)
 			)
 			(pin no_connect line
-				(at -22.86 2.54 0)
+				(at -21.59 2.54 0)
 				(length 0)
 				(hide yes)
 				(name "PT60B"
@@ -9284,7 +9303,26 @@
 				)
 			)
 			(pin no_connect line
-				(at -21.59 2.54 0)
+				(at -20.32 2.54 0)
+				(length 0)
+				(hide yes)
+				(name "PT33B"
+					(effects
+						(font
+							(size 1.02 1.02)
+						)
+					)
+				)
+				(number "D8"
+					(effects
+						(font
+							(size 1.02 1.02)
+						)
+					)
+				)
+			)
+			(pin no_connect line
+				(at -19.05 2.54 0)
 				(length 0)
 				(hide yes)
 				(name "PT40A"
@@ -9303,7 +9341,7 @@
 				)
 			)
 			(pin no_connect line
-				(at -20.32 2.54 0)
+				(at -17.78 2.54 0)
 				(length 0)
 				(hide yes)
 				(name "PT47A"
@@ -9322,7 +9360,7 @@
 				)
 			)
 			(pin no_connect line
-				(at -19.05 2.54 0)
+				(at -16.51 2.54 0)
 				(length 0)
 				(hide yes)
 				(name "PT51A"
@@ -9341,26 +9379,7 @@
 				)
 			)
 			(pin no_connect line
-				(at -17.78 2.54 0)
-				(length 0)
-				(hide yes)
-				(name "PT58A"
-					(effects
-						(font
-							(size 1.02 1.02)
-						)
-					)
-				)
-				(number "D12"
-					(effects
-						(font
-							(size 1.02 1.02)
-						)
-					)
-				)
-			)
-			(pin no_connect line
-				(at -16.51 2.54 0)
+				(at -15.24 2.54 0)
 				(length 0)
 				(hide yes)
 				(name "PL8B"
@@ -9379,7 +9398,7 @@
 				)
 			)
 			(pin no_connect line
-				(at -15.24 2.54 0)
+				(at -13.97 2.54 0)
 				(length 0)
 				(hide yes)
 				(name "PT9A"
@@ -9398,7 +9417,7 @@
 				)
 			)
 			(pin no_connect line
-				(at -13.97 2.54 0)
+				(at -12.70 2.54 0)
 				(length 0)
 				(hide yes)
 				(name "PT13A"
@@ -9417,7 +9436,7 @@
 				)
 			)
 			(pin no_connect line
-				(at -12.70 2.54 0)
+				(at -11.43 2.54 0)
 				(length 0)
 				(hide yes)
 				(name "PT20A"
@@ -9436,7 +9455,7 @@
 				)
 			)
 			(pin no_connect line
-				(at -11.43 2.54 0)
+				(at -10.16 2.54 0)
 				(length 0)
 				(hide yes)
 				(name "PT24A"
@@ -9455,7 +9474,7 @@
 				)
 			)
 			(pin no_connect line
-				(at -10.16 2.54 0)
+				(at -8.89 2.54 0)
 				(length 0)
 				(hide yes)
 				(name "PT33A"
@@ -9474,7 +9493,7 @@
 				)
 			)
 			(pin no_connect line
-				(at -8.89 2.54 0)
+				(at -7.62 2.54 0)
 				(length 0)
 				(hide yes)
 				(name "PT40B"
@@ -9493,7 +9512,7 @@
 				)
 			)
 			(pin no_connect line
-				(at -7.62 2.54 0)
+				(at -6.35 2.54 0)
 				(length 0)
 				(hide yes)
 				(name "PT47B"
@@ -9512,7 +9531,7 @@
 				)
 			)
 			(pin no_connect line
-				(at -6.35 2.54 0)
+				(at -5.08 2.54 0)
 				(length 0)
 				(hide yes)
 				(name "PT51B"
@@ -9523,25 +9542,6 @@
 					)
 				)
 				(number "E11"
-					(effects
-						(font
-							(size 1.02 1.02)
-						)
-					)
-				)
-			)
-			(pin no_connect line
-				(at -5.08 2.54 0)
-				(length 0)
-				(hide yes)
-				(name "PT58B"
-					(effects
-						(font
-							(size 1.02 1.02)
-						)
-					)
-				)
-				(number "E12"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -9572,14 +9572,14 @@
 				(at -2.54 2.54 0)
 				(length 0)
 				(hide yes)
-				(name "PL5D"
+				(name "PR8C"
 					(effects
 						(font
 							(size 1.02 1.02)
 						)
 					)
 				)
-				(number "F3"
+				(number "F13"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -9589,6 +9589,25 @@
 			)
 			(pin no_connect line
 				(at -1.27 2.54 0)
+				(length 0)
+				(hide yes)
+				(name "PR5D"
+					(effects
+						(font
+							(size 1.02 1.02)
+						)
+					)
+				)
+				(number "F14"
+					(effects
+						(font
+							(size 1.02 1.02)
+						)
+					)
+				)
+			)
+			(pin no_connect line
+				(at 0.00 2.54 0)
 				(length 0)
 				(hide yes)
 				(name "PL14C"
@@ -9607,7 +9626,26 @@
 				)
 			)
 			(pin no_connect line
-				(at 0.00 2.54 0)
+				(at 1.27 2.54 0)
+				(length 0)
+				(hide yes)
+				(name "PL11B"
+					(effects
+						(font
+							(size 1.02 1.02)
+						)
+					)
+				)
+				(number "G4"
+					(effects
+						(font
+							(size 1.02 1.02)
+						)
+					)
+				)
+			)
+			(pin no_connect line
+				(at 2.54 2.54 0)
 				(length 0)
 				(hide yes)
 				(name "PR11A"
@@ -9626,7 +9664,7 @@
 				)
 			)
 			(pin no_connect line
-				(at 1.27 2.54 0)
+				(at 3.81 2.54 0)
 				(length 0)
 				(hide yes)
 				(name "PR11B"
@@ -9645,7 +9683,7 @@
 				)
 			)
 			(pin no_connect line
-				(at 2.54 2.54 0)
+				(at 5.08 2.54 0)
 				(length 0)
 				(hide yes)
 				(name "PR14C"
@@ -9664,7 +9702,7 @@
 				)
 			)
 			(pin no_connect line
-				(at 3.81 2.54 0)
+				(at 6.35 2.54 0)
 				(length 0)
 				(hide yes)
 				(name "PL14D"
@@ -9683,7 +9721,7 @@
 				)
 			)
 			(pin no_connect line
-				(at 5.08 2.54 0)
+				(at 7.62 2.54 0)
 				(length 0)
 				(hide yes)
 				(name "PL17B"
@@ -9702,7 +9740,7 @@
 				)
 			)
 			(pin no_connect line
-				(at 6.35 2.54 0)
+				(at 8.89 2.54 0)
 				(length 0)
 				(hide yes)
 				(name "PL17A"
@@ -9721,7 +9759,7 @@
 				)
 			)
 			(pin no_connect line
-				(at 7.62 2.54 0)
+				(at 10.16 2.54 0)
 				(length 0)
 				(hide yes)
 				(name "PR17A"
@@ -9740,7 +9778,7 @@
 				)
 			)
 			(pin no_connect line
-				(at 8.89 2.54 0)
+				(at 11.43 2.54 0)
 				(length 0)
 				(hide yes)
 				(name "PR17B"
@@ -9759,7 +9797,7 @@
 				)
 			)
 			(pin no_connect line
-				(at 10.16 2.54 0)
+				(at 12.70 2.54 0)
 				(length 0)
 				(hide yes)
 				(name "PR14D"
@@ -9770,44 +9808,6 @@
 					)
 				)
 				(number "H14"
-					(effects
-						(font
-							(size 1.02 1.02)
-						)
-					)
-				)
-			)
-			(pin no_connect line
-				(at 11.43 2.54 0)
-				(length 0)
-				(hide yes)
-				(name "PR20B"
-					(effects
-						(font
-							(size 1.02 1.02)
-						)
-					)
-				)
-				(number "H15"
-					(effects
-						(font
-							(size 1.02 1.02)
-						)
-					)
-				)
-			)
-			(pin no_connect line
-				(at 12.70 2.54 0)
-				(length 0)
-				(hide yes)
-				(name "PL23B"
-					(effects
-						(font
-							(size 1.02 1.02)
-						)
-					)
-				)
-				(number "J2"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -9933,25 +9933,6 @@
 				(at 21.59 2.54 0)
 				(length 0)
 				(hide yes)
-				(name "PR23B"
-					(effects
-						(font
-							(size 1.02 1.02)
-						)
-					)
-				)
-				(number "J15"
-					(effects
-						(font
-							(size 1.02 1.02)
-						)
-					)
-				)
-			)
-			(pin no_connect line
-				(at 22.86 2.54 0)
-				(length 0)
-				(hide yes)
 				(name "PL20D"
 					(effects
 						(font
@@ -9968,17 +9949,17 @@
 				)
 			)
 			(pin no_connect line
-				(at -33.02 3.81 0)
+				(at 22.86 2.54 0)
 				(length 0)
 				(hide yes)
-				(name "PL29A"
+				(name "PL29B"
 					(effects
 						(font
 							(size 1.02 1.02)
 						)
 					)
 				)
-				(number "K4"
+				(number "K5"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -9987,7 +9968,7 @@
 				)
 			)
 			(pin no_connect line
-				(at -31.75 3.81 0)
+				(at -33.02 3.81 0)
 				(length 0)
 				(hide yes)
 				(name "PR29B"
@@ -10006,7 +9987,7 @@
 				)
 			)
 			(pin no_connect line
-				(at -30.48 3.81 0)
+				(at -31.75 3.81 0)
 				(length 0)
 				(hide yes)
 				(name "PR29A"
@@ -10025,7 +10006,7 @@
 				)
 			)
 			(pin no_connect line
-				(at -29.21 3.81 0)
+				(at -30.48 3.81 0)
 				(length 0)
 				(hide yes)
 				(name "PR20D"
@@ -10044,7 +10025,7 @@
 				)
 			)
 			(pin no_connect line
-				(at -27.94 3.81 0)
+				(at -29.21 3.81 0)
 				(length 0)
 				(hide yes)
 				(name "PR23D"
@@ -10063,26 +10044,7 @@
 				)
 			)
 			(pin no_connect line
-				(at -26.67 3.81 0)
-				(length 0)
-				(hide yes)
-				(name "PL32C"
-					(effects
-						(font
-							(size 1.02 1.02)
-						)
-					)
-				)
-				(number "L3"
-					(effects
-						(font
-							(size 1.02 1.02)
-						)
-					)
-				)
-			)
-			(pin no_connect line
-				(at -25.40 3.81 0)
+				(at -27.94 3.81 0)
 				(length 0)
 				(hide yes)
 				(name "PL29C"
@@ -10101,7 +10063,26 @@
 				)
 			)
 			(pin no_connect line
-				(at -24.13 3.81 0)
+				(at -26.67 3.81 0)
+				(length 0)
+				(hide yes)
+				(name "PL29D"
+					(effects
+						(font
+							(size 1.02 1.02)
+						)
+					)
+				)
+				(number "L5"
+					(effects
+						(font
+							(size 1.02 1.02)
+						)
+					)
+				)
+			)
+			(pin no_connect line
+				(at -25.40 3.81 0)
 				(length 0)
 				(hide yes)
 				(name "PR29D"
@@ -10120,7 +10101,7 @@
 				)
 			)
 			(pin no_connect line
-				(at -22.86 3.81 0)
+				(at -24.13 3.81 0)
 				(length 0)
 				(hide yes)
 				(name "PR29C"
@@ -10131,6 +10112,25 @@
 					)
 				)
 				(number "L13"
+					(effects
+						(font
+							(size 1.02 1.02)
+						)
+					)
+				)
+			)
+			(pin no_connect line
+				(at -22.86 3.81 0)
+				(length 0)
+				(hide yes)
+				(name "PR32C"
+					(effects
+						(font
+							(size 1.02 1.02)
+						)
+					)
+				)
+				(number "L14"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -10427,6 +10427,25 @@
 				(at -2.54 3.81 0)
 				(length 0)
 				(hide yes)
+				(name "PL38B"
+					(effects
+						(font
+							(size 1.02 1.02)
+						)
+					)
+				)
+				(number "P3"
+					(effects
+						(font
+							(size 1.02 1.02)
+						)
+					)
+				)
+			)
+			(pin no_connect line
+				(at -1.27 3.81 0)
+				(length 0)
+				(hide yes)
 				(name "PL41A"
 					(effects
 						(font
@@ -10443,7 +10462,7 @@
 				)
 			)
 			(pin no_connect line
-				(at -1.27 3.81 0)
+				(at 0.00 3.81 0)
 				(length 0)
 				(hide yes)
 				(name "PL47D"
@@ -10462,7 +10481,7 @@
 				)
 			)
 			(pin no_connect line
-				(at 0.00 3.81 0)
+				(at 1.27 3.81 0)
 				(length 0)
 				(hide yes)
 				(name "PL47C"
@@ -10481,7 +10500,7 @@
 				)
 			)
 			(pin no_connect line
-				(at 1.27 3.81 0)
+				(at 2.54 3.81 0)
 				(length 0)
 				(hide yes)
 				(name "PB6B"
@@ -10500,7 +10519,7 @@
 				)
 			)
 			(pin no_connect line
-				(at 2.54 3.81 0)
+				(at 3.81 3.81 0)
 				(length 0)
 				(hide yes)
 				(name "PB13B"
@@ -10519,7 +10538,7 @@
 				)
 			)
 			(pin no_connect line
-				(at 3.81 3.81 0)
+				(at 5.08 3.81 0)
 				(length 0)
 				(hide yes)
 				(name "PR47C"
@@ -10538,7 +10557,7 @@
 				)
 			)
 			(pin no_connect line
-				(at 5.08 3.81 0)
+				(at 6.35 3.81 0)
 				(length 0)
 				(hide yes)
 				(name "PR47D"
@@ -10557,7 +10576,7 @@
 				)
 			)
 			(pin no_connect line
-				(at 6.35 3.81 0)
+				(at 7.62 3.81 0)
 				(length 0)
 				(hide yes)
 				(name "PR41A"
@@ -10576,64 +10595,7 @@
 				)
 			)
 			(pin no_connect line
-				(at 7.62 3.81 0)
-				(length 0)
-				(hide yes)
-				(name "PR38B"
-					(effects
-						(font
-							(size 1.02 1.02)
-						)
-					)
-				)
-				(number "P14"
-					(effects
-						(font
-							(size 1.02 1.02)
-						)
-					)
-				)
-			)
-			(pin no_connect line
 				(at 8.89 3.81 0)
-				(length 0)
-				(hide yes)
-				(name "PR32B"
-					(effects
-						(font
-							(size 1.02 1.02)
-						)
-					)
-				)
-				(number "P15"
-					(effects
-						(font
-							(size 1.02 1.02)
-						)
-					)
-				)
-			)
-			(pin no_connect line
-				(at 10.16 3.81 0)
-				(length 0)
-				(hide yes)
-				(name "PL41C"
-					(effects
-						(font
-							(size 1.02 1.02)
-						)
-					)
-				)
-				(number "R4"
-					(effects
-						(font
-							(size 1.02 1.02)
-						)
-					)
-				)
-			)
-			(pin no_connect line
-				(at 11.43 3.81 0)
 				(length 0)
 				(hide yes)
 				(name "PL44A"
@@ -10652,7 +10614,7 @@
 				)
 			)
 			(pin no_connect line
-				(at 12.70 3.81 0)
+				(at 10.16 3.81 0)
 				(length 0)
 				(hide yes)
 				(name "PB4B"
@@ -10671,7 +10633,7 @@
 				)
 			)
 			(pin no_connect line
-				(at 13.97 3.81 0)
+				(at 11.43 3.81 0)
 				(length 0)
 				(hide yes)
 				(name "PB6A"
@@ -10690,7 +10652,7 @@
 				)
 			)
 			(pin no_connect line
-				(at 15.24 3.81 0)
+				(at 12.70 3.81 0)
 				(length 0)
 				(hide yes)
 				(name "PB13A"
@@ -10709,7 +10671,26 @@
 				)
 			)
 			(pin no_connect line
-				(at 16.51 3.81 0)
+				(at 13.97 3.81 0)
+				(length 0)
+				(hide yes)
+				(name "PR44A"
+					(effects
+						(font
+							(size 1.02 1.02)
+						)
+					)
+				)
+				(number "R12"
+					(effects
+						(font
+							(size 1.02 1.02)
+						)
+					)
+				)
+			)
+			(pin no_connect line
+				(at 15.24 3.81 0)
 				(length 0)
 				(hide yes)
 				(name "PR41C"
@@ -10720,6 +10701,25 @@
 					)
 				)
 				(number "R13"
+					(effects
+						(font
+							(size 1.02 1.02)
+						)
+					)
+				)
+			)
+			(pin no_connect line
+				(at 16.51 3.81 0)
+				(length 0)
+				(hide yes)
+				(name "PL44B"
+					(effects
+						(font
+							(size 1.02 1.02)
+						)
+					)
+				)
+				(number "T4"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -11040,7 +11040,7 @@
 						)
 					)
 				)
-				(number "G5"
+				(number "J2"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -11105,7 +11105,7 @@
 						)
 					)
 				)
-				(number "T2"
+				(number "R2"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -11123,7 +11123,7 @@
 						)
 					)
 				)
-				(number "R2"
+				(number "T3"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -11141,7 +11141,7 @@
 						)
 					)
 				)
-				(number "T3"
+				(number "R1"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -11159,7 +11159,7 @@
 						)
 					)
 				)
-				(number "P2"
+				(number "T2"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -11177,7 +11177,7 @@
 						)
 					)
 				)
-				(number "L1"
+				(number "R4"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -11231,7 +11231,7 @@
 						)
 					)
 				)
-				(number "M2"
+				(number "L3"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -11249,7 +11249,7 @@
 						)
 					)
 				)
-				(number "M3"
+				(number "M2"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -11267,7 +11267,7 @@
 						)
 					)
 				)
-				(number "K5"
+				(number "K4"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -11285,7 +11285,7 @@
 						)
 					)
 				)
-				(number "P3"
+				(number "N3"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -11303,7 +11303,7 @@
 						)
 					)
 				)
-				(number "L5"
+				(number "L2"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -11321,7 +11321,7 @@
 						)
 					)
 				)
-				(number "L2"
+				(number "L1"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -11339,7 +11339,7 @@
 						)
 					)
 				)
-				(number "N3"
+				(number "P2"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -11357,7 +11357,7 @@
 						)
 					)
 				)
-				(number "R1"
+				(number "M3"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -11458,7 +11458,7 @@
 						)
 					)
 				)
-				(number "A11"
+				(number "A10"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -11476,7 +11476,7 @@
 						)
 					)
 				)
-				(number "A8"
+				(number "B8"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -11512,7 +11512,7 @@
 						)
 					)
 				)
-				(number "T4"
+				(number "G5"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -11530,7 +11530,7 @@
 						)
 					)
 				)
-				(number "G4"
+				(number "F3"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -11566,7 +11566,7 @@
 						)
 					)
 				)
-				(number "A3"
+				(number "B4"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -11613,7 +11613,7 @@
 						)
 					)
 				)
-				(number "A14"
+				(number "D12"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -11631,7 +11631,7 @@
 						)
 					)
 				)
-				(number "B13"
+				(number "D13"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -12146,7 +12146,7 @@
 						)
 					)
 				)
-				(number "F14"
+				(number "G15"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -12164,7 +12164,7 @@
 						)
 					)
 				)
-				(number "L15"
+				(number "R16"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -12182,7 +12182,7 @@
 						)
 					)
 				)
-				(number "R16"
+				(number "L15"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -12200,7 +12200,7 @@
 						)
 					)
 				)
-				(number "F13"
+				(number "J15"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -12330,7 +12330,7 @@
 						)
 					)
 				)
-				(number "C10"
+				(number "C9"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -12348,7 +12348,7 @@
 						)
 					)
 				)
-				(number "B8"
+				(number "B7"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -12366,7 +12366,7 @@
 						)
 					)
 				)
-				(number "B7"
+				(number "A11"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -12384,7 +12384,7 @@
 						)
 					)
 				)
-				(number "B5"
+				(number "B13"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -12402,7 +12402,7 @@
 						)
 					)
 				)
-				(number "B14"
+				(number "A14"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -12640,7 +12640,7 @@
 						)
 					)
 				)
-				(number "D13"
+				(number "E12"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -12658,7 +12658,7 @@
 						)
 					)
 				)
-				(number "D8"
+				(number "A3"
 					(effects
 						(font
 							(size 1.02 1.02)
@@ -12674,7 +12674,7 @@
 					)
 				)
 			)
-			(text "bank 1: 3.3 V"
+			(text "banks 0, 1: 3.3 V"
 				(at 0 5.39 0)
 				(effects
 					(font

@@ -159,7 +159,7 @@ def pad_vias(cu, v, pads):
         size = stack.VIA if min(w, h) >= 0.45 else stack.VIA_FINE
         if min(w, h) < 0.24 and max(w, h) < 0.7:
             size = stack.VIA_FINE
-        pitch = 1.2 if ref in ("U21", "U22") and num == "65" else 0.85
+        pitch = 1.2 if ref in ("U21", "U22") and num == "65" else 0.7 if (ref, str(num)) == ("U20", "17") else 0.85     # (four in the clock buffer's 1.68 mm: its data sheet, 11.1)
         nx, ny = min(5, max(1, int((w - 0.25) // pitch))), min(5, max(1, int((h - 0.25) // pitch)))
         ok = 0
         for i in range(nx):
@@ -222,6 +222,21 @@ POURS = [
 LAID = []                                                               # the pours' outlines as laid: no ground via of the grid goes through one
 
 
+def joined(outlines):
+    """The outlines of one net that overlap, made one: KiCad fills two overlapping zones of a net up to a common edge and no further, a joint without width."""
+    import pcbnew
+    u = pcbnew.SHAPE_POLY_SET()
+    for h in outlines:
+        one = pcbnew.SHAPE_POLY_SET()
+        one.NewOutline()
+        for x, y in h:
+            one.Append(pcbnew.FromMM(float(x)), pcbnew.FromMM(float(y)))
+        u.BooleanAdd(one)
+    if any(u.HoleCount(k) for k in range(u.OutlineCount())):
+        raise SystemExit("pours of one net close round a hole")
+    return [[(round(pcbnew.ToMM(o.CPoint(i).x), 4), round(pcbnew.ToMM(o.CPoint(i).y), 4)) for i in range(o.PointCount())] for o in (u.Outline(k) for k in range(u.OutlineCount()))]
+
+
 def power_pours(cu, pads):
     by = {}
     for p in pads:
@@ -240,9 +255,10 @@ def power_pours(cu, pads):
             for p in pads:
                 if p[2] != net and not p[8] and p[0][0] != "U" and not p[0].startswith("C") and any(inside(p[3] + dx, p[4] + dy, h) for dx in (-0.4, 0, 0.4) for dy in (-0.4, 0, 0.4)):
                     raise SystemExit("%s.%s (%s) stands in the switching copper %s" % (p[0], p[1], p[2], net))
-    for k, (a, net, h) in enumerate(sorted(out, reverse=True)):
+    whole = [(area(h), net, h) for net in sorted({q[1] for q in out}) for h in joined([q[2] for q in out if q[1] == net])]
+    for k, (a, net, h) in enumerate(sorted(whole, reverse=True)):
         cu.zone(net, ["F.Cu"], h, 20 + k, clearance=0.15, width=0.2, name=net + " pour")
-    print("   %d pours on the front" % len(out))
+    print("   %d pours on the front, of %d outlines" % (len(whole), len(out)))
 
 
 # ---- lines drawn by hand --------------------------------------------------------------------------------------------------------------------
@@ -389,6 +405,13 @@ def by_hand(cu, v, at):
     line(cu, "U3_EN", "F.Cu", [(x, y), (x, 26.05), (x + 0.3, 25.75), (u - 0.75, 25.75), (u, w_)], 0.15)
     for net, pin, cap in (("3V3", "U2.3", "C204.1"), ("1V1", "U3.3", "C304.1")):              # each converter's sense pin to its first capacitor
         line(cu, net, "F.Cu", [at[pin], (at[pin][0], at[cap][1]) if pin == "U2.3" else (at[cap][0], at[pin][1])], 0.2)
+    p, r = at["U40.39"], at["R4032.1"]                                  # the Ethernet chip's reference resistor: 2 mm, before anything else may stand in its way
+    line(cu, "U40_RSET", "F.Cu", [p, (p[0], p[1] - 1.0), (p[0] - (p[1] - 1.0 - r[1]), r[1]), r], 0.15)
+    # its crystal, turned so that the two lines do not cross: one straight up from its pin, the other between the crystal's pads
+    p, y, k = at["U40.37"], at["Y2.3"], at["C4042.1"]
+    line(cu, "Y2_B", "F.Cu", [p, (p[0], y[1]), y, (y[0] - (y[1] - k[1]), k[1]), k], 0.15)
+    p, y, k, mid = at["U40.36"], at["Y2.1"], at["C4041.1"], (at["Y2.1"][0] + at["Y2.3"][0]) / 2
+    line(cu, "Y2_A", "F.Cu", [p, (p[0], at["Y2.3"][1] + 1.0), (mid, at["Y2.3"][1] + 1.0 - (mid - p[0])), (mid, y[1] + 0.7), (mid + 0.7, y[1]), y, (k[0] - (k[1] - y[1]), y[1]), k], 0.15)
     for q in (at["U7.10"], at["C705.1"]):                               # the head's switch: its timer's capacitor lies beyond the 6 V it switches, so its line goes under it
         via("U7_ITIMER", *q)
     line(cu, "U7_ITIMER", "B.Cu", [at["U7.10"], (at["C705.1"][0] + at["U7.10"][1] - at["C705.1"][1], at["U7.10"][1]), at["C705.1"]], 0.15)
@@ -455,13 +478,20 @@ def planes(cu, fills=True):
 SCREW = 3.4                                                             # nothing but ground within this of a mounting hole's middle, on the outer faces
 
 
+PAIRS_WAY = (14.6, 37.2, 26.9, 47.0)                                    # on the upper face: one of the Ethernet pairs, and no line of another kind
+
+
 def guards():
     """(layer, rectangle, whether vias are barred too), for the router's board."""
     return [(la, (x - SCREW, y - SCREW, x + SCREW, y + SCREW), True) for x, y in PL.HOLES for la in ("F.Cu", "B.Cu")] + \
-           [("F.Cu", (0.3, 34.3, 15.2, 50.2), False), ("F.Cu", (23.6, 51.4, 33.2, 57.7), True)]             # under the jacks' metal: nothing of another net
+           [("F.Cu", (0.3, 34.3, 15.2, 50.2), False), ("F.Cu", (23.6, 51.4, 33.2, 57.7), True),             # under the jacks' metal: nothing of another net
+            ("B.Cu", PAIRS_WAY, False)]
 
 
 FAST = re.compile(r"^(CLK(P|N|50[PN]|25)$|CK[AB]_|AD[AB]_|U2[12]_D|U2[12]_OR|ETH_[RT]X|PHY_|MDI|USB_[DJ]|FL_CLK|[IQ][12][PN]$)")
+
+
+RINGS = sorted((math.hypot(i, j) / 20, i / 20, j / 20) for i in range(-38, 39) for j in range(-38, 39) if math.hypot(i, j) >= 10)          # every 0.05 mm, the nearest first
 
 
 def returns(v):
@@ -469,7 +499,7 @@ def returns(v):
     n = 0
     for net, x, y, *_ in list(v.at):
         if FAST.search(net) and min((math.hypot(x - q[1], y - q[2]) for q in v.at if q[0] == "GND"), default=9) > 0.9:
-            n += any(v.put("GND", x + d / 10 * math.cos(k * math.pi / 12), y + d / 10 * math.sin(k * math.pi / 12), size, 0.14) for size in (stack.VIA, stack.VIA_FINE) for d in range(6, 19) for k in range(24))
+            n += any(v.put("GND", x + dx, y + dy, size, 0.13) for size, far in ((stack.VIA, 1.2), (stack.VIA_FINE, 1.9)) for d, dx, dy in RINGS if d <= far)
     return n
 
 

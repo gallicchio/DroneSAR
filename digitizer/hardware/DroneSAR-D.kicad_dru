@@ -6,6 +6,10 @@
 (rule "among the FPGA's balls"
     (constraint clearance (min 0.1mm))
     (condition "A.intersectsCourtyard('U10') && A.Type != 'Zone' && B.Type != 'Zone'"))
+(rule "the Ethernet jack's courtyard reaches over a screw hole's: the jack is on the lower face, the screw's head and column were checked beside its body (mech/pod.py)"
+    (severity ignore)
+    (constraint courtyard_clearance (min 0mm))
+    (condition "(A.Reference == 'H3' && B.Reference == 'J3') || (A.Reference == 'J3' && B.Reference == 'H3')"))
 (rule "among fine-pitch leads"
     (constraint clearance (min 0.1mm))
     (condition "A.intersectsCourtyard('U*') && B.intersectsCourtyard('U*') && A.Type != 'Zone' && B.Type != 'Zone'"))

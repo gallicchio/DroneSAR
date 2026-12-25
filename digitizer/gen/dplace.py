@@ -132,7 +132,10 @@ def back(c, F):
 
 
 def footprint(ref, part):
-    return UNDER_FP if ref in UNDER else foot(part)
+    f = foot(part)
+    if (ref in UNDER) != (f == UNDER_FP):
+        raise SystemExit("%s: circuit.BEHIND_FPGA and dplace.UNDER do not name the same capacitors" % ref)
+    return f
 
 
 LAMPS = {"D11": 0, "D12": 1, "D13": 2, "D14": 3, "D15": 4}

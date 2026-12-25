@@ -12,5 +12,334 @@
     "pinned_symbol_libs": []
   },
   "sheets": [],
-  "text_variables": {}
+  "text_variables": {
+    "REV": "A",
+    "DATE": "2026-12-24"
+  },
+  "board": {
+    "design_settings": {
+      "rules": {
+        "min_clearance": 0.1,
+        "min_track_width": 0.1,
+        "min_via_diameter": 0.35,
+        "min_through_hole_diameter": 0.2,
+        "min_via_annular_width": 0.07,
+        "min_microvia_diameter": 0.3,
+        "min_microvia_drill": 0.1,
+        "min_hole_clearance": 0.17,
+        "min_hole_to_hole": 0.25,
+        "min_silk_clearance": 0.0,
+        "min_text_height": 0.8,
+        "min_text_thickness": 0.12,
+        "min_copper_edge_clearance": 0.3,
+        "min_connection": 0.0,
+        "min_resolved_spokes": 1,
+        "solder_mask_clearance": 0.0,
+        "solder_mask_min_width": 0.0,
+        "solder_mask_to_copper_clearance": 0.0
+      },
+      "defaults": {},
+      "track_widths": [
+        0.0,
+        0.15,
+        0.12,
+        0.3,
+        0.5
+      ],
+      "via_dimensions": [
+        {
+          "diameter": 0.0,
+          "drill": 0.0
+        },
+        {
+          "diameter": 0.45,
+          "drill": 0.25
+        },
+        {
+          "diameter": 0.35,
+          "drill": 0.2
+        }
+      ],
+      "rule_severities": {
+        "lib_footprint_mismatch": "ignore"
+      }
+    }
+  },
+  "net_settings": {
+    "classes": [
+      {
+        "name": "Default",
+        "track_width": 0.15,
+        "clearance": 0.127,
+        "via_diameter": 0.45,
+        "via_drill": 0.25,
+        "diff_pair_width": 0.15,
+        "diff_pair_gap": 0.15,
+        "diff_pair_via_gap": 0.15,
+        "bus_width": 12,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "wire_width": 6,
+        "priority": 2147483647
+      },
+      {
+        "name": "Pair",
+        "track_width": 0.12,
+        "clearance": 0.127,
+        "via_diameter": 0.45,
+        "via_drill": 0.25,
+        "diff_pair_width": 0.12,
+        "diff_pair_gap": 0.2,
+        "diff_pair_via_gap": 0.2,
+        "bus_width": 12,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "wire_width": 6,
+        "priority": 1
+      },
+      {
+        "name": "USB",
+        "track_width": 0.14,
+        "clearance": 0.127,
+        "via_diameter": 0.45,
+        "via_drill": 0.25,
+        "diff_pair_width": 0.14,
+        "diff_pair_gap": 0.15,
+        "diff_pair_via_gap": 0.15,
+        "bus_width": 12,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "wire_width": 6,
+        "priority": 2
+      },
+      {
+        "name": "Rail",
+        "track_width": 0.3,
+        "clearance": 0.127,
+        "via_diameter": 0.45,
+        "via_drill": 0.25,
+        "diff_pair_width": 0.3,
+        "diff_pair_gap": 0.2,
+        "diff_pair_via_gap": 0.2,
+        "bus_width": 12,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "wire_width": 6,
+        "priority": 3
+      }
+    ],
+    "meta": {
+      "version": 4
+    },
+    "netclass_patterns": [
+      {
+        "netclass": "USB",
+        "pattern": "USB_D?"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "USB_J?"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "CLKP"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "CLKN"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "CLK50P"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "CLK50N"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "CKA_P"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "CKA_N"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "CKB_P"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "CKB_N"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "CKA_PC"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "CKA_NC"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "CKB_PC"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "CKB_NC"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "MDI0P"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "MDI0N"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "MDI1P"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "MDI1N"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "MDI2P"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "MDI2N"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "MDI3P"
+      },
+      {
+        "netclass": "Pair",
+        "pattern": "MDI3N"
+      },
+      {
+        "netclass": "Rail",
+        "pattern": "VIN"
+      },
+      {
+        "netclass": "Rail",
+        "pattern": "VIN_F"
+      },
+      {
+        "netclass": "Rail",
+        "pattern": "VIN_P"
+      },
+      {
+        "netclass": "Rail",
+        "pattern": "VBAT"
+      },
+      {
+        "netclass": "Rail",
+        "pattern": "VBAT_H"
+      },
+      {
+        "netclass": "Rail",
+        "pattern": "V6"
+      },
+      {
+        "netclass": "Rail",
+        "pattern": "V6_S"
+      },
+      {
+        "netclass": "Rail",
+        "pattern": "V6H"
+      },
+      {
+        "netclass": "Rail",
+        "pattern": "3V3"
+      },
+      {
+        "netclass": "Rail",
+        "pattern": "1V1"
+      },
+      {
+        "netclass": "Rail",
+        "pattern": "1V8A"
+      },
+      {
+        "netclass": "Rail",
+        "pattern": "1V8A_A"
+      },
+      {
+        "netclass": "Rail",
+        "pattern": "1V8A_B"
+      },
+      {
+        "netclass": "Rail",
+        "pattern": "1V8D"
+      },
+      {
+        "netclass": "Rail",
+        "pattern": "2V5"
+      },
+      {
+        "netclass": "Rail",
+        "pattern": "2V5_CLK"
+      },
+      {
+        "netclass": "Rail",
+        "pattern": "3V3_DRV"
+      },
+      {
+        "netclass": "Rail",
+        "pattern": "3V3_ETH"
+      },
+      {
+        "netclass": "Rail",
+        "pattern": "1V0"
+      },
+      {
+        "netclass": "Rail",
+        "pattern": "3V3_USB"
+      },
+      {
+        "netclass": "Rail",
+        "pattern": "1V8_USB"
+      },
+      {
+        "netclass": "Rail",
+        "pattern": "VBUS"
+      },
+      {
+        "netclass": "Rail",
+        "pattern": "GNSS_VCC"
+      },
+      {
+        "netclass": "Rail",
+        "pattern": "U1_SW"
+      },
+      {
+        "netclass": "Rail",
+        "pattern": "U2_SW"
+      },
+      {
+        "netclass": "Rail",
+        "pattern": "U3_SW"
+      },
+      {
+        "netclass": "Rail",
+        "pattern": "U40_SW"
+      }
+    ]
+  }
 }
