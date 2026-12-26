@@ -19,6 +19,7 @@ module clk_watch #(
 ) (
     input  wire clk_aux,                // the FPGA board's own clock
     input  wire clk50,                  // the head's
+    input  wire hold,                   // do not trust it now (somebody is switching between two clocks)
     output reg  alive,                  // in clk_aux; changes only while the lines it gates are low or frozen
     output wire rst50                   // in clk50: the controller's reset
 );
@@ -33,7 +34,8 @@ module clk_watch #(
     initial alive = 1'b0;
     always @(posedge clk_aux) begin
         s <= {s[1:0], div[9]};
-        if (s[2] != s[1]) begin
+        if (hold) begin alive <= 1'b0; good <= 8'd0; end
+        else if (s[2] != s[1]) begin
             quiet <= 16'd1;
             if (quiet < LO) begin alive <= 1'b0; good <= 8'd0; end                  // too soon: this is not the head's clock
             else if (good == GOOD) alive <= 1'b1;

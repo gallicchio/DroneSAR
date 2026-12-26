@@ -59,8 +59,8 @@ module eth_rx #(
     reg         c_v, c_first;
     reg         was;
     reg         res, end1, end1_err, end2, end2_good;
-    initial begin in_data = 0; was = 0; c_v = 0; idx = 0; n_good = 0; n_bad = 0; link = 0; end1 = 0; end2 = 0; end
-    wire [10:0] nxt = c_v ? ((idx == 11'd2047) ? idx : idx + 11'd1) : 11'd0;     // the number of the byte in b
+    initial begin in_data = 0; was = 0; c_v = 0; idx = 0; nxt = 0; n_good = 0; n_bad = 0; link = 0; end1 = 0; end2 = 0; end
+    reg  [10:0] nxt;                            // of the byte in b
     always @(posedge rxc) begin
         was <= b_dv;
         if (!b_dv) in_data <= 1'b0; else if (b_sfd) in_data <= 1'b1;
@@ -69,6 +69,7 @@ module eth_rx #(
             crc <= in_data ? crc8(crc, 8'd0) ^ b_crc : 32'hFFFFFFFF;
         end
         res <= (crc == 32'hDEBB20E3);
+        if (!b_dv || !in_data) nxt <= 11'd0; else if (!(&nxt)) nxt <= nxt + 11'd1;
         c <= b; c_v <= b_dv & in_data; c_first <= b_dv & in_data & ~c_v; idx <= (b_dv & in_data) ? nxt : 11'd0;
         case (nxt[5:0])
             6'd0: my <= my_mac[47:40];  6'd1: my <= my_mac[39:32];  6'd2: my <= my_mac[31:24];

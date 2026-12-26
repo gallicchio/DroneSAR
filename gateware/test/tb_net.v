@@ -64,7 +64,7 @@ module tb_net;
         end
     end
     integer rxv;
-    always @(w.x) case (w.xa)
+    always @(w.x) begin case (w.xa)
         1: begin free = 0; wa = wa + w.xb; w.xr = na; end
         2: begin wb = wb + w.xb; w.xr = nb; end
         3: w.xr = writes;
@@ -72,4 +72,6 @@ module tb_net;
         5: begin free = 1; wa = wa + w.xb; w.xr = na; end
         default: w.xr = 0;
     endcase
+        -> w.xdone;
+    end
 endmodule

@@ -61,7 +61,7 @@ class Sim(SimBus):
         os.makedirs(os.path.join(gw, "build"), exist_ok=True)
         vvp = os.path.join(gw, "build", "selfclk%s.vvp" % ("_lock" if LOCK else ""))
         src = [os.path.join(gw, "test", "tb_selfclk.v"), os.path.join(gw, "bench", "head_bench_selfclk.v")]
-        src += [os.path.join(gw, "rtl", f) for f in sorted(os.listdir(os.path.join(gw, "rtl"))) if f.endswith(".v")]
+        src += [os.path.join(gw, "rtl", f) for f in ("head_spi.v", "head_ctrl.v", "clk_watch.v", "uart_bridge.v", "head_bench_top.v")]
         subprocess.run(["iverilog", "-g2005", "-s", "tb_selfclk", "-o", vvp] + (["-DLOCK_UP"] if LOCK else []) + src, check=True)
         super().__init__(vvp)
 

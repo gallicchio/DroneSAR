@@ -4,7 +4,7 @@
 //      G N 0123AB...   the same frame N times, with the shortest gap allowed                               answer: .
 //      W N             let N nanoseconds pass                                                              answer: .
 //      U N             the same, but no longer than until a frame has gone out                             answer: .
-//      X N M           whatever the bench does with it (event x, numbers xa and xb)                        answer: xr as a number, then .
+//      X N M           whatever the bench does with it (event x, numbers xa and xb; it gives xdone)                        answer: xr as a number, then .
 //      Q               stop
 //
 // Every frame that the design sends stands before the next answer as a line "F time-in-ns hex", its check sum included; "E" before the hex if the
@@ -20,7 +20,7 @@ module wire_pipe (
     rgmii_phy_model phy (.rst_n(rst_n), .loopback(1'b0), .link(1'b1), .txc(txc), .tx_ctl(tx_ctl), .txd(txd), .rxc(rxc), .rx_ctl(rx_ctl), .rxd(rxd));
     integer fin, fout, c, n, k, len, xa, xb;
     reg [31:0] xr;
-    event x;
+    event x, xdone;
     reg [8*200-1:0] cmdpath, anspath;
     reg [3:0] nib;
 
@@ -68,7 +68,7 @@ module wire_pipe (
             if (k != "F") number(n);
             if (k == "W") #(n);
             else if (k == "U") begin xa = nout; xb = 0; while (nout == xa && xb < n) begin #500; xb = xb + 500; end end
-            else if (k == "X") begin xa = n; number(xb); -> x; #1000; $fwrite(fout, "%0d\n", xr); end
+            else if (k == "X") begin xa = n; number(xb); fork begin @(xdone); end begin #1 -> x; end join $fwrite(fout, "%0d\n", xr); end
             else begin
                 while (c == " ") c = $fgetc(fin);
                 len = 0;

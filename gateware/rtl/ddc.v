@@ -17,6 +17,7 @@ module ddc (
     input  wire               up,           // 1: the echoes stand below zero (turn the other way)
     input  wire signed [13:0] in_i, in_q,
     output reg                mid_valid,    // the CIC's output, 10 MS/s: for the power sums
+    output reg                mid_first,    // with the sweep's first
     output reg  signed [16:0] mid_i, mid_q,
     output reg                out_valid,    // one clock in 15
     output reg                out_first,    // with sample 0
@@ -50,13 +51,13 @@ module ddc (
     // The numbers wrap around in 30 bits, and it does not matter: the differences wrap back.
     reg signed [29:0] ai [1:5], aq [1:5];
     reg [5:1]         as;
-    integer           k;
+    integer           ka, kc, kf;
     always @(posedge clk) begin
         ai[1] <= s3 ? {{12{x_i[17]}}, x_i} : ai[1] + {{12{x_i[17]}}, x_i};
         aq[1] <= s3 ? {{12{x_q[17]}}, x_q} : aq[1] + {{12{x_q[17]}}, x_q};
-        for (k = 2; k <= 5; k = k + 1) begin
-            ai[k] <= as[k-1] ? ai[k-1] : ai[k] + ai[k-1];
-            aq[k] <= as[k-1] ? aq[k-1] : aq[k] + aq[k-1];
+        for (ka = 2; ka <= 5; ka = ka + 1) begin
+            ai[ka] <= as[ka-1] ? ai[ka-1] : ai[ka] + ai[ka-1];
+            aq[ka] <= as[ka-1] ? aq[ka-1] : aq[ka] + aq[ka-1];
         end
         as <= {as[4:1], s3};
     end
@@ -69,18 +70,17 @@ module ddc (
         d5 <= (d5_now == 3'd4) ? 3'd0 : d5_now + 3'd1;
         if (as[5]) first <= 1'b1; else if (d5_now == 3'd4) first <= 1'b0;
         cv[0] <= (d5_now == 3'd4); cf[0] <= first; ci[0] <= ai[5]; cq[0] <= aq[5];
-        for (k = 1; k <= 5; k = k + 1) begin
-            cv[k] <= cv[k-1]; cf[k] <= cf[k-1];
-            if (cv[k-1]) begin
-                ci[k] <= cf[k-1] ? ci[k-1] : ci[k-1] - zi[k]; zi[k] <= ci[k-1];
-                cq[k] <= cf[k-1] ? cq[k-1] : cq[k-1] - zq[k]; zq[k] <= cq[k-1];
+        for (kc = 1; kc <= 5; kc = kc + 1) begin
+            cv[kc] <= cv[kc-1]; cf[kc] <= cf[kc-1];
+            if (cv[kc-1]) begin
+                ci[kc] <= cf[kc-1] ? ci[kc-1] : ci[kc-1] - zi[kc]; zi[kc] <= ci[kc-1];
+                cq[kc] <= cf[kc-1] ? cq[kc-1] : cq[kc-1] - zq[kc]; zq[kc] <= cq[kc-1];
             end
         end
         cv[6] <= 1'b0; cf[6] <= 1'b0;
     end
     wire signed [29:0] mr_i = (ci[5] + 30'sd4096) >>> 13;
     wire signed [29:0] mr_q = (cq[5] + 30'sd4096) >>> 13;
-    reg mid_first;
     always @(posedge clk) begin mid_valid <= cv[5]; mid_first <= cf[5]; mid_i <= mr_i[16:0]; mid_q <= mr_q[16:0]; end
 
     // ---------------------------------------------------------------- the 90 taps
@@ -128,12 +128,12 @@ module ddc (
         {ni[1], nq[1]} <= oka ? mem1[ra] : 34'd0;  {fi[1], fq[1]} <= okb ? mem1[rb] : 34'd0;
         {ni[2], nq[2]} <= oka ? mem0[ra] : 34'd0;  {fi[2], fq[2]} <= okb ? mem2[rb] : 34'd0;
         go[1] <= (j != 4'd15); z[1] <= (j == 4'd14); ld[1] <= lead;
-        for (k = 0; k < 3; k = k + 1) begin
-            ta[k] <= ddc_tap(k0 + k[5:0]);
+        for (kf = 0; kf < 3; kf = kf + 1) begin
+            ta[kf] <= ddc_tap(k0 + kf[5:0]);
             // 2: the two samples of a pair have the same tap, so they are added first
-            pi[k] <= ni[k] + fi[k]; pq[k] <= nq[k] + fq[k]; tb[k] <= ta[k];
+            pi[kf] <= ni[kf] + fi[kf]; pq[kf] <= nq[kf] + fq[kf]; tb[kf] <= ta[kf];
             // 3: the products
-            mi[k] <= pi[k] * tb[k]; mq[k] <= pq[k] * tb[k];
+            mi[kf] <= pi[kf] * tb[kf]; mq[kf] <= pq[kf] * tb[kf];
         end
         // 4: three products together; 5: fifteen of those
         ti <= mi[0] + mi[1] + mi[2]; tq <= mq[0] + mq[1] + mq[2];

@@ -11,6 +11,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 G = os.path.join(os.path.dirname(os.path.dirname(HERE)), "gateware")
 sys.path[:0] = [HERE, os.path.dirname(HERE)]
+import fastsim                                                                  # noqa: E402
 from dronesar_rec.udpbus import BusError, UdpBus                                # noqa: E402
 from wire import ME, MY_IP, Sock, Wire, arp, ether, ip, ones, udp               # noqa: E402
 
@@ -28,12 +29,7 @@ def build(tag, swap=None):
         src = [swap[1] if s.endswith("/%s.v" % swap[0]) else s for s in src]
     m = [G + "/test/tb_net.v"] + [G + "/test/models/%s.v" % n for n in ("wire_pipe", "rgmii_phy_model", "ecp5_sim_models")]
     if FAST:                                                                      # some twenty times faster, and blind to unknown values
-        out = "%s/build/%s_vl/V" % (G, tag)
-        r = subprocess.run(["nice", "-n", "15", "verilator", "--binary", "--timing", "-O3", "-j", "2", "-Wno-lint", "-Wno-style", "-Wno-MULTIDRIVEN", "-Wno-ZERODLY", "--top-module", "tb_net",
-                            "-Mdir", os.path.dirname(out), "-o", "V"] + m + src, capture_output=True, text=True)
-        if r.returncode:
-            raise SystemExit(r.stderr)
-        return out
+        return fastsim.build("tb_net", m, src, tag, G)
     r = subprocess.run(["iverilog", "-g2005", "-Wall", "-o", out] + m + src, capture_output=True, text=True)
     if r.returncode or r.stderr.strip():
         raise SystemExit(r.stderr)

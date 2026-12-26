@@ -38,7 +38,7 @@ def build():
     that this design could trip on: the edge on which read-back data moves, whether a clock counts while PLL_LE is high, when
     the last byte of a word acts, the trigger's latency and whether a trigger is remembered, what starts the ramp."""
     os.makedirs(os.path.dirname(VVP), exist_ok=True)
-    src = [os.path.join(GW, "test", "tb_cosim.v")] + [os.path.join(GW, "rtl", f) for f in sorted(os.listdir(os.path.join(GW, "rtl")))]
+    src = [os.path.join(GW, "test", "tb_cosim.v")] + [os.path.join(GW, "rtl", f) for f in ("head_spi.v", "head_ctrl.v", "clk_watch.v", "uart_bridge.v", "head_bench_top.v")]
     src += [os.path.join(GW, "test", "models", f) for f in ("head_model.v", "lmx2491_model.v", "pe43711_model.v")]
     subprocess.run(["iverilog", "-g2005", "-o", VVP] + (["-DALT"] if "ALT" in sys.argv else []) + src, check=True)
 

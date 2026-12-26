@@ -26,7 +26,7 @@ module head_bench_top #(
     output wire [3:0] led                 // 0: LOCK (blinking: no clock from the head)  1: sweeps running  2: the amplifier's line, stretched  3: a fault
 );
     wire alive, rst;
-    clk_watch #(.HALF_AUX(WATCH_HALF)) u_watch (.clk_aux(clk_aux), .clk50(clk50), .alive(alive), .rst50(rst));
+    clk_watch #(.HALF_AUX(WATCH_HALF)) u_watch (.clk_aux(clk_aux), .clk50(clk50), .hold(1'b0), .alive(alive), .rst50(rst));
     assign head_alive = alive;
 
     wire        bus_we;

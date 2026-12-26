@@ -23,6 +23,16 @@ run "the board without a head, simulated" $PY ../firmware/test/try_board.py sim
 run "the same with LOCK pulled up" $PY ../firmware/test/try_board.py sim lock
 tb tb_smoke test/tb_smoke.v rtl/head_spi.v rtl/head_ctrl.v
 tb tb_reset test/tb_reset.v rtl/head_spi.v rtl/head_ctrl.v
+# the digitizer's: numpy, scipy and Verilator besides (EM: a python3 that has the first two)
+EM=${EM:-$HOME/.local/micromamba/envs/em/bin/python}
+if [ -x "$EM" ] && command -v verilator > /dev/null; then
+    run "the down-converter against its model" $EM test/test_ddc.py
+    run "the network side" $EM ../firmware/test/test_net.py fast
+    run "the digitizer's core" $EM ../firmware/test/test_core.py
+    run "the core on the bench board, simulated" $EM ../firmware/test/try_stream.py sim
+else
+    bad=1; echo "SKIPPED: the digitizer's four tests (no verilator, or no python with numpy: set EM)"
+fi
 if [ "$1" = all ]; then
     run "the driver against the models" nice -n 19 $PY ../firmware/test/test_sim.py
     run "the same, the data sheets read the other way" nice -n 19 $PY ../firmware/test/test_sim.py ALT

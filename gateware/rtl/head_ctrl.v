@@ -74,7 +74,8 @@ module head_ctrl #(
     output reg  [1:0]  sweep_pol,    // the transmit switch during this sweep
     output reg         sweep_ok,     // this sweep is being transmitted and nothing has gone wrong in it
     output wire        sweeping,     // triggers are being given
-    output wire        any_fault     // a bit of FAULT is set
+    output wire        any_fault,    // a bit of FAULT is set
+    output wire [6:0]  att_set       // the attenuator now, quarter dB
 );
     localparam US      = 50;         // clocks in a microsecond
     localparam TRIG_W  = 25;         // the trigger is high for 0.5 us
@@ -151,6 +152,7 @@ module head_ctrl #(
     reg [3:0]  state;
     reg [15:0] cnt;
     reg [6:0]  att_now;
+    assign     att_set = att_now;
     reg        att_known, seen_flag, which;       // which antenna the next trigger's sweep has: 0 A, 1 B. It follows the count of
                                                   // triggers and nothing else, so that even and odd sweeps keep their antennas
                                                   // whatever is skipped

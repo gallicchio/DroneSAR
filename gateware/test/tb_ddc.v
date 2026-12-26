@@ -11,7 +11,7 @@ module tb_ddc;
     wire mv, ov, of, oc;
     wire signed [16:0] mi, mq;
     wire signed [15:0] oi, oq;
-    ddc dut (.clk(clk), .start(start), .up(up), .in_i(i), .in_q(q), .mid_valid(mv), .mid_i(mi), .mid_q(mq),
+    ddc dut (.clk(clk), .start(start), .up(up), .in_i(i), .in_q(q), .mid_valid(mv), .mid_first(), .mid_i(mi), .mid_q(mq),
              .out_valid(ov), .out_first(of), .out_i(oi), .out_q(oq), .out_clip(oc));
     initial begin
         n = 0;
