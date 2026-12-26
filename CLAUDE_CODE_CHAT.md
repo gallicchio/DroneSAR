@@ -1984,3 +1984,35 @@ All three runs with the cooler are done, nothing lost in any. It warned that the
 One thing to measure when convenient: how high the heatsink with its fan stands above the board, and what it weighs. The Pi hangs upside down in the pod, and above 15.8 mm the cooler would be the pod's lowest point.
 
 The power-cut test is the only one left that can be done at home, and it waits for Jason's word.
+
+## Prompt 36 (2026-12-26, 07:52)
+
+> What, if anything, is still outstanding that is holding up this order?
+
+## Response 36 2026-12-26 07:52 - 07:56 Claude Opus 5.6
+
+**One thing holds up the head's order: three parts that JLCPCB has too few of, so you have to send them in.** As far as I know, the application to do that hasn't been filed. The board itself is ready: its checks passed again this morning.
+
+| part | two boards need | free at JLCPCB today | send | Digi-Key, 24 Dec |
+|---|---|---|---|---|
+| HMC431LP4ETR (oscillator) | 2 | 2 | 3 | $29.99 |
+| ADL5380ACPZ-R7 (I/Q demodulator) | 4 | 3 | 5 | $17.96 |
+| HHM1907B1 (balun) | 8 | 6 | 12 | $0.22 |
+
+That is about $182 of parts. What is yours to do, in order:
+
+1. **Apply to JLCPCB** to send in all three. Name the ADL5380's export number, ECCN 5A991 by sellers' listings, because JLCPCB may return or discard export-listed parts that it hasn't approved.
+2. **Buy them** once JLCPCB agrees, and ship them there.
+3. **Order** when all three show in your JLCPCB account. My estimate is about $1,009 for five boards, two of them assembled. It counts these three parts at JLCPCB's own prices, and leaves out a drilling charge that only the cart shows.
+
+**Don't upload the head's order files as they are now.** They are from the afternoon of 24 December, before I added the request for how JLCPCB attaches its assembly rails. Without it, they could cut a groove through the edge jacks' pads. I told you that evening, and the
+folder still hasn't been remade. I made the files again today in a separate copy: that passes, and the copper, the parts list and the placements are identical.
+
+**The digitizer has nothing in its way today.** The plan is still to order it after the head has been on the bench. Its current sensor is running out at JLCPCB, though: 39 free yesterday, 7 today, and it needs 2. You already plan to send in 55 of the same sensor for two other boards. I'd add 3 to that lot.
+
+**Not holding up the order:**
+- The jacks, shield frames and header that you solder yourself. You need them when the boards arrive, so buy them now.
+- The antennas, the pod, the Pi's power-cut test and the amateur-radio question. That last one only has to be settled before anything radiates.
+- Your own read of the schematic and layout. It's optional, but this is the last time a change costs nothing.
+
+May I remake the head's order files in `head/mfg/release` now?
