@@ -1893,3 +1893,37 @@ The card writes about 75 MB/s, three times what we need. Over the cable, the Pi'
 The real FPGA board sending to the Pi, the warmer air under the pod, vibration, and the power cut in mid-recording.
 
 (The other session then confirmed: the Pi is cleaned up, its setting is as before. It added that the 77 C had not been seen to level off, and that it does not know whether this Pi has a cooler. Jason was asked whether it has one.)
+
+## Prompt 34 (2026-12-25, 23:38)
+
+> A real FPGA board sending to the Pi will need to wait until I bring the pi to my office. Is there anything else I can do here on jyzen?
+
+and, while that was being answered:
+
+> Right now, the pi has no fan or even heatsink. It's stock. I didn't put the heatsink on because I didn't know if I'd need a fan.
+
+## Response 34 2026-12-25 23:38 - 23:41 Claude Opus 5.6
+
+Yes. Two things there need your hands, and three more need only a browser or KiCad. The most useful is the first of those three, because it starts a wait.
+
+### Fan or heatsink
+
+**Fit the heatsink, but not yet, and don't get a fan for the radar.** Recording alone, your bare Pi stayed at 57 C after ten minutes, and it slows itself down only from 80 C. A fan would matter only for making images in flight: Raspberry Pi's own test with a
+heatsink and no fan throttled after about 200 s of heavy load. Images can wait for the landing. The heatsink is margin for a hot day under the pod. If yours is the kind with a fan built in, it does both jobs.
+
+### With the Pi
+
+1. **Heat, before and after the heatsink.** I've asked the other session to run six minutes of full load on the bare Pi now. When it's done, shut the Pi down, fit the heatsink, and tell that session to repeat it. The difference is what the heatsink is worth.
+2. **Pull the plug during a recording**, three times, about 15 minutes in all. It shows how much of a flight survives a power failure; it should be all but the last second or two. It can damage the card's file system, so only do it if nothing on the card matters.
+   That session has the commands and waits for your word.
+
+### Without the Pi
+
+3. **Apply to JLCPCB to send in three parts**, and buy them once it agrees: HMC431LP4ETR x 3, ADL5380ACPZ-R7 x 5, HHM1907B1 x 12. All three are still needed as of tonight. The head's order waits on this.
+4. **Read the head's schematic and layout** in KiCad, with `docs/LAYOUT.md` beside it, and ask me about whatever you couldn't explain to a student. It is the last look before about $1,050 is spent. GitHub has it.
+5. **Get JLCPCB's price for the antenna's feed boards** from their order form: two layers, RO4350B, 0.51 mm, 100 x 100 mm, five pieces. It needs your login. Order nothing.
+
+**A correction:** I kept saying that nothing is pushed. A push went out from this repository at 23:31, so GitHub has everything up to then. I looked through it and found nothing private.
+
+Sources: [Raspberry Pi on heating and cooling the Raspberry Pi 5](https://www.raspberrypi.com/news/heating-and-cooling-raspberry-pi-5/), [its documentation on the temperature limits](https://www.raspberrypi.com/documentation/hardware/raspberrypi/temperature/configuration.html); `tools/consign.py`;
+`docs/reviews/2026-12-24-before-the-order.md`.
