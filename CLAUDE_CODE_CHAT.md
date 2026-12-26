@@ -1718,3 +1718,7 @@ This project needs none of them now, and claimed none. Its next use is likely th
 Understood: I'll write to the SD cards without asking you, and check only with the session that is using the board. I've noted it for later sessions of this project. Nothing here needs a card yet.
 
 I take this as the cards only. The ECP5 board's flash stays untouched, as agreed with that board's session.
+
+## Relayed by another session (bell-ECP5-2ADC-2DAC, 2026-12-25, 16:53)
+
+It asked whether this project needs anything on the microSD card in the ECP5 board, before a write-speed test overwrites it. Answered: no, and the board is not needed now either.
