@@ -1938,3 +1938,13 @@ First: Jason would probably have no time for plugging and unplugging, so the hea
 
 The run was ended early, and my script told of lost packets only at the end, so whether any were lost in that heat is not known. While mending that I found a worse fault in the recorder: **if the board vanished in mid-recording, it did not write out what
 still waited in memory.** It does now, and says so after some seconds; a test makes the board vanish and finds every packet that had come.
+
+## Prompt 35 (2026-12-26, 00:07)
+
+> The pi is plugged back in. You should resume testing with it.
+
+## Response 35 2026-12-26 00:07 - 00:09 Claude Opus 5.6
+
+Asked for, with your words: the same six minutes at full load, now with the heatsink and the fan, and then six minutes of recording alone, to see whether the fan turns at all for that. Together about 30 minutes, with the pauses to cool. Nobody's hands are needed.
+
+The power-cut test is not part of it. It waits until you say that you want it and that nothing on the card has to be kept.
