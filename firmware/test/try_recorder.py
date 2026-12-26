@@ -82,8 +82,8 @@ def main():
     a.add_argument("--as-is", action="store_true")
     a = a.parse_args()
     most = text("/proc/sys/net/core/rmem_max", "")
-    if most.isdigit() and int(most) < 8000000 and not a.as_is:
-        sys.exit("Linux gives a program %.1f MB for a socket here, too little: it lost packets even on a large computer. First, once after each start of this computer:\n"
+    if most.isdigit() and int(most) < 4000000 and not a.as_is:
+        sys.exit("Linux gives a program %.1f MB for a socket here, too little: that lost packets even on a large computer. First, once after each start of this computer:\n"
                  "    sudo sysctl -w net.core.rmem_max=67108864" % (int(most) / 1e6))
     paces = [1.0] if a.address else [a.pace] if a.pace else [1.0, 1.75]
     need = record.RATE * a.seconds * max(paces) * 1.1

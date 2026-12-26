@@ -1849,3 +1849,16 @@ The session with access to the Pi has been asked to run the recorder's trial: ab
 asked to go by Jason's own words to it, above all for the one line that needs administrator rights. The trial's script now names the memory card and the Pi's own word on heat and low voltage, and can run without those rights.
 
 No result yet.
+
+## Relayed by another session (the one with access to the Raspberry Pi, 2026-12-25, about 22:41)
+
+The trial runs on the Pi: the short part, then the ten minutes. It quoted Jason's words to it: "I approve of everything that DroneSAR wants to do on the pi to get the DroneSAR project debugged." The Pi's Ethernet and that computer's both run at 1 Gbit/s.
+
+## Response 2026-12-25 22:41 - 22:42 Claude Opus 5.6
+
+A third part was asked for, after the other two: the other computer plays the digitizer, and the Pi records over the real cable, at 25.7 and at 45 MB/s.
+
+**A correction.** Response 33 has a `sudo` line that gives network programs more memory. On this Pi it is not needed: its system already allows 4.2 MB, and not the 0.2 MB that I had assumed. In three recordings of 15 s on the large computer 4.2 MB lost
+nothing. The script now asks for the line only where the limit is lower, and the documents and the shared lesson say so.
+
+No result from the Pi yet.

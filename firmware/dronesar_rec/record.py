@@ -3,8 +3,8 @@
     python3 -m dronesar_rec.record ADDRESS FILE [--seconds 60] [--room 512]         FILE - : count the packets, keep nothing
 
 One thread receives and does nothing else; a second one writes. Between them stands memory, --room megabytes of it, 20 s of the full stream. A memory card stops now and then to
-tidy itself up, and in one thread that pause would be lost packets: Linux keeps 0.2 MB for a socket unless it is told otherwise, 9 ms of this stream. That is too little even so
-(57 and 97 packets lost in 15 s on a large computer, none with 8 MB):  sudo sysctl -w net.core.rmem_max=67108864  once after each start, or in a file in /etc/sysctl.d.
+tidy itself up, and in one thread that pause would be lost packets. The socket needs room too, 4 MB of it: many systems allow 0.2 (9 ms of this stream), which lost some even with
+the second thread. More, until the next start:  sudo sysctl -w net.core.rmem_max=67108864  (firmware/README.md).
 What is written is pushed out to the card every 32 MB, so a power cut costs the last second or two and what still waits in memory.
 
 Python's standard library only. The board must be sweeping already: this asks for the stream and stops it, and touches nothing else.
@@ -154,7 +154,7 @@ def tell(r):
         out.append("%.0f MB written; the disk was busy %.0f %% of the time, its longest pause %.2f s, and %.1f s more at the end" % (r["written"] / 1e6, 100 * r["busy"], r["slowest"], r["after"]))
     if r["bad"]:
         out.append("%d packets do not begin with DSR1" % r["bad"])
-    if 0 < r["socket"] < 8 << 20:
+    if 0 < r["socket"] < 8000000:
         out.append("the socket has room for %.1f MB only. More, until the next start of this computer:  sudo sysctl -w net.core.rmem_max=67108864" % (r["socket"] / 1e6))
     return out
 

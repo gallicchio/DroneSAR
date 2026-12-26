@@ -13,7 +13,8 @@ with the gateware's own. Simulated, never yet run with a board.
 recording, and a memory card has pauses of its own. With one thread for both, a pause of 1.5 s lost 25,000 packets in the test; with two it loses none. The price is that a power cut takes what still waits in memory, besides the last 32 MB,
 which are pushed out to the card once a second or so.
 
-**Linux must be told to keep more for a socket.** By default it is 0.2 MB, 9 ms of the stream. That lost 57 and 97 packets in 15 s on a large, busy computer, and 8 MB lost none:
+**The socket needs room as well.** Linux limits what a program may ask for (`net.core.rmem_max`), and the limit depends on the system: 4.2 MB was found on a Raspberry Pi 5 with kernel 6.18, many older systems have 0.2 MB, which is 9 ms of
+the stream. On a large computer, in recordings of 15 s, 0.2 MB lost 57 and 97 packets while it was busy and none when it was quieter; 4.2 MB lost none in three. Where the limit is lower than 4 MB:
 
     sudo sysctl -w net.core.rmem_max=67108864
 
