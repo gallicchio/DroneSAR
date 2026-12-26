@@ -1838,3 +1838,14 @@ same pause loses none. Pauses are real: the disks of the computer here stood sti
 I haven't run it on a Pi. The trial tests the Pi's processor and card, not its Ethernet. That part needs a second computer on a cable (the zip has the program for it), or the Pi in the lab with the ECP5 board.
 
 Sources: `firmware/test/test_record.py`, `firmware/test/try_recorder.py` on this computer; [CNX Software's test of cards in a Raspberry Pi 5](https://www.cnx-software.com/2024/11/19/raspberry-pi-ssd-kit-and-class-a2-microsd-cards-review-with-raspberry-pi-5/); [Kingston on the speed classes](https://www.kingston.com/blog/personal-storage/memory-card-speed-classes).
+
+## Relayed by another session (bell-big-plans, 2026-12-25, about 22:37)
+
+Jason's Raspberry Pi 5 (8 GB, Debian 13) is running, and another session can log in to it. It passed on that Jason told that session he approves of what this project wants to do on it.
+
+## Response 2026-12-25 22:37 - 22:39 Claude Opus 5.6
+
+The session with access to the Pi has been asked to run the recorder's trial: about 5 minutes at two paces, then ten minutes at the board's pace, as long as a flight. It has the file, its check sum, the commands and how each step is undone, and was
+asked to go by Jason's own words to it, above all for the one line that needs administrator rights. The trial's script now names the memory card and the Pi's own word on heat and low voltage, and can run without those rights.
+
+No result yet.
