@@ -1891,3 +1891,5 @@ The card writes about 75 MB/s, three times what we need. Over the cable, the Pi'
 ### Still not tried
 
 The real FPGA board sending to the Pi, the warmer air under the pod, vibration, and the power cut in mid-recording.
+
+(The other session then confirmed: the Pi is cleaned up, its setting is as before. It added that the 77 C had not been seen to level off, and that it does not know whether this Pi has a cooler. Jason was asked whether it has one.)

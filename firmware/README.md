@@ -38,7 +38,7 @@ was lost in any of these:
 - **The longest wait, half a second, is our own doing**: the recorder pushes 32 MB out at a time, and at 75 MB/s that takes 0.43 s. No pause of the card's own stands out beside it, in ten minutes. What waits in memory meanwhile, 12 MB, is 2 % of
   the room there is.
 - Over the cable the Raspberry Pi's network counters show 1,338,133, 2,340,957 and 1,336,894 packets, exactly as many as the other computer sent, and no damaged frame in the first two (not read in the third).
-- Recording alone, it stayed between 44 and 57 C in the open air. **With three processors busy it was at 77 C after two minutes**, with no word of low voltage or heat yet. So recording needs no cooler that we know of; an image or a quick look made
+- Recording alone, it stayed between 44 and 57 C in the open air. **With three processors busy it was at 77 C after less than two minutes and not seen to level off**, with no word of low voltage or heat yet. So recording needs no cooler that we know of; an image or a quick look made
   in flight does, or has to wait for the landing.
 
 **What this does not say.** Another card may be slower: Raspberry Pi's own A2 cards wrote 40 and 73 MB/s in a Raspberry Pi 5 and a SanDisk Edge of class A1 only 20
