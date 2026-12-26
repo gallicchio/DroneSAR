@@ -34,6 +34,7 @@ Perhaps not, and a pod without one is lighter and some 22 mm less high. What is 
 So it is the card that decides, and 100 MB is too short a test: many cards are fast until a small quick part of them is full. The trial here writes 1.5 GB at the stream's pace and then 2.7 GB at the X-band's:
 
     python3 firmware/test/try_recorder.py FOLDER            FOLDER on the disk to be tried; 4 minutes; removes what it wrote
+    python3 firmware/test/try_recorder.py FOLDER --seconds 600 --pace 1       as long as a flight: 15.4 GB
 
 It needs no board and no network: `test/stand_in.py` plays the digitizer in the same computer. Every byte is read back and compared. To try the Ethernet as well, `stand_in.py` runs on a second computer at the other end of a cable
 and `--from ADDRESS` names it. That tries the recorder and never the board.
