@@ -292,6 +292,10 @@ for each patch and polarization, fed from the back.
 |---|---|
 | [![The pod from behind](docs/images/pod_back.png)](docs/images/pod_back.png) | [![The pod under a hexacopter](docs/images/pod_flying.png)](docs/images/pod_flying.png) |
 
+[![The pod under the battery of a Tarot X6, hung from its two rails by four arms and a plate](docs/images/pod_x6_front.png)](docs/images/pod_x6_front.png)
+
+On the first aircraft, a Tarot X6, four printed arms on the ends of its two rails carry a plate under the battery, and the pod is screwed under that plate. The legs, the battery and its hangers are blocks here at estimated places.
+
 The solids in these pictures are the ones that a script tests for clashes. [docs/MECHANICS.md](docs/MECHANICS.md) has the choices, the leads, the
 heat and the weight.
 

@@ -3,10 +3,11 @@
 **Drawn and checked against itself on 2026-12-24; nothing is printed, bought or weighed.** The boards on each other, the plate that takes the head's heat, the
 two antenna panels, every lead, and what meets the aircraft. The numbers are computed by `mech/pod.py` from the boards' own files and `mech/settings.json`.
 
-    python3 mech/build.py            the solids, the clash check at three tilts, lengths, bends, weight, the printed parts (45 s)
-    python3 mech/prove.py            plants ten faults and sees that the check finds them (40 s)
+    python3 mech/build.py            the solids, the clash check at three tilts, lengths, bends, weight, the printed parts (1 min)
+    python3 mech/prove.py            plants 15 faults and sees that the check finds them (1 min)
     python3 tools/render_stack.py    the pictures below (KiCad's export and Blender); quick: rough ones
     ~/.local/micromamba/envs/em/bin/python sim/plate.py     the heat plate (2 s)
+    ~/.local/micromamba/envs/em/bin/python sim/x6_plate.py  does the plate under the Tarot shake in the propellers' band? (5 s)
 
 | the stack | the same, drawn apart, from underneath |
 |---|---|
@@ -110,12 +111,12 @@ air's part is a guess), with 40 C around it:
 
   | | nearest to the beam's middle | away |
   |---|---|---|
-  | propellers | 25 degrees, straight above | 65 cm |
-  | the two forward arms and their motors | 26 degrees | 45 cm |
-  | the middle's plates | 51 degrees | 12 cm |
-  | legs, to the left and right | 62 degrees | 35 cm |
+  | propellers | 34 degrees, straight above | 63 cm |
+  | the two forward arms and their motors | 38 degrees | 44 cm |
+  | legs' feet, to the left and right | 64 degrees | 22 cm |
+  | the rails | 81 degrees | 12 cm |
 
-  So nothing is in the main beam and the propellers are on its upper shoulder. Their echo comes from under 1 m, at a kilohertz or so, where the head's high-pass
+  So nothing is in the main beam, and the propellers are well above it (computed with the pod on its plate under the battery, 2026-12-25; closer under the belly they were at 25 degrees). Their echo comes from under 1 m, at a kilohertz or so, where the head's high-pass
   filters take it out. To be looked for in the first recordings.
 
 ![the pod under a sketch of a hexacopter, the half-power beams in blue](images/pod_flying.png)
@@ -158,31 +159,47 @@ not on that body: the vector from it to the panels has to be measured (to a cent
 The top plate has holes at 30.5 by 30.5 mm (M3) for a small frame and four slots each side for rail clamps or damper balls.
 The pod is 320 mm along the track, 125 across and 99 high.
 
-### The Tarot X6: hang the pod from the rails' ends, below the battery plate
+### The Tarot X6: four arms from the rails' ends, a plate below the battery
 
-Two carbon tubes run from nose to tail under the X6's belly. The battery plate hangs between them, on their middle, by four small rubber-ringed clamps of its own.
+| the pod under the Tarot's battery, from the side that is looked at | from behind |
+|---|---|
+| ![the pod hung from the rails, from the front](images/pod_x6_front.png) | ![the same from behind](images/pod_x6_back.png) |
+
+*Rails, battery, hangers and legs are blocks at measured or estimated places, the legs cut short for the picture. Everything else is as it would be made.*
+
+Two carbon tubes run from nose to tail under the X6's belly. The battery plate hangs between them, on their middle, by four small rubber-ringed clamps of its own. (Jason has two of these aircraft; this is the one without a
+payload on it, and the one that will carry the radar: 2026-12-25.)
 
 | | mm | how it is known |
 |---|---|---|
-| between the rails' centres | **165** | Jason's ruler, 2026-12-25; read off his photograph by the ruler's own lines: 165.8. Shops' listings (as a search engine reads them; the pages refuse scripts) give 165 for Tarot's X4, X6 and X8, and 155 for the T series and DJI's S800 |
+| between the rails' centres | **165** | Jason's ruler, 2026-12-25; read off the photograph by the ruler's own lines: 165.8. Shops' listings (as a search engine reads them; the pages refuse scripts) give 165 for Tarot's X4, X6 and X8, and 155 for the T series |
 | the tube | **12.0** outside | the same photograph: 12.0 and 11.7. Listings of parts for these rails say 12 |
+| the rubber ring's seat | **a hole of 19.2 in a web of 4.2** | measured in the model of the arms that hang a payload from Jason's other X6 |
 | the battery plate | 198 by 154 | listings of TL8X017; others say 197 by 163. **Not measured**, nor that this is the plate |
-| between the legs, at the rails' height | some 230 to 255, centre to centre | an estimate from two photographs. **To measure** |
+| from a rail down to the lowest thing under the battery | 40 | a guess from photographs. **To measure: the arms' length hangs on it** |
+| between the legs, at the rails' height; a leg's thickness | 230 centre to centre; 24 | estimates from two photographs (230 to 255). **To measure** |
+| a rail's length; rail to ground | 300; 320 | a guess; a shop's listing. **To measure** |
 
-**Recommended: four arms, one on each end of each rail beyond the battery plate, down to a flat plate under the battery, and the pod's mount screwed under that plate.** Another X6 of Jason's carries a payload of a similar size in just this way.
+**Four arms, one near each end of each rail beyond the battery plate, down to a flat plate under the battery, and the pod's mount screwed under that plate** (`mech/x6.py`).
 
 - **Not from the battery plate.** It hangs on small rubber rings chosen for a battery, its strap goes round underneath, and the pod would have to come off, or shift, at each change of the battery. A shift is an error in where the antennas are.
 - **Rubber belongs between arm and rail**: Tarot's 12 mm silicone rings in the arms' eyes. That is the damper this page asks for, between the pod and the aircraft and nowhere inside the pod. The price is that the pod swings by a little against the GNSS antenna.
-- **The arms can be printed or bought.** Tarot's TL8X026, an aluminium hanger 88 mm long for a 12 mm ring and tube with two holes 14 mm apart, looks like the part that holds these same rails to the belly. Turned over, ring on the rail and foot down, four
-  of them would be stiffer than plastic and do not creep in the sun. Whether they are long enough depends on the battery.
-- **The flat plate keeps the pod free of the aircraft**: another frame needs another plate and not another pod.
+- **The rings hold along the rail by friction alone**: a cable tie or a clamp on the rail against each eye, outside it, keeps the pod from walking off, and a short lanyard to the belly catches it if an arm breaks. Neither is drawn.
+- **The arms are our own, 60 mm from the rail to the plate.** The other X6's arms were looked at first. They are somebody else's drawing, kept in a repository under the GPL, which this one's licence cannot take in, so only the ring's seat is the same: a fact of the ring's.
+  They would be the wrong ones too: 110 mm long, which takes 50 mm more of the room above the ground, and bowed 33 mm outward, which puts their feet where this aircraft's legs are. Ours are straight, with the flat side inward.
+- **One arm four times**, 23 g, printed lying on its flat side so that the layers run from the eye to the foot and the weight does not pull them apart. Tarot's TL8X026, an aluminium hanger 88 mm long, may do instead, turned over; that needs a longer drop.
+- **The plate is 6 mm plywood**, cut by laser or router from `mech/print/x6_plate.step`. Thinner shakes at the propellers' rate ([below](#stiffness-by-hand)). Not carbon, this near to the antennas. It keeps the pod free of the aircraft: another frame needs another plate and not another pod.
+- **It takes up what the estimates are wrong by.** The arms' feet sit in slots (180 to 220 mm apart along the rails) and the eyes slide on the rails. What it cannot take up is the drop.
 
-**The legs decide where along the rails.** They stand left and right, closer together than the pod is wide (320). The pod's middle, less than 200 wide with its plugs and loops, goes between them; its two wings, the panels and their tubes, go in front of
-them. In the model everything wider than 200 mm stands at least 36 mm forward of the pod's middle, except the lead RX 2, which loops back to 0 and out to 136. So the pod's middle goes 30 mm or more forward of the legs, and the arms' eyes slide on the
-rails to where the balance comes right. The clash check does not know the legs yet: it will when they are measured. Below, the pod ends some 150 to 170 mm under the rails (an estimate, by how far down the battery reaches); a shop's listing gives 320 from
-rail to ground.
+**The legs and the antennas decide where along the rails.** The legs stand left and right, closer together than the pod is wide (320). The pod's middle goes between them, and its two wings, the panels and their tubes, in front of them.
+At 30 mm forward of the rails' middle that was free of clashes, and wrong: the steel screws of the front feet stood 11 to 15 mm in front of the antennas' faces, just above their upper edge, and an upright screw there picks up V and sends it out again. A clash check
+does not see that, so it now asks for metal before a panel as well. **At 45 mm forward they are behind the faces at every lean.** The leads are then well clear of the legs; what comes nearest is the plate's edge, 37 mm. The price is balance: pod and
+hangings pull the aircraft's middle forward by some 4 mm, which a battery of 2 kg takes back by going 15 mm toward the tail (estimates).
 
-**Still to measure:** the list is in [TO_FETCH.md](TO_FETCH.md). What is under the 650-class frame is not known either.
+The pod's lowest point is then 163 mm below the rails, some 157 above the ground if the listing's 320 is right.
+
+**Before printing**, measure the six lengths in [TO_FETCH.md](TO_FETCH.md), put them into `mech/settings.json` under `x6`, and run `mech/build.py`. The check passes with four of the estimates wrong at once to the bad side (legs 25 mm closer and 4 thicker,
+the battery 14 mm lower, the rails' hangers 1 mm nearer to each arm), so the shape should stand and only numbers move. What is under the 650-class frame is not known either.
 
 ## Weight
 
@@ -197,6 +214,7 @@ rail to ground.
 | the head with frames and covers; the digitizer; the Raspberry Pi 5 | 141 | estimates: 50, 45, 46 |
 | GNSS module 7, its antenna and lead 40, converter 12, Ethernet lead 10, battery's plug and lead 15 | 84 | the module: SparkFun's listing; the rest estimates |
 | **together** | **514** | |
+| for the Tarot: four arms 90, the plate 127, screws and rings 20 | 237 | volume; the last an estimate |
 
 **That is over the 350 g that [PLAN.md](../PLAN.md) set for a 7-inch aircraft.** On the Tarot it does not matter. What would bring it down: printed parts with ribs, thinner tubes, and the Raspberry Pi as a compute module.
 
@@ -205,20 +223,34 @@ rail to ground.
 - The tubes carrying the panels: some 450 Hz (two glass tubes 10 by 8 mm, 35 GPa, 50 g a panel at 54 mm from the plate). Not the weak place.
 - **The side plates are**: 5 mm of PETG, swaying along the track with both panels on them, come to about 140 Hz, inside a multirotor's 50 to 200 Hz. In carbon-filled nylon or PETG some 200 Hz; as 3 mm aluminium
   about 390. Print the first pair to try the fit, and tap it with the panels on before it flies.
+- **The plate under the Tarot's battery** (`sim/x6_plate.py`, finite elements, checked on a square plate with a known answer). An 18 inch propeller turns some 44 to 62 times a second here and its two
+  blades pass at twice that (an estimate from the thrust). The lowest mode with the pod on it, feet free to tilt ... held flat:
+
+  | plate | g | Hz | |
+  |---|---|---|---|
+  | 3 mm birch plywood | 65 | 36 ... 44 | just under the propellers' rate |
+  | 3 mm glass-fibre laminate | 177 | 54 ... 65 | on it |
+  | **6 mm birch plywood** | **130** | **102 ... 123** | well over it, but where the blades pass |
+  | 9 mm birch plywood | 195 | 185 ... 224 | over both |
+
+  Thickness buys more than material does: stiffness goes with its cube. **What this does not know is the rubber rings**, whose stiffness nobody gives. They are softer than the plate and may bring the whole
+  down to the propellers' rate again. To be measured: hang the pod, tap it, and read the digitizer's motion sensor. If it rings between 40 and 125 Hz, 9 mm plywood or other rings come before the first flight.
 
 ## What the check sees, and what it does not
 
 It takes every part of the head and of the digitizer as a box from the board file with a height from a table, the connectors from their makers' drawings, the
 Raspberry Pi from its maker's drawing ("all dimensions are approximate"), and looks for two bodies nearer than 0.4 mm that are not meant to touch. It does not know tolerances, how a print shrinks, fingers and wrenches, or
-the heights that are only an estimate (the plugs' lengths, the converter, the GNSS module's holes: marked in `mech/parts.py`).
+the heights that are only an estimate (the plugs' lengths, the converter, the GNSS module's holes: marked in `mech/parts.py`; all of the Tarot but its rails: `mech/x6.py`). It also asks what metal stands behind
+a panel's feed lines, and what metal stands before its face.
 
-It has found, so far: the sketch's Ethernet jack and XT60 facing into the board; panels too close for the side plates at 200 mm; two transmit leads through each other; the converter inside the Raspberry Pi's card.
+It has found, so far: the sketch's Ethernet jack and XT60 facing into the board; panels too close for the side plates at 200 mm; two transmit leads through each other; the converter inside the Raspberry Pi's card; the screws of the Tarot's front arms 11 to 15 mm in
+front of the antennas' faces.
 
 ## Open
 
 1. **The digitizer is still being laid out.** The check runs on its board file as it is each time; when a connector or its edge moves, run it again. The board is 8 mm deeper to the south than the head
    (100 by 66 mm), and fits.
-2. The arms and the plate for the Tarot: their shape is chosen (above), not drawn, for want of six lengths; the frame of a 7-inch aircraft if one is chosen.
+2. The arms and the plate for the Tarot are drawn (above) on estimates: six lengths are to be measured before they are printed. The frame of a 7-inch aircraft if one is chosen.
 3. The plugs, the converter, a drive for the Raspberry Pi (its board goes under the Raspberry Pi and adds some 22 mm): choose, measure, put into `mech/parts.py`.
 4. A cover against rain and dust. None is drawn; it must not close the gap's north side, nor lie in front of the panels.
 5. Print one set, screw the bare boards in, bend the first lead over it.

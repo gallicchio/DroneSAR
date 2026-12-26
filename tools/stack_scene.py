@@ -25,10 +25,10 @@ LOOK = {
     "brass": ((0.86, 0.62, 0.28), 1, 0.30, 0), "gold": ((0.95, 0.70, 0.30), 1, 0.22, 0), "gold plate": ((0.95, 0.70, 0.30), 1, 0.22, 0),
     "yellow": ((0.80, 0.50, 0.015), 0, 0.42, 0), "green": ((0.02, 0.45, 0.06), 0, 0.35, 0), "clear": ((0.80, 0.83, 0.85), 0, 0.15, 0.7),
     "cable": ((0.022, 0.050, 0.16), 0, 0.45, 0), "coax": ((0.015, 0.045, 0.20), 0, 0.40, 0), "print": ((0.045, 0.047, 0.052), 0, 0.62, 0), "pad": ((0.28, 0.42, 0.55), 0, 0.7, 0),
-    "tube": ((0.60, 0.58, 0.44), 0, 0.35, 0), "laminate": ((0.62, 0.58, 0.42), 0, 0.5, 0), "thin board": ((0.012, 0.16, 0.06), 0, 0.30, 0), "patch": ((0.93, 0.62, 0.35), 1, 0.30, 0), "airframe": ((0.13, 0.14, 0.16), 0, 0.42, 0), "beam": ((0.10, 0.45, 0.95), 0, 0.6, 0), "propeller": ((0.05, 0.05, 0.06), 0, 0.5, 0), "carbon": ((0.02, 0.02, 0.022), 0, 0.35, 0), "red wire": ((0.55, 0.01, 0.01), 0, 0.5, 0),
+    "tube": ((0.60, 0.58, 0.44), 0, 0.35, 0), "laminate": ((0.62, 0.58, 0.42), 0, 0.5, 0), "thin board": ((0.012, 0.16, 0.06), 0, 0.30, 0), "patch": ((0.93, 0.62, 0.35), 1, 0.30, 0), "airframe": ((0.13, 0.14, 0.16), 0, 0.42, 0), "beam": ((0.10, 0.45, 0.95), 0, 0.6, 0), "propeller": ((0.05, 0.05, 0.06), 0, 0.5, 0), "wood": ((0.62, 0.44, 0.25), 0, 0.55, 0), "carbon": ((0.02, 0.02, 0.022), 0, 0.35, 0), "red wire": ((0.55, 0.01, 0.01), 0, 0.5, 0),
 }
 # view -> azimuth of the camera (0: from the header's edge, the south; 90: from the receive jacks, the east), its height, lens in mm
-VIEWS = {"above": (-38, 27, 90), "below": (-38, -28, 90), "side": (-90, 4, 120), "pod": (150, 22, 90), "podback": (-30, 24, 90), "podside": (90, 2, 120), "flying": (142, 11, 70), "apart": (-38, -30, 90), "panel": (36, 18, 100), "panelback": (152, 16, 100)}
+VIEWS = {"above": (-38, 27, 90), "below": (-38, -28, 90), "side": (-90, 4, 120), "pod": (150, 22, 90), "podback": (-30, 24, 90), "podside": (90, 2, 120), "flying": (142, 11, 70), "x6": (148, 16, 90), "x6back": (-32, 24, 90), "apart": (-38, -30, 90), "panel": (36, 18, 100), "panelback": (152, 16, 100)}
 # the picture "apart": how far each thing is moved up or down, by the beginning of its name; a board by its own name
 APART = {"head": 62, "header": 62, "heat": 34, "washer": 34, "standoff head": 16, "digitizer": 0, "socket": 0, "J": 0, "standoff digitizer": -26, "carrier": -40, "standoff pi": -52,
          "screw pi low": -92, "screw pi": -30, "nut": -54, "converter": -52, "pi ": -72}

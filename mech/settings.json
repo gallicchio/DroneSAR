@@ -109,5 +109,32 @@
  "beam": [
   37,
   36
- ]
+ ],
+ "x6": {
+  "rails": 165.0,
+  "drop": 60.0,
+  "arms": 200.0,
+  "forward": 45.0,
+  "plate_t": 6.0,
+  "waist": 76.0,
+  "legs_room": 40.0,
+  "window": [
+   -39.0,
+   -15.0,
+   39.0,
+   27.0
+  ],
+  "rail_long": 300.0,
+  "hangers": 170.0,
+  "belly": 50.0,
+  "battery_plate": [
+   198.0,
+   154.0
+  ],
+  "battery_low": 40.0,
+  "legs": 230.0,
+  "leg_d": 24.0,
+  "leg_slope": 0.18,
+  "ground": 320.0
+ }
 }

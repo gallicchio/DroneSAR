@@ -91,9 +91,10 @@ each step himself.
     python3 firmware/test/try_board.py PORT      the controller on the real board without a head (half a minute; sim: the same steps simulated, 2 min). **The board is another project's: ask its session first**
     cd firmware && python3 -m dronesar_head.lmx2491     the synthesizer's registers for the sweep, and the quiet start frequencies
     python3 tools/render.py          the README's pictures of the board as it is now, by KiCad's export and Blender (minutes; quick: rough ones in head/build/render; sheets: the schematic's)
-    python3 mech/build.py            the pod: solids from the boards' own files and mech/settings.json, clashes at three leans, leads, weight, the parts to print (45 s)
-    python3 mech/prove.py            plants ten faults in the pod and sees that the check finds them (40 s)
-    python3 tools/render_stack.py    pictures of the stack, the pod, a panel (stack, pod, flying, panel; quick: rough, in head/build/render). Run mech/build.py first
+    python3 mech/build.py            the pod: solids from the boards' own files and mech/settings.json, clashes at three leans, metal before and behind the panels, leads, weight, the parts to print (1 min)
+    python3 mech/prove.py            plants 15 faults in the pod and sees that the check finds them (1 min)
+    $EM sim/x6_plate.py              does the plate that hangs the pod from the Tarot X6 shake at the propellers' rate? (5 s, after mech/build.py)
+    python3 tools/render_stack.py    pictures of the stack, the pod, a panel (stack, pod, flying, x6, panel; quick: rough, in head/build/render). Run mech/build.py first
     $EM sim/plate.py                 the heat plate as drawn: the amplifier's temperature in the stack (2 s)
     python3 digitizer/gen/circuit.py the digitizer's circuit: checks, power tree (1 s)
     python3 tools/prove_digitizer.py plants faults in it (5 s); sweep: exchanges every two neighbouring pins (15 s)
@@ -120,7 +121,7 @@ each step himself.
 **The tutorial is in `README.md` ("How a flight becomes an image") and its scripts in `tutorial/`**: `radar.py` (the farm, the samples, the focusing), `bounce.py` (waves on the ground, FDTD, checked
 against Fresnel), `scene_farm.py` and `stills.py` (Blender, from the same farm), `fig_*.py` (the pictures, to `docs/images/sar/`), `panel_field.py` (the panel's near field, half an hour of openEMS).
 Everything in it is simulated, and it says so. What is made on the way lies in `tutorial/build/`, which git ignores.
-**The pod is `mech/`**: `settings.json` holds every choice, `parts.py` the bought bodies (each number says where it is from), `pod.py` the frame, the leads and the
+**The pod is `mech/`**: `settings.json` holds every choice, `parts.py` the bought bodies (each number says where it is from), `x6.py` what hangs it from the Tarot X6 (its rails are measured, the rest of the aircraft estimated), `pod.py` the frame, the leads and the
 check; the pictures are drawn from the same solids, so they show what was checked. When a board's edge, holes or tall parts change, run `mech/build.py`.
 **The digitizer is `digitizer/gen/`**: `circuit.py`, `dlib.py` (parts), `fpga.py` (balls), `wires.py` (the connections again, by pin number); it uses the head's `model.py` and `lib.py`,
 so a change to those is a change to both boards: run both circuits. **The head's circuit is `head/gen/circuit.py`** (parts in `lib.py`, their pins from the data sheets); the KiCad files are written

@@ -1659,3 +1659,44 @@ Two questions: which of the two X6 will carry the radar, and is there a file for
 With these I draw the arms and the plate, and check them against the legs, the battery and the beams.
 
 Sources: Jason's photographs; listings of Tarot TL8X017, TL96018, TL96014 and TL8X026 (Flying Tech, by the search engine's reading; [Zbotic](https://zbotic.in/product/tarot-mount-battery-plate-under-hanging-metal-parts/), read); `mech/build` for the pod's own measures.
+
+## Prompt 29 (2026-12-25, 15:49)
+
+> The one that will carry the radar is the one without the red arms. Of i have the red arm files, they should be under $HOME/DroneSDR
+
+(and, while the work ran:)
+
+> I've left.
+
+## Response 29 2026-12-25 15:49 - 16:07 Claude Opus 5.6
+
+**I found the red arms' file, and drew new arms and a plate for the X6 that will carry the radar.** They clear the legs, the battery and both antenna beams, but on estimates: don't print them until the tape measure has been there.
+
+### The red arms
+
+- The file is `payloadConnector.stl` in that repository's `MechanicalSpring2025`. You put it there in March, from an e-mail. That repository is under the GPL, which this one's licence can't take in, so I took only one fact from it: the seat of the rubber ring, a 19.2 mm hole in a web 4.2 mm thick.
+- They would be the wrong arms for this aircraft anyway. They are 110 mm long, which costs 50 mm of room above the ground, and they bow 33 mm outward, to where its legs are.
+
+### What is drawn
+
+- **Four equal printed arms**, straight, 60 mm from the rail to the plate, 23 g each.
+- **A plate of 6 mm plywood** under the battery, 191 by 274 mm, 127 g. The pod's mount screws under it.
+- With screws and rings that is some 240 g on top of the pod's 514 (computed and estimated, not weighed). The pod's lowest point is 163 mm below the rails, some 157 above the ground if the shop's 320 mm is right.
+
+### Two mistakes of mine that this turned up
+
+- **I had recommended the pod 30 mm forward of the rails' middle. It has to be 45.** At 30 nothing touched, but steel screws of the front arms stood 11 to 15 mm in front of the antennas' faces. The check now asks for metal there too.
+- **My first plate, 3 mm thick, would have shaken at the propellers' own rate**: 36 to 44 Hz in plywood, 54 to 65 in glass-fibre laminate, against some 44 to 62 turns a second. 6 mm plywood gives 102 to 123 Hz and is lighter than the laminate. The propellers' blades pass at 88 to 124 Hz, so 9 mm is the next step if it rings.
+  The rubber rings' stiffness is not known and will lower all of these: tap the hung pod and read the digitizer's motion sensor before the first flight.
+
+### How far it is checked
+
+Everything against everything, at three leans of the panels, now with the rails, the battery and the legs. 15 planted faults are all found. It still passes with four of the estimates wrong at once to the bad side, so I expect measuring to change numbers and not the shape.
+
+### For your next visit to the aircraft
+
+The six lengths are in `docs/TO_FETCH.md`. Two come first: from a rail's middle down to the lowest thing under the battery, strap included, since that sets the arms' length; and between the legs, inside to inside, at the rails' height and 150 mm lower.
+
+(One remark about another repository was made in chat only.)
+
+Sources: the STL in Jason's other repository (read only); `mech/build.py`, `mech/prove.py`, `sim/x6_plate.py`.

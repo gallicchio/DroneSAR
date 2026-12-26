@@ -20,6 +20,7 @@ from FreeCAD import Placement, Rotation, Vector as V
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import aircraft                                                         # noqa: E402
+import x6                                                               # noqa: E402
 import parts as P                                                       # noqa: E402
 
 BUILD = os.path.join(HERE, "build")
@@ -457,6 +458,14 @@ def mount():
     return s.removeSplitter()
 
 
+MOUNT_TOP = WEB["top"] + 3.0
+X6_HOLES = [(sx * 44.0, sy * 20.0) for sx in (-1, 1) for sy in (-1, 1)]        # of the mount's slots, those the X6's plate is screwed to
+
+
+def x6_hanger():
+    return x6.hanger(SET["x6"], MOUNT_TOP, [(sx * (WEB["x"] - 4.5), sy * (H / 2 - 3.5)) for sx in (-1, 1) for sy in (-1, 1)], X6_HOLES)
+
+
 def jack_out(kind, n):
     """A head's jack: its end face's middle and the way it points."""
     x, y = HEAD["parts"][n]["pads"][0][1:3]
@@ -528,7 +537,7 @@ def pod(tilt, drawn=False):
             out.append(("mount screw", "steel", P.rod(5.5, (sign * (WEB["x"] - 4.5), cy, WEB["top"] + 3.0), (sign * (WEB["x"] - 4.5), cy, WEB["top"] + 4.7))))
     if FENCE["t"]:
         out += fence(tilt)
-    out.append(("mount", "print", mount()))
+    out.append(("mount plate", "print", mount()))
     g = SET["gnss"]
     half_turn = Rotation(V(1, 0, 0), 180)
     out += P.moved(P.gnss_module(), Placement(V(g[0], g[1], WEB["top"] - 4.0 - 1.6), half_turn))
@@ -576,7 +585,7 @@ MEANT = [("pi ", "pi "), ("tx panel", "tx panel"), ("rx panel", "rx panel"), ("p
          ("carrier", "nut"), ("nut", "standoff"), ("carrier", "screw pi"), ("standoff pi", "screw pi"), ("standoff pi", "pi "), ("screw pi", "pi "), ("header", "socket"), ("socket", "J2"), ("header", "J20"),
          ("header", "board"), ("socket", "board"), ("J3", "J3"), ("J1", "J1"), ("J3", "digitizer board"), ("J1", "digitizer board"), ("J3", "rj45"), ("rj45", "rj45"), ("rj45", "ethernet"), ("rj45", "pi ethernet"),
          ("gnss", "gnss"), ("lead", "sma"), ("head J", "sma"), ("jack", "sma"), ("panel jack", "sma"), ("TX H", "TX H"), ("TX V", "TX V"), ("RX 1", "RX 1"), ("RX 2", "RX 2"), ("head", "head"),
-         ("digitizer", "digitizer"), ("rx patch", "rx "), ("tx patch", "tx "), ("converter", "carrier"), ("side plate", "nut"), ("collar", "nut"), ("fence", "fence"), ("fence", "tube")]
+         ("digitizer", "digitizer"), ("rx patch", "rx "), ("tx patch", "tx "), ("converter", "carrier"), ("side plate", "nut"), ("collar", "nut"), ("fence", "fence"), ("fence", "tube"), ("x6", "x6"), ("x6 plate", "mount plate"), ("x6 mount nut", "mount plate"), ("x6 ring", "aircraft rail"), ("x6 ring", "aircraft hanger"), ("aircraft", "aircraft")]
 
 
 def meant(a, b):
@@ -630,6 +639,27 @@ def behind_panels(things, tilt):
     return out
 
 
+def before_panels(things, tilt):
+    """Metal in front of a panel's patches and near them, among what is added for an aircraft: [(which panel, body, mm in front of the patch board, mm outside the panel's edge)].
+    Counted: what stands within 60 degrees of straight ahead as seen from the panel's nearest edge. What is level with the board or behind it is not in the way."""
+    s, front = PANEL["size"] / 2, PANEL["gap"] + PANEL["tp"]
+    out = []
+    for sx, n in ((-1, "tx"), (1, "rx")):
+        back = tilted(sx * A["spacing"] / 2, tilt, n == "rx" and A["rx_turned"]).inverse()
+        for name, colour, body in things:
+            if colour not in ("steel", "aluminium", "brass", "airframe", "carbon", "grey") or name.startswith(("aircraft leg",)):
+                continue
+            worst = None
+            for p in body.tessellate(0.5)[0]:
+                q = back.multVec(p)
+                ahead, beside = q.z - front, math.hypot(max(abs(q.x) - s, 0), max(abs(q.y) - s, 0))
+                if ahead > 0 and beside < ahead * math.tan(math.radians(60)) and (worst is None or ahead > worst[0]):
+                    worst = (ahead, beside)
+            if worst:
+                out.append((n, name) + worst)
+    return out
+
+
 def weigh(things):
     """What the pod weighs, from the solids' volumes and a list of what is bought whole."""
     g = {}
@@ -661,7 +691,7 @@ def write_printed(folder, tilt):
     beside = Rotation(V(0, 1, 0), 90)
     c = collar(1, tilt)[0][2]
     made = {"carrier": (carrier(), down), "arm_x4": (arm(), beside), "side_west": (side(-1), beside), "side_east": (side(1), beside.inverted()), "collar_x2": (c, beside), "fence_ring_x2": (holder(1), beside), "fence": (fence_sheet(), beside),
-            "mount": (mount(), Rotation()), "heat_plate": (plate()[0], Rotation())}
+            "mount": (mount(), Rotation()), "heat_plate": (plate()[0], Rotation()), "x6_arm_x4": (x6.arm(SET["x6"]["drop"]), Rotation(V(0, 1, 0), -90)), "x6_plate": (x6_hanger()[0][2], Rotation())}
     for n, (s, turn) in made.items():
         s = s.copy()
         s.Placement = Placement(V(0, 0, 0), turn).multiply(s.Placement)
@@ -669,7 +699,7 @@ def write_printed(folder, tilt):
         s.translate(V(-b.Center.x, -b.Center.y, -b.ZMin))
         if not s.isValid() or len(s.Solids) != 1:
             raise SystemExit("%s is not one sound solid (%d)" % (n, len(s.Solids)))
-        if n not in ("heat_plate", "fence"):
+        if n not in ("heat_plate", "fence", "x6_plate"):
             write_stl(os.path.join(folder, n + ".stl"), s)
         out = os.path.join(folder, n + ".step")
         s.exportStep(out)
@@ -688,10 +718,18 @@ def pictures(tilt):
     write_scene(os.path.join(BUILD, "pod"), hang + frame + l)
     stand = Placement(V(0, 0, 0), Rotation(V(1, 0, 0), 90))             # one panel by itself, upright, its front toward -y
     write_scene(os.path.join(BUILD, "panel"), P.moved(panel_drawn(), stand), {})
-    craft = aircraft.frame(WEB["top"] + 3.0 + 20.0)
+    q = SET["x6"]
+    craft = P.moved(aircraft.frame(MOUNT_TOP + q["plate_t"] + q["drop"] + q["belly"]), Placement(V(0, -q["forward"], 0), Rotation())) + x6.around(q, MOUNT_TOP)
+    frame += x6_hanger()
     places = [tilted(sx * A["spacing"] / 2, tilt, sx > 0 and A["rx_turned"]) for sx in (-1, 1)]
     cones = [("beam", "beam", aircraft.beam(m, SET["beam"][0] / 2, SET["beam"][1] / 2, 420.0)) for m in places]
     write_scene(os.path.join(BUILD, "flying"), hang + frame + l + craft + cones)
+    from FreeCAD import Vector
+    s = x6_hanger()[0][2]
+    top = max((f for f in s.Faces if abs(f.normalAt(0, 0).dot(Vector(0, 0, 1)) - 1) < 1e-6), key=lambda f: f.Area)      # the plate's outline, for sim/x6_plate.py
+    json.dump({"rings": [[[p.x, p.y] for p in w.discretize(Deflection=0.2)] for w in [top.OuterWire] + [w for w in top.Wires if not w.isSame(top.OuterWire)]], "t": q["plate_t"],
+               "feet": [[x, y, 1 if turned else -1] for x, y, _, turned in x6.places(q, MOUNT_TOP)], "holes": X6_HOLES, "screw_y": x6.ARM["holes"]}, open(os.path.join(BUILD, "x6_plate.json"), "w"))
+    write_scene(os.path.join(BUILD, "x6"), hang + frame + l + x6.around(dict(q, ground=170.0), MOUNT_TOP))      # the legs cut short: the picture is of the pod
     print("Of a hexacopter of 960 mm (a sketch), nearest to the middle of a beam %g by %g degrees wide:" % tuple(SET["beam"]))
     for n, (off, along, up, far) in sorted(aircraft.off_beam(craft, places).items(), key=lambda q: q[1][0]):
         print("  %-16s %3.0f degrees off (%+.0f along the track, %+.0f above the beam), %3.0f mm away" % (n, off, along, up, far))
@@ -717,9 +755,23 @@ def check(tilt, talk):
     whole = hang + pod(tilt) + l
     if talk:
         weigh(whole)
-    for d, a, b in clashes(whole + boards):
+    far = x6_hanger() + x6.around(SET["x6"], MOUNT_TOP)
+    if talk:
+        g = {c: sum(s.Volume for _, k, s in far if k == c) * 1e-3 for c in ("wood", "print")}
+        print("  for the Tarot X6: four arms %.0f g, the plate of %g mm plywood %.0f g, screws and rings some 20" % (g["print"] * DENSITY["print"], SET["x6"]["plate_t"], g["wood"] * 0.68))
+        q = SET["x6"]
+        low = min(s.BoundBox.ZMin for _, _, s in whole)
+        print("  under it: the pod's lowest point %.0f mm below the rails, %.0f above the ground (if the rails stand %.0f above it)"
+              % (MOUNT_TOP + q["plate_t"] + q["drop"] - low, q["ground"] - (MOUNT_TOP + q["plate_t"] + q["drop"] - low), q["ground"]))
+        for what in ("aircraft leg", "aircraft battery strap", "aircraft hanger"):
+            d, n = min((b.distToShape(s)[0], n) for m, _, b in far if m == what for n, _, s in whole + boards + [f for f in far if f[0].startswith("x6")] if not (what == "aircraft hanger" and "ring" in n))
+            print("    nearest to %-24s %5.1f mm: %s" % (what.replace("aircraft ", "its ") + ",", d, n))
+    for d, a, b in clashes(whole + boards + far):
         print("  %-9s %-34s %s" % ("%.2f mm" % d if d > 1e-6 else "OVERLAP", a, b))
         bad += d <= 1e-6
+    for n, body, ahead, beside in before_panels(far, tilt):
+        print("  METAL BEFORE: %s, %.1f mm in front of the %s panel, %.1f mm outside its edge" % (body, ahead, n, beside))
+        bad += 1
     own = ("TX H", "TX V", "RX 1", "RX 2")
     for n, body, d in behind_panels(whole + boards, tilt):
         lead_there = any(q in body for q in own)

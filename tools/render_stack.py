@@ -7,6 +7,7 @@
     docs/images/pod_front.png      the pod: the stack, the two antenna panels, the leads, from the side that is looked at
     docs/images/pod_back.png       the same from behind
     docs/images/pod_flying.png     the pod under a sketch of a hexacopter, with the two beams
+    docs/images/pod_x6_front.png   the pod hung from a Tarot X6's rails: four arms, a plate, the battery above it; pod_x6_back.png: from behind
     docs/images/panel_front.png    one antenna panel drawn apart, from the front: patches, air, the ground plane with its slots
     docs/images/panel_back.png     the same from behind: the two feed networks and the jacks
 
@@ -27,6 +28,7 @@ SKETCH = os.path.join(WORK, "sketch.kicad_pcb")
 # scene -> its pictures: view, file, size
 PICTURES = {"stack": (("above", "stack_above", 1800, 1350), ("below", "stack_below", 1800, 1350), ("apart", "stack_apart", 1500, 1800)), "pod": (("pod", "pod_front", 1800, 1200), ("podback", "pod_back", 1800, 1200)),
             "flying": (("flying", "pod_flying", 1800, 1200),),
+            "x6": (("x6", "pod_x6_front", 1800, 1350), ("x6back", "pod_x6_back", 1800, 1350)),
             "panel": (("panel", "panel_front", 1500, 1300), ("panelback", "panel_back", 1500, 1300))}
 OURS = ("RJ45", "HR911130A", "XT60")                                    # bodies mech/pod.py draws from the makers' drawings
 

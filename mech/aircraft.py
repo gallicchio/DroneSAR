@@ -1,7 +1,7 @@
 """A hexacopter the size of a Tarot X6 around the pod, for the picture and for one question: what stands in the antennas' beams? Run by mech/pod.py.
 
-**A sketch.** From shops' listings: 960 mm from motor to motor, a middle of 338 mm, arms of 370 mm, legs 395 mm high, propellers of 18 in. Everything else
-(tube sizes, heights, where the legs are fixed) is a guess until Jason holds a ruler to his. The aircraft's nose is the pod's +y: it looks at the ground that
+**A sketch.** From shops' listings: 960 mm from motor to motor, a middle of 338 mm, arms of 370 mm, propellers of 18 in. Tube sizes and heights are a guess. The rails, the battery
+and the legs are in mech/x6.py. The aircraft's nose is the pod's +y: it looks at the ground that
 is mapped and flies sideways, along x.
 """
 import math
@@ -9,7 +9,7 @@ import math
 import parts as P
 from FreeCAD import Vector as V
 
-SPAN, MIDDLE, LEGS, PROP = 960.0, 338.0, 395.0, 18 * 25.4
+SPAN, MIDDLE, PROP = 960.0, 338.0, 18 * 25.4
 
 
 def frame(belly):
@@ -30,13 +30,6 @@ def frame(belly):
         blade.rotate(V(0, 0, 0), V(0, 0, 1), math.degrees(t))
         blade.translate(V(r * c, r * s, z + 51))
         out.append(("aircraft blade", "airframe", blade))
-    for side in (-1, 1):                                                # legs to the left and the right: along the track
-        foot = belly - LEGS
-        out.append(("aircraft leg", "airframe", P.rod(16, (side * 120, 0, belly), (side * 190, 0, foot))))
-        out.append(("aircraft leg", "airframe", P.rod(12, (side * 190, -160, foot), (side * 190, 160, foot))))
-    for x in (-40, 40):                                                 # four dampers between the pod and the belly
-        for y in (-20, 20):
-            out.append(("aircraft damper", "white", P.rod(12, (x, y, belly - 20), (x, y, belly))))
     return out
 
 
