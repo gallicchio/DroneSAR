@@ -91,7 +91,7 @@ each step himself.
     $EM firmware/test/test_digi.py   the whole digitizer among models of its chips (2 min; prove: planted faults); test_core.py, test_net.py fast, gateware/test/test_ddc.py: its pieces, each with prove
     gateware/build.sh digi_top       the digitizer's bit file, its pins from digitizer/gen/fpga.py (6 min); bench_a: its core for ECP5-2ADC-2DAC. THREADS=4: faster
     python3 firmware/test/try_stream.py --port PORT --ip ADDRESS     that core on the real board: stream, echoes through the converters, clock lost, log (a minute; --long 60: more; sim: simulated first, 4 min)
-    python3 firmware/test/try_recorder.py FOLDER     can this computer record the stream? No board needed (4 min). A Raspberry Pi 5 can, to its card, with no drive (2026-12-25); **try each card before it flies**; test_record.py: the recorder's own test (20 s); stand_in.py: plays the digitizer
+    python3 firmware/test/try_recorder.py FOLDER     can this computer record the stream? No board needed (4 min). A Raspberry Pi 5 can, to its card, with no drive (2026-12-25); **try each card before it flies**; test_record.py: the recorder's own test (20 s); stand_in.py: plays the digitizer; try_heat.py, try_power_cut.py: for the Raspberry Pi
     cd firmware && python3 -m dronesar_rec.record ADDRESS FILE --seconds 60     a recording, with memory between the network and a disk that pauses
     cd firmware && python3 -m dronesar_rec.digitizer ADDRESS     the digitizer's rails, current and temperature; dronesar_rec.stream FILE: what is in a recording
     gateware/build.sh                the bench bitstream for ECP5-2ADC-2DAC (1 min; yosys, nextpnr-ecp5, ecppack); selfclk, selfclk_lock: the ones that need no head

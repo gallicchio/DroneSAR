@@ -39,7 +39,8 @@ was lost in any of these:
   the room there is.
 - Over the cable the Raspberry Pi's network counters show 1,338,133, 2,340,957 and 1,336,894 packets, exactly as many as the other computer sent, and no damaged frame in the first two (not read in the third).
 - Recording alone, it stayed between 44 and 57 C in the open air. **With three processors busy it was at 77 C after less than two minutes and not seen to level off**, with no word of low voltage or heat yet. So recording needs no cooler that we know of; an image or a quick look made
-  in flight does, or has to wait for the landing.
+  in flight does (a heat sink alone holds off the throttling for some 200 s of full load, says
+  [its maker](https://www.raspberrypi.com/news/heating-and-cooling-raspberry-pi-5/)), or has to wait for the landing.
 
 **What this does not say.** Another card may be slower: Raspberry Pi's own A2 cards wrote 40 and 73 MB/s in a Raspberry Pi 5 and a SanDisk Edge of class A1 only 20
 ([CNX Software](https://www.cnx-software.com/2024/11/19/raspberry-pi-ssd-kit-and-class-a2-microsd-cards-review-with-raspberry-pi-5/), iozone, 100 MB). So **try each card before it flies**:
@@ -47,5 +48,6 @@ was lost in any of these:
     python3 firmware/test/try_recorder.py FOLDER            FOLDER on the card to be tried; 4 minutes; removes what it wrote
     python3 firmware/test/try_recorder.py FOLDER --seconds 600 --pace 1       as long as a flight: 15.4 GB
 
-It needs no board and no network: `test/stand_in.py` plays the digitizer in the same computer. With `--from ADDRESS` it plays on a second computer at the other end of a cable. Nor was it tried with the real FPGA board, under the pod where
+It needs no board and no network: `test/stand_in.py` plays the digitizer in the same computer. With `--from ADDRESS` it plays on a second computer at the other end of a cable. `test/try_heat.py` says how warm the computer gets,
+bare and with a heat sink; `test/try_power_cut.py` what is left when somebody pulls the plug. Nor was it tried with the real FPGA board, under the pod where
 the air is warmer, on the aircraft's vibration, or with the power cut in mid-recording.

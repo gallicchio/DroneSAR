@@ -157,7 +157,24 @@ def whole(folder):
     return "%.1f MB/s, %.0f %% of a processor" % (r["rate"] / 1e6, 100 * r["cpu"])
 
 
-PARTS = [plain, holes, pause, one_thread, slow, full, whole]
+def cut(folder):
+    """try_power_cut.py's look() on a recording that ended as a power cut may end it: a torn packet, or empty blocks behind the good ones."""
+    import try_power_cut
+    s, rec, d, raw = run(folder, "cut.dsr", seconds=2.0)
+    path, n = os.path.join(folder, "cut.dsr"), rec.n
+    need(try_power_cut.look(path) == (n, n, 0), "whole: %s of %d" % (try_power_cut.look(path), n))
+    need(0 < d.safe <= d.written and d.safe % stream.SIZE == 0, "%d safe of %d" % (d.safe, d.written))
+    k = 20000 * stream.SIZE
+    for tail, want in ((raw[k:k + 700], (20000, 20000, 700)), (bytes(3 * stream.SIZE), (20000, 20003, 0)), (raw[k + stream.SIZE:k + 9 * stream.SIZE], (20000, 20008, 0)),
+                       (raw[k:k + 100] + bytes(stream.SIZE - 100), (20000, 20001, 0))):
+        with open(path, "wb") as f:
+            f.write(raw[:k] + tail)
+        got = try_power_cut.look(path)
+        need(got == want or raw[k + 4] == stream.LOG, "%s, not %s" % (got, want))
+    return "torn, empty and missing packets are found"
+
+
+PARTS = [plain, holes, pause, one_thread, slow, full, whole, cut]
 
 
 def one(k):

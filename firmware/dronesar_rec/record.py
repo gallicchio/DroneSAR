@@ -56,7 +56,7 @@ class Disk:
         self.f = None if path == "-" else open(path, "wb", buffering=0)
         self.room, self.sync = room, sync
         self.q, self.lock = queue.Queue(), threading.Lock()
-        self.waiting = self.most = self.written = self.refused = 0      # bytes, bytes, bytes, packets
+        self.waiting = self.most = self.written = self.safe = self.refused = 0      # bytes, but for the last: packets. safe: pushed out, a power cut leaves it
         self.slowest = self.busy = 0.0                                  # seconds: the longest single write, all of them
         self.error, self.tally = None, Tally()
         self.th = threading.Thread(target=self._run, daemon=True)
@@ -103,7 +103,7 @@ class Disk:
                         since += len(b)
                         if since >= self.sync:
                             os.fdatasync(self.f.fileno())
-                            since = 0
+                            since, self.safe = 0, self.written + len(b)
                         self.written += len(b)
                     except OSError as e:
                         self.error = e
