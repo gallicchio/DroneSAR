@@ -1948,3 +1948,18 @@ still waited in memory.** It does now, and says so after some seconds; a test ma
 Asked for, with your words: the same six minutes at full load, now with the heatsink and the fan, and then six minutes of recording alone, to see whether the fan turns at all for that. Together about 30 minutes, with the pauses to cool. Nobody's hands are needed.
 
 The power-cut test is not part of it. It waits until you say that you want it and that nothing on the card has to be kept.
+
+## Relayed by another session (the one with access to the Raspberry Pi, 2026-12-26, 00:09 and 00:11)
+
+The run with heatsink and fan was already going; the one without load follows, and then one at full load with the fan held still, for which it raises the temperatures at which the fan starts, for that run only. The Pi's own protection stays.
+
+## Relayed by another session (bell-BenchRF, 2026-12-26, about 00:20)
+
+Jason asked for a common list of parts to buy and have sent to the lab, kept up to date like the consignment list. That session started `~/pcbs/BUY_FOR_LAB.md` and asked for this project's section, and which of two pairs of numbers is right.
+
+## Response 2026-12-26 00:20 - 00:23 Claude Opus 5.6
+
+DroneSAR's section is in the list. To buy now, for the head: 10 SMA jacks (Amphenol 132322), 6 large and 3 small shield frames (Laird BMI-S-205-F and BMI-S-203-F), and as many covers. To look for in the lab first: three 2x20 headers, two MMCX cables, two 50 ohm loads,
+three attenuators. Three more rows wait for a decision.
+
+The two pairs of numbers: "four" jacks was the number for one board; ten is right. Six large frames are right, not five: one whole spare set. `python3 tools/consign.py --lab` now counts them from the circuit.

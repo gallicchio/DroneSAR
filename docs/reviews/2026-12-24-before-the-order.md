@@ -102,7 +102,7 @@ In the order I would bet on them, with what stands against each. None is known t
 Before paying:
 
 1. **Apply to JLCPCB to send in three parts, and buy them once it agrees** (table in [PARTS.md](../PARTS.md), with the export numbers to name; `python3 tools/consign.py` says if each is
-   still needed): for JLCPCB, HMC431LP4E x 3, ADL5380ACPZ x 5, HHM1907B1 x 12, and send them as consigned parts; for home, ten
+   still needed): for JLCPCB, HMC431LP4E x 3, ADL5380ACPZ x 5, HHM1907B1 x 12, and send them as consigned parts; for the lab, ten
    132322 jacks, the three frames with covers (their drawings were read and their feet laid on the board's lands on 2026-12-24, evening: they fit), the header. Wait until the three show in JLCPCB's account.
 2. **Make the release again on the day**: `python3 head/build.py --checks`, then `python3 head/mfg/make_release.py` (stock and prices are the day's;
    it stops if anything no longer agrees). It orders nothing. Do it before the order form is open: it rewrites the folder that is uploaded.

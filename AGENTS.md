@@ -118,7 +118,8 @@ each step himself.
     python3 sim/digitizer_power.py   its supplies: ripple, stability, heat (1 s)
     python3 tools/pick_passives.py   (or with: digitizer) a JLCPCB code for every resistor, capacitor and inductor (network)
     python3 tools/consign.py         which parts Jason must still buy and send to JLCPCB, asked of the circuit and of their shelf (10 s, network). **When one is applied for, bought,
-                                     sent, or the head is ordered, say so at its top (STATE, ORDERED)**: ~/pcbs/CONSIGNMENT.md, for all his boards, points here
+                                     sent, or the head is ordered, say so at its top (STATE, ORDERED)**: ~/pcbs/CONSIGNMENT.md, for all his boards, points here. --lab: what he solders himself and has sent to the lab
+                                     (LAB_BOUGHT at its top; ~/pcbs/BUY_FOR_LAB.md): **keep both lists true in the session that changes a part, a number or a decision**
     python3 tools/bom.py             the bill of materials with today's stock and price (network)
 
     python3 tutorial/make.py         everything the README's tutorial shows, made again: samples, images, waves, pictures (5 to 15 min; from=STEP: from there on)

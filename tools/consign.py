@@ -3,10 +3,11 @@
 
     python3 tools/consign.py             one line a part: NEEDED, CHECK, NOT NEEDED or shelf ok, and why (10 s, network)
     python3 tools/consign.py --offline   the same without JLCPCB's stock (1 s)
+    python3 tools/consign.py --lab       the parts that Jason solders himself and has sent to the lab: STILL TO BUY (exit 3) or NOTHING TO BUY (0); no network
     python3 tools/consign.py --test      can each answer come out? (no network)
 
 ~/pcbs/CONSIGNMENT.md, which gathers the parts of all of Jason's boards, sends its readers here: that file can go stale, this cannot, but for the
-two things no program can see. They are written below by hand, by whoever learns of them: ORDERED and STATE.
+things no program can see. They are written below by hand, by whoever learns of them: ORDERED, STATE and LAB_BOUGHT. `--lab` is what ~/pcbs/BUY_FOR_LAB.md points at.
 """
 import os
 import subprocess
@@ -19,6 +20,9 @@ BOARDS = 2                                              # assembled boards in th
 ORDERED = ""                                            # the day the head was ordered from JLCPCB, as 2027-01-31: from then on nothing here is needed
 # mpn -> how many to buy (the boards' and the spares), and how far it is: "to buy", "applied", "bought", "sent", "at JLCPCB"
 STATE = {"HMC431LP4ETR": (3, "to buy"), "ADL5380ACPZ-R7": (5, "to buy"), "HHM1907B1": (12, "to buy")}
+# what Jason solders himself: number -> how many to buy, spares among them. The covers go with their frames, one each.
+LAB = {"132322": 10, "BMI-S-205-F": 6, "BMI-S-205-C": 6, "BMI-S-203-F": 3, "BMI-S-203-C": 3, "PZ254V-12-40P": 3}
+LAB_BOUGHT = {}                                         # number -> how many were bought, as {"132322": 10}
 ORDERED_D = ""                                          # the same for the digitizer. It consigns nothing (2026-12-25); its short and thin parts are asked of its own release script
 THIN = {"LMX2491RTWR": 3, "LFCN-6000+": 3}                # on JLCPCB's shelf, but few: how many must be free there, one spare among them, or they are sent in too
 
@@ -43,7 +47,43 @@ def verdict(used, marked, buy, state, stock, ordered):
     return "NEEDED", "buy %d (the boards take %d); free at JLCPCB: %s" % (buy, used, "not asked" if stock is None else "%d" % stock)
 
 
+def lab(used, hand, bought):
+    """used: number -> how many the boards take; hand: the numbers that are soldered by hand; bought: LAB_BOUGHT. The lines, and whether something is still to buy."""
+    out, open_ = [], False
+    for mpn in sorted(set(LAB) | set(hand)):
+        need = used.get(mpn, 0)
+        buy = LAB.get(mpn, 0) if need else 0
+        left = max(0, buy - bought.get(mpn, 0))
+        if need and buy < need:
+            out.append("CHECK          %-14s the boards take %d, and LAB in tools/consign.py says %d" % (mpn, need, buy))
+            open_ = True
+            continue
+        out.append("%-14s %-14s %s" % ("STILL TO BUY" if left else "NOTHING TO BUY", mpn, "%d (the boards take %d; bought: %d)" % (left, need, bought.get(mpn, 0)) if need else "the circuit no longer has it"))
+        open_ |= bool(left)
+    return out, open_
+
+
+def by_hand():
+    """What the boards take of the parts soldered by hand, asked of the circuit: (number -> pieces, the numbers)."""
+    import circuit
+    import lib
+    used = {}
+    for i in circuit.build().parts.values():
+        if not i.dnp and (i.type.mpn in lib.HAND or i.type.mpn in LAB):
+            used[i.type.mpn] = used.get(i.type.mpn, 0) + BOARDS
+    for mpn in list(used):
+        if mpn.startswith("BMI-S-") and mpn.endswith("-F"):
+            used[mpn[:-1] + "C"] = used[mpn]
+    return used, set(lib.HAND) | {m[:-1] + "C" for m in lib.HAND if m.startswith("BMI-S-")}
+
+
 def test():
+    for want, used, bought in ((True, {"132322": 8}, {}), (False, {"132322": 8}, {"132322": 10}), (True, {"132322": 8}, {"132322": 9}), (True, {"132322": 12}, {"132322": 10}),
+                               (False, {}, {}), (True, {"NEW-1": 2}, {})):
+        got = lab(used, set(used), bought)[1]
+        print("%-4s to buy: %-5s %s %s" % ("ok" if got == want else "BAD", got, used, bought))
+        if got != want:
+            sys.exit(1)
     for want, a in (("NEEDED", (2, True, 3, "to buy", 2, "")), ("NEEDED", (2, True, 3, "to buy", None, "")), ("NOT NEEDED", (2, True, 3, "to buy", 2, "2027-01-31")),
                     ("NOT NEEDED", (0, True, 3, "to buy", 2, "")), ("NOT NEEDED", (2, False, 3, "to buy", 2, "")), ("CHECK", (2, True, 0, "", 2, "")),
                     ("CHECK", (4, True, 3, "to buy", 2, "")), ("CHECK", (2, True, 3, "at JLCPCB", 2, "")), ("CHECK", (2, True, 3, "to buy", 3, ""))):
@@ -62,6 +102,10 @@ def free(code):
 def main():
     if "--test" in sys.argv:
         return test()
+    if "--lab" in sys.argv:
+        out, more = lab(*by_hand(), LAB_BOUGHT)
+        print("\n".join(out))
+        sys.exit(3 if more else 0)
     import circuit
     import lib
     parts = [i.type for i in circuit.build().parts.values() if not i.dnp]
