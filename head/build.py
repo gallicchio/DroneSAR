@@ -23,7 +23,6 @@
 Steps that do not wait for each other run together. Those that need numpy, scipy or shapely run with EM_PYTHON (default: the "em" environment).
 """
 import concurrent.futures as cf
-import hashlib
 import os
 import re
 import subprocess
@@ -81,11 +80,10 @@ def stale_release():
     out = os.path.join(HERE, "mfg", "release")
     if not os.path.isdir(out):
         return ""
-    have = os.path.join(out, "made_from.txt")
-    now = hashlib.sha256(open(os.path.join(HERE, "hardware", "DroneSAR-C.kicad_pcb"), "rb").read()).hexdigest()
-    if os.path.exists(have) and open(have).read().strip() == now:
-        return ""
-    return "OLD    the files in head/mfg/release are not of this board: run head/mfg/make_release.py before sending anything"
+    sys.path.insert(0, os.path.join(os.path.dirname(HERE), "tools"))
+    import release_age
+    old = release_age.old("head", out, os.path.join(HERE, "hardware", "DroneSAR-C.kicad_pcb"))
+    return "" if old == "" else "OLD    head/mfg/release: %s. Run head/mfg/make_release.py before sending anything" % (old or "it was not finished")
 
 
 def main():

@@ -2,7 +2,7 @@
 """The digitizer's manufacturing release, for JLCPCB: everything to upload, in one folder. It orders nothing.
 
     python3 digitizer/mfg/make_release.py [--boards N] [--assembled N] [--refresh]      (default 5 and 2, JLCPCB's least; --refresh asks every stock again)
-    python3 digitizer/mfg/make_release.py --stale                                       is the release in the folder made from the board as it is now?
+    python3 digitizer/mfg/make_release.py --stale                                       is the release in the folder made from the board, and by the scripts, as they are now?
     python3 digitizer/mfg/make_release.py --shelf                                       the parts of which JLCPCB has few, asked now (tools/consign.py calls it)
 
 Writes digitizer/mfg/release/ (ignored by git: made again on the day of the order):
@@ -17,7 +17,7 @@ Writes digitizer/mfg/release/ (ignored by git: made again on the day of the orde
     DroneSAR-D_assembly_*.pdf           every designator
     cost_estimate.csv                   stock and price per code, with the time asked
     FABRICATION_NOTES.txt               JLCPCB's order form line by line, what to do before and after it, the cost both ways
-    made_from.txt                       the board file's sha256
+    made_from.txt                       the board file's sha256, and one over the scripts (tools/release_age.py)
 
 JLCPCB's Top is F.Cu, the board's LOWER face in the stack: nearly every part. Its Bottom is B.Cu: 27 capacitors and the head's socket.
 
@@ -69,6 +69,7 @@ H = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(H)
 import footprint_check as FC                                            # noqa: E402
 import jlc_api                                                          # noqa: E402
+import release_age                                                      # noqa: E402
 import parts_survey                                                     # noqa: E402
 import kienv                                                            # noqa: E402
 import check_order_notes                                                # noqa: E402
@@ -616,7 +617,7 @@ def build(boards=5, assembled=2, refresh=False, pcb=None, netlist=None, out=None
         faults.append("the board file changed while the release was made")
     if faults:
         raise SystemExit("FAILED:\n  " + "\n  ".join(faults))
-    open(os.path.join(out, "made_from.txt"), "w").write(B["sha"] + "\n")
+    open(os.path.join(out, "made_from.txt"), "w").write(release_age.stamp("digitizer", B["sha"]))
     if not quiet:
         print(text)
         print("land patterns: %s" % verdict[0])
@@ -624,14 +625,10 @@ def build(boards=5, assembled=2, refresh=False, pcb=None, netlist=None, out=None
 
 
 def stale():
-    """Is the release in the folder made from the board as it is now?"""
-    made = os.path.join(BI.RELEASE, "made_from.txt")
-    if not os.path.exists(made):
-        print("no release in the folder")
-        return 1
-    now = open(made).read().strip() == hashlib.sha256(open(BI.PCB, "rb").read()).hexdigest()
-    print("the release is of this board" if now else "THE RELEASE IS OF ANOTHER BOARD: make it again before it is ordered")
-    return 0 if now else 1
+    """Is the release in the folder made from the board, and by the scripts, as they are now?"""
+    old = release_age.old("digitizer", BI.RELEASE, BI.PCB)
+    print("no release in the folder" if old is None else "MAKE THE RELEASE AGAIN before it is ordered: " + old if old else "the release is of this board and of these scripts")
+    return 0 if old == "" else 1
 
 
 def shelf(boards=2):

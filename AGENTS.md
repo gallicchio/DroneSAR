@@ -65,6 +65,7 @@ each step himself.
     python3 tools/plot_layers.py     every layer as a picture: head/build/pdf/*.png; x0 y0 x1 y1 dpi for a closer look
     python3 head/mfg/make_release.py what JLCPCB is sent, with today's stock and cost (network; orders nothing)
     python3 digitizer/mfg/make_release.py    the same for the digitizer (2 min; --stale: is the release of this board?); prove_release.py: 28 planted faults, each must stop it
+    python3 tools/release_age.py     are the order's files as new as their board and their scripts? Both boards; the digitizer's --stale and head/build.py ask the same
     python3 tools/check_order_notes.py head/mfg/release/FABRICATION_NOTES.txt    the notes against JLCPCB's order form, line by line; the release stops on a fault. --form: its fields
     python3 head/gen/draw.py --only power        one sheet, as a picture to look at: head/build/sch_preview/power.png
     python3 sim/system_budget.py     the plan's numbers (standard library only)
@@ -87,7 +88,7 @@ each step himself.
                                      join.py: what tolerances do; anchor.py: the solver against a measured antenna. **After a change of the panel run mech/build.py too**
     python sim/image.py              raw data and the image it makes (numpy, matplotlib; 15 s)
     python sim/torchbp_check.py      the same data through torchbp and its autofocus (its top says how to install it; 20 s)
-    gateware/run_tests.sh            the head's controller, the host's drivers and the digitizer's gateware, simulated (7 min, numpy, scipy and Verilator for the digitizer's; all: the driver against the chips' models, 15 min more)
+    gateware/run_tests.sh            the head's controller, the host's drivers and the digitizer's gateware, simulated (7 min, numpy, scipy and Verilator for the digitizer's; all: the driver against the chips' models, 2 to 15 min more)
     $EM firmware/test/test_digi.py   the whole digitizer among models of its chips (2 min; prove: planted faults); test_core.py, test_net.py fast, gateware/test/test_ddc.py: its pieces, each with prove
     gateware/build.sh digi_top       the digitizer's bit file, its pins from digitizer/gen/fpga.py (6 min); bench_a: its core for ECP5-2ADC-2DAC. THREADS=4: faster
     python3 firmware/test/try_stream.py --port PORT --ip ADDRESS     that core on the real board: stream, echoes through the converters, clock lost, log (a minute; --long 60: more; sim: simulated first, 4 min)

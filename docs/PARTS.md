@@ -54,6 +54,38 @@ whether each is still needed; `~/pcbs/CONSIGNMENT.md` gathers them with those of
 
 Watch: LMX2491 (44 in stock), LFCN-6000+ (18).
 
+**Two ways to get the first three to JLCPCB** (its [help](https://jlcpcb.com/help/article/how-to-use-jlcpcb-global-sourcing-parts-service) [pages](https://jlcpcb.com/help/article/how-to-consign-parts-to-jlcpcb), read 2026-12-26; the terms side by side are in
+ai-pcb-design's `guide/parts/sourcing-and-choosing.md`):
+
+| | Global Sourcing: they buy the part from a distributor | Consigning: Jason buys it and sends it |
+|---|---|---|
+| where | Parts Manager, Order Parts, Global Sourcing Parts; search by the maker's number, choose the seller | Parts Manager, Consign Parts |
+| his work | choose, pay | a form for each part, a purchase, a parcel to their Hong Kong warehouse |
+| time | 1 to 3 business days of review, then 9 to 20 | 2 business days of review, then the shipping and Chinese customs |
+| cost beside the part | in the price, seen only in the account; some kinds, filters among them, 3 to 30 % duty | at least $10 handling, freight; duty and 13 % tax as a deposit |
+| cannot | be cancelled once paid | arrive before it is approved: the parcel may go back |
+
+**Look at Global Sourcing first.** It saves the parcel, the customs form and the deposit. Not known until someone looks in the account: whether it lists the three, at what price, and whether it takes the ADL5380 with its export number. Take the same
+numbers, spares included: when fewer than three pieces are missing on arrival they are refunded and not sent after. One part number must come whole from one side: not their shelf's two oscillators and one sourced.
+
+If they are consigned, the form asks for this:
+
+| | HMC431LP4ETR | ADL5380ACPZ-R7 | HHM1907B1 |
+|---|---|---|---|
+| maker | Analog Devices | Analog Devices | TDK |
+| description | voltage-controlled oscillator IC, 5.5 to 6.1 GHz | I/Q demodulator IC, 0.4 to 6 GHz | balun, 4.9 to 5.95 GHz, ceramic, 0402 |
+| application | hobby radar prototype | the same | the same |
+| pieces, price each | 3, $29.99 | 5, $17.96 | 12, $0.22 |
+| weight each | 0.15 g | 0.288 g | 0.07 g |
+| HS code, Chinese | 8517799000 | 8517799000 | 8504319000 |
+| export number | EAR99 | 5A991.b.1 | EAR99 |
+| country of origin; for a chip also where its wafer was made | not found: on the distributor's page or the bag | the same | China, by one listing of 2024 |
+
+Weights, codes and export numbers are LCSC's (2026-12-26), prices Digi-Key's of 2026-12-24. The price has to be what the invoice says.
+
+**Is a chip going out of production?** Asked on 2026-12-26 of Octopart's record of each maker's own status, for 33 parts: the head's and the digitizer's chips, the balun, the filters and the jack. 32 are in production. It has no status for the TDK filter
+DEA165538BT-2263A1-H, of which JLCPCB has 2,638. Analog Devices' notices of 2022 and 2025 that a search gave for the oscillator (PDN 22_0023, 25_0079, 25_0093) do not name it.
+
 62 of the 79 lines are not in JLCPCB's basic set, and each such line costs a feeder fee (about $3, from memory). That is as much as a board's
 parts, so before the order it is worth a pass to merge odd resistor values.
 

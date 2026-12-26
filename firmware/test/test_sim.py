@@ -18,7 +18,9 @@ from dronesar_head.ctrl import Head, HeadError     # noqa: E402
 from simbus import SimBus                          # noqa: E402
 
 GW = os.path.join(ROOT, "gateware")
-VVP = os.path.join(GW, "build", "cosim.vvp")
+ALT = "ALT" in sys.argv
+NAME = "cosim_alt" if ALT else "cosim"                  # each reading its own files: run_tests.sh runs the two side by side
+VVP = os.path.join(GW, "build", NAME + ".vvp")
 VERBOSE = "-v" in sys.argv
 PERIOD = 1100e-6
 fails = []
@@ -40,12 +42,12 @@ def build():
     os.makedirs(os.path.dirname(VVP), exist_ok=True)
     src = [os.path.join(GW, "test", "tb_cosim.v")] + [os.path.join(GW, "rtl", f) for f in ("head_spi.v", "head_ctrl.v", "clk_watch.v", "uart_bridge.v", "head_bench_top.v")]
     src += [os.path.join(GW, "test", "models", f) for f in ("head_model.v", "lmx2491_model.v", "pe43711_model.v")]
-    subprocess.run(["iverilog", "-g2005", "-o", VVP] + (["-DALT"] if "ALT" in sys.argv else []) + src, check=True)
+    subprocess.run(["iverilog", "-g2005", "-o", VVP] + (["-DALT"] if ALT else []) + src, check=True)
 
 
 def main():
     build()
-    bus = SimBus(VVP, log=os.path.join(GW, "build", "cosim.log"))
+    bus = SimBus(VVP, log=os.path.join(GW, "build", NAME + ".log"))
     h = Head(bus, sleep=bus.wait)
     seen = {}
 

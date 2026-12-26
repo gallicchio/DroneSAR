@@ -22,13 +22,13 @@ nobody has compared it by hand (READ_BY_HAND), a rating is below what the circui
 another stack-up than gen/stack.py, or the notes do not follow JLCPCB's order form line by line with a remark of 200 characters at most, or they choose
 impedance control and the zip has no impedance table (tools/check_order_notes.py; Jason, 2026-12-24). It orders nothing. After BenchRF's mfg/make_release.py.
 """
-import collections, csv, datetime, hashlib, json, math, os, re, shutil, subprocess, sys, zipfile
+import collections, csv, datetime, json, math, os, re, shutil, subprocess, sys, zipfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(os.path.dirname(ROOT), "tools"))
 sys.path.insert(0, os.path.join(ROOT, "gen"))
-import kienv, jlc_api, jlc_rotation, order_form, check_order_notes  # noqa: E401
+import kienv, jlc_api, jlc_rotation, order_form, check_order_notes, release_age  # noqa: E401
 import circuit as CI
 import lib
 import board_info as BI
@@ -733,8 +733,8 @@ def main(argv):
     job_file(os.path.join(OUT, "gerbers"))
     placement_checks(rows, unchecked, fits, moved)
     print("\n".join(notes(smt, by, fits, unchecked, moved, boards, assembled, refresh, drc, nf, fp_verdict, gfiles)))
-    with open(os.path.join(OUT, "made_from.txt"), "w") as f:              # head/build.py compares it with the board
-        f.write(hashlib.sha256(open(PCB, "rb").read()).hexdigest() + "\n")
+    with open(os.path.join(OUT, "made_from.txt"), "w") as f:              # head/build.py compares it with the board and with these scripts
+        f.write(release_age.stamp("head", release_age.sha(PCB)))
     print("release in", os.path.relpath(OUT, ROOT))
     return 0
 

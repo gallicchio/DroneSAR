@@ -2037,3 +2037,33 @@ The digitizer had only bare test pads left. The antenna panel's SMA jack had not
 **The check is now part of the build.** Both release scripts and the antenna's build stop if any footprint has not been compared with its part. I planted 12 faults in the pads, and it found all of them.
 
 I left `head/mfg/release` alone. It still has to be made again before you order, for the rails.
+
+## Relayed by another session (2026-12-26, about 11:27)
+
+Not typed here. Your words, passed on: "I'll be away for a few hours. All Claude sessions will need to use their best judgements to keep making progress. Tell this to the other agents too." That session added that this approves nothing that is yours to approve,
+and asked for a memory limit on heavy jobs, because the lab computer had run out of memory that morning.
+
+## Response 2026-12-26 11:28 - 11:36 Claude Opus 5.6
+
+**You may not have to send in the three parts for the head yourself.** JLCPCB has a service, Global Sourcing, that buys parts from distributors for you. That saves the parcel to Hong Kong, the customs form and the duty deposit, and by its help pages takes about 10 to
+23 business days. I can't see from here whether it lists these three parts, or at what price.
+
+When you're back:
+
+1. **Search for the three parts under Global Sourcing.** In your JLCPCB account, go to Parts Manager, then Order Parts, then Global Sourcing Parts. Search for HMC431LP4ETR (3 pieces), ADL5380ACPZ-R7 (5) and HHM1907B1 (12). A paid order can't be cancelled.
+2. **If any of them isn't there, send that one in as planned.** What the form asks for is now in `docs/PARTS.md`, except the two chips' countries of origin, which I couldn't find.
+3. **Buy 3 of the digitizer's current sensor now** (INA226AIDGSR, C49851), about $2 in all. JLCPCB is down to 4 free, and the digitizer needs 2. Parts you buy into your account there stay yours. This replaces my suggestion this morning to add 3 to the lot of 55.
+
+**What I checked while you were away:**
+
+- **None of the three parts is being discontinued.** I looked up 33 parts across both boards, and 32 are listed as in production. The other one, a TDK filter, has no status listed, but JLCPCB has 2,638.
+- **The head's driver passes its long simulation again**, for both ways of reading the chips' data sheets. It had not been run since the controller last changed.
+- **I fixed a mistake of mine in the test script.** It would have run those two versions at the same time on one shared file, so either could have tested the other's build. It had never been run that way.
+- **An outdated release now says so.** The old check compared only the board file, so it missed that the head's order files lack the rail request.
+
+Two lessons went to ai-pcb-design (a local commit).
+
+May I remake the head's order files in `head/mfg/release` now?
+
+Sources: JLCPCB on [Global Sourcing](https://jlcpcb.com/help/article/how-to-use-jlcpcb-global-sourcing-parts-service) and [consigning](https://jlcpcb.com/help/article/how-to-consign-parts-to-jlcpcb); Octopart on the [HMC431](https://octopart.com/part/analog-devices/HMC431LP4ETR),
+[ADL5380](https://octopart.com/part/analog-devices/ADL5380ACPZ-R7) and [HHM1907B1](https://octopart.com/part/tdk/HHM1907B1); LCSC on the [HMC431](https://www.lcsc.com/product-detail/C661863.html).
