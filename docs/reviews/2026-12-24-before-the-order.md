@@ -29,6 +29,7 @@ the release script so that the same kind cannot pass again. The release in `head
 | as laid (`sim/as_laid.py`) | 0 figures out of their windows | Computed |
 | release: codes, values, ratings | every part has a code whose description matches its value and package | |
 | release: rotations (`laid_down()`, new) | every chip's rotation agrees with JLCPCB's drawing of its own code, pad for pad | Parts of two pads: a number does not say where a cathode is. D1, D2, D20, D30 are read in the preview. One code has no drawing (eight 536 ohm resistors, 0402) |
+| release: every footprint compared with its part (`tools/check_lands.py`, 2026-12-26) | 316 by JLCPCB's drawing; the four jacks, three frames and the header by their makers' outlines (`head/gen/lands.json`); 9 bare test pads | A wrong number in the table. `tools/prove_lands.py` plants 12 faults and finds them |
 | release: edge (new) | nothing JLCPCB places is on the outline; the nearest pad is C1501's, 0.5 mm inside | |
 | gateware (`gateware/run_tests.sh all`) | all seven ok, run earlier today on the code as committed | Models written from the same data sheets as the design |
 

@@ -1,0 +1,6 @@
+{
+"SMA_Samtec_SMA-J-P-H-ST-TH1_front-soldered": {"source": "Samtec SMA-J-P-X-ST-TH1 revision H, the outline: four legs 1.02 square on 5.08, pin 1.27 round, given here as the square inside that circle", "terminals": [
+   ["1", 0, 0, 0.898, 0.898, "pin"], ["2", -2.54, -2.54, 1.02, 1.02, "pin"], ["2", -2.54, 2.54, 1.02, 1.02, "pin"], ["2", 2.54, -2.54, 1.02, 1.02, "pin"], ["2", 2.54, 2.54, 1.02, 1.02, "pin"]]},
+"DC_short": {"nothing_soldered": "a printed line's end on its via"},
+"M3_grounded": {"nothing_soldered": "a screw's hole with its ring"}
+}

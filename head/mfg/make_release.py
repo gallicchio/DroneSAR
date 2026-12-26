@@ -541,6 +541,17 @@ def pad_counts():
     return out
 
 
+def lands(report, pcb, table):
+    """Has every footprint been compared with its part, by JLCPCB's drawing in the report or by the maker's outline in the table? What nothing has
+    compared stops the release (a sent-in oscillator stood turned on two other boards, 2026-12-26). The answer goes under the report."""
+    r = subprocess.run([sys.executable, os.path.join(os.path.dirname(ROOT), "tools", "check_lands.py"), pcb, table, "--report", report], capture_output=True, text=True)
+    text = (r.stdout + r.stderr).strip()
+    open(report, "a", encoding="utf-8").write("\nEVERY FOOTPRINT AGAINST ITS PART (tools/check_lands.py; the makers' outlines are in %s)\n\n%s\n" % (os.path.basename(table), text))
+    if r.returncode:
+        raise SystemExit("FAILED: footprints against their parts:\n  " + text.replace("\n", "\n  "))
+    return text.split("\n")[0]
+
+
 def footprint_check(refresh):
     """Does each ordered part fit its copper?  JLCPCB's own land patterns
     (from EasyEDA) against the board; a part wanting a hole the board lacks
@@ -713,6 +724,7 @@ def main(argv):
     if bad or unasked:
         raise SystemExit("FAILED: LCSC codes that do not match the schematic, or were not answered for:\n  " + "\n  ".join(bad + unasked))
     fp_verdict, fits = footprint_check(refresh)          # before the CPL: it says where JLCPCB's origins are
+    print(lands(os.path.join(OUT, "FOOTPRINT_CHECK.txt"), PCB, os.path.join(ROOT, "gen", "lands.json")))
     wrong = laid_down(smt, fits)
     if wrong:
         raise SystemExit("FAILED: rotations that JLCPCB's own drawings contradict:\n  " + "\n  ".join(wrong))

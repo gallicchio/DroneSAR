@@ -10,6 +10,7 @@ added the evening before): the board had been held against its data sheets and n
 | A2, 2b | each pair's polarity, connector to chip | `circuit.py` and `wires.py`, through the USB protector's own pin pairs; both reviewers |
 | A3, 2d | connectors against the standard's drawing | USB-C, the Ethernet jack and XT60 by JLCPCB's drawings laid on the pads (`digitizer/mfg/placement_check.py`); the head's socket by `tools/mate_check.py` |
 | A4 | parts not fitted | none on this board |
+| 4 of the first list (new 2026-12-26) | every footprint compared with its part | `tools/check_lands.py` in the release: 427 by JLCPCB's drawing, 9 bare test pads (`digitizer/gen/lands.json`), 4 screw holes, none passed over |
 | 1, 4 | ERC; no overlaps on the sheets | `digitizer/gen/draw.py`: 0 and 0 |
 | 2, 2c, 3 | pins against the figure; every path walked | `wires.py`, a second list by pin number; both reviewers' tables |
 | 5 | DRC as strict as the house, with parity | `tools/pcb_check_d.py`, nothing ignored |

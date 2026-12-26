@@ -19,6 +19,7 @@
   mask         ../tools/mask_check.py: a strip of solder mask the fab will keep (0.10 mm) between every two pads of different nets
   supplies     ../sim/supply_drop.py: what each supply loses in its copper; every load reached
   as laid      ../sim/as_laid.py: levels along the RF paths with the lines' lengths on the board
+  lands        ../tools/check_lands.py: every footprint compared with its part, by JLCPCB's drawing (the release's report) or the maker's outline (gen/lands.json)
 Steps that do not wait for each other run together. Those that need numpy, scipy or shapely run with EM_PYTHON (default: the "em" environment).
 """
 import concurrent.futures as cf
@@ -57,13 +58,22 @@ def script(*argv, py=sys.executable):
     return run
 
 
+def lands():
+    """JLCPCB's drawings are asked for by the release alone, so without one only its report is missing: say so, and leave the question to the release."""
+    report = os.path.join(HERE, "mfg", "release", "FOOTPRINT_CHECK.txt")
+    if not os.path.exists(report):
+        return 0, "not asked: no release, so no report of JLCPCB's drawings. The release asks it"
+    code, text = script("../../tools/check_lands.py", os.path.join(HERE, "hardware", "DroneSAR-C.kicad_pcb"), os.path.join(HERE, "gen", "lands.json"), "--report", report)()
+    return code, text if code else text.split("\n")[0]
+
+
 STAGES = [[("circuit", script("circuit.py")), ("stability", script("../../sim/if_stability.py")), ("interface", interface), ("footprints", script("footprints.py"))],
           [("geometry", script("../../tools/fp_geometry.py"))],
           [("schematic", script("draw.py")), ("lines", script("rfplan.py")), ("router", script("router.py", "--selftest"))],
           [("board", script("board.py"))],
           [("drc", script("../../tools/pcb_check.py")), ("ground", script("../../tools/ground_check.py", py=EM)), ("etch", script("../../tools/etch_check.py", py=EM)),
            ("mask", script("../../tools/mask_check.py", py=EM)),
-           ("supplies", script("../../sim/supply_drop.py", py=EM)), ("as laid", script("../../sim/as_laid.py", py=EM))]]
+           ("supplies", script("../../sim/supply_drop.py", py=EM)), ("as laid", script("../../sim/as_laid.py", py=EM)), ("lands", lands)]]
 
 
 def stale_release():

@@ -586,6 +586,7 @@ def build(boards=5, assembled=2, refresh=False, pcb=None, netlist=None, out=None
     fc = os.path.join(out, "FOOTPRINT_CHECK.txt")
     old = open(fc, encoding="utf-8").read() if os.path.exists(fc) else ""
     open(fc, "w", encoding="utf-8").write("\n".join(PC.table(decided, users)) + "\n\nTHE HOLES EACH PART WANTS, AND THE HEAD'S OWN COMPARISON (head/mfg/footprint_check.py; its fit is by the names JLCPCB uses)\n\n" + old)
+    gather("every footprint against its part", H.lands, fc, pcb, os.path.join(ROOT, "gen", "lands.json"))
     # the board's files
     table, pairs, bad = lines_measured(B)
     faults += bad

@@ -2016,3 +2016,24 @@ folder still hasn't been remade. I made the files again today in a separate copy
 - Your own read of the schematic and layout. It's optional, but this is the last time a change costs nothing.
 
 May I remake the head's order files in `head/mfg/release` now?
+
+## Relayed by another session (2026-12-26, 11:20 and 11:25)
+
+Not typed here. You asked the agent of each board to compare the footprints that nothing had compared with their parts, because an oscillator on another board had its pads turned by 90 degrees. On the head those were the four SMA jacks, the
+three shield frames and the 2x20 header: the footprint check skips parts that JLCPCB has no drawing of. The second message brought a newer copy of the common check, which asks for each contact on its own face of the board.
+
+## Response 2026-12-26 11:20 - 11:27 Claude Opus 5.6
+
+**All four hand-soldered parts on the head fit their footprints, so the board doesn't change.** I read each maker's outline drawing again and laid the part's own terminals on the pads as they are in the board file.
+
+| part | result |
+|---|---|
+| SMA jacks, J1 to J4 | Pin and legs lie on their pads, on both faces, and the jacks look outwards. The first 0.30 mm of each leg has no pad under it, as in the maker's own pattern |
+| Shield frames, SH1 to SH3 | Every foot stands on its pad |
+| 2x20 header, J20 | The pins fit the holes. It goes on the back, and all 40 pins meet the digitizer's socket on the right nets |
+
+The digitizer had only bare test pads left. The antenna panel's SMA jack had not been compared either: it fits too.
+
+**The check is now part of the build.** Both release scripts and the antenna's build stop if any footprint has not been compared with its part. I planted 12 faults in the pads, and it found all of them.
+
+I left `head/mfg/release` alone. It still has to be made again before you order, for the rails.

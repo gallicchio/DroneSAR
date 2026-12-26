@@ -111,6 +111,8 @@ each step himself.
     python3 tools/pcb_check_d.py     KiCad's rules on it and the board against the sheets; tools/net_lengths_d.py; $EM tools/ground_check_d.py; $EM sim/digitizer_supply_drop.py; tools/plot_layers_d.py
     python3 gateware/digitizer_pins.py prove     every FPGA ball tried with yosys and nextpnr, six planted faults (20 s)
     $EM tools/neck_check.py [BOARD]  the narrowest place of every supply region, both boards (30 s); and the widest strip on each current's way; prove: with planted faults. The supply-drop scripts give the fullest via as well
+    python3 tools/check_lands.py BOARD TABLE --report FOOTPRINT_CHECK.txt    has every footprint been compared with its part? Tables: head/gen, digitizer/gen, antenna/gen/lands.json, from the makers' outlines. The
+                                     releases and the antenna's build stop on it; **a new footprint that JLCPCB has no drawing of needs its row**. A copy of ai-pcb-design's; prove_lands.py: planted faults
     $EM tools/balance_check.py       copper balance by quarters, and net classes that bind nothing, both boards (10 s)
     python3 tools/mate_check.py      the digitizer's socket on the head's pins: places, nets, holes; with three planted faults
     $EM sim/digitizer_frontend.py    the digitizer from the head's pair to the converter (10 s); search: other values

@@ -461,6 +461,7 @@ def main(argv):
     stackup(FEED, p["h"], "Rogers RO4350B", p["er"], p["tand"])
     stackup(PATCH, p["tp"], "FR4", p["er_p"], p["tand_p"])
     n = rules()
+    n += subprocess.run([sys.executable, os.path.join(os.path.dirname(kienv.__file__), "check_lands.py"), FEED, os.path.join(os.path.dirname(os.path.abspath(__file__)), "lands.json")]).returncode
     d = compare(g, plots())
     print("\n".join(d) if d else "the plotted copper is panel.py's to 0.05 mm, on all three layers")
     return 1 if n or d else 0
