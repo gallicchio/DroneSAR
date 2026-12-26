@@ -1,4 +1,8 @@
-# Gateware and host software for the head
+# Gateware and host software
+
+Two designs live here. **The head's controller** comes first on this page; **the digitizer's gateware**, which contains it, has [its own part](#the-digitizers-gateware) below.
+
+# The head's controller
 
 Written and simulated 2026-12-24, before any board exists. **On 2026-12-25 the controller ran in a real FPGA for the first time, without a head (below); it has never met a head.** What it is for: the first head
 on the bench needs something that keeps its rules ([`docs/HEAD_INTERFACE.md`](../docs/HEAD_INTERFACE.md)) while a person tries
@@ -173,3 +177,87 @@ What it reported, filed here the same hour; the first four were checked again in
 - **Recording.** `sweep_tick`, `sweep_gate`, `sweep_pol` and `sweep_ok` are what a recorder needs from here; the converters and
   what stores their samples are the digitizer's.
 - **A second look at the clock crossing in `clk_watch`** by a tool made for it, and the trigger's delay at a real pin (item 5).
+
+# The digitizer's gateware
+
+Written on 2026-12-25, before the digitizer is ordered, so that the board is known to be able to do its work. **Its core ran that evening on a real FPGA with real Ethernet and real converters
+(ECP5-2ADC-2DAC); the parts that only the digitizer has are simulated against models of its chips. It has never met a digitizer or a head.**
+
+## What goes through it
+
+The head gives each receiver as two signals, I and Q, whose frequency says how far an echo comes from (1.77 kHz a metre). The converters take all four 50 million times a second: 350 MB/s,
+three times what a gigabit line carries. Nearly all of that holds no echo, so the FPGA keeps what does:
+
+| step | what it does | why so |
+|---|---|---|
+| `adc9251.v` | catches a converter's 14 wires at both edges of the converter's own clock and hands the words to the head's clock | always at the same edge and with no counter between: the delay is the same number of clocks after every start, for both receivers. A clock more or less would be 7 degrees at 1 MHz |
+| `ddc.v` | the down-converter: turns 1.67 MHz to zero, filters, keeps one sample in 15 | one side of zero from 0.22 to 3.12 MHz stays (echoes to 1.8 km), flat to 0.03 dB; everything that would fold onto it is 75 dB down. The other side of zero holds only noise and the mixers' errors |
+| `pkt_samples.v` | 160 samples of both receivers and 64 bytes that say what they are: sweep, time, antenna, attenuator, over-range, the power in each receiver | a packet that comes alone still says where it belongs. 21 packets a sweep, 25.7 MB/s |
+| `pkt_log.v`, `imu.v`, `serial_rec.v` | the motion sensor, the GNSS receiver's and the autopilot's lines, its pulse each second, all stamped with **the same clock that samples** | the image needs to know where the antenna was at each sweep; one clock for everything leaves nothing to align later. The sensor is read only between sweeps, so that its wires do not write into the echoes |
+| `net.v`, `eth_*.v` | the packets as UDP, and a host's reads and writes of registers | **UDP and no TCP**: nothing is asked for twice, a lost packet is a known gap of 48 us. A request that gets no answer is asked again under its old number, and is then answered but not done again |
+| `core.v` | all of that, and the head's controller, on one bus with 16-bit addresses; the map is at its top | |
+| `house.v` | the digitizer's switches in their order, the thermometer, the monitors, the Ethernet chip, the board's own address | eleven rules of [`docs/DIGITIZER.md`](../docs/DIGITIZER.md) are its specification |
+| `digi_top.v` | the pins. `digi_lpf.py` takes them from the board's own list and stops when a name or a direction does not fit | |
+
+**Two clocks, one of which may vanish.** The head's 50 MHz samples and stamps everything, so that an echo's phase means something. The board's own 25 MHz runs the network and the switches: when the head has no
+supply the board still answers, says so, and can switch it on.
+
+The host's side is [`../firmware/dronesar_rec/`](../firmware/dronesar_rec): `stream.py` records and takes recordings apart, `digitizer.py` switches the board on in its order and measures its rails, `udpbus.py` is the bus.
+
+## On a real board, 2026-12-25
+
+`bench/bench_a.v` puts the core on ECP5-2ADC-2DAC, whose Ethernet chip and FPGA are the digitizer's own types. It plays the head: up to four echoes, whose phases move from sweep to sweep. Receiver 1 hears
+them through that board's DACs, two cables and its ADCs, receiver 2 straight from the generator, so that its every bit can be computed. `firmware/test/try_stream.py` asks the questions; all of them were answered right:
+
+| asked | measured |
+|---|---|
+| the stream | 25.7 MB/s (216 Mbit/s on the wire), every byte of the known pattern right |
+| lost packets | 1 and 3 in two runs of 916,000. **This computer's network port counted exactly as many frames with a wrong check sum** (its 100 Gbit/s link has errors of its own). In a third run of 1.15 million 4 were lost and that counter was not read. The board dropped none |
+| a register, read | 68 us; 1.14 million answered during a full stream, none asked twice |
+| receiver 2 | 13 sweeps looked at, each of 3,360 samples the same as the Python model's from sample 32 on, bit for bit |
+| the phase from sweep to sweep | as set, to better than 0.0001 turns; scatter 0.0002 through the converters |
+| triggers | exactly 55,000 clocks apart |
+| the mirror image of a tone | 91 dB down when computed; **26 to 43 dB down through the converters**, because Q comes 5.1 to 5.6 ns after I on that board (two chips, two clocks). The time is the same at every frequency from 0.4 to 3 MHz, so it can be taken out in software. The digitizer has I and Q in one chip |
+| the clock taken away | its registers answer with an error, the rest goes on, nothing starts again by itself |
+| `house.v`'s small buses | the RTL8211F answers on MDIO with its number, a clock chip on I2C, the thermometer says 50 C |
+
+## What testing it found
+
+- **Two things that only the board could show were in the host's software**: a recording of the log alone ended at the first half second of silence, and the trial began a new recording with packets of the last.
+- The receiver's frame check was too slow (118 MHz of 125): the byte's number is now counted one byte ahead.
+- A frame that arrived while all four buffers were full could have been written over the one being read: whether there is room is now decided at the frame's first byte.
+- A 64-bit time was read in two halves of two moments. Its low half now takes a picture of both.
+- The first sums of a sweep's power missed three samples of 480.
+- **A simulator can be wrong in silence.** Verilator took the synthesizer's model for plain logic, which then never woke; and it made 19 ns of a delay written as a sum, where Icarus made 7.5. Both looked like faults of the design.
+  `firmware/test/fastsim.py` says what has to be written otherwise.
+- **Sample 0 was taken 13 clocks before the trigger**, not after: nine in the converter, four on the way in. `START` = 13 makes it the trigger's own moment (`digitizer.py` sets it).
+
+- **The wait of 30 ms before the head's lines may rise was tested by nothing**: a planted fault in it went unseen, because the clock's watcher keeps the lines low until the head's clock is good, which is later
+  still. Two safeguards, of which each hid the other from the test. The wait is now measured by itself.
+
+## In the digitizer's own FPGA
+
+`./build.sh digi_top` places it on the board's own balls in the LFE5U-25F: 69 % of the look-up tables, 45 % of the flip-flops, 27 of 56 memories, 21 of 28 multipliers, 7 global clocks of 8. Four placements with different
+seeds all meet every clock: 131 to 156 MHz where the network needs 125, 86 to 96 where the head's clock is 50. The script refuses what nextpnr lets pass: broken hold times, pads
+that are not the board's pins, a ninth global clock.
+
+**The one crossing that no tool checks** is from the converter's clock to the head's, which are one oscillator a fixed time apart. The converter's word is new 8 to 9 ns after an edge of the head's clock, by its data sheet and the
+delay that is set, and is taken at the next edge, 11 ns later. The wires between need 1.3 to 1.9 ns of that.
+
+## Its tests
+
+| | |
+|---|---|
+| `test/test_ddc.py` | the down-converter against `dsp/ddc_design.py`, bit for bit; seven planted faults |
+| `../firmware/test/test_net.py [fast] [prove]` | the network side played from Python: 177 things tried, broken frames and lost answers among them; twelve planted faults |
+| `../firmware/test/test_core.py [prove]` | the core with the models of the head, a motion sensor, a GNSS receiver: 26,880 samples, every header; the clock and the supply taken away in mid-sweep; twelve planted faults |
+| `../firmware/test/test_digi.py [prove]` | the whole digitizer among models of the converters, the monitors, the supply switch; thirteen planted faults |
+| `../firmware/test/try_stream.py sim` | the bench board's trial, simulated first. With `--port` and `--ip`: the real one |
+
+They need numpy, scipy and Verilator; `run_tests.sh` runs all but the planted faults.
+
+## Not done yet
+
+- It has not met the digitizer's own converters: the delay of their clock (`0x17` = 87) is chosen from the data sheet, which gives one typical number. `digitizer.py`'s `eye()` measures which settings are right.
+- The recorder is meant to be a Raspberry Pi; every number above is with a much larger computer.
+- Nothing writes the configuration memory from the network; that is done over JTAG.

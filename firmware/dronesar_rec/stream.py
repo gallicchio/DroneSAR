@@ -108,17 +108,20 @@ class Recorder:
         raise RuntimeError("the stream does not stop")
 
     def take(self, seconds=None, count=None, out=None):
-        """So many packets or seconds of them. out: a file to write to, else they come back as bytes."""
+        """So many packets or seconds of them. out: a file to write to, else they come back as bytes. With `seconds` a silence does not end it: the log alone is a packet now and
+        then. With `count` alone half a second of silence does."""
         buf = bytearray(SIZE * 4096)
         view, k, n, parts = memoryview(buf), 0, 0, []
-        self.s.settimeout(0.5)
+        self.s.settimeout(0.5 if seconds is None else min(0.5, max(seconds, 0.001)))
         end = None if seconds is None else time.monotonic() + seconds
         put = out.write if out else (lambda v: parts.append(bytes(v)))
-        while (count is None or n < count) and (end is None or n % 64 or time.monotonic() < end):
+        while (count is None or n < count) and (end is None or time.monotonic() < end):
             try:
                 m = self.s.recv_into(view[k:k + SIZE], SIZE)
             except socket.timeout:
-                break
+                if end is None:
+                    break
+                continue
             if m != SIZE:
                 continue                                 # an answer to a command
             k += SIZE

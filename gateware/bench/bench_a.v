@@ -10,6 +10,8 @@
 // Page 03:  00 ID "DSE1"    04 0 the pretended synthesizer  1 a pulse every second, as from a GNSS receiver  2 the converters asleep  3 receiver 1 straight too
 //           08 w: CLK OUT stands still for so many milliseconds    0C w: the echoes' first phases are put in place, the next sweep is number 0
 //           10, 20, 30, 40  the four targets: the phase's step every clock; +4 the first phase; +8 the phase's step every sweep; +C halvings (15: off)
+//           80 to 9C  the digitizer's housekeeping, rtl/house.v, with what this board has for it: the same Ethernet chip on MDIO, an I2C bus with a clock chip at 60, the
+//           FPGA's thermometer. What it would switch on goes nowhere
 // The converters' setting (page 01, 5C): 0 take the ADC's data at the falling edge.
 `timescale 1ns/1ps
 `default_nettype none
@@ -19,7 +21,8 @@ module bench_a #(
     parameter WATCH_GOOD = 64,
     parameter SECOND = 25_000_000,
     parameter RESET_MS = 10,
-    parameter MS = 25_000
+    parameter MS = 25_000,
+    parameter QUARTER = 63
 ) (
     input  wire        clk_tcxo, clk_ext,
     output wire        clk_out,
@@ -31,6 +34,7 @@ module bench_a #(
     output wire [3:0]  eth_txd,
     output reg         eth_rst_n,
     output wire        eth_mdc,
+    inout  wire        eth_mdio, i2c_scl, i2c_sda,
     output wire        adc_a_clk, adc_b_clk, adc_dcs, adc_dfs, adc_pdwn_a, adc_pdwn_b,
     input  wire [11:0] adc_a_d, adc_b_d,
     input  wire        adc_a_otr, adc_b_otr,
@@ -57,7 +61,7 @@ module bench_a #(
     reg         run50 = 1'b0;
     initial eth_rst_n = 1'b0;
     always @(posedge clk) begin
-        ext_ack <= ext_req;
+        ext_ack <= ext_req & ~ext_addr[7];
         ext_q <= (ext_addr == 8'h00) ? 32'h44534531 : (ext_addr == 8'h04) ? {28'd0, ctl} : (ext_addr[7:4] != 4'd0 && ext_addr[7:4] < 4'd5) ? words[{ext_addr[5:4] - 2'd1, ext_addr[3:2], 5'd0} +: 32] : 32'd0;
         msd <= (msd == MS - 1) ? 16'd0 : msd + 16'd1;
         if (msd == MS - 1) begin
@@ -66,13 +70,23 @@ module bench_a #(
         end
         if (up_ms >= RESET_MS) eth_rst_n <= 1'b1;
         run50 <= locked & (still == 16'd0);
-        if (ext_req && ext_we) begin
+        if (ext_req && ext_we && !ext_addr[7]) begin
             if (ext_addr == 8'h04) ctl <= ext_wdata[3:0];
             if (ext_addr == 8'h08) still <= ext_wdata[15:0];
             if (ext_addr == 8'h0C) load_t <= ~load_t;
             if (ext_addr[7:4] != 4'd0 && ext_addr[7:4] < 4'd5) words[{ext_addr[5:4] - 2'd1, ext_addr[3:2], 5'd0} +: 32] <= ext_wdata;
         end
     end
+    wire        h_ack, h_err, mdio_low, mdio;
+    wire [31:0] h_rdat;
+    wire [1:0]  scl_low, sda_low;
+    wire        scl, sda;
+    BB b0 (.I(1'b0), .T(~mdio_low), .O(mdio), .B(eth_mdio));
+    BB b1 (.I(1'b0), .T(~scl_low[0]), .O(scl), .B(i2c_scl));
+    BB b2 (.I(1'b0), .T(~sda_low[0]), .O(sda), .B(i2c_sda));
+    house #(.MS(MS), .SECOND(SECOND), .QUARTER(QUARTER)) u_house (.clk(clk), .req(ext_req & ext_addr[7]), .we(ext_we), .addr({1'b0, ext_addr[6:0]}), .wdata(ext_wdata), .ack(h_ack), .err(h_err), .rdat(h_rdat),
+        .sweeping(1'b0), .adc_beat(2'b00), .head_en(), .drv_en(), .clk_sel(), .test_on(), .hold(), .head_ok(), .head_flt_n(1'b1), .eth_rst_low(), .mdc(eth_mdc), .mdio_low(mdio_low), .mdio(mdio), .mac(),
+        .scl_low(scl_low), .sda_low(sda_low), .scl({1'b1, scl}), .sda({1'b1, sda}), .adc_sclk(), .adc_out(), .adc_oe(), .adc_in(1'b0), .adc_cs_n());
     reg [1:0] r50 = 2'b00;
     always @(posedge clk50s) r50 <= {r50[0], run50};
     ODDRX1F u_out (.SCLK(clk50s), .RST(1'b0), .D0(r50[1]), .D1(1'b0), .Q(clk_out));               // whole pulses only, or none
@@ -90,7 +104,7 @@ module bench_a #(
     assign dac_clk2 = ~clk50, dac_wrt2 = ~clk50, dac_mode = 1'b1, dac_sleep = ctl[2];
     ODDRX1F u_aca (.SCLK(clk50), .RST(1'b0), .D0(1'b1), .D1(1'b0), .Q(adc_a_clk));
     ODDRX1F u_acb (.SCLK(clk50), .RST(1'b0), .D0(1'b1), .D1(1'b0), .Q(adc_b_clk));
-    assign adc_dcs = 1'b1, adc_dfs = 1'b0, adc_pdwn_a = ctl[2], adc_pdwn_b = ctl[2], usb_pullup = 1'b0, eth_mdc = 1'b0;
+    assign adc_dcs = 1'b1, adc_dfs = 1'b0, adc_pdwn_a = ctl[2], adc_pdwn_b = ctl[2], usb_pullup = 1'b0;
     wire [31:0] adc_cfg;
     reg  [12:0] ap, an, bp, bn, a, b;
     always @(posedge clk50) begin ap <= {adc_a_otr, adc_a_d}; bp <= {adc_b_otr, adc_b_d}; end
@@ -116,7 +130,7 @@ module bench_a #(
 
     core #(.VERSION(VERSION), .CLKS_PER_BIT(CLKS_PER_BIT), .WATCH_GOOD(WATCH_GOOD), .SECOND(SECOND)) u_core (.clk(clk), .clk125(clk125), .clk50(clk50), .hold(1'b0), .head_ok(1'b1),
         .alive(alive), .rst50(rst50), .my_mac(48'h02_44_53_41_52_0A), .rxc(eth_rxc), .rx_ctl(eth_rx_ctl), .rxd(eth_rxd), .txc(eth_txc), .tx_ctl(eth_tx_ctl), .txd(eth_txd),
-        .uart_rx(uart_rx), .uart_tx(uart_tx), .ext_req(ext_req), .ext_we(ext_we), .ext_addr(ext_addr), .ext_wdata(ext_wdata), .ext_ack(ext_ack), .ext_err(1'b0), .ext_rdat(ext_q),
+        .uart_rx(uart_rx), .uart_tx(uart_tx), .ext_req(ext_req), .ext_we(ext_we), .ext_addr(ext_addr), .ext_wdata(ext_wdata), .ext_ack(ext_ack | h_ack), .ext_err(h_ack & h_err), .ext_rdat(h_ack ? h_rdat : ext_q),
         .i1(i1), .q1(q1), .i2(ei), .q2(eq), .over({2'b00, b[12], a[12]}), .adc_cfg(adc_cfg),
         .sck(), .mosi(), .pll_le(), .att_le(), .ramp_trig(trig), .pa_en(), .cal_chop(), .tx_sel(), .miso(1'b0), .ramp_flag(flag), .lock(c50[1]), .sweeping(sweeping), .sweep_tick(tick),
         .gnss_rx(gnss), .pps(pps), .ap_rx(gnss), .gnss_tx(gnss), .gnss_mark(), .imu_sck(), .imu_sdi(), .imu_cs_n(), .imu_sdo(1'b0), .imu_int1(1'b0),

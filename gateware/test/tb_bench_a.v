@@ -14,10 +14,14 @@ module tb_bench_a;
     always @(co) cable <= #7.0 co;
     wire [13:0] d1, d2;
     reg [11:0] ada = 12'h800, adb = 12'h800;
-    bench_a #(.VERSION(32'h20261225), .CLKS_PER_BIT(8), .WATCH_GOOD(4), .SECOND(25_000), .RESET_MS(1), .MS(25)) dut (.clk_tcxo(clk), .clk_ext(cable), .clk_out(co), .uart_rx(uart_rx), .uart_tx(uart_tx),
-        .eth_rxc(rxc), .eth_rx_ctl(rx_ctl), .eth_rxd(rxd), .eth_txc(txc), .eth_tx_ctl(tx_ctl), .eth_txd(txd), .eth_rst_n(rst_n), .eth_mdc(),
+    bench_a #(.VERSION(32'h20261225), .CLKS_PER_BIT(8), .WATCH_GOOD(4), .SECOND(25_000), .RESET_MS(1), .MS(25), .QUARTER(8)) dut (.clk_tcxo(clk), .clk_ext(cable), .clk_out(co), .uart_rx(uart_rx), .uart_tx(uart_tx),
+        .eth_rxc(rxc), .eth_rx_ctl(rx_ctl), .eth_rxd(rxd), .eth_txc(txc), .eth_tx_ctl(tx_ctl), .eth_txd(txd), .eth_rst_n(rst_n), .eth_mdc(mdc), .eth_mdio(mdio), .i2c_scl(scl), .i2c_sda(sda),
         .adc_a_clk(aca), .adc_b_clk(acb), .adc_dcs(), .adc_dfs(), .adc_pdwn_a(), .adc_pdwn_b(), .adc_a_d(ada), .adc_b_d(adb), .adc_a_otr(1'b0), .adc_b_otr(1'b0),
         .dac_p1_d(d1), .dac_p2_d(d2), .dac_clk1(d1c), .dac_wrt1(d1w), .dac_clk2(d2c), .dac_wrt2(d2w), .dac_mode(), .dac_sleep(), .usb_pullup(), .led0(), .led1(), .led2(), .led3());
+    wire mdc, mdio, scl, sda;
+    pullup (mdio); pullup (scl); pullup (sda);
+    mdio_chip phy (.mdc(mdc), .mdio(mdio), .rst_n(rst_n));
+    i2c_chip #(.ADDR(7'h60)) c60 (.scl(scl), .sda(sda), .here(1'b1));
     real va = 0, vb = 0;
     always @(posedge d1c) va = ($itor(d1) - 8192.0) * 0.98;
     always @(posedge d2c) vb = ($itor(d2) - 8192.0) * 0.98;

@@ -14,7 +14,7 @@ CORE="$HEAD rtl/core.v rtl/net.v rtl/eth_rx.v rtl/eth_cmd.v rtl/eth_tx.v rtl/eth
 RTL="$HEAD rtl/uart_bridge.v rtl/head_bench_top.v"
 case "$1" in
     "")      N=head_bench_ecp5; LPF=bench/ecp5_2adc_2dac.lpf ;;
-    bench_a) N=bench_a; LPF=bench/bench_a.lpf; RTL="$CORE bench/echo_gen.v rtl/pll_25.v"; SPEED="--freq 50"; VER="chparam -set VERSION 32'h$(date +%Y%m%d) bench_a;" ;;
+    bench_a) N=bench_a; LPF=bench/bench_a.lpf; RTL="$CORE bench/echo_gen.v rtl/house.v rtl/i2c_reg.v rtl/pll_25.v"; SPEED="--freq 50"; VER="chparam -set VERSION 32'h$(date +%Y%m%d) bench_a;" ;;
     digi_top) N=digi_top; LPF=build/digi_top.lpf; python3 digi_lpf.py; RTL="$CORE rtl/house.v rtl/i2c_reg.v rtl/adc9251.v rtl/pll_25.v"; V=rtl/digi_top.v; SPEED="--freq 50"; VER="chparam -set VERSION 32'h$(date +%Y%m%d) digi_top;" ;;
     selfclk) N=head_bench_selfclk; LPF=build/selfclk_all.lpf; cat bench/ecp5_2adc_2dac.lpf bench/selfclk.lpf > $LPF ;;
     selfclk_lock) N=head_bench_selfclk; OUT=head_bench_selfclk_lock; LPF=build/selfclk_lock_all.lpf
@@ -25,8 +25,13 @@ V=${V:-bench/$N.v}; TOP=$N; N=${OUT:-$N}
 yosys -q -l build/$N.yosys.log -p "read_verilog -Irtl $RTL $V; $VER synth_ecp5 -top $TOP -json build/$N.json"
 python3 check_inout.py build/$N.json $TOP
 grep -i -E "^Warning|^ERROR" build/$N.yosys.log | sort | uniq -c || true
-nextpnr-ecp5 --25k --package CABGA256 --speed 6 --json build/$N.json --lpf $LPF \
-    --textcfg build/$N.config --threads 2 $SPEED ${SEED:+--seed $SEED} > build/$N.pnr.log 2>&1 || { tail -n 30 build/$N.pnr.log; exit 1; }
-grep -E "TRELLIS_FF:|TRELLIS_COMB:|Max frequency" build/$N.pnr.log | tail -n 9 | sed 's/^Info: *//'
-ecppack --compress build/$N.config build/$N.bit
-ls -l build/$N.bit | awk '{print $5 " bytes: build/'$N'.bit"}'
+P=build/$N${SEED:+_s$SEED}                       # another seed: another set of files
+timeout 1800 nextpnr-ecp5 --25k --package CABGA256 --speed 6 --json build/$N.json --lpf $LPF \
+    --textcfg $P.config --threads ${THREADS:-2} $SPEED ${SEED:+--seed $SEED} > $P.pnr.log 2>&1 || { tail -n 30 $P.pnr.log; echo "no result: a clock missed, or half an hour over. Try another seed: SEED=2"; exit 1; }
+# what nextpnr lets pass (ai-pcb-design, guide/firmware/fpga-tools.md): broken hold times, a pad on a ball that is not ours, more global clocks than one corner of the chip has
+grep -i "hold/min time violation" $P.pnr.log && exit 1
+[ "$(grep -c "promoting clock net" $P.pnr.log)" -le 8 ] || { echo "more than 8 global clocks"; exit 1; }
+[ "$(grep -c "^LOCATE COMP" $LPF)" = "$(sed -n 's/.*TRELLIS_IO: *\([0-9]*\)\/.*/\1/p' $P.pnr.log | head -n 1)" ] || { echo "the pads in use are not the pins of $LPF"; exit 1; }
+grep -E "TRELLIS_FF:|TRELLIS_COMB:|Max frequency" $P.pnr.log | tail -n 9 | sed 's/^Info: *//'
+ecppack --compress $P.config $P.bit
+echo "$(wc -c < $P.bit) bytes: $P.bit"

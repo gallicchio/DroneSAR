@@ -353,7 +353,8 @@ layout choice by choice.
 |---|---|
 | **DroneSAR-C**, the RF head | schematic, board and order files made; next is the order, then [the bench, step by step](docs/BRINGUP.md) |
 | **Its controller and driver** | in Verilog and Python, tested against models of the head's chips, and in a real FPGA without a head ([gateware/](gateware/README.md)) |
-| **DroneSAR-D**, the digitizer | schematic, board and order files made ([docs/DIGITIZER.md](docs/DIGITIZER.md)); no design for its FPGA yet, but every pin of it tried with the open tools |
+| **DroneSAR-D**, the digitizer | schematic, board and order files made ([docs/DIGITIZER.md](docs/DIGITIZER.md)) |
+| **Its FPGA's design** | written; its core has streamed 25.7 MB/s from a real FPGA over real Ethernet, the rest is simulated ([gateware/](gateware/README.md#the-digitizers-gateware)) |
 | **Antennas** | a panel of four patches drawn and solved, and two of them side by side; not ordered ([docs/ANTENNA.md](docs/ANTENNA.md)) |
 | **DroneSAR-X**, a head for 10 GHz | a plan and candidate parts ([docs/XBAND.md](docs/XBAND.md)) |
 | **The pod** that carries it all | drawn, checked for clashes, not printed ([docs/MECHANICS.md](docs/MECHANICS.md)) |

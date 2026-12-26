@@ -2,7 +2,7 @@
 
 As [BRINGUP.md](BRINGUP.md) is for the head: each step trusts only what the step before has shown. The numbers are computed (`sim/digitizer_power.py`,
 `sim/digitizer_frontend.py`, `sim/digitizer_supply_drop.py`) or from data sheets. **Nothing here is measured yet**: write what you find beside them.
-**The head stays off this board until step 7.** Its gateware for steps 5 to 8 is not written yet.
+**The head stays off this board until step 7.** Its gateware is written and simulated ([`gateware/`](../gateware/README.md#the-digitizers-gateware)); this board will be the first to run all of it. `gateware/build.sh digi_top` makes the bit file, and from step 4 on `firmware/dronesar_rec/digitizer.py` does what is asked here: `rails()`, `battery()`, `temperature()`, `bench(True)`, `converters()`, `eye()`, `head(True)`.
 
 ## Five ways to break it
 

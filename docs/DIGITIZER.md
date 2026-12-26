@@ -134,7 +134,8 @@ and so are several of the loads.
 
 1. The drivers (`DRV_EN`) stay off until the converters have their supply.
 2. The head's switch (`HEAD_EN`) comes on first, and only then may any line to the head go high: `gateware/rtl/head_ctrl.v` keeps that rule already.
-3. The converters are set over the serial port before use, and each group of settings needs a write of 0x01 to register 0xFF to take effect. The port then stays silent while recording.
+3. The converters are set over the serial port before use, and each group of settings needs a write of 0x01 to register 0xFF to take effect. **Their clock leaves together with their data (0.1 ns apart): register 0x17 = 0x87 moves it 4.48 ns, into the middle
+   of the 10 ns for which a word stands.** The port then stays silent while recording.
 4. The clocks to the three supplies start once the 50 MHz is steady. **SYNC3 and SYNC1 are 50 % squares, 50 MHz over 50. SYNC6 is a pulse of 60 to 100 ns every 2 us, never a square**; its converter
    switches on at the pulse's end. When the 50 MHz stops they rest, high or low: the capacitors make either harmless.
 5. The bench clock is off whenever the head's is in use.
@@ -145,7 +146,10 @@ and so are several of the loads.
    data edge on edge, and never shift the received clock by 2 ns again. What the receiving side wants is a small delay of the data, for the FPGA's own clock tree, as on ECP5-2ADC-2DAC (its REVB row 9).
 9. No pull-up on `IMU_INT1`: the motion sensor reads that pin as it wakes. At most 8 global clocks.
 10. The headers J7 and J8 are not on the FPGA's top side: drive nothing into them while the board is off.
-11. Read the FPGA's own thermometer (DTR) once a second, send it with the monitors' readings, and take `HEAD_EN` low at 95 C.
+11. Read the FPGA's own thermometer (DTR) once a second, send it with the monitors' readings, and take `HEAD_EN` low at 95 C. (Its code 45, by the table in Lattice's note FPGA-TN-02210, read in its older edition TN1266 of 2015;
+    the note gives no accuracy. On ECP5-2ADC-2DAC it read 50 C on 2026-12-25)
+
+All eleven are kept by `gateware/rtl/house.v` and `digi_top.v`, and `firmware/test/test_digi.py` tries them against models (2026-12-25).
 
 ## The board
 
@@ -173,7 +177,7 @@ routes and packs it; the slowest margin is 153 MHz where 100 is asked. nextpnr a
 
 ## Next
 
-Jason reads this page and the sheets and asks; then the gateware, which does not exist, and the order, whose files are ready (`digitizer/mfg/`). The reviewers' findings are answered in
+Jason reads this page and the sheets and asks; then the order, whose files are ready (`digitizer/mfg/`). The reviewers' findings are answered in
 [`design_reviews/`](../design_reviews/README.md).
 
 **The Ethernet jack needs no measuring before the order.** The maker's drawing contradicts itself on the four lamp pins (the inner two 8.17 mm apart in numbers, 9.0 in its view from below,

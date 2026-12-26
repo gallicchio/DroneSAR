@@ -25,7 +25,8 @@ The four edge jacks are now soldered by hand, like the frames and the header. A 
 sheets' application circuits, found no wiring error and five rules that were missing (the amplifier never on the switch's spare throw; each board's power set
 from its own measurement, since the amplifier's gain varies by 6.5 dB).** **A review by eye that evening found nothing that asks for a change of copper; what it found is in the bring-up and on the rev B list ([`design_reviews/`](design_reviews/README.md)).** **The digitizer (DroneSAR-D) has a checked circuit and a drawn schematic (2026-12-25:
 12 sheets, KiCad's netlist the same as the model's), and a routed board that passes every gate (`digitizer/gen/`, [`docs/DIGITIZER.md`](docs/DIGITIZER.md)); drawing it found three faults that the
-circuit's check had passed. **Two outside reviews (2026-12-25) found no wrong pin or net, and two supplies hanging on a strip and on one via, which every gate had passed: mended, and the gates that see such things are new. Its order files are generated and checked (`digitizer/mfg/`); nothing is ordered.** No gateware of its own yet. The antenna panel has its two boards from a generator and is solved whole, and so is the pair as the pod holds it (`antenna/`,
+circuit's check had passed. **Two outside reviews (2026-12-25) found no wrong pin or net, and two supplies hanging on a strip and on one via, which every gate had passed: mended, and the gates that see such things are new. Its order files are generated and checked (`digitizer/mfg/`); nothing is ordered.** **Its gateware is written (2026-12-25): the core ran that evening on ECP5-2ADC-2DAC, 25.7 MB/s over real Ethernet with nothing dropped by the board, and
+every part that only the digitizer has is simulated against models of its chips ([`gateware/README.md`](gateware/README.md#the-digitizers-gateware)).** The antenna panel has its two boards from a generator and is solved whole, and so is the pair as the pod holds it (`antenna/`,
 [`antenna/PANEL_NUMBERS.md`](antenna/PANEL_NUMBERS.md)). The pod that carries everything is drawn and checked for clashes (`mech/`); nothing of it is made.** What it must do is in
 `docs/HEAD_INTERFACE.md`. What Jason decided is in section 2 of
 [`PLAN.md`](PLAN.md), what is open in section 14, what comes next in section 15. The first
@@ -41,7 +42,7 @@ each step himself.
 | [`docs/LAYOUT.md`](docs/LAYOUT.md) | The head's layout, choice by choice, with what checks it |
 | [`docs/HEAD_INTERFACE.md`](docs/HEAD_INTERFACE.md) | What crosses between head and digitizer, pin by pin; the bench use |
 | [`docs/DIGITIZER.md`](docs/DIGITIZER.md) | The second board: each choice with its trade-off, how its circuit was checked, the rules for its FPGA |
-| [`gateware/README.md`](gateware/README.md) | The head's controller in Verilog, the host's driver in Python, the models they are tested against, and what the tests found |
+| [`gateware/README.md`](gateware/README.md) | The head's controller and the digitizer's gateware in Verilog, the host's drivers in Python, the models they are tested against, what a real board showed and what the tests found |
 | [`docs/BRINGUP.md`](docs/BRINGUP.md) | The first head on the bench: ten steps, what each should show, what it means if it does not |
 | [`docs/BRINGUP_DIGITIZER.md`](docs/BRINGUP_DIGITIZER.md) | The first digitizer on the bench: five ways to break it, eight steps |
 | [`docs/MECHANICS.md`](docs/MECHANICS.md) | The pod: the three boards on each other, the head's heat plate, where the antenna panels stand, every lead, the weight, what is not known |
@@ -86,7 +87,11 @@ each step himself.
                                      join.py: what tolerances do; anchor.py: the solver against a measured antenna. **After a change of the panel run mech/build.py too**
     python sim/image.py              raw data and the image it makes (numpy, matplotlib; 15 s)
     python sim/torchbp_check.py      the same data through torchbp and its autofocus (its top says how to install it; 20 s)
-    gateware/run_tests.sh            the head's controller and the host's driver, simulated (4 min; all: the driver against the chips' models, 15 min more)
+    gateware/run_tests.sh            the head's controller, the host's drivers and the digitizer's gateware, simulated (7 min, numpy, scipy and Verilator for the digitizer's; all: the driver against the chips' models, 15 min more)
+    $EM firmware/test/test_digi.py   the whole digitizer among models of its chips (2 min; prove: planted faults); test_core.py, test_net.py fast, gateware/test/test_ddc.py: its pieces, each with prove
+    gateware/build.sh digi_top       the digitizer's bit file, its pins from digitizer/gen/fpga.py (6 min); bench_a: its core for ECP5-2ADC-2DAC. THREADS=4: faster
+    python3 firmware/test/try_stream.py --port PORT --ip ADDRESS     that core on the real board: stream, echoes through the converters, clock lost, log (a minute; --long 60: more; sim: simulated first, 4 min)
+    cd firmware && python3 -m dronesar_rec.digitizer ADDRESS     the digitizer's rails, current and temperature; dronesar_rec.stream FILE: what is in a recording
     gateware/build.sh                the bench bitstream for ECP5-2ADC-2DAC (1 min; yosys, nextpnr-ecp5, ecppack); selfclk, selfclk_lock: the ones that need no head
     python3 firmware/test/try_board.py PORT      the controller on the real board without a head (half a minute; sim: the same steps simulated, 2 min). **The board is another project's: ask its session first**
     cd firmware && python3 -m dronesar_head.lmx2491     the synthesizer's registers for the sweep, and the quiet start frequencies

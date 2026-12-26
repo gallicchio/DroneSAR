@@ -1736,3 +1736,53 @@ The ECP5 board's session asked whether this project needs its microSD card befor
 What would make this project less risky on these boards is the digitizer's own gateware, which is not begun. Its Ethernet stream to the recorder, 24 MB/s for two receivers, could be tried on the ECP5 board before the digitizer is ordered.
 
 Shall I start writing the digitizer's gateware, beginning with that stream?
+
+## Prompt 32 (2026-12-25, 17:07)
+
+> Yes, write the gateware and test when the boards are available.
+
+## Relayed by another session (bell-ECP5-2ADC-2DAC, 2026-12-25, 17:12 to 18:14)
+
+It lent this project the ECP5 board and said on what terms: volatile loads only, no cable moved, an address of the lab's network that is not an instrument's, a message at the end. The board was free at 18:14; it was
+claimed at 18:15 and given back at 18:31, restarted from its own memory. It asked for the Ethernet's rate for its log and has it.
+
+## Response 32 2026-12-25 17:07 - 18:59 Claude Opus 5.6
+
+The digitizer's gateware is written, and its core has run on the real ECP5 board: the full stream of two receivers, 25.7 MB/s over real Ethernet, with every byte right and no packet dropped by the board. What only the
+digitizer has (its converters, its power switches) is simulated against models of those chips. None of it has met a digitizer or a head.
+
+### What the board showed
+
+The bench design plays the head: up to four echoes, sent to receiver 1 through that board's DACs, two cables and its ADCs, and to receiver 2 directly.
+
+| | |
+|---|---|
+| Lost packets | 1 and 3 in two runs of 916,000. This computer's network port counted exactly 1 and 3 damaged frames. In a third run of 1.15 million, 4 were lost and I had not read that counter |
+| Registers | 68 us for one; 1.14 million questions answered during a full stream, none asked twice |
+| Receiver 2 | the same as the Python model bit for bit, in all 13 sweeps looked at |
+| Phase from sweep to sweep, through the converters | as set, to 0.0001 turns. This is what makes an image |
+| The head's clock taken away | the board goes on answering, and nothing starts again by itself |
+
+Through the converters a tone's mirror image is only 26 to 43 dB down. Q comes 5.1 to 5.6 ns after I there, the same at every frequency, so it is that board's two separate converter paths. The digitizer has I and Q in one chip.
+
+### What the tests found
+
+- **Two mistakes were in the host's software**, and only the real board showed them: a recording of the log ended at the first half second of silence, and a new recording began with the last one's packets.
+- **Sample 0 was taken 13 clocks before the trigger.** The driver now sets the start so that it is the trigger's own moment.
+- **The 30 ms wait before the head's lines may rise was tested by nothing**, because a second safeguard hid it. It is now measured by itself. All 13 faults planted in the digitizer's parts are found, and all 12 in the core.
+- The digitizer's bit file fits its FPGA (69 % of the logic) and meets every clock in four placements out of four.
+
+### What is left
+
+- The converters' clock delay is chosen from one typical number in the data sheet. The driver has a measurement for the first board that shows which settings are right.
+- The recorder is to be a Raspberry Pi, and every number above is with this much larger computer. That is the next thing worth trying, and it needs only a Pi on the same network and the ECP5 board.
+
+### For you to know
+
+**This computer's 100 Gbit/s network link makes errors**, 11 to 14 a second, nearly all on one of its lanes. It costs about one packet in a million at this rate. Its cable or its plug is worth a look when you are beside it.
+
+The board was given back at 18:31, restarted from its own memory; no cable was moved and nothing was written to its flash. Four lessons went into ai-pcb-design. Everything is committed here and nothing is pushed.
+
+Do you have a Raspberry Pi 5 that I may use for this, and may I put the recorder on it?
+
+Sources: `firmware/test/try_stream.py` on ECP5-2ADC-2DAC board A; `gateware/run_tests.sh`; `gateware/build.sh digi_top`; the data sheets of the AD9251 and the RTL8211F; Lattice's note TN1266 on the ECP5's thermometer.

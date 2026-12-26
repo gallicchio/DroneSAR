@@ -2,13 +2,14 @@
 """The digitizer's core on a real board: ECP5-2ADC-2DAC rev A with gateware/build/bench_a.bit in it, Ethernet on this computer's network, CLK OUT cabled to CLK IN and each
 DAC output to its ADC input.
 
-    $EM firmware/test/try_stream.py --port /dev/ttyUSB1 --ip A.B.C.D [--seconds 10] [--save FOLDER]      the board (numpy, scipy, pyserial). --ip: the address it shall take
+    $EM firmware/test/try_stream.py --port /dev/ttyUSB1 --ip A.B.C.D [--seconds 10] [--long 600] [--save FOLDER]      the board (numpy, scipy, pyserial). --ip: the address it shall take
     $EM firmware/test/try_stream.py sim                                                                  the same steps on the simulated board first (Verilator)
 
 It loads nothing. The address goes in over the serial line, everything else over the Ethernet. Each step prints what it measured; the last line says whether all of it is right."""
 import argparse
 import os
 import sys
+import threading
 import time
 
 import numpy as np
@@ -19,7 +20,7 @@ sys.path[:0] = [HERE, os.path.dirname(HERE), G + "/dsp"]
 import ddc_design                                                               # noqa: E402
 import echo_model                                                               # noqa: E402
 from dronesar_head import ctrl                                                  # noqa: E402
-from dronesar_rec import stream                                                 # noqa: E402
+from dronesar_rec import digitizer, stream                                                 # noqa: E402
 from dronesar_rec.udpbus import BusError, UdpBus                                # noqa: E402
 
 N = 3360
@@ -61,8 +62,8 @@ class Sim:
         import fastsim
         from wire import Wire
         os.chdir(G)
-        m = ["wire_pipe", "rgmii_phy_model", "ecp5_sim_models"]
-        r = "core net eth_rx eth_cmd eth_tx eth_tmpl pkt_ring pkt_samples pkt_log ram2k bus_cdc uart_bus clk_watch head_ctrl head_spi ddc raw_cap imu serial_rec serial_tx pll_25".split()
+        m = ["wire_pipe", "rgmii_phy_model", "ecp5_sim_models", "digi_parts_model"]
+        r = "core net eth_rx eth_cmd eth_tx eth_tmpl pkt_ring pkt_samples pkt_log ram2k bus_cdc uart_bus clk_watch head_ctrl head_spi ddc raw_cap imu serial_rec serial_tx pll_25 house i2c_reg".split()
         self.w = Wire(fastsim.build("tb_bench_a", [G + "/test/tb_bench_a.v"] + ["%s/test/models/%s.v" % (G, n) for n in m],
                                     ["%s/bench/%s.v" % (G, n) for n in ("bench_a", "echo_gen")] + ["%s/rtl/%s.v" % (G, n) for n in r], "tb_bench_a", G), log=G + "/build/tb_bench_a.log")
         self.w.wait(1.2e-3)
@@ -98,6 +99,33 @@ class Sim:
         self.w.close()
 
 
+class Count:
+    """Where a long recording goes: only its packets' numbers are looked at. Each block overlaps the one before by a packet, so nothing is missed between them."""
+    n = lost = dropped = 0
+    last = b""
+
+    def write(self, v):
+        v = bytes(v)
+        lost, dropped = stream.missing(stream.packets(self.last + v))
+        self.lost, self.dropped, self.n, self.last = self.lost + lost, self.dropped + dropped, self.n + len(v) // stream.SIZE, v[-stream.SIZE:] or self.last
+
+
+class House:
+    """The housekeeping stands at 80 in the bench design's page 3."""
+
+    def __init__(self, bus):
+        self.b = bus
+
+    def many(self, ops):
+        return self.b.many([(o[0], o[1] + 0x80 * (o[1] >> 8 == 3), *o[2:]) for o in ops])
+
+    def read(self, addr):
+        return self.many([("r", addr)])[0]
+
+    def write(self, addr, value):
+        self.many([("w", addr, value)])
+
+
 fails = []
 
 
@@ -119,6 +147,7 @@ def main():
     ap.add_argument("--ip")
     ap.add_argument("--seconds", type=float, default=10.0)
     ap.add_argument("--save")
+    ap.add_argument("--long", type=float, default=0)
     a = ap.parse_args()
     b = Sim() if a.sim else Board(a)
     try:
@@ -168,8 +197,27 @@ def run(b, a):
     bus.write(0x0304, 1)                                                        # the pretended synthesizer
     bus.write(ctrl.PERIOD, 55000)
 
+    print("the housekeeping's small buses, on this board's chips")
+    d = digitizer.Digitizer(House(bus), sleep=b.wait if not b.sim else (lambda s: b.w.wait(max(s * 1e-3, 1e-6))))
+    b.wait(1.2)
+    phy = d.mdio_read(1, 2), d.mdio_read(1, 3)
+    check(phy == (0x001C, 0xC916), "the Ethernet chip at address 1 says %04X %04X (RTL8211F: 001C C916); nobody at 2: %04X" % (*phy, d.mdio_read(2, 2)))
+    d.mdio_write(1, 31, 0x0A43)                                                 # the page in which its state stands, which is also where it starts
+    if not b.sim:
+        v = d.mdio_read(1, 26)
+        check(v >> 4 & 3 == 2 and v >> 2 & 1, "its own word on the link (page A43, register 26): %04X, gigabit and up" % v)
+        t = d.temperature()
+        check(10 <= t[0] <= 85, "the FPGA's thermometer: %d C now, %d at most, %d readings" % (*t, bus.read(0x038C) >> 16))
+        check(d.i2c_read(0x60, 183) >> 8 & 0x3F == 0x12, "the clock chip at 60 on I2C, register 183: %02X" % (d.i2c_read(0x60, 183) >> 8))
+    try:
+        d.i2c_read(0x33, 0)
+        check(False, "a chip answers at 33, where none is")
+    except digitizer.DigitizerError:
+        check(True, "nobody answers at 33")
+    check(not d.state()["own_address"] and d.state()["ethernet"], "no address chip here, and it is noticed")
+
     print("the known pattern, at the pace of two receivers")
-    d0, r0 = bus.read(0x0114), bus.many([("r", 0x0228), ("r", 0x0230)])
+    r0 = bus.many([("r", 0x0228), ("r", 0x0230)])
     bus.write(0x0104, 9)
     rec.start()
     head.start(armed=False)
@@ -186,6 +234,32 @@ def run(b, a):
         dt = float(int(p["t"][-1]) - int(p["t"][0])) / 50e6
         print("        %.2f MB/s of packets, %.0f Mbit/s on the wire" % (len(raw) / dt / 1e6, len(p) * 1414 * 8 / dt / 1e6))
 
+    if a.long:
+        print("for %.0f s, with a second program asking 100 times a second" % a.long)
+        bus.write(0x0104, 9)
+        other, stop, took = b.bus(), threading.Event(), []
+
+        def ask():
+            while not stop.is_set():
+                t = time.monotonic()
+                assert other.read(0x0200) == 0x44535331
+                took.append(time.monotonic() - t)
+                time.sleep(0.01)
+        th = threading.Thread(target=ask)
+        th.start()
+        t0, g0, u0 = time.monotonic(), 0, time.process_time()
+        head.start(armed=False)
+        sink = Count()
+        rec.take(seconds=a.long, out=sink)
+        u0 = time.process_time() - u0
+        head.stop()
+        stop.set()
+        th.join()
+        bus.write(0x0104, 0)
+        rec.take(0.05)
+        check(sink.lost == 0 and sink.dropped == 0, "%d packets, %.2f GB, %d lost, %d dropped by the board; this program was busy %.0f %% of a processor" %
+              (sink.n, sink.n * 1344 / 1e9, sink.lost, sink.dropped, 100 * u0 / a.long))
+        check(other.lost == 0, "%d questions meanwhile, %d asked again, %.0f us each, the slowest %.1f ms" % (len(took), other.lost, 1e6 * np.mean(took), 1e3 * max(took)))
     print("echoes")
     targets = [echo_model.Target(0.6e6, 1, 0.10, 0.0), echo_model.Target(1.7e6, 3, 0.35, 0.05), echo_model.Target(2.6e6, 6, 0.80, -0.2), echo_model.Target(-1.2e6, 3, 0.0, 0.0)]
 
@@ -196,6 +270,7 @@ def run(b, a):
         bus.write(0x030C, 1)
 
     def sweeps(seconds, on=1, **start):
+        b.record(rec, 0.02 if not b.sim else 0.0)                               # what the step before left on its way
         bus.write(0x0104, on)
         head.start(**(start or dict(armed=False)))
         r = b.record(rec, seconds)
@@ -256,6 +331,17 @@ def run(b, a):
     for m, name in ((0, "through the converters"), (1, "straight")):
         im = db(abs(y[-1, 60:N - 60, m] @ e) ** 2 / abs(z[-1, 60:N - 60, m] @ e) ** 2)
         check(im < (-25 if m == 0 else -70), "the mirror image of a tone at -1.2 MHz, %s: %.1f dB" % (name, im))
+    # of a tone below zero, what stands above zero is half of (1 - g exp(j phi)): g the gain of Q over I, phi its phase. A time between the two paths makes a phase that grows with frequency
+    if not b.sim:
+        for hz_ in (0.4e6, 0.8e6, 1.6e6, 2.4e6, 3.0e6):
+            c = []
+            for s in (-1, 1):
+                load([echo_model.Target(s * hz_, 1)])
+                _, _, y, _ = stream.sweeps(sweeps(0.1))
+                c.append(y[-1, 60:N - 60, 0] @ (np.exp(-2j * np.pi * (hz_ - 50e6 / 30) * np.arange(len(w1)) / stream.RATE) * win))
+            v = (1 - c[0] / c[1]) / (1 + c[0] / c[1])
+            print("        %.1f MHz: image %.1f dB; Q against I: %+.3f dB, %+.2f degrees, which is %+.2f ns" % (hz_ / 1e6, db(abs(c[0] / c[1]) ** 2), 2 * db(abs(v)),
+                  np.degrees(np.angle(v)), np.angle(v) / 2 / np.pi / hz_ * 1e9))
 
     print("raw captures at 50 MS/s")
     load([echo_model.Target(1.0e6 * 50 / 48, 1)])
