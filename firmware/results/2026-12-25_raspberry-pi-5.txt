@@ -141,3 +141,18 @@ Udp: 20003716 0 0 14987750 0 0 0 0 0
 == D: what the other computer said
 the stand-in answers on port 50100, 25.7 MB/s when asked; Ctrl-C ends it
 1336818 packets were due; this computer was too slow for 0 sweeps
+
+== E: heat, bare, the stand-in, the recorder and three busy programs in the Raspberry Pi; ended by hand at four minutes
+temp=45.0'C
+ 0.0 min  45 C  2400 MHz  throttled=0x0
+ 0.5 min  66 C  2400 MHz  throttled=0x0
+ 1.0 min  72 C  2400 MHz  throttled=0x0
+ 1.5 min  77 C  2400 MHz  throttled=0x0
+ 2.0 min  80 C  2400 MHz  throttled=0x80000
+ 2.5 min  83 C  2400 MHz  throttled=0x80008
+ 3.0 min  83 C  2400 MHz  throttled=0xe0008
+ 3.5 min  84 C  2400 MHz  throttled=0xe0008
+ 4.0 min  84 C  2400 MHz  throttled=0xe0008
+exit=130
+throttled=0xe0008
+temp=82.3'C

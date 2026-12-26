@@ -56,7 +56,7 @@ class Disk:
         self.f = None if path == "-" else open(path, "wb", buffering=0)
         self.room, self.sync = room, sync
         self.q, self.lock = queue.Queue(), threading.Lock()
-        self.waiting = self.most = self.written = self.safe = self.refused = 0      # bytes, but for the last: packets. safe: pushed out, a power cut leaves it
+        self.taken = self.waiting = self.most = self.written = self.safe = self.refused = 0      # bytes, but for the last: packets. safe: pushed out, a power cut leaves it
         self.slowest = self.busy = 0.0                                  # seconds: the longest single write, all of them
         self.error, self.tally = None, Tally()
         self.th = threading.Thread(target=self._run, daemon=True)
@@ -68,6 +68,7 @@ class Disk:
         n = len(block)
         if not n:
             return
+        self.taken += n
         with self.lock:
             full = self.waiting + n > self.room
             if not full:
@@ -127,22 +128,32 @@ class Disk:
             raise self.error
 
 
-def record(bus, path, seconds, room=512 << 20, buffer=64 << 20):
-    """Records and gives back a dictionary of what happened."""
+def record(bus, path, seconds, room=512 << 20, buffer=64 << 20, seen=None):
+    """Records and gives back a dictionary of what happened. Ctrl-C ends it early, with what there is by then. seen: called with the Disk at the start, for one who wants to watch."""
     rec = stream.Recorder(bus, buffer)
     d = Disk(path, room)
+    if seen:
+        seen(d)
     cpu, t = time.process_time(), time.monotonic()
     rec.start()
     try:
         rec.take(seconds=seconds, out=d)
+    except KeyboardInterrupt:
+        rec.n = d.taken // SIZE                          # the last block, 54 ms at most, is not counted and not written
+        print("ended early", flush=True)
     finally:
         cpu, t = time.process_time() - cpu, time.monotonic() - t
-        rec.stop()
         late = time.monotonic()
-        d.close()
+        try:
+            rec.stop()
+            gone = False
+        except (RuntimeError, OSError):                  # the board or the cable is gone: what came before is kept all the same
+            gone = True
+        finally:
+            d.close()
     y = d.tally
     return dict(seconds=t, received=rec.n, packets=y.n, log=y.log, lost=y.lost, dropped=y.dropped, bad=y.bad, refused=d.refused, written=d.written,
-                rate=rec.n * SIZE / t, cpu=cpu / t, most=d.most, slowest=d.slowest, busy=d.busy / t, after=time.monotonic() - late, socket=rec.room)
+                rate=rec.n * SIZE / t, cpu=cpu / t, most=d.most, slowest=d.slowest, busy=d.busy / t, after=time.monotonic() - late, socket=rec.room, gone=gone)
 
 
 def tell(r):
@@ -152,6 +163,8 @@ def tell(r):
            "%.0f %% of one processor; at most %.1f MB waited in memory" % (100 * r["cpu"], r["most"] / 1e6)]
     if r["written"]:
         out.append("%.0f MB written; the disk was busy %.0f %% of the time, its longest pause %.2f s, and %.1f s more at the end" % (r["written"] / 1e6, 100 * r["busy"], r["slowest"], r["after"]))
+    if r["gone"]:
+        out.append("the board did not answer at the end: its cable or its power is gone")
     if r["bad"]:
         out.append("%d packets do not begin with DSR1" % r["bad"])
     if 0 < r["socket"] < 8000000:
@@ -168,7 +181,7 @@ def main():
     a = a.parse_args()
     r = record(UdpBus(a.address), a.file, a.seconds, a.room << 20)
     print("\n".join(tell(r)))
-    sys.exit(bool(r["lost"] or r["dropped"] or r["refused"] or r["bad"]))
+    sys.exit(bool(r["gone"] or r["lost"] or r["dropped"] or r["refused"] or r["bad"]))
 
 
 if __name__ == "__main__":

@@ -93,7 +93,7 @@ class Recorder:
         self.s.settimeout(0.02)
         p = b"DSRQ" + struct.pack("<HBB", (self.bus.n + 1) & 0xFFFF, 1, 0) + struct.pack("<BBHI", 1, 0, 0x0210, 0)
         self.bus.n = (self.bus.n + 1) & 0xFFFF
-        for _ in range(50):
+        for _ in range(5):                               # each asks up to 20 times: some 5 s for a board that is gone
             self.s.sendto(p, self.bus.to)
             try:
                 while True:

@@ -20,7 +20,7 @@ from dronesar_rec.udpbus import UdpBus                               # noqa: E40
 
 
 def recording(path, seconds=300.0):
-    other = subprocess.Popen([sys.executable, "-u", os.path.join(HERE, "stand_in.py"), "--port", "0"], stdout=subprocess.PIPE, text=True)
+    other = subprocess.Popen([sys.executable, "-u", os.path.join(HERE, "stand_in.py"), "--port", "0"], stdout=subprocess.PIPE, text=True, start_new_session=True)
     port = int(other.stdout.readline().split("port ")[1].split(",")[0])
     rec, d = stream.Recorder(UdpBus("127.0.0.1", port)), record.Disk(path)
     os.sync()                                                        # the file's name too

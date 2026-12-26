@@ -101,7 +101,7 @@ def main():
         other = None
         port = a.port
         if not a.address:
-            other = subprocess.Popen([sys.executable, "-u", os.path.join(HERE, "stand_in.py"), "--port", "0", "--rate", str(rate)], stdout=subprocess.PIPE, text=True)
+            other = subprocess.Popen([sys.executable, "-u", os.path.join(HERE, "stand_in.py"), "--port", "0", "--rate", str(rate)], stdout=subprocess.PIPE, text=True, start_new_session=True)
             port = int(other.stdout.readline().split("port ")[1].split(",")[0])
         folder = tempfile.mkdtemp(prefix="dronesar_try_", dir=a.folder)
         path = os.path.join(folder, "recording.dsr") if keep else "-"
@@ -109,7 +109,7 @@ def main():
             print(name, flush=True)
             r = record.record(UdpBus(a.address or "127.0.0.1", port), path, seconds)
             lines = record.tell(r)
-            wrong = r["lost"] or r["dropped"] or r["refused"] or r["bad"] or r["received"] < 0.97 * rate * seconds * 21 / 1.1e-3 * (not a.address)
+            wrong = r["gone"] or r["lost"] or r["dropped"] or r["refused"] or r["bad"] or r["received"] < 0.97 * rate * seconds * 21 / 1.1e-3 * (not a.address)
             if keep:
                 n, w, v = look(path)
                 lines.append("read back at %.0f MB/s: %d packets, %d of them wrong" % (v, n, w))

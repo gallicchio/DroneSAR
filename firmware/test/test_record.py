@@ -174,7 +174,27 @@ def cut(folder):
     return "torn, empty and missing packets are found"
 
 
-PARTS = [plain, holes, pause, one_thread, slow, full, whole, cut]
+def gone(folder):
+    """The board vanishes in mid-recording while the disk stands still: all that came is on the disk, and it does not take a minute to say so."""
+    path, keep = os.path.join(folder, "gone"), record.Disk
+    record.Disk = Paused
+    try:
+        with Playing() as s:
+            threading.Timer(1.0, lambda: setattr(s, "answer", lambda p, who: None)).start()
+            threading.Timer(1.0, lambda: setattr(s, "one_sweep", lambda: None)).start()
+            t = time.monotonic()
+            r = record.record(UdpBus("127.0.0.1", s.port), path, 1.5, buffer=ROOM)
+            t = time.monotonic() - t
+    finally:
+        record.Disk = keep
+    raw = open(path, "rb").read()
+    need(r["gone"] and any("did not answer" in x for x in record.tell(r)), "it was not noticed")
+    need(len(raw) == r["received"] * stream.SIZE > 15e6 and stand_in.wrong(raw) == 0, "%d received, %d in the file" % (r["received"], len(raw) // stream.SIZE))
+    need(t < 12, "it took %.0f s" % t)
+    return "the board vanishes: all %d packets kept, said after %.0f s" % (r["received"], t)
+
+
+PARTS = [plain, holes, pause, one_thread, slow, full, whole, cut, gone]
 
 
 def one(k):

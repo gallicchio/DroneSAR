@@ -1927,3 +1927,14 @@ heatsink and no fan throttled after about 200 s of heavy load. Images can wait f
 
 Sources: [Raspberry Pi on heating and cooling the Raspberry Pi 5](https://www.raspberrypi.com/news/heating-and-cooling-raspberry-pi-5/), [its documentation on the temperature limits](https://www.raspberrypi.com/documentation/hardware/raspberrypi/temperature/configuration.html); `tools/consign.py`;
 `docs/reviews/2026-12-24-before-the-order.md`.
+
+## Relayed by another session (the one with access to the Raspberry Pi, 2026-12-25, about 23:41 and 23:47)
+
+First: Jason would probably have no time for plugging and unplugging, so the heat sink and the power cut were left for another day. Then: Jason is fitting the heat sink and the fan now, and the heat run on the bare Pi was ended at four minutes for that.
+
+## Response 2026-12-25 23:41 - 23:51 Claude Opus 5.6
+
+**Bare and at full load, the Pi reached its 80 C limit after two minutes** and stood at 84 C after four, slowing itself down. Recording alone it had stayed at 57 C. The run with heat sink and fan follows.
+
+The run was ended early, and my script told of lost packets only at the end, so whether any were lost in that heat is not known. While mending that I found a worse fault in the recorder: **if the board vanished in mid-recording, it did not write out what
+still waited in memory.** It does now, and says so after some seconds; a test makes the board vanish and finds every packet that had come.
