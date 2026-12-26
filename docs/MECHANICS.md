@@ -251,6 +251,6 @@ front of the antennas' faces.
 1. **The digitizer is still being laid out.** The check runs on its board file as it is each time; when a connector or its edge moves, run it again. The board is 8 mm deeper to the south than the head
    (100 by 66 mm), and fits.
 2. The arms and the plate for the Tarot are drawn (above) on estimates: six lengths are to be measured before they are printed. The frame of a 7-inch aircraft if one is chosen.
-3. The plugs, the converter: choose, measure, put into `mech/parts.py`. The Raspberry Pi needs no drive, whose board would have added some 22 mm under it: its memory card keeps up ([measured](../firmware/README.md#a-raspberry-pi-needs-no-drive)). Its processor was at 57 C recording and at 77 C with three processors busy, in the open air: a heat sink, if it is to compute in flight, is not drawn.
+3. The plugs, the converter: choose, measure, put into `mech/parts.py`. The Raspberry Pi needs no drive, whose board would have added some 22 mm under it: its memory card keeps up ([measured](../firmware/README.md#a-raspberry-pi-needs-no-drive)). It needs no fan to record; its heat sink stays on ([measured](../firmware/README.md#a-raspberry-pi-needs-no-drive)). The heat sink is not drawn yet: its height and its weight are to be measured, and it must stay lower than the USB jacks' 15.8 mm or become the lowest thing under the stack.
 4. A cover against rain and dust. None is drawn; it must not close the gap's north side, nor lie in front of the panels.
 5. Print one set, screw the bare boards in, bend the first lead over it.

@@ -156,3 +156,95 @@ temp=45.0'C
 exit=130
 throttled=0xe0008
 temp=82.3'C
+
+== E2: the same with a heat sink and a fan on it, on automatic (2026-12-26)
+fan at the start: 0 rpm
+ 0.0 min  42 C  2400 MHz  throttled=0x0
+ 0.5 min  52 C  2400 MHz  throttled=0x0  572416 packets, 0 lost, 0 not written
+ 1.0 min  55 C  2400 MHz  throttled=0x0  1145856 packets, 0 lost, 0 not written
+ 1.5 min  56 C  2400 MHz  throttled=0x0  1715200 packets, 0 lost, 0 not written
+ 2.0 min  58 C  2400 MHz  throttled=0x0  2290688 packets, 0 lost, 0 not written
+ 2.5 min  59 C  2400 MHz  throttled=0x0  2864128 packets, 0 lost, 0 not written
+ 3.0 min  59 C  2400 MHz  throttled=0x0  3430400 packets, 0 lost, 0 not written
+ 3.5 min  59 C  2400 MHz  throttled=0x0  4009984 packets, 0 lost, 0 not written
+ 4.0 min  58 C  2400 MHz  throttled=0x0  4582400 packets, 0 lost, 0 not written
+ 4.5 min  59 C  2400 MHz  throttled=0x0  5155840 packets, 0 lost, 0 not written
+ 5.0 min  60 C  2400 MHz  throttled=0x0  5728256 packets, 0 lost, 0 not written
+ 5.5 min  59 C  2400 MHz  throttled=0x0  6297600 packets, 0 lost, 0 not written
+ 6.0 min  60 C  2400 MHz  throttled=0x0  6873265 packets, 0 lost, 0 not written
+at the end: 59 C, throttled=0x0
+6873265 packets in 360.0 s, 25.66 MB/s; 0 lost on the way or in this computer, 0 dropped by the board, 0 not written because the disk was too slow
+18 % of one processor; at most 12.4 MB waited in memory
+9238 MB written; the disk was busy 34 % of the time, its longest pause 0.46 s, and 0.2 s more at the end
+exit=0
+fan at the end: 4301 rpm
+throttled=0x0
+fan 0 s: 0 rpm, pwm 0, temp=42.8'C
+fan 30 s: 1773 rpm, pwm 75, temp=51.6'C
+fan 60 s: 1842 rpm, pwm 75, temp=54.3'C
+fan 90 s: 1998 rpm, pwm 75, temp=56.5'C
+fan 120 s: 2055 rpm, pwm 75, temp=58.2'C
+fan 150 s: 2148 rpm, pwm 75, temp=58.2'C
+fan 180 s: 3991 rpm, pwm 125, temp=60.4'C
+fan 210 s: 4215 rpm, pwm 125, temp=59.8'C
+fan 240 s: 4384 rpm, pwm 125, temp=59.3'C
+fan 270 s: 4235 rpm, pwm 125, temp=59.3'C
+fan 300 s: 4197 rpm, pwm 125, temp=59.3'C
+fan 330 s: 4349 rpm, pwm 125, temp=59.8'C
+fan 360 s: 4310 rpm, pwm 125, temp=59.3'C
+fan 390 s: 2161 rpm, pwm 75, temp=48.3'C
+
+== E3: the recorder alone (and the stand-in), heat sink and fan on automatic
+temp=46.6'C
+throttled=0x0
+0
+ 0.0 min  46 C  2400 MHz  throttled=0x0  fan 0
+ 0.5 min  47 C  1700 MHz  throttled=0x0  fan 0  572416 packets, 0 lost, 0 not written
+ 1.0 min  47 C  1700 MHz  throttled=0x0  fan 0  1144832 packets, 0 lost, 0 not written
+ 1.5 min  47 C  1700 MHz  throttled=0x0  fan 0  1715200 packets, 0 lost, 0 not written
+ 2.0 min  47 C  1700 MHz  throttled=0x0  fan 0  2290688 packets, 0 lost, 0 not written
+ 2.5 min  48 C  1700 MHz  throttled=0x0  fan 0  2863104 packets, 0 lost, 0 not written
+ 3.0 min  47 C  1700 MHz  throttled=0x0  fan 0  3430400 packets, 0 lost, 0 not written
+ 3.5 min  48 C  1700 MHz  throttled=0x0  fan 0  4008960 packets, 0 lost, 0 not written
+ 4.0 min  48 C  1700 MHz  throttled=0x0  fan 0  4582400 packets, 0 lost, 0 not written
+ 4.5 min  47 C  1700 MHz  throttled=0x0  fan 0  5154816 packets, 0 lost, 0 not written
+ 5.0 min  49 C  1700 MHz  throttled=0x0  fan 0  5727232 packets, 0 lost, 0 not written
+ 5.5 min  48 C  1700 MHz  throttled=0x0  fan 0  6297600 packets, 0 lost, 0 not written
+ 6.0 min  48 C  1700 MHz  throttled=0x0  fan 1807  6873118 packets, 0 lost, 0 not written
+at the end: 48 C, throttled=0x0
+6873118 packets in 360.0 s, 25.66 MB/s; 0 lost on the way or in this computer, 0 dropped by the board, 0 not written because the disk was too slow
+14 % of one processor; at most 12.4 MB waited in memory
+9237 MB written; the disk was busy 34 % of the time, its longest pause 0.47 s, and 0.2 s more at the end
+exit=0
+throttled=0x0
+
+== E4: full load again, the fan held still by raising the temperatures at which it starts
+trips: 110000 50000 60000 67500 75000  fan 0 rpm, temp=46.1'C, throttled=0x0
+trips: 110000 90000 90000 90000 90000  fan 0 rpm, temp=45.5'C, throttled=0x0
+ 0.0 min  47 C  2400 MHz  throttled=0x0  fan 0
+ 0.5 min  56 C  2400 MHz  throttled=0x0  fan 0  572416 packets, 0 lost, 0 not written
+ 1.0 min  58 C  2400 MHz  throttled=0x0  fan 0  1144832 packets, 0 lost, 0 not written
+ 1.5 min  60 C  2400 MHz  throttled=0x0  fan 0  1715200 packets, 0 lost, 0 not written
+ 2.0 min  62 C  2400 MHz  throttled=0x0  fan 0  2290688 packets, 0 lost, 0 not written
+ 2.5 min  64 C  2400 MHz  throttled=0x0  fan 0  2864128 packets, 0 lost, 0 not written
+ 3.0 min  66 C  2400 MHz  throttled=0x0  fan 0  3430400 packets, 0 lost, 0 not written
+ 3.5 min  66 C  2400 MHz  throttled=0x0  fan 0  4008960 packets, 0 lost, 0 not written
+ 4.0 min  69 C  2400 MHz  throttled=0x0  fan 0  4582400 packets, 0 lost, 0 not written
+ 4.5 min  69 C  2400 MHz  throttled=0x0  fan 0  5154816 packets, 0 lost, 0 not written
+ 5.0 min  70 C  2400 MHz  throttled=0x0  fan 0  5728256 packets, 0 lost, 0 not written
+ 5.5 min  72 C  2400 MHz  throttled=0x0  fan 0  6297600 packets, 0 lost, 0 not written
+ 6.0 min  74 C  2400 MHz  throttled=0x0  fan 0  6873167 packets, 0 lost, 0 not written
+at the end: 73 C, throttled=0x0
+6873167 packets in 360.0 s, 25.66 MB/s; 0 lost on the way or in this computer, 0 dropped by the board, 0 not written because the disk was too slow
+18 % of one processor; at most 12.4 MB waited in memory
+9238 MB written; the disk was busy 33 % of the time, its longest pause 0.46 s, and 0.2 s more at the end
+exit=0
+trips: 110000 90000 90000 90000 90000  fan 0 rpm, temp=71.9'C, throttled=0x0
+back on automatic, 5 s:
+trips: 110000 50000 60000 67500 75000  fan 5242 rpm, temp=66.4'C, throttled=0x0
+back on automatic, 10 s:
+trips: 110000 50000 60000 67500 75000  fan 5424 rpm, temp=64.2'C, throttled=0x0
+back on automatic, 15 s:
+trips: 110000 50000 60000 67500 75000  fan 4490 rpm, temp=63.1'C, throttled=0x0
+back on automatic, 20 s:
+trips: 110000 50000 60000 67500 75000  fan 4143 rpm, temp=61.5'C, throttled=0x0

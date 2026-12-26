@@ -38,10 +38,18 @@ was lost in any of these:
 - **The longest wait, half a second, is our own doing**: the recorder pushes 32 MB out at a time, and at 75 MB/s that takes 0.43 s. No pause of the card's own stands out beside it, in ten minutes. What waits in memory meanwhile, 12 MB, is 2 % of
   the room there is.
 - Over the cable the Raspberry Pi's network counters show 1,338,133, 2,340,957 and 1,336,894 packets, exactly as many as the other computer sent, and no damaged frame in the first two (not read in the third).
-- Recording alone, it stayed between 44 and 57 C in the open air. **With three processors busy it was at 77 C after less than two minutes**, and with all four at work it passed 80 C
-  after two minutes, where a Raspberry Pi 5 begins to slow itself down, and stood at 84 C after four. So recording needs no cooler that we know of; an image or a quick look made
-  in flight does (a heat sink alone holds off the throttling for some 200 s of full load, says
-  [its maker](https://www.raspberrypi.com/news/heating-and-cooling-raspberry-pi-5/)), or has to wait for the landing.
+
+**It needs no fan either, for recording.** Runs of six minutes with the heat sink, of four and ten without, on an open board indoors, the room's temperature not measured; "full load" is the recorder, the stand-in and three programs that do nothing but keep a processor busy:
+
+| | recording alone | at full load |
+|---|---|---|
+| bare | 57 C at the end of the ten minutes | **80 C after 2 minutes, 84 C after 4**, slowing itself down; ended by hand there |
+| heat sink, fan still | 46 to 49 C (the fan was on automatic, and turned only at the last reading) | 74 C after 6 minutes, not slowed, but still rising by 2 to 3 C a minute: 80 C some 2 to 3 minutes later, if it goes on like that |
+| heat sink and fan | not needed | 60 C, level from the third minute |
+
+- No packet was lost in the runs with the heat sink, 6.9 million each. Whether the bare one lost any in its heat is not known: it was ended early, and the script told only at the end. It now tells as it goes.
+- So: **the heat sink stays on, as margin for a hot day under the pod; the fan is only for making images in flight for more than some minutes.** From 80 C on a Raspberry Pi slows itself down
+  ([its documentation](https://www.raspberrypi.com/documentation/hardware/raspberrypi/temperature/configuration.html)), which costs speed and not the board.
 
 **What this does not say.** Another card may be slower: Raspberry Pi's own A2 cards wrote 40 and 73 MB/s in a Raspberry Pi 5 and a SanDisk Edge of class A1 only 20
 ([CNX Software](https://www.cnx-software.com/2024/11/19/raspberry-pi-ssd-kit-and-class-a2-microsd-cards-review-with-raspberry-pi-5/), iozone, 100 MB). So **try each card before it flies**:

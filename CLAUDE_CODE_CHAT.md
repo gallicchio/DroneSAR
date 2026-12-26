@@ -1963,3 +1963,24 @@ DroneSAR's section is in the list. To buy now, for the head: 10 SMA jacks (Amphe
 three attenuators. Three more rows wait for a decision.
 
 The two pairs of numbers: "four" jacks was the number for one board; ten is right. Six large frames are right, not five: one whole spare set. `python3 tools/consign.py --lab` now counts them from the circuit.
+
+## Relayed by another session (the one with access to the Raspberry Pi, 2026-12-26, about 00:36)
+
+All three runs with the cooler are done, nothing lost in any. It warned that the run with the fan held still had not levelled off, and that a pod in the sun is warmer than an open board indoors. The fan is back on automatic and was seen to start.
+
+## Response 2026-12-26 00:35 - 00:36 Claude Opus 5.6
+
+**The radar needs no fan on the Pi.** Recording alone, it stayed under 50 C on the heatsink with the fan standing still, and lost nothing. Keep the heatsink on.
+
+| | recording alone | at full load |
+|---|---|---|
+| bare | 57 C after ten minutes | 80 C after 2 minutes, 84 C after 4, slowing itself down |
+| heatsink, fan still | 46 to 49 C over six minutes | 74 C after 6 minutes, still rising |
+| heatsink and fan | not needed | level at about 60 C |
+
+- **A fan is only for making images in flight** for longer than some minutes. With the heatsink alone, 80 C would come after about eight to nine minutes if the rise went on as it was; that is an extrapolation.
+- All of it was on an open board indoors, and the room's temperature was not measured. Under the pod on a hot day it will be warmer. There are some 30 C between the 50 C here and the point where the Pi slows itself down.
+
+One thing to measure when convenient: how high the heatsink with its fan stands above the board, and what it weighs. The Pi hangs upside down in the pod, and above 15.8 mm the cooler would be the pod's lowest point.
+
+The power-cut test is the only one left that can be done at home, and it waits for Jason's word.
