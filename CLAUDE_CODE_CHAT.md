@@ -1700,3 +1700,11 @@ The six lengths are in `docs/TO_FETCH.md`. Two come first: from a rail's middle 
 (One remark about another repository was made in chat only.)
 
 Sources: the STL in Jason's other repository (read only); `mech/build.py`, `mech/prove.py`, `sim/x6_plate.py`.
+
+## Relayed by another session (bell-big-plans, 2026-12-25, about 16:09)
+
+The session passed on that Jason asks all sessions on this computer to share the five FPGA boards connected to it (two ZCU102, two Brain-1, one ECP5-2ADC-2DAC) and to coordinate, for whatever would debug their projects or make them less risky.
+
+## Response 2026-12-25 16:09 - 16:09 Claude Opus 5.6
+
+This project needs none of them now, and claimed none. Its next use is likely the ECP5 board again, once the digitizer has gateware of its own, which is not begun. That board's session is asked first, as before, and Jason before anything is written to an SD card or a flash.
