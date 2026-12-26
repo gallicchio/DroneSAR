@@ -1,0 +1,123 @@
+// Written by gateware/dsp/ddc_design.py; change that and not this.
+localparam integer DDC_SHIFT = 18;
+function signed [15:0] ddc_cos(input [4:0] n);
+    case (n)
+        5'd0: ddc_cos = 16'sd32767;
+        5'd1: ddc_cos = 16'sd32051;
+        5'd2: ddc_cos = 16'sd29934;
+        5'd3: ddc_cos = 16'sd26509;
+        5'd4: ddc_cos = 16'sd21925;
+        5'd5: ddc_cos = 16'sd16384;
+        5'd6: ddc_cos = 16'sd10126;
+        5'd7: ddc_cos = 16'sd3425;
+        5'd8: ddc_cos = -16'sd3425;
+        5'd9: ddc_cos = -16'sd10126;
+        5'd10: ddc_cos = -16'sd16383;
+        5'd11: ddc_cos = -16'sd21925;
+        5'd12: ddc_cos = -16'sd26509;
+        5'd13: ddc_cos = -16'sd29934;
+        5'd14: ddc_cos = -16'sd32051;
+        5'd15: ddc_cos = -16'sd32767;
+        5'd16: ddc_cos = -16'sd32051;
+        5'd17: ddc_cos = -16'sd29934;
+        5'd18: ddc_cos = -16'sd26509;
+        5'd19: ddc_cos = -16'sd21925;
+        5'd20: ddc_cos = -16'sd16384;
+        5'd21: ddc_cos = -16'sd10126;
+        5'd22: ddc_cos = -16'sd3425;
+        5'd23: ddc_cos = 16'sd3425;
+        5'd24: ddc_cos = 16'sd10126;
+        5'd25: ddc_cos = 16'sd16384;
+        5'd26: ddc_cos = 16'sd21925;
+        5'd27: ddc_cos = 16'sd26509;
+        5'd28: ddc_cos = 16'sd29934;
+        5'd29: ddc_cos = 16'sd32051;
+        default: ddc_cos = 0;
+    endcase
+endfunction
+function signed [15:0] ddc_sin(input [4:0] n);
+    case (n)
+        5'd0: ddc_sin = 16'sd0;
+        5'd1: ddc_sin = 16'sd6813;
+        5'd2: ddc_sin = 16'sd13328;
+        5'd3: ddc_sin = 16'sd19260;
+        5'd4: ddc_sin = 16'sd24351;
+        5'd5: ddc_sin = 16'sd28377;
+        5'd6: ddc_sin = 16'sd31163;
+        5'd7: ddc_sin = 16'sd32587;
+        5'd8: ddc_sin = 16'sd32587;
+        5'd9: ddc_sin = 16'sd31163;
+        5'd10: ddc_sin = 16'sd28377;
+        5'd11: ddc_sin = 16'sd24351;
+        5'd12: ddc_sin = 16'sd19260;
+        5'd13: ddc_sin = 16'sd13328;
+        5'd14: ddc_sin = 16'sd6813;
+        5'd15: ddc_sin = 16'sd0;
+        5'd16: ddc_sin = -16'sd6813;
+        5'd17: ddc_sin = -16'sd13328;
+        5'd18: ddc_sin = -16'sd19260;
+        5'd19: ddc_sin = -16'sd24351;
+        5'd20: ddc_sin = -16'sd28377;
+        5'd21: ddc_sin = -16'sd31163;
+        5'd22: ddc_sin = -16'sd32587;
+        5'd23: ddc_sin = -16'sd32587;
+        5'd24: ddc_sin = -16'sd31163;
+        5'd25: ddc_sin = -16'sd28377;
+        5'd26: ddc_sin = -16'sd24351;
+        5'd27: ddc_sin = -16'sd19260;
+        5'd28: ddc_sin = -16'sd13328;
+        5'd29: ddc_sin = -16'sd6813;
+        default: ddc_sin = 0;
+    endcase
+endfunction
+// tap k of 90 (k = 0 to 44; the other 45 are the same backwards): k = 3 j + m, for multiplier m at step j
+function signed [17:0] ddc_tap(input [5:0] k);
+    case (k)
+        6'd0: ddc_tap = 18'sd19;
+        6'd1: ddc_tap = 18'sd20;
+        6'd2: ddc_tap = -18'sd23;
+        6'd3: ddc_tap = -18'sd89;
+        6'd4: ddc_tap = -18'sd99;
+        6'd5: ddc_tap = 18'sd11;
+        6'd6: ddc_tap = 18'sd180;
+        6'd7: ddc_tap = 18'sd226;
+        6'd8: ddc_tap = 18'sd19;
+        6'd9: ddc_tap = -18'sd316;
+        6'd10: ddc_tap = -18'sd429;
+        6'd11: ddc_tap = -18'sd80;
+        6'd12: ddc_tap = 18'sd510;
+        6'd13: ddc_tap = 18'sd736;
+        6'd14: ddc_tap = 18'sd189;
+        6'd15: ddc_tap = -18'sd775;
+        6'd16: ddc_tap = -18'sd1179;
+        6'd17: ddc_tap = -18'sd365;
+        6'd18: ddc_tap = 18'sd1125;
+        6'd19: ddc_tap = 18'sd1797;
+        6'd20: ddc_tap = 18'sd634;
+        6'd21: ddc_tap = -18'sd1581;
+        6'd22: ddc_tap = -18'sd2642;
+        6'd23: ddc_tap = -18'sd1031;
+        6'd24: ddc_tap = 18'sd2167;
+        6'd25: ddc_tap = 18'sd3789;
+        6'd26: ddc_tap = 18'sd1609;
+        6'd27: ddc_tap = -18'sd2923;
+        6'd28: ddc_tap = -18'sd5359;
+        6'd29: ddc_tap = -18'sd2455;
+        6'd30: ddc_tap = 18'sd3920;
+        6'd31: ddc_tap = 18'sd7571;
+        6'd32: ddc_tap = 18'sd3737;
+        6'd33: ddc_tap = -18'sd5296;
+        6'd34: ddc_tap = -18'sd10889;
+        6'd35: ddc_tap = -18'sd5838;
+        6'd36: ddc_tap = 18'sd7367;
+        6'd37: ddc_tap = 18'sd16501;
+        6'd38: ddc_tap = 18'sd9881;
+        6'd39: ddc_tap = -18'sd11004;
+        6'd40: ddc_tap = -18'sd28571;
+        6'd41: ddc_tap = -18'sd20975;
+        6'd42: ddc_tap = 18'sd19325;
+        6'd43: ddc_tap = 18'sd75788;
+        6'd44: ddc_tap = 18'sd116572;
+        default: ddc_tap = 0;
+    endcase
+endfunction
