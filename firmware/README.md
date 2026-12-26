@@ -20,22 +20,32 @@ the stream. On a large computer, in recordings of 15 s, 0.2 MB lost 57 and 97 pa
 
 It holds until the next start; a line `net.core.rmem_max=67108864` in a file in `/etc/sysctl.d/` holds for good.
 
-## Does a Raspberry Pi need a drive?
+## A Raspberry Pi needs no drive
 
-Perhaps not, and a pod without one is lighter and some 22 mm less high. What is known, none of it measured by us:
+**Measured on 2026-12-25 on Jason's Raspberry Pi 5 (8 GB) with a 128 GB memory card in its own slot** ([what it printed](results/2026-12-25_raspberry-pi-5.txt)). Every byte was read back from the card and compared; none was wrong, and no packet
+was lost in any of these:
 
-| | sequential writing |
-|---|---|
-| the stream | 25.7 MB/s; 45 for the X-band head |
-| a card marked V30 or U3 | 30 at least, under the standard's own conditions |
-| Raspberry Pi's own A2 cards in a Raspberry Pi 5, two of them | 40 and 73 ([CNX Software](https://www.cnx-software.com/2024/11/19/raspberry-pi-ssd-kit-and-class-a2-microsd-cards-review-with-raspberry-pi-5/), iozone, 100 MB) |
-| a SanDisk Edge card, class A1, the same test | 20: too slow |
-| Raspberry Pi's 256 GB drive, the same test | 391, and 740 with the faster bus setting |
+| | packets | written | the card was busy | its longest pause | waited in memory, at most | one processor of four |
+|---|---|---|---|---|---|---|
+| 60 s at the board's pace, 25.7 MB/s | 1,145,540 | 1.5 GB | 33 % | 0.46 s | 12 MB | 14 % |
+| 60 s at the X-band head's, 44.9 MB/s | 2,004,683 | 2.7 GB | 59 % | 0.46 s | 22 MB | 24 % |
+| **ten minutes at the board's pace** | 11,455,183 | 15.4 GB | 34 % | 0.48 s | 12 MB | 14 % |
+| 60 s at the board's pace over real Ethernet | 1,145,548 | 1.5 GB | 33 % | 0.46 s | 12 MB | 12 % |
+| 60 s at the X-band head's over real Ethernet | 2,004,705 | 2.7 GB | 58 % | 0.46 s | 22 MB | 21 % |
+| 60 s at the board's pace over real Ethernet, three processors kept busy by something else, the system's own socket limit of 4.2 MB | 1,145,548 | 1.5 GB | 33 % | 0.46 s | 12 MB | 10 % |
 
-So it is the card that decides, and 100 MB is too short a test: many cards are fast until a small quick part of them is full. The trial here writes 1.5 GB at the stream's pace and then 2.7 GB at the X-band's:
+- **This card writes about 75 MB/s**, three times what one flight needs, and did not slow down in ten minutes. So the pod gets no drive: some 22 mm less height, one board less.
+- **The longest wait, half a second, is our own doing**: the recorder pushes 32 MB out at a time, and at 75 MB/s that takes 0.43 s. No pause of the card's own stands out beside it, in ten minutes. What waits in memory meanwhile, 12 MB, is 2 % of
+  the room there is.
+- Over the cable the Raspberry Pi's network counters show 1,338,133, 2,340,957 and 1,336,894 packets, exactly as many as the other computer sent, and no damaged frame in the first two (not read in the third).
+- Recording alone, it stayed between 44 and 57 C in the open air. **With three processors busy it was at 77 C after two minutes**, with no word of low voltage or heat yet. So recording needs no cooler that we know of; an image or a quick look made
+  in flight does, or has to wait for the landing.
 
-    python3 firmware/test/try_recorder.py FOLDER            FOLDER on the disk to be tried; 4 minutes; removes what it wrote
+**What this does not say.** Another card may be slower: Raspberry Pi's own A2 cards wrote 40 and 73 MB/s in a Raspberry Pi 5 and a SanDisk Edge of class A1 only 20
+([CNX Software](https://www.cnx-software.com/2024/11/19/raspberry-pi-ssd-kit-and-class-a2-microsd-cards-review-with-raspberry-pi-5/), iozone, 100 MB). So **try each card before it flies**:
+
+    python3 firmware/test/try_recorder.py FOLDER            FOLDER on the card to be tried; 4 minutes; removes what it wrote
     python3 firmware/test/try_recorder.py FOLDER --seconds 600 --pace 1       as long as a flight: 15.4 GB
 
-It needs no board and no network: `test/stand_in.py` plays the digitizer in the same computer. Every byte is read back and compared. To try the Ethernet as well, `stand_in.py` runs on a second computer at the other end of a cable
-and `--from ADDRESS` names it. That tries the recorder and never the board.
+It needs no board and no network: `test/stand_in.py` plays the digitizer in the same computer. With `--from ADDRESS` it plays on a second computer at the other end of a cable. Nor was it tried with the real FPGA board, under the pod where
+the air is warmer, on the aircraft's vibration, or with the power cut in mid-recording.

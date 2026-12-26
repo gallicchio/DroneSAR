@@ -266,10 +266,9 @@ still not ordered: it found two that wanted an answer in writing and none that c
 ## 8. Recorder, antennas, navigation
 
 - **Recorder.** Any Linux computer with gigabit Ethernet and storage that keeps up with
-  25.7 MB/s (45 for the X-band head), on its own 5 V converter. Whether a Raspberry Pi's memory
-  card is enough, or it needs a drive, is being tried
-  ([firmware/README.md](firmware/README.md#the-recorder)): a laptop on the bench and the cart, a Raspberry Pi 5 with NVMe on the small
-  airframe, Jason's Jetson Orin on the large ones when an image in the field is wanted (the
+  25.7 MB/s (45 for the X-band head), on its own 5 V converter: a laptop on the bench and the
+  cart, a Raspberry Pi 5 on the small airframe, which records to its memory card and needs no
+  drive (measured, ten minutes at the full pace: [firmware/README.md](firmware/README.md#a-raspberry-pi-needs-no-drive)), Jason's Jetson Orin on the large ones when an image in the field is wanted (the
   Swedish group formed theirs on a Jetson Nano in flight). Software: capture, autopilot log
   over MAVLink, start and stop from the mission, a range-compressed quick look. A compute
   module on the digitizer itself, with no Ethernet lead, is the lighter form to weigh when
@@ -313,9 +312,9 @@ heat plate and the tubes were not in this table. [docs/MECHANICS.md](docs/MECHAN
 | Two dual-polarized antennas on PCB | 60 g |
 | Four coax leads of 10 cm | 25 g |
 | GNSS antenna, multi-band helical | 30 g |
-| Recorder: Raspberry Pi 5, NVMe board and drive, Ethernet lead | 100 g |
+| Recorder: Raspberry Pi 5, Ethernet lead (no drive: 2026-12-25) | 56 g |
 | 5 V converter, wiring, mount | 40 g |
-| **Pod** | **about 360 g** |
+| **Pod** | **about 320 g** |
 
 - The head came out at 100 by 58 mm (its layout, 2026-12-24). The Raspberry Pi's 85 by 56 mm was the target; the recorder now
   needs its own standoffs.
@@ -416,7 +415,7 @@ survey script's output.
 |---|---|
 | DroneSAR-C rev A, 5 boards, 2 assembled | 1,050 (`head/mfg/make_release.py`, 2026-12-24, with duty and shipping, less the consigned parts' own shipping) |
 | DroneSAR-D rev A, 5 boards, 2 assembled | 965 (`digitizer/mfg/make_release.py`, 2026-12-25, with duty and shipping; estimated 700 to 900 before). The GNSS modules are Jason's already |
-| Raspberry Pi, NVMe, converter | 150 to 250 |
+| Raspberry Pi, memory card, converter | 150 to 250, less what is there: Jason has the Raspberry Pi, and no drive is needed |
 | GNSS antennas, bought 5.8 GHz antennas, our antenna boards | 250 to 450 |
 | Cables, attenuators, loads, a coax delay line, corner reflectors, mount | 250 to 450 |
 | **First system** | **about 2,700 to 3,200** |

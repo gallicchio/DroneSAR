@@ -260,5 +260,5 @@ They need numpy, scipy and Verilator; `run_tests.sh` runs all but the planted fa
 ## Not done yet
 
 - It has not met the digitizer's own converters: the delay of their clock (`0x17` = 87) is chosen from the data sheet, which gives one typical number. `digitizer.py`'s `eye()` measures which settings are right.
-- The recorder is meant to be a Raspberry Pi; every number above is with a much larger computer. What it needs, and the trial that a Raspberry Pi can do by itself: [`../firmware/README.md`](../firmware/README.md#the-recorder).
+- The board has not sent to a Raspberry Pi, only to a much larger computer. A Raspberry Pi 5 has recorded the same stream from a program that plays the board: [`../firmware/README.md`](../firmware/README.md#a-raspberry-pi-needs-no-drive).
 - Nothing writes the configuration memory from the network; that is done over JTAG.

@@ -1,0 +1,143 @@
+What firmware/test/try_recorder.py printed on a Raspberry Pi 5 (8 GB, in the open air, 5 V 5 A supply) on 2026-12-25. Its address, and nothing else, is left out.
+
+== A: the stand-in in the same Raspberry Pi
+Raspberry Pi 5 Model B Rev 1.0; 6.18.65+rpt-rpi-2712; Python 3.13.5; 4 processors; 44 C now
+mmcblk0: name SD128, manfid 0x000027, oemid 0x5048, date 12/2024, 125 GB; 113.0 GB free; 8.5 GB of memory; socket room 67108864; throttled: throttled=0x0
+counted only, 10 s
+    190985 packets in 10.0 s, 25.66 MB/s; 0 lost on the way or in this computer, 0 dropped by the board, 0 not written because the disk was too slow
+    11 % of one processor; at most 1.4 MB waited in memory
+    45 C   ok
+recorded at 1.00 times the board's pace, 60 s
+    1145540 packets in 60.0 s, 25.66 MB/s; 0 lost on the way or in this computer, 0 dropped by the board, 0 not written because the disk was too slow
+    14 % of one processor; at most 12.4 MB waited in memory
+    1540 MB written; the disk was busy 33 % of the time, its longest pause 0.46 s, and 0.3 s more at the end
+    read back at 93 MB/s: 1145540 packets, 0 of them wrong
+    50 C   ok
+recorded at 1.75 times the board's pace, 60 s
+    2004683 packets in 60.0 s, 44.90 MB/s; 0 lost on the way or in this computer, 0 dropped by the board, 0 not written because the disk was too slow
+    24 % of one processor; at most 22.0 MB waited in memory
+    2694 MB written; the disk was busy 59 % of the time, its longest pause 0.46 s, and 0.3 s more at the end
+    read back at 92 MB/s: 2004683 packets, 0 of them wrong
+    54 C   ok
+throttled: throttled=0x0
+this computer as recorder: all ok
+exitA=0
+
+== B: the same, as long as a flight
+Raspberry Pi 5 Model B Rev 1.0; 6.18.65+rpt-rpi-2712; Python 3.13.5; 4 processors; 53 C now
+mmcblk0: name SD128, manfid 0x000027, oemid 0x5048, date 12/2024, 125 GB; 113.0 GB free; 8.5 GB of memory; socket room 67108864; throttled: throttled=0x0
+counted only, 10 s
+    190943 packets in 10.0 s, 25.66 MB/s; 0 lost on the way or in this computer, 0 dropped by the board, 0 not written because the disk was too slow
+    11 % of one processor; at most 1.4 MB waited in memory
+    52 C   ok
+recorded at 1.00 times the board's pace, 600 s
+    11455183 packets in 600.0 s, 25.66 MB/s; 0 lost on the way or in this computer, 0 dropped by the board, 0 not written because the disk was too slow
+    14 % of one processor; at most 12.4 MB waited in memory
+    15396 MB written; the disk was busy 34 % of the time, its longest pause 0.48 s, and 0.2 s more at the end
+    read back at 91 MB/s: 11455183 packets, 0 of them wrong
+    57 C   ok
+throttled: throttled=0x0
+this computer as recorder: all ok
+exitB=0
+
+== C1: the stand-in on another computer, over the real Ethernet through a small router; before and after: eth0's rx_packets, rx_crc_errors, rx_errors, rx_dropped, rx_missed_errors, and the UDP counters
+BEFORE
+1145
+0
+0
+0
+0
+Udp: InDatagrams NoPorts InErrors OutDatagrams RcvbufErrors SndbufErrors InCsumErrors IgnoredMulti MemErrors
+Udp: 14987732 0 0 14987732 0 0 0 0 0
+Raspberry Pi 5 Model B Rev 1.0; 6.18.65+rpt-rpi-2712; Python 3.13.5; 4 processors; 54 C now
+mmcblk0: name SD128, manfid 0x000027, oemid 0x5048, date 12/2024, 125 GB; 113.0 GB free; 8.5 GB of memory; socket room 67108864; throttled: throttled=0x0
+counted only, 10 s
+    192539 packets in 10.0 s, 25.87 MB/s; 0 lost on the way or in this computer, 0 dropped by the board, 0 not written because the disk was too slow
+    10 % of one processor; at most 1.4 MB waited in memory
+    53 C   ok
+recorded at 1.00 times the board's pace, 60 s
+    1145548 packets in 60.0 s, 25.66 MB/s; 0 lost on the way or in this computer, 0 dropped by the board, 0 not written because the disk was too slow
+    12 % of one processor; at most 12.4 MB waited in memory
+    1540 MB written; the disk was busy 33 % of the time, its longest pause 0.46 s, and 0.3 s more at the end
+    read back at 92 MB/s: 1145548 packets, 0 of them wrong
+    55 C   ok
+throttled: throttled=0x0
+this computer as recorder: all ok
+exit=0
+AFTER
+1339293
+0
+0
+0
+0
+Udp: InDatagrams NoPorts InErrors OutDatagrams RcvbufErrors SndbufErrors InCsumErrors IgnoredMulti MemErrors
+Udp: 16325865 0 0 14987738 0 0 0 0 0
+
+== C1: what the other computer said
+the stand-in answers on port 50100, 25.7 MB/s when asked; Ctrl-C ends it
+1338057 packets were due; this computer was too slow for 0 sweeps
+
+== C2: the same at 1.75 times the pace (the script's title says 1.00: with --from the other side sets the pace)
+BEFORE
+1339322
+0
+0
+0
+0
+Udp: InDatagrams NoPorts InErrors OutDatagrams RcvbufErrors SndbufErrors InCsumErrors IgnoredMulti MemErrors
+Udp: 16325865 0 0 14987738 0 0 0 0 0
+Raspberry Pi 5 Model B Rev 1.0; 6.18.65+rpt-rpi-2712; Python 3.13.5; 4 processors; 54 C now
+mmcblk0: name SD128, manfid 0x000027, oemid 0x5048, date 12/2024, 125 GB; 113.0 GB free; 8.5 GB of memory; socket room 67108864; throttled: throttled=0x0
+counted only, 10 s
+    336207 packets in 10.0 s, 45.18 MB/s; 0 lost on the way or in this computer, 0 dropped by the board, 0 not written because the disk was too slow
+    18 % of one processor; at most 1.4 MB waited in memory
+    52 C   ok
+recorded at 1.00 times the board's pace, 60 s
+    2004705 packets in 60.0 s, 44.90 MB/s; 0 lost on the way or in this computer, 0 dropped by the board, 0 not written because the disk was too slow
+    21 % of one processor; at most 22.0 MB waited in memory
+    2694 MB written; the disk was busy 58 % of the time, its longest pause 0.46 s, and 0.3 s more at the end
+    read back at 93 MB/s: 2004705 packets, 0 of them wrong
+    55 C   ok
+throttled: throttled=0x0
+this computer as recorder: all ok
+exit=0
+AFTER
+3680292
+0
+0
+0
+0
+Udp: InDatagrams NoPorts InErrors OutDatagrams RcvbufErrors SndbufErrors InCsumErrors IgnoredMulti MemErrors
+Udp: 18666822 0 0 14987744 0 0 0 0 0
+
+== C2: what the other computer said
+the stand-in answers on port 50100, 44.9 MB/s when asked; Ctrl-C ends it
+2340828 packets were due; this computer was too slow for 0 sweeps
+
+== D: over the Ethernet with the system's own socket limit, while three of the four processors were kept busy
+4194304
+Udp: InDatagrams NoPorts InErrors OutDatagrams RcvbufErrors SndbufErrors InCsumErrors IgnoredMulti MemErrors
+Udp: 18666822 0 0 14987744 0 0 0 0 0
+Raspberry Pi 5 Model B Rev 1.0; 6.18.65+rpt-rpi-2712; Python 3.13.5; 4 processors; 51 C now
+mmcblk0: name SD128, manfid 0x000027, oemid 0x5048, date 12/2024, 125 GB; 113.0 GB free; 8.5 GB of memory; socket room 4194304; throttled: throttled=0x0
+counted only, 10 s
+    191300 packets in 10.0 s, 25.71 MB/s; 0 lost on the way or in this computer, 0 dropped by the board, 0 not written because the disk was too slow
+    7 % of one processor; at most 1.4 MB waited in memory
+    61 C   ok
+recorded at 1.00 times the board's pace, 60 s
+    1145548 packets in 60.0 s, 25.66 MB/s; 0 lost on the way or in this computer, 0 dropped by the board, 0 not written because the disk was too slow
+    10 % of one processor; at most 12.4 MB waited in memory
+    1540 MB written; the disk was busy 33 % of the time, its longest pause 0.46 s, and 0.3 s more at the end
+    read back at 93 MB/s: 1145548 packets, 0 of them wrong
+    77 C   ok
+throttled: throttled=0x0
+this computer as recorder: all ok
+exit=0
+temp=76.8'C
+throttled=0x0
+Udp: InDatagrams NoPorts InErrors OutDatagrams RcvbufErrors SndbufErrors InCsumErrors IgnoredMulti MemErrors
+Udp: 20003716 0 0 14987750 0 0 0 0 0
+
+== D: what the other computer said
+the stand-in answers on port 50100, 25.7 MB/s when asked; Ctrl-C ends it
+1336818 packets were due; this computer was too slow for 0 sweeps

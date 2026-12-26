@@ -1862,3 +1862,32 @@ A third part was asked for, after the other two: the other computer plays the di
 nothing. The script now asks for the line only where the limit is lower, and the documents and the shared lesson say so.
 
 No result from the Pi yet.
+
+## Relayed by another session (the one with access to the Raspberry Pi, 2026-12-25, 22:59 and 23:02)
+
+All parts of the trial ran and ended "all ok"; it sent their whole outputs ([`firmware/results/`](firmware/results/2026-12-25_raspberry-pi-5.txt)). It passed on Jason's words "do that 3rd test and any other reasonable test". One more run was asked for and done, and
+the session was asked to remove the files.
+
+## Response 2026-12-25 22:59 - 23:02 Claude Opus 5.6
+
+**The Raspberry Pi needs no SSD.** It recorded ten minutes of the full stream to its own memory card, 15.4 GB, without losing a packet, and every byte read back right.
+
+| | lost | the card was busy |
+|---|---|---|
+| ten minutes at our pace, 25.7 MB/s | 0 of 11.5 million | 34 % of the time |
+| one minute at the X-band head's pace, 45 MB/s | 0 of 2.0 million | 59 % |
+| one minute at our pace, over the real cable | 0 of 1.1 million | 33 % |
+| one minute at the X-band pace, over the real cable | 0 of 2.0 million | 58 % |
+| one minute at our pace over the cable, three of the four processors busy, no `sudo` line | 0 of 1.1 million | 33 % |
+
+The card writes about 75 MB/s, three times what we need. Over the cable, the Pi's own counters show exactly as many packets as the other computer sent.
+
+### What this changes
+
+- The drive is out of the plan: about 22 mm less height under the pod, and an estimated 44 g less in the plan's table.
+- Cards differ, so each card is to be tried before it flies.
+- **Heat:** recording alone, the Pi stayed below 58 C in the open air. With three processors busy it reached 77 C in two minutes. Recording needs no cooler as far as this shows. Making an image in flight would, or it waits for the landing.
+
+### Still not tried
+
+The real FPGA board sending to the Pi, the warmer air under the pod, vibration, and the power cut in mid-recording.
