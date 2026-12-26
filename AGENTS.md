@@ -158,6 +158,8 @@ and what the router is told). `gen/route_first.json` holds the nets the router h
 - **The order notes follow JLCPCB's form line by line, and a remark has 200 characters at most** (Jason, 2026-12-24: "Make both of these pass criteria").
   The head's are written by `head/mfg/order_form.py`; the digitizer's release, when it has one, calls the same check. The checker is a copy of
   ai-pcb-design's `tools/order_form/`: when the form changes, change it there first.
+- **Remake a release without asking whenever it is out of date** (Jason, 2026-12-26: "Yes, always remake the release."). `python3 tools/release_age.py` says whether it is: run it at the end of a session that touched a board, its circuit's lists or
+  the release scripts. Then make it, compare it with the old one, and tell Jason what changed: the old files may be open in the order form.
 - **Before a board is called finished, go through the shared guide's gates one by one and write down which script asks each** (`digitizer/docs/GATES.md` is the pattern). On 2026-12-25 a reviewer found
   a fault on the digitizer that the guide had named the evening before: nobody had held the board against the list.
 - **Read the data sheet of every part before designing its block**, and look at the drawing

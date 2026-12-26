@@ -2067,3 +2067,18 @@ May I remake the head's order files in `head/mfg/release` now?
 
 Sources: JLCPCB on [Global Sourcing](https://jlcpcb.com/help/article/how-to-use-jlcpcb-global-sourcing-parts-service) and [consigning](https://jlcpcb.com/help/article/how-to-consign-parts-to-jlcpcb); Octopart on the [HMC431](https://octopart.com/part/analog-devices/HMC431LP4ETR),
 [ADL5380](https://octopart.com/part/analog-devices/ADL5380ACPZ-R7) and [HHM1907B1](https://octopart.com/part/tdk/HHM1907B1); LCSC on the [HMC431](https://www.lcsc.com/product-detail/C661863.html).
+
+## Prompt 37 (2026-12-26, 11:44)
+
+> Yes, always remake the release.
+
+## Response 37 2026-12-26 11:44 - 11:45 Claude Opus 5.6
+
+**The head's order files are remade and ready to upload.** The rail request is now in them, both as a remark to paste into the form and as a file in the Gerber zip. The copper, the parts list and the placements are the same as before. If you still have the old files open anywhere, use the
+new ones. The estimate is $1,009 for five boards, two of them assembled.
+
+I remade the digitizer's order files too. Only the stock figures and prices changed; the estimate is still about $965.
+
+From now on I'll remake a release whenever its board or its scripts change, and tell you what's different. That rule is in `AGENTS.md`. Stock and prices still go out of date by themselves, so I'd make the files once more on the day you order.
+
+**What the head's order still waits for:** the three parts at JLCPCB. The next step is yours: look for them under Global Sourcing in your account.

@@ -105,7 +105,7 @@ Before paying:
 1. **Three parts have to reach JLCPCB. Look first whether its Global Sourcing buys them for you** ([PARTS.md](../PARTS.md), "Two ways", 2026-12-26). If not: **apply to JLCPCB to send them in, and buy them once it agrees** (table in [PARTS.md](../PARTS.md), with the export numbers to name; `python3 tools/consign.py` says if each is
    still needed): for JLCPCB, HMC431LP4E x 3, ADL5380ACPZ x 5, HHM1907B1 x 12, and send them as consigned parts; for the lab, ten
    132322 jacks, the three frames with covers (their drawings were read and their feet laid on the board's lands on 2026-12-24, evening: they fit), the header. Wait until the three show in JLCPCB's account.
-2. **Make the release again on the day** (`python3 tools/release_age.py` says whether the folder is older than its board or its scripts; the one of 2026-12-24, 15:19, is): `python3 head/build.py --checks`, then `python3 head/mfg/make_release.py` (stock and prices are the day's;
+2. **Make the release again on the day** (`python3 tools/release_age.py` says whether the folder is older than its board or its scripts; made again on 2026-12-26, 11:44, with the rails' request): `python3 head/build.py --checks`, then `python3 head/mfg/make_release.py` (stock and prices are the day's;
    it stops if anything no longer agrees). It orders nothing. Do it before the order form is open: it rewrites the folder that is uploaded.
 3. **Upload** `DroneSAR-C_gerbers.zip`, `DroneSAR-C_bom.csv`, `DroneSAR-C_cpl_jlcpcb_upload.csv`, and set the form from top to bottom as `FABRICATION_NOTES.txt`
    says: it follows JLCPCB's form line by line, and `>>` marks what is not the form's default. Paste its two remarks, each in its own box: the PCB Remark (every small hole filled and capped; the
