@@ -1722,3 +1722,17 @@ I take this as the cards only. The ECP5 board's flash stays untouched, as agreed
 ## Relayed by another session (bell-ECP5-2ADC-2DAC, 2026-12-25, 16:53)
 
 It asked whether this project needs anything on the microSD card in the ECP5 board, before a write-speed test overwrites it. Answered: no, and the board is not needed now either.
+
+## Prompt 31 (2026-12-25, 16:53)
+
+> All of the Claude sessions and agents on bell should coordinate with each other on sharing the 2 ZCU102, 2 Brain-1, and 1 ECP5 FPGA connected to bell. They should all feel free to use them for whatever would debug or de-risk their projects. They can do whatever they want to the SD cards too. I give all sessions permission for this. I'll tell the other sessions this explicitly.
+
+## Response 31 2026-12-25 16:53 - 16:53 Claude Opus 5.6
+
+Thanks, that settles it: I'll use the boards and their cards without asking you, and agree on times with the sessions that hold them. I've noted that for later sessions of this project.
+
+The ECP5 board's session asked whether this project needs its microSD card before a speed test overwrites it. I said no.
+
+What would make this project less risky on these boards is the digitizer's own gateware, which is not begun. Its Ethernet stream to the recorder, 24 MB/s for two receivers, could be tried on the ECP5 board before the digitizer is ordered.
+
+Shall I start writing the digitizer's gateware, beginning with that stream?
