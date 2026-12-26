@@ -265,8 +265,10 @@ still not ordered: it found two that wanted an answer in writing and none that c
 
 ## 8. Recorder, antennas, navigation
 
-- **Recorder.** Any Linux computer with gigabit Ethernet and 50 MB/s of storage, on its own
-  5 V converter: a laptop on the bench and the cart, a Raspberry Pi 5 with NVMe on the small
+- **Recorder.** Any Linux computer with gigabit Ethernet and storage that keeps up with
+  25.7 MB/s (45 for the X-band head), on its own 5 V converter. Whether a Raspberry Pi's memory
+  card is enough, or it needs a drive, is being tried
+  ([firmware/README.md](firmware/README.md#the-recorder)): a laptop on the bench and the cart, a Raspberry Pi 5 with NVMe on the small
   airframe, Jason's Jetson Orin on the large ones when an image in the field is wanted (the
   Swedish group formed theirs on a Jetson Nano in flight). Software: capture, autopilot log
   over MAVLink, start and stop from the mission, a range-compressed quick look. A compute

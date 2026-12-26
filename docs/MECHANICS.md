@@ -251,6 +251,6 @@ front of the antennas' faces.
 1. **The digitizer is still being laid out.** The check runs on its board file as it is each time; when a connector or its edge moves, run it again. The board is 8 mm deeper to the south than the head
    (100 by 66 mm), and fits.
 2. The arms and the plate for the Tarot are drawn (above) on estimates: six lengths are to be measured before they are printed. The frame of a 7-inch aircraft if one is chosen.
-3. The plugs, the converter, a drive for the Raspberry Pi (its board goes under the Raspberry Pi and adds some 22 mm): choose, measure, put into `mech/parts.py`.
+3. The plugs, the converter: choose, measure, put into `mech/parts.py`. A drive for the Raspberry Pi, whose board goes under it and adds some 22 mm, only if its memory card proves too slow ([the trial](../firmware/README.md#the-recorder)).
 4. A cover against rain and dust. None is drawn; it must not close the gap's north side, nor lie in front of the panels.
 5. Print one set, screw the bare boards in, bend the first lead over it.

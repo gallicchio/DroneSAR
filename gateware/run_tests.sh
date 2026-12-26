@@ -28,6 +28,7 @@ run "the board without a head, simulated" $PY ../firmware/test/try_board.py sim
 run "the same with LOCK pulled up" $PY ../firmware/test/try_board.py sim lock
 tb tb_smoke test/tb_smoke.v rtl/head_spi.v rtl/head_ctrl.v
 tb tb_reset test/tb_reset.v rtl/head_spi.v rtl/head_ctrl.v
+run "the recorder, against disks that pause, are slow or are full" python3 ../firmware/test/test_record.py
 collect
 # the digitizer's: numpy, scipy and Verilator besides (EM: a python3 that has the first two)
 EM=${EM:-$HOME/.local/micromamba/envs/em/bin/python}

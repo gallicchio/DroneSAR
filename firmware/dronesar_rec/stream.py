@@ -1,6 +1,6 @@
 """The digitizer's packets (gateware/rtl/pkt_samples.v and pkt_log.v): taken apart, received, written to disk, read back.
 
-A recording is a file of packets as they came, 1344 bytes each, nothing before, between or after them: so it can be cut, joined and searched with anything.
+record.py writes a long recording. A recording is a file of packets as they came, 1344 bytes each, nothing before, between or after them: so it can be cut, joined and searched with anything.
 
     python3 -m dronesar_rec.stream FILE         what is in a recording
 """
@@ -110,7 +110,7 @@ class Recorder:
     def take(self, seconds=None, count=None, out=None):
         """So many packets or seconds of them. out: a file to write to, else they come back as bytes. With `seconds` a silence does not end it: the log alone is a packet now and
         then. With `count` alone half a second of silence does."""
-        buf = bytearray(SIZE * 4096)
+        buf = bytearray(SIZE * 1024)                     # 54 ms of the full stream
         view, k, n, parts = memoryview(buf), 0, 0, []
         self.s.settimeout(0.5 if seconds is None else min(0.5, max(seconds, 0.001)))
         end = None if seconds is None else time.monotonic() + seconds

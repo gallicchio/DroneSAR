@@ -252,6 +252,7 @@ delay that is set, and is taken at the next edge, 11 ns later. The wires between
 | `../firmware/test/test_net.py [fast] [prove]` | the network side played from Python: 177 things tried, broken frames and lost answers among them; twelve planted faults |
 | `../firmware/test/test_core.py [prove]` | the core with the models of the head, a motion sensor, a GNSS receiver: 26,880 samples, every header; the clock and the supply taken away in mid-sweep; twelve planted faults |
 | `../firmware/test/test_digi.py [prove]` | the whole digitizer among models of the converters, the monitors, the supply switch; thirteen planted faults |
+| `../firmware/test/test_record.py` | the recorder against a stand-in for the board: holes counted, disks that pause, are too slow, are full; the pause without the second thread must lose packets, and does |
 | `../firmware/test/try_stream.py sim` | the bench board's trial, simulated first. With `--port` and `--ip`: the real one |
 
 They need numpy, scipy and Verilator; `run_tests.sh` runs all but the planted faults.
@@ -259,5 +260,5 @@ They need numpy, scipy and Verilator; `run_tests.sh` runs all but the planted fa
 ## Not done yet
 
 - It has not met the digitizer's own converters: the delay of their clock (`0x17` = 87) is chosen from the data sheet, which gives one typical number. `digitizer.py`'s `eye()` measures which settings are right.
-- The recorder is meant to be a Raspberry Pi; every number above is with a much larger computer.
+- The recorder is meant to be a Raspberry Pi; every number above is with a much larger computer. What it needs, and the trial that a Raspberry Pi can do by itself: [`../firmware/README.md`](../firmware/README.md#the-recorder).
 - Nothing writes the configuration memory from the network; that is done over JTAG.

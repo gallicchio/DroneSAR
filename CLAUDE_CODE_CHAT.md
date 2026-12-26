@@ -1795,3 +1795,46 @@ The ECP5 board can now be switched off and on from the computer, through that se
 
 Nothing of this project runs on the board now, so the test and the power cuts disturb nothing here. The way to ask for a power cycle is noted for later sessions. The next use here would be the trial with a Raspberry Pi as recorder, which
 waits for Jason's answer.
+
+## Prompt 33 (2026-12-25, 20:08)
+
+> I have a Raspberry Pi 5, but at home, and without a SSD.
+
+## Response 33 2026-12-25 20:08 - 20:16 Claude Opus 5.6
+
+That's enough for the most useful part of the trial, and you can run it at home with only the Pi. Don't buy an SSD yet: the memory card may do, and without a drive the pod is lighter and about 22 mm less high.
+
+### Is a card fast enough?
+
+It depends on the card. None of these numbers are ours:
+
+| | writes, MB/s |
+|---|---|
+| our stream, two receivers | 25.7 |
+| any card marked V30 or U3 | at least 30 |
+| Raspberry Pi's own A2 cards, in a Pi 5 | 40 and 73 |
+| an older SanDisk A1 card, in a Pi 5 | 20, too slow |
+
+Those tests wrote only 100 MB, and many cards slow down after a while. A minute of our stream is 1.5 GB.
+
+### What to run
+
+I've sent `dronesar_recorder.zip` (13 KB, nothing to install). On the Pi, with about 3 GB free:
+
+    unzip dronesar_recorder.zip && cd dronesar_recorder
+    sudo sysctl -w net.core.rmem_max=67108864
+    python3 test/try_recorder.py .
+
+It takes about 4 minutes. A small program plays the digitizer inside the Pi. The recorder writes a minute at our pace and a minute at the X-band head's pace, reads every byte back, says whether it was good enough, and removes its files. The
+`sudo` line gives network programs more memory until the next restart. Send me what it prints, and which card is in it.
+
+### What I had to mend first
+
+My recorder would probably have lost data on a Pi. It received and wrote in one thread, so whenever the disk paused, packets were lost. In a test, one pause of 1.5 s lost 25,000. It now writes in a second thread with 20 s of memory between, and the
+same pause loses none. Pauses are real: the disks of the computer here stood still for up to 1.8 s.
+
+### What this doesn't show
+
+I haven't run it on a Pi. The trial tests the Pi's processor and card, not its Ethernet. That part needs a second computer on a cable (the zip has the program for it), or the Pi in the lab with the ECP5 board.
+
+Sources: `firmware/test/test_record.py`, `firmware/test/try_recorder.py` on this computer; [CNX Software's test of cards in a Raspberry Pi 5](https://www.cnx-software.com/2024/11/19/raspberry-pi-ssd-kit-and-class-a2-microsd-cards-review-with-raspberry-pi-5/); [Kingston on the speed classes](https://www.kingston.com/blog/personal-storage/memory-card-speed-classes).
