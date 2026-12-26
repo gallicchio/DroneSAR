@@ -1708,3 +1708,13 @@ The session passed on that Jason asks all sessions on this computer to share the
 ## Response 2026-12-25 16:09 - 16:09 Claude Opus 5.6
 
 This project needs none of them now, and claimed none. Its next use is likely the ECP5 board again, once the digitizer has gateware of its own, which is not begun. That board's session is asked first, as before, and Jason before anything is written to an SD card or a flash.
+
+## Prompt 30 (2026-12-25, 16:11)
+
+> Don't ask me about the cards, just write. Only other sessions are using them. I will reformat them all when done anyway.
+
+## Response 30 2026-12-25 16:11 - 16:11 Claude Opus 5.6
+
+Understood: I'll write to the SD cards without asking you, and check only with the session that is using the board. I've noted it for later sessions of this project. Nothing here needs a card yet.
+
+I take this as the cards only. The ECP5 board's flash stays untouched, as agreed with that board's session.
