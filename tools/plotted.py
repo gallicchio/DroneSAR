@@ -323,7 +323,8 @@ def holes(d, j, named):
                 if s < need and l in j.pads:                                 # is what is near a pad? then ask again of what is not
                     tree, groups = j.pads[l]
                     near = [i for i in tree.query(hole, predicate="dwithin", distance=need) if j.group(l, k) in groups[i]]
-                    if near and s >= 0.17 and shapely.distance(hole, shapely.difference(j.tile[l][k], shapely.union_all([tree.geometries[i].buffer(0.002) for i in near]))) >= need - 0.002:
+                    rest = shapely.difference(j.tile[l][k], shapely.union_all([tree.geometries[i].buffer(0.002) for i in near])) if near else None
+                    if near and s >= 0.17 and (rest.is_empty or shapely.distance(hole, rest) >= need - 0.002):       # a tile can lie wholly in the pad: the distance to nothing is NaN
                         key, need = key + " to a pad outside", 0.17
                 least[key] = min(least.get(key, (9, "")), (s, "%s at %s" % (l, where(hole))))
                 if s < need - 0.002:

@@ -77,6 +77,7 @@ def form(b):
             ("Impedance Control", "+-10%", "No requirement", "the table it asks for is IMPEDANCE_TABLE.txt, in the zip"),
             ("Impedance Test Report", "No", None, ""),
             ("Via Covering", "Epoxy Filled & Capped", None, "check it: vias stand in pads. Free on six layers"),
+            ("Via Plating Method (only if the form shows it)", "Not Specified", None, "a row of the four-layer form"),
             ("Min via hole size/diameter", via, None if via.startswith("0.3mm") else "0.3mm/(0.4/0.45mm)", "ours are %g mm in %g mm" % (b["min_hole"], b["via_pad"])),
             ("Board Outline Tolerance", "+-0.2mm (Regular)", None, ""),
             ("Confirm Production file", "Yes", "No", "look there for the filled holes, step 5"),
