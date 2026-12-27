@@ -15,6 +15,7 @@ It looked where the earlier ones had not: at what each check leaves out, at the 
 | 3 | digitizer | The track `GNSS_MARK` ran under the USB connector's grounded shell with only solder mask between | It passes on the back, by one more via |
 | 4 | head | **The signal lines of five bench jacks (J6 to J10) ran out under the jacks' own grounded bases**, with only solder mask between | 20 pieces of silkscreen ink over them. The head's copper, mask, paste and holes are the same as before, compared as shapes |
 | 5 | digitizer | **The 2.5 V regulator U6 had 10.8 uF at its output; its data sheet allows 10**, what stands behind a bead included. Found the same evening by a hint of another board's session. The head's check had the rule, the digitizer's had not inherited it | C1011 is 1 uF; the rule is in both checks, each with a planted fault |
+| 6 | digitizer | Eleven lines ran under metal of the Ethernet jack with only solder mask between: ten under its back wall, one under the tab by its post. By the maker's drawing that metal ends 0.25 mm above the board, with a tolerance of 0.25 mm. The check had left this jack out, with a wrong reason. Found the same evening by a hint of CostasLink-FMC's session: look at photographs of a connector's underside | Silkscreen ink over them, no change of copper; the check stops at a connector that is not in its lists |
 
 ## Changed in the order
 
