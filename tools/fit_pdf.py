@@ -35,7 +35,7 @@ PAPERS = {"letter": (612.0, 792.0),  # portrait, points: 8.5 x 11 in (US; what t
 MARGIN_MM = 12.7                     # half an inch: clear of every printer's unprintable edge (4-6 mm), room for a caption
 CAPTION_PT = 8
 FILL_MIN = 0.80                      # a page fitted with half-inch margins spans 0.88 of Letter's 8.5 in
-OFF_CENTRE_MAX = 0.03                # of the page's width or height
+OFF_CENTRE_MAX = 0.07                # of the page's width or height. CostasLink's has 0.03; the caption counts as drawn, and under a wide board it shifts the box by 5 to 6 %
 
 
 def bboxes(path):
