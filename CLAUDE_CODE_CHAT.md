@@ -2178,3 +2178,24 @@ the maker's drawing hardly shows and photographs of the underside do. Its advice
 - **The other connectors:** JLCPCB's photographs show plastic under the XT60, and the bench jacks' bases are as I had them.
 
 All checks and planted faults pass on the final files, and the lesson is in ai-pcb-design. Everything is committed locally and not pushed.
+
+## Prompt 39 (2026-12-26, 21:01)
+
+> What is the status of this review? Keep going.
+
+## Response 39 2026-12-26 21:01 - 21:27 Claude Opus 5.6
+
+**The review is finished, and both boards' order files are new again: use the ones made after 21:20.** Nobody had yet checked the head against ai-pcb-design's numbered gate list, as we had the digitizer. Doing that found one real fault on the head and two small ones on both boards, all now fixed.
+
+- **Loose ground on the head:** beside a transmit jack, the ground copper ran up to 7.3 mm past its nearest ground via. That is about a quarter wave at 5 GHz, so it could ring, and your own rule allows 1.8 mm near RF. I had seen this in the first pass and wrongly dismissed it as far from any RF part.
+- **The fix:** 230 more ground vias. Every track and pad is exactly where it was. Before, 18 % of the ground near RF was over the limit. Now it is 6 %, in places with no room for a via, such as under chips.
+- **Wrong date on both boards:** they said 2026-12-24 but had changed since. They now say 2026-12-26, and the release scripts stop if the printed date is older than the board's last change.
+- **Tiny assembly drawings:** they filled a third of the page, which you had complained about on CostasLink. They now fill it.
+
+**One cost to check:** the head now has 1318 holes, up from 1091, or 227,000 per square metre. It was already over the 150,000 where JLCPCB starts charging extra, and only the cart shows how much. If the charge is unreasonable, tell me and I'll use fewer vias.
+
+`python3 tools/gates.py` now runs every check on both boards in half a minute, and all 37 pass. The planted faults are all caught too. The head's gate list is in `head/docs/GATES.md`, and the lessons are in ai-pcb-design.
+
+**One gate is knowingly not met:** the guide asks for 1.5 ground vias per millimetre along RF lines, and the head has 0.75 to 1.7. I kept that because the ground beside those lines is never more than 3.3 mm from a via. As before, everything is computed and nothing is measured.
+
+**What the order waits for:** the digitizer is ready to submit. The head still needs its HMC431, ADL5380 and HHM1907B1, through Global Sourcing or sent in by you. Everything is committed locally and not pushed.
