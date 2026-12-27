@@ -480,7 +480,7 @@ def project(pcb):
     """A project file beside the board, with the same limits as the head's in kind: JLCPCB's two-layer ones, or stricter."""
     path = pcb[:-10] + ".kicad_pro"
     rules = dict(min_clearance=0.2, min_track_width=0.2, min_via_diameter=0.5, min_through_hole_diameter=0.3, min_via_annular_width=0.13, min_hole_clearance=0.25,
-                 min_hole_to_hole=0.3, min_text_height=0.8, min_text_thickness=0.12, min_copper_edge_clearance=0.3, min_connection=0.1, solder_mask_to_copper_clearance=0.0)
+                 min_hole_to_hole=0.3, min_text_height=0.8, min_text_thickness=0.12, min_copper_edge_clearance=0.3, min_connection=0.1, solder_mask_to_copper_clearance=0.09)
     sev = {k: "error" for k in ("silk_over_copper", "silk_edge_clearance", "text_height", "text_thickness", "copper_edge_clearance", "invalid_outline", "malformed_outline")}
     sev.update(lib_footprint_mismatch="ignore", lib_footprint_issues="ignore", isolated_copper="ignore", via_dangling="ignore", missing_courtyard="ignore",
                npth_inside_courtyard="ignore", pth_inside_courtyard="ignore")

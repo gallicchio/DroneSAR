@@ -36,7 +36,7 @@
         "min_resolved_spokes": 1,
         "solder_mask_clearance": 0.0,
         "solder_mask_min_width": 0.0,
-        "solder_mask_to_copper_clearance": 0.0
+        "solder_mask_to_copper_clearance": 0.09
       },
       "defaults": {},
       "track_widths": [

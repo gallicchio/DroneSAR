@@ -82,7 +82,7 @@ def ecp5(use, volts):
     io = {"VCCIO" + k: dict(vmin=3.135 if v == "3.3" else 1.71, vmax=3.465 if v == "3.3" else 1.89, absmax=3.63, cite="ECP5 data sheet, table 3.11")
           for k, v in volts.items()}
     return PartType("LFE5U-25F", pins, mpn="LFE5U-25F-7BG256I", lcsc="C1550762",
-                    footprint="Package_BGA:BGA-256_14.0x14.0mm_Layout16x16_P0.8mm_Ball0.45mm_Pad0.32mm_NSMD",
+                    footprint="DroneSAR-D:BGA-256_14.0x14.0mm_Layout16x16_P0.8mm_Ball0.45mm_Pad0.32mm_NSMD",   # KiCad's with less mask opened: footprints_d.py
                     supplies=dict(io, VCC=dict(vmin=1.045, vmax=1.155, absmax=1.32, cite="ECP5 data sheet, table 3.2"),
                                   VCCAUX=dict(vmin=2.375, vmax=2.625, absmax=2.75, cite="ECP5 data sheet, table 3.2")),
                     current={"VCC": 400.0, "VCCAUX": 30.0, "VCCIO2": 30.0, "VCCIO7": 10.0}, provisional=False,

@@ -1839,12 +1839,12 @@
 		(comp
 			(ref "U10")
 			(value "LFE5U-25F")
-			(footprint "Package_BGA:BGA-256_14.0x14.0mm_Layout16x16_P0.8mm_Ball0.45mm_Pad0.32mm_NSMD")
+			(footprint "DroneSAR-D:BGA-256_14.0x14.0mm_Layout16x16_P0.8mm_Ball0.45mm_Pad0.32mm_NSMD")
 			(fields
 				(field
 					(name "LCSC") "C1550762")
 				(field
-					(name "Footprint") "Package_BGA:BGA-256_14.0x14.0mm_Layout16x16_P0.8mm_Ball0.45mm_Pad0.32mm_NSMD")
+					(name "Footprint") "DroneSAR-D:BGA-256_14.0x14.0mm_Layout16x16_P0.8mm_Ball0.45mm_Pad0.32mm_NSMD")
 				(field
 					(name "Datasheet")
 				)

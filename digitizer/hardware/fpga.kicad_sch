@@ -9756,7 +9756,7 @@
 				(justify left top)
 			)
 		)
-		(property "Footprint" "Package_BGA:BGA-256_14.0x14.0mm_Layout16x16_P0.8mm_Ball0.45mm_Pad0.32mm_NSMD"
+		(property "Footprint" "DroneSAR-D:BGA-256_14.0x14.0mm_Layout16x16_P0.8mm_Ball0.45mm_Pad0.32mm_NSMD"
 			(at 162.56 215.9 0)
 			(hide yes)
 			(show_name no)
@@ -13020,7 +13020,7 @@
 				(justify left top)
 			)
 		)
-		(property "Footprint" "Package_BGA:BGA-256_14.0x14.0mm_Layout16x16_P0.8mm_Ball0.45mm_Pad0.32mm_NSMD"
+		(property "Footprint" "DroneSAR-D:BGA-256_14.0x14.0mm_Layout16x16_P0.8mm_Ball0.45mm_Pad0.32mm_NSMD"
 			(at 162.56 104.14 0)
 			(hide yes)
 			(show_name no)

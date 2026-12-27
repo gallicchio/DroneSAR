@@ -97,6 +97,11 @@ def old_board():
     return p
 
 
+def once(t, a, b):
+    assert t.count(a) == 1, "%d times in the board: %s" % (t.count(a), a)
+    return t.replace(a, b)
+
+
 def pad_net(ref, pad, net):
     """The board's text with one pad on another net."""
     def do(t):
@@ -163,6 +168,7 @@ CASES = [
     ("two nets exchanged on a pad", r"U8 pad 4 is on GND", dict(pcb=lambda: copy("net", pad_net("U8", "4", "GND")))),
     ("a board without its pours", r"no filled zones", dict(pcb=lambda: copy("bare", lambda t: re.sub(r"\(filled_polygon.*?\n\t\t\)", "", t, flags=re.S)))),
     ("a track drawn across another", r"KiCad's rules", dict(pcb=lambda: copy("short", lambda t: t.rstrip()[:-1] + '\t(segment (start 160 110) (end 240 140) (width 0.15) (layer "F.Cu") (net "GND"))\n)\n'), rules=True)),
+    ("the mask opened round the balls as KiCad's footprint has it", r"the solder mask: .*FAIL", dict(pcb=lambda: copy("mask", lambda t: once(t, "(solder_mask_margin 0.04)", "(solder_mask_margin 0.075)")))),
     ("the board saved again during the run", r"changed while the release was made", dict(pcb=lambda: copy("same"), plant=at("notes", during))),
     ("a netlist with another code", r"C101 has the code C1525", dict(netlist=lambda: copy("code", netlist_code("C101", "C1525"), R.BI.NETLIST))),
     ("the head's stack-up", r"job file says stack-up", dict(patch=patched(sys.modules["stack"], "STACKUP", lambda was: OTHER))),

@@ -552,6 +552,20 @@ def lands(report, pcb, table):
     return text.split("\n")[0]
 
 
+def mask(zpath):
+    """The solder mask as plotted: the strip between two openings, and copper beside an opening (tools/mask_dams.py), after the same tool has found its planted faults
+    in the same plots. KiCad's rules see only a part of this: 137 places beside the digitizer's balls passed them (2026-12-26). Returns the tool's line."""
+    run = [subprocess.Popen([sys.executable, os.path.join(os.path.dirname(ROOT), "tools", "mask_dams.py"), zpath] + more, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+           for more in ([], ["--planted"])]
+    (said, _), (proof, _) = [p.communicate() for p in run]
+    last = (said.splitlines() or ["it said nothing"])[-1]
+    if run[0].returncode or not last.startswith("mask_dams: ok"):
+        raise SystemExit("FAILED: the solder mask: " + "\n  ".join([last] + [x for x in said.splitlines() if x.startswith("FAIL")][:3]))
+    if run[1].returncode:
+        raise SystemExit("FAILED: the mask check does not find its planted faults: " + (proof.splitlines() or ["it said nothing"])[-1])
+    return last
+
+
 def footprint_check(refresh):
     """Does each ordered part fit its copper?  JLCPCB's own land patterns
     (from EasyEDA) against the board; a part wanting a hole the board lacks
@@ -730,6 +744,7 @@ def main(argv):
         raise SystemExit("FAILED: rotations that JLCPCB's own drawings contradict:\n  " + "\n  ".join(wrong))
     unchecked, moved = write_cpl(smt, fits)
     zpath, gfiles = export_gerbers()
+    print(mask(zpath))
     job_file(os.path.join(OUT, "gerbers"))
     placement_checks(rows, unchecked, fits, moved)
     print("\n".join(notes(smt, by, fits, unchecked, moved, boards, assembled, refresh, drc, nf, fp_verdict, gfiles)))

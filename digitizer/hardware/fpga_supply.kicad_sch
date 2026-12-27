@@ -9678,7 +9678,7 @@
 				(justify right top)
 			)
 		)
-		(property "Footprint" "Package_BGA:BGA-256_14.0x14.0mm_Layout16x16_P0.8mm_Ball0.45mm_Pad0.32mm_NSMD"
+		(property "Footprint" "DroneSAR-D:BGA-256_14.0x14.0mm_Layout16x16_P0.8mm_Ball0.45mm_Pad0.32mm_NSMD"
 			(at 210.82 165.1 0)
 			(hide yes)
 			(show_name no)

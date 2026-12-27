@@ -41,7 +41,8 @@
         "min_copper_edge_clearance": 0.3,
         "min_connection": 0.127,
         "solder_mask_clearance": 0.0,
-        "solder_mask_min_width": 0.0
+        "solder_mask_min_width": 0.0,
+        "solder_mask_to_copper_clearance": 0.09
       },
       "rule_severities": {
         "silk_over_copper": "error",

@@ -45,7 +45,9 @@ PAIR_USB = (0.14, 0.15)                                                 # 89.1 o
 
 LIMITS = {"min_clearance": 0.1, "min_track_width": 0.1, "min_via_diameter": 0.35, "min_through_hole_diameter": 0.2, "min_via_annular_width": 0.07, "min_microvia_diameter": 0.3,
           "min_microvia_drill": 0.1, "min_hole_clearance": 0.17, "min_hole_to_hole": 0.25, "min_silk_clearance": 0.0, "min_text_height": 0.8, "min_text_thickness": 0.12,
-          "min_copper_edge_clearance": 0.3, "min_connection": 0.1, "min_resolved_spokes": 1, "solder_mask_clearance": 0.0, "solder_mask_min_width": 0.0, "solder_mask_to_copper_clearance": 0.0}
+          "min_copper_edge_clearance": 0.3, "min_connection": 0.1, "min_resolved_spokes": 1, "solder_mask_clearance": 0.0, "solder_mask_min_width": 0.0, "solder_mask_to_copper_clearance": 0.09}
+# solder_mask_to_copper_clearance: JLCPCB's, from an opening to the next track. KiCad's own is 0, which asks nothing; with 0.09 it named 72 of the 137 places of 2026-12-26, so what is
+# relied on is the measurement of the plots, tools/mask_dams.py in the release.
 # min_connection: KiCad measures the web between any two holes, in the ground planes too, and knows a finding only by the parts beside it, not by the net it is on. At 0.25 mm it stops
 # counting at 199 places, webs between neighbouring vias and lines that are 0.12 to 0.15 mm wide by choice; the one true neck of 2026-12-25 (0.14 mm, all of the core's current) stood among
 # them as 0.21. So here is only a floor, 0.1 mm everywhere and by the rule below 0.145 on the supplies' layer; the necks are tools/neck_check.py's.

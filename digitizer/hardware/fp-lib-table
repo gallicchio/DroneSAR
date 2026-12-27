@@ -13,7 +13,6 @@
 	(lib (name "LED_SMD") (type "KiCad") (uri "${KICAD10_FOOTPRINT_DIR}/LED_SMD.pretty") (options "") (descr "KiCad's own"))
 	(lib (name "MountingHole") (type "KiCad") (uri "${KICAD10_FOOTPRINT_DIR}/MountingHole.pretty") (options "") (descr "KiCad's own"))
 	(lib (name "Oscillator") (type "KiCad") (uri "${KICAD10_FOOTPRINT_DIR}/Oscillator.pretty") (options "") (descr "KiCad's own"))
-	(lib (name "Package_BGA") (type "KiCad") (uri "${KICAD10_FOOTPRINT_DIR}/Package_BGA.pretty") (options "") (descr "KiCad's own"))
 	(lib (name "Package_DFN_QFN") (type "KiCad") (uri "${KICAD10_FOOTPRINT_DIR}/Package_DFN_QFN.pretty") (options "") (descr "KiCad's own"))
 	(lib (name "Package_LGA") (type "KiCad") (uri "${KICAD10_FOOTPRINT_DIR}/Package_LGA.pretty") (options "") (descr "KiCad's own"))
 	(lib (name "Package_QFP") (type "KiCad") (uri "${KICAD10_FOOTPRINT_DIR}/Package_QFP.pretty") (options "") (descr "KiCad's own"))

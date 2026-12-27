@@ -33,6 +33,7 @@ LFCSP = "ADI_LFCSP-64-1EP_9x9mm_P0.5mm_EP6.2x6.2mm_CP-64-17"
 RPW = "Texas_RPW0010A_VQFN-HR-10_2x2mm_P0.45mm"
 RJ45 = "RJ45_Hanrun_HR911130A"
 XT60 = "XT60PW-M_Amass2025"
+BGA, BGA_MASK = "BGA-256_14.0x14.0mm_Layout16x16_P0.8mm_Ball0.45mm_Pad0.32mm_NSMD", 0.04
 
 
 def hole(f, num, x, y, pad, drill, shape="circle", plated=True):
@@ -124,6 +125,20 @@ def xt60():
     f.save()
 
 
+def bga256():
+    """KiCad's own footprint of the FPGA's ball grid with the mask opened 0.04 mm round each land in place of 0.075. JLCPCB asks 0.09 mm from an opening to the next track (its capabilities
+    page, read 2026-12-26) and opens the mask as small as the land itself where asked. The nearest copper here is 0.137 mm from a land, so 0.075 left 0.062 mm, at 137 places, and more than
+    0.047 fails. Wider than the land all the same: the mask must not lie on it where it is printed a little to one side. KiCad's 0.075 is from Xilinx's rules for its FT256, not from Lattice."""
+    sys.path.append(BI.TOOLS)
+    import kienv
+    t = open(os.path.join(kienv.share(), "footprints", "Package_BGA.pretty", BGA + ".kicad_mod"), encoding="utf-8").read()
+    if t.count("(solder_mask_margin 0.075)") != 1 or t.count("(size 0.32 0.32)") != 256 or t.count('(descr "') != 1:
+        raise SystemExit("KiCad's footprint of the ball grid has changed: read it again")
+    t = t.replace("(solder_mask_margin 0.075)", "(solder_mask_margin %g)" % BGA_MASK)
+    t = t.replace('(descr "', '(descr "KiCad\'s footprint (KiCad libraries, CC-BY-SA 4.0 with their exception for designs), its mask margin changed from 0.075 to %g mm. ' % BGA_MASK)
+    open(os.path.join(OUT, BGA + ".kicad_mod"), "w", encoding="utf-8").write(t)
+
+
 def c0402_bga():
     """A 0402 capacitor across two balls 0.8 mm apart, on the face behind them: each pad covers its ball's via (0.35 mm) and stops 0.3 mm short of the next
     capacitor's. The part is 1.0 x 0.5 mm with ends of 0.25: the solder has 0.15 mm of toe."""
@@ -199,16 +214,20 @@ def check():
     near("XT60: slots to pins", slots[0]["y"], -6.00)
     if not (2.9 <= one(ps, "1")["drill"][0] <= 3.0 and all(0.8 <= s["drill"][0] <= 0.9 and 1.9 <= s["drill"][1] <= 2.0 for s in slots)):
         bad.append("XT60: a hole is outside 2.9 +0.1, or a slot outside 0.8 x 1.9 +0.1")
+    # the ball grid: KiCad's lands, our mask
+    t = open(os.path.join(OUT, BGA + ".kicad_mod"), encoding="utf-8").read()
+    if re.findall(r"\(solder_mask_margin ([\d.]+)\)", t) != ["%g" % BGA_MASK] or t.count("(size 0.32 0.32)") != 256:
+        bad.append("BGA: not 256 lands of 0.32 mm with one mask margin of %g mm" % BGA_MASK)
     return bad
 
 
 def main():
     if "--check" not in sys.argv:
         os.makedirs(OUT, exist_ok=True)
-        for g in (lfcsp, rpw, rj45, xt60, c0402_bga):
+        for g in (lfcsp, rpw, rj45, xt60, c0402_bga, bga256):
             g()
     bad = check()
-    print("\n".join(bad) or "four footprints agree with their drawings (and the capacitor behind the balls is ours)")
+    print("\n".join(bad) or "four footprints agree with their drawings (the capacitor behind the balls is ours, and the ball grid is KiCad's with our mask)")
     return 1 if bad else 0
 
 

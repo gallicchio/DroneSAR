@@ -32,6 +32,7 @@ LIMITS = {
     "min_connection": 0.127,
     "solder_mask_clearance": 0.0,
     "solder_mask_min_width": 0.0,
+    "solder_mask_to_copper_clearance": 0.09,                            # JLCPCB's, from an opening to the next track; KiCad's own is 0, which asks nothing
 }
 
 RF_NETS = sorted({ln[0] for ln in RP.LINES})

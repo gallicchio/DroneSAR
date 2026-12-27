@@ -597,6 +597,7 @@ def build(boards=5, assembled=2, refresh=False, pcb=None, netlist=None, out=None
     H.order_form, H.controlled, H.rails = types.SimpleNamespace(panel_request=lambda _: OF.panel_request(b), impedance_table=lambda _: OF.impedance_table(b)), dict, dict
     zpath, gfiles = H.export_gerbers()
     gather("the Gerber job file", H.job_file, os.path.join(out, "gerbers"))
+    dams = gather("the solder mask", H.mask, zpath)
     placement_checks(out, smt, B, decided, moved, users)
     plant("files", out, smt)
     # the files, read back
@@ -621,6 +622,7 @@ def build(boards=5, assembled=2, refresh=False, pcb=None, netlist=None, out=None
     if not quiet:
         print(text)
         print("land patterns: %s" % verdict[0])
+        print(dams)
     return out
 
 
