@@ -112,7 +112,7 @@ def draw(board, P, B, fps, c, at):
     lost += [p for p in S.problems[n:] if p.startswith("label")]
     S.references(fps)
     import under_metal
-    # Ten lines leave under the Ethernet jack's back wall and one runs under the tab by its post. The ink takes the place of the outline's line along the back.
+    # Eight lines leave under the Ethernet jack's back wall, and one of them runs under the tab by its post too. The ink takes the place of the outline's line along the back.
     j3 = next(f for f in board.GetFootprints() if f.GetReference() == "J3")
     for g in list(j3.GraphicalItems()):
         if g.GetLayer() == under_metal.pcbnew.F_SilkS and g.GetClass() == "PCB_SHAPE" and g.GetShape() == under_metal.pcbnew.SHAPE_T_SEGMENT and abs(g.GetStart().x - g.GetEnd().x) < 1000 and g.GetLength() > 16e6:

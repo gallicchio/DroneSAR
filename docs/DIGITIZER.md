@@ -164,8 +164,8 @@ All eleven are kept by `gateware/rtl/house.v` and `digi_top.v`, and `firmware/te
 stand 0.4 mm apart, thirteen vias in its pads come to 0.175 mm from the next **pad** on the outside. JLCPCB's page asks 0.20 mm between a hole and a track and has no word for a pad. Kept: the copper gap there is 0.10 mm, as allowed, it is
 drawn in one picture and so cannot wander, and a hole that wanders by the 0.075 mm of its ring stays in its own copper. The 3.3 V plane keeps 0.5 mm from the screw holes: at 0.21, as it was, a thread that cuts into the wall
 would have joined it to the screw. No track passes under the USB connector's shell on its own face: `GNSS_MARK` did, under mask alone, and goes by the back now (`tools/under_metal.py`).
-The Ethernet jack rests on two plastic ribs and on a metal strip at its mouth, with only ground below the strip. Its walls and the tabs by its posts end 0.25 mm above the board as drawn, and the drawing's tolerance is 0.25 mm too. Ten lines
-leave under the back wall and the green lamp's line runs under one tab, so silkscreen ink lies over them there.
+The Ethernet jack rests on two plastic ribs and on a metal strip at its mouth, with only ground below the strip. Its walls and the tabs by its posts end 0.25 mm above the board as drawn, and the drawing's tolerance is 0.25 mm too. Eight lines
+leave under the back wall, and the green lamp's runs under one tab as well, so silkscreen ink lies over them there.
 
 100 by 66 mm, six layers on JLCPCB's JLC06161H-3313, drawn as seen from the lower face. The holes, the connector and the north edge are the head's; it is 8 mm deeper to the south, because at
 58 mm the west and the middle were 75 to 94 % covered with parts and left no room for vias and copper.

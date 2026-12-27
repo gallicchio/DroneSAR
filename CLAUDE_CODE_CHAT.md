@@ -2162,3 +2162,19 @@ that are not used here).
 - **My mistake:** I first told the other session that the FPGA tool never reports a ninth clock. It does, so I restored the old limit and sent a correction.
 
 The other hints were already covered or concern parts we don't use. All checks and planted faults pass on the final files. Everything is committed locally and not pushed.
+
+## Relayed by another session (2026-12-26, about 17:55)
+
+Not typed here. The session of kid-pcb-big-plans wrote, for information, that two jacks of CostasLink-FMC rev C had lost the ink under their bases when their footprint's name changed, and that its upright DC jack stands on live metal which
+the maker's drawing hardly shows and photographs of the underside do. Its advice: look at such a photograph for every part with leads in holes.
+
+## Response 2026-12-26 17:55 - 18:27 Claude Opus 5.6
+
+**A second hint led to one more small fault on the digitizer, now fixed. Its order files are new again: use the ones made after 18:20.** Compared with the last set, only the front silkscreen changed. The head's Gerbers are the same.
+
+- **The fault:** eight signal lines passed under the metal back wall of the Ethernet jack with only solder mask between. One of them, the green lamp's, also ran under a metal tab beside the jack's post. The maker's drawing puts that metal 0.25 mm above the board, but its tolerance is also 0.25 mm, so it could touch.
+- **The fix:** silkscreen ink over those lines, as on the head's bench jacks. No copper changed.
+- **Why it was missed:** my check had left this jack out, with a wrong reason written beside it. It now stops at any connector that nobody has looked under.
+- **The other connectors:** JLCPCB's photographs show plastic under the XT60, and the bench jacks' bases are as I had them.
+
+All checks and planted faults pass on the final files, and the lesson is in ai-pcb-design. Everything is committed locally and not pushed.
