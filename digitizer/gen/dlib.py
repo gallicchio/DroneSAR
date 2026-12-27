@@ -306,13 +306,15 @@ def ism330():
 
 
 def ina226():
-    """The battery's voltage and current. Its bus pins stand 36 V in use and 40 V at most, whatever its supply."""
+    """The battery's voltage and current. Its sense pins stand 36 V in use and 40 V at most, whatever its supply. The automotive grade: the plain one, INA226AIDGSR (C49851, $0.66), was sold
+    out at JLCPCB on 2026-12-26 and 2,517 short. The same chip by both data sheets: pins, limits, thresholds, registers, package. Go back when C49851 is there again: this line, then
+    draw.py, dboard.py and the release."""
     pins = [Pin(1, "A1", ANA), Pin(2, "A0", ANA), Pin(3, "ALERT", NC), Pin(4, "SDA", OD, "VS"),
-            Pin(5, "SCL", IN, "VS", vih=Level(frac=0.7), vil=Level(frac=0.3), abs_v=6.0, above_rail=1e9), Pin(6, "VS", PWR), Pin(7, "GND", GND),
+            Pin(5, "SCL", IN, "VS", vih=Level(frac=0.7), vil=Level(frac=0.3), abs_v=6.0, above_rail=0.3), Pin(6, "VS", PWR), Pin(7, "GND", GND),
             Pin(8, "VBUS", ANA), Pin(9, "IN-", ANA), Pin(10, "IN+", ANA)]
-    return PartType("INA226", pins, mpn="INA226AIDGSR", lcsc="C49851", footprint="Package_SO:MSOP-10_3x3mm_P0.5mm",
-                    supplies={"VS": dict(vmin=2.7, vmax=5.5, absmax=6.0, cite="ina226 5.1, 5.3")}, current={"VS": 0.4}, provisional=False,
-                    cite="ina226.pdf tables 4-1, 5.1", desc="current and voltage monitor")
+    return PartType("INA226", pins, mpn="INA226AQDGSRQ1", lcsc="C2653835", footprint="Package_SO:MSOP-10_3x3mm_P0.5mm",
+                    supplies={"VS": dict(vmin=2.7, vmax=5.5, absmax=6.0, cite="ina226-q1 5.1, 5.5")}, current={"VS": 0.42}, provisional=False,
+                    cite="ina226-q1_C2653835.pdf tables 4-1, 5.1, 5.5", desc="current and voltage monitor")
 
 
 def lvc1g17():

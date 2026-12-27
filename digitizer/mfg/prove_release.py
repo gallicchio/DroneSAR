@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Does make_release.py stop on a fault? Plants one at a time, in copies, and asks that the release stops and names it.
 
-    python3 digitizer/mfg/prove_release.py [WORD]       all of them, or those with WORD in their name (7 min); exit 1 if one gets through
+    python3 digitizer/mfg/prove_release.py              all of them, in five parts side by side; exit 1 if one gets through
+    python3 digitizer/mfg/prove_release.py WORD         those with WORD in their name
+    python3 digitizer/mfg/prove_release.py --part K     one part of the five, 0 to 4, in a folder of its own
 
 Nothing here touches the board, digitizer/mfg/release or the head's: the releases are made in digitizer/build/mfg/prove. JLCPCB is asked only for what the day's
 cache has not. KiCad's rules, the slowest step, run only where the board is the thing that is wrong.
@@ -181,7 +183,42 @@ CASES = [
 ]
 
 
+PARTS = 5
+
+
+def together():
+    """The parts side by side. What each asks JLCPCB for is asked first, here, by one: the parts then find it in the day's cache. The cases that run KiCad's rules are all in
+    part 0, since tools/pcb_check_d.py --file has one folder."""
+    odd = sorted({"C14663", "C49851", "C25744", "C1525"} | {p.type.lcsc for p in R.CI.build().parts.values() if p.type.lcsc})
+    R.ask(odd)
+    for c in odd:
+        R.FC.land_pattern(c)
+    run = [subprocess.Popen([sys.executable, os.path.abspath(__file__), "--part", str(k)], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True) for k in range(PARTS)]
+    said = [p.communicate()[0] for p in run]
+    n = 0
+    for k, (p, s) in enumerate(zip(run, said)):
+        done = len(re.findall(r"^(?:ok|MISSED) ", s, re.M))
+        n += done
+        print("".join("%d  %s\n" % (k, l) for l in s.splitlines()[:done if p.returncode == 0 else None]), end="")
+    lost = [k for k, p in enumerate(run) if p.returncode]
+    if n != len(CASES):
+        lost.append("%d of %d cases ran" % (n, len(CASES)))
+    print("not every planted fault stopped the release: part %s" % ", ".join(map(str, lost)) if lost else "every planted fault stopped the release (%d cases)" % n)
+    return 1 if lost else 0
+
+
+def part(k):
+    slow, quick = [c for c in CASES if c[2].get("rules")], [c for c in CASES if not c[2].get("rules")]
+    return (slow if k == 0 else []) + quick[k::PARTS]
+
+
 def main(argv):
+    global WORK, CASES
+    if not argv:
+        return together()
+    if argv[0] == "--part":
+        k = int(argv[1])
+        WORK, CASES, argv = "%s%d" % (WORK, k), part(k), []
     bad, rules = 0, R.rules
     before = {p: R.hashlib.sha256(open(p, "rb").read()).hexdigest() for p in (R.BI.PCB, R.BI.NETLIST)}
     for what, want, how in CASES:

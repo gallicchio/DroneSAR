@@ -393,7 +393,7 @@ Our notes on his work, and on what else exists, are in [docs/reference/](docs/re
 
 ## Licence and credit
 
-Hardware: CERN-OHL-P-2.0. Software: MIT. See [LICENSE](LICENSE).
+Hardware: CERN-OHL-P-2.0. Software: MIT. See [LICENSE](LICENSE). Footprints and symbols from KiCad's libraries, some of them changed here, keep [KiCad's licence](https://www.kicad.org/libraries/license/): CC-BY-SA 4.0, with its exception for designs that use them.
 
 Designed by Jason Gallicchio and Claude, in conversation: every prompt and every response is in [CLAUDE_CODE_CHAT.md](CLAUDE_CODE_CHAT.md). The lessons that
 carry from board to board are in [ai-pcb-design](https://github.com/gallicchio/ai-pcb-design). Questions and corrections are welcome as

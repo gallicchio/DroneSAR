@@ -5454,7 +5454,7 @@
    "type": "INA226",
    "block": "housekeeping",
    "dnp": false,
-   "lcsc": "C49851",
+   "lcsc": "C2653835",
    "footprint": "Package_SO:MSOP-10_3x3mm_P0.5mm",
    "pins": {
     "6": "3V3",

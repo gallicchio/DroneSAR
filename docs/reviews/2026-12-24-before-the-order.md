@@ -25,6 +25,7 @@ the release script so that the same kind cannot pass again. The release in `head
 | ground (`tools/ground_check.py`) | 0 faults | |
 | etch (`tools/etch_check.py`) | 232 nets, 0.04 mm off every edge, 0 faults | The four jack nets, whose pads reach the board's edge on purpose. The ground check has the launches |
 | mask and paste (`tools/mask_check.py`, new) | narrowest strip kept 0.130 mm (the chopper, 0.35 mm pitch), none under 0.10 mm; no paste where nothing is placed | Openings drawn by hand on the mask layers: there are none |
+| copper beside a mask opening (`tools/mask_dams.py`, in the release since 2026-12-26) | nearest 0.109 mm, at the filter FL30; JLCPCB asks 0.09 | Measured on the plots. KiCad's own rule sees about half of such places, once its limit is set |
 | supplies (`sim/supply_drop.py`) | worst 1.5 mV, on 3V3_D | DC only |
 | as laid (`sim/as_laid.py`) | 0 figures out of their windows | Computed |
 | release: codes, values, ratings | every part has a code whose description matches its value and package | |

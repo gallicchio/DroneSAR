@@ -24047,7 +24047,7 @@
 			(footprint "Package_SO:MSOP-10_3x3mm_P0.5mm")
 			(fields
 				(field
-					(name "LCSC") "C49851")
+					(name "LCSC") "C2653835")
 				(field
 					(name "Footprint") "Package_SO:MSOP-10_3x3mm_P0.5mm")
 				(field
@@ -24064,7 +24064,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C49851")
+				(value "C2653835")
 			)
 			(property
 				(name "Sheetname")

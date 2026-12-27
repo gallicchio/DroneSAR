@@ -163,6 +163,7 @@ All eleven are kept by `gateware/rtl/house.v` and `digi_top.v`, and `firmware/te
 | **Two whole ground planes** (In1, In4), one under each outer face | Every fast line runs on an outer face, 0.1 mm over ground, the whole way | Two of six layers carry nothing else |
 | **Supplies as regions of one layer** (In2), slow lines beside them (In3) | Each supply is wide and stands 0.11 mm from ground | 2.5 V had no room and is a 0.3 mm line: 5 mV lost of 20 allowed |
 | **Vias in pads, filled and capped** | The shortest way from a capacitor to its plane | The order must ask for "Epoxy Filled & Capped" |
+| **The mask opened 0.04 mm round each ball's land**, not KiCad's 0.075 | Between two balls the nearest copper is 0.137 mm from a land, and JLCPCB asks 0.09 from an opening to the next track; nearer, the track's edge can lie bare beside a ball and solder can join them. Now it has 0.097 | The mask may lie 0.04 mm off its place before it touches a land, where it had 0.075. JLCPCB images it by laser and offers openings as small as the land |
 | **The lines choose the balls** | With the balls fixed 40 slow lines stayed open. Each now ends at a ball its way reached, inside the bank it needs | `digitizer/gen/fpga.py` is the only list of balls to trust |
 
 The sheets as one PDF: [DroneSAR-D_schematic.pdf](DroneSAR-D_schematic.pdf).

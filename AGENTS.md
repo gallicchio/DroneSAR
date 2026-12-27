@@ -64,7 +64,7 @@ each step himself.
     python3 tools/pcb_check.py -v    KiCad's rules on the board, each finding with its place
     python3 tools/plot_layers.py     every layer as a picture: head/build/pdf/*.png; x0 y0 x1 y1 dpi for a closer look
     python3 head/mfg/make_release.py what JLCPCB is sent, with today's stock and cost (network; orders nothing)
-    python3 digitizer/mfg/make_release.py    the same for the digitizer (2 min; --stale: is the release of this board?); prove_release.py: 28 planted faults, each must stop it
+    python3 digitizer/mfg/make_release.py    the same for the digitizer (2 min; --stale: is the release of this board?); prove_release.py: 29 planted faults, each must stop it, in five parts side by side
     python3 tools/release_age.py     are the order's files as new as their board and their scripts? Both boards; the digitizer's --stale and head/build.py ask the same
     python3 tools/check_order_notes.py head/mfg/release/FABRICATION_NOTES.txt    the notes against JLCPCB's order form, line by line; the release stops on a fault. --form: its fields
     python3 head/gen/draw.py --only power        one sheet, as a picture to look at: head/build/sch_preview/power.png
@@ -114,6 +114,7 @@ each step himself.
     $EM tools/neck_check.py [BOARD]  the narrowest place of every supply region, both boards (30 s); and the widest strip on each current's way; prove: with planted faults. The supply-drop scripts give the fullest via as well
     python3 tools/check_lands.py BOARD TABLE --report FOOTPRINT_CHECK.txt    has every footprint been compared with its part? Tables: head/gen, digitizer/gen, antenna/gen/lands.json, from the makers' outlines. The
                                      releases and the antenna's build stop on it; **a new footprint that JLCPCB has no drawing of needs its row**. A copy of ai-pcb-design's; prove_lands.py: planted faults
+    $EM tools/mask_dams.py ZIP       the solder mask as plotted: strips between openings, and copper beside an opening (5 s; --planted: its proof). Both releases stop on it; KiCad's rules see half of it
     $EM tools/balance_check.py       copper balance by quarters, and net classes that bind nothing, both boards (10 s)
     python3 tools/mate_check.py      the digitizer's socket on the head's pins: places, nets, holes; with three planted faults
     $EM sim/digitizer_frontend.py    the digitizer from the head's pair to the converter (10 s); search: other values

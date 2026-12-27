@@ -50,7 +50,7 @@ Read on 2026-12-24 unless a row says otherwise. "Another board" means that the p
 | AOD409 | `aod409_C36220.pdf` | Limits (60 V, gate 20 V), resistance, pins |
 | ISM330DHCX | `ism330dhcx_C2655101.pdf` | Pins in mode 1, supplies, noise |
 | XT60PW-M | `xt60pw-m_C98732.pdf` | A drawing. **Which pad is minus is to be held against it at layout** |
-| INA226 | `ina226_C49851.pdf` | Pins, limits (36 V in use, 40 V at most) |
+| INA226-Q1 | `ina226-q1_C2653835.pdf` (SBOS743C), beside the plain grade's `ina226_C49851.pdf` | Pins, limits (36 V in use, 40 V at most; SCL no more than 0.3 V over the chip's supply), thresholds, register steps, die number, package: the two agree |
 | RTL8211F, W25Q128JV, 93LC56B, USB4105, USBLC6, HR911130A, CO32H4 | by name | Pins from another board |
 | FT2232H | ft2232h_DS_v2.8.pdf (FT_000061) | The self-powered wiring; table 3.4 and figure 6.3: the memory's pull-up stands on the memory's own output, before the 2.2 k. **ft2232h_C27882.pdf, which the parts search gives for this code, is the sheet of FTDI's Mini Module and not of the chip** |
 | F1, Littelfuse 0440005 | `fuse_0440005_C1972666.pdf` | 63 V, 12 milliohm, breaks 50 A at 63 V DC (32 V AC). Not over 80 % of its rating for long: 4 A, where 1.7 is the most |
