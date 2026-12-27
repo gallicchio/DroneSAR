@@ -5,7 +5,8 @@
     python3 gen/board.py                 place, lay the RF lines, route, pour, silk, save
     python3 gen/board.py --place         parts only, for floorplanning
     python3 gen/board.py --planned       everything but the router
-    python3 gen/board.py --silk          the silkscreen again on the board as it is routed (seconds)
+    python3 gen/board.py --silk          the silkscreen again on the board as it is routed (seconds). To try a label, never for a release: it starts from
+                                         footprints whose own marks are already trimmed, and lost eight pin-1 dots on 2026-12-26
 
 Runs inside KiCad's own Python (it starts itself there through tools/kienv.py), so pcbnew does every rotation and pad
 transform. After BenchRF's gen/board.py. Board coordinates are the placement's: (0, 0) the north-west corner, y down.

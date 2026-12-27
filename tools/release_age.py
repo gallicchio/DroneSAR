@@ -7,7 +7,7 @@ import hashlib
 import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BOTH = ["tools/check_order_notes.py", "tools/check_lands.py", "tools/mask_dams.py", "head/mfg/*.py", "head/gen/circuit.py", "head/gen/lib.py", "head/gen/model.py", "head/gen/stack.py", "head/gen/lands.json"]
+BOTH = ["tools/check_order_notes.py", "tools/check_lands.py", "tools/mask_dams.py", "tools/plotted.py", "tools/under_metal.py", "digitizer/mfg/placement_check.py", "head/mfg/*.py", "head/gen/circuit.py", "head/gen/lib.py", "head/gen/model.py", "head/gen/stack.py", "head/gen/lands.json"]
 SOURCES = {"head": BOTH, "digitizer": BOTH + ["digitizer/mfg/*.py", "digitizer/gen/circuit.py", "digitizer/gen/dlib.py", "digitizer/gen/dstack.py", "digitizer/gen/lands.json"]}   # it uses the head's
 
 

@@ -381,6 +381,8 @@ def apply(board, fps, P, B):
     S.keep_graphics(fps)
     labels(S, fps, B)
     S.references(fps)
+    import under_metal
+    print("silk: ink under the metal of %d bench jacks" % under_metal.lay(board, ("J6", "J7", "J8", "J9", "J10")))      # J5's line leaves on the board's back
     for msg in S.problems:
         print("   SILK: " + msg)
     n_top = sum(1 for fp in fps.values() if fp.Reference().GetLayer() == pcbnew.F_SilkS)

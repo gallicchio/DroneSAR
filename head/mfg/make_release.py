@@ -566,6 +566,67 @@ def mask(zpath):
     return last
 
 
+def plotted(zpath, board):
+    """The plotted copper, joined by the plotted drills, against the circuit: what a tester at the factory would say (tools/plotted.py), after the same tool has found its
+    planted faults in the same plots. Everything before it reads KiCad's file; this reads what is sent. Returns the tool's lines as one."""
+    run = [subprocess.Popen([sys.executable, os.path.join(os.path.dirname(ROOT), "tools", "plotted.py"), board, zpath] + more, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+           for more in ([], ["--planted"])]
+    (said, _), (proof, _) = [p.communicate() for p in run]
+    if run[0].returncode or "FAULTS" in said or said.count(" ok ") < 9:
+        raise SystemExit("FAILED: the plotted files against the circuit:\n  " + "\n  ".join(said.splitlines()[:25] or ["it said nothing"]))
+    if run[1].returncode:
+        raise SystemExit("FAILED: the check of the plotted files does not find its planted faults:\n  " + "\n  ".join(proof.splitlines()[:9] or ["it said nothing"]))
+    return "plotted: ok: nets, necks, gaps, holes, rings, edge, mask, paste and parts of the plotted files, against the circuit; " + (proof.splitlines() or [""])[0].split(": ")[-1]
+
+
+def metal(board):
+    """Nothing but ground, or copper under ink, below a connector's metal (tools/under_metal.py). Returns its line for this board."""
+    r = subprocess.run([sys.executable, os.path.join(os.path.dirname(ROOT), "tools", "under_metal.py")], capture_output=True, text=True)
+    if r.returncode or board + ":" not in r.stdout:
+        raise SystemExit("FAILED: under the connectors' metal:\n  " + (r.stdout.strip() or "it said nothing").replace("\n", "\n  "))
+    return "under metal: " + next(x for x in r.stdout.splitlines() if x.startswith(board + ":"))
+
+
+def options(argv, with_number, alone):
+    """A word this script does not know stops it: "--board 10" for "--boards 10" would otherwise order five and say nothing."""
+    k = 0
+    while k < len(argv):
+        if argv[k] in with_number and k + 1 < len(argv) and argv[k + 1].isdigit():
+            k += 2
+        elif argv[k] in alone:
+            k += 1
+        else:
+            raise SystemExit("not known here: %s. Known: %s" % (" ".join(argv[k:k + 2]), " ".join([w + " N" for w in with_number] + list(alone)) or "nothing"))
+
+
+def judged():
+    """The finished upload file, read back and laid on the board by the digitizer's judge (digitizer/mfg/placement_check.py), which shares nothing with what wrote it:
+    every pad of JLCPCB's drawing on our copper of the same number, + over +, middle over middle. Then the same file with every part turned and moved, which it must
+    see. Until 2026-12-26 this board's file had no such reader, and a diode's direction was left to the eye."""
+    sys.path.insert(0, os.path.join(os.path.dirname(ROOT), "digitizer", "mfg"))
+    import footprint_check as FC
+    import placement_check as PC
+    up = {r["Designator"]: dict(X=float(r["Mid X"][:-2]), Y=float(r["Mid Y"][:-2]), R=float(r["Rotation"]), side=r["Layer"].lower())
+          for r in csv.DictReader(open(os.path.join(OUT, NAME + "_cpl_jlcpcb_upload.csv"), encoding="utf-8"))}
+    codes = {q: r["LCSC Part #"] for r in csv.DictReader(open(os.path.join(OUT, NAME + "_bom.csv"), encoding="utf-8")) for q in r["Designator"].split(",")}
+    if set(up) != set(codes):
+        raise SystemExit("FAILED: in one of the two upload files only: " + ", ".join(sorted(set(up) ^ set(codes))))
+    left = {r for r in up if codes[r] in READ_BY_HAND}
+    here = {r: w for r, w in up.items() if r not in left}
+    fps = {q["ref"]: q for q in FC.read_board(PCB)[0]}
+    aux = tuple(float(v) for v in re.search(r"\(aux_axis_origin ([-\d.]+) ([-\d.]+)\)", open(PCB, encoding="utf-8").read()).groups())
+    bodies = PC.bodies(PCB)
+    wrong = PC.judge(here, codes, fps, bodies, aux)
+    if wrong:
+        raise SystemExit("FAILED: the upload file, laid on the board:\n  " + "\n  ".join(wrong))
+    native = {r["Designator"]: r for r in csv.DictReader(open(os.path.join(OUT, NAME + "_cpl_kicad_native.csv"), encoding="utf-8"))}
+    zero = {r: (w["X"] - float(native[r]["Mid X"][:-2]), w["Y"] - float(native[r]["Mid Y"][:-2])) for r, w in here.items()}
+    blind, seen = PC.blind(here, codes, fps, bodies, aux, {r: z for r, z in zero.items() if math.hypot(*z) > 1e-6})
+    if blind:
+        raise SystemExit("FAILED: the judge of the upload file is blind to: " + "; ".join(blind[:9]))
+    return "upload file: %d parts laid on the board from JLCPCB's drawings, none wrong; %d planted turns and shifts seen; %d parts without a drawing: %s" % (len(here), seen, len(left), ", ".join(sorted(left)) or "none")
+
+
 def footprint_check(refresh):
     """Does each ordered part fit its copper?  JLCPCB's own land patterns
     (from EasyEDA) against the board; a part wanting a hole the board lacks
@@ -719,6 +780,9 @@ def main(argv):
     boards = int(argv[argv.index("--boards") + 1]) if "--boards" in argv else 5
     assembled = int(argv[argv.index("--assembled") + 1]) if "--assembled" in argv else 2
     refresh = "--refresh" in argv
+    options(argv, ("--boards", "--assembled"), ("--refresh",))
+    global OUT                                                            # made aside, and put in the old one's place when all has passed: a release that fails leaves the good one
+    final, OUT = OUT, os.path.join(ROOT, "build", "release")
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
     os.makedirs(OUT)
@@ -745,12 +809,18 @@ def main(argv):
     unchecked, moved = write_cpl(smt, fits)
     zpath, gfiles = export_gerbers()
     print(mask(zpath))
+    print(plotted(zpath, "head"))
+    print(metal("head"))
+    print(judged())
     job_file(os.path.join(OUT, "gerbers"))
     placement_checks(rows, unchecked, fits, moved)
     print("\n".join(notes(smt, by, fits, unchecked, moved, boards, assembled, refresh, drc, nf, fp_verdict, gfiles)))
     with open(os.path.join(OUT, "made_from.txt"), "w") as f:              # head/build.py compares it with the board and with these scripts
         f.write(release_age.stamp("head", release_age.sha(PCB)))
-    print("release in", os.path.relpath(OUT, ROOT))
+    if os.path.isdir(final):
+        shutil.rmtree(final)
+    shutil.move(OUT, final)
+    print("release in", os.path.relpath(final, ROOT))
     return 0
 
 

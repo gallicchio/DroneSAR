@@ -23311,11 +23311,11 @@
 		)
 		(comp
 			(ref "Q1")
-			(value "AOD409")
+			(value "SQD50P06-15L")
 			(footprint "Package_TO_SOT_SMD:TO-252-2")
 			(fields
 				(field
-					(name "LCSC") "C36220")
+					(name "LCSC") "C3281500")
 				(field
 					(name "Footprint") "Package_TO_SOT_SMD:TO-252-2")
 				(field
@@ -23332,7 +23332,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C36220")
+				(value "C3281500")
 			)
 			(property
 				(name "Sheetname")

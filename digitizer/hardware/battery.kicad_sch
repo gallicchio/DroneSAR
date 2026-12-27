@@ -7118,7 +7118,7 @@
 				(justify top)
 			)
 		)
-		(property "Value" "AOD409"
+		(property "Value" "SQD50P06-15L"
 			(at 81.28 78.02 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7165,7 +7165,7 @@
 				(justify left)
 			)
 		)
-		(property "LCSC" "C36220"
+		(property "LCSC" "C3281500"
 			(at 81.28 86.36 90)
 			(hide yes)
 			(show_name no)

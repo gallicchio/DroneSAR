@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 """The heat plate of the stack (mech/pod.py's, from mech/settings.json): does it keep the head's amplifier cool when the digitizer stands behind it?
 
-    ~/.local/micromamba/envs/em/bin/python sim/plate.py          exit 1 if a junction passes its limit in a case the design rests on (5 s)
+    ~/.local/micromamba/envs/em/bin/python sim/plate.py          exit 1 if a junction passes its limit in a case the design rests on (5 s). head/build.py runs it
+
+The design's rule, which the cases follow (2026-12-26; until then the script failed on a case that no rule excluded, and nobody ran it): 250 mW is for an
+amplifier that draws a typical current. Step 7 of docs/BRINGUP.md measures it. One that idles near its data sheet's most (0.45 A, where 0.35 is typical) stays at
+100 mW. So "hot at 250 mW" is printed and may pass its limit, and "hot at 100 mW" must hold.
 
 COMPUTED, NOT MEASURED, and rough in the same way as sim/thermal.py, whose heats and resistances it uses: the air's coefficients are guesses. That script
 gave the plate one number, 0.30 W/K, as an estimate. Here it is a sheet of aluminium of the drawn shape: glued by its pad to the head's back, cooled on
@@ -80,8 +84,9 @@ CASES = (                                                               # top of
     ("no plate, a fan on the top only", 25, 5, 25, 250, False, False, False, False),
     ("the plate without its wing", 25, 8, 25, 250, False, False, True, False),
     ("**the plate as drawn**, a fan or the propellers' wash", 25, 8, 25, 250, False, True, True, True),
-    ("the same, an amplifier at the top of its current", 25, 8, 25, 250, True, True, True, True),
+    ("the same, an amplifier at the top of its current: against the rule", 25, 8, 25, 250, True, True, True, False),
     ("the same, 100 mW", 25, 8, 25, 100, False, True, True, True),
+    ("the same, 100 mW, an amplifier at the top of its current", 25, 8, 25, 100, True, True, True, True),
     ("strong wash", 40, 15, 40, 250, False, True, True, True),
     ("still air: the bench without a fan", 10, 5, 10, 250, False, True, True, False),
 )

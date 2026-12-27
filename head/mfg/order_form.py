@@ -95,7 +95,7 @@ def form(b):
             ("Fixture Storage", "No", None, ""),
             ("Parts Selection", "By Customer (Self-Service)", None, "")]),
         ("Advanced Options, row by row, left then right", [
-            ("Bake Components", "No", None, ""), ("Photo Confirmation", "No", None, ""),
+            ("Bake Components", "Yes", "No", "the mixers, the oscillator and the amplifier come loose and draw moisture; $8 by JLCPCB's terms, read 2026-12-26 by another board"), ("Photo Confirmation", "No", None, ""),
             ("Board Cleaning", "No", None, ""), ("Conformal Coating", "No", None, ""),
             ("Packaging", "Antistatic bubble film", None, ""), ("Special stencil", "No", None, ""),
             ("Depanel boards & edge rail before delivery", "Yes", "No", "the edge jacks need the bare edge"), ("Solder Paste", "High temp.", None, "lead-free"),

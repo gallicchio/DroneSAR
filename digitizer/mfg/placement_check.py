@@ -13,11 +13,14 @@ cover(), best_shift(), marks() and the bottom side's mirror are from BenchPower'
 head's datum_shift() moves nothing when one pad is drawn longer than ours, which here would have left Q1 1.8 mm off its pads.
 """
 import collections
+import json
 import math
 import re
+import subprocess
 
 import footprint_check as FC
 import jlc_rotation
+import kienv
 
 GAIN = 0.10             # so much more of a pad must lie on ours before a part is moved for it
 LEAST = 0.40            # of each pad of theirs on ours. The least of a part that is placed right on this board: see the release's table
@@ -30,7 +33,9 @@ NAMES = {"C54408": ((r"P(\d+)", r"\1"), (r"SHIELD\d", "SH")),
          "C133065": ((r"[78]", "MP"),),
          "C98732": ((r"[34]", ""),)}
 # compared by place and not by number, with the reason
-BY_PLACE = {"C5124634": "a 2x20 socket has no number on it; JLCPCB counts its two rows the other way round"}
+BY_PLACE = {"C5124634": "a 2x20 socket has no number on it; JLCPCB counts its two rows the other way round",
+            "C5137198": "the head's MMCX jack: JLCPCB calls its legs 1 to 4 and its pin 5"}
+SQUARE = ("C5137198",)      # the same at every quarter turn
 # Which way round the parts of two pads stand, read off JLCPCB's drawing by eye (2026-12-25): the turn from KiCad's drawing to theirs, and what was seen.
 EYE = {"C12624": (0, "their - and the triangle's bar at the left, over pad 1; the outline's cut corners are at that end"),
        "C2286": (0, "their - at the left, where their pad is called 2; the cut corners are at that end, as in the green lamp's drawing. By pad number it would be 180, and dark"),
@@ -39,6 +44,29 @@ EYE = {"C12624": (0, "their - and the triangle's bar at the left, over pad 1; th
        "C8598": (0, "their - and the triangle's bar at the left, over pad 1"),
        "C173429": (0, "the bar across the body and their - at the left, over pad 1"),
        "C46550415": (0, "their + and the outline's cut corners at the left, over pad 1")}
+
+
+GEOMETRY = """
+import pcbnew, sys, json
+b = pcbnew.LoadBoard(sys.argv[1]); mm = pcbnew.ToMM; out = {}
+for f in b.GetFootprints():
+    o = {}
+    for name, layers in (("fab", (pcbnew.F_Fab, pcbnew.B_Fab)), ("crt", (pcbnew.F_CrtYd, pcbnew.B_CrtYd))):
+        bb = None
+        for g in f.GraphicalItems():
+            if g.GetLayer() in layers and g.GetClass() == "PCB_SHAPE":
+                q = g.GetBoundingBox(); q.Inflate(-(g.GetWidth() // 2))
+                bb = q if bb is None else (bb.Merge(q), bb)[1]
+        if bb: o[name] = [round(mm(v), 3) for v in (bb.GetLeft(), bb.GetTop(), bb.GetRight(), bb.GetBottom())]
+    out[f.GetReference()] = o
+print("JSON" + json.dumps(out))
+"""
+
+
+def bodies(pcb):
+    """{ref: {"fab": box, "crt": box}} of a board file, mm on KiCad's page."""
+    r = subprocess.run(kienv.python() + ["-c", GEOMETRY, pcb], capture_output=True, text=True)
+    return json.loads(next(x for x in r.stdout.splitlines() if x.startswith("JSON"))[4:])
 
 
 # ---- geometry ------------------------------------------------------------------------------------------------------------------------------------------
@@ -282,8 +310,9 @@ def blind(upload, codes, fps, bodies, aux, zero):
     cases = [("0.5 mm off", {r: dict(w, X=w["X"] + 0.5) for r, w in upload.items()}, set(upload)),
              ("not moved to JLCPCB's zero", {r: dict(w, X=w["X"] - zero[r][0], Y=w["Y"] - zero[r][1]) for r, w in upload.items() if r in zero}, set(zero))]
     free = {r for r in upload if codes[r] in BY_PLACE or len(spots(fps[r])) < 3 and our_plus(fps[r]) is None}
+    square = {r for r in upload if codes[r] in SQUARE}
     for t in (90, 180, 270):
-        cases.append(("turned by %d" % t, {r: dict(w, R=(w["R"] + t) % 360) for r, w in upload.items()}, set(upload) - (free if t == 180 else set())))
+        cases.append(("turned by %d" % t, {r: dict(w, R=(w["R"] + t) % 360) for r, w in upload.items()}, set(upload) - square - (free if t == 180 else set())))
     for what, wrong, refs in cases:
         seen = {b.split(" ")[0] for b in judge(wrong, codes, fps, bodies, aux, refs)}
         shown += len(refs & seen)

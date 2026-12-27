@@ -40,7 +40,7 @@ sch.STOCK_FROM.update({"R": "Device:R", "C": "Device:C", "L": "Device:L", "F": "
 sch.STOCK.clear()
 sch.STOCK.update({k: "%s:%s" % (NAME, v.split(":")[1]) for k, v in sch.STOCK_FROM.items()})
 BY_VALUE = {"SMDJ26A": "zener", "BZT52C12": "zener", "B560C": "schottky", "B5819W": "schottky", "green LED": "lamp", "red LED": "lamp", "100u 50V": "polar"}
-CHIPS = {"AOD409": "pmos"}                                              # three pins or more, drawn with a symbol of KiCad's
+CHIPS = {"SQD50P06-15L": "pmos"}                                              # three pins or more, drawn with a symbol of KiCad's
 WIDE = ("C", "D", "F", "FB")                                            # their bodies are wider than a resistor's
 
 

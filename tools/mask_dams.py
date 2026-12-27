@@ -244,21 +244,26 @@ def planted(d, web, bare):
     """Every rule against a fault put into the plotted data as read."""
     base = measure(d, web, bare)
     known = {s: set(base[s][0]) for s in base}
-    m, cu = d["top"]
-    webs = [w for w in base["top"][1] if w[0] >= web]
-    nears = [w for w in base["top"][2] if w[0] >= bare and "track or pour" in w[2]]
+    bare_name = "opening without a pad"                                       # a hole in a panel's rail, say: joined with its neighbour it bares no net, and there is nothing to find
+    webs = [(w, s) for s in base for w in base[s][1] if w[0] >= web and bare_name not in w[1:3]]
+    nears = [(w, s) for s in base for w in base[s][2] if w[0] >= bare and "track or pour" in w[2]]
     if not webs or not nears:
-        print("mask_dams: FAIL: nothing on the board to plant a fault at")
+        print("mask_dams: FAIL: nowhere to plant a fault: %d webs between two pads and %d tracks beside an opening within %.1f mm" % (len(webs), len(nears), LOOK))
         return 1
+    (a, sa), (b, sb) = min(webs), min(nears)                                  # the narrowest, on whichever face it is
 
-    def grown(at, by):
-        return [t._replace(shape=t.shape.buffer(by, join_style=2)) if t.shape.contains(Point(at[3], at[4])) else t for t in m]
-    a, b = webs[0], nears[0]
-    two = [t for t in m if t.shape.distance(Point(a[3], a[4])) < 1.0]
-    trials = [("an opening grown until its web is under the limit", dict(d, top=(grown(a, a[0] - web + 0.01), cu)), "a web of"),
-              ("an opening grown towards a track", dict(d, top=(grown(b, b[0] - bare + 0.01), cu)), "from an opening"),
-              ("one opening over two pads", dict(d, top=(m + [two[0]._replace(shape=shapely.union_all([t.shape for t in two]).convex_hull)], cu)), "one opening bares"),
-              ("a mask layer with nothing on it", dict(d, top=([], cu)), "nothing to measure")]
+    def grown(side, at, by):
+        m, cu = d[side]
+        return dict(d, **{side: ([t._replace(shape=t.shape.buffer(by, join_style=2)) if t.shape.contains(Point(at[3], at[4])) else t for t in m], cu)})
+    m, cu = d[sa]
+    whole = list(shapely.get_parts(shapely.union_all([t.shape for t in m])))
+    one = next(o for o in whole if o.contains(Point(a[3], a[4])))
+    two = [o for o in whole if o.distance(one) <= a[0] + 1e-3]                # that opening and the one across the web
+    over = m[0]._replace(shape=shapely.union_all(two).convex_hull)
+    trials = [("an opening grown until its web is under the limit", grown(sa, a, a[0] - web + 0.01), "a web of"),
+              ("an opening grown towards a track", grown(sb, b, b[0] - bare + 0.01), "from an opening"),
+              ("one opening over two pads", dict(d, **{sa: (m + [over], cu)}), "one opening bares"),
+              ("a mask layer with nothing on it", dict(d, top=([], d["top"][1])), "nothing to measure")]
     bad = 0
     for what, dd, word in trials:
         new = [f for s, (fs, _, _) in measure(dd, web, bare).items() for f in fs if f not in known[s] and word in f]

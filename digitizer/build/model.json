@@ -25,11 +25,11 @@
    }
   },
   "Q1": {
-   "value": "AOD409",
-   "type": "AOD409",
+   "value": "SQD50P06-15L",
+   "type": "SQD50P06-15L",
    "block": "power",
    "dnp": false,
-   "lcsc": "C36220",
+   "lcsc": "C3281500",
    "footprint": "Package_TO_SOT_SMD:TO-252-2",
    "pins": {
     "2": "VIN_F",

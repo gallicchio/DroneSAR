@@ -19,6 +19,8 @@
   mask         ../tools/mask_check.py: a strip of solder mask the fab will keep (0.10 mm) between every two pads of different nets
   supplies     ../sim/supply_drop.py: what each supply loses in its copper; every load reached
   as laid      ../sim/as_laid.py: levels along the RF paths with the lines' lengths on the board
+  under metal  ../tools/under_metal.py: nothing but ground, or copper under ink, below a connector's grounded metal; both boards
+  heat plate   ../sim/plate.py: the amplifier's junction with the drawn plate, in the cases the design rests on
   lands        ../tools/check_lands.py: every footprint compared with its part, by JLCPCB's drawing (the release's report) or the maker's outline (gen/lands.json)
 Steps that do not wait for each other run together. Those that need numpy, scipy or shapely run with EM_PYTHON (default: the "em" environment).
 """
@@ -72,7 +74,8 @@ STAGES = [[("circuit", script("circuit.py")), ("stability", script("../../sim/if
           [("board", script("board.py"))],
           [("drc", script("../../tools/pcb_check.py")), ("ground", script("../../tools/ground_check.py", py=EM)), ("etch", script("../../tools/etch_check.py", py=EM)),
            ("mask", script("../../tools/mask_check.py", py=EM)),
-           ("supplies", script("../../sim/supply_drop.py", py=EM)), ("as laid", script("../../sim/as_laid.py", py=EM)), ("lands", lands)]]
+           ("supplies", script("../../sim/supply_drop.py", py=EM)), ("as laid", script("../../sim/as_laid.py", py=EM)), ("lands", lands),
+           ("under metal", script("../../tools/under_metal.py")), ("heat plate", script("../../sim/plate.py", py=EM))]]
 
 
 def stale_release():

@@ -32,7 +32,7 @@ PARTS = {
     "U7": (0.07, 0.12, 25.0, 2.0, 125, "junction", "TPS259470, 28 milliohm"), "U10": (0.62, 1.40, 10.0, 12.0, 100, "junction", "ECP5; K/W a guess, most for a full part"),
     "U21": (0.16, 0.18, 12.0, 6.0, 85, "board", "AD9251, 85 C around it"), "U22": (0.16, 0.18, 12.0, 6.0, 85, "board", "the same"),
     "U40": (0.50, 0.66, 10.0, 4.0, 125, "junction", "RTL8211F-CG; its heat and its K/W are estimates. Its sheet also asks for no more than 70 C of air"), "U50": (0.20, 0.33, 15.0, 8.0, 85, "board", "FT2232HL"),
-    "U20": (0.10, 0.15, 20.1, 2.0, 85, "board", "CDCLVD1204"), "Q1": (0.06, 0.15, 2.5, 6.0, 150, "junction", "AOD409, 52 milliohm warm"),
+    "U20": (0.10, 0.15, 20.1, 2.0, 85, "board", "CDCLVD1204"), "Q1": (0.03, 0.08, 1.1, 6.0, 150, "junction", "SQD50P06-15L, 26 milliohm warm"),
     "U60": (0.003, 0.003, 60.0, 2.5, 85, "board", "ISM330DHCX: its zero drifts with warmth"), "Y1": (0.03, 0.03, 60.0, 2.5, 85, "board", "25 MHz")}
 # name, usual or most, (W/m2K, C) at the lower face, the same at the upper, does the design rest on it?
 CASES = (("the bench, still air of 25 C, no head", 0, (10, 25), (10, 25), True),

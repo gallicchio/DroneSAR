@@ -47,7 +47,7 @@ Read on 2026-12-24 unless a row says otherwise. "Another board" means that the p
 | TPS62913 | `tps62913_C5189914.pdf` | Pins, tables, clock input, S-CONF, output filter, feedback resistors |
 | TPS259470 | `tps259470_C3662799.pdf` | Tables, thresholds; pin table from another board |
 | TPS7A2018, LP5907 | `tps7a2018_C963430.pdf`, `lp5907_C182423.pdf` | Pins, limits, enable |
-| AOD409 | `aod409_C36220.pdf` | Limits (60 V, gate 20 V), resistance, pins |
+| SQD50P06-15L | `sqd50p06-15l_C3281500.pdf` | Limits (60 V, gate 20 V, 200 A in pulses of 300 us in the channel and in the diode), resistance, pins. The AOD409 before it (`aod409_C36220.pdf`): the same, 60 A in pulses |
 | ISM330DHCX | `ism330dhcx_C2655101.pdf` | Pins in mode 1, supplies, noise |
 | XT60PW-M | `xt60pw-m_C98732.pdf` | A drawing. **Which pad is minus is to be held against it at layout** |
 | INA226-Q1 | `ina226-q1_C2653835.pdf` (SBOS743C), beside the plain grade's `ina226_C49851.pdf` | Pins, limits (36 V in use, 40 V at most; SCL no more than 0.3 V over the chip's supply), thresholds, register steps, die number, package: the two agree |

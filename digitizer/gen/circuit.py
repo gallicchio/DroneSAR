@@ -52,7 +52,7 @@ def power(c):
     c.block = "power"
     c.add("J1", D.xt60(), PLUS="VIN", MINUS="GND")
     c.two("F1", D.fuse(), "VIN", "VIN_F")
-    c.add("Q1", D.aod409(), D="VIN_F", S="VIN_P", G="Q1_G")
+    c.add("Q1", D.sqd50p06(), D="VIN_F", S="VIN_P", G="Q1_G")
     c.add("D3", D.diode("BZT52C12"), K="VIN_P", A="Q1_G")               # the gate stands 20 V and a 6S pack is 25
     c.two("R101", R("100k"), "Q1_G", "GND")
     c.two("R102", D.shunt("10m", "RLM12FTCMR010", "C188070"), "VIN_P", "VBAT")

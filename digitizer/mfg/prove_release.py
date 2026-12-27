@@ -124,6 +124,13 @@ def netlist_code(ref, c):
     return do
 
 
+def one_via_less(t):
+    """The board without the via at the end of GNSS_MARK's way under the USB connector. KiCad's rules are not run on this copy: only the plots can tell."""
+    m = [m for m in re.finditer(r"\n\t\(via\b.*?\n\t\)", t, re.S) if '"GNSS_MARK"' in m.group(0) and "(at 186.2 154.05)" in m.group(0)]
+    assert len(m) == 1
+    return t[:m[0].start()] + t[m[0].end():]
+
+
 def during(out, smt):
     open(os.path.join(WORK, "same", os.path.basename(R.BI.PCB)), "a").write("\n")
 
@@ -150,7 +157,8 @@ LANDS = lambda c: lambda was: lambda q, refresh=False: (None, "") if q == c else
 OTHER = [("", "", t) for t in (0.035, 0.2104, 0.0152, 0.55, 0.0152, 0.1088, 0.0152, 0.55, 0.0152, 0.2104, 0.035)]
 # (what, what the release must say, how)
 CASES = [
-    ("nothing wrong", None, {}),
+    ("nothing wrong", None, dict(plots=True)),
+    ("a via left out, which only a tester would find", r"the plotted files against the circuit", dict(pcb=lambda: copy("open", one_via_less), plots=True)),
     ("the Ethernet chip turned a quarter", r"U40 \(C187932\): a pad of JLCPCB's drawing lies nowhere", dict(plant=turn("U40", 90))),
     ("a regulator turned as its package was read on another board", r"U4 \(C963430\)", dict(plant=turn("U4", -90))),
     ("a capacitor of the bottom turned a quarter", r"C1023 \(C1525\)", dict(plant=turn("C1023", 90))),
@@ -158,7 +166,7 @@ CASES = [
     ("the red lamp turned as its pad numbers say", r"D14 .*BACKWARDS", dict(plant=turn("D14", 180))),
     ("the battery's plug backwards", r"J1 \(C98732\)", dict(plant=turn("J1", 180))),
     ("the Ethernet jack at KiCad's zero", r"J3 \(C54408\)", dict(plant=unmoved("J3"))),
-    ("Q1 at KiCad's zero", r"Q1 \(C36220\)", dict(plant=unmoved("Q1"))),
+    ("Q1 at KiCad's zero", r"Q1 \(C3281500\)", dict(plant=unmoved("Q1"))),
     ("a part on the other face", r"U51 is on the board's other face", dict(plant=at("files", rows_of(UP, lambda r: r[:3] + ["Bottom"] + r[4:] if r[0] == "U51" else r)))),
     ("a part missing from the placements", r"R701 is on the board and not in the placement file", dict(plant=at("files", rows_of(UP, lambda r: None if r[0] == "R701" else r)))),
     ("a code of another package, same value", r"C2002|C14663", dict(plant=code("C2002", "C14663"))),
@@ -219,7 +227,7 @@ def main(argv):
     if argv[0] == "--part":
         k = int(argv[1])
         WORK, CASES, argv = "%s%d" % (WORK, k), part(k), []
-    bad, rules = 0, R.rules
+    bad, rules, plots = 0, R.rules, R.H.plotted
     before = {p: R.hashlib.sha256(open(p, "rb").read()).hexdigest() for p in (R.BI.PCB, R.BI.NETLIST)}
     for what, want, how in CASES:
         if argv and argv[0] not in what:
@@ -227,6 +235,7 @@ def main(argv):
         given = {k: how[k]() for k in ("pcb", "netlist") if k in how}
         undo = how["patch"]() if "patch" in how else lambda: None
         R.rules = rules if how.get("rules") else lambda B: ([], "not run here")
+        R.H.plotted = plots if how.get("plots") else lambda zpath, board: "not run here"      # ten seconds a time; it plants 14 faults of its own in every release
         try:
             R.build(out=os.path.join(WORK, "release"), plant=how.get("plant"), quiet=True, **given)
             said = None

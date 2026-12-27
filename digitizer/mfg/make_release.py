@@ -38,7 +38,6 @@ import csv
 import datetime
 import hashlib
 import importlib.util
-import json
 import math
 import os
 import re
@@ -99,29 +98,11 @@ TAB = 5.0                                                               # mm: a 
 
 
 # ---- the board, read ------------------------------------------------------------------------------------------------------------------------------------
-GEOMETRY = """
-import pcbnew, sys, json
-b = pcbnew.LoadBoard(sys.argv[1]); mm = pcbnew.ToMM; out = {}
-for f in b.GetFootprints():
-    o = {}
-    for name, layers in (("fab", (pcbnew.F_Fab, pcbnew.B_Fab)), ("crt", (pcbnew.F_CrtYd, pcbnew.B_CrtYd))):
-        bb = None
-        for g in f.GraphicalItems():
-            if g.GetLayer() in layers and g.GetClass() == "PCB_SHAPE":
-                q = g.GetBoundingBox(); q.Inflate(-(g.GetWidth() // 2))
-                bb = q if bb is None else (bb.Merge(q), bb)[1]
-        if bb: o[name] = [round(mm(v), 3) for v in (bb.GetLeft(), bb.GetTop(), bb.GetRight(), bb.GetBottom())]
-    out[f.GetReference()] = o
-print("JSON" + json.dumps(out))
-"""
-
-
 def read(pcb):
     """What the release needs of a board file, from the file."""
     text = open(pcb, encoding="utf-8").read()
     doc = parse(text)[0]
-    r = subprocess.run(kienv.python() + ["-c", GEOMETRY, pcb], capture_output=True, text=True)
-    bodies = json.loads(next(x for x in r.stdout.splitlines() if x.startswith("JSON"))[4:])
+    bodies = PC.bodies(pcb)
     fps, _ = FC.read_board(pcb)
     f = lambda n, i: float(val(n, i))                                   # noqa: E731
     aux = kid(kid(doc, "setup"), "aux_axis_origin")
@@ -598,6 +579,8 @@ def build(boards=5, assembled=2, refresh=False, pcb=None, netlist=None, out=None
     zpath, gfiles = H.export_gerbers()
     gather("the Gerber job file", H.job_file, os.path.join(out, "gerbers"))
     dams = gather("the solder mask", H.mask, zpath)
+    tester = gather("the plotted files against the circuit", H.plotted, zpath, "digitizer")
+    under = gather("what runs under metal", H.metal, "digitizer") if pcb == os.path.abspath(BI.PCB) else ""      # it reads the board of the repository, not a copy with a fault
     placement_checks(out, smt, B, decided, moved, users)
     plant("files", out, smt)
     # the files, read back
@@ -623,6 +606,8 @@ def build(boards=5, assembled=2, refresh=False, pcb=None, netlist=None, out=None
         print(text)
         print("land patterns: %s" % verdict[0])
         print(dams)
+        print(tester)
+        print(under)
     return out
 
 
@@ -646,6 +631,7 @@ def shelf(boards=2):
 
 
 def main(argv):
+    H.options(argv, ("--boards", "--assembled"), ("--stale", "--shelf", "--refresh"))
     if "--stale" in argv:
         return stale()
     if "--shelf" in argv:
