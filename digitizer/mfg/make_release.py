@@ -34,6 +34,7 @@ zones, the rule check, a hole the board lacks, a wrong stack-up in the job file,
 prove_release.py plants faults and sees each one stop it.
 """
 import collections
+from concurrent import futures
 import csv
 import datetime
 import hashlib
@@ -537,12 +538,13 @@ def build(boards=5, assembled=2, refresh=False, pcb=None, netlist=None, out=None
             faults.append("%s could not be done: %s: %s" % (what, type(e).__name__, str(e)[:200]))
         return default
 
+    # The gates that are programs of their own run beside the rest and are asked for their answer where it is needed (87 s one after another, 2026-12-26)
+    beside = futures.ThreadPoolExecutor(4)
     B = read(pcb)
     faults += committed(B)
     if not B["fills"]:
         faults.append("the board file has no filled zones")
-    bad, drc = rules(B)
-    faults += bad
+    ruled = beside.submit(rules, B)
     rows = H.components()
     faults += ["%s has no code" % r["ref"] for r in rows if r["cls"] == "nocode"]
     faults += same_circuit(B, {r["ref"]: r["lcsc"] for r in rows if r["lcsc"]})
@@ -561,6 +563,8 @@ def build(boards=5, assembled=2, refresh=False, pcb=None, netlist=None, out=None
         users[key].append(r["ref"])
         if key not in decided:
             decided[key] = gather("laying down " + r["lcsc"], PC.decide, r["lcsc"], fp)
+    bad, drc = gather("KiCad's rules", ruled.result, default=([], ""))
+    faults += bad
     if any(d is None for d in decided.values()):                        # without a drawing no file: say all that is known and stop
         raise SystemExit("FAILED:\n  " + "\n  ".join(faults))
     moved = write_cpl(out, smt, B, decided)
@@ -578,8 +582,7 @@ def build(boards=5, assembled=2, refresh=False, pcb=None, netlist=None, out=None
     H.order_form, H.controlled, H.rails = types.SimpleNamespace(panel_request=lambda _: OF.panel_request(b), impedance_table=lambda _: OF.impedance_table(b)), dict, dict
     zpath, gfiles = H.export_gerbers()
     gather("the Gerber job file", H.job_file, os.path.join(out, "gerbers"))
-    dams = gather("the solder mask", H.mask, zpath)
-    tester = gather("the plotted files against the circuit", H.plotted, zpath, "digitizer")
+    masked, tested = beside.submit(H.mask, zpath), beside.submit(H.plotted, zpath, "digitizer")
     under = gather("what runs under metal", H.metal, "digitizer") if pcb == os.path.abspath(BI.PCB) else ""      # it reads the board of the repository, not a copy with a fault
     placement_checks(out, smt, B, decided, moved, users)
     plant("files", out, smt)
@@ -592,6 +595,7 @@ def build(boards=5, assembled=2, refresh=False, pcb=None, netlist=None, out=None
         PC.sketch(os.path.join(out, "PREVIEW_%s.png" % side), up, codes, B["fps"], PAGE, (W, H_MM), B["aux"], side)
     missed, seen = PC.blind(up, codes, B["fps"], B["bodies"], B["aux"], moved) if not wrong else ([], 0)
     faults += ["the placement check is blind to " + m for m in missed]
+    dams, tester = gather("the solder mask", masked.result), gather("the plotted files against the circuit", tested.result)
     if faults:                                                          # the notes would say that these passed
         raise SystemExit("FAILED:\n  " + "\n  ".join(faults))
     text = notes(out, B, smt, by, edge, table, pairs, boards, assembled, drc, few, gfiles, seen)
