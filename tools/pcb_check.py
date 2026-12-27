@@ -30,6 +30,9 @@ def main():
     if planned:
         d["unconnected_items"] = []
         d["violations"] = [v for v in d["violations"] if v["type"] not in ("via_dangling", "track_dangling")]
+    else:
+        d["date"], d["source"] = BI.DATE + "T00:00:00", os.path.basename(BI.PCB)             # the same board gives the same file
+        json.dump(d, open(out, "w"), indent=4)
     n = collections.Counter()
     for group, items in (("", d["violations"]), ("unconnected ", d["unconnected_items"]), ("parity ", d.get("schematic_parity", []))):
         for v in items:

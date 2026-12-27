@@ -48,7 +48,7 @@ each step himself.
 | [`docs/MECHANICS.md`](docs/MECHANICS.md) | The pod: the three boards on each other, the head's heat plate, where the antenna panels stand, every lead, the weight, what is not known |
 | [`docs/ANTENNA.md`](docs/ANTENNA.md) | The antennas: what is asked, how many patches, how they are fed, what the field solver says so far |
 | [`docs/XBAND.md`](docs/XBAND.md) | The X-band head's plan: what changes at 10 GHz, which parts, what is not known. [`docs/reference/XBAND_PARTS.md`](docs/reference/XBAND_PARTS.md) and [`XBAND_RULES.md`](docs/reference/XBAND_RULES.md) are the surveys under it |
-| [`docs/reviews/`](docs/reviews/) | What outside readers found, and what was done about each. **`2026-12-24-before-the-order.md`**: every gate with what it cannot see, the likeliest ways the first board fails, and the steps before paying |
+| [`docs/reviews/`](docs/reviews/) | What reviews found, and what was done about each. **[`2026-12-26-top-to-bottom.md`](docs/reviews/2026-12-26-top-to-bottom.md)**: the last one, both boards and the pod from the concept to the pads. **`2026-12-24-before-the-order.md`**: every gate with what it cannot see, the likeliest ways the first board fails, and the steps before paying |
 | [`design_reviews/`](design_reviews/README.md) | Reviews by other models, each run alone in its own directory: the brief, how one is started and capped, what each found and what was done. [`2026-12-24_Claude-Fable_paths/PATHS.md`](design_reviews/2026-12-24_Claude-Fable_paths/PATHS.md): every signal path hop by hop and every pin, from the netlist |
 | [`docs/PARTS.md`](docs/PARTS.md), [`docs/DATASHEETS.md`](docs/DATASHEETS.md) | Each part and why; what was read. [`head/docs/BOM.md`](head/docs/BOM.md) and [`digitizer/docs/BOM.md`](digitizer/docs/BOM.md) are the priced lists |
 | [`docs/reference/FORSTEN_BLOG.md`](docs/reference/FORSTEN_BLOG.md) | His 14 radar posts, digested: what he built, measured and got wrong; and the parts his schematic names |
@@ -64,7 +64,10 @@ each step himself.
     python3 tools/pcb_check.py -v    KiCad's rules on the board, each finding with its place
     python3 tools/plot_layers.py     every layer as a picture: head/build/pdf/*.png; x0 y0 x1 y1 dpi for a closer look
     python3 head/mfg/make_release.py what JLCPCB is sent, with today's stock and cost (network; orders nothing)
-    python3 digitizer/mfg/make_release.py    the same for the digitizer (2 min; --stale: is the release of this board?); prove_release.py: 29 planted faults, each must stop it, in five parts side by side
+    python3 digitizer/mfg/make_release.py    the same for the digitizer (half a minute; --stale: is the release of this board?); prove_release.py: 30 planted faults, each must stop it, in eight parts side by side (2 min)
+    $EM tools/plotted.py head|digitizer    the order's own Gerbers and drill file against the circuit, as a tester sees them (20 s; --planted: its proof). Both releases stop on it
+    python3 tools/under_metal.py     does anything but ground run bare below a connector's grounded body? Both boards, with planted faults (2 s)
+    python3 sim/plug_in.py           a flight pack pushed on to the XT60: the surge through Q1, the fuse's share, the voltage behind (1 s)
     python3 tools/release_age.py     are the order's files as new as their board and their scripts? Both boards; the digitizer's --stale and head/build.py ask the same
     python3 tools/check_order_notes.py head/mfg/release/FABRICATION_NOTES.txt    the notes against JLCPCB's order form, line by line; the release stops on a fault. --form: its fields
     python3 head/gen/draw.py --only power        one sheet, as a picture to look at: head/build/sch_preview/power.png
@@ -103,7 +106,7 @@ each step himself.
     python3 mech/prove.py            plants 15 faults in the pod and sees that the check finds them (1 min)
     $EM sim/x6_plate.py              does the plate that hangs the pod from the Tarot X6 shake at the propellers' rate? (5 s, after mech/build.py)
     python3 tools/render_stack.py    pictures of the stack, the pod, a panel (stack, pod, flying, x6, panel; quick: rough, in head/build/render). Run mech/build.py first
-    $EM sim/plate.py                 the heat plate as drawn: the amplifier's temperature in the stack (2 s)
+    $EM sim/plate.py                 the heat plate as drawn: the amplifier's temperature in the stack (2 s; head/build.py runs it)
     python3 digitizer/gen/circuit.py the digitizer's circuit: checks, power tree (1 s)
     python3 tools/prove_digitizer.py plants faults in it (5 s); sweep: exchanges every two neighbouring pins (15 s)
     python3 digitizer/gen/draw.py    the digitizer's sheets, KiCad's netlist against the model, ERC, texts that overlap (1 min)

@@ -57,11 +57,13 @@ air's part is a guess), with 40 C around it:
 | **the plate as drawn**, a fan or the propellers' wash | 8.4 W | 75 C | **148 C** |
 | the same, 100 mW sent | 7.8 W | 72 C | 132 C |
 | the same, strong wash | 8.4 W | 62 C | 135 C |
-| the same, an amplifier at the top of its data sheet's current | 9.4 W | 79 C | **174 C** |
+| the same, an amplifier at the top of its data sheet's current | 9.4 W | 79 C | **174 C**: against the rule below |
+| the same amplifier at 100 mW | 8.5 W | 75 C | 152 C |
 | still air: the bench without a fan | 8.4 W | 117 C | **190 C** |
 
 - **It is worth 26 degrees.** [LAYOUT.md](LAYOUT.md) had said 46 to 58, from a plate guessed at 0.30 W/K before one was drawn. At its drawn shape it is 0.13.
-- **An amplifier at the top of its data sheet's current still passes 170 C**, by a few degrees. For such a part: 100 mW, or a finned heat sink stuck on the wing (three times its area takes
+- **An amplifier at the top of its data sheet's current still passes 170 C**, by a few degrees. **The rule: such a part stays at 100 mW** (step 7 of [BRINGUP.md](BRINGUP.md) measures it), and
+  `head/build.py` runs `sim/plate.py`, which stops if any case the rule allows passes the limit. Other ways: a finned heat sink stuck on the wing (three times its area takes
   8 degrees off), or the bench trial of the amplifier at 3.4 V.
 - A larger wing hardly helps (1 or 2 degrees). **Air through the gap between the boards does** (10 degrees), so nothing may close the gap's north side.
 - Still: never without moving air.
@@ -138,7 +140,7 @@ air's part is a guess), with 40 C around it:
 - **All four stay under half a nanosecond**; the way from the transmitter through both leads and the air between the panels is then about 1.5 ns, where the head's numbers allow 5.
 - The two transmit leads begin with right-angle plugs, because the jacks point at the ground between the panels; the receive leads need none.
 - **They pass through nothing and rub on nothing** in the model at any lean from 8 to 20 degrees. Changing the lean by more than 5 degrees moves a panel's jack by up to 6 mm: loosen the plugs first.
-- Torque: 0.56 N m (5 in lb) for brass SMA nuts, with a wrench, and a dab of removable thread lock for flight.
+- Torque: 0.56 N m (5 in lb) for brass SMA nuts, with a wrench, a second one holding the jack's body (the nut alone bends the board at the solder), and a dab of removable thread lock for flight.
 
 | other leads | from | to |
 |---|---|---|
@@ -152,7 +154,7 @@ air's part is a guess), with 40 C around it:
 ## Navigation: what has to be stiff
 
 The motion sensor on the digitizer, the head and both panels are screwed to each other and move as one body. Any damper goes **between the pod and the aircraft**, never inside the pod. The GNSS antenna is
-not on that body: the vector from it to the panels has to be measured (to a centimetre, which autofocus then takes over), and it changes by what the dampers give.
+not on that body, and wants distance from the boards: their 25 MHz crystals have a harmonic on GPS L1 (step 9 of [BRINGUP_DIGITIZER.md](BRINGUP_DIGITIZER.md) measures what it does). Of its place: the vector from it to the panels has to be measured (to a centimetre, which autofocus then takes over), and it changes by what the dampers give.
 
 ## Meeting the aircraft
 

@@ -382,8 +382,11 @@ def main():
     board.SetFileName(path)
     keep = os.path.splitext(path)[0] + ".kicad_pro"
     ours = open(keep).read() if os.path.exists(keep) else None          # saving a board may write its project file again: the one there was is put back
+    import same_board
+    was = same_board.before(path)
     board.Save(path)
     write_stackup(path)
+    same_board.after(path, was)
     if path == BI.PCB:
         if ours is not None:
             open(keep, "w").write(ours)

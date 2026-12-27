@@ -162,7 +162,7 @@ def diode(kind):
 def sqd50p06():
     """P-channel, 60 V. Drain to the battery and source to the board: its own diode conducts first and the channel then takes over; reversed, both block.
     Its diode takes the whole surge when a battery is plugged in, since the channel is still off then: 70 to 270 A for 5 to 25 us (computed, sim/plug_in.py).
-    This one stands 200 A in pulses; the AOD409 that stood here until 2026-12-26 (C36220, the same package and pins, $0.6 less) 60."""
+    This one stands 200 A in pulses; the AOD409 that stood here until 2026-12-26 (C36220, the same package and pins, $0.65 less) 60."""
     return PartType("SQD50P06-15L", [Pin(1, "G", ANA), Pin(2, "D", PAS), Pin(3, "S", PAS)], mpn="SQD50P06-15L_GE3", lcsc="C3281500",
                     footprint="Package_TO_SOT_SMD:TO-252-2", prefix="Q", provisional=False, cite="sqd50p06-15l_C3281500.pdf: TO-252, 1 gate, 2 the tab, 3 source", desc="P-FET")
 

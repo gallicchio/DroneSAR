@@ -65,6 +65,11 @@ Many of the loads behind that are estimates, marked in the script.
   fuse at the pack protects the lead and the aircraft.
 - **It starts at 9.8 V and stops at 8.8**, with the worst part its sheet allows at 11.1 V, so every board starts on an empty 4S pack (12.0 V). Until the reviews of 2026-12-25 the worst one would have asked 12.1.
 - **Pin 40 of the head's connector is the battery, always live.** F2 holds 50 mA and trips at 150. A 100 ohm resistor stood there first: a short would have put 6.8 W into it, and the head has 100 ohm of its own behind the pin.
+- **Q1 has to survive a pack pushed on to the plug, not only a pack the wrong way round.** The empty 100 uF behind it draws 70 to 145 A for some 20 microseconds through its diode in likely cases (`sim/plug_in.py`,
+  over leads of 0.15 to 1 uH; a bare corner gives 288). The AOD409 that stood here is rated for 60 A in pulses; the SQD50P06-15L (Vishay, same package and pins, 65 cents more) for 200. Two reviews had looked at Q1 with a steady current. The other
+  way is a slow start by its gate: more parts, and the diode conducts before the gate has any say. Changed 2026-12-26, before anything was ordered.
+- **The three coils saturate before their converters' current limits act** (L1 5.5 A, the limit 6.3 to 8.3; L2 2.4 to 3.0 and L3 4 to 5, the limits 3.7 to 5.1): only with a supply shorted on the board. They are moulded, so their inductance
+  sags and does not collapse, and the limits still act cycle by cycle. In use L1 peaks at 3.3 A, and L2 and L3 carry 1.0 A and half their ripple. Larger coils would cost height under the head. Kept.
 - **USB does not power the board.** The USB chip runs from its 3.3 V, so programming needs the battery input as well.
 - **The reverse protection stands before the suppressor**, so a battery put in backwards blows no fuse: the transistor simply stays off.
 - **The head's 6 V has a switch** (TPS259470): off until the FPGA asks, limited to about 2.5 A, and off above 6.4 to 6.9 V, since the head stands 7.0 V. After that it may stay off
@@ -152,6 +157,11 @@ and so are several of the loads.
 All eleven are kept by `gateware/rtl/house.v` and `digi_top.v`, and `firmware/test/test_digi.py` tries them against models (2026-12-25).
 
 ## The board
+
+**What the plotted files say** (`tools/plotted.py`, 2026-12-26; everything before it asked KiCad's file): every net is in one piece and no two are joined, 0.20 mm and more from every hole to another net's track. Under the Ethernet chip, whose pins
+stand 0.4 mm apart, thirteen vias in its pads come to 0.175 mm from the next **pad** on the outside. JLCPCB's page asks 0.20 mm between a hole and a track and has no word for a pad. Kept: the copper gap there is 0.10 mm, as allowed, it is
+drawn in one picture and so cannot wander, and a hole that wanders by the 0.075 mm of its ring stays in its own copper. The 3.3 V plane keeps 0.5 mm from the screw holes: at 0.21, as it was, a thread that cuts into the wall
+would have joined it to the screw. No track passes under the USB connector's shell on its own face: `GNSS_MARK` did, under mask alone, and goes by the back now (`tools/under_metal.py`).
 
 100 by 66 mm, six layers on JLCPCB's JLC06161H-3313, drawn as seen from the lower face. The holes, the connector and the north edge are the head's; it is 8 mm deeper to the south, because at
 58 mm the west and the middle were 75 to 94 % covered with parts and left no room for vias and copper.

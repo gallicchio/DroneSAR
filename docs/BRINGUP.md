@@ -29,7 +29,7 @@ The spectrum analyzer wants its own 30 dB attenuator, good for 1 W, on the trans
   (`check_wires`, `tune`, `program`, `start`); the I2C of step 2 they do not do yet.
 - The spectrum analyzer (to 7 GHz), an oscilloscope of 100 MHz or more, the VNA (to 6 GHz).
 - A signal at 5.8 GHz a megahertz from the oscillator's: the X310 with a UBX board, whose clock is not the head's.
-- Two 50 ohm loads, attenuators of 30, 20 and 10 dB, two MMCX cables, 20 to 30 m of low-loss coax.
+- Two 50 ohm loads, attenuators of 30, 20 and 10 dB, two MMCX cables (straight plugs under 6 mm thick: J7 to J10 stand 6.3 mm apart), 20 to 30 m of low-loss coax.
 
 ## The steps
 
@@ -40,8 +40,21 @@ the mask, not force). Solder the centre pin, then both legs on the top, then tur
 Then the header, on the back. The frames wait until step 8.
 
 Look at every jack and chip under a microscope. JLCPCB's drawing of each chip was laid on its pads by the release script, but a
-diode has two pads and the script cannot tell them apart: **D1 and D2** (the supplies' suppressors, their cathode bars toward the
-supply), then U45, whose rotation was wrong in the first release and was mended. Leave the shield covers off. Ohms from each test point to GND, one lead each way: none near zero.
+diode's two pads are alike: since 2026-12-26 the script lays the bar of the drawing on the bar of the board, and you look once more at **D1 and D2** (the supplies'
+suppressors, their cathode bars toward the supply), then U45, whose rotation was wrong in the first release and was mended. Leave the shield covers off. Ohms from each
+test point to GND, one lead each way: none near zero.
+
+Then **from each jack's pin to its own shell**, no cable on it. A jack's grounded body lies on the board over its own line, with mask and ink between them, and solder that crept under it shows here:
+
+| jack | ohms, from the netlist | |
+|---|---|---|
+| J1, J2, transmit | open | 10 pF in series |
+| J3, J4, receive | 1050, or near zero | R1431 and R1421 to ground; what the filter FL20 is for direct current its data sheet does not say. **The two must read alike** |
+| J5, SYN | 270 or more | R503 stands in series |
+| J6, CLK | thousands | an unpowered buffer behind 39 ohm |
+| J7 to J10, the echoes | 536 | R2341 and its three sisters. A plug-in amplifier with a low input would halve it |
+
+On an edge jack hold the body with a second wrench whenever a nut is turned, or the nut bends the board at the solder.
 
 **1. Supplies, header lines open.** Bring V6 up slowly with V12 off, then V12.
 
@@ -130,7 +143,9 @@ converter's input for it reads 0.68 V at 22 dBm and 0.97 V at 28 dBm at the ampl
 - The second and third harmonics, 11.6 and 17.4 GHz, are above the spectrum analyzer. The 8720ES (to 20 GHz) shows what the low-pass filter takes off there; the harmonics themselves need an
   analyzer that reaches them, borrowed, before anything radiates.
 - Write down the current at each step. The data sheet's efficiency curve gives 0.35 A awake with nothing sent (0.25 to 0.45), 0.50 A at 100 mW at the jack, 0.66 A at 250 mW and about
-  0.88 A at 600 mW. A part that idles near 0.45 A will run 30 C hotter than the model's typical one: note it on the board.
+  0.88 A at 600 mW. **A part whose current steps up by more than 0.42 A when PA_EN rises stays at 100 mW**: write it on the
+  board and set its firmware's limit there. At 250 mW, on the drawn plate in 40 C air, a part at 0.45 A comes to 174 C where the maker allows 170; at 100 mW to 152 (`sim/plate.py`; 0.42 A is where
+  the same model says 166).
 - V lies some 32 dB under H while H transmits, 27 at least: that is the switch's own figure at 6 GHz, and the limit of how pure a polarization this head can send. The thermometer inside the can tells the fan's story; watch it for ten minutes.
 
 **8. Can the transmitter be heard in the receivers?** First the shield frames, all power off ([LAYOUT.md](LAYOUT.md), "Soldering the frames"). Five signal vias stand 0.17 to 0.28 mm from their

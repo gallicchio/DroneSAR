@@ -377,8 +377,11 @@ def main():
     tb.SetTitle(BI.TITLE)
     tb.SetRevision(BI.REV)
     tb.SetDate(BI.DATE)
+    import same_board
+    was = same_board.before(BI.PCB)
     board.Save(BI.PCB)
     write_stackup(BI.PCB)
+    same_board.after(BI.PCB, was)
     import project
     project.write(BI.HW)                                # pcbnew's Save writes its own defaults over the project's rules
     print("board: %s" % os.path.relpath(BI.PCB, ROOT))

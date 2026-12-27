@@ -14,6 +14,12 @@ As [BRINGUP.md](BRINGUP.md) is for the head: each step trusts only what the step
 | touch pin 40 of J2, or let a probe slip there | it is the battery, live whenever the battery is, with the head's 6 V beside it. F2 opens on a short and comes back when it is cold |
 | fly it on a lead without a fuse at the pack | F1 protects the board, not the lead |
 
+## The first flight pack
+
+Not before step 7 has passed on the bench supply. **A pack pushed on to the XT60 fills 100 uF through Q1's diode in some 20 microseconds: 70 to 145 A computed for likely leads** (`sim/plug_in.py`), and it sparks.
+Q1 is chosen for 200 A in pulses since 2026-12-26, the fuse sees a tenth to a quarter of what melts it, and nothing behind Q1 passes 34 V in the worst corner, where the weakest part, the monitor U8, is good for 36 in use and 40 at most. An anti-spark XT60 (one with a resistor on its
+first contact) takes the spark away and spares the plug's gold: worth having on the aircraft, not needed by the board.
+
 ## Before power
 
 Ohms from each test point to TP9 (ground), black lead on ground. Write down all eight. A supply that reads under 1 ohm waits until you know why; the 1.1 V may read a few ohms, since the
@@ -49,12 +55,17 @@ The three switching nodes stand still against the 50 MHz.
 
 **6. The echoes' path without a head.** `DRV_EN` high after the supplies. No input: noise as `sim/digitizer_frontend.py` prints it, and no line over it between 150 kHz and 3.6 MHz. If there is one, find its owner:
 500 kHz is U1, 1 MHz U2 or U3, **anything else first the Ethernet chip's own converter**, whose frequency its data sheet does not say and which follows no clock of ours. Then a sine of 1 MHz into each pair, 1 V peak to
-peak: the four channels alike to 0.1 dB and 1 degree.
+peak: the four channels alike to 0.1 dB and 1 degree. **One pair at a time, and look at the other three while you do**: a swapped pair of channels, or two that are joined, looks right when all four carry the same sine.
 
 **7. The head's switch, still without the head.** 10 ohm, 10 W between V6H and ground. `HEAD_EN` high: V6H rises in 10 to 27 ms. A second resistor to 3 A: the switch opens and `HEAD_FLT` goes low. Then once, with the load at
 100 ohm: lift V6 from a bench supply through a diode to 7 V. The switch opens near 6.6 V. **Typically it does not close again by itself, and raises no flag; `HEAD_EN` low and high has to bring it back.** The data sheet does not promise it, so this is the time to see it.
 
 **8. The head on it.** Ohms first, as [BRINGUP.md](BRINGUP.md) says for its header, and both transmit jacks in 50 ohm. `HEAD_EN`, 30 ms, then the lines. From here it is the head's own list, with this board in the controller's place.
+
+**9. The satellites, before the pod flies.** The boards' 25 MHz crystals have a harmonic at 1575.0 MHz, 0.42 MHz from the GPS L1 carrier (the 63rd), and the head's 50 MHz one at 1600, inside GLONASS's band (the 32nd). GNSS module and
+antenna in their places on the aircraft, open sky, ten minutes each: signal strength (C/N0) of every satellite with the pod off, with it on, and with it transmitting into its loads. A loss of 1 to 2 dB is nothing. **5 dB or
+more on GPS L1 alone is the crystals**: move the antenna up and away first, then copper foil under it, then the lead's ferrite. Nothing on the boards was shown to do this; it is the one meeting of our clocks with a receiver
+that the flight depends on.
 
 ## What each reading decides
 

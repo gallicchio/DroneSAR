@@ -31,8 +31,11 @@ added the evening before): the board had been held against its data sheets and n
 | return vias at fast vias | | `ground_check_d.py`, 1 mm |
 | drop on the extracted copper | | `sim/digitizer_supply_drop.py`; **now also the fullest via (0.47 A) and the densest copper (1.95 A/mm of 2)** |
 | pair skew | | `net_lengths_d.py` |
-| a drilled hole and another net's copper inside the board | | the rules of the board file. Measured once more on the finished file: 0.20 mm or more at 1361 vias, 0.33 or more at the holes that take leads; JLCPCB asks 0.20 and 0.30 |
-| lines under a screw's washer | | `ground_check_d.py`, check 6: nothing but ground within 4.0 mm of a hole's middle |
+| a drilled hole and another net's copper inside the board | | the rules of the board file. **This row said "0.20 mm or more at 1361 vias" until 2026-12-26, and that was so inside the board only**: on the front, 13 vias in U40's pads stand 0.175 mm from the next pad (reason in [DIGITIZER.md](../../docs/DIGITIZER.md#the-board)), and two pegs of J4 0.195 from its own ground pads. Holes that take leads: 0.33 or more |
+| **34, 35 on what is sent (new 2026-12-26)** | **the plotted copper joined by the plotted holes, against the circuit** | **`tools/plotted.py` in the release, after BenchPower's: nets, necks, gaps, holes, rings, edge, mask, paste, parts; 14 planted faults a time, all found** |
+| **under metal (new 2026-12-26)** | **nothing but ground, or copper under ink, below a connector's grounded body** | **was missing, and the board had the fault: a track under the USB shell, now on the back. `tools/under_metal.py` in the release** |
+| **a pack plugged in (new 2026-12-26)** | **the surge against the pulse limits of the parts in its way** | **was missing: 70 to 145 A through a transistor for 60. Q1 changed; `sim/plug_in.py`** |
+| lines under a screw's washer | | `ground_check_d.py`, check 6: nothing but ground within 4.0 mm of a hole's middle on the outsides; **since 2026-12-26 also nothing but ground within 0.45 mm of its wall inside the board: the 3.3 V plane stood 0.21 mm off at all four** |
 | gates that had never run | each run once here, each with a planted fault | `prove` in `neck_check.py`, `prove_digitizer.py`, `prove_draw.py`, `prove_release.py`, `gateware/digitizer_pins.py`; `mate_check.py` plants its own |
 
 What the list cannot settle for this board: the loads are estimates until one is measured, and so is the heat that follows from them (`sim/digitizer_thermal.py`).

@@ -128,6 +128,8 @@ ground, a divider's value changed, the clock's pair or the chopper's lines excha
 | `mask_check.py` | is a strip of mask kept between neighbouring pads of different nets (0.10 mm at JLCPCB)? is there paste where no part is placed? |
 | `supply_drop.py` | is every load reached, and what is lost on the way? |
 | `as_laid.py` | the levels along the RF paths, with the real lengths |
+| `under_metal.py` | does anything but ground run bare below a connector's grounded body? The lines of J6 to J10 leave under their own jacks: silkscreen ink lies over them, since mask alone is scratched through by a body that is pressed on and turned. J5's leaves on another layer |
+| `../sim/plate.py` | the amplifier's temperature with the drawn plate, in the cases the design rests on |
 
 ## What is not known
 
