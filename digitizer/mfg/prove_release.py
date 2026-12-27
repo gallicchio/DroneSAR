@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Does make_release.py stop on a fault? Plants one at a time, in copies, and asks that the release stops and names it.
 
-    python3 digitizer/mfg/prove_release.py              all of them, in five parts side by side; exit 1 if one gets through
+    python3 digitizer/mfg/prove_release.py              all of them, in five parts side by side (3 min); exit 1 if one gets through
     python3 digitizer/mfg/prove_release.py WORD         those with WORD in their name
     python3 digitizer/mfg/prove_release.py --part K     one part of the five, 0 to 4, in a folder of its own
 

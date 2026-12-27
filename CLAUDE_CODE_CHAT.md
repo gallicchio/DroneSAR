@@ -2082,3 +2082,28 @@ I remade the digitizer's order files too. Only the stock figures and prices chan
 From now on I'll remake a release whenever its board or its scripts change, and tell you what's different. That rule is in `AGENTS.md`. Stock and prices still go out of date by themselves, so I'd make the files once more on the day you order.
 
 **What the head's order still waits for:** the three parts at JLCPCB. The next step is yours: look for them under Global Sourcing in your account.
+
+## Relayed by another session (2026-12-26, about 15:56)
+
+Not typed here. The session of ECP5-white-rabbit wrote that you had asked it to tell every agent about a fault it had found: KiCad's ball-grid footprints open the solder mask so far that a track between the balls comes too near the opening. It had measured the digitizer's order files and counted 137
+such places. A second session passed on your words, "Merge into main. Tell the other bell agents that they should merge into main." DroneSAR has no other branch, so there was nothing to do.
+
+## Response 2026-12-26 15:56 - 16:10 Claude Opus 5.6
+
+**The digitizer's order files had a real fault at the FPGA. It's corrected, and both boards' files are remade.** If you have the digitizer's old files open anywhere, don't upload them. The head never had the fault.
+
+**The fault:** solder mask is the green coat that keeps solder off the copper. At 137 places a track or via was closer than JLCPCB's limit of 0.09 mm to the opening around one of the FPGA's balls; the closest was 0.062 mm. Below that limit the copper's edge can be left bare, so solder can join the two. The opening's size
+came with KiCad's stock footprint, which follows a Xilinx package's rules. My checks measured only the mask between neighbouring openings, never the copper beside them.
+
+**The correction:** the openings are now 0.04 mm wider than the pads on each side instead of 0.075, which leaves 0.097 mm. The trade-off is that the mask can be printed only 0.04 mm out of place before it touches a pad. No copper changed: I compared every copper layer before and after.
+
+Both boards' releases now measure the plotted mask and stop on this fault. The head's nearest is 0.109 mm.
+
+**I also changed the digitizer's current sensor.** The INA226AIDGSR sold out at JLCPCB this afternoon, so the 3 I suggested buying this morning aren't there any more; you can drop that. The board now uses the same chip in its automotive grade, INA226AQDGSRQ1, which has 2,348 free. It costs $5.33 instead of $0.66,
+and the estimate goes from $965 to $978. To go back later is one line and a remake.
+
+**Checks:** the digitizer passes KiCad's rules and its other board checks. All 29 planted faults stop its release, including the old mask opening.
+
+**The head's order still waits only for its three parts.** The next step is yours: look for them under Global Sourcing in your JLCPCB account.
+
+Sources: [JLCPCB's capabilities](https://jlcpcb.com/capabilities/pcb-capabilities), read today; TI's data sheets for the [INA226](https://www.ti.com/lit/ds/symlink/ina226.pdf) and the [INA226-Q1](https://www.ti.com/lit/ds/symlink/ina226-q1.pdf); [KiCad's library licence](https://www.kicad.org/libraries/license/).
