@@ -10,8 +10,10 @@
    (The head's serial clock and strobes run on In3 and are not among the fast: 8.3 MHz, gateware/README.md, with the FPGA's slow edges.)
 5. The two ground planes are whole: one piece each, and no hole in them longer than SLOT that a fast line crosses.
 6. On both outer faces nothing but ground lies within SCREW of a mounting hole's middle: a 7 mm washer, and half a millimetre for its play. Solder mask is no insulation under a screw.
+   Inside the board nothing but ground lies within WALL of the hole's wall: a thread that cuts into the wall would join a plane to the screw, which is at ground.
+   (Asked of the outer faces alone until 2026-12-26: the 3.3 V plane stood 0.21 mm off. BenchPower and BenchRF had it too.)
 
-    ... ground_check_d.py prove          plants a line, a pad, a via and a pour beside the screws and sees that 6 finds each
+    ... ground_check_d.py prove          plants a line, a pad, a via, a pour and a plane beside the screws and sees that 6 finds each
 """
 import collections
 import os
@@ -29,6 +31,7 @@ from shapely.strtree import STRtree                                     # noqa: 
 FAST = re.compile(r"^(CLK(P|N|50[PN]|25)$|CK[AB]_|AD[AB]_|U2[12]_D|U2[12]_OR|ETH_[RT]X|PHY_|MDI|USB_[DJ]|FL_CLK)")
 REACH, BESIDE, COVER, SLOT = 0.6, 2.0, 0.90, 5.0
 SCREW = 4.0                                                             # mm, as digitizer/gen/dplace.py's
+DRILL, WALL = 1.6, 0.45                                                 # mm: the hole's radius; the board asks 0.5
 OUTER = {"F.Cu", "B.Cu"}
 TIED = {"U21.47", "U21.48", "U22.47", "U22.48"}                         # static inputs of the converters, tied to their paddle by a short track
 PLANE = {"F.Cu": "In1.Cu", "B.Cu": "In4.Cu"}
@@ -46,6 +49,8 @@ def screws(B):
         for what, net, lays, g in near:
             if net != "GND" and any(la in OUTER or "*" in la for la in lays) and g.distance(h) < SCREW - 0.001:
                 out.append("%s is %.2f mm from the middle of the screw hole at (%.1f, %.1f)" % (what, g.distance(h), h.x, h.y))
+            elif net != "GND" and g.distance(h) < DRILL + WALL:
+                out.append("%s, on %s, is %.2f mm from the wall of the screw hole at (%.1f, %.1f)" % (what, "/".join(sorted(lays)), g.distance(h) - DRILL, h.x, h.y))
     return out
 
 
@@ -56,7 +61,8 @@ def prove(path):
         return 1
     h = [p[4].centroid for p in B.items["pads"] if re.match(r"H\d+$", p[0])]
     plant = [("tracks", ("B.Cu", "I1P", h[0].x + 3.9, h[0].y - 5, h[0].x + 3.9, h[0].y + 5, 0.15)), ("vias", (h[1].x - 4.1, h[1].y, 0.45, 0.25, "X", ("F.Cu", "B.Cu"))),
-             ("pads", ("C1", "2", "X", ("F.Cu",), Point(h[2].x, h[2].y - 4.1).buffer(0.3), 0.0, "smd", (0, 0), 0)), ("fills", ("F.Cu", "V6", Point(h[3].x + 5, h[3].y).buffer(1.2)))]
+             ("pads", ("C1", "2", "X", ("F.Cu",), Point(h[2].x, h[2].y - 4.1).buffer(0.3), 0.0, "smd", (0, 0), 0)), ("fills", ("F.Cu", "V6", Point(h[3].x + 5, h[3].y).buffer(1.2))),
+             ("fills", ("In2.Cu", "V6", Point(h[0].x, h[0].y).buffer(9).difference(Point(h[0].x, h[0].y).buffer(DRILL + 0.21))))]
     missed = 0
     for kind, item in plant:
         B.items[kind].append(item)

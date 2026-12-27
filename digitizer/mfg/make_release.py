@@ -518,7 +518,13 @@ def check_notes(out, b):
 
 
 # ---- all of it -----------------------------------------------------------------------------------------------------------------------------------------
-def build(boards=5, assembled=2, refresh=False, pcb=None, netlist=None, out=None, plant=None, quiet=False):
+def build(*a, **k):
+    """build_it with four hands. Leaving the block waits for what still runs, also when a fault has stopped the release: the next one then finds the folder its own."""
+    with futures.ThreadPoolExecutor(4) as beside:
+        return build_it(beside, *a, **k)
+
+
+def build_it(beside, boards=5, assembled=2, refresh=False, pcb=None, netlist=None, out=None, plant=None, quiet=False):
     """Everything, into `out`; raises SystemExit with every fault found. pcb, netlist: other files (prove_release.py). plant(stage, out, smt): called before the
     codes are looked at ("parts"), after the files are written and before they are checked ("files"), to put a fault in."""
     pcb, out, plant = os.path.abspath(pcb or BI.PCB), out or os.path.join(SIDE, "release"), plant or (lambda *a: None)
@@ -539,7 +545,6 @@ def build(boards=5, assembled=2, refresh=False, pcb=None, netlist=None, out=None
         return default
 
     # The gates that are programs of their own run beside the rest and are asked for their answer where it is needed (87 s one after another, 2026-12-26)
-    beside = futures.ThreadPoolExecutor(4)
     B = read(pcb)
     faults += committed(B)
     if not B["fills"]:
@@ -548,6 +553,9 @@ def build(boards=5, assembled=2, refresh=False, pcb=None, netlist=None, out=None
     rows = H.components()
     faults += ["%s has no code" % r["ref"] for r in rows if r["cls"] == "nocode"]
     faults += same_circuit(B, {r["ref"]: r["lcsc"] for r in rows if r["lcsc"]})
+    lost = sorted({r["ref"] for r in rows} - set(B["fps"]))
+    if lost:                                                            # the rest asks where each part stands
+        raise SystemExit("FAILED:\n  " + "\n  ".join(faults + ["in the netlist and not on the board: " + " ".join(lost)]))
     plant("parts", out, rows)
     smt, by = H.write_bom([r for r in rows if r["cls"] == "smt"])
     os.remove(os.path.join(out, "hand_solder.csv"))                     # nothing is left for a hand

@@ -16,6 +16,7 @@ import os
 import re
 import shutil
 import sys
+import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(os.path.dirname(HERE), "digitizer")
@@ -35,6 +36,9 @@ def main():
     src = sys.argv[sys.argv.index("--file") + 1] if "--file" in sys.argv else os.path.join(ROOT, "build", "route", "planned.kicad_pcb") if planned else BI.PCB
     itself = os.path.abspath(src) == os.path.abspath(BI.PCB)
     work = os.path.join(ROOT, "build", "drc")
+    if "--file" in sys.argv:                                            # a folder of its own, so that several copies can be asked at once
+        own = tempfile.TemporaryDirectory(prefix="drc-")
+        work = own.name
     os.makedirs(work, exist_ok=True)
     out, pcb, more = os.path.join(work, "drc.json"), src, ["--schematic-parity"] if itself else []
     faults = dstack.lacks(BI.HW) if itself else []

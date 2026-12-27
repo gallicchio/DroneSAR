@@ -191,12 +191,12 @@ CASES = [
 ]
 
 
-PARTS = 5
+PARTS = 6
 
 
 def together():
-    """The parts side by side. What each asks JLCPCB for is asked first, here, by one: the parts then find it in the day's cache. The cases that run KiCad's rules are all in
-    part 0, since tools/pcb_check_d.py --file has one folder."""
+    """The parts side by side. What each asks JLCPCB for is asked first, here, by one: the parts then find it in the day's cache. The slow cases (KiCad's rules, the plots) go
+    one to a part before the quick ones."""
     odd = sorted({"C14663", "C49851", "C25744", "C1525"} | {p.type.lcsc for p in R.CI.build().parts.values() if p.type.lcsc})
     R.ask(odd)
     for c in odd:
@@ -216,8 +216,8 @@ def together():
 
 
 def part(k):
-    slow, quick = [c for c in CASES if c[2].get("rules")], [c for c in CASES if not c[2].get("rules")]
-    return (slow if k == 0 else []) + quick[k::PARTS]
+    slow = [c for c in CASES if c[2].get("rules") or c[2].get("plots")]
+    return slow[k::PARTS] + [c for c in CASES if c not in slow][PARTS - 1 - k::PARTS]
 
 
 def main(argv):

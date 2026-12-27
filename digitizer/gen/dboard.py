@@ -174,6 +174,8 @@ def place(board, c, at):
         fp.SetReference("H%d" % (k + 1))
         fp.Reference().SetLayer(pcbnew.F_Fab)
         fp.SetValue("M3")
+        for pad in fp.Pads():                                           # the 3.3 V plane stood 0.2 mm from the wall until 2026-12-26, and the screw is at ground
+            pad.SetLocalClearance(mm(0.5))
         fp.SetPosition(P(x, y))
         fp.SetAttributes(fp.GetAttributes() | pcbnew.FP_EXCLUDE_FROM_BOM | pcbnew.FP_EXCLUDE_FROM_POS_FILES)
         board.Add(fp)
