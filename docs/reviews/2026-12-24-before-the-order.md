@@ -95,7 +95,7 @@ In the order I would bet on them, with what stands against each. None is known t
 ## Not verified
 
 - Anything on hardware. Every RF number is computed, from data sheets and from field solutions of pieces of the copper.
-- JLCPCB's placement preview, their rules of the day, the drilling charge (1091 holes, 188 thousand a square metre, over their 150), and whether
+- JLCPCB's placement preview, their rules of the day, the drilling charge (1318 holes since 2026-12-26, 227 thousand a square metre, over their 150), and whether
   Standard PCBA has a limit on holes a board. Their help pages were read once today for the rails (5 mm on two opposite sides,
   added to a board under 70 x 70 mm).
 - The oscillator's phase noise and its supply's upper limit (its data sheet gives neither): [TO_FETCH.md](../TO_FETCH.md).
@@ -117,7 +117,7 @@ Before paying:
    on that, on a field that is missing or out of order, and on a Gerber zip without the impedance table (`tools/check_order_notes.py`).
 4. **In the placement preview**, go through `PLACEMENT_CHECKS.txt`: U45 first, then D1 and D2, then the rest. Write down what is wrong and by how much;
    it goes into `mfg/jlc_rotation.py` and the release is made again.
-5. **Read the drilling charge off the cart**, and ask whether 1091 holes on a board is accepted under Standard PCBA.
+5. **Read the drilling charge off the cart**, and ask whether 1318 holes on a board is accepted under Standard PCBA.
 6. **In the production file** ("confirm production file" is ticked): the holes under U11, U12, U13, U4, U21, U31 and in FL2's pads are among the filled
    ones; the rails are on the two 100 mm edges, joined by tabs
    and not by a V-cut, with no tab at the lands of J1 and J2 (`PANEL_REQUEST.txt`, in the Gerber zip); the four jack lands reach the edge.

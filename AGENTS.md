@@ -66,7 +66,7 @@ each step himself.
     python3 tools/pcb_check.py -v    KiCad's rules on the board, each finding with its place
     python3 tools/plot_layers.py     every layer as a picture: head/build/pdf/*.png; x0 y0 x1 y1 dpi for a closer look
     python3 head/mfg/make_release.py what JLCPCB is sent, with today's stock and cost (network; orders nothing)
-    python3 digitizer/mfg/make_release.py    the same for the digitizer (half a minute; --stale: is the release of this board?); prove_release.py: 30 planted faults, each must stop it, in eight parts side by side (2 min)
+    python3 digitizer/mfg/make_release.py    the same for the digitizer (half a minute; --stale: is the release of this board?); prove_release.py: 31 planted faults, each must stop it, in eight parts side by side (2 min)
     $EM tools/plotted.py head|digitizer    the order's own Gerbers and drill file against the circuit, as a tester sees them (20 s; --planted: its proof). Both releases stop on it
     python3 tools/under_metal.py     does anything but ground run bare below a connector's grounded body? Both boards, with planted faults (2 s)
     python3 sim/plug_in.py           a flight pack pushed on to the XT60: the surge through Q1, the fuse's share, the voltage behind (1 s)
