@@ -42,7 +42,8 @@ Turned round (limit 0.1 A), nothing: no current at all.
 | TP8 1V0 | 1.0 | the Ethernet chip's own converter, L40 |
 | TP2 V6H | **0** | HEAD_EN has to rest low |
 
-On the oscilloscope: V6, 3V3 and 1V1 rise once and without a step back; **2V5 rises no faster than 30 mV in a microsecond**, which is what the FPGA's sheet allows. Then 16.8 V and 25.2 V, with the same
+**Wait a tenth of a second or more between off and on**: the Ethernet chip's sheet asks for it (rtl8211f, Rt2 and its note 2).
+On the oscilloscope: V6, 3V3 and 1V1 rise once and without a step back, 3V3 in about 5 ms; **2V5 rises no faster than 30 mV in a microsecond**, which is what the FPGA's sheet allows. Then 16.8 V and 25.2 V, with the same
 readings.
 
 **3. JTAG.** With USB, then with J7: the FPGA answers with its number (`openFPGALoader --detect`). Load a design that blinks into the FPGA, then into the memory, and take the power away: it has to come back by itself.

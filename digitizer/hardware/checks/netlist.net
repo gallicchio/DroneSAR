@@ -2,10 +2,10 @@
 	(version "E")
 	(design
 		(source "../DroneSAR-D.kicad_sch")
-		(date "2026-12-24")
+		(date "2026-12-26")
 		(tool "Eeschema 10.0.7")
 		(textvar
-			(name "DATE") "2026-12-24")
+			(name "DATE") "2026-12-26")
 		(textvar
 			(name "REV") "A")
 		(sheet
@@ -16,7 +16,7 @@
 				(title "DroneSAR-D: the block diagram")
 				(company "Jason Gallicchio with Claude")
 				(rev "A")
-				(date "2026-12-24")
+				(date "2026-12-26")
 				(source "DroneSAR-D.kicad_sch")
 				(comment
 					(number "1")
@@ -64,7 +64,7 @@
 				(title "DroneSAR-D: the head's connector and its supply")
 				(company "Jason Gallicchio with Claude")
 				(rev "A")
-				(date "2026-12-24")
+				(date "2026-12-26")
 				(source "head.kicad_sch")
 				(comment
 					(number "1")
@@ -112,7 +112,7 @@
 				(title "DroneSAR-D: one clock, and what the converters share")
 				(company "Jason Gallicchio with Claude")
 				(rev "A")
-				(date "2026-12-24")
+				(date "2026-12-26")
 				(source "clock.kicad_sch")
 				(comment
 					(number "1")
@@ -160,7 +160,7 @@
 				(title "DroneSAR-D: receiver 1: from the head's pairs to numbers")
 				(company "Jason Gallicchio with Claude")
 				(rev "A")
-				(date "2026-12-24")
+				(date "2026-12-26")
 				(source "receiver_1.kicad_sch")
 				(comment
 					(number "1")
@@ -208,7 +208,7 @@
 				(title "DroneSAR-D: receiver 2: from the head's pairs to numbers")
 				(company "Jason Gallicchio with Claude")
 				(rev "A")
-				(date "2026-12-24")
+				(date "2026-12-26")
 				(source "receiver_2.kicad_sch")
 				(comment
 					(number "1")
@@ -256,7 +256,7 @@
 				(title "DroneSAR-D: the FPGA: memory, JTAG, lamps, spare pins")
 				(company "Jason Gallicchio with Claude")
 				(rev "A")
-				(date "2026-12-24")
+				(date "2026-12-26")
 				(source "fpga.kicad_sch")
 				(comment
 					(number "1")
@@ -304,7 +304,7 @@
 				(title "DroneSAR-D: the FPGA's supplies")
 				(company "Jason Gallicchio with Claude")
 				(rev "A")
-				(date "2026-12-24")
+				(date "2026-12-26")
 				(source "fpga_supply.kicad_sch")
 				(comment
 					(number "1")
@@ -352,7 +352,7 @@
 				(title "DroneSAR-D: Ethernet to the recorder")
 				(company "Jason Gallicchio with Claude")
 				(rev "A")
-				(date "2026-12-24")
+				(date "2026-12-26")
 				(source "ethernet.kicad_sch")
 				(comment
 					(number "1")
@@ -400,7 +400,7 @@
 				(title "DroneSAR-D: USB: programming and a serial line")
 				(company "Jason Gallicchio with Claude")
 				(rev "A")
-				(date "2026-12-24")
+				(date "2026-12-26")
 				(source "usb.kicad_sch")
 				(comment
 					(number "1")
@@ -448,7 +448,7 @@
 				(title "DroneSAR-D: where the aircraft was")
 				(company "Jason Gallicchio with Claude")
 				(rev "A")
-				(date "2026-12-24")
+				(date "2026-12-26")
 				(source "navigation.kicad_sch")
 				(comment
 					(number "1")
@@ -496,7 +496,7 @@
 				(title "DroneSAR-D: battery in, 6 V out")
 				(company "Jason Gallicchio with Claude")
 				(rev "A")
-				(date "2026-12-24")
+				(date "2026-12-26")
 				(source "battery.kicad_sch")
 				(comment
 					(number "1")
@@ -544,7 +544,7 @@
 				(title "DroneSAR-D: 3.3 V, 1.1 V and the quiet supplies")
 				(company "Jason Gallicchio with Claude")
 				(rev "A")
-				(date "2026-12-24")
+				(date "2026-12-26")
 				(source "supplies.kicad_sch")
 				(comment
 					(number "1")
@@ -592,7 +592,7 @@
 				(title "DroneSAR-D: the monitor: every rail, and test pads")
 				(company "Jason Gallicchio with Claude")
 				(rev "A")
-				(date "2026-12-24")
+				(date "2026-12-26")
 				(source "monitor.kicad_sch")
 				(comment
 					(number "1")

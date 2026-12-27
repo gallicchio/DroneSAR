@@ -62,6 +62,7 @@ FAULTS = [
     ("the amplifier's 5 V regulator's enable on ground", lambda c: move(c, "U41", "EN", "GND"), True, ""),
     ("the synthesizer's 3.3 V regulator fed from 9 V", lambda c: move(c, "U45", "IN", "9V0"), True, ""),
     ("14.6 uF behind the synthesizer's regulator, whose sheet allows 10", lambda c: (value(c, "C4402", "4u7"), value(c, "C101", "4u7")), True, ""),
+    ("the amplifier's 5 V regulator with 5 uF where its sheet wants 10 or more", lambda c: [value(c, r, "1u") for r, p in c.parts.items() if p.type.prefix == "C" and set(p.net.values()) == {"5V_PA", "GND"}], True, ""),
     ("the clock's two LVDS legs exchanged at the header", lambda c: swap(c, "J20", "CLKP", "CLKN"), True, ""),
     ("the chopper's two control lines exchanged", lambda c: swap(c, "U14", "VCTL1", "VCTL2"), True, ""),
     ("the transmit switch's two select lines exchanged", lambda c: swap(c, "U13", "V1", "V2"), False,
@@ -73,7 +74,7 @@ FAULTS = [
 
 def errors(c):
     found = list(c.check(circuit.STATES))
-    found += circuit.ldo_caps(c)[1] + circuit.settings(c)
+    found += circuit.settings(c)
     return [f for f in found if f[0] == "error"]
 
 

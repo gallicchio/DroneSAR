@@ -166,6 +166,8 @@ def main():
     line(i33 < 3 * 0.8 and i11 < 3 * 0.8, "each small converter under 80 % of its 3 A", "%.2f and %.2f A" % (i33, i11))
     for r, (v, imax) in LDO.items():
         line(rail(r, 2) < 0.8 * imax, "%s: its regulator under 80 %% of what it gives" % r, "%.0f of %.0f mA" % (rail(r, 2) * 1e3, imax * 1e3))
+    t = [0.8 * 470e-9 * a / i * 1e3 for a, i in ((0.85, 82.5e-6), (1.0, 75e-6), (1.15, 67.5e-6))]       # tps62913 7.3.8: 75 uA (67.5 to 82.5) into NR/SS up to 0.8 V; the capacitor 10 %, and what 0.8 V takes
+    line(t[0] > 0.5 and t[2] < 100, "3.3 V rises in 0.5 to 100 ms, as the Ethernet chip's sheet asks (rtl8211f, Rt1)", "%.1f ms, %.1f to %.1f" % (t[1], t[0], t[2]))
     total = HEAD["allowed"] + i6
     line(total < 5 * 0.8, "the 6 V converter under 80 % of its 5 A, everything at its most", "%.2f A" % total)
     usual = HEAD["250 mW sent"] + currents(1)[2]

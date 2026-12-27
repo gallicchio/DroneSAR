@@ -34,6 +34,8 @@ line and the jack's launch would have to be solved again. BenchRF has both for t
 
 0.32 mm wide with ground 0.25 mm away on both sides, over In1: 50.6 ohm, 0.027 dB/mm at 6 GHz. Ground vias stand beside each line at most 3 mm apart: a tenth of a
 wave. Ground beside a line with no via of its own for a long way rings: on BenchRF 19 mm of it rang at 4.1 GHz.
+**The same holds for the pours at the edges**: after the last track a step looks for the place farthest from a ground via and sets one there, until none is over 1.8 mm near RF or 3 mm elsewhere, or there is no
+room (`loose()` in `copper.py`, 230 vias; since 2026-12-26). It keeps out of the four launches, whose vias are part of what was solved.
 
 | line | mm | dB at 5.8 GHz |
 |---|---|---|
@@ -124,6 +126,7 @@ ground, a divider's value changed, the clock's pair or the chopper's lines excha
 |---|---|
 | `pcb_check.py` | KiCad's rules, anything not joined, the board against the schematic |
 | `ground_check.py` | loose ground; a via at every part that shunts RF; ground beside and under each line; the launches; each line against its plan |
+| `rf_gates.py` | holes under each chip, detours, bypass parts' distances, the pours' farthest place from a via, ground beside the quiet lines; six planted faults |
 | `etch_check.py` | does a net fall apart when 0.04 mm is etched off every edge? do two nets touch? |
 | `mask_check.py` | is a strip of mask kept between neighbouring pads of different nets (0.10 mm at JLCPCB)? is there paste where no part is placed? |
 | `supply_drop.py` | is every load reached, and what is lost on the way? |

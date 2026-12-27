@@ -48,6 +48,7 @@ each step himself.
 | [`docs/MECHANICS.md`](docs/MECHANICS.md) | The pod: the three boards on each other, the head's heat plate, where the antenna panels stand, every lead, the weight, what is not known |
 | [`docs/ANTENNA.md`](docs/ANTENNA.md) | The antennas: what is asked, how many patches, how they are fed, what the field solver says so far |
 | [`docs/XBAND.md`](docs/XBAND.md) | The X-band head's plan: what changes at 10 GHz, which parts, what is not known. [`docs/reference/XBAND_PARTS.md`](docs/reference/XBAND_PARTS.md) and [`XBAND_RULES.md`](docs/reference/XBAND_RULES.md) are the surveys under it |
+| [`head/docs/GATES.md`](head/docs/GATES.md), [`digitizer/docs/GATES.md`](digitizer/docs/GATES.md) | Each board against the shared guide's numbered gates, one by one: which script asks, or why it does not apply |
 | [`docs/reviews/`](docs/reviews/) | What reviews found, and what was done about each. **[`2026-12-26-top-to-bottom.md`](docs/reviews/2026-12-26-top-to-bottom.md)**: the last one, both boards and the pod from the concept to the pads. **`2026-12-24-before-the-order.md`**: every gate with what it cannot see, the likeliest ways the first board fails, and the steps before paying |
 | [`design_reviews/`](design_reviews/README.md) | Reviews by other models, each run alone in its own directory: the brief, how one is started and capped, what each found and what was done. [`2026-12-24_Claude-Fable_paths/PATHS.md`](design_reviews/2026-12-24_Claude-Fable_paths/PATHS.md): every signal path hop by hop and every pin, from the netlist |
 | [`docs/PARTS.md`](docs/PARTS.md), [`docs/DATASHEETS.md`](docs/DATASHEETS.md) | Each part and why; what was read. [`head/docs/BOM.md`](head/docs/BOM.md) and [`digitizer/docs/BOM.md`](digitizer/docs/BOM.md) are the priced lists |
@@ -61,6 +62,7 @@ each step himself.
 
     python3 head/build.py            the head, everything in order, each step with its check (1 to 2 min); --checks: without drawing and routing (20 s)
     python3 head/gen/board.py        the board alone: placement, copper, routing, silkscreen (30 to 60 s)
+    python3 tools/gates.py           every gate of both boards, side by side (30 s); --prove: with the planted faults (1 min); head|digitizer. **Run it at the end of a session that touched a board**
     python3 tools/pcb_check.py -v    KiCad's rules on the board, each finding with its place
     python3 tools/plot_layers.py     every layer as a picture: head/build/pdf/*.png; x0 y0 x1 y1 dpi for a closer look
     python3 head/mfg/make_release.py what JLCPCB is sent, with today's stock and cost (network; orders nothing)
@@ -68,7 +70,9 @@ each step himself.
     $EM tools/plotted.py head|digitizer    the order's own Gerbers and drill file against the circuit, as a tester sees them (20 s; --planted: its proof). Both releases stop on it
     python3 tools/under_metal.py     does anything but ground run bare below a connector's grounded body? Both boards, with planted faults (2 s)
     python3 sim/plug_in.py           a flight pack pushed on to the XT60: the surge through Q1, the fuse's share, the voltage behind (1 s)
-    python3 tools/release_age.py     are the order's files as new as their board and their scripts? Both boards; the digitizer's --stale and head/build.py ask the same
+    $EM tools/rf_gates.py            the head's exposed pads, detours, bypass distances, stitching, quiet lines (5 s; --planted: its proof)
+    python3 tools/fit_pdf.py check FILE.pdf    does the drawing fill its page? Both releases fit their assembly drawings with it
+    python3 tools/release_age.py     (and does each board print a date as new as its last change?) are the order's files as new as their board and their scripts? Both boards; the digitizer's --stale and head/build.py ask the same
     python3 tools/check_order_notes.py head/mfg/release/FABRICATION_NOTES.txt    the notes against JLCPCB's order form, line by line; the release stops on a fault. --form: its fields
     python3 head/gen/draw.py --only power        one sheet, as a picture to look at: head/build/sch_preview/power.png
     python3 sim/system_budget.py     the plan's numbers (standard library only)

@@ -175,6 +175,7 @@ CASES = [
     ("a part of which JLCPCB has no drawing", r"no drawing of C187932", dict(patch=patched(R.FC, "land_pattern", LANDS("C187932")))),
     ("a part sold ahead of its stock", r"not enough to be had: C653380", dict(patch=patched(R.jlc_api, "by_code", shelf("C653380", 1)))),
     ("an old board file", r"not the committed one", dict(pcb=old_board, rules=True)),
+    ("a date from before the board's last change", r"prints 2026-12-01", dict(pcb=copy("old_date", lambda t: once(t, '(date "%s")' % BI.DATE, '(date "2026-12-01")')))),
     ("two nets exchanged on a pad", r"U8 pad 4 is on GND", dict(pcb=lambda: copy("net", pad_net("U8", "4", "GND")))),
     ("a board without its pours", r"no filled zones", dict(pcb=lambda: copy("bare", lambda t: re.sub(r"\(filled_polygon.*?\n\t\t\)", "", t, flags=re.S)))),
     ("a track drawn across another", r"KiCad's rules", dict(pcb=lambda: copy("short", lambda t: t.rstrip()[:-1] + '\t(segment (start 160 110) (end 240 140) (width 0.15) (layer "F.Cu") (net "GND"))\n)\n'), rules=True)),

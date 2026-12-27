@@ -3,8 +3,8 @@
 Top: each antenna jack's name, direction and limit; the bench jacks' names; the test points' rails; each can's name; each chip's designator and,
 where there is room, what it is; the name and the date. Back: who and what, and every pin of the connector with its number.
 
-Placement is checked as it is made: no text over a pad, a hole, another text or a part's body, nor over a via on the top, nothing within 0.2 mm of the
-edge. A label that matters and cannot be placed is reported and fails the build. JLCPCB prints nothing finer than 0.15 mm and nothing legible under 0.8.
+Placement is checked as it is made: no text over a pad, a hole, another text or a part's body, nothing within 0.2 mm of the edge; and on the top not over a via while
+another of its places is free of them (the vias are filled, capped and under mask, so ink lies flat on one: how many do is printed). A label that matters and cannot be placed is reported and fails the build. JLCPCB prints nothing finer than 0.15 mm and nothing legible under 0.8.
 """
 import math
 
@@ -38,7 +38,7 @@ class Silk:
         self.W, self.H = RP.W, RP.H
         self.blocked = {pcbnew.F_SilkS: [], pcbnew.B_SilkS: []}    # (x0, y0, x1, y1, what)
         self.placed = {pcbnew.F_SilkS: [], pcbnew.B_SilkS: []}
-        self.problems = []
+        self.problems, self.crossing = [], []
 
     # ---- geometry --------------------------------------------------------------
     def box(self, bb, grow=0.0):
@@ -162,7 +162,7 @@ class Silk:
         return self.box(t.GetEffectiveTextShape().BBox())
 
     def label(self, text, x, y, h=TEXT_H, w=None, stroke=STROKE, bottom=False, angle=0, justify="center",
-              what=None):
+              what=None, vias=None):
         """A board text centred (or left/right justified) at (x, y); placed
         only where it is free."""
         layer = pcbnew.B_SilkS if bottom else pcbnew.F_SilkS
@@ -174,7 +174,9 @@ class Silk:
             t.SetHorizJustify({"left": pcbnew.GR_TEXT_H_ALIGN_LEFT, "right": pcbnew.GR_TEXT_H_ALIGN_RIGHT}[justify])
         t.SetPosition(self.P(x, y))
         r = self._extent(t)
-        why = self.free(layer, r)
+        why = self.free(layer, r, vias=bool(vias))
+        if vias is None and not why and self.free(layer, r):
+            self.crossing.append(text)
         if why:
             self.problems.append("label %r at (%.2f, %.2f), extent (%.2f, %.2f)-(%.2f, %.2f): over %s"
                                  % ((text, x, y) + tuple(r) + (why,)))
@@ -187,13 +189,14 @@ class Silk:
         """The first of `spots` ((x, y) or (x, y, angle)) where `text` fits; if none
         does, the problem is reported for the first."""
         n = len(self.problems)
-        for k, s in enumerate(spots):
-            x, y = s[0], s[1]
-            a = dict(kw, angle=s[2]) if len(s) > 2 else kw
-            r = self.label(text, x, y, **a)
-            if r is not None:
-                del self.problems[n:]
-                return r
+        for vias in (True, None):                       # first the places with no via under them
+            for k, s in enumerate(spots):
+                x, y = s[0], s[1]
+                a = dict(kw, angle=s[2]) if len(s) > 2 else kw
+                r = self.label(text, x, y, vias=vias, **a)
+                if r is not None:
+                    del self.problems[n:]
+                    return r
         del self.problems[n + 1:]
         return None
 
@@ -385,6 +388,7 @@ def apply(board, fps, P, B):
     print("silk: ink under the metal of %d bench jacks" % under_metal.lay(board, ("J6", "J7", "J8", "J9", "J10")))      # J5's line leaves on the board's back
     for msg in S.problems:
         print("   SILK: " + msg)
+    print("silk: %d names on the top lie over a capped via: %s" % (len(S.crossing), ", ".join(S.crossing) or "none"))
     n_top = sum(1 for fp in fps.values() if fp.Reference().GetLayer() == pcbnew.F_SilkS)
     print("silk: %d labels, %d of %d designators on the silkscreen (the rest on the fab layer), %d problems"
           % (len(S.placed[pcbnew.F_SilkS]) + len(S.placed[pcbnew.B_SilkS]), n_top, len(fps), len(S.problems)))

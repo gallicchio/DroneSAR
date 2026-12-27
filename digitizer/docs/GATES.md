@@ -19,7 +19,7 @@ added the evening before): the board had been held against its data sheets and n
 | 8, 9, 12, 17 | codes, stock, placements, nothing for a hand, the release read | `digitizer/mfg/make_release.py`, `prove_release.py` |
 | **11, 16** | **each rail's width against its current** | **was missing. `tools/neck_check.py`: each current's way from source to load, and every net at a coil, bead, fuse or switch is listed or the check fails.** 46 ways, none too thin |
 | 13, 14 | no one-pin nets; the design's sums against the netlist | `circuit.py`: none; its regulators, dividers and start voltages, now over the parts' limits |
-| 15 | fiducials, layer markers, paste | three on each face, numbers in each layer's copper (`dboard.py`); `tools/mask_check.py` |
+| 15 | fiducials, layer markers, paste | three on each face, numbers in each layer's copper (`dboard.py`); `tools/mask_check.py`; since 2026-12-26 `tools/plotted.py` counts the fiducials in the plotted files |
 | **solder mask (new 2026-12-26)** | **the strip between two openings, and copper beside an opening, on the plotted files** | **the second half was missing, and the board had the fault: 137 places at the FPGA where a track or via stood 0.062 mm or more from a ball's opening and JLCPCB asks 0.09.** Found by another board's session. The footprint now opens the mask 0.04 mm round a land, not KiCad's 0.075; nearest copper 0.097 mm, narrowest strip 0.150 of 0.10. `tools/mask_dams.py` in both releases, with four planted faults each time |
 | **16** | **copper balance by quarters** | **was missing. `tools/balance_check.py`: F.Cu 77 against B.Cu 83 %, the planes 94 and 94, inside 90 and 82; no layer's quarters differ by more than 18 points** |
 | 19 | clock lengths against the last revision | the first revision; `tools/net_lengths_d.py` holds them for the next |
@@ -37,5 +37,12 @@ added the evening before): the board had been held against its data sheets and n
 | **a pack plugged in (new 2026-12-26)** | **the surge against the pulse limits of the parts in its way** | **was missing: 70 to 145 A through a transistor for 60. Q1 changed; `sim/plug_in.py`** |
 | lines under a screw's washer | | `ground_check_d.py`, check 6: nothing but ground within 4.0 mm of a hole's middle on the outsides; **since 2026-12-26 also nothing but ground within 0.45 mm of its wall inside the board: the 3.3 V plane stood 0.21 mm off at all four** |
 | gates that had never run | each run once here, each with a planted fault | `prove` in `neck_check.py`, `prove_digitizer.py`, `prove_draw.py`, `prove_release.py`, `gateware/digitizer_pins.py`; `mate_check.py` plants its own |
+
+| **10 (2026-12-26)** | **the printed date** | **said 2026-12-24 on a board changed on the 26th. `tools/release_age.py` holds it against git, and the release stops on it** |
+| **23 (2026-12-26)** | **every page is filled** | **the assembly drawings filled a third of their page. `tools/fit_pdf.py`, in the release** |
+| 14, the currents and capacitors (2026-12-26) | | the necks and drops now take each rail's current from the circuit's own sum and stop when they were given less; every regulator's output capacitance is held to its sheet |
+| 3.3 V for the Ethernet chip (2026-12-26) | rises in 0.5 to 100 ms | `sim/digitizer_power.py`: 5.0 ms, 3.9 to 6.4 |
+
+`python3 tools/gates.py` runs every one of these for both boards, side by side in half a minute; `--prove` adds the planted faults. A check in `tools/` that nobody runs makes it fail.
 
 What the list cannot settle for this board: the loads are estimates until one is measured, and so is the heat that follows from them (`sim/digitizer_thermal.py`).

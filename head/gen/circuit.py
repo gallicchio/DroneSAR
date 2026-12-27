@@ -163,7 +163,7 @@ def synthesizer(c):
           MOD="RAMP_FLAG_R", MUXout="MISO_R", Rset=None, CPout="CP")
     for k in range(5):
         c.two("C11%d" % (k + 1), C("100n"), "3V3_PLL", "GND")
-    c.two("C116", C("4u7"), "3V3_PLL", "GND")               # not 10: an LP5907 is stable with 0.7 to 10 uF in all (ldo_caps)
+    c.two("C116", C("4u7"), "3V3_PLL", "GND")               # not 10: an LP5907 is stable with 0.7 to 10 uF in all (model.OUTPUT_UF)
     c.two("R111", R("10R"), "5V_RX", "5V_CP")
     c.filtered("5V_CP", "5V_RX", 0.2)
     c.two("C117", C("1u"), "5V_CP", "GND")
@@ -386,25 +386,6 @@ STATES = [dict(name="running"), dict(name="digitizer not configured", configured
 EXTRA = {"5V_RX": [("three QPL9503", 3 * 65.0)]}
 
 
-def ldo_caps(c):
-    """An LP5907 is stable with 0.7 to 10 uF on its output, all the capacitors of the rail together: [(rail, uF)] and what is wrong."""
-    out, bad = [], []
-    unit = {"p": 1e-6, "n": 1e-3, "u": 1.0}
-    for ref, p in c.parts.items():
-        if not p.type.value.startswith("LP5907"):
-            continue
-        rail = p.net["5"]
-        total = 0.0
-        for q in c.parts.values():
-            if q.type.prefix == "C" and rail in q.net.values() and "GND" in q.net.values():
-                a, u, b = re.match(r"(\d+)([pnu])(\d*)", q.value).groups()
-                total += float(a + "." + (b or "0")) * unit[u]
-        out.append((rail, total))
-        if not 0.7 <= total <= 10:
-            bad.append(("error", ref, "%.1f uF on %s: an LP5907 wants 0.7 to 10" % (total, rail)))
-    return out, bad
-
-
 # What each control pin must be at with the header open and the supplies up, by the pin and not by the net's name: a net of the
 # right name on the wrong pin passes every rule that reads names. Each line is a reading of a truth table or of a data sheet's
 # rule, made once here. (After tools/prove_circuit.py, 2026-12-24: the chopper's two lines exchanged, which the first review had
@@ -549,9 +530,8 @@ def build():
 def main():
     c = build()
     found = list(c.check(STATES))
-    caps, bad = ldo_caps(c)
-    found += bad + settings(c)
-    print("on each LP5907's output: " + ", ".join("%s %.1f uF" % k for k in caps))
+    found += settings(c)
+    print("at each regulator's output, uF, and with what is behind it: " + ", ".join("%s %.1f, %.1f" % (k, v[1], v[2]) for k, v in c.output_uf().items()))
     for f in found:
         print("%-8s %-16s %s" % f)
     print("\nrail      volts          what it carries, mA (typical)")
@@ -570,7 +550,7 @@ def main():
     errors = sum(f[0] == "error" for f in found)
     print("%d parts, %d nets, %d errors, %d other findings" % (len(c.parts), len(c.nets), errors, len(found) - errors))
     os.makedirs(os.path.join(os.path.dirname(HERE), "build"), exist_ok=True)
-    c.dump(os.path.join(os.path.dirname(HERE), "build", "model.json"))
+    c.dump(os.path.join(os.path.dirname(HERE), "build", "model.json"), EXTRA)
     return 1 if errors else 0
 
 

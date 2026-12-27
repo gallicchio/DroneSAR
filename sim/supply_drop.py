@@ -31,7 +31,7 @@ CROWD = lambda ref, pins: 1.5 if pins < 5 else 0.3      # mm round the middle of
 # net: (where the current comes in, {load: amperes})
 NETS = {
     "V6": (["J20.37", "J20.38", "J20.39"], {"U41": 0.85, "U42": 0.85}),
-    "5V_PA": (["U41.1", "U41.20"], {"U12": 0.80}),
+    "5V_PA": (["U41.1", "U41.20"], {"U12": 0.85}),
     "5V_RX": (["U42.1", "U42.20"], {"U22": 0.22, "U32": 0.22, "L2101": 0.09, "L3101": 0.09, "L401": 0.09, "U23": 0.012, "U24": 0.012, "U33": 0.012, "U34": 0.012,
                                     "U44": 0.06, "U45": 0.03, "U46": 0.03}),
     "3V3_D": (["U46.5"], {"U6": 0.02, "U11": 0.001, "U13": 0.001, "U15": 0.005}),
@@ -144,6 +144,10 @@ def main():
                                                   ", ".join("%s %.1f" % (r, -1e3 * v) for r, v in sorted(drop.items(), key=lambda q: q[1])[1:5])))
     print("       the fullest vias: %s" % ", ".join("%.2f A at (%.1f, %.1f)" % q for q in VIAS[:3]))
     print("       the densest copper: %.2f A/mm on %s at (%.1f, %.1f)%s" % (*DENSE[0], "  TOO NARROW" if DENSE[0][0] > DENSEST else ""))
+    asked = json.load(open(os.path.join(ROOT, "head", "build", "model.json"))).get("amps", {}).get(net, 0.0)
+    if sum(amps.values()) < asked - 0.005:
+        print("       TOO LITTLE ASKED: the circuit's own model gives this rail %.2f A" % asked)
+        return 1
     if lost:
         print("       NOT REACHED: %s" % ", ".join(sorted(set(lost))))
     return 1 if DENSE[0][0] > DENSEST or lost or -drop[worst] > LIMIT or (VIAS and VIAS[0][0] > MOST) else 0

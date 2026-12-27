@@ -546,7 +546,7 @@ def build_it(beside, boards=5, assembled=2, refresh=False, pcb=None, netlist=Non
 
     # The gates that are programs of their own run beside the rest and are asked for their answer where it is needed (87 s one after another, 2026-12-26)
     B = read(pcb)
-    faults += committed(B)
+    faults += committed(B) + [q for q in release_age.printed(BI.PCB, read=pcb) if "prints" in q]
     if not B["fills"]:
         faults.append("the board file has no filled zones")
     ruled = beside.submit(rules, B)

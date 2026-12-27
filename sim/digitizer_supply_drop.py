@@ -38,6 +38,14 @@ NETS = {
 
 def main():
     names = sys.argv[1:] or list(NETS)
+    if len(names) > 1:                                  # each rail in a process of its own, four at a time
+        import concurrent.futures
+        run = lambda n: subprocess.run([sys.executable, os.path.abspath(__file__), n], capture_output=True, text=True)      # noqa: E731
+        with concurrent.futures.ThreadPoolExecutor(4) as ex:
+            done = list(ex.map(run, names))
+        for p in done:
+            print(p.stdout + (p.stderr if p.returncode and not p.stdout else ""), end="")
+        return 1 if any(p.returncode for p in done) else 0
     import kienv
     bad = 0
     for net in names:
@@ -66,6 +74,10 @@ def main():
         j, layer, x, y = supply_drop.DENSE[0]
         print("      the densest copper: %.2f A/mm on %s at (%.1f, %.1f) with %.2f A%s" % (j * k, layer, x, y - SOUTH, k * sum(loads.values()), "  TOO NARROW" if j * k > DENSEST else ""))
         bad |= j * k > DENSEST
+        asked = json.load(open(os.path.join(ROOT, "digitizer", "build", "model.json"))).get("amps", {}).get(net, 0.0)
+        if sum(loads.values()) < asked - 0.005:
+            print("      TOO LITTLE ASKED: the circuit's own model gives this rail %.2f A" % asked)
+            bad = 1
         if lost:
             print("      NOT REACHED: %s" % ", ".join(sorted(set(lost))))
         bad |= bool(lost) or -drop[worst] > most

@@ -10,7 +10,7 @@ too far has none at all.
 
 Each region of a supply as KiCad filled it is made smaller from all sides until the vias and pads in it no longer hang together. The width at which two or more of them come off is the
 neck. Then the way of every current from its source to each load is followed through tracks, pads, pours and vias, and the widest strip that gets through is held against 0.5 mm an ampere of inner copper (half that on the outer layers, which are twice as thick)
-(after CostasLink-FMC's tool of the same name). Limit: 0.5 mm, or 0.5 mm for each ampere in AMPS where that is more. A single via in a corner is let off down to 0.25 mm, and printed.
+(after CostasLink-FMC's tool of the same name). Limit: 0.5 mm, or 0.5 mm for each ampere in AMPS or the circuit's model where that is more. A single via in a corner is let off down to 0.25 mm, and printed.
 """
 import os
 import sys
@@ -67,6 +67,19 @@ def field(path):
     return box(min(p.x for p in at) - 0.4, min(p.y for p in at) - 0.4, max(p.x for p in at) + 0.4, max(p.y for p in at) + 0.4) if at else None
 
 
+def amps(path):
+    """({net: A}, [rails whose loads in WAYS add up to less than the circuit's own model gives the rail]). The more of two: AMPS, and the model, typical.
+    Until 2026-12-26 AMPS alone was asked, one list for both boards, and it was short on three rails (a lesson of CostasLink-FMC's and ECP5-white-rabbit's: a table kept by hand grows old)."""
+    import json
+    model = os.path.join(os.path.dirname(os.path.dirname(path)), "build", "model.json")
+    model = json.load(open(model))["amps"] if os.path.exists(model) else {}
+    listed = {net: sum(loads.values()) for net, (_src, loads) in WAYS.get(os.path.basename(path), {}).items()}
+    most = {net: max(AMPS.get(net, 0.0), model.get(net, 0.0)) for net in set(AMPS) | set(model)}
+    if not model:
+        return most, ["no model beside this board (%s): run its circuit.py" % path]
+    return most, ["%s: its loads in WAYS add up to %.2f A and the circuit's model gives %.2f" % (net, a, model[net]) for net, a in sorted(listed.items()) if model.get(net, 0.0) > a + 0.005]
+
+
 def neck(g, pts, balls=None):
     """(width at which two or more points come off, where), (the same for one point alone); None where it holds to UPTO. balls: a field in which only BALL is asked."""
     many = one = None
@@ -95,9 +108,13 @@ def neck(g, pts, balls=None):
 
 def check(path, talk=True, regions=None):
     bad, balls = 0, field(path)
+    most, short = amps(path)
+    for s in short:
+        print("  SHORT  " + s)
+        bad += 1
     for net, layer, g, pts in sorted(regions or read(path), key=lambda r: (r[0], -r[2].area)):
         many, one = neck(g, pts, balls)
-        want = max(SMALL, 0.5 * AMPS.get(net, 0.0)) if g.area > BRANCH else SMALL
+        want = max(SMALL, 0.5 * most.get(net, 0.0)) if g.area > BRANCH else SMALL
         fault = bool(many and many[0] < want - 1e-9) or bool(one and one[0] < LONE)
         bad += fault
         if talk and (fault or many or one):
@@ -120,8 +137,8 @@ WAYS = {
         "1V8D": (["U5.5"], {"U10": 0.02, "U21": 0.02, "U22": 0.02}), "2V5": (["U6.5"], {"FB20": 0.06, "U10": 0.06}), "2V5_CLK": (["FB20.2"], {"U20": 0.06}),
         "3V3_DRV": (["FB30.2"], {"U31": 0.002, "U32": 0.002, "U33": 0.002, "U34": 0.002})},
     "DroneSAR-C.kicad_pcb": {
-        "V6": (["J20.37", "J20.38", "J20.39"], {"U41": 1.0, "U42": 1.0}), "5V_PA": (["U41.1", "U41.20"], {"U12": 0.7}),        # 1.0 A at most in two ways: pins 18 and 19 the output stage's (0.7, an estimate), pin 9 the rest
-        "5V_RX": (["U42.1", "U42.20"], {"U22": 0.25, "U32": 0.25, "L2101": 0.1, "L3101": 0.1, "L401": 0.1})}}
+        "V6": (["J20.37", "J20.38", "J20.39"], {"U41": 1.0, "U42": 1.0}), "5V_PA": (["U41.1", "U41.20"], {"U12.18": 0.75, "U12.9": 0.25}),        # 1.0 A at most: pins 18 and 19 the output stage's, pin 9 the rest (the split is an estimate)
+        "5V_RX": (["U42.1", "U42.20"], {"U22": 0.25, "U32": 0.25, "L2101": 0.1, "L3101": 0.1, "L401": 0.1, "U44": 0.07, "U45": 0.03, "U46": 0.02, "U23": 0.02, "U24": 0.02, "U33": 0.02, "U34": 0.02})}}
 NO_POWER = {"DroneSAR-D.kicad_pcb": ("I1_", "Q1_", "I2_", "Q2_")}       # the echoes' filter coils, and Q1's gate
 PIECE = 0.10                                                            # mm: the least of any way, whatever its current
 
@@ -168,7 +185,7 @@ def widest(lay, joints, sources, load, upto=3.0):
     layers = set(lay) | {k for j in joints for k in (j[1] or ())} | {"F.Cu", "B.Cu"}
     whole = {k: unary_union(lay.get(k, []) + [g for _n, on, g in joints if on is None or k in on]) for k in layers}
     pads = {k: g for k, g in enumerate(j[2] for j in joints)}
-    want = [k for k, j in enumerate(joints) if j[0] and j[0].split(".")[0] == load and j[0] not in sources]
+    want = [k for k, j in enumerate(joints) if j[0] and load in (j[0], j[0].split(".")[0]) and j[0] not in sources]
     root = [k for k, j in enumerate(joints) if j[0] in sources]
     if not want or not root:
         return None
@@ -204,7 +221,7 @@ def _way(job):
     lay, joints = _way.read.setdefault(path, None) or _way.read.update({path: copper(path)}) or _way.read[path]
     side = lambda g: min(g.bounds[2] - g.bounds[0], g.bounds[3] - g.bounds[1]) if g.area else 0.0          # noqa: E731
     pin = lambda ok: sum(side(j[2]) for j in joints.get(net, []) if j[0] and ok(j[0]))                       # noqa: E731
-    return net, load, amps, widest(lay.get(net, {}), joints.get(net, []), src, load), 2 * min(pin(lambda q: q in src), pin(lambda q: q.split(".")[0] == load and q not in src) or 9)
+    return net, load, amps, widest(lay.get(net, {}), joints.get(net, []), src, load), 2 * min(pin(lambda q: q in src), pin(lambda q: load in (q, q.split(".")[0]) and q not in src) or 9)
 
 
 _way.read = {}
@@ -271,6 +288,13 @@ def prove():
         print("%s  %s" % ("found " if ok else "MISSED", text))
         missed += not ok
     copper = whole
+    keep = WAYS["DroneSAR-C.kicad_pcb"]["5V_PA"]
+    WAYS["DroneSAR-C.kicad_pcb"]["5V_PA"] = (keep[0], {"U12.18": 0.7})  # as it stood until 2026-12-26
+    ok = any(s.startswith("5V_PA:") for s in amps(BOARDS[0])[1])
+    WAYS["DroneSAR-C.kicad_pcb"]["5V_PA"] = keep
+    ok = ok and not amps(BOARDS[0])[1]
+    print("%s  a table with less than the circuit's own current" % ("found " if ok else "MISSED"))
+    missed += not ok
     return missed
 
 

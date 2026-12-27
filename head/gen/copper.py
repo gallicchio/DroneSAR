@@ -35,6 +35,8 @@ FENCE_OFF = stack.LINE_W / 2 + stack.LINE_GAP + stack.VIA_D / 2 + 0.03
 COUNT = {}
 TEXTS = silk.reserved()                                 # the largest labels' places on the top
 OPENINGS = []                                           # what In1 has open: no via's copper in it
+ROUND = 2.0                                             # mm: gen/board.py's CORNER
+LAUNCHES = []                                           # each jack's launch as it was solved, between its ground pads: no via is added there
 
 # In3: each supply's pour. The rest of the layer is ground
 POURS = {
@@ -141,6 +143,7 @@ def launches(R, board):
         R.keepout(*box(0, -hw - m, LG.VOID_LEN + m, hw + m), [IN2, IN3], via=True)
         R.keepout(*box(LG.PAD_LEN, -g0 - 0.25, b + 0.1, g0 + 0.25), [], via=True)       # no via where the top pour stands back round the taper
         R.keepout(*box(0, -hw - m, LG.VOID_LEN + m, hw + m), [BK], via=False)
+        LAUNCHES.append(box(0, -LG.PITCH, b + 0.6, LG.PITCH))
         for s in (-1, 1):
             for d in LG.GND_VIAS_X:
                 R.via("GND", *T(d, s * LG.PITCH))
@@ -355,12 +358,16 @@ class lifted:
         self.R.drop("GND")
 
 
-def try_via(R, x, y, what="stitch"):
-    """A ground via at (x, y) if every layer has room for it. Only inside lifted(R)."""
+def try_via(R, x, y, what="stitch", printed=False):
+    """A ground via at (x, y) if every layer has room for it. Only inside lifted(R). printed: under the legends too (the vias are filled, capped and under mask: ink lies flat on them)."""
     if not (0.7 < x < W - 0.7 and 0.7 < y < H - 0.7):
         return False
+    if math.hypot(max(ROUND - x, 0, x - W + ROUND), max(ROUND - y, 0, y - H + ROUND)) > ROUND - 0.7:
+        return False                                    # the board's corners are round
+    if what == "loose" and any(a < x < c and b < y < d for a, b, c, d in LAUNCHES):
+        return False
     k = R.g.k(x, y)
-    if any(a - 0.25 < x < c + 0.25 and b - 0.25 < y < d + 0.25 for a, b, c, d in TEXTS):
+    if not printed and any(a - 0.25 < x < c + 0.25 and b - 0.25 < y < d + 0.25 for a, b, c, d in TEXTS):
         return False
     if any(R.g.keep[L][k] for L in range(GR.NL)):
         return False
@@ -527,6 +534,61 @@ def stitch(R, step=4.0, apart=3.2):
                     break
             x += step
         y += step
+
+
+NEAR_RF, LOOSE, LOOSE_FAR = 10.0, 1.8, 3.0                              # mm: gate 30 of ai-pcb-design's list; elsewhere it allows 4
+
+
+def loose(R, step=0.4):
+    """After the last track: the place on the board farthest from a ground via gets one, or as near to it as there is room, until none is over the limit: LOOSE within NEAR_RF of an RF line,
+    LOOSE_FAR elsewhere. stitch() walks a grid and keeps out of the legends, and until 2026-12-26 that left the pour's edge 7 mm from its last via in a corner near a jack and 9 mm at the
+    south edge: a quarter of a wave at 5 and 4 GHz. Nothing is moved for it."""
+    G = [(it.shape[1], it.shape[2]) for it in R.items if it.net == "GND" and it.plane and it.shape]
+    segs = [(a, b) for _, _, a, b, _ in runs()]
+
+    def to_line(x, y):
+        best = 1e9
+        for (x0, y0), (x1, y1) in segs:
+            dx, dy = x1 - x0, y1 - y0
+            t = max(0.0, min(1.0, ((x - x0) * dx + (y - y0) * dy) / (dx * dx + dy * dy or 1.0)))
+            best = min(best, math.hypot(x - x0 - t * dx, y - y0 - t * dy))
+        return best
+    cell = {}
+    for g in G:
+        cell.setdefault((int(g[0] // 3), int(g[1] // 3)), []).append(g)
+    limit = {(i, j): LOOSE if to_line(i + 0.5, j + 0.5) < NEAR_RF else LOOSE_FAR for i in range(int(W) + 1) for j in range(int(H) + 1)}
+    far = {}
+    for i in range(int((W - 1) / step) + 1):
+        for j in range(int((H - 1) / step) + 1):
+            x, y = 0.5 + i * step, 0.5 + j * step
+            u, v = int(x // 3), int(y // 3)
+            d = min((math.hypot(x - a, y - b) for r in (u - 1, u, u + 1) for s in (v - 1, v, v + 1) for a, b in cell.get((r, s), ())), default=None)
+            if d is None or d > 3.0:
+                d = min(math.hypot(x - a, y - b) for a, b in G)
+            if d > limit[int(x), int(y)]:
+                far[x, y] = d
+    before, most, made = len(far), max(far.values(), default=0.0), 0
+    ring = sorted(((k * 0.2, m * 0.2) for k in range(-14, 15) for m in range(-14, 15)), key=lambda q: math.hypot(*q))
+    stuck = {}
+    while far:
+        p = max(far, key=far.get)
+        most_off = limit[int(p[0]), int(p[1])] * 0.95
+        spots = [(p[0] + a, p[1] + b) for a, b in ring if math.hypot(a, b) < min(most_off, far[p] - 0.3)]
+        q = next((q for printed in (False, True) for q in spots if try_via(R, *q, what="loose", printed=printed)), None)
+        if q is None:
+            stuck[p] = far.pop(p)
+            continue
+        made += 1
+        for t in [t for t in far if math.dist(t, q) <= limit[int(t[0]), int(t[1])]]:
+            del far[t]
+        for t in far:
+            far[t] = min(far[t], math.dist(t, q))
+        for t in [t for t in stuck if math.dist(t, q) <= limit[int(t[0]), int(t[1])]]:
+            del stuck[t]
+    n = (int((W - 1) / step) + 1) * (int((H - 1) / step) + 1)
+    worst = sorted(stuck.items(), key=lambda t: -t[1])[:3]
+    print("far from a ground via: %.1f %% of the board, the most %.1f mm; %d vias more, and %.1f %% is left where there is no room, the most %s" % (
+        100 * before / n, most, made, 100 * len(stuck) / n, ", ".join("%.1f mm at (%.1f, %.1f)" % (d, *t) for t, d in worst)), flush=True)
 
 
 def ground_areas(board, layers=stack.FILLS):
@@ -767,6 +829,7 @@ def lay(board, fps, c, args):
         sides(R, 3.0)
         sparse(R)
         stitch(R, step=3.0, apart=2.4)
+        loose(R)
     print("ground vias: %s; all vias %d; %.0f s" % (COUNT, R.n_vias, time.time() - t0))
     left = {n: R.unrouted(n) for n in R.by_net if not n.startswith("<") and R.unrouted(n) and n != "GND"}
     print("nets with unjoined pieces: %d %s" % (len(left), left))

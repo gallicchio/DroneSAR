@@ -6,7 +6,7 @@
 	(paper "A3")
 	(title_block
 		(title "DroneSAR-D: battery in, 6 V out")
-		(date "2026-12-24")
+		(date "2026-12-26")
 		(rev "A")
 		(company "Jason Gallicchio with Claude")
 		(comment 1 "Drawn by digitizer/gen/sheet_battery.py from the circuit: a view, not the source")

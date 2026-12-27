@@ -5,9 +5,11 @@ been given that evening, and the check said that the release was of this board. 
 import glob
 import hashlib
 import os
+import re
+import subprocess
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BOTH = ["tools/check_order_notes.py", "tools/check_lands.py", "tools/mask_dams.py", "tools/plotted.py", "tools/under_metal.py", "digitizer/mfg/placement_check.py", "head/mfg/*.py", "head/gen/circuit.py", "head/gen/lib.py", "head/gen/model.py", "head/gen/stack.py", "head/gen/lands.json"]
+BOTH = ["tools/check_order_notes.py", "tools/check_lands.py", "tools/mask_dams.py", "tools/plotted.py", "tools/under_metal.py", "tools/fit_pdf.py", "digitizer/mfg/placement_check.py", "head/mfg/*.py", "head/gen/circuit.py", "head/gen/lib.py", "head/gen/model.py", "head/gen/stack.py", "head/gen/lands.json"]
 SOURCES = {"head": BOTH, "digitizer": BOTH + ["digitizer/mfg/*.py", "digitizer/gen/circuit.py", "digitizer/gen/dlib.py", "digitizer/gen/dstack.py", "digitizer/gen/lands.json"]}   # it uses the head's
 
 
@@ -37,10 +39,26 @@ def old(board, folder, pcb, root=ROOT):
     return ""
 
 
+def printed(pcb, root=ROOT, read=None):
+    """Faults: the board file is not the one git holds, or the date it prints is older than the last change that git has of it. Until 2026-12-26 both boards said 2026-12-24, and one of
+    them had been drawn after that: two boards that differ by a transistor would have had the same date on them."""
+    git = lambda *a: subprocess.run(["git", "-C", root] + list(a) + ["--", os.path.relpath(pcb, root)], capture_output=True, text=True).stdout.strip()       # noqa: E731
+    d = re.search(r'\(title_block.*?\(date "([^"]*)"\)', open(read or pcb, encoding="utf-8").read(), re.S)
+    last, faults = git("log", "-1", "--format=%cs"), []
+    if git("status", "--porcelain"):
+        faults.append("the board file is not the committed one")
+    if not d or not last or d.group(1) < last:
+        faults.append("the board prints %s, and it was last changed on %s: set DATE in gen/board_info.py and build it again" % (d.group(1) if d else "no date", last or "no day that git knows"))
+    return faults
+
+
 if __name__ == "__main__":
     bad = 0
     for b, f in (("head", "DroneSAR-C"), ("digitizer", "DroneSAR-D")):
         o = old(b, os.path.join(ROOT, b, "mfg", "release"), os.path.join(ROOT, b, "hardware", f + ".kicad_pcb"))
+        for q in printed(os.path.join(ROOT, b, "hardware", f + ".kicad_pcb")):
+            bad = 1
+            print("%-10s %s" % (b, q))
         bad |= bool(o)
         print("%-10s %s" % (b, "no release" if o is None else "MAKE IT AGAIN before it is ordered: " + o if o else "as new as its board and its scripts"))
     raise SystemExit(1 if bad else 0)

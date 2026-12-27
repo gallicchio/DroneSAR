@@ -96,6 +96,8 @@ FAULTS = [
     ("two slow ADCs at one address", lambda c: move(c, "U62", "ADDR", "GND")),
     ("the battery monitor's inputs after the fuse and at ground", lambda c: move(c, "U8", "IN-", "GND")),
     ("the 2.5 V regulator with 10.8 uF, some of it behind the bead, as it was until 2026-12-26", lambda c: value(c, "C1011", "4u7")),
+    ("the 1.1 V converter with a third of its capacitors", lambda c: [value(c, r, "1u") for r in ("C304", "C305", "C306")]),
+    ("a regulator whose limits nobody has written down", lambda c: c.regs["1V8D"].update(ref="U10")),
     ("the motion sensor on the converters' 1.8 V", lambda c: every(c, "U60", "VDDIO", "1V8D")),
 ]
 

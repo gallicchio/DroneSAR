@@ -28,7 +28,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(os.path.dirname(ROOT), "tools"))
 sys.path.insert(0, os.path.join(ROOT, "gen"))
-import kienv, jlc_api, jlc_rotation, order_form, check_order_notes, release_age  # noqa: E401
+import kienv, jlc_api, jlc_rotation, order_form, check_order_notes, release_age, fit_pdf  # noqa: E401
 import circuit as CI
 import lib
 import board_info as BI
@@ -390,6 +390,9 @@ def export_gerbers():
         p = os.path.join(OUT, "%s_assembly_%s.pdf" % (NAME, side))
         run(["pcb", "export", "pdf", "-o", p, "--layers", layers, "--mode-single", "--exclude-value"]
             + (["--mirror"] if mirror else []) + [PCB])
+        fit_pdf.fit(p, p, caption="%s rev %s, assembly, %s, %s. Scale {scale} to 1" % (NAME, BI.REV, side + (" (seen from the back)" if mirror else ""), BI.DATE))
+        if not fit_pdf.check(p):
+            raise SystemExit("FAILED: %s does not fill its page" % p)
     return zpath, sorted(os.listdir(gerb))
 
 
@@ -786,6 +789,9 @@ def main(argv):
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
     os.makedirs(OUT)
+    old = release_age.printed(PCB)
+    if old:
+        raise SystemExit("FAILED: " + "; ".join(old))
     nf = filled_zones()
     if not nf:
         raise SystemExit("FAILED: the board file has no filled zones (run gen/board.py)")

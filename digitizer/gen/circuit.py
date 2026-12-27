@@ -488,18 +488,6 @@ def settings(c):
         k = None if None in (a, b) else b / (a + b)
         if k is None or (lo33 - 0.4) * k * 0.99 < need or hi33 * k * 1.01 > lo25 + 0.2:
             say("clock buffer", "%s: %s of 3.3 V is not between %.2f and %.2f V" % (what, k, need, lo25 + 0.2))
-    # an LP5907 is stable with 0.7 to 10 uF at its output (lp5907 6.3): all of it, what stands behind a bead included (the head's check has the rule; here it was missing)
-    for ref, p in c.parts.items():
-        if p.type.value.startswith("LP5907"):
-            rails = {_nets(c, ref, "OUT")[0]}
-            rails |= {n for n, (parent, _) in c.derived.items() if parent in rails}
-            uf = 0.0
-            for q in c.parts.values():
-                if q.type.prefix == "C" and not q.dnp and "GND" in q.net.values() and rails & set(q.net.values()):
-                    m = re.match(r"(\d+)([pnu])(\d*)", q.value)
-                    uf += float(m.group(1) + "." + (m.group(3) or "0")) * {"p": 1e-6, "n": 1e-3, "u": 1.0}[m.group(2)]
-            if not 0.7 <= uf <= 10:
-                say("regulator's capacitors", "%s has %.1f uF on %s: an LP5907 wants 0.7 to 10" % (ref, uf, " and ".join(sorted(rails))))
     # diodes: none may conduct from one supply into another, except the one that is meant to
     for ref, p in c.parts.items():
         if sorted(q.name for q in p.type.pins) == ["A", "K"] and "LED" not in p.type.value:
@@ -576,6 +564,7 @@ def main():
     found = list(c.check(STATES)) + settings(c)
     for f in found:
         print("%-8s %-22s %s" % f)
+    print("at each regulator's output, uF, and with what is behind it: " + ", ".join("%s %.1f, %.1f" % (k, v[1], v[2]) for k, v in c.output_uf().items()))
     print("\nrail      volts          what it carries, mA (typical)")
     for k, v in c.tree(EXTRA).items():
         r = c.rails[k]
@@ -590,7 +579,7 @@ def main():
     errors = sum(f[0] == "error" for f in found)
     print("%d parts, %d nets, %d errors, %d other findings" % (len(c.parts), len(c.nets), errors, len(found) - errors))
     os.makedirs(os.path.join(os.path.dirname(HERE), "build"), exist_ok=True)
-    c.dump(os.path.join(os.path.dirname(HERE), "build", "model.json"))
+    c.dump(os.path.join(os.path.dirname(HERE), "build", "model.json"), EXTRA)
     return 1 if errors else 0
 
 

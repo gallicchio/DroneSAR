@@ -250,6 +250,7 @@ class Circuit:
             self._backpower(st)
         self._conflicts()
         self._pairs()
+        self._output_caps()
         for st in states:
             self._rest_low(st)
         for inst in self.parts.values():
@@ -257,6 +258,40 @@ class Circuit:
                 self.say("note", "transcribe", "%s (%s) is provisional: not yet transcribed from its data sheet"
                          % (inst.ref, inst.type.value))
         return self.findings
+
+    # What each regulator asks of the capacitors at its output, uF: (least, most, where it says so). The least is held against half of what is written on them, since a ceramic loses about that under
+    # voltage, heat and age. None: no limit of that kind in its sheet. Both boards' checks come through here: until 2026-12-26 each had a rule of its own, the head's for one part and the digitizer's for none.
+    OUTPUT_UF = {"LP5907": (0.7, 10, "lp5907 6.3"), "TPS62913": (40, 200, "tps62913 6.3"), "TPS7A2018": (0.47, 200, "tps7a20 6.3, note 3"), "TPS7A47": (10, None, "tps7a47, pin table"),
+                 "TPS7A49": (2.2, None, "tps7a49 7.3"), "TPS54560": (None, None, "its loop: sim/digitizer_power.py"), "TPS259470": (None, None, "a switch: its slope is set apart"),
+                 "RTL8211F": (None, None, "asks for X5R or X7R and names no value"), "FT2232H": (None, None, "names 3.3 uF at VREGOUT and no range")}
+
+    def output_uf(self):
+        """{rail: (regulator, uF on the rail itself, uF with what stands behind its beads and small resistors)}, as written on the parts."""
+        out = {}
+        for rail, g in self.regs.items():
+            all_ = {rail}
+            for _ in self.derived:
+                all_ |= {n for n, (parent, _d) in self.derived.items() if parent in all_}
+            uf = [0.0, 0.0]
+            for q in self.parts.values():
+                m = re.match(r"(\d+)([pnu])(\d*)", q.value) if q.type.prefix == "C" and not q.dnp and "GND" in q.net.values() else None
+                if m:
+                    v = float(m.group(1) + "." + (m.group(3) or "0")) * {"p": 1e-6, "n": 1e-3, "u": 1.0}[m.group(2)]
+                    uf[0] += v * (rail in q.net.values())
+                    uf[1] += v * bool(all_ & set(q.net.values()))
+            out[rail] = (g["ref"], *uf)
+        return out
+
+    def _output_caps(self):
+        for rail, (ref, own, uf) in self.output_uf().items():
+            kind = self.parts[ref].type.value
+            limits = next((v for k, v in self.OUTPUT_UF.items() if kind.startswith(k)), None)
+            if limits is None:
+                self.say("error", "regulator's capacitors", "%s is a %s: what may stand at its output? Read its sheet and list it in OUTPUT_UF" % (ref, kind))
+                continue
+            least, most, where = limits
+            if (least and own / 2 < least) or (most and uf > most):
+                self.say("error", "regulator's capacitors", "%s has %.1f uF on %s and %.1f with what is behind it: a %s wants %s to %s (%s)" % (ref, own, rail, uf, kind, least, most or "any", where))
 
     def _fitted(self, ref):
         return not self.parts[ref].dnp
@@ -735,8 +770,8 @@ class Circuit:
         L += ["  )", ")"]
         open(path, "w").write("\n".join(L) + "\n")
 
-    def dump(self, path):
-        json.dump(dict(parts={r: dict(value=i.value, type=i.type.value, block=i.block, dnp=i.dnp, lcsc=i.type.lcsc,
+    def dump(self, path, extra=None):
+        json.dump(dict(amps={k: round(v["total"] / 1000, 4) for k, v in self.tree(extra).items()}, parts={r: dict(value=i.value, type=i.type.value, block=i.block, dnp=i.dnp, lcsc=i.type.lcsc,
                                       footprint=i.type.footprint, pins=i.net) for r, i in self.parts.items()},
                        nets=self.nets, rails={k: vars(v) for k, v in self.rails.items()}),
                   open(path, "w"), indent=1)

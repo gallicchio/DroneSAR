@@ -17,8 +17,11 @@ The copper of each layer is put together from the plotted flashes, strokes and r
                 Between two holes 0.20 mm, between two leads' holes 0.45 (the same page)
     rings       copper round every plated hole on both outsides: 0.07 mm at least, 0.15 round a lead's hole
     edge        copper 0.20 mm from the outline (the head's jack lands excepted)
-    mask        every pad is open on its side; no opening bares two nets. (Webs and copper beside openings: tools/mask_dams.py)
+    mask        every land of every pad is open on its side, judged by itself: a jack's four legs are one pad number, and a covered one hid behind its brothers
+                until 2026-12-26 (BenchRF's lesson); no opening bares two nets. (Webs and copper beside openings: tools/mask_dams.py)
     paste       every pad that takes a placed surface part has paste, all paste lies on a pad's copper, and none on a part that is not placed
+    fiducials   as many on each face as the board is meant to have: one dot of 1 mm that belongs to no net, alone in its opening of 2 mm. The head has none (JLCPCB's
+                rails carry them)
     parts       the placement list, the list of parts for the hand, and the plotted pads name the same parts
 
 Gates 34 and 35 of ai-pcb-design's guide/verification/gates.md. --planted puts faults into the plotted data and fails if one is not found.
@@ -36,6 +39,7 @@ from shapely.affinity import rotate, translate
 from shapely.strtree import STRtree
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BOARDS = {"head": ("DroneSAR-C", ("J1", "J2", "J3", "J4")), "digitizer": ("DroneSAR-D", ())}      # name; parts whose lands reach the edge
+FIDUCIALS = {"head": 0, "digitizer": 3}                                      # on each face
 LAYERS = ["F_Cu", "In1_Cu", "In2_Cu", "In3_Cu", "In4_Cu", "B_Cu"]
 NECK, GAP, HOLE, RING, EDGE = 0.08, 0.095, 0.20, 0.07, 0.20
 LEAD = math.pi * 0.201 ** 2                                                  # a hole larger than this takes a lead; a smaller one is a via
@@ -385,14 +389,13 @@ def mask(d, j, want, face):
         for t in d[l]:
             if t.pad and t.pad[1] is not None and t.kind == "flash":
                 by[t.pad].append(t.shape)
-        for pad, shapes in by.items():
-            g = shapely.union_all(shapes)
+        for pad, g in [(p, q) for p, shapes in by.items() for q in shapely.get_parts(shapely.union_all(shapes))]:
             if face.get(pad[0], l) != l and not len(leads.query(g, predicate="intersects")):      # the far side of a heat pad stays covered
                 continue
             n += 1
             c = g.intersection(open_.at(g)).area / g.area
             if c < 0.5 and want.get(pad) is not None:
-                out.append("%s.%s on %s is open over only %.0f %%" % (*pad, l, 100 * c))
+                out.append("%s.%s on %s is open over only %.0f %% at %s" % (*pad, l, 100 * c, where(g)))
         for o in parts:
             groups = {j.group(l, k) for k in j.trees[l].query(o, predicate="intersects") if j.tile[l][k].intersection(o).area > 1e-4}
             if len(groups) > 1:
@@ -415,8 +418,7 @@ def paste(d, face):
         by = collections.defaultdict(list)
         for t in flat:
             by[t.pad].append(t.shape)
-        for pad, shapes in sorted(by.items()):
-            s = shapely.union_all(shapes)
+        for pad, s in [(p, q) for p, shapes in sorted(by.items()) for q in shapely.get_parts(shapely.union_all(shapes))]:
             wide = [k for k in drilled.query(s, predicate="intersects") if d["PTH"][k].area > LEAD]
             got = s.intersection(done.at(s)).area / s.area if done else 0.0
             if face.get(pad[0]) == l and not wide and got < 0.25:
@@ -426,7 +428,28 @@ def paste(d, face):
     return out, n
 
 
-def check(d, want, names, face, hand, reach):
+def fiducials(d, j, named, want):
+    """The dots a placing machine's camera looks for. A track that runs into one gives it a net and another shape, and KiCad's rules say nothing (a lesson of two other boards, 2026-12-26)."""
+    out, n = [], 0
+    for l, m in (("F_Cu", "F_Mask"), ("B_Cu", "B_Mask")):
+        found = 0
+        for o in shapely.get_parts(shapely.union_all([t.shape for t in d[m] if not t.pad])):
+            if abs(o.area - math.pi) > 0.1 or 4 * math.pi * o.area / o.length ** 2 < 0.97:      # no disc of 2 mm
+                continue
+            in_ = [t for t in d[l] if t.shape.intersection(o).area > 1e-4]
+            dot = shapely.union_all([t.shape for t in in_])
+            if not in_ or not dot.within(o) or abs(dot.area - math.pi / 4) > 0.03:
+                out.append("the fiducial at %s on %s: %s" % (where(o), l, "no copper in its opening" if not in_ else "not one dot of 1 mm alone in its opening"))
+            elif any(t.net or t.pad for t in in_) or any(j.group(l, k) in named for k in j.trees[l].query(dot, predicate="intersects")):
+                out.append("the fiducial at %s on %s carries the net name %s" % (where(o), l, next((t.net for t in in_ if t.net), "of a pad")))
+            found += 1
+        n += found
+        if found != want:
+            out.append("%d fiducials on %s, and %d are meant" % (found, l, want))
+    return out, n
+
+
+def check(d, want, names, face, hand, reach, dots=0):
     """{check: ([faults], what was looked at)}. face: {placed part: the layer it stands on}"""
     r, placed = {}, set(face)
     bad, named, j = nets(d, want)
@@ -449,13 +472,15 @@ def check(d, want, names, face, hand, reach):
     r["mask"] = bad, "%d pads" % n
     bad, n = paste(d, face)
     r["paste"] = bad, "%d openings" % n
+    bad, n = fiducials(d, j, named, dots) if dots else ([], 0)
+    r["fiducials"] = bad, "%d" % n if dots else "none, as decided: JLCPCB's rails carry them"
     have = {p[0] for p in pads}
     r["parts"] = (["%s is placed and has no pad" % x for x in sorted(placed - have)] + ["%s has pads, and is neither placed nor in the list for the hand" % x for x in sorted(have - placed - hand)]
                   + ["%s is placed and is in the list for the hand" % x for x in sorted(placed & hand)], "%d placed, %d for the hand, bare or left out" % (len(placed), len(hand)))
     return r
 
 
-def plant(d, want, placed):
+def plant(d, want, placed, dots=0):
     """Faults put into the plotted data, all at once, each on the first part or net that suits: (data, placed, [(check, what its report must say)])."""
     d = {k: list(v) for k, v in d.items()}
     used, out = set(), []
@@ -509,6 +534,17 @@ def plant(d, want, placed):
     d["B_Cu"].append(Thing(Point(x0 + 0.15, (y0 + y1) / 2).buffer(0.1, Q), "", None, "flash")); out.append(("edge", "from the edge on B_Cu"))
     r = part(); m = flash[r, "1"].shape
     d["F_Mask"] = [t for t in d["F_Mask"] if not t.shape.contains(m.centroid)]; out.append(("mask", r + ".1 on F_Cu is open over only"))      # an opening forgotten
+    lands = collections.defaultdict(list)
+    for t in d["F_Cu"]:
+        if t.pad and t.pad[1] is not None and t.kind == "flash" and want.get(t.pad) is not None and t.shape.area > 0.3:
+            lands[t.pad].append(t.shape)
+    pad, m = next((p, s[0]) for p, s in sorted(lands.items()) if p[0].startswith("J") and len(shapely.get_parts(shapely.union_all(s))) > 2)
+    d["F_Mask"] = [t for t in d["F_Mask"] if not t.shape.contains(m.centroid)]; out.append(("mask", "%s.%s on F_Cu is open over only" % pad))      # one leg of several covered
+    if dots:
+        o = [q for q in shapely.get_parts(shapely.union_all([t.shape for t in d["F_Mask"] if not t.pad])) if abs(q.area - math.pi) < 0.1][:2]
+        c = o[0].centroid; d["F_Cu"].append(Thing(LineString([(c.x + 0.45, c.y), (c.x + 0.8, c.y)]).buffer(0.05), "", None, "stroke"))      # a track's end in a fiducial
+        d["F_Cu"] = [t._replace(net="GND") if t.shape.within(o[1]) else t for t in d["F_Cu"]]              # and one plotted under a net's name
+        out += [("fiducials", "not one dot of 1 mm alone"), ("fiducials", "carries the net name GND")]
     r = part(); m = flash[r, "1"].shape
     d["F_Mask"].append(Thing(m.union(flash[r, "2"].shape).convex_hull, "", (r, None), "flash")); out.append(("mask", "one opening bares 2 nets"))
     r = part(); m = flash[r, "1"].shape
@@ -536,14 +572,14 @@ def main():
     hand = {x for f in (os.path.join(near, "hand_solder.csv"),) if os.path.exists(f) for r in rows(f) for x in re.split(r"[ ,]+", next(v for k, v in r.items() if k and "esignator" in k or k == "Reference"))}
     hand |= {r for r, _ in want if r.startswith("TP")} | left
     if "--planted" in sys.argv:
-        d, placed, expect = plant(d, want, placed)
-        r = check(d, want, names, placed, hand, reach)
+        d, placed, expect = plant(d, want, placed, FIDUCIALS[a[0]])
+        r = check(d, want, names, placed, hand, reach, FIDUCIALS[a[0]])
         lost = [(k, text) for k, text in expect if not any(text in b for b in r[k][0])]
         print("%s: %d faults planted in the plotted files, %d found" % (name, len(expect), len(expect) - len(lost)))
         for k, text in lost:
             print("NOT FOUND by %s: %s; it said %s" % (k, text, r[k][0][:6]))
         return 1 if lost else 0
-    r = check(d, want, names, placed, hand, reach)
+    r = check(d, want, names, placed, hand, reach, FIDUCIALS[a[0]])
     print("%s: the plotted files against the circuit" % name)
     for k, (bad, n) in r.items():
         print("%-8s %s  [%s]" % (k, "ok" if not bad else "%d FAULTS" % len(bad), n))
