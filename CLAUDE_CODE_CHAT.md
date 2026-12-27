@@ -2107,3 +2107,41 @@ and the estimate goes from $965 to $978. To go back later is one line and a rema
 **The head's order still waits only for its three parts.** The next step is yours: look for them under Global Sourcing in your JLCPCB account.
 
 Sources: [JLCPCB's capabilities](https://jlcpcb.com/capabilities/pcb-capabilities), read today; TI's data sheets for the [INA226](https://www.ti.com/lit/ds/symlink/ina226.pdf) and the [INA226-Q1](https://www.ti.com/lit/ds/symlink/ina226-q1.pdf); [KiCad's library licence](https://www.kicad.org/libraries/license/).
+
+## Prompt 38 (2026-12-26, 16:44)
+
+> The design seems to have stabilized. Do another big top to bottom design review yourself, from concept all the way down to PCB pads and mechanical issues. Look for every relevant lesson in  ~/pcbs/ai-pcb-design, where my lessons on circuit, schematic, and PCB design live. Feel free to modify or add to ai-pcb-design as you learn new things. Look at my other PCBs in ~/pcbs/ and communicate with the other Claude sessions, who are reviewing other boards.before ordering. Be sure to log this, along with all other prompts in the CHAT, and log your response there and put it in the chat.
+
+## Response 38 2026-12-26 16:44 - 17:36 Claude Opus 5.6
+
+**The concept holds, and I found no wrong pin or net. I did find three faults worth fixing on the digitizer and one on the head.** All four are fixed, both boards pass every check, and both sets of order files are remade. **If you have older files open in JLCPCB's order form, replace them.** This was a review by the design's own author; nothing is built or measured yet.
+
+**Changed on the boards**
+
+| board | fault | fix |
+|---|---|---|
+| digitizer | Plugging in a flight pack sends a simulated 70 to 145 A through the reverse-polarity transistor for about 20 µs. The old part is rated for 60 A pulses. | Q1 is now rated for 200 A, in the same package, for $0.65 more |
+| digitizer | The 3.3 V plane came within 0.21 mm of the four screw holes, and the screws are grounded. | 0.5 mm clearance |
+| digitizer | One track ran under the USB connector's grounded shell, with only solder mask between them. | moved to the back |
+| head | The signal lines of five bench jacks ran under the jacks' own grounded bases, also with only solder mask between. | silkscreen ink added over them; no copper changed |
+
+**Changed in the orders**
+- **Baking:** I set "Bake Components" to Yes on both forms, about $8 each, because loose chips absorb moisture and can crack in the oven. Change it back if you disagree.
+- **New checks:** each release now compares the finished Gerber and drill files with the circuit. The head's part placements also get an independent check, which found none wrong.
+
+**New rules for the bench**
+- **Amplifier:** one that draws unusually high current stays at 100 mW. At 250 mW the model puts it at 174 °C, over its 170 °C limit.
+- **Jacks:** measure the resistance from each jack's pin to its shell before applying power. The bring-up page lists the expected values.
+- **GPS:** compare satellite signal strength with the pod off and on before flying. The 25 MHz crystals have a harmonic inside the GPS band. That is arithmetic, not a known problem.
+
+**Kept as they are:** 13 vias under the Ethernet chip sit 0.175 mm from the next pad. JLCPCB asks for 0.20 mm to a track and doesn't mention pads. The head still has no alignment marks of its own and relies on the ones on JLCPCB's rails.
+
+**Other boards:** BenchRF's and BenchPower's sessions pointed me to the screw holes. I sent six sessions what concerns their boards and added nine lessons to ai-pcb-design.
+
+**Still missing:** no program yet turns a recording into an image. The recorder and the focusing code exist separately, and joining them needs no hardware, so it is a good next step while you wait for parts.
+
+**What the order waits for:** the head still needs its three parts, the HMC431, ADL5380 and HHM1907B1. Look for them under Global Sourcing in your JLCPCB account. Everything is committed locally and not pushed.
+
+The full review is in `docs/reviews/2026-12-26-top-to-bottom.md`.
+
+Sources: [JLCPCB's capabilities](https://jlcpcb.com/capabilities/pcb-capabilities), read today.
