@@ -22,7 +22,7 @@ nobody has compared it by hand (READ_BY_HAND), a rating is below what the circui
 another stack-up than gen/stack.py, or the notes do not follow JLCPCB's order form line by line with a remark of 200 characters at most, or they choose
 impedance control and the zip has no impedance table (tools/check_order_notes.py; Jason, 2026-12-24). It orders nothing. After BenchRF's mfg/make_release.py.
 """
-import collections, csv, datetime, json, math, os, re, shutil, subprocess, sys, zipfile
+import collections, csv, datetime, json, math, os, re, shutil, subprocess, sys, tempfile, zipfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
@@ -68,8 +68,8 @@ def components():
         for f in kids(fl, "field") if fl else []:
             if val(kid(f, "name")) == "LCSC" and len(f) > 2:
                 code[ref] = val(f, 2)
-    os.makedirs(os.path.join(ROOT, "build"), exist_ok=True)
-    pos = os.path.join(os.path.join(ROOT, "build"), "pos.csv")
+    own = tempfile.TemporaryDirectory(prefix="pos-")                    # head/build/pos.csv was one file for both boards' releases: one that read while another wrote saw no parts (2026-12-26)
+    pos = os.path.join(own.name, "pos.csv")
     run(["pcb", "export", "pos", "--format", "csv", "--units", "mm", "--side", "both",
          "--use-drill-file-origin", "-o", pos, PCB])
     rows = []

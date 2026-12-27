@@ -178,7 +178,7 @@ CASES = [
     ("two nets exchanged on a pad", r"U8 pad 4 is on GND", dict(pcb=lambda: copy("net", pad_net("U8", "4", "GND")))),
     ("a board without its pours", r"no filled zones", dict(pcb=lambda: copy("bare", lambda t: re.sub(r"\(filled_polygon.*?\n\t\t\)", "", t, flags=re.S)))),
     ("a track drawn across another", r"KiCad's rules", dict(pcb=lambda: copy("short", lambda t: t.rstrip()[:-1] + '\t(segment (start 160 110) (end 240 140) (width 0.15) (layer "F.Cu") (net "GND"))\n)\n'), rules=True)),
-    ("the mask opened round the balls as KiCad's footprint has it", r"the solder mask: .*FAIL", dict(pcb=lambda: copy("mask", lambda t: once(t, "(solder_mask_margin 0.04)", "(solder_mask_margin 0.075)")))),
+    ("the mask opened round the balls as KiCad's footprint has it", r"the solder mask: .*FAIL", dict(pcb=lambda: copy("mask", lambda t: once(t, "(solder_mask_margin 0.04)", "(solder_mask_margin 0.075)")), mask=True)),
     ("the board saved again during the run", r"changed while the release was made", dict(pcb=lambda: copy("same"), plant=at("notes", during))),
     ("a netlist with another code", r"C101 has the code C1525", dict(netlist=lambda: copy("code", netlist_code("C101", "C1525"), R.BI.NETLIST))),
     ("the head's stack-up", r"job file says stack-up", dict(patch=patched(sys.modules["stack"], "STACKUP", lambda was: OTHER))),
@@ -191,7 +191,7 @@ CASES = [
 ]
 
 
-PARTS = 6
+PARTS = 8
 
 
 def together():
@@ -227,7 +227,7 @@ def main(argv):
     if argv[0] == "--part":
         k = int(argv[1])
         WORK, CASES, argv = "%s%d" % (WORK, k), part(k), []
-    bad, rules, plots = 0, R.rules, R.H.plotted
+    bad, rules, plots, mask, blind = 0, R.rules, R.H.plotted, R.H.mask, R.PC.blind
     before = {p: R.hashlib.sha256(open(p, "rb").read()).hexdigest() for p in (R.BI.PCB, R.BI.NETLIST)}
     for what, want, how in CASES:
         if argv and argv[0] not in what:
@@ -235,7 +235,9 @@ def main(argv):
         given = {k: how[k]() for k in ("pcb", "netlist") if k in how}
         undo = how["patch"]() if "patch" in how else lambda: None
         R.rules = rules if how.get("rules") else lambda B: ([], "not run here")
-        R.H.plotted = plots if how.get("plots") else lambda zpath, board: "not run here"      # ten seconds a time; it plants 14 faults of its own in every release
+        R.H.plotted = plots if how.get("plots") else lambda zpath, board: "not run here"      # it plants 14 faults of its own in every release,
+        R.H.mask = mask if how.get("plots") or how.get("mask") else lambda zpath: "not run here"                               # the mask's check 4,
+        R.PC.blind = blind if how.get("plots") else lambda *a: ([], 0)                                                         # and the placements' 1337: once here is enough
         try:
             R.build(out=os.path.join(WORK, "release"), plant=how.get("plant"), quiet=True, **given)
             said = None
