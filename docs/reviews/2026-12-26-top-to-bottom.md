@@ -4,7 +4,7 @@ Asked for by Jason (Prompt 38): "another big top to bottom design review yoursel
 [ai-pcb-design](https://github.com/gallicchio/ai-pcb-design) and with the sessions that review the other boards. Done by Claude Opus, who also made the design: **an author's review, not an outside one.**
 It looked where the earlier ones had not: at what each check leaves out, at the files that are sent, and at the moments between two states (a pack plugged in, a jack turned, a script run twice).
 
-**Result: the concept holds and no wrong pin or net was found. Two faults on the digitizer and one on the head were worth a change, and all are mended. Nothing is ordered, built or measured.**
+**Result: the concept holds and no wrong pin or net was found. Four faults on the digitizer and one on the head were worth a change, and all are mended. Nothing is ordered, built or measured.**
 
 ## Changed on the boards
 
@@ -14,6 +14,7 @@ It looked where the earlier ones had not: at what each check leaves out, at the 
 | 2 | digitizer | **The 3.3 V plane stood 0.21 mm from the wall of all four screw holes**, and the screws are at ground. The gate said "nothing but ground" but had not asked the planes. BenchPower's and BenchRF's sessions found the same on theirs | 0.5 mm; the gate asks every layer |
 | 3 | digitizer | The track `GNSS_MARK` ran under the USB connector's grounded shell with only solder mask between | It passes on the back, by one more via |
 | 4 | head | **The signal lines of five bench jacks (J6 to J10) ran out under the jacks' own grounded bases**, with only solder mask between | 20 pieces of silkscreen ink over them. The head's copper, mask, paste and holes are the same as before, compared as shapes |
+| 5 | digitizer | **The 2.5 V regulator U6 had 10.8 uF at its output; its data sheet allows 10**, what stands behind a bead included. Found the same evening by a hint of another board's session. The head's check had the rule, the digitizer's had not inherited it | C1011 is 1 uF; the rule is in both checks, each with a planted fault |
 
 ## Changed in the order
 
@@ -37,6 +38,7 @@ It looked where the earlier ones had not: at what each check leaves out, at the 
 | 13 vias in the Ethernet chip's pads stand 0.175 mm from the next pad on the outside; JLCPCB's page asks 0.20 to a track and names no pad | the copper gap is 0.10 mm, as allowed, and a hole that wanders by its ring stays in its own copper. [GATES.md](../../digitizer/docs/GATES.md) had claimed 0.20 everywhere and is corrected |
 | The head has no fiducials of its own | JLCPCB's rails, asked for on the form, carry them in the same copper; own ones are on the rev B list |
 | Ground pour on the head up to 8.4 mm from a via | at bare corners and supply test pads, no RF part within 9 mm |
+| The FPGA's design uses seven of the chip's eight clock trees | enough. The build stops above eight; since this evening it also asks whether every clock that was given a tree was routed on it (`gateware/check_clocks.py`): on another board one was not, and nothing said so |
 | The digitizer's coils saturate before their converters' limits act | only with a supply shorted on the board |
 | USB plugged in with the board off puts about 1 mA into the USB chip's reset pin | FTDI's own circuit |
 

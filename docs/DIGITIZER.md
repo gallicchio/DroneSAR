@@ -70,6 +70,8 @@ Many of the loads behind that are estimates, marked in the script.
   way is a slow start by its gate: more parts, and the diode conducts before the gate has any say. Changed 2026-12-26, before anything was ordered.
 - **The three coils saturate before their converters' current limits act** (L1 5.5 A, the limit 6.3 to 8.3; L2 2.4 to 3.0 and L3 4 to 5, the limits 3.7 to 5.1): only with a supply shorted on the board. They are moulded, so their inductance
   sags and does not collapse, and the limits still act cycle by cycle. In use L1 peaks at 3.3 A, and L2 and L3 carry 1.0 A and half their ripple. Larger coils would cost height under the head. Kept.
+- **The 2.5 V regulator (LP5907) allows 10 uF at its output, and what stands behind a bead counts.** It had 10.8. C1011 at the FPGA is 1 uF now, not C2001 behind the bead: with the bead C2001 makes a resonance, near 120 kHz as it is
+  (estimated from an ordinary bead's 0.35 uH) and near 245 with 1 uF, inside the echoes' band and on the clock's own supply. The head's circuit check had this rule and the digitizer's had not inherited it. Found 2026-12-26 by a hint of another board's session.
 - **USB does not power the board.** The USB chip runs from its 3.3 V, so programming needs the battery input as well.
 - **The reverse protection stands before the suppressor**, so a battery put in backwards blows no fuse: the transistor simply stays off.
 - **The head's 6 V has a switch** (TPS259470): off until the FPGA asks, limited to about 2.5 A, and off above 6.4 to 6.9 V, since the head stands 7.0 V. After that it may stay off

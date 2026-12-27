@@ -11203,7 +11203,7 @@
 				(justify right bottom)
 			)
 		)
-		(property "Value" "4u7"
+		(property "Value" "1u"
 			(at 158.49 115.92 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11250,7 +11250,7 @@
 				(justify left)
 			)
 		)
-		(property "LCSC" "C23733"
+		(property "LCSC" "C52923"
 			(at 161.29 115.57 0)
 			(hide yes)
 			(show_name no)

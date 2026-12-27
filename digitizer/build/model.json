@@ -3391,11 +3391,11 @@
    }
   },
   "C1011": {
-   "value": "4u7",
-   "type": "4u7",
+   "value": "1u",
+   "type": "1u",
    "block": "fpga",
    "dnp": false,
-   "lcsc": "C23733",
+   "lcsc": "C52923",
    "footprint": "0402",
    "pins": {
     "1": "2V5",

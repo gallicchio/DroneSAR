@@ -31,6 +31,7 @@ timeout 1800 nextpnr-ecp5 --25k --package CABGA256 --speed 6 --json build/$N.jso
 # what nextpnr lets pass (ai-pcb-design, guide/firmware/fpga-tools.md): broken hold times, a pad on a ball that is not ours, more global clocks than one corner of the chip has
 grep -i "hold/min time violation" $P.pnr.log && exit 1
 [ "$(grep -c "promoting clock net" $P.pnr.log)" -le 8 ] || { echo "more than 8 global clocks"; exit 1; }
+python3 check_clocks.py $P.pnr.log                # and every clock that was promoted has a tree of its own
 [ "$(grep -c "^LOCATE COMP" $LPF)" = "$(sed -n 's/.*TRELLIS_IO: *\([0-9]*\)\/.*/\1/p' $P.pnr.log | head -n 1)" ] || { echo "the pads in use are not the pins of $LPF"; exit 1; }
 grep -E "TRELLIS_FF:|TRELLIS_COMB:|Max frequency" $P.pnr.log | tail -n 9 | sed 's/^Info: *//'
 ecppack --compress $P.config $P.bit

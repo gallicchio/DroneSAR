@@ -397,7 +397,7 @@ def ldo_caps(c):
         total = 0.0
         for q in c.parts.values():
             if q.type.prefix == "C" and rail in q.net.values() and "GND" in q.net.values():
-                a, u, b = re.match(r"(\d+)([pnu])(\d*)", q.type.value).groups()
+                a, u, b = re.match(r"(\d+)([pnu])(\d*)", q.value).groups()
                 total += float(a + "." + (b or "0")) * unit[u]
         out.append((rail, total))
         if not 0.7 <= total <= 10:

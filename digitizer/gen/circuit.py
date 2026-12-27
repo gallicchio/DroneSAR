@@ -230,7 +230,7 @@ def brain(c):
     nets.update({"VCCIO" + b: "3V3" if v == "3.3" else "1V8D" for b, v in fpga.VOLTS.items()})
     c.add("U10", t, **nets)
     bypass(c, 1001, "1V1", [C("22u 10V", "0805"), C("4u7"), C("4u7")] + [C("100n")] * 6)
-    bypass(c, 1011, "2V5", [C("4u7"), C("100n"), C("100n")])
+    bypass(c, 1011, "2V5", [C("1u"), C("100n"), C("100n")])                 # not 4u7 (until 2026-12-26): with C602 and what FB20 leads to, U6 had 10.8 uF, and its sheet allows 10
     bypass(c, 1021, "3V3", [C("10u 10V", "0603"), C("4u7")] + [C("100n")] * 9)
     bypass(c, 1041, "1V8D", [C("4u7")] + [C("100n")] * 4)
     for k, (net, v) in enumerate((("PROGRAMN", "4k7"), ("INITN", "4k7"), ("DONE", "4k7"), ("TMS", "4k7"), ("TDI", "4k7"), ("FL_CS", "10k"), ("FL_D2", "10k"), ("FL_D3", "10k"))):
@@ -488,6 +488,18 @@ def settings(c):
         k = None if None in (a, b) else b / (a + b)
         if k is None or (lo33 - 0.4) * k * 0.99 < need or hi33 * k * 1.01 > lo25 + 0.2:
             say("clock buffer", "%s: %s of 3.3 V is not between %.2f and %.2f V" % (what, k, need, lo25 + 0.2))
+    # an LP5907 is stable with 0.7 to 10 uF at its output (lp5907 6.3): all of it, what stands behind a bead included (the head's check has the rule; here it was missing)
+    for ref, p in c.parts.items():
+        if p.type.value.startswith("LP5907"):
+            rails = {_nets(c, ref, "OUT")[0]}
+            rails |= {n for n, (parent, _) in c.derived.items() if parent in rails}
+            uf = 0.0
+            for q in c.parts.values():
+                if q.type.prefix == "C" and not q.dnp and "GND" in q.net.values() and rails & set(q.net.values()):
+                    m = re.match(r"(\d+)([pnu])(\d*)", q.value)
+                    uf += float(m.group(1) + "." + (m.group(3) or "0")) * {"p": 1e-6, "n": 1e-3, "u": 1.0}[m.group(2)]
+            if not 0.7 <= uf <= 10:
+                say("regulator's capacitors", "%s has %.1f uF on %s: an LP5907 wants 0.7 to 10" % (ref, uf, " and ".join(sorted(rails))))
     # diodes: none may conduct from one supply into another, except the one that is meant to
     for ref, p in c.parts.items():
         if sorted(q.name for q in p.type.pins) == ["A", "K"] and "LED" not in p.type.value:

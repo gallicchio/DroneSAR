@@ -25,6 +25,7 @@ THICK = {"F.Cu": 35e-6, "B.Cu": 35e-6}                  # m; the inner layers 15
 BARREL = RHO * 1.55e-3 / (np.pi * 0.25e-3 * 18e-6)      # a via's whole barrel, 18 um of plating (JLCPCB's figure for a mean): about 2 mohm
 LIMIT = 0.05                                            # V
 VIAS = []                                               # after solve(): [(A, x, y)] of every via, the fullest first
+DENSEST = 2.0                                           # A/mm of inner copper, 15 um thick, all loads at once: as sim/digitizer_supply_drop.py asks. Not asked here until 2026-12-26
 DENSE = []                                              # after solve(): [(A/mm, layer, x, y)], the most in the copper of each layer; the outer layers' halved, they are twice as thick
 CROWD = lambda ref, pins: 1.5 if pins < 5 else 0.3      # mm round the middle of a source's or load's pad where the current crowds into the pad itself, whose size is the maker's (the power switches' are 2.4 mm long and 0.3 wide: half of that and 0.3); a ball's is small  # noqa: E731
 # net: (where the current comes in, {load: amperes})
@@ -142,9 +143,10 @@ def main():
     print("%-6s %.2f A: worst at %s, %.1f mV; %s" % (net, sum(amps.values()), worst, -1e3 * drop[worst],
                                                   ", ".join("%s %.1f" % (r, -1e3 * v) for r, v in sorted(drop.items(), key=lambda q: q[1])[1:5])))
     print("       the fullest vias: %s" % ", ".join("%.2f A at (%.1f, %.1f)" % q for q in VIAS[:3]))
+    print("       the densest copper: %.2f A/mm on %s at (%.1f, %.1f)%s" % (*DENSE[0], "  TOO NARROW" if DENSE[0][0] > DENSEST else ""))
     if lost:
         print("       NOT REACHED: %s" % ", ".join(sorted(set(lost))))
-    return 1 if lost or -drop[worst] > LIMIT or (VIAS and VIAS[0][0] > MOST) else 0
+    return 1 if DENSE[0][0] > DENSEST or lost or -drop[worst] > LIMIT or (VIAS and VIAS[0][0] > MOST) else 0
 
 
 if __name__ == "__main__":

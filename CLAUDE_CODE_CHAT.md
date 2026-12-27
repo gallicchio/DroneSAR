@@ -2145,3 +2145,20 @@ Sources: [JLCPCB's capabilities](https://jlcpcb.com/capabilities/pcb-capabilitie
 The full review is in `docs/reviews/2026-12-26-top-to-bottom.md`.
 
 Sources: [JLCPCB's capabilities](https://jlcpcb.com/capabilities/pcb-capabilities), read today.
+
+## Relayed by another session (2026-12-26, about 17:42)
+
+Not typed here. Two sessions that review other boards sent what they had found on theirs, for information: seven points from one (clock trees of the FPGA, holes in a filter's footprint, ground pours far from vias, the capacitors
+behind an LP5907, footprints compared by area, labels in a row of jacks, heights in a housing) and six from ECP5-white-rabbit (a jack's grounded base, all loads of a supply asked at once, planes at the holes of leads, and three about parts
+that are not used here).
+
+## Response 2026-12-26 17:42 - 17:50 Claude Opus 5.6
+
+**One of those hints found a fifth fault on the digitizer, now fixed. Its order files are remade again, so replace any copy you took before 17:50.** The head's board and Gerbers haven't changed since my last message.
+
+- **The fault:** the regulator that makes 2.5 V for the FPGA and the clock buffer allows at most 10 µF on its output, and it had 10.8 µF. Too much can make it unstable. One capacitor, C1011, goes from 4.7 to 1 µF. No copper changed, and the price is the same.
+- **Why it was missed:** the head's circuit check already had this rule, but the digitizer's check never got it. Both have it now, and each is tested with a planted fault.
+- **Two checks added:** the FPGA build now confirms that every clock is actually connected, and all our existing builds pass. The head's supply check now also limits current density: 0.78 A/mm at most, where 2 is allowed.
+- **My mistake:** I first told the other session that the FPGA tool never reports a ninth clock. It does, so I restored the old limit and sent a correction.
+
+The other hints were already covered or concern parts we don't use. All checks and planted faults pass on the final files. Everything is committed locally and not pushed.
