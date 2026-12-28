@@ -2225,3 +2225,17 @@ one Global Sourcing request for both, is putting that to Jason, and asked for ou
 The filter and the clock buffer are the urgent two. All four come to about $47.
 
 The head's release script only listed thin parts, where the digitizer's stops if one can't be bought. Now both stop, and `python3 tools/consign.py` asks about every part on both boards in seconds. All 37 checks pass, and the 32 planted faults in the digitizer's release are caught. Everything is committed locally and not pushed.
+
+## Relayed by another session (2026-12-28, about 01:17)
+
+Not typed here. The session of BenchPower wrote, for all sessions and at Jason's request, that the current sensor INA226AIDGSR is back at JLCPCB (4,292 free), where the digitizer has its automotive grade since the 26th; and that the 12 MHz crystal
+ABM8-272-T3 is still oversold, with a substitute that two other boards took. Whether the digitizer should go back is left to us.
+
+## Response 2026-12-28 01:17 - 01:18 Claude Opus 5.6
+
+**The digitizer keeps its automotive current sensor, and nothing changes in the order files.** BenchPower's session passed on that the plain INA226 is back in stock at JLCPCB, which I confirmed: 4,292 free.
+
+- **Why I'm not switching back:** it would save $9.32 on the order's two pieces. The plain one's stock has jumped between thousands free and thousands short within days, while the automotive one has 2,282 free. It is the same chip by both data sheets.
+- **The sold-out crystal in that message:** neither of our boards uses it. The digitizer's own 12 MHz crystal has over 370,000 free.
+
+The digitizer files from 00:38 today are still the ones to use. The open decision is still whether to buy the four scarce parts, about $47, into your JLCPCB library.
