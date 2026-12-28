@@ -856,7 +856,7 @@
    "type": "120R 6A",
    "block": "head supply",
    "dnp": false,
-   "lcsc": "C337884",
+   "lcsc": "C710515",
    "footprint": "Inductor_SMD:L_1206_3216Metric",
    "pins": {
     "1": "V6",

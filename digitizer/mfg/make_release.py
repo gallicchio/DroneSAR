@@ -267,21 +267,7 @@ def values(smt, refresh):
     return bad + H.ratings(milli, C, ask)
 
 
-def ask(codes):
-    """Every answer older than an hour is asked again, four at a time. A free number can change by hundreds in hours (2026-12-25: the FT2232HL from 100 fewer than none to 893,
-    the INA226 from 804 to 39), and a part of which there were plenty this morning is not asked after by a rule that looks at the thin ones."""
-    now = datetime.datetime.now().astimezone()
-    old = [c for c in sorted(set(codes)) if (now - datetime.datetime.fromisoformat(jlc_api.by_code(c)[1])).total_seconds() > 3600]
-    if old:
-        parts_survey.fetch(old, refresh=True, page=5)
-
-
-def supply(c, a_board, boards):
-    """(record, when it was asked, how many are free, how many an order must take). "Free" is the shelf less what other orders hold; an order can have no more."""
-    p, ts = jlc_api.by_code(c)
-    p = p or {}
-    shelf = int(p.get("stockCount") or 0)
-    return p, ts, min(shelf, int(p["canPresaleNumber"]) if p.get("canPresaleNumber") is not None else shelf), max(jlc_api.order_qty(p, a_board * boards), int(p.get("leastPatchNumber") or 0))
+ask, supply = parts_survey.fresh, parts_survey.supply    # the same question for both boards since 2026-12-28
 
 
 def stock(smt, assembled):

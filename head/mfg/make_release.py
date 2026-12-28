@@ -28,7 +28,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(os.path.dirname(ROOT), "tools"))
 sys.path.insert(0, os.path.join(ROOT, "gen"))
-import kienv, jlc_api, jlc_rotation, order_form, check_order_notes, release_age, fit_pdf  # noqa: E401
+import kienv, jlc_api, jlc_rotation, order_form, check_order_notes, release_age, fit_pdf, parts_survey  # noqa: E401
 import circuit as CI
 import lib
 import board_info as BI
@@ -671,6 +671,18 @@ FEES = dict(setup=25.75, stencil=8.27, markup=1.0066, feeder=2.7006, smt_pad=0.0
 DUTY, SHIPPING = 0.35, 35.0                             # collected by JLCPCB (DDP); UPS, est. 25 to 40
 
 
+def short(smt, assembled, supply=parts_survey.supply):
+    """The parts of which JLCPCB has fewer free than the order takes, but for those that are sent in. The digitizer's release has asked this since 2026-12-25; this one only listed the thin
+    ones in its notes, until a bead of the digitizer went from 11,605 free to none in two days (2026-12-28)."""
+    sent, out = {i.type.lcsc for i in CI.build().parts.values() if i.type.mpn in lib.CONSIGN}, []
+    for c, n in collections.Counter(r["lcsc"] for r in smt if r["lcsc"] not in sent).items():
+        p, ts, free, buy = supply(c, n, assembled)
+        if free < buy:
+            out.append("%s %s (%s): %d free of %d on the shelf, %d to buy, asked %s" % (c, p.get("componentModelEn"), ",".join(r["ref"] for r in smt if r["lcsc"] == c), free, p.get("stockCount") or 0, buy,
+                                                                                    ts[:16].replace("T", " ")))
+    return out
+
+
 def money(smt, boards, assembled, refresh):
     """[(line, US$)] of an order, the total last; and per code its line for cost_estimate.csv."""
     k = RP.W * RP.H / 100 / ECP5_AREA * boards / 5.0
@@ -803,10 +815,19 @@ def main(argv):
     if nocode:
         raise SystemExit("FAILED: parts without an LCSC code: %s" % ", ".join(nocode))
     smt, by = write_bom(rows)
+    parts_survey.fresh({r["lcsc"] for r in smt})
     bad, unasked = code_value_check(smt, refresh)
     bad += ratings(smt)
     if bad or unasked:
         raise SystemExit("FAILED: LCSC codes that do not match the schematic, or were not answered for:\n  " + "\n  ".join(bad + unasked))
+    gone = short(smt, assembled)
+    if gone:
+        raise SystemExit("FAILED: not enough to be had: buy and send it, or change it:\n  " + "\n  ".join(gone))
+    def one_less(c, n, b):                                                # and would it be seen?
+        p, ts, _, buy = parts_survey.supply(c, n, b)
+        return p, ts, buy - 1, buy
+    if not short(smt, assembled, one_less):
+        raise SystemExit("FAILED: the check of the shelf does not find a part that is one short")
     fp_verdict, fits = footprint_check(refresh)          # before the CPL: it says where JLCPCB's origins are
     print(lands(os.path.join(OUT, "FOOTPRINT_CHECK.txt"), PCB, os.path.join(ROOT, "gen", "lands.json")))
     wrong = laid_down(smt, fits)

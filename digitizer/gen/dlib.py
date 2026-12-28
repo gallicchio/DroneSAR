@@ -208,7 +208,9 @@ def coil(value, mpn, lcsc, footprint):
 
 
 def bead(kind):
-    lcsc, mpn, fp = {"120R 6A": ("C337884", "BLM31KN121SN1L", "Inductor_SMD:L_1206_3216Metric"),
+    """The 6 A bead is in its automotive grade: the plain BLM31KN121SN1L (C337884) went from 11,605 free on 2026-12-26 to 1,456 fewer than none on 2026-12-28. Murata's sheets give both
+    the same ratings (120 ohm, 6 A at 85 C, 4 A at 125, 9 mohm at most) and the same body; JLCPCB's listing says 20 mohm, which is wrong."""
+    lcsc, mpn, fp = {"120R 6A": ("C710515", "BLM31KN121SH1L", "Inductor_SMD:L_1206_3216Metric"),
                      "220R 2A": ("C85840", "BLM21PG221SN1D", "Inductor_SMD:L_0805_2012Metric"),
                      "600R": ("C85833", "BLM18KG601SN1D", "Inductor_SMD:L_0603_1608Metric")}[kind]
     p = two_pin("FB", kind, lcsc=lcsc)

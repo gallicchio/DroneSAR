@@ -25,7 +25,7 @@ DIV6, DIV3 = 100, 50                                    # the 6 V converter at 5
 # the 6 V converter
 L1, L1_DCR, L1_SAT = 10e-6, 0.068, 5.5                  # FXL0630-100-M: H, ohm, A
 C1, C1_ESR = 4 * 13e-6, 0.002 / 4                       # four 22 uF 25 V 1210 X7R; 13 uF each left at 6.2 V, cold and old: est.
-L2, L2_DCR = 0.15e-6, 0.009                             # BLM31KN121SN1L, a bead of 120 ohm at 100 MHz: its inductance well below that, est.
+L2, L2_DCR = 0.15e-6, 0.009                             # BLM31KN121SH1L, a bead of 120 ohm at 100 MHz: its inductance well below that, est.
 C2, C2_ESR = 2 * 13e-6, 0.002 / 2                       # two more after it, at the head's switch
 GMEA, GMPS, VREF = 350e-6, 17.0, 0.8                    # S, A/V, V
 RC, CC, CP = 22.1e3, 4.7e-9, 22e-12                     # the compensation: ohm, F, F

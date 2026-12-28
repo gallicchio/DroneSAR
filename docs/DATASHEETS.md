@@ -58,7 +58,7 @@ Read on 2026-12-24 unless a row says otherwise. "Another board" means that the p
 | Coils FXL0630-100-M, FXL0420-4R7-M, -2R2-M | `fxl0630_C167223.pdf` (the whole series) | 10 uH: 68 milliohm, saturates at 4.9 A at least, 3.8 A for heat; peak here 3.3, load 2.8. 4.7 uH: 2.4 and 2.2 A, load 1.0. 2.2 uH: 4.0 and 3.8 A, load 1.0 |
 | Crystals X322525MOB4SI, X322512MSB4SI | `x322525mob4si_C9006.pdf` (the series), the listing for each load | 25 MHz: 12 pF, 50 ohm; the Ethernet chip allows 50, and 18 pF a side with some 3 of stray is 12. 12 MHz: 20 pF, 80 ohm; 27 pF a side is FTDI's own drawing |
 | SMDJ26A, B560C, BZT52C12, B5819W | by name | 26 V stand-off, 28.9 to 31.9 V breakdown, 42.1 V at 71.3 A; 60 V 5 A; 11.4 to 12.6 V at 5 mA; 40 V 1 A, 0.6 V at 1 A |
-| Beads BLM31KN121SN1, BLM21PG221SN1 | `blm31kn121_C337884.pdf`, `blm21pg221_C85840.pdf` | 6 A at 85 C, 4 A at 125 C; 2 A and 1.25 A |
+| Beads BLM31KN121SH1, BLM21PG221SN1 | `blm31kn121sh1_C710515.pdf`, `blm21pg221_C85840.pdf`; `blm31kn121_C337884.pdf`, the plain grade until 2026-12-28 | 6 A at 85 C, 4 A at 125 C, 9 mohm at most, body 3.2 x 1.6 x 1.6 mm, the same in both grades; 2 A and 1.25 A |
 | Bead BLM18KG601SN1D | `blm18kg601_C85833.pdf` | 600 ohm, 1.3 A, 0.15 ohm. Until 2026-12-25 a 200 mA bead stood here, and the Ethernet chip behind it may take 200 (an estimate: its sheet gives no supply current) |
 
 ## Parts on the antenna panel, DroneSAR-A

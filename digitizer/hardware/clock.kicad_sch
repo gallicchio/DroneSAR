@@ -6,7 +6,7 @@
 	(paper "A3")
 	(title_block
 		(title "DroneSAR-D: one clock, and what the converters share")
-		(date "2026-12-26")
+		(date "2026-12-28")
 		(rev "A")
 		(company "Jason Gallicchio with Claude")
 		(comment 1 "Drawn by digitizer/gen/sheet_clock.py from the circuit: a view, not the source")

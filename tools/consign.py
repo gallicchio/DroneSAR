@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Which parts must Jason still buy and send to JLCPCB for this project? Asked of the circuit and of JLCPCB's shelf, now.
 
-    python3 tools/consign.py             one line a part: NEEDED, CHECK, NOT NEEDED or shelf ok, and why (10 s, network)
+    python3 tools/consign.py             one line a part: NEEDED, CHECK, NOT NEEDED or shelf ok, and why (half a minute, network)
     python3 tools/consign.py --offline   the same without JLCPCB's stock (1 s)
     python3 tools/consign.py --lab       the parts that Jason solders himself and has sent to the lab: STILL TO BUY (exit 3) or NOTHING TO BUY (0); no network
     python3 tools/consign.py --test      can each answer come out? (no network)
@@ -23,6 +23,7 @@ STATE = {"HMC431LP4ETR": (3, "to buy"), "ADL5380ACPZ-R7": (5, "to buy"), "HHM190
 # what Jason solders himself: number -> how many to buy, spares among them. The covers go with their frames, one each.
 LAB = {"132322": 10, "BMI-S-205-F": 6, "BMI-S-205-C": 6, "BMI-S-203-F": 3, "BMI-S-203-C": 3, "PZ254V-12-40P": 3}
 LAB_BOUGHT = {}                                         # number -> how many were bought, as {"132322": 10}
+FEW = 1000                                              # fewer free than this: shown
 ORDERED_D = ""                                          # the same for the digitizer. It consigns nothing (2026-12-25); its short and thin parts are asked of its own release script
 THIN = {"LMX2491RTWR": 3, "LFCN-6000+": 3}                # on JLCPCB's shelf, but few: how many must be free there, one spare among them, or they are sent in too
 
@@ -124,6 +125,18 @@ def main():
             continue
         n = free(code)
         print("%-10s %-15s %-8s %s" % ("shelf ok" if n >= want else "NEEDED", mpn, code, "%d free at JLCPCB, %d wanted%s" % (n, want, "" if n >= want else ": the shelf no longer covers it")))
+
+    if "--offline" not in sys.argv and not ORDERED:                             # and every other line of the head: a part of which there were 11,605 was gone two days later (2026-12-28)
+        import parts_survey
+        count = {}
+        for t in parts:
+            if t.lcsc and t.mpn not in lib.CONSIGN and t.mpn not in lib.HAND and t.mpn not in THIN:
+                count[t.lcsc] = count.get(t.lcsc, 0) + 1
+        parts_survey.fresh(count)
+        for code, n in sorted(count.items()):
+            p, _, left, take = parts_survey.supply(code, n, BOARDS)
+            if left < max(FEW, 20 * take):
+                print("%-10s %-15s %-8s %d free at JLCPCB, %d to buy%s" % ("shelf ok" if left >= take else "NEEDED", p.get("componentModelEn"), code, left, take, "" if left >= take else ". Buy and send it, or change it"))
 
     if "--offline" not in sys.argv:
         print("the digitizer (digitizer/mfg/make_release.py --shelf):" + (" ordered on %s, nothing is needed" % ORDERED_D if ORDERED_D else ""), flush=True)

@@ -58,6 +58,23 @@ def fetch(keywords, refresh=False, page=15):
     return out
 
 
+def fresh(codes, hours=1.0):
+    """Every answer older than an hour is asked again, four at a time. A free number can change by hundreds in hours (2026-12-25: the FT2232HL from 100 fewer than none to 893,
+    the INA226 from 804 to 39), and a part of which there were plenty this morning is not asked after by a rule that looks at the thin ones (the bead BLM31KN121SN1L: 11,605 free
+    on 2026-12-26, 1,456 fewer than none two days later). The age is read from the cache: asking by_code for it asked one by one whatever was older than a day, two minutes for a board."""
+    old = [c for c in sorted(set(codes)) if time.time() - (J._cache.get("s:5:%s" % c) or {}).get("fetched_epoch", 0) > hours * 3600]
+    if old:
+        fetch(old, refresh=True, page=5)
+
+
+def supply(code, a_board, boards):
+    """(record, when it was asked, how many are free, how many an order must take). "Free" is the shelf less what other orders hold; an order can have no more."""
+    p, ts = J.by_code(code)
+    p = p or {}
+    shelf = int(p.get("stockCount") or 0)
+    return p, ts, min(shelf, int(p["canPresaleNumber"]) if p.get("canPresaleNumber") is not None else shelf), max(J.order_qty(p, a_board * boards), int(p.get("leastPatchNumber") or 0))
+
+
 def rows(parts, minstock=0):
     r = []
     for p in parts:

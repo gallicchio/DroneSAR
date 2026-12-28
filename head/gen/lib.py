@@ -331,7 +331,7 @@ def from_json(key, ep, footprint=None):
 
 
 def adl5380():
-    CONSIGN["ADL5380ACPZ-R7"] = "4 in stock at JLCPCB on 2026-12-23, two a board"
+    CONSIGN["ADL5380ACPZ-R7"] = "none free at JLCPCB on 2026-12-28 (3 on 2026-12-26), two a board"
     return from_json("adl5380", "25")
 
 
