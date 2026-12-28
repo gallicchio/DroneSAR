@@ -45,14 +45,17 @@ whether each is still needed; `~/pcbs/CONSIGNMENT.md` gathers them with those of
 | part | a board | buy | why not from JLCPCB | from |
 |---|---|---|---|---|
 | HMC431LP4ETR | 1 | 3 | 2 in stock | DigiKey, $29.99; Newark had 37 |
-| ADL5380ACPZ-R7 | 2 | 5 | 4 in stock, 3 free | DigiKey, $17.96 |
+| ADL5380ACPZ-R7 | 2 | 5 | none free (2026-12-28; 3 on 2026-12-26) | DigiKey, $17.96; from 10 $14.27, so ten cost less than eight. CostasLink-FMC's rev C takes 3 of the same: one purchase could serve both |
 | HHM1907B1 | 4 | 12 | 7 in stock, 6 free | DigiKey, $0.22 from 10 |
 | Amphenol 132322 | 4 | 10 | soldered by hand (2026-12-24): they stand past two adjacent edges, where JLCPCB rails two opposite ones, and they had 1 | Digi-Key ACX1652-ND: $10.49, from 10 $8.92, from 50 $7.96 (2026-12-26, asked by BenchRF, which takes 76: buy together) |
 | Laird BMI-S-205-F and its cover -C | 2 | 6 | soldered by hand after the first tests | DigiKey, about $1.90 the pair |
 | Laird BMI-S-203-F and its cover -C | 1 | 3 | the same | DigiKey, about $2.07 the pair |
 | 2 x 20 header, 2.54 mm (PZ254V-12-40P or any like it) | 1 | 3 | on the back: a second assembly side costs more than soldering it | any |
 
-Watch: LMX2491 (44 in stock), LFCN-6000+ (18).
+**Going from the shelf while the order waits** (free on 2026-12-26 in the morning, and at 00:30 on 2026-12-28): the filter LFCN-6000+ 14, then 6; the synthesizer LMX2491 37, then 35; the ESD diode
+ESD103-B1-02EL 75, then 74; on the digitizer the clock buffer CDCLVD1204RGTR 660, then 49 (its twin on a small reel, CDCLVD1204RGTT, C701728, has 10). The three parts above take weeks to arrive, and
+these may not last so long. Parts in stock can be bought into the account's own library at JLCPCB, where they stay ours and are used by the later order; they are not taken back. Three of each of the
+first two and of the clock buffer, and five diodes, are about $47: **Jason's choice, and advised.** `python3 tools/consign.py` asks for every line of both boards (half a minute).
 
 **Two ways to get the first three to JLCPCB** (its [help](https://jlcpcb.com/help/article/how-to-use-jlcpcb-global-sourcing-parts-service) [pages](https://jlcpcb.com/help/article/how-to-consign-parts-to-jlcpcb), read 2026-12-26; the terms side by side are in
 ai-pcb-design's `guide/parts/sourcing-and-choosing.md`):

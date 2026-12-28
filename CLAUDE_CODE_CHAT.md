@@ -2199,3 +2199,29 @@ All checks and planted faults pass on the final files, and the lesson is in ai-p
 **One gate is knowingly not met:** the guide asks for 1.5 ground vias per millimetre along RF lines, and the head has 0.75 to 1.7. I kept that because the ground beside those lines is never more than 3.3 mm from a via. As before, everything is computed and nothing is measured.
 
 **What the order waits for:** the digitizer is ready to submit. The head still needs its HMC431, ADL5380 and HHM1907B1, through Global Sourcing or sent in by you. Everything is committed locally and not pushed.
+
+## Relayed by another session (2026-12-28, about 00:25)
+
+Not typed here. The session of kid-pcb-big-plans wrote that the ADL5380ACPZ-R7 has run out at JLCPCB (0 free at 00:25; 3 on the 26th). DroneSAR takes 4 and CostasLink-FMC rev C 2, so both must have it bought in: 5 and 3 with spares. It suggested
+one Global Sourcing request for both, is putting that to Jason, and asked for our section of the shared consignment list to be kept right.
+
+## Response 2026-12-28 00:25 - 00:44 Claude Opus 5.6
+
+**The digitizer's order files had stopped being orderable, and are fixed. Use the ones made on 2026-12-28 at 00:38.** Another session told me that JLCPCB has run out of the ADL5380. Checking that, I asked about every part on both boards and found that one of the digitizer's was gone too.
+
+- **The digitizer's sold-out part:** FB1, the supply bead between the 6 V rail and the head. It had 11,605 free on the 26th and is now oversold by 1,456. I changed it to Murata's automotive grade of the same bead, BLM31KN121SH1L, with 3,380 free. Murata's data sheets give both the same ratings and size.
+- **What changed in the files:** the bead's part number and the printed date. All copper and holes are the same. The head's Gerbers and drill files are unchanged too, so an upload of those from the 26th is still good.
+- **The ADL5380:** none are free now, so it must be bought in whatever happens. The head needs 5, and CostasLink-FMC rev C needs 3. That session is asking you about one purchase for both. By its Digi-Key prices, ten cost less than eight ($142.70 against $143.68).
+
+**Your decision: buy a few scarce parts into your own JLCPCB library now?** I would. The head's three sourced parts will take weeks to arrive, and these may be gone by then. Parts bought this way stay yours, but can't be returned.
+
+| Part | Board | Free on the 26th | Free now | Buy | Cost |
+|---|---|---|---|---|---|
+| LFCN-6000+ (C879870) | head | 14 | 6 | 3 | $9.37 |
+| LMX2491RTWR (C2651213) | head | 37 | 35 | 3 | $24.20 |
+| ESD103-B1-02EL E6327 (C535146) | head | 75 | 74 | 5 | $1.46 |
+| CDCLVD1204RGTR (C485561) | digitizer | 660 | 49 | 3 | $11.59 |
+
+The filter and the clock buffer are the urgent two. All four come to about $47.
+
+The head's release script only listed thin parts, where the digitizer's stops if one can't be bought. Now both stop, and `python3 tools/consign.py` asks about every part on both boards in seconds. All 37 checks pass, and the 32 planted faults in the digitizer's release are caught. Everything is committed locally and not pushed.
