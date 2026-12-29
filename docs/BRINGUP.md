@@ -69,6 +69,8 @@ On an edge jack hold the body with a second wrench whenever a nut is turned, or 
 
 About 0.8 A from V6 with the amplifier off (its typical values added up). Much more: something is in backwards or shorted. Much less: a receiver chip is not soldered under its middle.
 The 5 V regulator for the receivers carries 0.82 of its 1 A: **feel it, then measure its drop and its temperature** with the fan off and on.
+With V12 at 25 V, look at TP5 with an oscilloscope as well as a meter: the 9 V regulator's two input capacitors keep an estimated 1.5 to 2.6 uF at that voltage, where
+its data sheet recommends 2.2 (`sim/tolerance.py`). Its output capacitor is what keeps it stable, so nothing is expected; it is the one place where the estimate is thin.
 
 **2. The I2C parts.** The identity chip, the thermometer (0x48) and the monitor converter (0x49) answer. The converter's readings of V6 and 9 V, each a third of the truth, agree with a voltmeter. This proves the header, the pull-ups and your bit shifting.
 
@@ -125,6 +127,9 @@ the top, with a jump of 52 MHz at each start: found by running the register tabl
   each one's inputs is the first cure (`sim/if_stability.py`).
 - Load on the jack: noise of **495 nV/rtHz across a pair at the header** around 1 MHz, 248 on a bench jack. That is the 2.9 dB noise figure. (The first version said 324: it counted one
   sideband, and each of I and Q carries both. A healthy board would have read as 6.6 dB.)
+- **The noise figure is the noise and the gain together.** A receiver with little gain reads *less* noise at the header and is the worse one: divide the noise by the gain
+  that the -60 dBm line showed. From the parts' limits a board may lie anywhere from 2.7 to 8.4 dB, and 95 in 100 under 4.8 (`sim/tolerance.py`): 1 dB of noise figure is
+  1 dB of every image, so write the number on the board.
 - **Signal into receive jack 1, read receiver 2**: both live in one can. 40 dB down or better.
 - Covers on: do it again. Anything that changes is worth a note.
 

@@ -170,7 +170,9 @@ What it reported, filed here the same hour; the first four were checked again in
 
 - **The two limits as settings of the board.** 4 dB and 8 dB are fixed numbers, right for a typical amplifier. Its gain varies by
   6.5 dB from part to part, so each board's own limits come from its bring-up (step 7) and belong in two registers that the
-  driver writes from the board's calibration memory.
+  driver writes from the board's calibration memory. How much it matters (`sim/tolerance.py`, 2026-12-28, from the parts' limits): with
+  the fixed 4 dB, 84 boards in 100 reach 100 mW over the whole sweep and 28 reach 250 mW, where 100 and 83 would with their own number; and
+  the strongest board sends 2 W at 4 dB, so the fixed floor does not protect it either.
 
 - **The I2C to the head's thermometer, slow ADC and serial-number memory.** On the bench a USB adapter or the Raspberry Pi
   reads them. The rule that nothing moves on I2C during a sweep will be the controller's to keep when it is added.
