@@ -1,4 +1,5 @@
 """What the tutorial's figures share: colours, letters, waves drawn into Blender's stills by each pixel's own ray, and GIFs."""
+import itertools
 import os
 import subprocess
 
@@ -165,11 +166,11 @@ def shot(fig):
     return np.asarray(fig.canvas.buffer_rgba())[..., :3].copy()
 
 
-def gif(name, frames, fps=12, colours=200, dither="bayer:bayer_scale=4", hold=0, folder=None):
+def gif(name, frames, fps=12, colours=200, dither="bayer:bayer_scale=4", hold=0, folder=None, film_too=True):
     """Frames (h, w, 3), bytes or 0..1, to docs/images/sar/<name>.gif (or to folder) with one palette for all of it."""
     frames = [f if f.dtype == np.uint8 else (np.clip(f, 0, 1) * 255 + 0.5).astype(np.uint8) for f in frames]
     frames += [frames[-1]] * hold
-    if K > 1:
+    if K > 1 and film_too:
         film(name, frames, fps)
         frames = [f.reshape(f.shape[0] // K, K, f.shape[1] // K, K, 3).mean((1, 3)).round().astype(np.uint8) for f in (g[:g.shape[0] // K * K, :g.shape[1] // K * K] for g in frames)]
     h, w = frames[0].shape[:2]
@@ -186,17 +187,21 @@ def gif(name, frames, fps=12, colours=200, dither="bayer:bayer_scale=4", hold=0,
 
 def film(name, frames, fps, folder=None):
     """The same frames whole, as docs/slides/<name>.mp4: H.264, which every program for slides plays. The last frame stands for two seconds, so that a film that is not looped ends on its picture."""
-    h, w = frames[0].shape[:2]
+    frames = iter(frames)                               # a list, or frames made one at a time: a long film at this size does not fit in memory
+    first = next(frames)
+    h, w = first.shape[:2]
+    n = 0
     out = os.path.join(folder or SLIDES, name + ".mp4")
     p = subprocess.Popen(["nice", "ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "%dx%d" % (w, h), "-r", str(fps), "-i", "-", "-vf",
                           "pad=ceil(iw/2)*2:ceil(ih/2)*2:color=white,tpad=stop_mode=clone:stop_duration=2", "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-pix_fmt", "yuv420p",
                           "-movflags", "+faststart", out], stdin=subprocess.PIPE)
-    for f in frames:
+    for f in itertools.chain([first], frames):
         p.stdin.write(f.tobytes())
+        n += 1
     p.stdin.close()
     if p.wait():
         raise SystemExit("ffmpeg failed on " + name)
-    print("%-26s %4d x %d, %3d frames, %.2f MB" % (name + ".mp4", w, h, len(frames), os.path.getsize(out) / 1e6), flush=True)
+    print("%-26s %4d x %d, %3d frames, %.2f MB" % (name + ".mp4", w, h, n, os.path.getsize(out) / 1e6), flush=True)
 
 
 def png(name, fig=None, img=None, colours=None):

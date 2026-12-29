@@ -459,6 +459,10 @@ edge; the receivers stand east of it, with their jacks on the east edge. The col
   the filters: so the switch chops it at 500 kHz, and it arrives in the middle of the echoes' band, where it is a known signal to compare the two receivers by.
 - **Supplies and logic stay south**, where the connector to the digitizer is, on the back.
 
+[![One sweep's way round the board's own copper: the clock, the sweep out to the jacks and across to the mixers, a sample along the back, the echoes in, the tones away](docs/images/board/journey.gif)](docs/slides/journey.mp4)
+
+*Follow one sweep. The order in which the copper lights is its distance along the copper from where each signal begins; it shows where things go, not how fast. The last frame, as a still to put beside the circuit's diagram:*
+
 [![The same board, larger, with every block of the circuit's diagram named where it stands](docs/images/board/path.png)](docs/images/board/path.png)
 
 ### 2. A line is a strip over a ground

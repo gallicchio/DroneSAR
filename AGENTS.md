@@ -139,6 +139,7 @@ each step himself.
     python3 tutorial/anim_circuit.py its film: delay becomes pitch (docs/images/circuit/delay.gif, docs/slides/delay.mp4; a minute)
     $EM tutorial/board_shapes.py     the head's copper read from its KiCad file, by what each net carries. **Run it after the head's board changes**, then:
     python3 tutorial/fig_board.py [tour path five]; python3 tutorial/fig_layout.py [line opening cans heat gates]    the third tutorial's pictures (docs/images/board)
+    python3 tutorial/anim_board.py   its film: one sweep's way round the board's own copper, lit in the order of its distance along the copper (docs/images/board/journey.gif, docs/slides/journey.mp4; two minutes)
     python3 tutorial/slides_index.py docs/SLIDES.md: every picture and film with what it is there to say. **A new picture needs its row there**
     python3 tutorial/radar.py test   the simulated radar against a direct sum and the radar equation (5 s). Without test: the farm's samples and image; passes: sixteen heights
     python3 tutorial/check_numbers.py    every number the three tutorials give, computed, and whether README.md still says so (10 s). **Run it after a change of the sweep, the antennas, the flight, a level

@@ -66,6 +66,7 @@ headline, and the small print in a corner says what kind of number it shows. **N
 | | says | files |
 |---|---|---|
 | <a href="images/board/tour.png"><img src="images/board/tour.png" width="300"></a> | The board is the block diagram bent once round, with seven reasons for where things stand. | [PNG](images/board/tour.png) 2560 × 1440<br>[SVG](slides/tour.svg) |
+| <a href="images/board/journey.gif"><img src="images/board/journey.gif" width="300"></a> | Follow one sweep round the board's own copper: the clock, the sweep out and across, a sample along the back, the echoes in, the tones away to the digitizer. | [MP4](slides/journey.mp4)<br>[GIF](images/board/journey.gif) 1280 × 720 |
 | <a href="images/board/path.png"><img src="images/board/path.png" width="300"></a> | Every block of the diagram, where it stands: to put beside the circuit's page. | [PNG](images/board/path.png) 2560 × 1440<br>[SVG](slides/path.svg) |
 | <a href="images/board/line.png"><img src="images/board/line.png" width="300"></a> | A 50 Ω line is a strip 0.32 mm wide over a ground 0.2 mm below; the wave travels in the glass between. | [PNG](images/board/line.png) 2560 × 1320<br>[SVG](slides/line.svg) |
 | <a href="images/board/opening.png"><img src="images/board/opening.png" width="300"></a> | Where a part sits in a line, the ground under it is cut away: 0.3 dB of every echo won back, found by a 3D field solve. | [PNG](images/board/opening.png) 2560 × 1320<br>[SVG](slides/opening.svg) |
