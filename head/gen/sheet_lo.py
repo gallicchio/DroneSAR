@@ -77,5 +77,5 @@ def draw(c):
         "mixers. The calibration path measures it instead.", cols=50)
     why(20.32, 210.82, "WHY ONE OSCILLATOR, AND NOT ONE FOR EACH JOB\n"
         "A receiver here does not measure a frequency. It compares the echo with the sweep that is being sent at that moment, and an image is made of the phase between the two: "
-        "a thing 3 mm nearer is 45 degrees of it. What this oscillator does wrong it does on both sides of that comparison, so for a short delay it cancels: of its phase noise 1 MHz away, all but 1/1000 of the "
+        "a thing 3 mm nearer is 42 degrees of it. What this oscillator does wrong it does on both sides of that comparison, so for a short delay it cancels: of its phase noise 1 MHz away, all but 1/1000 of the "
         "power for the transmitter's own leakage, 5 ns late. Two oscillators, however good, would share nothing to cancel.", cols=80, size=1.5)
