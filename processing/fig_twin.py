@@ -20,7 +20,9 @@ import twin as TW
 
 import draw as DR                                       # noqa: E402  the tutorial's colours and letters
 import radar as R                                       # noqa: E402
-from draw import ECHO, INK, SENT, SOFT, plt             # noqa: E402
+from draw import ECHO, INK, SOFT, plt                   # noqa: E402
+
+LEAK_ = "#d6336c"                                       # the transmitter heard directly: as in the tutorials' pictures
 from fig_phase import db as grey                        # noqa: E402  the tutorial's own grey scale ...
 from fig_phase import level                             # noqa: E402  ... and its patch of open grass
 
@@ -112,14 +114,17 @@ def main_figure(name="twin", ch="VV"):
     big, mid, small = 21, 17, 15
     fig = plt.figure(figsize=(W, H), dpi=200)
     box = lambda x0, y0, w, h: fig.add_axes([x0 / W, y0 / H, w / W, h / H])           # noqa: E731  inches
-    wi = 4.72
+    wi = 4.20
     hi = wi * (y[-1] - y[0]) / (x[-1] - x[0])
     a, b = box(0.22, 0.30 + hi + 0.72, wi, hi), box(0.22, 0.30, wi, hi)
-    c = box(6.42, 1.22, 9.16, 6.52)
+    c = box(5.92, 1.22, 9.66, 5.72)
     farm_panel(a, idl["clean"][i], x, y, across, 300.0, ref, "From ideal samples", big, "no leakage, no noise, no filters, no rounding")
     farm_panel(b, tw["img"][i], x, y, across, 300.0, ref, "From what the modelled circuit records", big,
                ("leakage, noise, filters, 14 bits, the FPGA, packets:\nbrightest echo %+.1f dB, noise %.0f dB under the grass" % (
                    row["twin"]["corner"] - row["ideal"]["corner"], row["twin"]["grass"] - row["twin"]["floor"])).replace("-", MINUS))
+
+    fig.text(0.22 / W, 8.62 / H, "The circuit as designed takes almost nothing from the picture", fontsize=25, fontweight="semibold", va="center")
+    fig.text(0.22 / W, 8.17 / H, "The first tutorial's farm through a model of every stage. V sent and V received: the wire fence and the barn's wall are weak in V, above as well as below.", fontsize=small, color=SOFT, va="center")
 
     # ---- the frequency axis
     y0, y1 = -152, 24
@@ -152,29 +157,29 @@ def main_figure(name="twin", ch="VV"):
         c.text(s=label, color=ECHO, fontsize=mid, va="center", fontweight="medium", linespacing=1.2, **kw)
     # the leakage, as it comes and as the converter gets it
     fl = ln["f_leak"]
-    c.annotate("", (fl, ln["leak_out"] + 4.5), (fl, ln["leak_in"] - 4.5), arrowprops=dict(arrowstyle="-|>", color=SENT, lw=2.6, mutation_scale=24))
-    c.plot([fl], [ln["leak_in"]], "o", ms=16, mfc="white", mec=SENT, mew=3.2, zorder=5)
-    c.plot([fl], [ln["leak_out"]], "o", ms=16, color=SENT, zorder=5)
-    c.plot([fl], [hard["leak_in"]], "o", ms=12, mfc="white", mec=SENT, mew=2.2, alpha=0.8, zorder=5)
-    c.text(fl * 1.42, ln["leak_in"] - 4.0, "the leakage\nas it arrives", color=SENT, fontsize=mid, va="top", fontweight="medium", linespacing=1.2)
-    c.text(fl * 1.42, hard["leak_in"], "at 250 mW, with panels only 45 dB apart", color=SENT, fontsize=small, va="center")
-    c.text(fl / 1.32, 0.5 * (ln["leak_in"] + ln["leak_out"]), "high-passes: %s%.0f dB" % (MINUS, ln["leak_in"] - ln["leak_out"]), color=SENT, fontsize=mid, va="center", ha="center", rotation=90)
-    c.text(fl * 1.42, ln["leak_out"] - 0.5, "what the\nconverter gets", color=SENT, fontsize=mid, va="center", fontweight="medium", linespacing=1.2)
-    c.plot(ln["f"][ln["f"] > 2e4], ln["skirt"][ln["f"] > 2e4], color=SENT, lw=2.0, alpha=0.9)
-    c.text(5.2e4, -136, "the synthesizer's noise,\ncarried in on the leakage", color=SENT, fontsize=small, ha="right", va="center", linespacing=1.2)
+    c.annotate("", (fl, ln["leak_out"] + 4.5), (fl, ln["leak_in"] - 4.5), arrowprops=dict(arrowstyle="-|>", color=LEAK_, lw=2.6, mutation_scale=24))
+    c.plot([fl], [ln["leak_in"]], "o", ms=16, mfc="white", mec=LEAK_, mew=3.2, zorder=5)
+    c.plot([fl], [ln["leak_out"]], "o", ms=16, color=LEAK_, zorder=5)
+    c.plot([fl], [hard["leak_in"]], "o", ms=12, mfc="white", mec=LEAK_, mew=2.2, alpha=0.8, zorder=5)
+    c.text(fl * 1.42, ln["leak_in"] - 4.0, "the leakage\nas it arrives", color=LEAK_, fontsize=mid, va="top", fontweight="medium", linespacing=1.2)
+    c.text(fl * 1.42, hard["leak_in"], "at 250 mW, with panels only 45 dB apart", color=LEAK_, fontsize=small, va="center")
+    c.text(fl / 1.32, 0.5 * (ln["leak_in"] + ln["leak_out"]), "high-passes: %s%.0f dB" % (MINUS, ln["leak_in"] - ln["leak_out"]), color=LEAK_, fontsize=mid, va="center", ha="center", rotation=90)
+    c.text(fl * 1.42, ln["leak_out"] - 0.5, "what the\nconverter gets", color=LEAK_, fontsize=mid, va="center", fontweight="medium", linespacing=1.2)
+    c.plot(ln["f"][ln["f"] > 2e4], ln["skirt"][ln["f"] > 2e4], color=LEAK_, lw=2.0, alpha=0.9)
+    c.text(5.2e4, -136, "the synthesizer's noise,\ncarried in on the leakage", color=LEAK_, fontsize=small, ha="right", va="center", linespacing=1.2)
 
     c.set_xticks([1e3, 1e4, 1e5, 1e6, 1e7], ["1 kHz", "10 kHz", "100 kHz", "1 MHz", "10 MHz"], fontsize=mid)
     c.set_yticks(np.arange(-140, 21, 20), [("%d" % v).replace("-", MINUS) if v else "0 dB" for v in np.arange(-140, 21, 20)], fontsize=mid)
     c.minorticks_off()
     c.grid(True, axis="y")
     c.set_axisbelow(True)
-    c.set_xlabel("frequency after the mixer; above, the distance whose echo beats there", fontsize=mid, labelpad=8)
-    c.set_ylabel("power in one range cell, dB against full scale", fontsize=mid, labelpad=6)
+    c.set_xlabel("frequency after the mixer; above, the distance whose echo gives that tone", fontsize=mid, labelpad=8)
+    c.set_ylabel("power in one cell of distance, dB against full scale", fontsize=mid, labelpad=6)
     top = c.secondary_xaxis("top", functions=(lambda v: v / CH.beat(1.0), lambda v: v * CH.beat(1.0)))
     top.set_xticks([1, 10, 100, 1000, 10000], ["1 m", "10 m", "100 m", "1 km", "10 km"], fontsize=mid)
     top.minorticks_off()
     top.spines["top"].set_visible(False)
-    fig.text(6.42 / W, (1.22 + 6.52 + 0.62) / H, "One sweep at the converter, on one frequency axis", fontsize=big, fontweight="medium", va="bottom", ha="left")
+    fig.text(5.92 / W, (1.22 + 5.72 + 0.62) / H, "One sweep at the converter, on one frequency axis", fontsize=big, fontweight="medium", va="bottom", ha="left")
     fig.text(15.58 / W, 0.14 / H, "Simulated from the design: V sent, V received, 100 mW. Nothing here is built or measured.", ha="right", va="bottom", fontsize=small - 1.5, color=SOFT)
     path = os.path.join(OUT, name + ".png")
     fig.savefig(path, dpi=200)

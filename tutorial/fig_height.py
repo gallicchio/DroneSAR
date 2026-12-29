@@ -41,7 +41,7 @@ def layover():
         a.plot(np.sqrt(rr ** 2 - (R.H - z) ** 2) - R.Y0, z, color=ECHO, lw=1.3, ls=(0, (5, 3)))
         a.plot(yy, zz, "o", color=ECHO, ms=7, mec="white", mew=1.2)
         b.axvline(q, color=ECHO, lw=1.3, ls=(0, (5, 3)))
-    a.annotate("eave", (y0, e), (y0 + 0.5, e - 0.25), color=INK), a.annotate("ridge", (ym, g), (ym + 0.6, g + 0.35), color=INK), a.annotate("wall", (y0, 0), (y0 + 0.4, 0.4), color=INK)
+    a.annotate("eave", (y0, e), (y0 - 0.5, e - 0.25), color=INK, ha="right"), a.annotate("ridge", (ym, g), (ym + 0.6, g + 0.35), color=INK), a.annotate("wall", (y0, 0), (y0 + 0.4, 0.4), color=INK)
     s = R.GRAZE
     a.annotate("", (-3.5, 9.0), (-3.5 - 5 * math.cos(s), 9.0 + 5 * math.sin(s) - 0.3), arrowprops=dict(arrowstyle="-|>", color=SENT, lw=1.8))
     a.text(-9.5, 7.2, "from the drone,\n300 m away and\n110 m up", va="top")

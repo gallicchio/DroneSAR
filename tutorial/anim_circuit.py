@@ -69,10 +69,10 @@ def delay(frames=96):
     b.plot([f_leak], [leak1], "o", ms=10, color=LEAK, zorder=5)
     b.text(f_leak * 1.3, leak0 - 3, "the transmitter's\nown tone:\nit never moves", color=LEAK, fontsize=10, va="top", weight="semibold", linespacing=1.25)
     b.text(f_leak * 1.3, leak1 - 5, "after the filters,\n%.0f dB less" % (leak0 - leak1), color=LEAK, fontsize=10, va="top", linespacing=1.25)
-    b.plot(SLOPE * rr, after, color=ECHO, lw=1.2, alpha=0.45)
-    stem = b.vlines([1e5], -160, -100, color=ECHO, lw=3.0)
-    (dot,) = b.plot([], [], "o", ms=11, color=ECHO, mec="white", mew=1.5, zorder=6)
-    tone_text = b.text(0, 0, "", color=ECHO, fontsize=10.5, ha="center", va="bottom", weight="semibold", zorder=7)
+    b.plot(SLOPE * rr, after, color=TONE, lw=1.2, alpha=0.45)
+    stem = b.vlines([1e5], -160, -100, color=TONE, lw=3.0)
+    (dot,) = b.plot([], [], "o", ms=11, color=TONE, mec="white", mew=1.5, zorder=6)
+    tone_text = b.text(0, 0, "", color=TONE, fontsize=10.5, ha="center", va="bottom", weight="semibold", zorder=7)
     b.axhline(noise, color=BITS, lw=1.4, ls=(0, (4, 2.5)), xmin=0.52)
     b.text(2.3e7, noise + 2, "noise of one sweep", color=BITS, fontsize=9.4, ha="right", va="bottom")
     b.axhline(0, color=INK, lw=1.0)
@@ -101,10 +101,10 @@ def delay(frames=96):
         gap.xy = (t_probe, max(y0, 0))
         gap_text.set_position((t_probe - 0.2, (max(y0, 0) + y1) / 2))
         gap_text.set_text("%.0f kHz" % (tone / 1e3) if tone < 1e6 else "%.2f MHz" % (tone / 1e6))
-        late.xy = (0, k * 0.35)
-        late.set_position((tau, k * 0.35))
-        late_text.set_position((tau / 2, k * 0.35 - 0.06))
-        late_text.set_text("%.2f \u00b5s" % tau if tau > 1.1 else "")
+        late.xy = (0.8, k * 0.8)                         # from line to line, at one frequency: the delay
+        late.set_position((tau + 0.8, k * 0.8))
+        late_text.set_position((0.8 + tau / 2 - 0.1, k * 0.8 - 0.035))
+        late_text.set_text("%.2f \u00b5s" % tau if tau > 2.2 else "")
         te = min(tau + 2.6, tmax - 0.9)
         echo_text.set_position((te + 0.25, k * (te - tau) - 0.05))
         echo_text.set_text("the echo" if te - tau > 1.0 else "")
@@ -175,7 +175,7 @@ def air(frames=132):
     b.set_title("1  The piece keeps its frequency; the oscillator does not wait", loc="left", fontsize=11.5, weight="semibold", pad=9)
     tt = np.array([-0.3, tmax])
     b.plot(tt, k * tt, color=SWEEP, lw=2.6)
-    b.text(1.52, k * 1.52 + 70, "what the oscillator\nis making", color=SWEEP, fontsize=10, ha="right", va="bottom", linespacing=1.15)
+    b.text(1.52, k * 1.52 + 70, "what the oscillator\nis making", color=SWEEP, fontsize=10, ha="right", va="bottom", linespacing=1.15, zorder=4, bbox=dict(fc="white", ec="none", pad=1.5))
     piece_line, = b.plot([], [], color=ECHO, lw=2.6)
     b.axhline(0, color=LINE_, lw=0.8, zorder=0)
     now, = b.plot([], [], color=INK, lw=0.9, ls=(0, (2, 2)))
@@ -198,7 +198,7 @@ def air(frames=132):
     c.plot([0], [PT_DBM], "o", ms=7, color=SWEEP, clip_on=False, zorder=5)
     c.text(12, PT_DBM + 1, "into the transmit panel: %s" % si(R.PT), fontsize=10, color=SWEEP, ha="left", va="center")
     c.text(r0 - 8, N.dbm(out_w(r0)) - 7, "falls as 1 / distance\u00b2", fontsize=10, color=SWEEP, ha="right", va="top")
-    c.text(2 * r0 - 8, N.dbm(back_w(r0)) + 16, "and once more: %s\nis left at the receive jack" % si(back_w(r0)), fontsize=10, color=ECHO, ha="right", va="bottom", linespacing=1.15)
+    c.text(2 * r0 - 8, N.dbm(back_w(r0)) + 30, "and once more: %s\nis left at the receive jack" % si(back_w(r0)), fontsize=10, color=ECHO, ha="right", va="bottom", linespacing=1.15)
     c.text(r0 + 16, -20, "the reflector sends on\nwhat fell on it", fontsize=10, color=ECHO, ha="left", va="bottom", linespacing=1.15)
     dot, = c.plot([], [], "o", ms=11, mfc="white", mec=INK, mew=2.2, zorder=6, clip_on=False)
     dot_text = c.text(0, 0, "", fontsize=10.5, weight="semibold", color=INK, ha="left", va="bottom")
@@ -256,7 +256,7 @@ def mixer(frames=132):
     The waves are drawn with 24 periods where there are thousands: what is true to scale is the count of slow waves, one for each 100 m here."""
     fig = plt.figure(figsize=(12.8, 7.2), dpi=D.DPI)
     G.head(fig, "A mixer multiplies: out comes the difference of the two frequencies",
-           "The oscillator's wave times the echo's is a fast wave that swells and fades. A filter removes the fast part. What is left is slow enough to measure.", x=0.03)
+           "The oscillator's wave times the echo's is a fast wave riding on a slow one. A filter removes the fast part. What is left is slow enough to measure.", x=0.03)
     state = fig.text(0.03, 0.853, "", fontsize=12.5, weight="semibold", color=ECHO, va="center")
     rows = [("from the oscillator", "5.8 GHz, and climbing", SWEEP), ("the echo", "the same sweep, older:\na little lower", ECHO),
             ("one times the other", "what the mixer makes;\nin green, its average", "#7a7f85"), ("after a low-pass filter", "the tone that is kept", TONE)]
@@ -302,26 +302,27 @@ def arrow(frames=168):
     """Two mixers, the second with the oscillator a quarter of a period late, give two numbers at every instant: the coordinates of one arrow. Its length is the echo's strength,
     its angle the echo's phase, its rate of turning the reflector's distance. Three scenes: a reflector at 300 m; one twice as far; and the first one moved by half a wavelength."""
     lam = R.LAM
+    I_, Q_ = "#0d6b52", "#5fae93"                         # both are parts of the tone: two greens, neither the sweep's blue nor the clock's violet
     fig = plt.figure(figsize=(12.8, 7.2), dpi=D.DPI)
-    G.head(fig, "Two mixers make an arrow: its length is the echo's strength, its angle the echo's phase",
-           "The second mixer gets the oscillator a quarter of a period late. Their two outputs, called I and Q, are the two coordinates of one turning arrow.", x=0.03)
+    G.head(fig, "Mixed twice, an echo becomes an arrow: its length is the strength, its angle the phase",
+           "An I/Q mixer is two mixers in one chip. The second gets the oscillator a quarter of a period late. Their outputs, I and Q, are the coordinates of one turning arrow.", x=0.03)
     state = fig.text(0.03, 0.853, "", fontsize=12.5, weight="semibold", color=ECHO, va="center")
     a = fig.add_axes((0.045, 0.09, 0.36, 0.64))
     a.set_xlim(-1.32, 1.32), a.set_ylim(-1.32, 1.32), a.set_aspect("equal"), a.axis("off")
     th = np.linspace(0, 2 * math.pi, 300)
     a.plot(np.cos(th), np.sin(th), color=LINE_, lw=1.2)
     a.plot([-1.25, 1.25], [0, 0], color=SOFT, lw=0.8), a.plot([0, 0], [-1.25, 1.25], color=SOFT, lw=0.8)
-    a.text(1.28, -0.09, "I", fontsize=14, weight="semibold", color=SWEEP, ha="right", va="top")
-    a.text(-0.07, 1.28, "Q", fontsize=14, weight="semibold", color=G.CLOCK, ha="right", va="top")
+    a.text(1.28, -0.09, "I", fontsize=14, weight="semibold", color=I_, ha="right", va="top")
+    a.text(-0.07, 1.28, "Q", fontsize=14, weight="semibold", color=Q_, ha="right", va="top")
     shaft = a.annotate("", xy=(1, 0), xytext=(0, 0), arrowprops=dict(arrowstyle="-|>", color=TONE, lw=3.4, shrinkA=0, shrinkB=0, mutation_scale=22))
-    drop_i, = a.plot([], [], color=SWEEP, lw=1.0, ls=(0, (2, 2)))
-    drop_q, = a.plot([], [], color=G.CLOCK, lw=1.0, ls=(0, (2, 2)))
-    dot_i, = a.plot([], [], "o", ms=9, color=SWEEP)
-    dot_q, = a.plot([], [], "o", ms=9, color=G.CLOCK)
+    drop_i, = a.plot([], [], color=I_, lw=1.0, ls=(0, (2, 2)))
+    drop_q, = a.plot([], [], color=Q_, lw=1.0, ls=(0, (2, 2)))
+    dot_i, = a.plot([], [], "o", ms=9, color=I_)
+    dot_q, = a.plot([], [], "o", ms=9, color=Q_)
     trail, = a.plot([], [], color=TONE, lw=1.2, alpha=0.45)
     tmax = 4.0                                            # microseconds shown
     panels = []
-    for j, (name, colour) in enumerate((("I: the echo times the oscillator", SWEEP), ("Q: the echo times the oscillator a quarter period late", G.CLOCK))):
+    for j, (name, colour) in enumerate((("I: the echo times the oscillator", I_), ("Q: the echo times the oscillator a quarter period late", Q_))):
         b = fig.add_axes((0.50, 0.455 - j * 0.345, 0.47, 0.245))
         b.set_xlim(0, tmax), b.set_ylim(-1.2, 1.2), b.set_yticks([-1, 0, 1])
         b.set_title(name, loc="left", fontsize=11.5, weight="semibold", color=colour, pad=7)
@@ -445,7 +446,7 @@ def bits(frames=150):
             else:
                 num.set_text(""), word.set_text("")
         bar.set_width(rate)
-        bar_text.set_position((rate + 4, 0.5)), bar_text.set_text("%.0f MB/s" % rate if rate > 99 else "%.1f MB/s" % rate)
+        bar_text.set_position((rate - 4 if rate > 99 else rate + 4, 0.5)), bar_text.set_ha("right" if rate > 99 else "left"), bar_text.set_color("white" if rate > 99 else INK), bar_text.set_text("%.0f MB/s" % rate if rate > 99 else "%.1f MB/s" % rate)
         state.set_text(words)
         out.append(D.shot(fig))
 
@@ -464,7 +465,140 @@ def bits(frames=150):
     return out
 
 
-def fold(frames=230):
+def packet(frames=300):
+    """What goes down the wire. The bytes are a recording's: four sweeps out of the middle of the flight that processing/twin.py plays through the whole chain, as the recorder writes
+    them (processing/results/four_sweeps.rec; the layout is gateware/rtl/pkt_samples.v's). Scenes: one instant is eight bytes; 160 of them; the head; the wire; one lost."""
+    root = os.path.dirname(R.HERE)
+    sys.path.insert(0, os.path.join(root, "firmware"))
+    from dronesar_rec import stream as S
+    raw = np.fromfile(os.path.join(root, "processing", "results", "four_sweeps.rec"), "u1")
+    pk = S.packets(raw.tobytes())
+    per = int((pk["sweep"] == pk["sweep"][0]).sum())      # packets in a sweep
+    which = 6                                             # the one that is looked at: well inside the first sweep
+    one = pk[which]
+    grid = raw.reshape(-1, S.SIZE)[which].reshape(-1, 8).T        # 8 rows, a column for each 8 bytes: 8 of the head, 160 instants
+    iq = one["iq"].astype(int)
+    pri, slot = R.PRI * 1e6, S.WORDS / S.RATE * 1e6      # microseconds: from sweep to sweep, and that one packet's instants last
+    wire = (S.SIZE + 8 + 20 + 18 + 8 + 12) * 8 / 1000     # microseconds at a gigabit: UDP, IP and Ethernet's own bytes, and the gap it asks for
+    sent = lambda p: "HV"[int(p["flags"] >> 6 & 3) - 1]   # noqa: E731
+    assert [sent(pk[per * k]) for k in range(4)] == list("HVHV") and int(pk["t_trig"][per]) - int(pk["t_trig"][0]) == round(R.PRI * S.CLOCK)
+
+    fig = plt.figure(figsize=(12.8, 7.2), dpi=D.DPI)
+    G.head(fig, "What goes down the wire: every packet says where it belongs",
+           "The FPGA sends its numbers to the recorder over ordinary gigabit Ethernet, in packets of %s bytes. The sums that make the image come after the flight." % "{:,}".format(S.SIZE), x=0.03,
+           foot="DroneSAR \u00b7 the bytes of a simulated flight, in the format of the FPGA's own code")
+    state = fig.text(0.03, 0.853, "", fontsize=12.5, weight="semibold", color=ECHO, va="center")
+    names, tones = ("I, receiver 1", "Q, receiver 1", "I, receiver 2", "Q, receiver 2"), ("#0d6b52", "#5fae93", "#0d6b52", "#5fae93")
+    # the four numbers over time
+    show_n = 44
+    a = fig.add_axes((0.125, 0.575, 0.36, 0.20))
+    a.set_xlim(-0.8, show_n - 0.2), a.set_ylim(-3.6, 0.6), a.axis("off")
+    big = np.abs(iq).max()
+    traces, points = [], []
+    for j, (name, c) in enumerate(zip(names, tones)):
+        a.axhline(-j, color=LINE_, lw=0.8, zorder=0)
+        traces.append(a.plot([], [], color=c, lw=1.2, alpha=0.6)[0]), points.append(a.plot([], [], "o", ms=4.5, color=BITS)[0])
+        fig.text(0.115, 0.575 + 0.20 * (0.6 + 3.6 - j - 0.6) / 4.2, name, fontsize=10.5, color=INK, ha="right", va="center")
+    now_, = a.plot([], [], color=INK, lw=1.0, ls=(0, (2, 2)))
+    fig.text(0.125, 0.797, "one instant every 0.3 \u00b5s", fontsize=11.5, weight="semibold", va="center")
+    # the newest instant as bits
+    fig.text(0.56, 0.797, "the newest instant: four numbers, 16 bits each", fontsize=11.5, weight="semibold", va="center")
+    rows = []
+    for j in range(4):
+        y = 0.575 + 0.20 * (0.6 + 3.6 - j - 0.6) / 4.2
+        rows.append((fig.text(0.625, y, "", fontsize=12, family="DejaVu Sans Mono", color=INK, ha="right", va="center"), fig.text(0.655, y, "", fontsize=12, family="DejaVu Sans Mono", color=BITS, va="center")))
+    fig.text(0.825, 0.675, "The first eight bits only repeat\nthe sign here: these echoes are\nsmall, and a stronger one has\nroom above them.", fontsize=10, color=SOFT, va="center", linespacing=1.3)
+    # the packet
+    head_c = {}                                           # colour of each byte of the head by what it says
+    for lo, hi, c in ((0, 6, BITS), (6, 8, SWEEP), (8, 12, BITS), (12, 16, INK), (16, 32, G.CLOCK), (32, 60, BITS), (60, 61, SWEEP), (61, 64, BITS)):
+        head_c.update({k: c for k in range(lo, hi)})
+    im = np.ones((8, grid.shape[1], 4))
+    im[..., 3] = 0
+    tone_rgb, deep = np.array(plt.matplotlib.colors.to_rgb("#d5f1ea")), np.array(plt.matplotlib.colors.to_rgb("#00664f"))
+    for col in range(grid.shape[1]):
+        for row in range(8):
+            v = grid[row, col] / 255.0
+            if col >= 8:
+                im[row, col, :3] = tone_rgb + (deep - tone_rgb) * v
+            else:
+                c = np.array(plt.matplotlib.colors.to_rgb(head_c[8 * col + row]))
+                im[row, col, :3] = 1 - (1 - c) * (0.35 + 0.65 * v)
+    p = fig.add_axes((0.03, 0.375, 0.94, 0.115))
+    p.set_xlim(-0.5, grid.shape[1] - 0.5 + 1.5), p.set_ylim(7.5, -0.5), p.axis("off")
+    ims = [p.imshow(im[:, :8], extent=(-0.5, 7.5, 7.5, -0.5), aspect="auto", interpolation="nearest"), p.imshow(im[:, 8:], extent=(9.0, 169.0, 7.5, -0.5), aspect="auto", interpolation="nearest")]
+    p.set_xlim(-0.5, 169.0), p.set_ylim(7.5, -0.5)
+    p.add_patch(plt.Rectangle((9.0, -0.5), 160, 8, fc="none", ec="#c4cad1", lw=1.0)), p.add_patch(plt.Rectangle((-0.5, -0.5), 8, 8, fc="none", ec="#c4cad1", lw=1.0))
+    pack_t = fig.text(0.0835, 0.508, "", fontsize=11.5, weight="semibold", va="center")
+    head_t = fig.text(0.03, 0.508, "", fontsize=11.5, weight="semibold", va="center")
+    # what the head says
+    says = [("which sweep", "{:,}".format(int(one["sweep"])), INK), ("which packet", "{:,}".format(int(one["seq"])), BITS), ("when: ticks of the clock, 20 ns each", "{:,}".format(int(one["t"])), G.CLOCK),
+            ("which antenna was sending", sent(one), SWEEP), ("how far the sender was turned down", "%.0f dB" % (one["att_qdb"] / 4), SWEEP)]
+    xs = (0.03, 0.135, 0.245, 0.50, 0.70)
+    fields = [(fig.text(x, 0.335, k, fontsize=10, color=SOFT, va="center"), fig.text(x, 0.300, v, fontsize=13, weight="semibold", color=c, va="center")) for x, (k, v, c) in zip(xs, says)]
+    # the wire
+    w = fig.add_axes((0.03, 0.085, 0.94, 0.125))
+    span = 2 * pri + 60
+    w.set_xlim(0, span), w.set_ylim(0, 1), w.axis("off")
+    wire_t = fig.text(0.03, 0.232, "", fontsize=11.5, weight="semibold", va="center")
+    w.plot([0, span], [0.0, 0.0], color="#c4cad1", lw=1.2)
+    bars, gone = [], per + 9
+    for k in range(2 * per):
+        s, i = divmod(k, per)
+        t0 = s * pri + (i + 1) * slot
+        c = SWEEP if sent(pk[k]) == "H" else "#0b3f7a"
+        bars.append(w.add_patch(plt.Rectangle((t0, 0.02), wire, 0.50, fc=c, ec="none")))
+    notes = [w.text(s * pri + per * slot / 2 + 30, 0.78, "sweep {:,}, {} sent".format(int(pk["sweep"][s * per]), sent(pk[s * per])), fontsize=10.5, color=SWEEP if s == 0 else "#0b3f7a", ha="center", va="center") for s in range(2)]
+    hole = w.text(pri + 10 * slot + wire / 2, 0.27, "\u00d7", fontsize=17, weight="semibold", color=LEAK, ha="center", va="center")
+    lost_t = fig.text(0.97, 0.232, "", fontsize=11, weight="semibold", color=LEAK, ha="right", va="center")
+    out = []
+
+    def show(words, n=160, head=0.0, lit=None, wires=0, lost=False):
+        """n: instants in the packet so far; head: how far its head is there; lit: how many of the head's fields are read out; wires: packets on the wire."""
+        n = max(int(n), 1)
+        lo = max(0, n - show_n)
+        for j, (ln, pt) in enumerate(zip(traces, points)):
+            y = iq[lo:n, j] / big * 0.44 - j
+            ln.set_data(np.arange(n - lo), y), pt.set_data(np.arange(n - lo), y)
+            v = int(iq[n - 1, j])
+            rows[j][0].set_text("%+d" % v), rows[j][1].set_text(" ".join(format(v & 0xFFFF, "016b")[q:q + 8] for q in (0, 8)))
+        now_.set_data([n - lo - 1] * 2, [-3.5, 0.5])
+        m = im[:, 8:].copy()
+        m[:, :n, 3] = 1.0
+        ims[1].set_data(m)
+        h = im[:, :8].copy()
+        h[..., 3] = head
+        ims[0].set_data(h)
+        pack_t.set_text("the packet: %d of 160 instants, %s bytes" % (n, "{:,}".format(8 * n))), head_t.set_text("head" if head > 0.5 else "")
+        lit = lit if lit is not None else 0
+        for k, (u, v) in enumerate(fields):
+            u.set_alpha(1.0 if k < lit else 0.0), v.set_alpha(1.0 if k < lit else 0.0)
+        for k, b in enumerate(bars):
+            b.set_alpha(1.0 if k < wires and not (lost and k == gone) else 0.0)
+        for s, q in enumerate(notes):
+            q.set_alpha(1.0 if wires > s * per else 0.0)
+        wire_t.set_text("the wire, two sweeps long: %.1f ms" % (2 * pri / 1000) if wires else "")
+        hole.set_alpha(1.0 if lost else 0.0), lost_t.set_text("number {:,} never came".format(int(pk["seq"][gone])) if lost else "")
+        state.set_text(words)
+        out.append(D.shot(fig))
+
+    c1 = "1  At every instant that the FPGA keeps there are four numbers: I and Q of two receivers. Together they are eight bytes, one column below."
+    for n in np.linspace(1, 24, 70):
+        show(c1, n)
+    for n in np.linspace(25, 160, 60):
+        show("2  160 instants fill one packet: %.0f \u00b5s of the sweep. Any column looks like noise. The echoes are in how the columns follow each other." % slot, n)
+    for n in np.linspace(0, 1, 64):
+        show("3  In front go 64 bytes that say what this is: which sweep, which packet, when it was measured, and which antenna was sending.", 160, min(1.0, 6 * n), int(6 * n))
+    for n in np.linspace(0, 1, 62):
+        show("4  %d packets carry a sweep. Each is on the wire for %.0f \u00b5s, so the wire is busy a fifth of the time: room to spare." % (per, wire), 160, 1.0, 5, 1 + int(n * (2 * per - 1)))
+    for n in range(40):
+        show("5  If one is lost, nobody asks for it again. Its number is missing, so the computer knows the gap and fills that sweep from the sweeps beside it.", 160, 1.0, 5, 2 * per, True)
+    plt.close(fig)
+    print("    a packet %.0f us of sweep, %.2f us on the wire: busy %.1f %%" % (slot, wire, 100 * wire * per / pri))
+    D.gif("packet", out, fps=12, colours=96, dither="none", hold=36, folder=OUT)
+    return out
+
+
+def fold(frames=274):
     """Why a filter comes before the converter: a wave of 47 MHz, measured 50 million times a second, gives the very numbers that one of 3 MHz gives. The upper picture has
     the wave, the measurements, and the slowest wave that fits them; the lower one the ruler of frequencies, folded in the middle. All three are computed as drawn; nothing is made up."""
     fs, f0, f1 = 50.0, 3.0, 47.0                          # MHz
@@ -482,7 +616,7 @@ def fold(frames=230):
     a.set_xlabel("time, \u00b5s", labelpad=1), a.set_ylabel("voltage")
     a.axhline(0, color=LINE_, lw=0.8, zorder=0)
     wave, = a.plot([], [], color=TONE, lw=1.7, zorder=2)
-    guess, = a.plot([], [], color=ECHO, lw=3.2, alpha=0.75, zorder=3)
+    guess, = a.plot([], [], color=BITS, lw=3.4, alpha=0.5, zorder=3)      # what the numbers say, in the numbers' colour
     dots = a.scatter(ts, np.zeros(n), s=62, color=BITS, zorder=5, linewidths=0)
     # the ruler
     b = fig.add_axes((0.065, 0.10, 0.91, 0.205))
@@ -491,17 +625,17 @@ def fold(frames=230):
         b.spines[s].set_visible(False)
     b.set_xlabel("frequency, MHz", labelpad=1)
     lo, hi = 0.22, 3.12                                   # what echoes make
-    b.axvspan(lo, hi, 0, 0.92, color="#fde3d0", lw=0), b.text(hi + 0.4, 0.80, "where echoes are", fontsize=11, color=SOFT, va="center")
+    b.axvspan(lo, hi, 0, 0.92, color="#d5f1ea", lw=0), b.text(hi + 0.4, 0.80, "where the echoes' tones are", fontsize=11, color=SOFT, va="center")
     b.axvline(fs / 2, 0, 0.92, color=LINE_, lw=1.4, ls=(0, (4, 3)))
     b.text(fs / 2, 0.80, "half the converter's rate ", fontsize=11, color=SOFT, ha="right", va="center")
     true_, = b.plot([], [], "o", ms=15, color=TONE, zorder=4)
-    seems, = b.plot([], [], "o", ms=15, color=ECHO, zorder=5)
+    seems, = b.plot([], [], "o", ms=15, color=BITS, zorder=5)
     t_true = b.text(0, 0.50, "", fontsize=12.5, weight="semibold", color=INK, va="center")
     t_seem = b.text(0, 0.18, "", fontsize=12.5, weight="semibold", color=INK, va="center")
     out = []
 
     def show(f, words, amp=1.0, echo=0.0):
-        """f: the wave's true frequency; amp: how much of it reaches the converter; echo: a real echo of 3 MHz beside it, scene 4."""
+        """f: the wave's true frequency; amp: how much of it reaches the converter; echo: a real echo of 3 MHz beside it, scene 5."""
         app = abs(f - fs * round(f / fs))
         real = lambda x: echo * np.cos(2 * math.pi * f0 * x + 0.9)      # noqa: E731
         wave.set_data(tf, amp * np.cos(2 * math.pi * f * tf) + real(tf))
@@ -511,8 +645,9 @@ def fold(frames=230):
         true_.set_alpha(max(amp, 0.12))
         side = f > fs * 0.62
         t_true.set_position((f - 0.8 if side else f + 0.8, 0.50)), t_true.set_ha("right" if side else "left")
-        t_true.set_text("the wave: %.0f MHz" % f if amp > 0.5 else "%.0f MHz: %.0f dB down, a thousandth is left" % (f, down))
-        t_seem.set_position((app + 0.8, 0.18)), t_seem.set_text("the dots say: %.0f MHz" % app if amp > 0.5 else "the echo alone")
+        t_true.set_text("the wave: %.0f MHz" % f if amp > 0.03 else "%.0f MHz: %.0f dB down, a thousandth is left" % (f, down))
+        seems.set_data([f0 if echo else app], [0.18]), seems.set_alpha(1.0 if amp > 0.5 or echo else amp if amp > 0.03 else 0.0)
+        t_seem.set_position((app + 0.8, 0.18)), t_seem.set_text("the dots say: a real echo of %.0f MHz" % f0 if echo else "the dots say: %.0f MHz" % app if amp > 0.5 else "the dots say: %.0f MHz, and less and less of it" % app if amp > 0.03 else "the dots say: nothing there")
         state.set_text(words)
         out.append(D.shot(fig))
 
@@ -526,7 +661,11 @@ def fold(frames=230):
         show(f1, "3  At 47 MHz every dot is where 3 MHz put it. No arithmetic can tell them apart now: this would be an echo that is not there.")
     for m in np.linspace(0, 1, k3):
         e = 0.5 - 0.5 * math.cos(math.pi * m)
-        show(f1, "4  So a filter stands in front of the converter: it takes away what is fast before it is measured, and leaves the echoes.", amp=1 - e * (1 - 10 ** (-down / 20)), echo=0.8 * e)
+        show(f1, "4  So a filter stands in front of the converter. The 47 MHz are gone before they are measured, and the false 3 MHz with them.", amp=1 - e * (1 - 10 ** (-down / 20)))
+    for _ in range(14):
+        show(f1, "4  So a filter stands in front of the converter. The 47 MHz are gone before they are measured, and the false 3 MHz with them.", amp=10 ** (-down / 20))
+    for m in np.linspace(0, 1, 30):
+        show(f1, "5  And when a real echo of 3 MHz comes, the filter lets it pass. Now the dots can be believed.", amp=10 ** (-down / 20), echo=max(0.8 * (0.5 - 0.5 * math.cos(math.pi * m)), 1e-3))
     plt.close(fig)
     D.gif("fold", out, fps=12, colours=64, dither="none", hold=36, folder=OUT)
     return out
@@ -547,7 +686,7 @@ def lock(frames=174):
     cnt = G.Box(ax, 66, y, 31, h, "counter", "one tick for every N waves", colour=BITS)
     cmp_ = G.Box(ax, 107, y, 31, h, "comparison", "is that tick early or late?", colour=LEAK)
     flt = G.Box(ax, 142, y, 23, h, "filter", "smooths the answer", colour=BITS)
-    clk = G.Box(ax, 107, 49.4, 31, 6.0, "clock: a tick every %.0f ns" % (1e3 / pd), colour=G.CLOCK, size=10.5)
+    clk = G.Box(ax, 107, 49.4, 31, 6.0, "clock, doubled: a tick every %.0f ns" % (1e3 / pd), colour=G.CLOCK, size=10.5)
     G.wire(ax, [osc.at("r"), cnt.at("l")], colour=SWEEP), G.wire(ax, [cnt.at("r"), cmp_.at("l")], colour=SWEEP)
     G.wire(ax, [cmp_.at("r"), flt.at("l")], colour=LEAK), G.wire(ax, [clk.at("t"), cmp_.at("b")], colour=G.CLOCK)
     G.wire(ax, [flt.at("t"), (142, 71.6), (25, 71.6), osc.at("t")], colour=LEAK)
@@ -610,7 +749,7 @@ def lock(frames=174):
         verdict.set_text("no loop: the ticks slide past each other")
         n_text.set_text("")
         say.set_text("now: about %.0f MHz" % drift[j])
-        state.set_text("1  Alone, the oscillator is somewhere near 5.7 GHz. It moves with temperature: %.0f MHz from cold to hot." % lp["drift"])
+        state.set_text("1  Alone, the oscillator is somewhere near 5.7 GHz. It moves with temperature: %.0f MHz between \u221240 and +85 \u00b0C." % lp["drift"])
         out.append(D.shot(fig))
     out += [out[-1]] * 6
     # 2  the loop closed
@@ -630,7 +769,7 @@ def lock(frames=174):
         verdict.set_text(("early: the voltage goes down" if early[j] > 0 else "late: the voltage goes up") if shown else "together: the voltage is left alone")
         n_text.set_text("N = %.2f" % (f_lo / pd))
         say.set_text("wanted: %.2f \u00d7 %.0f MHz = %s MHz" % (f_lo / pd, pd, "{:,.2f}".format(f_lo)))
-        state.set_text("2  The loop closed, with N = %.2f. Within %.0f \u00b5s the counter's tick is held on the clock's: the frequency is N times %.0f MHz, exactly." % (f_lo / pd, lp["settle"], pd))
+        state.set_text("2  The loop closed, with N = %.2f. In microseconds the counter's tick is held on the clock's: the frequency is N times %.0f MHz, exactly." % (f_lo / pd, pd))
         out.append(D.shot(fig))
     out += [out[-1]] * 8
     # 3  N changed at every tick
@@ -669,8 +808,12 @@ def chord(frames=190):
     tf = np.linspace(0, 20e-6, 1500)                      # the first 20 microseconds, for the eye
     names = ("A", "B", "C")
 
+    def phases(places):
+        """C in step with B in the middle of the sweep: of all phases the one in which two near echoes are hardest to tell apart."""
+        return 0.0, 0.0, -math.pi * SLOPE * (places[2] - places[1]) * T
+
     def spectrum(places, amps, dist):
-        x = sum(a * np.cos(2 * math.pi * SLOPE * r * ts) for r, a in zip(places, amps))
+        x = sum(a * np.cos(2 * math.pi * SLOPE * r * ts + p) for r, a, p in zip(places, amps, phases(places)))
         f = SLOPE * np.asarray(dist)
         s = np.abs(np.exp(-2j * math.pi * np.outer(f, ts)) @ (x * win)) / (win.sum() / 2)
         return s
@@ -694,7 +837,7 @@ def chord(frames=190):
     fig.text(0.095, 0.23, "their sum:\nwhat is\nrecorded", fontsize=10.5, weight="semibold", color=INK, ha="right", va="center", linespacing=1.15)
     fig.text(0.105, 0.745, "one tone from each reflector", fontsize=11.5, weight="semibold", va="center")
     b = fig.add_axes((0.53, 0.105, 0.44, 0.60))
-    b.set_ylim(0, 1.22), b.set_yticks([]), b.set_ylabel("how much of each pitch is in the sum")
+    b.set_ylim(0, 1.38), b.set_yticks([]), b.set_ylabel("how much of each pitch is in the sum")
     b.set_xlabel("distance, m")
     b.set_title("after the Fourier transform of one whole sweep", loc="left", fontsize=11.5, weight="semibold", pad=33)
     top = b.secondary_xaxis("top", functions=(lambda x: SLOPE * x / 1e3, lambda f: f * 1e3 / SLOPE))
@@ -708,8 +851,8 @@ def chord(frames=190):
 
     def show(places, amps, lim, words):
         s = 0
-        for (line, label), r, a, name in zip(rows, places, amps, names):
-            y = a * np.cos(2 * math.pi * SLOPE * r * tf)
+        for (line, label), r, a, name, p in zip(rows, places, amps, names, phases(places)):
+            y = a * np.cos(2 * math.pi * SLOPE * r * tf + p)
             line.set_data(tf * 1e6, y), line.set_alpha(1.0 if a > 0.01 else 0.0)
             label.set_text("%s, %s m\n%s" % (name, ("%.1f" % r) if lim[1] - lim[0] < 50 else "%.0f" % r, kHz(SLOPE * r)) if a > 0.01 else "")
             s = s + y
@@ -721,13 +864,15 @@ def chord(frames=190):
             fill[0].remove()
         fill[0] = b.fill_between(dist, 0, sp, color=TONE, alpha=0.16, lw=0)
         b.set_xlim(*lim)
-        close = abs(places[1] - places[2]) < 1.6 * cell and amps[2] > 0.01
+        close = abs(places[1] - places[2]) < max(1.6 * cell, 0.045 * (lim[1] - lim[0])) and amps[2] > 0.01      # one name for both: they are one, or too near for two names
         for tag, r, a, name in zip(tags, places, amps, names):
             inside = lim[0] < r < lim[1] and a > 0.01
-            tag.set_position((r, min(float(spectrum(places, amps, [r])[0]), 1.1) + 0.03))
+            tag.set_position((r, float(spectrum(places, amps, [r])[0]) + 0.03))
             tag.set_text(name if inside and not (close and name == "C") else "")
         if close:
             tags[1].set_text("B and C")
+            mid = np.linspace(places[1], places[2], 9)
+            tags[1].set_position((mid[4], float(spectrum(places, amps, mid).max()) + 0.03))
         state.set_text(words)
         out.append(D.shot(fig))
 
@@ -747,7 +892,7 @@ def chord(frames=190):
     out += [out[-1]] * 6
     for m in np.linspace(0, 1, n5):
         gap = 3.0 - 2.7 * ease(m)
-        show((150.0, 300.0, 300.0 + gap), (1.0, 0.62, 0.62), (294, 306), "4  %.1f m apart. Nearer than about %.2f m they are one: that cell is the speed of light over twice the sweep's width, %.0f MHz." % (gap, cell, R.BW / 1e6))
+        show((150.0, 300.0, 300.0 + gap), (1.0, 0.62, 0.62), (294, 306), "4  %.1f m apart. One cell is %.2f m: the speed of light over twice the sweep's width, %.0f MHz. Nearer than a cell or so, two are one." % (gap, cell, R.BW / 1e6))
     plt.close(fig)
     D.gif("chord", out, fps=12, colours=64, dither="none", hold=36, folder=OUT)
     return out
@@ -797,7 +942,7 @@ def first(frames=150):
         panels.append((ax, e_line, n_line, gap, gap_text, data))
     words = [
         "At the jack the echo stands %.0f dB over the noise that every warm thing sends. No receiver can do better than keep that." % (echo - kTB),
-        "A filter first, against other people's transmitters. It loses %.1f dB of the echo, and the noise does not fall with it." % -(built[0][1] + built[1][1]),
+        "The jack, its line and a filter against other people's transmitters lose %.1f dB of the echo. The noise does not fall with it." % -(built[0][1] + built[1][1]),
         "Left, the amplifier: echo and noise go up together by %.1f dB, and it adds %.2f dB of noise of its own. Right, nothing." % (built[2][1], built[2][2]),
         "The balun, a small transformer, loses %.0f dB. Behind the amplifier both fall together. Without it, only the echo falls." % -built[3][1],
         "The mixer is a noisy part: %.1f dB. Seen through %.1f dB of gain that hardly shows. With no gain before it, it is nearly all of the loss." % (built[4][2], built[2][1]),
@@ -853,7 +998,7 @@ def whole(frames=480):
     assert leak_over > 60, leak_over                     # "over a million times louder", below
     fig, ax = G.canvas()
     G.head(fig, "One sweep through the whole radar: from a clock's tick to a picture of the ground",
-           "Follow the signal. Blue is the sweep, orange its echo, green the tone that the two make together, grey the numbers. Each step has a film of its own.", x=0.03)
+           "Follow the signal. Blue is the sweep, orange its echo, green the tone that the two make together, grey the numbers. Most steps have a film of their own.", x=0.03)
     state = fig.text(0.03, 0.853, "", fontsize=12.5, weight="semibold", color=ECHO, va="center")
     GREY = "#c9ced4"
     W, H = 23.0, 8.6
@@ -868,7 +1013,7 @@ def whole(frames=480):
         ("the air", None, SWEEP, "", "5  The air is the delay line: %.0f \u00b5s to a reflector %.0f m away and back. Of %s sent, %s comes home." % (us, R.R0, si(R.PT), si(echo_w))),
         ("receive panel", (xs4[3], rows[1]), ECHO, si(echo_w), "6  A second panel listens all the while, %.0f cm from the first. It also hears the transmitter, over a million times louder." % apart),
         ("amplifier", (xs4[2], rows[1]), ECHO, "%.0f times the power" % 10 ** (lna / 10), "7  Amplify first: %.1f dB with little noise of its own, so that nothing after it can spoil the echo." % lna),
-        ("two mixers", (xs4[1], rows[1]), TONE, "%s, as I and Q" % kHz(SLOPE * R.R0), "8  Two mixers multiply the echo by the sweep now being made. Out comes their difference: a tone whose pitch is the distance."),
+        ("I/Q mixer", (xs4[1], rows[1]), TONE, "%s, as I and Q" % kHz(SLOPE * R.R0), "8  A mixer multiplies the echo by the sweep now being made. Out comes their difference: a tone whose pitch is the distance."),
         ("filters and gain", (xs4[0], rows[1]), TONE, "%.0f mV" % mv, "9  Filters take off the transmitter's own tone, far below the echoes', and all that lies above them. %.0f mV go on to the second board." % mv),
         ("converter", (xs4[0], rows[2]), BITS, "%.0f million a second" % (fs_ / 1e6), "10  A converter measures the tone %.0f million times a second and writes each measurement as 14 bits." % (fs_ / 1e6)),
         ("FPGA", (xs4[1], rows[2]), BITS, "keeps one in %d" % dd["one_in"], "11  Logic filters the numbers down to the band that can hold an echo and keeps one in %d: %.1f megabytes a second." % (dd["one_in"], dd["kept"])),
@@ -1093,10 +1238,10 @@ def wander(frames=168):
         e = 0.5 - 0.5 * math.cos(math.pi * k / (n2 - 1))
         show(t_leak * (t_echo / t_leak) ** e, "2  Make the detour longer. The copy slides back and the difference grows: 6 dB for every doubling of the delay, until nothing cancels.")
     for _ in range(n3):
-        show(t_echo, "3  An echo from %.0f m left %.0f \u00b5s ago, and brings the whole of the noise. But the echo is so weak that its noise is far under the receiver's own." % (R.R0, t_echo * 1e6))
+        show(t_echo, "3  An echo from %.0f m left %.0f \u00b5s ago. Nothing cancels: two unrelated noises add, 3 dB more than one. But that echo is very weak." % (R.R0, t_echo * 1e6))
     for _ in range(n4):
-        show(t_leak, "4  The loudest thing the receiver hears carries the least noise: %.0f dB less than the oscillator's own at 1 MHz, for %.1f m of path." % (
-            -left(t_leak, 1e6), R.C * t_leak))
+        show(t_leak, "4  So the loudest thing the receiver hears, the leakage, keeps a thousandth of its noise at 1 MHz (%.0f dB): its way is only %.1f m longer." % (
+            left(t_leak, 1e6), R.C * t_leak))
     plt.close(fig)
     D.gif("wander", out, fps=12, colours=64, dither="none", hold=36, folder=OUT)
     return out
@@ -1104,7 +1249,7 @@ def wander(frames=168):
 
 def add_up(frames=186):
     """Why an echo that is under the noise in every sample still makes an image: what is added in step grows as the number added, noise as its square root.
-    Simulated samples of this radar's far flight (1 km, 100 mW): the tutorial's 30 cm corner and one of a hundredth of its echo, in noise of the receiver's size.
+    Simulated samples of this radar's far flight (1 km, 100 mW): the tutorial's 30 cm corner and a stone of a ten-thousandth of its echo, in noise of the receiver's size.
     Left: the sum for the small one's distance, arrow by arrow: first the samples of one sweep, then sweep on sweep. Right: one sweep's samples, and the echoes by
     distance, added in step and (grey) averaged as powers, the phase thrown away. Each echo sits exactly on one cell of distance, so a plain sum gains N exactly."""
     sn = N.sum_numbers()
@@ -1153,7 +1298,7 @@ def add_up(frames=186):
     a.text(0.03, 0.115, "the echo alone: every arrow the same way", fontsize=10.3, color=ECHO, transform=a.transAxes, weight="semibold")
     a.text(0.03, 0.072, "noise alone would end near this circle", fontsize=10.3, color=SOFT, transform=a.transAxes)
     a.text(0.03, 0.029, "what is measured: both", fontsize=10.3, color=INK, transform=a.transAxes)
-    fig.text(0.04, 0.79, "The sum for the small reflector's distance, arrow by arrow", fontsize=11.5, color=INK, weight="semibold", va="bottom")
+    fig.text(0.04, 0.79, "The sum for the stone's distance, arrow by arrow", fontsize=11.5, color=INK, weight="semibold", va="bottom")
 
     b = fig.add_axes((0.485, 0.60, 0.495, 0.16))
     show_n = 150
@@ -1162,7 +1307,7 @@ def add_up(frames=186):
     b.set_xlim(0, show_n - 1), b.set_ylim(-2.6, 2.6), b.set_yticks([]), b.set_xticks([])
     b.axhline(0, color=LINE_, lw=0.8, zorder=0)
     fig.text(0.485, 0.79, "One sweep's first %d samples of %d" % (show_n, ns), fontsize=11.5, color=INK, weight="semibold", va="bottom")
-    fig.text(0.98, 0.79, "the small echo, to the same scale", fontsize=10.5, color=ECHO, weight="semibold", va="bottom", ha="right")
+    fig.text(0.98, 0.79, "the stone's echo, to the same scale", fontsize=10.5, color=ECHO, weight="semibold", va="bottom", ha="right")
 
     c = fig.add_axes((0.485, 0.105, 0.495, 0.385))
     c.set_xlim(dist[0], dist[-1]), c.set_ylim(-47, 50)
@@ -1203,9 +1348,9 @@ def add_up(frames=186):
         lab_o.set_text("added in step" if n > 1 else "")
         lab_g.set_text("powers averaged, the phase thrown away" if n > 1 else "")
         marks[0].set_text("corner, 30 cm"), marks[0].set_y(per + 10 * math.log10(ns) + 3)
-        marks[1].set_text("a hundredth\nof its echo"), marks[1].set_y(11)
+        marks[1].set_text("the stone" if 10 * math.log10(n) + small + 10 * math.log10(ns) > 3 else ""), marks[1].set_y(small + 10 * math.log10(ns) + 2)
         over = small + 10 * math.log10(ns) + 10 * math.log10(n)
-        readout.set_text("the small echo:\nlevel with the noise" if n == 1 else "the small echo, in step:\n%+.0f dB over the noise" % over)
+        readout.set_text("the stone's echo%s:\n%.0f dB %s the noise" % ("" if n == 1 else ", in step", abs(over), "over" if over > 0 else "under"))
 
     def shot(text):
         state.set_text(text)
@@ -1216,30 +1361,29 @@ def add_up(frames=186):
     profile(0)
     for _ in range(n1):
         walk(walk1, 1, a1, "samples")
-        shot("1  One sweep is %d samples. In each, the small echo is %.0f dB under the noise: an arrow a sixtieth as long as the noise's." % (ns, -small))
+        shot("1  A stone of 4 cm, 1 km away. In each sample of a sweep its echo is %.0f dB under the noise: an arrow 600 times shorter." % -small)
     for k in range(n2):
         n = max(1, int(round(ns ** ((k + 1) / n2))))
         walk(walk1, n, a1, "samples")
-        shot("2  Add them, each turned back by the tone's phase for that distance. Echo: %d arrows in a row. Noise: %d arrows at random, %d long." % (
-            ns, ns, round(math.sqrt(ns))))
+        shot("2  Add them, each turned back by the tone's phase for that distance. The echo's %d arrows lie in a row, the noise's point anywhere." % ns)
     profile(1)
     for _ in range(n3):
         walk(walk1, ns, a1, "samples")
-        shot("3  After one whole sweep the two are level (%+.1f dB). The 30 cm corner stands out already; the small one is lost among the noise." % (small + 10 * math.log10(ns)))
+        shot("3  After a whole sweep a 30 cm reflector stands out already. The stone is still %.0f dB under the noise." % -(small + 10 * math.log10(ns)))
     for k in range(n4):
         n = max(1, int(round(m ** (k / (n4 - 1)))))
         walk(walk2, n, A, "sweeps")
         profile(n)
-        shot("4  Now sweep on sweep, each turned back by the phase its place on the track gives. The straight part grows as N, the wander as \u221aN.")
+        shot("4  From here one arrow is a whole sweep, turned back for its place on the track. The echo grows as N, the noise as \u221aN.")
     for _ in range(n5):
-        shot("5  %d sweeps, %.0f million samples: %.0f dB. From %.0f dB under the noise to %.0f dB over it. Averaged as powers it is a bump of %.0f dB." % (
-            m, m * ns / 1e6, 10 * math.log10(m * ns), -small, small + 10 * math.log10(m * ns), 10 * math.log10(1 + A * A)))
+        shot("5  After %d sweeps it stands %.0f dB over the noise. Averaged as powers it is %.1f %% on a floor that scatters by %.1f %%: lost." % (
+            m, small + 10 * math.log10(m * ns), 100 * A * A, 100 / math.sqrt(m)))
     plt.close(fig)
     D.gif("sum", out, fps=12, colours=64, dither="none", hold=36, folder=OUT)
     return out
 
 
-ALL = dict(whole=whole, air=air, first=first, mixer=mixer, delay=delay, arrow=arrow, wander=wander, lock=lock, bits=bits, fold=fold, chord=chord, sum=add_up)
+ALL = dict(whole=whole, air=air, first=first, mixer=mixer, delay=delay, arrow=arrow, wander=wander, lock=lock, bits=bits, packet=packet, fold=fold, chord=chord, sum=add_up)
 
 if __name__ == "__main__":
     for n in sys.argv[1:] or ALL:

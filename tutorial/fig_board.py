@@ -139,11 +139,11 @@ def tour(refs=False):
     marks = [(19.9, 2.9), (41.5, 11.9), (75.6, 20.8), (39.45, 26.5), (95.2, 45.6), (8.0, 47.5), (33.0, 19.1)]
     for n, (x, y) in enumerate(marks, 1):
         badge(ax, *F.xy(x, y), n)
-    words = [("Strong and weak on different edges", "250 mW leaves at the north-west corner; a tenth of\na picowatt comes in on the east edge, 70 mm away."),
+    words = [("Strong and weak on different edges", "100 mW leaves at the north-west corner; a tenth of\na picowatt comes in on the east edge, 70 mm away."),
              ("The sweep is made in the middle", "and split before the attenuator and the amplifier:\nthe mixers' reference never sees them switch."),
              ("Two receivers: one drawing, laid twice", "18 mm apart. Whatever differs between their\nsignals was put there by the scene."),
              ("Three frames, each too small to ring", "Their first resonances are at 6.7 and 7.6 GHz,\nover the sweep's 5.92. Lines pass under notches."),
-             ("Echoes leave as balanced pairs", "on two inner layers, between grounds, round the\nreceivers' frame to the one connector."),
+             ("The tones leave as balanced pairs", "on two inner layers, between grounds, round the\nreceivers' frame to the one connector."),
              ("Supplies and logic stay south", "A quiet regulator for each block; each supply is an\narea, not a track. Heat leaves through the back."),
              ("A sample of the transmitter for both receivers", "83 mm on the back, switched at 500 kHz: it measures\nevery gain and phase between there and the samples.")]
     x0, y = 113.5, 79.6
@@ -166,8 +166,12 @@ PATH = [  # words, mm east, mm south, how it is set, colour
     ("50 MHz clock", 58.0, 36.2, "left", CLOCK), ("I/Q mixer", 72.0, 8.3, "center", INK), ("low-noise amp", 85.6, 13.9, "center", INK), ("filter", 91.0, 9.8, "center", INK),
     ("gain, filters", 86.6, 2.5, "center", INK), ("5 V for the amplifier", 14.5, 36.8, "center", SOFT), ("5 V for the receivers", 32.0, 36.8, "center", SOFT), ("9 V for the loop", 25.0, 47.8, "left", SOFT),
     ("test jacks:\nI and Q", 95.9, 46.2, "center", SOFT), ("test jacks:\nsweep, clock", 44.3, 41.0, "center", SOFT), ("header to the digitizer, on the back", 66.0, 57.0, "center", SOFT),
-    ("receiver 1", 99.3, 6.3, "right", INK), ("receiver 2", 99.3, 34.8, "right", INK), ("H", 6.7, 2.4, "right", INK), ("V", 33.0, 2.4, "left", INK), ("to the transmit panel", 19.9, 5.0, "center", INK),
-    ("calibration\nswitch", 96.6, 24.3, "center", SOFT)]
+    ("receiver\n1", 99.3, 6.3, "right", INK), ("receiver\n2", 99.3, 36.2, "right", INK), ("H", 6.7, 2.4, "right", INK), ("V", 33.0, 2.4, "left", INK), ("to the transmit panel", 19.9, 5.0, "center", INK),
+    ("calibration\nswitch", 97.0, 24.6, "center", SOFT)]
+
+
+FRAME_AT = dict(SH1=(8.5, 3), SH2=(58.6, 3), SH3=(80.0, 3))      # where each frame's name stands on the large board: here and in the film `journey`
+letters = lambda s: 7.6 if s.startswith("cal") else 9.6 if len(s) > 1 else 11      # noqa: E731
 
 
 def path():
@@ -178,9 +182,9 @@ def path():
     board(F, S)
     for r in CHIPS:
         chip(F, S, r)
-    frames(F, S, dict(SH1=(8.5, 3), SH2=(62.0, 3), SH3=(80.0, 3)), size=8.2)
+    frames(F, S, FRAME_AT, size=8.2)
     for s, x, y, ha, colour in PATH:
-        label(F, x, y, s, ha=ha, color=colour, fontsize=9.6 if len(s) > 1 else 11, weight="regular" if len(s) > 1 else "semibold", linespacing=1.15)
+        label(F, x, y, s, ha=ha, color=colour, fontsize=letters(s), weight="regular" if len(s) > 1 else "semibold", linespacing=1.15)
     for s, y in (("H", 11.5), ("V", 29.5)):               # the receive jacks, named outside the board as the transmit jacks are named beside theirs
         F.text(101.6, y, s, fontsize=11, weight="semibold", ha="left", va="center")
     F.text(104.6, 20.5, "from the receive panel", fontsize=9.6, rotation=90, ha="center", va="center")

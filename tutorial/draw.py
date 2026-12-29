@@ -1,11 +1,13 @@
 """What the tutorial's figures share: colours, letters, waves drawn into Blender's stills by each pixel's own ray, and GIFs."""
 import itertools
 import os
+import re
 import subprocess
 
 for _v in ("NUMBA_NUM_THREADS", "OMP_NUM_THREADS"):
     os.environ.setdefault(_v, "4")
 import matplotlib                                       # noqa: E402
+import matplotlib.axis                                  # noqa: E402
 
 matplotlib.use("Agg")
 import matplotlib.font_manager as fm                    # noqa: E402
@@ -161,14 +163,109 @@ def sprite(name):
     return np.asarray(Image.open(os.path.join(R.BUILD, name + ".png")).convert("RGBA")) / 255.0
 
 
+# The first tutorial's pictures are drawn without a headline of their own; a picture on a slide has lost its page, so a strip with one is laid on top when it is saved.
+HEADLINES = {
+    "hero": ("Fly past, record the echoes, add them with their phases: the picture sharpens", "40 m of flight past a farm 300 m away. The picture is the sum of the echoes recorded so far."),
+    "patch": ("A patch antenna is a resonator that leaks: its wave comes off two edges", "One period at 5.8 GHz. Red and blue: the field pointing one way and the other."),
+    "leaving": ("The wave leaves as a broad beam: the antenna alone cannot tell one direction from another", "Red and blue: crests and troughs. A quarter of the wave is cut away to show the inside."),
+    "bounce": ("Smooth ground sends the wave onward; rough ground sends a little of it home", "And a wall standing on the ground sends much. Solved from Maxwell's equations, in a slice."),
+    "echo": ("The echoes come home in the order of their distances: 2 \u00b5s for 300 m", "Only the farm's own ground is simulated, 267 to 338 m away: before its echo there is only noise."),
+    "sweep": ("A delay becomes a tone, and the pitch of the tone is the distance", "The echo is multiplied by what is being sent at that moment. A Fourier transform then sorts the tones."),
+    "phase": ("Fly past one thing: the size of its echo hardly changes, its phase turns four times", "From above the picture is squeezed: 300 m of distance against 16 m of flight."),
+    "matrix": ("What the recorder holds: stripes by distance, and in their phase the place along the track", "3636 sweeps side by side, each sorted by distance."),
+    "walk": ("Undo the phase for the right place, and every echo points the same way", "Each echo of the flight is an arrow, laid head to tail with the others."),
+    "rings": ("Each echo paints rings on the ground, and the rings agree at one spot only", "Red and blue: crests and troughs. 3 m along the track but 20 cm across it: the slants are exaggerated."),
+    "compare": ("The same samples three times: the picture is in the phase, and the phase needs the track", "To be wrong by 1 cm about where the drone was, a fifth of a wavelength, spoils it."),
+    "pol_turns": ("H and V are sent by turns, and both receivers always listen: four images from one flight", "The first letter is what was received, the second what was sent."),
+    "pol_kinds": ("What a thing does to H and to V tells what kind of thing it is", "Three plates send both back alike, two turn one over, the same two at 45\u00b0 exchange them, a twig answers along itself."),
+    "pol_images": ("The farm in three polarizations, and all three together as colours", "One flight, one set of samples. The wire fence answers H only; trees and turned plates send H back as V."),
+    "layover": ("One pass sorts by distance: a high thing lands in front of its own foot", "The barn's eave is nearer to the drone than the bottom of the wall under it."),
+    "fringes": ("Fly the line again a little higher, and the phase between the two images draws height", "One turn of colour is 3.2 m of height. Grey: too little echo to say."),
+    "voxels": ("Sixteen passes, one above the other: the same sum once more, upward", "The passes are 0.6 m apart in height: together an antenna 9 m tall. Now every echo has a height too."),
+}
+
+
+def strip(name, w):
+    """The headline for a picture of the first tutorial, w pixels wide, in letters as large against the width as the other tutorials'."""
+    title, sub = HEADLINES[name]
+    s = w / DPI / 12.8
+    fig = plt.figure(figsize=(w / DPI, 0.92 * s), dpi=DPI)
+    a = fig.text(0.02, 0.68, title, fontsize=15 * s, weight="semibold", va="center")
+    b = fig.text(0.02, 0.26, sub, fontsize=11 * s, color=SOFT, va="center")
+    c = fig.text(0.985, 0.26, "simulated", fontsize=8.5 * s, color="#9a9a9a", ha="right", va="center")
+    fig.canvas.draw()
+    if a.get_window_extent().x1 > 0.985 * w or b.get_window_extent().x1 > c.get_window_extent().x0 - 8:
+        raise SystemExit("the headline of %s does not fit" % name)
+    f = np.asarray(fig.canvas.buffer_rgba())[..., :3].copy()
+    plt.close(fig)
+    return f[:f.shape[0] // 2 * 2, :w]
+
+
+SAID = {}                                               # id of a frame -> the caption that stood in it
+
+
+def outside(fig):
+    """Every text that is cut off by the picture's edge, in a figure that has just been drawn."""
+    w, h = fig.canvas.get_width_height()
+    out = []
+    skip = {t for a in fig.axes if not a.get_visible() for t in a.findobj(plt.Text)}
+    for a in fig.findobj(matplotlib.axis.Axis):           # matplotlib keeps some numbers of an axis that it never draws
+        skip |= set(a.get_ticklabels(which="both"))
+    for t in fig.findobj(plt.Text):
+        if t not in skip and t.get_visible() and t.get_text().strip() and t.get_alpha() != 0:
+            b = t.get_window_extent()
+            on = t.axes is None or not t.get_clip_on() or t.axes.bbox.overlaps(b)
+            if on and b.width and (b.x0 < -1 or b.y0 < -1 or b.x1 > w + 1 or b.y1 > h + 1):
+                out.append(t.get_text())
+    return out
+
+
 def shot(fig):
     fig.canvas.draw()
-    return np.asarray(fig.canvas.buffer_rgba())[..., :3].copy()
+    cut = outside(fig)
+    if cut:
+        raise SystemExit("text runs off the picture: %s" % cut)
+    f = np.asarray(fig.canvas.buffer_rgba())[..., :3].copy()
+    said = next((a for a in fig.texts if 0.83 < a.get_position()[1] < 0.865 and a.get_position()[0] < 0.05), None)
+    SAID[id(f)] = said.get_text() if said else ""
+    if said and said.get_window_extent().x1 > 0.985 * f.shape[1]:
+        raise SystemExit("this caption runs off the picture: " + said.get_text())
+    return f
+
+
+def reading(words, fps=12):
+    """Frames that a caption must stand to be read: three and a half words a second, and half a second to find it."""
+    return int(np.ceil(fps * (len(re.findall(r"[^\W_][\w.,'\u2019-]*", words)) / 3.5 + 0.5)))
+
+
+def same(words):
+    """A caption without its numbers and their units: while only those run, it is one caption."""
+    return re.sub(r"\s+", " ", re.sub(r"\b([kMG]?Hz|k?m|MB/s|[mnp\u00b5\u03bc]?W)\b", "", re.sub(r"[\d.,\u2212-]+", "", words)))
+
+
+def paced(frames, fps, tail=0, name=""):
+    """The frames with the last of each caption's repeated until the caption has stood long enough. Where a wave runs, give the scene more frames instead: this one stops it."""
+    out, i, held = [], 0, []
+    while i < len(frames):
+        said, j = SAID.get(id(frames[i]), ""), i
+        while j < len(frames) and same(SAID.get(id(frames[j]), "")) == same(said):
+            j += 1
+        more = max(0, reading(said, fps) - (j - i) - (tail if j == len(frames) else 0)) if said else 0
+        out += frames[i:j] + [frames[j - 1]] * more
+        held += [more]
+        i = j
+    if any(held):
+        print("%-26s held so that each caption can be read: %s frames" % (name, held), flush=True)
+    return out
 
 
 def gif(name, frames, fps=12, colours=200, dither="bayer:bayer_scale=4", hold=0, folder=None, film_too=True):
     """Frames (h, w, 3), bytes or 0..1, to docs/images/sar/<name>.gif (or to folder) with one palette for all of it."""
+    frames = paced(list(frames), fps, hold, name)
     frames = [f if f.dtype == np.uint8 else (np.clip(f, 0, 1) * 255 + 0.5).astype(np.uint8) for f in frames]
+    if name in HEADLINES and folder is None:
+        top = strip(name, frames[0].shape[1])
+        frames = [np.vstack([top, f[..., :3]]) for f in frames]
     frames += [frames[-1]] * hold
     if K > 1 and film_too:
         film(name, frames, fps)
@@ -207,7 +304,8 @@ def film(name, frames, fps, folder=None):
 def png(name, fig=None, img=None, colours=None):
     from PIL import Image
     out = os.path.join(OUT, name + ".png")
-    im = Image.fromarray(shot(fig) if img is None else (img if img.dtype == np.uint8 else (np.clip(img, 0, 1) * 255 + 0.5).astype(np.uint8)))
+    f = shot(fig) if img is None else (img if img.dtype == np.uint8 else (np.clip(img, 0, 1) * 255 + 0.5).astype(np.uint8))
+    im = Image.fromarray(np.vstack([strip(name, f.shape[1]), f[..., :3]]) if name in HEADLINES else f)
     if colours:
         im = im.quantize(colours, dither=Image.Dither.NONE)
     im.save(out, optimize=True)

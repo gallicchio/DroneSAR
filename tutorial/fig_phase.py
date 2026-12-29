@@ -52,16 +52,16 @@ def sweep():
     a = ax["iq"]
     t = np.linspace(0, 8, 1200)
     ph = 2 * np.pi * (R.K * tau * 1e-6 * t * 1e-6) + 0.6
-    a.plot(t, np.cos(ph), color=BLUE), a.plot(t, np.sin(ph), color=AQUA)
+    a.plot(t, np.cos(ph), color="#0d6b52"), a.plot(t, np.sin(ph), color="#5fae93")            # both are the tone: two greens, as in the second tutorial
     a.text(8.1, np.cos(ph[-1]), "I", va="center"), a.text(8.1, np.sin(ph[-1]), "Q", va="center")
     a.set(title="3  Mixed together: a 530 kHz tone", xlabel="time, µs", yticks=[], ylim=(-1.25, 1.25))
     a = ax["raw"]
     t = (np.arange(R.N)) / R.N * 1000
-    a.plot(t, s.real * 1e6, color=BLUE, lw=0.7)
-    a.set(title="4  What one sweep over the whole farm really gives (I shown): %d samples, every echo's tone on top of the others" % R.N, xlabel="time, µs", ylabel="µ√W", xlim=(0, 1000))
+    a.plot(t, s.real * 1e6, color=AQUA, lw=0.7)
+    a.set(title="4  What one sweep over the whole farm really gives (I shown): %d samples, every echo's tone on top of the others" % R.N, xlabel="time, µs", ylabel="voltage, relative", xlim=(0, 1000))
     a = ax["p"]
     m = (r > 255) & (r < 340)
-    a.plot(r[m], 10 * np.log10(prof[m]), color=ECHO, lw=1.6)
+    a.plot(r[m], 10 * np.log10(prof[m]), color=AQUA, lw=1.6)
     a.set(title="5  Its Fourier transform: the pitch of a tone is a distance (the simulated farm lies between 267 and 338 m)", xlabel="distance from the drone, m", ylabel="dBm at the antenna", xlim=(255, 340))
     a.set_ylim(-160, -78)
     a.grid(axis="y"), a.set_axisbelow(True)
@@ -293,6 +293,8 @@ def compare():
         a.set_title(name, fontsize=12), a.set_xlabel("along the track, m")
         for sp in a.spines.values():
             sp.set_visible(False)
+    for u, v, words in ((-23, 17, "shadow of\nthe barn"), (-30, -16, "pond"), (3.5, 20, "lane"), (24, 7.5, "shadows of six trees")):
+        ax[1].text(u, v, words, color="white", fontsize=10, ha="center", va="center", linespacing=1.15, bbox=dict(fc=(0, 0, 0, 0.55), ec="none", pad=1.6))
     ax[0].set_ylabel("across the track, m")
     D.png("compare", fig)
 

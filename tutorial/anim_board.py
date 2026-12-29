@@ -29,12 +29,12 @@ GROUPS = {                                               # what lights together:
     "tone": dict(show=[("F.Cu tone", TONE, 1.0), ("In2.Cu tone", TONE, 0.38), ("In3.Cu tone", TONE, 0.38)], start=["U22", "U32"], through=["U22", "U32", "U23", "U24", "U33", "U34"]),
 }
 # seconds: when each begins and how long its front takes; and the words under the title meanwhile
-PLAN = [("clock", 1.6, 1.6, "1  One clock, 50 MHz: to the synthesizer here, and down the connector to the converters on the other board"),
-        ("sweep", 3.8, 5.2, "2  The oscillator makes the sweep. It is split: west to the power amplifier and out by a jack; east to both mixers"),
-        ("cal", 9.6, 2.0, "3  A small sample of what is sent goes along the back of the board to a switch between the receive jacks: for calibration"),
-        ("echo", 12.2, 2.4, "4  Microseconds later the echoes come in at the east edge, a million million times weaker: filter, amplifier, mixer"),
-        ("tone", 15.2, 4.2, "5  Each mixer gives the tone, as I and Q: amplified, filtered, and away inside the board to the digitizer")]
-END = 20.2
+PLAN = [("clock", 4.6, 2.0, "1  One clock, 50 MHz: to the synthesizer here, and to the converters on the other board"),          # each caption stands as long as D.reading() asks
+        ("sweep", 9.8, 5.2, "2  The oscillator's sweep is split: west to the power amplifier and one of two jacks, east to both receivers' mixers"),
+        ("cal", 16.0, 2.4, "3  A small sample of it goes along the back of the board to a switch between the receive jacks, for calibration"),
+        ("echo", 21.9, 2.8, "4  Microseconds later the echoes come in at the east edge, a million million times weaker: filter, amplifier, mixer"),
+        ("tone", 27.7, 4.2, "5  Each mixer gives the tone, as I and Q: amplified, filtered, and away inside the board to the digitizer")]
+END = 33.6
 
 
 def picture(S, colours, caption=""):
@@ -53,9 +53,9 @@ def picture(S, colours, caption=""):
                 F.poly(cu.get(key, []), c, z=3 if alpha == 1.0 else 2.5, alpha=al)
     for r in FB.CHIPS:
         FB.chip(F, S, r)
-    FB.frames(F, S, dict(SH1=(8.5, 3), SH2=(62.0, 3), SH3=(80.0, 3)), size=8.2)
+    FB.frames(F, S, FB.FRAME_AT, size=8.2)
     for s, x, y, ha, colour in FB.PATH:
-        FB.label(F, x, y, s, ha=ha, color=colour if colour != CLOCK else INK, fontsize=9.6 if len(s) > 1 else 11, weight="regular" if len(s) > 1 else "semibold", linespacing=1.15)
+        FB.label(F, x, y, s, ha=ha, color=colour if colour != CLOCK else INK, fontsize=FB.letters(s), weight="regular" if len(s) > 1 else "semibold", linespacing=1.15)
     for s, y in (("H", 11.5), ("V", 29.5)):
         F.text(101.6, y, s, fontsize=11, weight="semibold", ha="left", va="center")
     F.text(104.6, 20.5, "from the receive panel", fontsize=9.6, rotation=90, ha="center", va="center")
@@ -192,7 +192,7 @@ def line(frames=150):
     pad_text = s.text(30, 0.30, "", fontsize=10.5, weight="semibold", color=INK, ha="center", va="bottom")
     hole_text = s.text(34.2, -0.62, "", fontsize=10, color=PINK, ha="left", va="center")
     field = [s.plot([], [], color=SWEEP, lw=1.0, alpha=0.55)[0] for _ in range(60)]
-    s.text(59.6, 0.60, "seen from the side; heights drawn four times too large", fontsize=8.6, color="#9a9a9a", ha="right", va="center")
+    s.text(59.6, 0.60, "seen from the side; heights drawn four times too large, the pad three times too long", fontsize=8.6, color="#9a9a9a", ha="right", va="center")
     # ---- the waves
     w = fig.add_axes((0.125, 0.215, 0.845, 0.29))
     w.set_xlim(0, 60), w.set_ylim(-1.35, 1.35), w.axis("off")
@@ -243,26 +243,26 @@ def line(frames=150):
             ln.set_color(SWEEP)
         p_back, p_on = 100 * gamma ** 2, 100 * 10 ** (-loss_db / 10)
         back.set_width(p_back), heat.set_x(p_back), heat.set_width(max(100 - p_back - p_on, 0)), on.set_x(100 - p_on), on.set_width(p_on)
-        acct.set_text("of the power that comes in:  %.1f %% turns back  \u00b7  %.1f %% becomes heat in copper and glass  \u00b7  %.1f %% goes on%s" % (
+        acct.set_text("of the power that comes in (7 mm solved):  %.1f %% turns back  \u00b7  %.1f %% becomes heat in copper and glass  \u00b7  %.1f %% goes on%s" % (
             p_back, max(100 - p_back - p_on, 0), p_on, "   (%.1f dB of every echo won)" % (whole[1] - cut[1]) if opening > 0.99 else ""))
         state.set_text(words)
         out.append(D.shot(fig))
 
-    n1, n2, n3 = 36, 54, frames - 90
+    n1, n2, n3 = 84, 126, frames - 90 + 36              # a wave runs in them all: long enough to be read (D.reading)
     plain = cut[1] + 10 * math.log10(1 - g_cut ** 2)           # dB: what the solved piece loses as heat with the cut, taken as the plain strip's own loss over that length
     i = 0
     for _ in range(n1):
-        show(i, 0.0, plain, 0.0, 0.0, "1  The plain line. Every piece of it looks like the last, so the wave has no reason to turn: all of it arrives.")
+        show(i, 0.0, plain, 0.0, 0.0, "1  The plain line. Every piece of it looks like the last, so the wave has no reason to turn, and none of it does.")
         i += 1
     for k in range(n2):
         e = min(k / 14.0, 1.0)
         show(i, g_whole * e, plain + (whole[1] - plain) * e, e, 0.0,
-             "2  A part stands in the line. Its pad is wider, and over a ground so near a wider strip is a line of lower impedance: %.0f %% of the power turns back." % (100 * g_whole ** 2))
+             "2  A part's pad is wider: at the same voltage it wants more current than the line brings. The two do not fit, and %.0f %% of the power turns back." % (100 * g_whole ** 2))
         i += 1
     for k in range(n3):
         e = min(k / 14.0, 1.0)
         show(i, g_whole + (g_cut - g_whole) * e, whole[1] + (cut[1] - whole[1]) * e, 1.0, e,
-             "3  Cut the ground away under the pad: it sees the next copper, three times as far, and is 50 ohms again. %.1f %% turns back." % (100 * g_cut ** 2))
+             "3  Cut the ground away under the pad. The next copper is three times as far, the pad wants just what the line brings: %.1f %% turns back." % (100 * g_cut ** 2))
         i += 1
     plt.close(fig)
     D.gif("line_wave", out, fps=12, colours=64, dither="none", hold=36, folder=FB.OUT)
@@ -399,8 +399,8 @@ def back(frames=180):
         show(k["sx"][s], k["sy"][s], f[-1], ind[-1], "5  A notch from the board's edge leaves one way round, %.1f mm past the line: %.1f nH. Cut right through, and there is no way back." % (
             n["past"][s], n["more"][s]), slot=s)
     for _ in range(n6):
-        show(k["sx"][edge[-1]], k["sy"][edge[-1]], f[-1], ind[-1],
-             "6  So the plane under every fast line of this board is whole. A script measures it on the finished copper: 90 % or no build.", slot=edge[-1])
+        show(jx[-1], jy[-1], f[-1], ind[-1],
+             "6  So the plane under every fast line of this board is whole. A script looks at the finished copper: under 90 % of it there, no build.")
     plt.close(fig)
     D.gif("back", out, fps=12, colours=96, dither="none", hold=36, folder=FB.OUT)
     return out
@@ -485,7 +485,7 @@ def walk_in(turns=30, each=60):
     stops = [97.6, boxes["FL20"][2], boxes["U21"][2], boxes["T20"][2] - 0.4, boxes["U22"][2] - 0.2, 72.0]
     said = ["1  An echo comes in from the antenna. From crest to crest its wave is %.0f mm on this board: longer than all you see here, but not by much." % n["wave"],
             "2  The band filter lets 5.15 to 5.93 GHz through and sends the rest back: phones, television, 2.4 GHz Wi-Fi.",
-            "3  The first amplifier makes it %.0f times larger. It stands 12 mm from the jack: whatever is lost before it is lost for good." % n["gain"],
+            "3  The first amplifier makes it %.0f times larger. It stands 12 mm from the jack: what is lost before it is lost for good. (Drawn smaller from here on.)" % n["gain"],
             "4  The balun makes two waves of one: equally large and always opposite. When one line is up, the other is down.",
             "5  The mixer takes the difference of the two. The echo counts twice; whatever both lines caught on their way cancels."]
     out, f = [], 0
@@ -493,7 +493,7 @@ def walk_in(turns=30, each=60):
         state.set_text(text)
         for ref, r in (("FL20", 1), ("U21", 2), ("T20", 3), ("U22", 4)):
             names[ref].set_color(ECHO if r == s else INK)
-        for i in range(each):
+        for i in range(max(each, D.reading(text))):
             # each stage lets the wave past one more part; the first arrives from the right
             a0, a1 = (97.9, stops[1]) if s == 0 else (stops[s], stops[s + 1])
             front = a0 + (a1 - 1.0 - a0) * smooth(i / (0.45 * each)) if s < 4 else 72.0
@@ -592,17 +592,17 @@ def load():
         out.append(D.shot(fig))
 
     i = 0
-    for _ in range(34):
-        show(i, 0.1, "1  At 0.1 GHz both are 50 ohms, as the line is: the wave goes in, becomes heat, and nothing comes back.")
+    for _ in range(82):                                   # a wave runs in every scene: long enough to be read (D.reading)
+        show(i, 0.1, "1  At 0.1 GHz both are near 50 ohms, as the line is: the wave goes in, becomes heat, and almost nothing comes back.")
         i += 1
     for ghz in np.linspace(0.1, 5.7875, 96):
         show(i, ghz, "2  Faster. A pad is also a capacitor to the ground below it, and a resistor's body with its via is also a coil.")
         i += 1
-    for _ in range(46):
+    for _ in range(86):
         show(i, 5.7875, "3  At 5.8 GHz the pair is about 10 ohms, not 50: half of the power turns round. No ohmmeter would have told.")
         i += 1
-    for _ in range(46):
-        show(i, 5.7875, "4  In the ladder each rung takes its share on the way, so little reaches the end, and little can come back.")
+    for _ in range(86):
+        show(i, 5.7875, "4  In the ladder each rung takes its share. A fifth reaches the last one, and what turns back there is weakened again.")
         i += 1
     plt.close(fig)
     D.gif("load", out, fps=12, colours=96, dither="none", hold=36, folder=FB.OUT)

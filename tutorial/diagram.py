@@ -120,6 +120,10 @@ def head(fig, title, sub="", x=0.075, foot="DroneSAR \u00b7 computed, not measur
 def save(fig, name, folder, vector=True):
     """PNG for the page; the same as SVG (letters as outlines, so that it looks the same on any computer) in docs/slides for a projector."""
     os.makedirs(folder, exist_ok=True)
+    fig.canvas.draw()
+    cut = D.outside(fig)
+    if cut:
+        raise SystemExit("%s: text runs off the picture: %s" % (name, cut))
     fig.savefig(os.path.join(folder, name + ".png"), dpi=D.DPI)
     if vector:
         plt.rcParams["svg.fonttype"] = "path"

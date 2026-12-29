@@ -34,7 +34,11 @@ def chain():
     v = levels_of()
     watts = lambda dbm: 10 ** (dbm / 10) / 1000         # noqa: E731
     p0 = v["tx"][-1][1]                                  # at the jack, attenuator at 0
-    fig, ax = G.canvas()
+    fig, ax = G.canvas(w=174.2, h=98.0, inches=12.8 * 174.2 / 160)      # the letters stay as they were; the room above is for the headline
+    ax.set_xlim(-7.1, 167.1)
+    ax.text(0.4, 95.2, "The whole radar on one page: one oscillator, two receivers, one clock", fontsize=16, weight="semibold", va="center", color=INK)
+    ax.text(0.4, 91.4, "What is sent, and what the echo is compared with, are one signal split in two. So the comparison is good to a fraction of a wavelength.", fontsize=11, va="center", color=SOFT)
+    ax.text(166.0, 0.9, "DroneSAR \u00b7 as designed; nothing is built yet", fontsize=8.5, color="#9a9a9a", ha="right", va="center")
     G.region(ax, 24.0, 8.6, 105.6, 88.6, "The RF head, DroneSAR-C", colour="#f3f8f4", edge="#bcd9c4")
     G.region(ax, 108.0, 8.6, 143.4, 88.6, "The digitizer, DroneSAR-D", colour="#f2f4fa", edge="#c3cbe6")
     c = [35.0, 54.0, 73.0, 92.0]
@@ -129,19 +133,19 @@ def band():
     a.axvspan(0.22e6, 3.12e6, color="#eef6f1", lw=0)
     a.text(math.sqrt(0.22e6 * 3.12e6), 14, "the FPGA keeps 0.22 to 3.12 MHz", ha="center", va="top", fontsize=10, color=D.GREEN)
     a.plot(f, 20 * np.log10(resp), color=INK, lw=2.2)
-    a.text(7e3, 20 * math.log10(baseband(7e3)[0][0]) + 3.5, "what the filters let through", rotation=25.5, rotation_mode="anchor", fontsize=10.5, color=INK, ha="left", va="bottom")
+    a.text(6.4e3, 20 * math.log10(baseband(6.4e3)[0][0]) - 4.5, "what the filters let through", rotation=25.5, rotation_mode="anchor", fontsize=10.5, color=INK, ha="left", va="top")
     # the leakage, before and after
     a.plot([f_leak], [leak0], "o", ms=11, mfc="white", mec=LEAK, mew=2.2, zorder=5)
     a.plot([f_leak], [leak1], "o", ms=11, color=LEAK, zorder=5)
     a.annotate("", (f_leak, leak1 + 3.5), (f_leak, leak0 - 3.5), arrowprops=dict(arrowstyle="-|>", color=LEAK, lw=2.0, shrinkA=0, shrinkB=0))
-    a.text(f_leak * 1.22, leak0, "the transmitter, straight from one panel to the other:\nwithout a filter it alone would take %.0f %% of the converter's range" % (100 * 10 ** (leak0 / 20)), color=LEAK, fontsize=10.5, va="center", linespacing=1.3)
+    a.text(f_leak * 1.24, leak0 - 3.0, "the transmitter, straight from\none panel to the other: without\na filter it alone would take\n%.0f %% of the converter's range" % (100 * 10 ** (leak0 / 20)), color=LEAK, fontsize=10.5, va="top", linespacing=1.25)
     a.text(f_leak / 1.2, (leak0 + leak1) / 2, "two high-pass\npoles near\n90 kHz take\n%.0f dB off it" % (leak0 - leak1), color=LEAK, fontsize=10.5, va="center", ha="right", linespacing=1.3)
     # the echoes
-    a.plot(SLOPE * r, ground_dbm(r) - corner_dbm() + fs(corner_dbm()) + 20 * np.log10(baseband(SLOPE * r)[0]), color=ECHO, lw=2.6)
-    a.text(2.45e5, -93, "open ground,\ncell by cell", color=ECHO, fontsize=10.5, ha="left", va="center", linespacing=1.3)
-    a.plot([SLOPE * R.R0], [echo], "o", ms=11, color=ECHO, zorder=5, mec="white", mew=1.5)
-    a.annotate("a 30 cm reflector at 300 m:\n%.2f pW at the jack" % (10 ** (corner_dbm() / 10) * 1e9), (SLOPE * R.R0, echo), (SLOPE * R.R0 * 1.25, echo + 30), color=ECHO, fontsize=10.5, va="center",
-               linespacing=1.3, arrowprops=dict(arrowstyle="-", color=ECHO, lw=1.0, shrinkA=2, shrinkB=7))
+    a.plot(SLOPE * r, ground_dbm(r) - corner_dbm() + fs(corner_dbm()) + 20 * np.log10(baseband(SLOPE * r)[0]), color=TONE, lw=2.6)
+    a.text(2.45e5, -93, "open ground,\ncell by cell", color=TONE, fontsize=10.5, ha="left", va="center", linespacing=1.3)
+    a.plot([SLOPE * R.R0], [echo], "o", ms=11, color=TONE, zorder=5, mec="white", mew=1.5)
+    a.annotate("a 30 cm reflector at 300 m:\n%.2f pW at the jack" % (10 ** (corner_dbm() / 10) * 1e9), (SLOPE * R.R0, echo), (SLOPE * R.R0 * 1.25, echo + 30), color=TONE, fontsize=10.5, va="center",
+               linespacing=1.3, arrowprops=dict(arrowstyle="-", color=TONE, lw=1.0, shrinkA=2, shrinkB=7))
     # noise
     nz = noise + 20 * np.log10(resp)
     keep = nz > adc - 25
@@ -181,7 +185,7 @@ def levels():
 
     # ---- out
     a = fig.add_axes((0.065, 0.15, 0.415, 0.66))
-    names = ["oscillator", "6 dB pad", "buffer", "filter", "taps", "splitter", "8 dB pad", "attenuator", "power amp", "low-pass", "H/V switch", "jack"]
+    names = ["oscillator", "less 6 dB", "buffer", "filter", "taps", "splitter", "less 8 dB", "attenuator", "power amp", "low-pass", "H/V switch", "jack"]
     y = [p for _, p in v["src"]]
     att, p = L.TX[2][1] + sum(g for _, g, *_ in L.TX) - L.TX[2][1] + y[-1] - PT_DBM, y[-1]   # the attenuator's setting that gives the tutorial's power
     for i, (name, g, p1, *_) in enumerate(L.TX):
@@ -265,11 +269,11 @@ def arms():
     i1 = np.argmin(np.abs(fo - 1e6))
     b.annotate("", (1e6, (total + can)[i1] + 2), (1e6, total[i1] - 2), arrowprops=dict(arrowstyle="<|-|>", color=INK, lw=1.2))
     b.text(1.12e6, total[i1] + can[i1] / 2, "%.0f dB" % -can[i1], fontsize=10, va="center")
-    b.set(xlim=(1e4, 6e6), ylim=(-185, -88), ylabel="dBc/Hz")
+    b.set(xlim=(1e4, 6e6), ylim=(-185, -88), ylabel="dB under the oscillator,\nin each hertz (dBc/Hz)")
     b.set_xticks([1e4, 1e5, 1e6], ["10 kHz", "100 kHz", "1 MHz"])
     b.set_yticks([-180, -150, -120, -90])
     b.grid(axis="y")
-    b.set_title("1  Noise at each distance from the carrier (the echoes' band is tinted)", pad=8)
+    b.set_title("1  Noise beside the oscillator's own frequency (tinted: the echoes' band)", pad=8)
     # ---- what it costs the receiver
     c = fig.add_axes((0.505, 0.125, 0.47, 0.29))
     iso = np.linspace(35, 75, 161)
@@ -298,7 +302,7 @@ def loop():
     fig = plt.figure(figsize=(12.8, 6.6), dpi=D.DPI)
     a = fig.add_axes((0.012, 0.03, 0.445, 0.83))
     a.set(xlim=(0, 100), ylim=(0, 100)), a.axis("off")
-    G.region(a, 23.5, 30.5, 72.5, 97, "The synthesizer chip, LMX2491", colour="#f1f6fd", edge="#bcd3f2")
+    G.region(a, 23.5, 30.5, 72.5, 97, "Synthesizer chip LMX2491", colour="#f1f6fd", edge="#bcd3f2")
     clk = G.Box(a, 11, 76, 17, 15, "Clock", "50 MHz", "", CLOCK, size=11)
     pd = G.Box(a, 37, 76, 19, 15, "Compare", "100 million", "times a second", SWEEP, size=11)
     cp = G.Box(a, 60.5, 76, 17, 15, "Pump", "current, in", "or out", SWEEP, size=11)
@@ -307,6 +311,7 @@ def loop():
     v25, f25, _ = P.tuning("+25 C")
     vco = G.Box(a, 86.5, 43, 20, 15, "Oscillator", "HMC431", "%.0f MHz per volt" % (P.linear(lp, 5.7875)[0] / 1e6), SWEEP, size=11)
     div = G.Box(a, 48, 43, 28, 15, "Divide by N", "N climbs 56.55 \u2192 59.20", "a step every 10 ns", SWEEP, size=11)
+    G.note(a, 50, 60.5, "(the clock is doubled first: 100 MHz)", size=9.2, ha="center")
     G.wire(a, [clk.at("r"), pd.at("l")], CLOCK)
     G.wire(a, [pd.at("r"), cp.at("l")], SWEEP, lw=1.8), G.wire(a, [cp.at("r"), lf.at("l")], SWEEP, lw=1.8)
     G.wire(a, [lf.at("b"), vco.at("t")], SWEEP, lw=1.8)
@@ -326,8 +331,8 @@ def loop():
         b.text(5.7 + 1.55 * k, 5330, temp.replace("-", "\u2212").replace(" C", " \u00b0C"), fontsize=9.5, va="center")
     v85, f85, _ = P.tuning("+85 C")
     b.text(5.2, 5480, "hot, the top of the sweep needs %.1f V" % np.interp(P.F_HI, f85, v85), fontsize=9.5, va="center", color=SOFT)
-    b.axhspan(P.F_LO / 1e6, P.F_HI / 1e6, color="#eef6f1", lw=0)
-    b.text(0.25, (P.F_LO + P.F_HI) / 2e6, "the sweep", color=D.GREEN, fontsize=10, va="center")
+    b.axhspan(P.F_LO / 1e6, P.F_HI / 1e6, color=TINT_SW, lw=0)
+    b.text(0.25, (P.F_LO + P.F_HI) / 2e6, "the sweep", color=SWEEP, fontsize=10, va="center")
     b.set(xlim=(0, 10), ylim=(5150, 6400), xlabel="tuning voltage, V", ylabel="MHz")
     b.set_yticks([5200, 5600, 6000, 6400])
     b.grid(axis="y")
@@ -357,7 +362,7 @@ def loop():
     d.text(980, 0.42, "rms %.2f kHz of 265,000" % use.std(), fontsize=10, ha="right", va="center")
     c.set_title("2  With the loop: the error from a straight line", pad=8)
     G.head(fig, "The sweep is a straight line because a loop holds it to the clock, not because the oscillator is straight",
-           "A crooked sweep smears every echo over several distances. The loop follows a new step within 7 \u00b5s and then stays within %.2f kHz (simulated, sim/pll_sweep.py)." % np.abs(use).max(), x=0.03)
+           "A crooked sweep smears every echo. From the corner on, the loop is within 10 kHz after 7 \u00b5s and within %.2f kHz after 20 (simulated, sim/pll_sweep.py)." % np.abs(use).max(), x=0.03)
     G.save(fig, "loop", OUT)
     return dict(rms=use.std(), worst=np.abs(use).max())
 
@@ -365,7 +370,7 @@ def loop():
 def timing():
     """One clock for everything, and what happens in the 100 microseconds between two sweeps."""
     fig = plt.figure(figsize=(12.8, 6.6), dpi=D.DPI)
-    per, T, back = R.PRI * 1e6, R.T * 1e6, 30.0
+    per, T, back = R.PRI * 1e6, R.T * 1e6, 31.25
     # ---- four sweeps
     a = fig.add_axes((0.14, 0.50, 0.83, 0.33))
     n = 4
@@ -384,10 +389,10 @@ def timing():
         a.fill_between([x0, x0 + T + 5], 2 * 1.25, 2 * 1.25 + 0.85, color=TINT_SW if pol == "H" else "#dbe9fb", lw=0)
         a.text(x0 + T / 2, 2 * 1.25 + 0.42, "sends %s" % pol, ha="center", va="center", fontsize=10.5, color="#0d3f7c")
         a.text(x0 + T / 2, 3 * 1.25 + 0.42, "on", ha="center", va="center", fontsize=10.5, color="#0d3f7c")
-        a.fill_between([x0 + 20, x0 + T], 1 * 1.25, 1 * 1.25 + 0.85, color="#d9f2ec", lw=0)
+        a.fill_between([x0, x0 + 1008], 1 * 1.25, 1 * 1.25 + 0.85, color="#d9f2ec", lw=0)
         a.text(x0 + T / 2, 1 * 1.25 + 0.42, "both receivers, I and Q", ha="center", va="center", fontsize=10.5, color="#00664f")
         for j in range(21):
-            a.fill_between([x0 + 20 + j * 46.7 + 3, x0 + 20 + (j + 1) * 46.7], 0, 0.85, color="#c9ced4", lw=0)
+            a.fill_between([x0 + (j + 1) * 48 + 3, x0 + (j + 2) * 48], 0, 0.85, color="#c9ced4", lw=0)
     a.set(xlim=(0, n * per), ylim=(-0.15, 6.2), yticks=[])
     a.set_xticks([k * per for k in range(n + 1)], ["%.1f ms" % (k * per / 1000) for k in range(n + 1)])
     a.spines["left"].set_visible(False)
@@ -396,8 +401,8 @@ def timing():
     b = fig.add_axes((0.14, 0.09, 0.83, 0.26))
     b.set(xlim=(T - 12, per + 8), ylim=(-0.2, 4.4), yticks=[])
     b.spines["left"].set_visible(False)
-    ev = [(T, T + 4, "attenuator to 31.75 dB", 3, LEAK), (T + 4, T + 5.3, "", 3, LEAK), (T, T + back, "back to 5655 MHz", 1, SWEEP), (T + back, T + back + 7, "settles", 1, "#8dbcf2")]
-    steps = [(T, "sweep ends"), (T + 4.0, "amplifier off"), (T + 5.3, "antenna switched"), (T + 37, "loop settled"), (per - 11, "amplifier on"), (per - 8, "attenuator to its setting"), (per, "next sweep starts")]
+    ev = [(T, T + 4, "attenuator to 31.75 dB", 3, LEAK), (T + 4, T + 5.3, "", 3, LEAK), (T, T + back, "back to 5655 MHz", 1, SWEEP)]
+    steps = [(T, "sweep ends"), (T + 4.0, "amplifier off"), (T + 5.3, "antenna switched"), (T + back, "back at the start"), (per - 11, "amplifier on"), (per - 8, "attenuator to its setting"), (per, "next sweep starts")]
     lanes = {"attenuator": 3.3, "amplifier": 2.2, "oscillator": 1.1}
     b.fill_between([T - 12, T + 1.0], 3.3, 3.3 + 0.75, color=TINT_SW, lw=0), b.fill_between([per - 8, per + 8], 3.3, 3.3 + 0.75, color=TINT_SW, lw=0)
     b.fill_between([T + 1.0, per - 8], 3.3, 3.3 + 0.75, color="#fbe3ec", lw=0)
@@ -409,7 +414,7 @@ def timing():
     x = np.linspace(T - 12, per + 8, 600)
     fr = np.where(x < T, 1 + (x - T) / T, np.where(x < T + back, 1 - (x - T) / back, np.where(x < per, 0.0, (x - per) / T)))
     b.plot(x, 1.1 + 0.75 * fr, color=SWEEP, lw=2.2)
-    b.text(T + back + 4, 1.1 + 0.32, "back at the start in 30 \u00b5s, settled 7 \u00b5s later, then it waits", fontsize=10, color=SWEEP, va="center")
+    b.text(T + back + 4, 1.1 + 0.32, "back at the start in 31 \u00b5s, and then it waits: 69 \u00b5s to come to rest", fontsize=10, color=SWEEP, va="center")
     for name, y in lanes.items():
         b.text(-0.012, y + 0.37, name, transform=b.get_yaxis_transform(), ha="right", va="center", fontsize=10.5)
     b.set_xticks([T, T + 20, T + 40, T + 60, T + 80, per], ["0", "20", "40", "60", "80", "100 \u00b5s after the sweep"])
@@ -431,7 +436,7 @@ def thin():
     a = fig.add_axes((0.065, 0.13, 0.60, 0.585))
     f = np.linspace(-7e6, 11e6, 3600)
     y = 20 * np.log10(np.maximum(resp(f), 1e-7))
-    lo, hi = 0.22e6, 3.12e6
+    lo, hi = dd["lo"], dd["hi"]
     flo, fhi = lo + 0.05e6, hi - 0.05e6                  # the band that gateware/dsp/ddc_design.py asks to be clean: the last 50 kHz at each end are the filter's skirt
     for k in (-2, -1, 1, 2, 3):                          # what a sample rate of 3.33 MS/s would lay on top of it
         a.axvspan((flo + k * out) / 1e6, (fhi + k * out) / 1e6, color="#fbe3ec", lw=0)
@@ -441,7 +446,7 @@ def thin():
     a.set(xlim=(-7, 11), ylim=(-112, 9), xlabel="frequency of the tone, MHz (I + jQ tells the two sides of zero apart)", ylabel="what the filter lets through, dB")
     a.set_yticks([0, -25, -50, -75, -100]), a.set_xticks([-6, -4, -2, 0, 2, 4, 6, 8, 10])
     a.grid(axis="y")
-    a.text((lo + hi) / 2e6, 4.0, "kept: echoes from\n%.0f m to %.2f km" % (lo / SLOPE, hi / SLOPE / 1000), ha="center", va="center", fontsize=10, color="#00664f", linespacing=1.2)
+    a.text((lo + hi) / 2e6, -6.0, "kept: echoes\nfrom %.0f m\nto %.2f km" % (lo / SLOPE, hi / SLOPE / 1000), ha="center", va="top", fontsize=10, color="#00664f", linespacing=1.2)
     a.text(-3.6, -14, "no echo can lie on this side of zero.\nIts power is kept as one number\na sweep: a watch on interference", fontsize=9.6, color=SOFT, ha="center", va="top", linespacing=1.3)
     worst = -dd["folds"]
     a.text(7.6, -40, "tinted red: what would fold\non to the echoes at the new\nsample rate. All of it is\n%.0f dB down or more" % -worst, fontsize=9.6, color="#8e1f47", ha="center", va="center", linespacing=1.3)

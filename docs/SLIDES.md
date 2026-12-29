@@ -7,13 +7,13 @@ headline, and the small print in a corner says what kind of number it shows. **N
 |---|---|---|
 | PNG, 2560 pixels wide (films' stills smaller) | `docs/images/` | any slide; click a picture below for the full size |
 | SVG, letters as outlines | `docs/slides/` | diagrams and charts on a large screen or in print, sharp at any size |
-| MP4 | `docs/slides/` | the animations, at twice the page's size, the last frame held for two seconds |
+| MP4 | `docs/slides/` | the animations, at twice the page's size, the last frame held for two seconds; each caption stands long enough to be read |
 | GIF | `docs/images/sar/` | the same animations as the page shows them, where a film cannot be played |
 
 `python3 tutorial/make.py` makes all of them again from the design (5 to 15 minutes); `python3 tutorial/slides_index.py` writes this page.
 
 **A path through them for a first talk of twenty minutes**, by the names in the tables below: `hero` (what it makes), `whole` (one sweep through the whole radar),
-`air`, `first`, `mixer`, `delay`, `arrow` (the ideas in the order the signal meets them), `walk` and `voxels` (the sum that focuses), `lock`, `bits`, `fold`, `chord`,
+`air`, `first`, `mixer`, `delay`, `chord`, `arrow` (the ideas in the order the signal meets them), `pair`, `walk` and `voxels` (the sum that makes the picture), `lock`, `bits`, `packet`, `fold`,
 `twin` (the whole chain on a model: it works on paper), `journey`, `line_wave` and `walk_in` (the same as copper), `pod_front` (the thing itself). The stills between them
 are for the questions afterwards.
 
@@ -23,23 +23,24 @@ are for the questions afterwards.
 
 | | says | files |
 |---|---|---|
-| <a href="images/sar/hero.gif"><img src="images/sar/hero.gif" width="300"></a> | The whole idea in fifteen seconds: fly 40 m past a farm, and the picture sharpens as the echoes are added with their phases. | [MP4](slides/hero.mp4)<br>[GIF](images/sar/hero.gif) 900 × 378 |
-| <a href="images/sar/patch.gif"><img src="images/sar/patch.gif" width="300"></a> | An antenna patch is a resonator that leaks: the field under two patches through one period, solved from the panel's own copper. | [MP4](slides/patch.mp4)<br>[GIF](images/sar/patch.gif) 960 × 530 |
-| <a href="images/sar/leaving.gif"><img src="images/sar/leaving.gif" width="300"></a> | The wave leaves as a broad beam: an antenna 9 cm wide lights 190 m of ground at 300 m. Direction is what this radar does not have. | [MP4](slides/leaving.mp4)<br>[GIF](images/sar/leaving.gif) 960 × 472 |
-| <a href="images/sar/bounce.gif"><img src="images/sar/bounce.gif" width="300"></a> | Why anything comes back: smooth ground sends the wave onward, rough ground scatters a little home, a wall on the ground sends much. | [MP4](slides/bounce.mp4)<br>[GIF](images/sar/bounce.gif) 980 × 520 |
-| <a href="images/sar/echo.gif"><img src="images/sar/echo.gif" width="300"></a> | One sweep over the farm: the echoes return in the order of their distances, 2 µs for 300 m. | [MP4](slides/echo.mp4)<br>[GIF](images/sar/echo.gif) 800 × 674 |
-| <a href="images/sar/sweep.png"><img src="images/sar/sweep.png" width="300"></a> | The trick of a sweeping radar: multiply the echo by what is being sent, and delay becomes pitch. An FFT then sorts by distance, to 0.57 m. | [PNG](images/sar/sweep.png) 2200 × 1480 |
-| <a href="images/sar/phase.gif"><img src="images/sar/phase.gif" width="300"></a> | Fly past one reflector: the echo's size hardly notices, and its phase turns four times. The direction is in the phase. | [MP4](slides/phase.mp4)<br>[GIF](images/sar/phase.gif) 960 × 600 |
-| <a href="images/sar/matrix.png"><img src="images/sar/matrix.png" width="300"></a> | What the recorder holds after a flight: stripes by distance, and in their phase the place along the track. | [PNG](images/sar/matrix.png) 2400 × 880 |
-| <a href="images/sar/walk.gif"><img src="images/sar/walk.gif" width="300"></a> | Feynman's arrows: undo the phase that a guessed spot would have made, and lay the echoes head to tail. For the right spot they run straight; for a wrong one they curl up. | [MP4](slides/walk.mp4)<br>[GIF](images/sar/walk.gif) 960 × 500 |
-| <a href="images/sar/rings.gif"><img src="images/sar/rings.gif" width="300"></a> | The same as a picture: each sweep paints rings on the ground, and the rings agree only where something stands. | [MP4](slides/rings.mp4)<br>[GIF](images/sar/rings.gif) 960 × 610 |
-| <a href="images/sar/compare.png"><img src="images/sar/compare.png" width="300"></a> | The same samples added without phase, with phase, and with the track wrong by 1 cm: why the drone's place must be known to millimetres. | [PNG](images/sar/compare.png) 2520 × 830 |
-| <a href="images/sar/pol_turns.png"><img src="images/sar/pol_turns.png" width="300"></a> | Two polarizations are sent by turns, and both receivers always listen: four images from one flight. | [PNG](images/sar/pol_turns.png) 1960 × 500 |
-| <a href="images/sar/pol_kinds.gif"><img src="images/sar/pol_kinds.gif" width="300"></a> | What four kinds of things do to H and to V: three plates send both back alike, two turn one over, the same two at 45° exchange them, a twig answers only along itself. | [MP4](slides/pol_kinds.mp4)<br>[GIF](images/sar/pol_kinds.gif) 1040 × 509 |
-| <a href="images/sar/pol_images.png"><img src="images/sar/pol_images.png" width="300"></a> | The farm in HH, VV and HV, and their sums and differences as colours: the image now says what kind of thing reflects, not only how strongly. | [PNG](images/sar/pol_images.png) 2080 × 1720 |
-| <a href="images/sar/layover.png"><img src="images/sar/layover.png" width="300"></a> | One pass gives a flat picture: a high thing near by and a low thing further off are the same to it. The barn's eave lands in front of its own wall. | [PNG](images/sar/layover.png) 1960 × 1120 |
-| <a href="images/sar/fringes.png"><img src="images/sar/fringes.png" width="300"></a> | Fly the line again 2.4 m higher: the phase between the two images draws height as rings, one turn for each 3.2 m. | [PNG](images/sar/fringes.png) 2400 × 900 |
-| <a href="images/sar/voxels.gif"><img src="images/sar/voxels.gif" width="300"></a> | Sixteen passes are a synthetic antenna 9 m high: the same sum once more, upward, and the farm in three dimensions. | [MP4](slides/voxels.mp4)<br>[GIF](images/sar/voxels.gif) 760 × 430 |
+| <a href="images/sar/hero.gif"><img src="images/sar/hero.gif" width="300"></a> | The whole idea in ten seconds: fly 40 m past a farm, and the picture sharpens as the echoes are added with their phases. | [MP4](slides/hero.mp4)<br>[GIF](images/sar/hero.gif) 900 × 442 |
+| <a href="images/sar/patch.gif"><img src="images/sar/patch.gif" width="300"></a> | An antenna patch is a resonator that leaks: the field under two patches through one period, solved from the panel's own copper. | [MP4](slides/patch.mp4)<br>[GIF](images/sar/patch.gif) 960 × 599 |
+| <a href="images/sar/leaving.gif"><img src="images/sar/leaving.gif" width="300"></a> | The wave leaves the panel as a broad beam, for H and for V. The antenna alone cannot tell one direction from another; the flight will. | [MP4](slides/leaving.mp4)<br>[GIF](images/sar/leaving.gif) 960 × 541 |
+| <a href="images/sar/bounce.gif"><img src="images/sar/bounce.gif" width="300"></a> | Why anything comes back: smooth ground sends the wave onward, rough ground scatters a little home, a wall on the ground sends much. | [MP4](slides/bounce.mp4)<br>[GIF](images/sar/bounce.gif) 980 × 590 |
+| <a href="images/sar/echo.gif"><img src="images/sar/echo.gif" width="300"></a> | One sweep over the farm: the echoes return in the order of their distances, 2 µs for 300 m. | [MP4](slides/echo.mp4)<br>[GIF](images/sar/echo.gif) 800 × 731 |
+| <a href="images/sar/sweep.png"><img src="images/sar/sweep.png" width="300"></a> | The trick of a sweeping radar: multiply the echo by what is being sent, and delay becomes pitch. An FFT then sorts by distance, to 0.57 m. | [PNG](images/sar/sweep.png) 2200 × 1638 |
+| <a href="images/sar/phase.gif"><img src="images/sar/phase.gif" width="300"></a> | Fly past one reflector: the echo's size hardly notices, and its phase turns four times. The direction is in the phase. | [MP4](slides/phase.mp4)<br>[GIF](images/sar/phase.gif) 960 × 669 |
+| <a href="images/sar/matrix.png"><img src="images/sar/matrix.png" width="300"></a> | What the recorder holds after a flight: stripes by distance, and in their phase the place along the track. | [PNG](images/sar/matrix.png) 2400 × 1052 |
+| <a href="images/sar/walk.gif"><img src="images/sar/walk.gif" width="300"></a> | Feynman's arrows: undo the phase that a guessed spot would have made, and lay the echoes head to tail. For the right spot they run straight; for a wrong one they curl up. | [MP4](slides/walk.mp4)<br>[GIF](images/sar/walk.gif) 960 × 569 |
+| <a href="images/sar/pair.gif"><img src="images/sar/pair.gif" width="300"></a> | Two reflectors at the same distance, 5 m apart along the track: one peak in every sweep, and two in the sum. Turned back for the place of one, its arrows line up and the other's curl up. | [MP4](slides/pair.mp4)<br>[GIF](images/sar/pair.gif) 1280 × 720 |
+| <a href="images/sar/rings.gif"><img src="images/sar/rings.gif" width="300"></a> | The same as a picture: each sweep paints rings on the ground, and the rings agree only where something stands. | [MP4](slides/rings.mp4)<br>[GIF](images/sar/rings.gif) 960 × 679 |
+| <a href="images/sar/compare.png"><img src="images/sar/compare.png" width="300"></a> | The same samples added without phase, with phase, and with the track wrong by 1 cm: why the drone's place must be known to millimetres. | [PNG](images/sar/compare.png) 2520 × 1010 |
+| <a href="images/sar/pol_turns.png"><img src="images/sar/pol_turns.png" width="300"></a> | Two polarizations are sent by turns, and both receivers always listen: four images from one flight. | [PNG](images/sar/pol_turns.png) 1960 × 640 |
+| <a href="images/sar/pol_kinds.gif"><img src="images/sar/pol_kinds.gif" width="300"></a> | What four kinds of things do to H and to V: three plates send both back alike, two turn one over, the same two at 45° exchange them, a twig answers only along itself. | [MP4](slides/pol_kinds.mp4)<br>[GIF](images/sar/pol_kinds.gif) 1040 × 583 |
+| <a href="images/sar/pol_images.png"><img src="images/sar/pol_images.png" width="300"></a> | The farm in HH, VV and HV, and their sums and differences as colours: the image now says what kind of thing reflects, not only how strongly. | [PNG](images/sar/pol_images.png) 2080 × 1868 |
+| <a href="images/sar/layover.png"><img src="images/sar/layover.png" width="300"></a> | One pass gives a flat picture: a high thing near by and a low thing further off are the same to it. The barn's eave lands in front of its own wall. | [PNG](images/sar/layover.png) 1960 × 1260 |
+| <a href="images/sar/fringes.png"><img src="images/sar/fringes.png" width="300"></a> | Fly the line again 2.4 m higher: the phase between the two images draws height as rings, one turn for each 3.2 m. | [PNG](images/sar/fringes.png) 2400 × 1072 |
+| <a href="images/sar/voxels.gif"><img src="images/sar/voxels.gif" width="300"></a> | Sixteen passes are a synthetic antenna 9 m high: the same sum once more, upward, and the farm in three dimensions. | [MP4](slides/voxels.mp4)<br>[GIF](images/sar/voxels.gif) 760 × 484 |
 
 ## From the method to the board, on one page
 
@@ -49,7 +50,7 @@ are for the questions afterwards.
 |---|---|---|
 | <a href="images/board/five.png"><img src="images/board/five.png" width="300"></a> | Five things the method asks, the block that answers each, and where that block stands on the board. The hinge of the talk. | [PNG](images/board/five.png) 2560 × 1440<br>[SVG](slides/five.svg) |
 
-## 2a. The circuit's eight ideas, a film each, for a first meeting
+## 2a. The circuit's eight ideas in films, for a first meeting
 
 *The words for these are in [the page](../README.md#the-ideas-before-any-detail).*
 
@@ -60,9 +61,10 @@ are for the questions afterwards.
 | <a href="images/circuit/first.gif"><img src="images/circuit/first.gif" width="300"></a> | Idea 2. Amplify first: every stage adds noise, and behind gain it hardly shows. With the amplifier first the receiver loses 2.9 dB of the gap between echo and noise; without it, 17.5. | [MP4](slides/first.mp4)<br>[GIF](images/circuit/first.gif) 1280 × 720 |
 | <a href="images/circuit/mixer.gif"><img src="images/circuit/mixer.gif" width="300"></a> | Idea 3. A mixer multiplies, and the product of two tones holds their difference: 5.8 GHz comes down to half a megahertz. | [MP4](slides/mixer.mp4)<br>[GIF](images/circuit/mixer.gif) 1280 × 720 |
 | <a href="images/circuit/delay.gif"><img src="images/circuit/delay.gif" width="300"></a> | Idea 4. One distance, one pitch: move the reflector away and its tone climbs, while the transmitter's own tone stays where it is, under the filter. | [MP4](slides/delay.mp4)<br>[GIF](images/circuit/delay.gif) 1280 × 660 |
-| <a href="images/circuit/arrow.gif"><img src="images/circuit/arrow.gif" width="300"></a> | Idea 5. Two mixers make an arrow: its length is the echo's strength, its angle the phase, its rate of turning the distance. | [MP4](slides/arrow.mp4)<br>[GIF](images/circuit/arrow.gif) 1280 × 720 |
+| <a href="images/circuit/arrow.gif"><img src="images/circuit/arrow.gif" width="300"></a> | Idea 5. Mixed twice, an echo becomes an arrow: its length is the echo's strength, its angle the phase, its rate of turning the distance. | [MP4](slides/arrow.mp4)<br>[GIF](images/circuit/arrow.gif) 1280 × 720 |
 | <a href="images/circuit/lock.gif"><img src="images/circuit/lock.gif" width="300"></a> | Idea 6. A phase-locked loop: count the oscillator's waves against a clock and correct; step the count, and that is the sweep. | [MP4](slides/lock.mp4)<br>[GIF](images/circuit/lock.gif) 1280 × 720 |
 | <a href="images/circuit/bits.gif"><img src="images/circuit/bits.gif" width="300"></a> | Idea 7. From volts to numbers: sample, filter, and keep the one measurement in fifteen that says it all. | [MP4](slides/bits.mp4)<br>[GIF](images/circuit/bits.gif) 1280 × 720 |
+| <a href="images/circuit/packet.gif"><img src="images/circuit/packet.gif" width="300"></a> | Idea 7, and then: what goes down the wire. Four numbers at every instant, 160 instants to a packet, and a head that says which sweep, when, and which antenna. A lost packet is a known gap. | [MP4](slides/packet.mp4)<br>[GIF](images/circuit/packet.gif) 1280 × 720 |
 | <a href="images/circuit/fold.gif"><img src="images/circuit/fold.gif" width="300"></a> | Idea 7, why the filter comes first: 47 MHz and 3 MHz give the same measurements, like a coach wheel in a film. | [MP4](slides/fold.mp4)<br>[GIF](images/circuit/fold.gif) 1280 × 720 |
 | <a href="images/circuit/chord.gif"><img src="images/circuit/chord.gif" width="300"></a> | Idea 8. A chord taken apart: a Fourier transform turns the sum of many tones into a list of distances, in cells of 0.57 m that the sweep's width sets. | [MP4](slides/chord.mp4)<br>[GIF](images/circuit/chord.gif) 1280 × 720 |
 
@@ -73,7 +75,7 @@ are for the questions afterwards.
 | | says | files |
 |---|---|---|
 | <a href="images/circuit/wander.gif"><img src="images/circuit/wander.gif" width="300"></a> | For the picture of the two arms, as a film: an oscillator's wandering phase, the same wander a delay ago, and their difference. After the leakage's 5 ns nearly nothing is left (30 dB down at 1 MHz); after an echo's 2 microseconds, all of it. | [MP4](slides/wander.mp4)<br>[GIF](images/circuit/wander.gif) 1280 × 720 |
-| <a href="images/circuit/chain.png"><img src="images/circuit/chain.png" width="300"></a> | The whole radar on one page: one oscillator feeds the transmitter and both mixers; two receivers, each I and Q; one clock. | [PNG](images/circuit/chain.png) 2560 × 1440<br>[SVG](slides/chain.svg) |
+| <a href="images/circuit/chain.png"><img src="images/circuit/chain.png" width="300"></a> | The whole radar on one page: one oscillator feeds the transmitter and both mixers; two receivers, each I and Q; one clock. | [PNG](images/circuit/chain.png) 2787 × 1568<br>[SVG](slides/chain.svg) |
 | <a href="images/circuit/loop.png"><img src="images/circuit/loop.png" width="300"></a> | The sweep is a straight line because a loop holds it to the clock, not because the oscillator is straight. | [PNG](images/circuit/loop.png) 2560 × 1320<br>[SVG](slides/loop.svg) |
 | <a href="images/circuit/levels.png"><img src="images/circuit/levels.png" width="300"></a> | A ladder of powers: 1.6 mW becomes 100 mW on the way out, and 0.13 pW becomes 2 mV on the way back, with the leakage 62 dB over the echo in the same chain. | [PNG](images/circuit/levels.png) 2560 × 1320<br>[SVG](slides/levels.svg) |
 | <a href="images/circuit/band.png"><img src="images/circuit/band.png" width="300"></a> | The radar hears its own transmitter 62 dB louder than the echo, but at a pitch 400 times lower: a filter that sorts by pitch has sorted by distance. | [PNG](images/circuit/band.png) 2560 × 1320<br>[SVG](slides/band.svg) |
@@ -88,7 +90,7 @@ are for the questions afterwards.
 | | says | files |
 |---|---|---|
 | <a href="images/twin.png"><img src="images/twin.png" width="300"></a> | The first tutorial's farm through a model of the circuit as designed, read back from the recorder's own file: the same image. And why: one sweep at the converter on one axis, with the leakage, the filters, the echoes and the noise each in its place. | [PNG](images/twin.png) 3200 × 1800 |
-| <a href="images/circuit/sum.gif"><img src="images/circuit/sum.gif" width="300"></a> | Why an echo under the noise in every sample is still seen: added in step, echoes grow as N and noise as the square root of N. 12 million samples, 71 dB; the same data averaged as powers, as a radiometer would, shows a bump of 3 dB. | [MP4](slides/sum.mp4)<br>[GIF](images/circuit/sum.gif) 1280 × 720 |
+| <a href="images/circuit/sum.gif"><img src="images/circuit/sum.gif" width="300"></a> | Why an echo under the noise in every sample is still seen: added in step, echoes grow as N and noise as the square root of N. 12 million samples, 71 dB; the same data averaged as powers, as a radiometer would, shows a bump of 0.9 %, lost in the scatter of 1.7 %. | [MP4](slides/sum.mp4)<br>[GIF](images/circuit/sum.gif) 1280 × 720 |
 | <a href="images/twin_cases.png"><img src="images/twin_cases.png" width="300"></a> | The same farm eight ways: at 300 m and at 1 km, with 100 and 250 mW, with the panels 57 dB apart as computed and only 45. | [PNG](images/twin_cases.png) 3200 × 1800 |
 
 ## 3. The board: how the circuit becomes copper

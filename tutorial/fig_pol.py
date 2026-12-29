@@ -125,11 +125,11 @@ def images():
     a.imshow(np.stack(show, 2), origin="lower", extent=ex, interpolation="lanczos")
     a.set_title("Combined: red HH − VV, green crossed, blue HH + VV")
     note = dict(color="white", fontsize=10, ha="center", va="center")
-    for q, items in ((ax[0, 0], (("barn: eave,\nwall, ridge", -23, -4.5), ("its shadow", -23, 17), ("pond", -30, -16), ("fence", 26, -34.0), ("tractor", 4.8, -5.2), ("shadows of\nthe trees", 24, -10))),
-                     (ax[1, 0], (("trees", 24, -27.5), ("two plates\nturned by 45°", -14, -28))), (ax[0, 1], (("three plates", 14.5, 13), ("two plates", 12.5, -28.6)))):
+    for q, items in ((ax[0, 0], (("barn: eave,\nwall, ridge", -23, -4.5), ("its shadow", -23, 17), ("pond", -30, -16), ("fence", 26, -34.0), ("tractor", 4.8, -5.2), ("shadows of the trees", 24, 7.5))),
+                     (ax[1, 0], (("trees", 24, -27.5), ("two plates\nturned by 45°", -35, -28.5))), (ax[0, 1], (("three plates", 18, 13), ("two plates", 15, -28.6)))):
         for s, u, v in items:
             q.text(u, v, s, **note, bbox=dict(fc=(0, 0, 0, 0.55), ec="none", pad=1.6))
-    for s, u, v in (("three plates", 18.5, 13), ("two", 5, -23.8), ("two, turned", -23, -23.8), ("fence: H only", 25, -28.9), ("wall", -23, 9.0)):
+    for s, u, v in (("three plates", 18.5, 13), ("two", 5, -23.8), ("two, turned", -23, -23.8), ("fence: H only", 25, -28.9), ("wall", -23, -4.0)):
         a.text(u, v, s, **note, bbox=dict(fc=(0, 0, 0, 0.55), ec="none", pad=1.6))
     for q in ax.flat:
         q.set(xlim=(-45, 45), ylim=(-35, 35))

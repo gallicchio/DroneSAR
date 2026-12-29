@@ -92,7 +92,7 @@ def twin_numbers():
                 worse=close["channels"]["VV"]["noise_figure_all"] - vv["noise_figure_all"], sweeps=near["sweeps"] // 2)
 
 
-def sum_numbers(far=1000.0, less=20.0):
+def sum_numbers(far=1000.0, less=40.0):
     """What a plain sum in step gains, for the far flight: over one sweep's kept samples, then over the track's sweeps of one polarization. `small`: a reflector with
     `less` dB of the 30 cm corner's echo, against the receiver's noise in one kept sample (the tutorial's noise figure, radar.NF)."""
     fs = ddc_numbers()["out"]
@@ -101,7 +101,8 @@ def sum_numbers(far=1000.0, less=20.0):
     small = per - less
     one = small + 10 * math.log10(ns)
     return dict(fs=fs, ns=ns, sweeps=m, per=per, small=small, sweep_db=10 * math.log10(ns), track_db=10 * math.log10(m), all_db=10 * math.log10(ns * m), one=one,
-                end=one + 10 * math.log10(m), bump=10 * math.log10(1 + 10 ** (one / 10)), side=30.0 * 10 ** (-less / 40))
+                end=one + 10 * math.log10(m), bump=100 * 10 ** (one / 10), scatter=100 / math.sqrt(m),
+                stone=200 * math.sqrt(4 * math.pi * 0.30 ** 4 / (3 * (R.C / 5.7875e9) ** 2) * 10 ** (-less / 10) / math.pi))        # cm: a ball whose shadow has the area that sends back so much
 
 
 def loop_numbers():
@@ -174,17 +175,18 @@ def say():
         ("the whole chain's model: the grass over the image's noise, dB", twin_numbers()["grass"], "36 dB under the grass", None),
         ("the whole chain's model: the farm's echoes at 1 km, in the converter's steps", twin_numbers()["far_rms"], "0.7 of one step", None),
         ("the whole chain's model: the receiver with the panels 45 dB apart, dB worse", twin_numbers()["worse"], "3 dB worse", None),
-        ("adding in step: a hundredth of the corner's echo at 1 km, dB under the noise in one sample", -sum_numbers()["small"], "36 dB under the receiver's noise", None),
-        ("adding in step: the noise's arrow against that echo's", 10 ** (-sum_numbers()["small"] / 20), "61 times shorter", None),
+        ("adding in step: a ten-thousandth of the corner's echo at 1 km, dB under the noise in one sample", -sum_numbers()["small"], "56 dB under the receiver's noise", None),
+        ("adding in step: the noise's arrow against that echo's", 10 ** (-sum_numbers()["small"] / 20), "610 times shorter", 6),
         ("adding in step: samples kept of one sweep", sum_numbers()["ns"], "3333 samples", None),
         ("adding in step: how far that many steps at random end", math.sqrt(sum_numbers()["ns"]), "58 away", None),
-        ("adding in step: one sweep's gain, dB", sum_numbers()["sweep_db"], "35 dB: after one sweep", None),
+        ("adding in step: one sweep's gain, dB", sum_numbers()["sweep_db"], "35 dB: after one sweep the small echo is still 20 dB under", None),
         ("adding in step: the track's gain, dB", sum_numbers()["track_db"], "36 dB more", None),
         ("adding in step: both, dB", sum_numbers()["all_db"], "71 dB", None),
         ("adding in step: samples added, millions", sum_numbers()["ns"] * sum_numbers()["sweeps"] / 1e6, "12 million samples", 0.2),
-        ("adding in step: where the small echo ends, dB over the noise", sum_numbers()["end"], "35 dB over it", None),
-        ("adding in step: the same with the powers averaged, dB of bump", sum_numbers()["bump"], "3 dB on a level floor", None),
-        ("adding in step: the side of a corner with a hundredth of the echo, cm", sum_numbers()["side"], "9.5 cm", None),
+        ("adding in step: where the small echo ends, dB over the noise", sum_numbers()["end"], "15 dB over it", 0.6),
+        ("adding in step: the same with the powers averaged, % of bump", sum_numbers()["bump"], "0.9 %", None),
+        ("adding in step: how level the averaged floor is, %", sum_numbers()["scatter"], "1.7 %.", None),
+        ("adding in step: a ball that sends back so much, cm", sum_numbers()["stone"], "4 cm", None),
         ("the echo under what is sent, dB", PT_DBM - corner_dbm(), "119 dB", None),
         ("what is sent, dBm", PT_DBM, "20 dBm", None),
         ("the echo, dBm", corner_dbm(), "\u221299 dBm", None),
@@ -249,6 +251,8 @@ def say():
         ("what folds on to the echoes, dB down", dd["folds"], "76 dB", None),
         ("flat to, dB", dd["flat"], "0.03 dB", None),
         ("bytes to the recorder, million a second", dd["kept"], "25.7 million", None),
+        ("packets that carry a sweep (its samples, 160 to a packet)", math.ceil(R.T * 50e6 / 15 / 160), "21 packets", None),
+        ("a packet on the wire, us: with what UDP, IP and Ethernet add, and the gap (21 of them in 1100 us: a fifth)", (1344 + 66) * 8 / 1000, "11 µs", None),
         ("one sample kept in", dd["one_in"], "one sample in fifteen", 0),
     ] + other_rooms(v)
 

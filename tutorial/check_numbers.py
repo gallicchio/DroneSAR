@@ -19,6 +19,7 @@ n40, L = len(R.track(40.0)), 40.0
 dbm = lambda w: 10 * math.log10(w * 1000)               # noqa: E731
 rh, rv = R.fresnel()
 turn = lam / 2
+A, B = -2.5, 2.5
 SAY = [
     ("wavelength in the middle of the sweep, mm", lam * 1e3, "51.8 mm"),
     ("one turn of phase, mm of distance", turn * 1e3, "25.9 mm"),
@@ -63,6 +64,9 @@ SAY = [
     ("between passes 0.6 m apart: height repeats every, m", lam * r / (2 * 0.6), "13 m"),
     ("from under the drone to the lower edge of the images, m", R.Y0 - 35, "244 m"),
     ("V sweeps behind H sweeps, mm", R.STEP / 2 * 1e3, "5.5 mm"),
+    # the film `pair` (anim_method.pair_numbers has the same sums; that file draws, so it is not imported here): A abreast of the middle of the flight's 40 m, B 5 m on
+    ("two reflectors 5 m apart: most that their distances differ, m", max(abs(math.hypot(r, x - A) - math.hypot(r, x - B)) for x in (-L / 2, L / 2)), "0.33 m"),
+    ("and how often the wrong one's arrow turns", abs(sum(s * (math.hypot(r, s * L / 2 - A) - math.hypot(r, s * L / 2 - B)) for s in (1, -1))) * 2 / lam, "26 times"),
 ]
 
 

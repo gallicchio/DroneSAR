@@ -79,7 +79,7 @@ def line():
     a = fig.add_axes((0.03, 0.07, 0.29, 0.70))
     a.axis("off"), a.set(xlim=(0, 10), ylim=(-1.72, 0.22))
     import xsec
-    rows = {"F.Cu": ("top", "parts and every 50 \u03a9 line", SWEEP), "In1.Cu": ("layer 2", "ground, whole", GROUND), "In2.Cu": ("layer 3", "control; receiver 1's tones", TONE),
+    rows = {"F.Cu": ("top", "parts and every 50 \u03a9 line", SWEEP), "In1.Cu": ("layer 2", "ground; open under parts", GROUND), "In2.Cu": ("layer 3", "control; receiver 1's tones", TONE),
             "In3.Cu": ("layer 4", "supplies; receiver 2's tones", TONE), "In4.Cu": ("layer 5", "ground", GROUND), "B.Cu": ("back", "ground; the calibration line", GROUND)}
     yy = 0.0
     for name, kind, t, _, _ in xsec.STACK:
@@ -130,14 +130,14 @@ def line():
     b.set_title("2  The line's electric field, in a cut across it", loc="left", pad=6)
     notes = (("Why 0.32 mm", "With the ground 0.21 mm away, that\nwidth makes 50 \u03a9, which every chip\nhere expects. Wider would be less."),
              ("Why the ground stays whole", "The current comes back in the ground\nright under the strip. A slot there sends\nit round, and the line begins to radiate."),
-             ("Why the vias", "Ground beside and ground below must\nstay one ground at 5.8 GHz: a via every\n2.4 mm, a tenth of a wave, on both sides."))
+             ("Why the vias", "Ground beside and ground below must\nstay one ground at 5.8 GHz: a via every\n2.4 mm, a twelfth of a wave, on both sides."))
     for i, (h, s) in enumerate(notes):
         fig.text(0.355 + 0.212 * i, 0.235, h, fontsize=10.4, weight="semibold", va="top")
         fig.text(0.355 + 0.212 * i, 0.198, s, fontsize=9.3, color=SOFT, va="top", linespacing=1.4)
     fig.text(0.355, 0.058, "White lines: the field, from strip to ground. This drawing's coarse solve gives %.0f \u03a9; the design's finer one, %.1f \u03a9 and %.3f dB lost per mm."
              % (z0, Z_DESIGN, LOSS_DESIGN), fontsize=8.6, color=SOFT, ha="left", va="center")
     G.head(fig, "A 50 \u03a9 line is a strip %.2f mm wide over a ground %.1f mm below it" % (W, H_PP),
-           "The wave travels in the glass between the two. One wavelength there is %.0f mm: the board is three long, and its smallest parts a thirtieth." % lam, x=0.03)
+           "The wave travels in the glass between the two. One wavelength there is %.0f mm: the board is three long, and its smallest parts a thirtieth." % 29, x=0.03)
     G.save(fig, "line", OUT)
     return dict(z0=z0, eeff=eeff, lam=lam)
 
@@ -229,9 +229,9 @@ def cans():
     a.text(CM.TOP * 1.1 + 0.06, -0.62, "must lie right of this line: 10 % over the band", fontsize=9, color=SOFT, ha="left", va="bottom")
     a.text(2.42, len(rows) - 0.36, "frame (Laird)", fontsize=9, color=SOFT, ha="right", va="bottom"), a.text(2.56, len(rows) - 0.36, "its size", fontsize=9, color=SOFT, ha="left", va="bottom")
     fig.text(0.735, 0.70, "A metal cover over a circuit\nis a cavity.", fontsize=11, weight="semibold", va="top", linespacing=1.3)
-    fig.text(0.735, 0.615, "Its lowest resonance has half a wave\nacross each side:", fontsize=9.6, color=SOFT, va="top", linespacing=1.4)
+    fig.text(0.735, 0.615, "Its lowest resonance has half a wave\nacross each side. For an empty box:", fontsize=9.6, color=SOFT, va="top", linespacing=1.4)
     fig.text(0.735, 0.515, r"$f = \dfrac{c}{2}\sqrt{\dfrac{1}{a^2}+\dfrac{1}{b^2}}$", fontsize=13, va="top")
-    fig.text(0.735, 0.40, "At that frequency the cover joins\nwhat it was meant to part: the\namplifier's output finds its input.\n\nSo each frame is the largest that still\nrings above the band, and the walls\nbetween them are soldered to ground\nall the way round.", fontsize=9.6, color=SOFT, va="top", linespacing=1.4)
+    fig.text(0.735, 0.40, "At that frequency the cover joins\nwhat it was meant to part: the\namplifier's output finds its input.\n\n(The board inside lowers it by 5 to 7 %.)\n\nSo each frame rings only above the\nband, and the walls between them are\nsoldered to ground all the way round.", fontsize=9.6, color=SOFT, va="top", linespacing=1.4)
     G.head(fig, "Three small shields and not one large one: a cover is a cavity, and it must not ring in the band",
            "The frames part the transmitter (half a watt) from the receivers (a tenth of a picowatt). One of 37 by 34 mm would ring in the middle of the sweep.", x=0.03)
     G.save(fig, "cans", OUT)
@@ -320,10 +320,11 @@ def gates():
             fontsize=8.9, color=SOFT, va="center", linespacing=1.45, zorder=4)
     for x in xs[:4]:
         G.wire(ax, [(x, 25.0), (x, 34.5)], PROOF, lw=2.0, dashed=True)
+    G.wire(ax, [(121.0, 25.0), (121.0, 29.5), (134.5, 29.5), (134.5, 34.5)], PROOF, lw=2.0, dashed=True)       # the order's check has its planted faults too: tools/plotted.py --planted
     ax.add_patch(FancyBboxPatch((128.5, 7.0), 26.0, 18.0, boxstyle="round,pad=0,rounding_size=1.3", fc="#f4f6f8", ec="#8a939c", lw=1.6, zorder=3))
     ax.text(141.5, 21.4, "And a fresh reader", fontsize=11, weight="semibold", va="center", ha="center", zorder=4)
     ax.text(141.5, 13.2, "Other AI models get the order's\nfiles and nothing else. Two found\na regulator a quarter turn off its\npads: every gate had passed it.", fontsize=8.5, color=SOFT, va="center", ha="center", linespacing=1.4, zorder=4)
-    G.wire(ax, [(141.5, 25.0), (141.5, 34.5)], "#8a939c", lw=2.0, dashed=True)
+    G.wire(ax, [(148.0, 25.0), (148.0, 34.5)], "#8a939c", lw=2.0, dashed=True)
     ax.text(154.5, 3.6, "DroneSAR \u00b7 %d gates for both boards run side by side in half a minute (tools/gates.py)" % len(GT.GATES), fontsize=8.5, color="#9a9a9a", ha="right", va="center")
     G.save(fig, "gates", OUT)
     return dict(gates_head=n_head, gates=len(GT.GATES), lines=lines, files=len(gen), sheets=sheets)

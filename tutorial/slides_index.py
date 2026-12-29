@@ -14,15 +14,16 @@ DOCS = os.path.join(ROOT, "docs")
 # (file under docs/images without its ending, what it says)
 PARTS = [
     ("1. The method: how a flight becomes an image", "README.md#how-a-flight-becomes-an-image", [
-        ("sar/hero", "The whole idea in fifteen seconds: fly 40 m past a farm, and the picture sharpens as the echoes are added with their phases."),
+        ("sar/hero", "The whole idea in ten seconds: fly 40 m past a farm, and the picture sharpens as the echoes are added with their phases."),
         ("sar/patch", "An antenna patch is a resonator that leaks: the field under two patches through one period, solved from the panel's own copper."),
-        ("sar/leaving", "The wave leaves as a broad beam: an antenna 9 cm wide lights 190 m of ground at 300 m. Direction is what this radar does not have."),
+        ("sar/leaving", "The wave leaves the panel as a broad beam, for H and for V. The antenna alone cannot tell one direction from another; the flight will."),
         ("sar/bounce", "Why anything comes back: smooth ground sends the wave onward, rough ground scatters a little home, a wall on the ground sends much."),
         ("sar/echo", "One sweep over the farm: the echoes return in the order of their distances, 2 \u00b5s for 300 m."),
         ("sar/sweep", "The trick of a sweeping radar: multiply the echo by what is being sent, and delay becomes pitch. An FFT then sorts by distance, to 0.57 m."),
         ("sar/phase", "Fly past one reflector: the echo's size hardly notices, and its phase turns four times. The direction is in the phase."),
         ("sar/matrix", "What the recorder holds after a flight: stripes by distance, and in their phase the place along the track."),
         ("sar/walk", "Feynman's arrows: undo the phase that a guessed spot would have made, and lay the echoes head to tail. For the right spot they run straight; for a wrong one they curl up."),
+        ("sar/pair", "Two reflectors at the same distance, 5 m apart along the track: one peak in every sweep, and two in the sum. Turned back for the place of one, its arrows line up and the other's curl up."),
         ("sar/rings", "The same as a picture: each sweep paints rings on the ground, and the rings agree only where something stands."),
         ("sar/compare", "The same samples added without phase, with phase, and with the track wrong by 1 cm: why the drone's place must be known to millimetres."),
         ("sar/pol_turns", "Two polarizations are sent by turns, and both receivers always listen: four images from one flight."),
@@ -35,15 +36,16 @@ PARTS = [
     ("From the method to the board, on one page", "README.md#three-tutorials", [
         ("board/five", "Five things the method asks, the block that answers each, and where that block stands on the board. The hinge of the talk."),
     ]),
-    ("2a. The circuit's eight ideas, a film each, for a first meeting", "README.md#the-ideas-before-any-detail", [
+    ("2a. The circuit's eight ideas in films, for a first meeting", "README.md#the-ideas-before-any-detail", [
         ("circuit/whole", "The one to show first: one sweep followed through the whole radar in thirteen steps, from the clock's tick to the picture of the ground, with what the signal is and how large at each."),
         ("circuit/air", "Idea 1. The air is a delay line: a piece of the sweep keeps its frequency while the oscillator climbs on, and it spreads twice on the way."),
         ("circuit/first", "Idea 2. Amplify first: every stage adds noise, and behind gain it hardly shows. With the amplifier first the receiver loses 2.9 dB of the gap between echo and noise; without it, 17.5."),
         ("circuit/mixer", "Idea 3. A mixer multiplies, and the product of two tones holds their difference: 5.8 GHz comes down to half a megahertz."),
         ("circuit/delay", "Idea 4. One distance, one pitch: move the reflector away and its tone climbs, while the transmitter's own tone stays where it is, under the filter."),
-        ("circuit/arrow", "Idea 5. Two mixers make an arrow: its length is the echo's strength, its angle the phase, its rate of turning the distance."),
+        ("circuit/arrow", "Idea 5. Mixed twice, an echo becomes an arrow: its length is the echo's strength, its angle the phase, its rate of turning the distance."),
         ("circuit/lock", "Idea 6. A phase-locked loop: count the oscillator's waves against a clock and correct; step the count, and that is the sweep."),
         ("circuit/bits", "Idea 7. From volts to numbers: sample, filter, and keep the one measurement in fifteen that says it all."),
+        ("circuit/packet", "Idea 7, and then: what goes down the wire. Four numbers at every instant, 160 instants to a packet, and a head that says which sweep, when, and which antenna. A lost packet is a known gap."),
         ("circuit/fold", "Idea 7, why the filter comes first: 47 MHz and 3 MHz give the same measurements, like a coach wheel in a film."),
         ("circuit/chord", "Idea 8. A chord taken apart: a Fourier transform turns the sum of many tones into a list of distances, in cells of 0.57 m that the sweep's width sets."),
     ]),
@@ -59,7 +61,7 @@ PARTS = [
     ]),
     ("2c. The whole chain, tried on a model before it is built", "README.md#8-the-whole-chain-tried-before-it-is-built", [
         ("twin", "The first tutorial's farm through a model of the circuit as designed, read back from the recorder's own file: the same image. And why: one sweep at the converter on one axis, with the leakage, the filters, the echoes and the noise each in its place."),
-        ("circuit/sum", "Why an echo under the noise in every sample is still seen: added in step, echoes grow as N and noise as the square root of N. 12 million samples, 71 dB; the same data averaged as powers, as a radiometer would, shows a bump of 3 dB."),
+        ("circuit/sum", "Why an echo under the noise in every sample is still seen: added in step, echoes grow as N and noise as the square root of N. 12 million samples, 71 dB; the same data averaged as powers, as a radiometer would, shows a bump of 0.9 %, lost in the scatter of 1.7 %."),
         ("twin_cases", "The same farm eight ways: at 300 m and at 1 km, with 100 and 250 mW, with the panels 57 dB apart as computed and only 45."),
     ]),
     ("3. The board: how the circuit becomes copper", "README.md#how-the-board-is-made-for-it", [
@@ -104,11 +106,11 @@ def main():
            "| form | where | for |", "|---|---|---|",
            "| PNG, 2560 pixels wide (films' stills smaller) | `docs/images/` | any slide; click a picture below for the full size |",
            "| SVG, letters as outlines | `docs/slides/` | diagrams and charts on a large screen or in print, sharp at any size |",
-           "| MP4 | `docs/slides/` | the animations, at twice the page's size, the last frame held for two seconds |",
+           "| MP4 | `docs/slides/` | the animations, at twice the page's size, the last frame held for two seconds; each caption stands long enough to be read |",
            "| GIF | `docs/images/sar/` | the same animations as the page shows them, where a film cannot be played |", "",
            "`python3 tutorial/make.py` makes all of them again from the design (5 to 15 minutes); `python3 tutorial/slides_index.py` writes this page.", "",
            "**A path through them for a first talk of twenty minutes**, by the names in the tables below: `hero` (what it makes), `whole` (one sweep through the whole radar),",
-           "`air`, `first`, `mixer`, `delay`, `arrow` (the ideas in the order the signal meets them), `walk` and `voxels` (the sum that focuses), `lock`, `bits`, `fold`, `chord`,",
+           "`air`, `first`, `mixer`, `delay`, `chord`, `arrow` (the ideas in the order the signal meets them), `pair`, `walk` and `voxels` (the sum that makes the picture), `lock`, `bits`, `packet`, `fold`,",
            "`twin` (the whole chain on a model: it works on paper), `journey`, `line_wave` and `walk_in` (the same as copper), `pod_front` (the thing itself). The stills between them",
            "are for the questions afterwards.", ""]
     missing = []
