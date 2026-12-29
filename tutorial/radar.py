@@ -218,7 +218,7 @@ def _i0(x):
 
 
 @nb.njit(parallel=True, fastmath=True, cache=True)
-def _tones(xs, h, P, A, M):
+def _tones(xs, ys, zs, P, A, M):
     """For every sweep the spectrum of all the echoes' tones, on M fine bins. A: amplitude (channel, scatterer)."""
     out = np.zeros((A.shape[0], len(xs), M), np.complex128)
     kf = 2 * math.pi * 2 / C
@@ -226,7 +226,7 @@ def _tones(xs, h, P, A, M):
     for s in nb.prange(len(xs)):
         g = np.zeros((A.shape[0], M), np.complex128)
         for i in range(P.shape[0]):
-            r = math.sqrt((xs[s] - P[i, 0]) ** 2 + (Y0 + P[i, 1]) ** 2 + (h - P[i, 2]) ** 2)
+            r = math.sqrt((xs[s] - P[i, 0]) ** 2 + (Y0 + P[i, 1] - ys[s]) ** 2 + (zs[s] - P[i, 2]) ** 2)
             tau = 2 * r / C
             ph = kf * FC * r - math.pi * K * tau * tau
             c = complex(math.cos(ph), math.sin(ph))
@@ -244,13 +244,14 @@ def _tones(xs, h, P, A, M):
     return out
 
 
-def samples(P, S, xs, h=H, gain=1.0, rng=None):
+def samples(P, S, xs, h=H, gain=1.0, rng=None, ys=None, zs=None):
     """I/Q samples (channel, sweep, N) in square roots of a watt at the antenna jack: what the converters see, less the receiver's gain.
-    The tone's time is counted from the middle of the sweep."""
+    The tone's time is counted from the middle of the sweep. ys, zs: where the drone was across the track and in height, for a flight that is not the straight line y = 0, z = h."""
     M = 2 * N
+    ys, zs = (np.zeros(len(xs)) if ys is None else np.asarray(ys, float)), (np.full(len(xs), float(h)) if zs is None else np.asarray(zs, float))
     r = np.sqrt((Y0 + P[:, 1]) ** 2 + (h - P[:, 2]) ** 2)
     a = math.sqrt(PT * LAM ** 2 / (4 * math.pi) ** 3) / r ** 2 * gain
-    spec = _tones(np.asarray(xs, float), h, P, (S.T * a).astype(np.complex128).copy(), M)
+    spec = _tones(np.asarray(xs, float), ys, zs, P, (S.T * a).astype(np.complex128).copy(), M)
     n = np.arange(N) - N // 2
     z = np.sqrt(KB ** 2 - (math.pi * KW * n / M) ** 2 + 0j)
     window = (KW * np.sinh(z) / z / np.i0(KB)).real     # what the kernel does to the samples, taken off again

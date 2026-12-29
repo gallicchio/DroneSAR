@@ -204,11 +204,33 @@ phase at work as well: each cell holds many small scatterers at random distances
 The same samples three times. Left: the sizes are added and the phases ignored, and what remains is arcs. Middle: with the phase. Right: with the phase, but the drone believed 1 cm (rms) from where it
 was, and every point smears along the track. This decides much of the design:
 
-- **The drone's distance to the scene must be known to about 3.2 mm**, an eighth of a turn, in how it changes during the pass (an error that stays the same only shifts the image). Satellite positioning at its best gives a centimetre;
-  the rest is found from the echoes themselves ([autofocus, below](#a-look-inside)). Its time pulse is counted by the radar's own clock, so that every sweep has its place.
+- **The drone's distance to the scene must be known to about 3.2 mm**, an eighth of a turn, in how it changes during the pass (an error that stays the same only shifts the image). How that is
+  done comes next. The satellite receiver's time pulse is counted by the radar's own clock, so that every sweep has its place.
 - **Echoes must be taken often enough.** This is Nyquist's rule along the track: from one sweep to the next the phase may turn by less than half a turn. An echo every 43 mm is enough for what comes from within this beam, and one every 13 mm, a quarter of a
   wavelength, for any direction at all. At 5 m/s and 909 sweeps a second, sending H and V by turns, it is every 11 mm.
 - **One oscillator drives everything.** A phase is worth nothing against a clock that wandered in between.
+
+#### Where the drone really was
+
+No drone flies a ruler's line. In a moderate wind this one strays by some 6 cm (a model's figure), and leans and sways as it corrects itself. For the picture that is twenty times too much. So its path has to be measured, and there are three witnesses:
+
+- **A satellite receiver** gives a place ten times a second. With a second receiver standing still nearby, a *base station*, whose errors are the same and can be taken off, it is right to a centimetre or two. Alone it is metres off.
+- **A motion sensor** on the board feels every push and turn, hundreds of times a second. It has no idea where it is, but between two fixes nothing knows better how the drone moved. Put together, the two give the path to 0.9 mm, where the receiver
+  alone, with its base, gives 2.3.
+- **The echoes themselves.** This is the one that surprises people:
+
+[![A satellite receiver's error bends one reflector's row of arrows and smears its spot; read off the brightest echoes and taken away, the row straightens and the picture sharpens](docs/images/sar/selfcal.gif)](docs/slides/selfcal.mp4)
+
+A thing that stands still must give arrows that all point one way, once they are turned back for its place. If they do not, the drone was not where it was thought to be, and the angle says by how much: 26 mm for a whole turn. One bright
+thing would be enough; the brightest spots of the picture are asked together, so that no single one is believed. Take off what they agree on, make the picture again, ask again. Radio astronomers know this as self-calibration, where each antenna of an array has
+an unknown phase; radar people call it autofocus. Here each of the 3636 sweeps has one.
+
+![The farm focused with three beliefs about the path: the line the drone was told to fly, a satellite receiver alone, and a receiver with a base station and the motion sensor; and each after self-calibration](docs/images/sar/tracks.png)
+
+The left column has nothing at all to go by but the line that the drone was told to fly, and still ends sharp. Two things the echoes cannot tell. **A steady drift** moves the whole picture sideways and blurs nothing, so nobody notices; if the picture must
+lie rightly on a map, the receiver has to say so. And **where nothing stands out there is nothing to ask**: over grass alone the method is no better than the path it was given, and a careless version made it worse. So a first flight takes the base
+station along, and two or three corner reflectors to put on the grass.
+(A model of the wind, the aircraft and the sensors, not a flight: [`processing/flight.py`](processing/flight.py), [`processing/selfcal.py`](processing/selfcal.py), and [what they assume](processing/README.md#the-drones-path).)
 
 ### 7. Two polarizations
 

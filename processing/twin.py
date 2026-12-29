@@ -58,7 +58,7 @@ def tones(P, S, xs, h=R.H, m=4 * R.N, chunk=404):
     window = (R.KW * np.sinh(z) / z / np.i0(R.KB)).real
     out = np.empty((a.shape[0], len(xs), NS), np.complex64)
     for k in range(0, len(xs), chunk):
-        t = np.fft.ifft(R._tones(np.asarray(xs[k:k + chunk], float), h, P, a, m), axis=2) * m
+        t = np.fft.ifft(R._tones(np.asarray(xs[k:k + chunk], float), np.zeros(len(xs[k:k + chunk])), np.full(len(xs[k:k + chunk]), float(h)), P, a, m), axis=2) * m
         out[:, k:k + chunk] = t[:, :, n % m] / window
     return out
 

@@ -2,6 +2,7 @@
 """Every number the tutorial in README.md gives, computed from the design's own, and whether the README still says so.
 
     python3 tutorial/check_numbers.py         print them; ends with an error if the README's words and these differ (1 s)"""
+import json
 import math
 import os
 import sys
@@ -75,7 +76,9 @@ def main():
     bad = 0
     import board_numbers                                # the third's, from the layout's scripts and the stored field solves
     import circuit_numbers                              # the second tutorial's, from the circuit's own scripts
-    for name, v, say, *tol in SAY + circuit_numbers.say() + board_numbers.say():
+    kept = {r["what"]: r for r in json.load(open(os.path.join(os.path.dirname(R.HERE), "processing", "results", "flight.json")))}["4 m/s of wind, with a base"]     # what processing/flight.py last gave
+    path = [("the drone strays from its line by, cm", kept["strays"] / 10, "6 cm"), ("its path from receiver and base, mm", kept["near"], "2.3"), ("and with the motion sensor, mm", kept["sensor"], "0.9 mm")]
+    for name, v, say, *tol in SAY + path + circuit_numbers.say() + board_numbers.say():
         tol = tol[0] if tol else None
         word = "".join(c for c in say.replace("−", "-").replace(",", "").split()[0] if c in "0123456789.-")
         if tol == 0:                                    # a number that the page gives in words

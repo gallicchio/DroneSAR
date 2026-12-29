@@ -29,8 +29,9 @@ million samples are added in step.
 | `test_roundtrip.py` | Stage 4b's test, with seven planted faults that it must find (a minute) |
 | `compare.py` | Eight cases (300 m and 1 km, 100 and 250 mW, the panels as computed and only 45 dB apart), each focused and measured against the ideal image (25 min) |
 | `checks.py` | The assumptions, one by one, each with a number (4 min after `compare.py` has run, or one by name) |
+| `flight.py`, `selfcal.py` | A flight in wind, its sensors' records and the track made from them; and the track mended by the echoes. [Below](#the-drones-path) |
 | `fig_twin.py` | The two pictures, with `tutorial/draw.py`'s colours and letters |
-| `results/` | What the last runs gave: `cases.md`, `cases.json`, `checks.json` |
+| `results/` | What the last runs gave: `cases.md`, `cases.json`, `checks.json`, `flight.json`, `selfcal.json`, `selfcal_bare_*.json` |
 | `build/` | Scratch: recordings (205 MB each), images, the compiler's cache. git ignores it; `PROCESSING_BUILD` puts it elsewhere |
 
 ## The commands
@@ -44,6 +45,8 @@ million samples are added in step.
     python3 processing/compare.py                        the eight cases -> results/cases.md (25 min the first time; then it only measures)
     python3 processing/checks.py [NAME ...]              tones ddc verilog stopgo filters droop transient quantize clutter iq lost jitter slope -> results/checks.json
     python3 processing/chain.py                          the chain's numbers, and what each distance meets on its way
+    python3 processing/flight.py [prove]                  how far the track made from the receiver and the motion sensor is off, in 13 cases (20 s); prove: four planted faults
+    python3 processing/selfcal.py [test|table|bare WHAT|TRACK ...]     the farm from a crooked flight, focused with nine tracks, before and after autofocus (3 min; its top says how to split it)
     python3 processing/fig_twin.py [cases]               docs/images/twin.png (twin_cases.png), from compare.py's images
 
 They need numpy, scipy, numba and matplotlib (`python3` here has them; the `em` environment has no numba). `checks.py verilog` needs iverilog.
@@ -65,7 +68,7 @@ They need numpy, scipy, numba and matplotlib (`python3` here has them; the `em` 
 6. **Missing sweeps** (`reader.mend`). A single sweep lost with a packet is put back as the mean of its two neighbours.
 7. **The image.** `tutorial/radar.py`'s `focus`: for every point of the ground, each sweep's echo at that point's distance, its phase turned back, added up.
 
-There is no autofocus here and no use of the motion sensor: a real flight's image will be as sharp as the track it is given.
+The reader itself has no autofocus and does not use the motion sensor. Where a track comes from, and how the echoes mend it, is [below](#the-drones-path).
 
 ## The twin: what the model holds
 
@@ -139,6 +142,72 @@ takes a noise figure of 4.6 dB and the chain computes 3.4.
 | the synthesizer's noise on echoes is small | the twin against P L(f) 4 sin^2(pi f tau): within 0.1 dB. For the farm alone it adds 0.01 dB. For the ground near the aircraft, which the farm does not have, see the review | `clutter` |
 | the twin's arithmetic is the gateware's | `gateware/rtl/ddc.v` in iverilog on two of the twin's sweeps: all 13,440 numbers bit for bit | `verilog` |
 
+## The drone's path
+
+An image needs the way from the antennas to the scene to about 3.2 mm (an eighth of a turn) over the 8 s in which one place is seen; only its *change* counts, since a constant or steadily drifting error moves the picture and
+blurs nothing. The twin above knows its track exactly. These two scripts ask where a track comes from. Both are models; nothing has flown.
+
+**[`flight.py`](flight.py): from the records to a track.** A multirotor holds a line by tilting, in gusts (Dryden's, at 110 m) and with its own half degree of shiver; the payload's receiver and motion sensor write their records; a Kalman filter run forward and
+then backward makes a track of them, and the two arms (from the motion sensor to the receiver's antenna, and to the panels) are turned with the attitude it finds. Error in the distance to the scene, rms over the 8 s, mean and drift taken off; the mean of eight flights
+(20 s to run; `prove` plants four faults and finds them):
+
+| wind at 6 m; the receiver | strays from its line | a curve near the fixes | with the motion sensor | the place itself is off by |
+|---|---|---|---|---|
+| 1 m/s of wind, with a base | 24 mm | 2.3 mm | **0.9 mm** | 18 mm |
+| 1 m/s of wind, no base | 24 mm | 7.8 mm | **5.8 mm** | 2.3 m |
+| 4 m/s of wind, with a base | 63 mm | 2.2 mm | **0.9 mm** | 18 mm |
+| 4 m/s of wind, no base | 63 mm | 7.5 mm | **5.9 mm** | 2.3 m |
+| 7 m/s of wind, with a base | 127 mm | 2.3 mm | **0.9 mm** | 17 mm |
+| 7 m/s of wind, no base | 127 mm | 7.5 mm | **6.3 mm** | 2.3 m |
+| 4 m/s: the receiver wanders in 5 s, not 40 | 63 mm | 3.9 mm | **1.5 mm** | 17 mm |
+| its errors three times as large | 63 mm | 4.2 mm | **1.8 mm** | 48 mm |
+| one fix a second | 63 mm | 4.2 mm | **1.6 mm** | 46 mm |
+| ten times the sheet's noise | 63 mm | 2.2 mm | **1.2 mm** | 18 mm |
+| vector to its antenna 1 cm wrong | 63 mm | 2.2 mm | **0.9 mm** | 21 mm |
+| the pod swings at 2 Hz | 63 mm | 2.3 mm | **0.9 mm** | 18 mm |
+| all five at once | 63 mm | 8.3 mm | **4.6 mm** | 48 mm |
+
+- **With a base station the plain curve is good enough and the motion sensor makes it comfortable**: 2.2 mm and 0.9 against 3.2. Every estimate at its worst at once is 4.6, and then the echoes have to help.
+- **Without a base station the motion sensor changes little.** The receiver's error then drifts by centimetres a second and changes that drift within half a minute: slow, smooth, and to an accelerometer the same as a real movement.
+- **The wind hardly matters**: a gust that both sensors feel is no error. Nor does 1 cm of error in the arm to the receiver's antenna, nor a time that is 50 ms off: such things move the picture (by 25 cm for the time) and do not blur it.
+
+**What it assumes.** From the maker's sheet: the motion sensor's noise, offsets and scale. From its maker's figure of 10 mm + 1 ppm, split by us: 4 mm that changes from fix to fix and 8 that wander within 40 s (8 and 15 in height). Estimates: the propellers make the accelerometer three times
+as noisy as its sheet, evenly over frequency (a real propeller shakes at 50 to 100 Hz, which can alias); the receiver without a base drifts by 3 cm a second; the pod swings on its rings at 5 Hz; the arms' lengths. And the autopilot of the model knows its own place exactly; a real one follows its own receiver, which wanders by a metre and more over minutes: the drone then really flies there, and what was told to
+it is worth less than here. **To be measured first: the motion sensor's record with the propellers turning.**
+
+**[`selfcal.py`](selfcal.py): the echoes' own correction** (autofocus; to a radio astronomer self-calibration, with the phases only). Focus; take the brightest spots; of each, every sweep's answer turned back for that spot; what all of them turn by together is the track's error at that
+sweep. It goes two ways and keeps the sharper picture: *boldly*, adding up the turning from one sweep to the next over the 150 brightest spots (phase-gradient autofocus, which cannot lose a whole turn), and *carefully*, with 1000 spots asked in two halves, taking only what the halves agree on.
+The farm from one flight (the one nearest the mean of the eight), whole turns and drift left out, three corner reflectors' peaks against the true track's:
+
+| the path as believed | in step to, before | after | a reflector's peak, before | after |
+|---|---|---|---|---|
+| where it truly was | 0.0 mm | **0.0 mm** | 0.0 dB | 0.0 dB |
+| receiver with a base, and motion sensor | 1.1 mm | **0.2 mm** | -0.3 dB | 0.0 dB |
+| receiver with a base, a curve near its fixes | 2.4 mm | **0.3 mm** | -1.5 dB | 0.0 dB |
+| receiver with a base, a curve through them | 4.3 mm | **0.6 mm** | -4.8 dB | -0.1 dB |
+| every estimate of the sensors at its worst | 2.9 mm | **0.2 mm** | -2.5 dB | -0.1 dB |
+| receiver without a base, and motion sensor | 3.0 mm | **0.3 mm** | -2.3 dB | -0.1 dB |
+| receiver without a base, near its fixes | 4.3 mm | **0.4 mm** | -3.7 dB | -0.1 dB |
+| receiver without a base, through them | 6.3 mm | **4.0 mm** | -11.5 dB | -3.8 dB |
+| nothing: the line it was told to fly | 4.6 mm | **0.5 mm** | -5.0 dB | -0.2 dB |
+
+And where nobody has put reflectors out (mm, after):
+
+| the path as believed | before | with the reflectors (above) | without them: barn, fence, tractor, trees, grass | trees and grass | grass alone |
+|---|---|---|---|---|---|
+| every estimate of the sensors at its worst | 2.9 mm | 0.2 | 1.3 | 1.4 | 2.3 |
+| receiver with a base, a curve near its fixes | 2.4 mm | 0.3 | 0.6 | 2.2 | 2.4 |
+| receiver without a base, near its fixes | 4.3 mm | 0.4 | 1.0 | 1.2 | 4.1 |
+| nothing: the line it was told to fly | 4.6 mm | 0.5 | 1.4 | 2.0 | 4.6 |
+
+- **With something to look at it needs no instruments at all**: from the line the drone was told to fly, 8 cm off, to half a millimetre. The picture then lies a metre or two beside its place, which the echoes cannot know.
+- **Over grass alone it has nothing to ask**, and leaves the track nearly as it was. That took work: the first version believed itself and made a 1.8 mm track into 2.8. **An estimator that corrects data must also be tried where there is nothing to find.**
+- **How it was judged matters as much.** The usual sharpness (the mean of the squared powers) preferred a picture with ghosts in the barn's shadow, because it hangs on a few bright spots; the mean power over the square of the mean size chose rightly in all 19 pairs tried.
+- **For the first flights**: the base station, two or three corner reflectors on the ground, and the motion sensor's records kept raw.
+
+Not in it: one phase is found for each sweep and for the whole scene, right for a scene 90 m wide at 300 m and not for a kilometre of swath, where the error has to be found piece by piece; targets that move; and the recorder's file as the source, which `reader.py` would have to
+hand to `flight.py` (the records are in it, the filter reads the model's).
+
 ## What the model leaves out
 
 It is a model of the chain as drawn, with typical values. A first board will differ, and these are not in it at all:
@@ -150,8 +219,8 @@ It is a model of the chain as drawn, with typical values. A first board will dif
 - **Anything not linear before the converter** except the baseband amplifier's rails as a plain limit: no compression, no second-order products of the leakage,
   and **no recovery time** of amplifier, driver or converter after being overdriven.
 - **Leakage on the board itself**, which the level plan puts under the antennas'; the leakage's change across the band (one level and one delay are used, the
-  delay an estimate); echoes from the airframe and the propellers.
-- **The flight**: the track is straight, level and known to the reader exactly. No lever arm, no attitude, no motion sensor, no autofocus.
+  delay an estimate); echoes from the airframe and the propellers (`sim/propellers.py` has them apart: all below 6 kHz, 0.2 dB of noise at most).
+- **The flight**: the twin's track is straight, level and known to the reader exactly. A crooked one, the sensors and autofocus are tried apart from the chain ([above](#the-drones-path)).
 - **The clocks' wander**: the head's oscillator is a steady 2 parts in a million off, and the receiver's pulse is exact.
 - **The converter's own faults** beyond noise, offset and rounding: no nonlinearity, no spurs, no crosstalk between its two halves.
 - **Supplies and interference**: no ripple, no Wi-Fi, no cross-polar leakage in the panels' beams.

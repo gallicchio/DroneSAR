@@ -1,0 +1,34 @@
+[
+ {
+  "left": "no reflectors: barn, fence, tractor, trees, grass",
+  "name": "rough+sensor",
+  "blur": [
+   2.9404341719424294,
+   1.3814441772373316
+  ]
+ },
+ {
+  "left": "no reflectors: barn, fence, tractor, trees, grass",
+  "name": "fix~",
+  "blur": [
+   2.560904299554931,
+   0.6678715737472954
+  ]
+ },
+ {
+  "left": "no reflectors: barn, fence, tractor, trees, grass",
+  "name": "alone~",
+  "blur": [
+   4.240317946512054,
+   0.5375056921237039
+  ]
+ },
+ {
+  "left": "no reflectors: barn, fence, tractor, trees, grass",
+  "name": "line",
+  "blur": [
+   4.621905524449086,
+   0.7354537953911954
+  ]
+ }
+]

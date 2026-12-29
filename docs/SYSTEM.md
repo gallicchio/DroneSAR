@@ -146,6 +146,8 @@ refinement.
 - **Everything has moved half a metre along the track in the third picture.** A track that slips steadily moves the whole scene and blurs nothing, so no autofocus can see it. Where things
   *are* has to come from satellites; how sharp they are comes from the data.
 - **The estimator matters.** torchbp's default left this track as it was. With `estimator="wls"`, which weighs each target by how clean it is, it works.
+- **Where the track comes from was tried on 2026-12-29** ([`processing/`](../processing/README.md#the-drones-path)): a model of a flight in wind, the receiver and the motion sensor give 0.9 mm with a base station and 6 mm without; our own autofocus then ends at 0.2 to 0.5 mm where
+  something stands out on the ground, and has nothing to go by over bare grass. So the base station comes along, and a few reflectors.
 - It ran on a processor in seconds. The graphics card is for real flights: a strip of 250 m by 1 km at 0.3 m has 16 times the sweeps and 120 times the points.
 
 Both leave out ground clutter, the antennas' pattern, phase noise, leakage and the filters' own phase. Real ground has few such clean points, so this is the easy case.

@@ -103,6 +103,9 @@ each step himself.
     python3 processing/checks.py     its assumptions one by one: stop-and-go, the high-passes' phase, the filter's droop, I/Q error, lost packets, jitter, the slope (4 min); chain.py: the chain's numbers, each from its own script
     python3 processing/compare.py    the farm eight ways (300 m and 1 km, 100 and 250 mW, panels 57 and 45 dB apart; 25 min, kept in processing/build); table: the table again; fig_twin.py [cases]: docs/images/twin.png, twin_cases.png.
                                      **Run compare.py and fig_twin.py after a change of a level, a filter, the sweep or the leakage's delay (sim/level_plan.py TAU_LEAK)**; focus.py RECORDING TRACK: a real recording into an image
+    python3 processing/flight.py     a flight in wind, what the receiver and the motion sensor write of it, and the track made of that: how far off (20 s; prove: planted faults)
+    python3 processing/selfcal.py [test|table|bare WHAT|TRACK ...]    the track mended by the echoes (autofocus): the farm with nine tracks (3 min, its top says how to split it). Then tutorial/fig_track.py and anim_method.py selfcal
+    python3 sim/propellers.py        the drone's own blades in front of its radar: how strong, at what frequency (5 s)
     python sim/torchbp_check.py      the same data through torchbp and its autofocus (its top says how to install it; 20 s)
     gateware/run_tests.sh            the head's controller, the host's drivers and the digitizer's gateware, simulated (7 min, numpy, scipy and Verilator for the digitizer's; all: the driver against the chips' models, 2 to 15 min more)
     $EM firmware/test/test_digi.py   the whole digitizer among models of its chips (2 min; prove: planted faults); test_core.py, test_net.py fast, gateware/test/test_ddc.py: its pieces, each with prove
@@ -147,7 +150,8 @@ each step himself.
     python3 tutorial/fig_circuit.py [chain band levels arms loop timing thin]    the second tutorial's pictures, each from the circuit's own scripts (docs/images/circuit; SVG in docs/slides)
     python3 tutorial/anim_circuit.py [whole air first mixer delay arrow wander lock bits packet fold chord sum]    its thirteen films: the whole radar in thirteen steps, one for each idea a first-time reader needs, why noise that both arms share cancels, and why adding in step lifts an echo out of the noise (docs/images/circuit/NAME.gif, docs/slides/NAME.mp4; a minute each).
                                      **Jason, 2026-12-28: explanations for people who meet these techniques for the first time come before detailed simulated results; the board gives them numbers and a destination**
-    python3 tutorial/anim_method.py [pair]    the first tutorial's film drawn in the second's style: two things at one distance, told apart by the flight (docs/images/sar/pair.gif; two minutes)
+    python3 tutorial/anim_method.py [pair selfcal]    the first tutorial's films drawn in the second's style: two things at one distance, told apart by the flight; the drone's path found in the echoes (docs/images/sar/NAME.gif; two and six minutes)
+    python3 tutorial/fig_track.py    the farm with three beliefs about the path, before and after autofocus (docs/images/sar/tracks.png)
     $EM tutorial/board_shapes.py     the head's copper read from its KiCad file, by what each net carries. **Run it after the head's board changes**, then:
     python3 tutorial/fig_board.py [tour path five]; python3 tutorial/fig_layout.py [line opening cans heat gates]    the third tutorial's pictures (docs/images/board)
     python3 tutorial/anim_board.py [journey line back walk_in load]    its films: one sweep's way round the board's own copper, lit in the order of its distance along the copper (docs/images/board/journey.gif, docs/slides/journey.mp4; two minutes);

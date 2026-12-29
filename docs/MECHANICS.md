@@ -119,7 +119,8 @@ air's part is a guess), with 40 C around it:
   | the rails | 81 degrees | 12 cm |
 
   So nothing is in the main beam, and the propellers are well above it (computed with the pod on its plate under the battery, 2026-12-25; closer under the belly they were at 25 degrees). Their echo comes from under 1 m, at a kilohertz or so, where the head's high-pass
-  filters take it out. To be looked for in the first recordings.
+  filters take it out. **Computed on 2026-12-29** (`sim/propellers.py`; the blade's cross-section is a textbook's estimate): a blade square to the line of sight flashes 124 times a second at -44 to -46 dBm at 250 mW, 13 dB under the V panels' leak and 7 dB over the H
+  panels'; everything of it beats below 6 kHz, and where the ground's echoes are it is 50 dB under the noise. It costs 0.2 dB of noise at most, while the flash lasts. To be looked for in the first recordings.
 
 ![the pod under a sketch of a hexacopter, the half-power beams in blue](images/pod_flying.png)
 

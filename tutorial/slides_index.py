@@ -24,6 +24,8 @@ PARTS = [
         ("sar/matrix", "What the recorder holds after a flight: stripes by distance, and in their phase the place along the track."),
         ("sar/walk", "Feynman's arrows: undo the phase that a guessed spot would have made, and lay the echoes head to tail. For the right spot they run straight; for a wrong one they curl up."),
         ("sar/pair", "Two reflectors at the same distance, 5 m apart along the track: one peak in every sweep, and two in the sum. Turned back for the place of one, its arrows line up and the other's curl up."),
+        ("sar/selfcal", "The drone's path, found in the echoes. A satellite receiver's error bends one reflector's row of arrows and smears its spot; read off the brightest echoes and taken away, the row straightens. For radio astronomers: self-calibration."),
+        ("sar/tracks", "The same echoes focused with three beliefs about the path, before and after self-calibration: the line the drone was told to fly, a satellite receiver alone, a receiver with its base station and the motion sensor."),
         ("sar/rings", "The same as a picture: each sweep paints rings on the ground, and the rings agree only where something stands."),
         ("sar/compare", "The same samples added without phase, with phase, and with the track wrong by 1 cm: why the drone's place must be known to millimetres."),
         ("sar/pol_turns", "Two polarizations are sent by turns, and both receivers always listen: four images from one flight."),
@@ -110,7 +112,7 @@ def main():
            "| GIF | `docs/images/sar/` | the same animations as the page shows them, where a film cannot be played |", "",
            "`python3 tutorial/make.py` makes all of them again from the design (5 to 15 minutes); `python3 tutorial/slides_index.py` writes this page.", "",
            "**A path through them for a first talk of twenty minutes**, by the names in the tables below: `hero` (what it makes), `whole` (one sweep through the whole radar),",
-           "`air`, `first`, `mixer`, `delay`, `chord`, `arrow` (the ideas in the order the signal meets them), `pair`, `walk` and `voxels` (the sum that makes the picture), `lock`, `bits`, `packet`, `fold`,",
+           "`air`, `first`, `mixer`, `delay`, `chord`, `arrow` (the ideas in the order the signal meets them), `pair`, `walk` and `voxels` (the sum that makes the picture), `selfcal` (the path, found in the echoes), `lock`, `bits`, `packet`, `fold`,",
            "`twin` (the whole chain on a model: it works on paper), `journey`, `line_wave` and `walk_in` (the same as copper), `pod_front` (the thing itself). The stills between them",
            "are for the questions afterwards.", ""]
     missing = []

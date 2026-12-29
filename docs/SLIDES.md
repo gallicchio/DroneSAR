@@ -13,7 +13,7 @@ headline, and the small print in a corner says what kind of number it shows. **N
 `python3 tutorial/make.py` makes all of them again from the design (5 to 15 minutes); `python3 tutorial/slides_index.py` writes this page.
 
 **A path through them for a first talk of twenty minutes**, by the names in the tables below: `hero` (what it makes), `whole` (one sweep through the whole radar),
-`air`, `first`, `mixer`, `delay`, `chord`, `arrow` (the ideas in the order the signal meets them), `pair`, `walk` and `voxels` (the sum that makes the picture), `lock`, `bits`, `packet`, `fold`,
+`air`, `first`, `mixer`, `delay`, `chord`, `arrow` (the ideas in the order the signal meets them), `pair`, `walk` and `voxels` (the sum that makes the picture), `selfcal` (the path, found in the echoes), `lock`, `bits`, `packet`, `fold`,
 `twin` (the whole chain on a model: it works on paper), `journey`, `line_wave` and `walk_in` (the same as copper), `pod_front` (the thing itself). The stills between them
 are for the questions afterwards.
 
@@ -33,6 +33,8 @@ are for the questions afterwards.
 | <a href="images/sar/matrix.png"><img src="images/sar/matrix.png" width="300"></a> | What the recorder holds after a flight: stripes by distance, and in their phase the place along the track. | [PNG](images/sar/matrix.png) 2400 × 1052 |
 | <a href="images/sar/walk.gif"><img src="images/sar/walk.gif" width="300"></a> | Feynman's arrows: undo the phase that a guessed spot would have made, and lay the echoes head to tail. For the right spot they run straight; for a wrong one they curl up. | [MP4](slides/walk.mp4)<br>[GIF](images/sar/walk.gif) 960 × 569 |
 | <a href="images/sar/pair.gif"><img src="images/sar/pair.gif" width="300"></a> | Two reflectors at the same distance, 5 m apart along the track: one peak in every sweep, and two in the sum. Turned back for the place of one, its arrows line up and the other's curl up. | [MP4](slides/pair.mp4)<br>[GIF](images/sar/pair.gif) 1280 × 720 |
+| <a href="images/sar/selfcal.gif"><img src="images/sar/selfcal.gif" width="300"></a> | The drone's path, found in the echoes. A satellite receiver's error bends one reflector's row of arrows and smears its spot; read off the brightest echoes and taken away, the row straightens. For radio astronomers: self-calibration. | [MP4](slides/selfcal.mp4)<br>[GIF](images/sar/selfcal.gif) 1280 × 720 |
+| <a href="images/sar/tracks.png"><img src="images/sar/tracks.png" width="300"></a> | The same echoes focused with three beliefs about the path, before and after self-calibration: the line the drone was told to fly, a satellite receiver alone, a receiver with its base station and the motion sensor. | [PNG](images/sar/tracks.png) 2560 × 1440 |
 | <a href="images/sar/rings.gif"><img src="images/sar/rings.gif" width="300"></a> | The same as a picture: each sweep paints rings on the ground, and the rings agree only where something stands. | [MP4](slides/rings.mp4)<br>[GIF](images/sar/rings.gif) 960 × 679 |
 | <a href="images/sar/compare.png"><img src="images/sar/compare.png" width="300"></a> | The same samples added without phase, with phase, and with the track wrong by 1 cm: why the drone's place must be known to millimetres. | [PNG](images/sar/compare.png) 2520 × 1010 |
 | <a href="images/sar/pol_turns.png"><img src="images/sar/pol_turns.png" width="300"></a> | Two polarizations are sent by turns, and both receivers always listen: four images from one flight. | [PNG](images/sar/pol_turns.png) 1960 × 640 |

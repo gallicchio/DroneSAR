@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Films for the first tutorial that explain an idea on made-up, small examples: python3 tutorial/anim_method.py [pair]
+"""Films for the first tutorial that explain an idea on made-up, small examples: python3 tutorial/anim_method.py [pair selfcal]
 docs/images/sar/NAME.gif, docs/slides/NAME.mp4. Everything drawn is computed; the numbers are the radar's own (tutorial/radar.py)."""
 import math
 import sys
@@ -165,7 +165,152 @@ def pair():
     return out
 
 
-ALL = dict(pair=pair)
+def selfcal_data(pictures=14):
+    """One flight in wind and a receiver without a base station, from processing/selfcal.py (kept in processing/build; made there in a minute if it is missing): the track's error,
+    what the echoes find round by round, one reflector's answers, and the picture on the way from the first round to the last."""
+    import os
+    sys.path.insert(0, os.path.join(os.path.dirname(R.HERE), "processing"))
+    import flight as F
+    import selfcal as S
+    rounds, echoes = os.path.join(S.BUILD, "selfcal_rounds.npz"), os.path.join(S.BUILD, "selfcal_echoes_%g_%d.npz" % (S.WIND, S.SEED))
+    if not (os.path.exists(rounds) and os.path.exists(echoes)):
+        S.farm([S.ROUNDS])
+    d, prof = np.load(rounds), np.load(echoes)["prof"].astype(complex)
+    b, ph = d["believed"], d["ph"]
+    n = len(b)
+    w = np.hanning(n + 2)[1:-1]
+    mm = R.LAM / (4 * math.pi) * 1e3
+    err = S.level(F.apart(b, d["true"]) * 1e3, w)
+    at = R.CORNERS[1]
+    s = S._answers(prof, b[:, 0].copy(), b[:, 1].copy(), b[:, 2].copy(), np.array([[at[0], at[1], 0.5]]), R.PAD)[0]
+    # what this one reflector says by itself: its answers in heaps of 40, the turning of each against the mean
+    heap = 40
+    q = s[:n // heap * heap].reshape(-1, heap).mean(1)
+    say = -np.unwrap(np.angle(q)) * mm
+    k = np.arange(len(say)) * heap + heap / 2
+    say -= np.polyval(np.polyfit(k, say - np.interp(k, np.arange(n), err), 1), k)       # its own place is not known to a millimetre either: that is a steady drift, and moves the picture only
+    x, y = np.arange(-26, 32.01, 0.12), np.arange(-34, 19.41, 0.12)
+    X, Y = np.meshgrid(x, y)
+    Q = np.stack([X.ravel(), Y.ravel(), np.zeros(X.size)], 1)
+    way = np.linspace(0, len(ph) - 1, pictures)
+    phs = [ph[int(u)] * (1 - u % 1) + ph[min(int(u) + 1, len(ph) - 1)] * (u % 1) for u in way]
+    # a steady drift of the phase moves the picture along the track and blurs nothing: it is taken off here, so that the reflector stays where it is, for the eye
+    chains = [S.own_slope((s * np.exp(-1j * p))[None], w, 8.0, 321)[0] for p in phs]
+    turned = [c / s for c in chains]
+    ims = [np.abs(R.focus((prof * p[:, None])[None], b[:, 0], Q, ys=b[:, 1], zs=b[:, 2])[0].reshape(X.shape)) for p in turned]
+    kept = os.path.join(R.BUILD, "selfcal_film.npz")
+    np.savez(kept, x=x, y=y, at=np.array(at), err=err, say=say, k=k, chains=np.array(chains), found=np.array([-p * mm for p in phs]), ims=np.array(ims, np.float32),
+             left=np.array([S.blur(p, d["true"], b) for p in phs]), xs=np.linspace(-R.AP / 2, R.AP / 2, n))
+    return np.load(kept)
+
+
+def selfcal():
+    """The drone is not quite where its receiver says. One reflector's arrows bend, its spot smears; the way they bend is the path's error; taken off, the picture sharpens."""
+    d = selfcal_data()
+    xs, err, chains, ims = d["xs"], d["err"], d["chains"], d["ims"]
+    n = len(xs)
+    fig = plt.figure(figsize=(12.8, 7.2), dpi=D.DPI)
+    G.head(fig, "The drone's path, found in the echoes",
+           "A picture needs the path to 3 mm. A small satellite receiver does not give that; the brightest things on the ground do. Radio astronomers call it self-calibration.", x=0.03,
+           foot="simulated: the farm 300 m away, a flight in wind, a receiver without a base station")
+    state = fig.text(0.03, 0.853, "", fontsize=12.5, weight="semibold", color=D.ORANGE, va="center")
+    # the error
+    a = fig.add_axes((0.065, 0.50, 0.41, 0.27))
+    a.set_xlim(-20, 20), a.set_ylim(min(err.min(), -12) - 5, err.max() + 9)
+    a.set_ylabel("distance believed\ntoo long by, mm", fontsize=11), a.set_xlabel("along the track, m", labelpad=1)
+    a.axhspan(-3.2, 3.2, color="#eef1f4", zorder=0), a.text(-19.6, -3.9, "what the picture can bear", fontsize=10, color=SOFT, ha="left", va="top")
+    true, = a.plot([], [], color=INK, lw=2.0, zorder=3)
+    lab = a.text(0, 0, "", fontsize=11, color=INK, va="center", ha="left")
+    dots, = a.plot([], [], "o", ms=4.2, color=A_, alpha=0.75, ls="", zorder=4)
+    found, = a.plot([], [], color=A_, lw=3.4, zorder=5, alpha=0.9)
+    # one reflector's arrows
+    b = fig.add_axes((0.065, 0.075, 0.41, 0.31))
+    b.set_xlim(-0.06, 1.04), b.set_aspect("equal", adjustable="box"), b.axis("off")
+    half = 0.5 * 1.10 * (0.31 * 7.2) / (0.41 * 12.8)
+    b.set_ylim(-half, half)
+    fig.text(0.065, 0.402, "the ringed reflector's 3636 arrows, laid head to tail", fontsize=11.5, weight="semibold", color=INK, va="center")
+    b.plot([0, 1], [-half * 0.86] * 2, color=SOFT, lw=1.2), b.text(0.5, -half * 0.82, "all in step", fontsize=10.5, color=SOFT, ha="center", va="bottom")
+    chain, = b.plot([], [], color=A_, lw=3.0, solid_capstyle="round")
+    total, = b.plot([], [], color=INK, lw=1.2, ls=(0, (4, 3)))
+    size = b.text(0.5, half * 0.80, "", fontsize=12, weight="semibold", color=INK, ha="center", va="center")
+    full = np.abs(chains[0]).sum()
+
+    def arrows(u, m):
+        z = np.concatenate([[0], np.cumsum(chains[u])]) / full
+        z = z * np.exp(-1j * np.angle(z[-1]))
+        lift = (z.imag.max() + z.imag.min()) / 2
+        q = z[:m + 1]
+        chain.set_data(q.real, q.imag - lift)
+        total.set_data([0, q[-1].real], [-lift, q[-1].imag - lift])
+        size.set_text("the sum: %.0f %% of what it could be" % (100 * abs(z[-1])) if m == n else "")
+        return abs(z[-1])
+    # the picture
+    c = fig.add_axes((0.525, 0.075, 0.445, 0.725))
+    ex = (d["x"][0], d["x"][-1], d["y"][0], d["y"][-1])
+    ref = np.median(ims[-1][ims[-1] > np.percentile(ims[-1], 20)])
+    look = lambda im: np.clip((20 * np.log10(im / ref + 1e-9) + 17) / 42, 0, 1)                          # noqa: E731
+    shown = c.imshow(look(ims[0]), origin="lower", extent=ex, cmap="gray", vmin=0, vmax=1, interpolation="lanczos", aspect="auto")
+    c.set_xticks([]), c.set_yticks([])
+    for sp in c.spines.values():
+        sp.set_visible(False)
+    px, py = d["at"]
+    c.add_patch(plt.Circle((px, py), 2.1, fill=False, ec=A_, lw=2.0))
+    lens = c.inset_axes((0.012, 0.755, 0.26, 0.235))       # the reflector itself, larger, in the barn's shadow
+    lens.set_xticks([]), lens.set_yticks([])
+    for sp in lens.spines.values():
+        sp.set_visible(True), sp.set_color(A_), sp.set_linewidth(2.0)
+    wide = 1.9
+    high = wide * (0.235 * 0.725 * 7.2) / (0.26 * 0.445 * 12.8)
+    near = lens.imshow(look(ims[0]), origin="lower", extent=ex, cmap="gray", vmin=0, vmax=1, interpolation="lanczos", aspect="auto")
+    lens.set_xlim(px - wide, px + wide), lens.set_ylim(py - high, py + high)
+    c.plot([px - 2.1, ex[0] + 0.272 * (ex[1] - ex[0])], [py, py], color=A_, lw=1.2)
+    out = []
+
+    def shot(words):
+        state.set_text(words)
+        out.append(D.shot(fig))
+
+    def error(m):
+        true.set_data(xs[:m], err[:m])
+        j = max(0, min(m, n) - 1)
+        lab.set_position((min(xs[j] + 0.6, 8.0), err[j] + 5) if m < n else (-11.5, np.interp(-11.5, xs, err) + 6))
+        lab.set_text("the path's error" if m > 5 else "")
+    w1 = "1  A satellite receiver alone is a little wrong, and a moment later wrong by another amount: millimetres, while the drone flies 40 m."
+    arrows(0, 0)
+    for m in np.linspace(1, n, D.reading(w1) - 4).astype(int):
+        error(m)
+        shot(w1)
+    out += [out[-1]] * 6
+    lab.set_text("the path's error, which nobody knows in a real flight")
+    w2 = "2  So every echo is turned back by a slightly wrong distance: the ringed reflector's arrows bend, their sum is short, its spot is smeared."
+    for m in np.linspace(1, n, D.reading(w2) - 10).astype(int):
+        arrows(0, m)
+        shot(w2)
+    out += [out[-1]] * 14
+    w3 = "3  But a thing that stands still should give arrows that all point one way. How far each is turned says how wrong the path was there."
+    k, say = d["k"], d["say"]
+    for m in np.linspace(1, len(k), D.reading(w3) - 8).astype(int):
+        dots.set_data(np.interp(k[:m], np.arange(n), xs), say[:m])
+        shot(w3)
+    out += [out[-1]] * 12
+    w4 = "4  Ask the brightest spots all together, take off every sweep what they agree on, and make the picture again. The arrows straighten."
+    dots.set_alpha(0.25)
+    each = max(4, int(math.ceil((D.reading(w4) + 10) / len(ims))))
+    for u in range(len(ims)):
+        found.set_data(xs, d["found"][u])
+        arrows(u, n)
+        shown.set_data(look(ims[u])), near.set_data(look(ims[u]))
+        for _ in range(each):
+            shot(w4)
+    w5 = "5  Again, until nothing changes. The path is now right to %.1f mm, and no instrument measured it: it was in the echoes all along." % d["left"][-1]
+    for _ in range(D.reading(w5)):
+        shot(w5)
+    plt.close(fig)
+    D.gif("selfcal", out, fps=12, colours=96, dither="none", hold=36)
+    return out
+
+
+ALL = dict(pair=pair, selfcal=selfcal)
 
 if __name__ == "__main__":
     for name in sys.argv[1:] or ALL:
