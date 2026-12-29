@@ -42,6 +42,8 @@ This page is three tutorials, each resting on the one before. Every picture in t
 | **2. [How the circuit does it](#how-the-circuit-does-it)** | what must electronics do for that method to work? | a sweep held to a clock, a receiver that hears a tenth of a picowatt beside its own transmitter, one clock for everything |
 | **3. [How the board is made for it](#how-the-board-is-made-for-it)** | why does each part stand where it stands? | the same circuit as copper: lines, ground, shields, heat, and the field solver's word on each |
 
+If you build receivers for a telescope or read out qubits, [a short section after the third](#for-radio-astronomers-and-for-quantum-physicists) says what this radar is in your words.
+
 [![Five things the method asks, the block of the circuit that answers each, and where that block stands on the board](docs/images/board/five.png)](docs/images/board/five.png)
 
 **For a talk**: [docs/SLIDES.md](docs/SLIDES.md) lists every picture at slide size, each animation as a film, and what each one is there to say.
@@ -535,6 +537,37 @@ models with the order's files and nothing else, found one fault that every gate 
 
 For anyone who builds instruments, this may be the part that carries furthest: the board is the output of a program, the program can be read, and what was not checked is written down
 ([head/docs/GATES.md](head/docs/GATES.md), [docs/reviews/](docs/reviews/)).
+
+## For radio astronomers and for quantum physicists
+
+Most of this radar is something you already own under another name. The numbers below are worked out with the rest ([`tutorial/circuit_numbers.py`](tutorial/circuit_numbers.py)).
+
+**From radio astronomy**
+
+- **It is aperture synthesis with the roles turned.** You synthesize an aperture from antennas that exist at the same time; this radar from one antenna at 3636 places, one after another.
+  Because it lights the scene itself, the phase is counted there and back, and an aperture of length L resolves λR/2L, twice as fine as the same aperture would passively.
+- **The scene is deep in the near field of the aperture.** For 40 m of track the far field begins at 62 km, and the farm is 300 m away. So there is no single Fourier transform from
+  what was recorded to the image: the sum is done spot by spot, each with its own curved phase ([step 6](#6-adding-up-with-the-phase)). It is the w-term, taken to its limit.
+- **Autofocus is self-calibration.** Both find one unknown phase for each element from the scene itself: there for each antenna, here for each sweep, since the drone was not quite where it was thought to be.
+- **The integration is coherent.** A radiometer gains as the square root of the number of samples. Here the signal has a known phase, so 3636 sweeps give 36 dB, the whole factor.
+- **The receiver in your units**: a noise figure of 2.9 dB is a receiver temperature of 280 K. The antenna looks at ground at 290 K, so the system is at 570 K, and a receiver with no noise at all
+  would win 2.9 dB at most. Cooling is not where the decibels are: at 250 mW the transmitter's leakage alone adds 0.9 dB ([section 5 of the second tutorial](#5-an-interferometer-with-unequal-arms)), as much as the first amplifier.
+- **Polarimetry** is the 2 by 2 scattering matrix, with phases, where yours is usually the Stokes parameters of what arrives. And the radar is its own interference: it shares its band with wireless networks, and
+  keeps the half of its spectrum that can hold no echo as a monitor.
+
+**From quantum optics and circuit QED**
+
+- **It is homodyne detection with the transmitted wave as local oscillator**, and, because that wave is swept, it is the microwave twin of swept-source optical coherence tomography:
+  delay becomes beat frequency, and a Fourier transform is the depth scan.
+- **Each mixer measures both quadratures**, as a readout chain for a superconducting qubit does, and for the same reason one generator feeds both the outgoing tone and the mixers: phase noise
+  that is common to the two arms cancels, by 4 sin²(πfτ), as long as their delays differ little.
+- **It is nowhere near the quantum limit, and need not be.** At 5.8 GHz and 290 K a mode holds about 1000 thermal photons. The echo of a 30 cm reflector at 300 m brings 33 million photons in one sweep.
+- **The image is a sum over paths.** For each spot on the ground the echoes of every sweep are added with the phase that spot would have given. Where something stands, the phase is stationary and the arrows line up;
+  everywhere else they curl up ([the animation in step 6](#6-adding-up-with-the-phase)).
+
+**For building instruments of your own**, three habits of this project carry over whatever the instrument is: the board is the output of a program, so a change is made in one place and everything after it is made again;
+every check has been shown to catch a planted fault before it is trusted; and copper that matters is solved as fields in the shape it has on the board, not as a symbol.
+The lessons that carry from board to board are kept in [ai-pcb-design](https://github.com/gallicchio/ai-pcb-design).
 
 ## The radar as a thing
 
