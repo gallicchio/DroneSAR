@@ -13,7 +13,7 @@ def draw(c):
     section(15.24, 43.18, 248.92, 146.05, "WHERE, AND WHEN", "a satellite receiver on a cable")
     section(15.24, 148.59, 133.35, 238.76, "WHAT THE AUTOPILOT SAYS")
     section(135.89, 157.48, 248.92, 238.76, "HOW IT TURNS AND SHAKES")
-    section(251.46, 43.18, 299.72, 238.76, "WRITTEN DOWN")
+    section(251.46, 43.18, 299.72, 238.76, "THE FPGA'S END")
     xf = 259.08
     f = fpga_unit("navigation", xf, y, pin="GNSS_TX")
     # the GNSS module
@@ -71,18 +71,18 @@ def draw(c):
     note(191.77, 127.0, "330 ohm in each line: the module may be alive while this board is dark. D6: a module on its own USB does not feed this board.", cols=44)
     warn(48.26, 200.66, "LISTEN ONLY\nOf the autopilot's plug only its transmit line is joined. The other four pins are open, so nothing here can speak to the aircraft, whatever the FPGA does. A check fails if that ever changes.", cols=52)
     note(48.26, 222.25, "4.7 k and a buffer that takes 5.5 V with no supply: the autopilot sees one input, alive or dead.", cols=52)
-    note(196.85, 220.98, "U60, ISM330DHCX. INT1 and INT2 say when a sample is ready, and the FPGA writes down its 50 MHz count.", cols=40)
+    note(196.85, 220.98, "U60, ISM330DHCX. INT1 says when a sample is ready, and the FPGA writes down its 50 MHz count.", cols=40)
     sch.SIZE = 1.5
     X = 302.26
     why(X, 45.72, "WHY THE PATH MATTERS MORE THAN THE RADAR\n"
         "The image is made by adding thousands of sweeps in step, and in step means that the way to each spot is known to a sixteenth of a wavelength: 3 mm. No receiver is that good by itself. So two are joined, "
         "and the echoes mend what is left.", cols=66)
     why(X, 80.01, "WHY A SATELLITE RECEIVER AND A MOTION SENSOR\n"
-        "The receiver is right on the average and slow: ten measurements a second, each off by a centimetre. The sensor is quick, and drifts within seconds. One holds the other.", cols=66)
+        "The receiver is right on the average and slow: ten measurements a second, each a centimetre off if there is a base station. The sensor is quick, and drifts within seconds. One holds the other.", cols=66)
     why(X, 109.22, "WHY EVERYTHING IS TIMED BY ONE COUNTER\n"
         "PPS, the module's time pulse, is an edge at the start of every second, good to some 30 ns. The FPGA writes down its count at that edge, as it does for each sweep and each motion sample. "
         "Afterwards every one of them can be put on the same clock, however late its message came.", cols=66)
     why(X, 146.05, "WHY A MARK BACK TO THE MODULE\n"
-        "It times an edge of ours by its own clock. If the two disagree, one of them is wrong, and it is known before the flight. The check costs one wire.", cols=66)
+        "It times an edge of ours by its own clock. If the two disagree, one of them is wrong. The check costs one wire; no program asks for it yet.", cols=66)
     why(X, 172.72, "WHY A SENSOR OF OUR OWN, WHEN THE AUTOPILOT HAS ONE\n"
         "It is fixed to the antennas and not to the aircraft, and its samples are timed here. The autopilot's words are recorded too, byte for byte: a second opinion.", cols=66)

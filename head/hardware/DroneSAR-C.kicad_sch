@@ -15,6 +15,21 @@
 	(lib_symbols)
 	(polyline
 		(pts
+			(xy 53.85 111.76) (xy 52.75 114.36) (xy 54.95 114.36) (xy 53.85 111.76)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+			(color 110 110 110 1)
+		)
+		(fill
+			(type color)
+			(color 110 110 110 1)
+		)
+		(uuid "087e27e3-af25-baae-6d50-e8f16f5c79e0")
+	)
+	(polyline
+		(pts
 			(xy 330.2 78.74) (xy 327.6 79.84) (xy 327.6 77.64) (xy 330.2 78.74)
 		)
 		(stroke
@@ -228,21 +243,6 @@
 			(type none)
 		)
 		(uuid "65d26d6f-2c66-7ce3-ec0b-1bf1f6e39f18")
-	)
-	(polyline
-		(pts
-			(xy 46.74 111.76) (xy 45.64 114.36) (xy 47.84 114.36) (xy 46.74 111.76)
-		)
-		(stroke
-			(width 0.1)
-			(type solid)
-			(color 110 110 110 1)
-		)
-		(fill
-			(type color)
-			(color 110 110 110 1)
-		)
-		(uuid "6b811600-d661-75f1-07fc-82fd3075ecfb")
 	)
 	(polyline
 		(pts
@@ -533,6 +533,18 @@
 			(justify left bottom)
 		)
 		(uuid "44d9f925-9f72-21bb-c1f3-022d96157000")
+	)
+	(text "ramp trigger, serial lines"
+		(exclude_from_sim no)
+		(at 55.88 146.05 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+				(color 110 110 110 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "47884dfb-cb5b-eb2a-8c07-4dec731afdec")
 	)
 	(text "Receiver 2"
 		(exclude_from_sim no)
@@ -889,18 +901,6 @@
 		)
 		(uuid "a78fed8a-d37a-5d3c-1fed-de23b9f6aabb")
 	)
-	(text "ramp trigger, serial lines"
-		(exclude_from_sim no)
-		(at 48.26 146.05 0)
-		(effects
-			(font
-				(size 1.5 1.5)
-				(color 110 110 110 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "a8f7999b-fdc4-197a-2b3a-1ea16543598b")
-	)
 	(text "kHz, 50 ohm out."
 		(exclude_from_sim no)
 		(at 124.46 194.31 0)
@@ -1048,7 +1048,7 @@
 		)
 		(uuid "edc1300f-2e9c-3160-73f0-d94218ec9396")
 	)
-	(text "A step attenuator, an amplifier of up to 0.6 W, a"
+	(text "A step attenuator, an amplifier of 1 W, a"
 		(exclude_from_sim no)
 		(at 220.98 71.12 0)
 		(effects
@@ -1148,6 +1148,17 @@
 	)
 	(polyline
 		(pts
+			(xy 53.85 172.72) (xy 53.85 111.76)
+		)
+		(stroke
+			(width 0.5)
+			(type default)
+			(color 110 110 110 1)
+		)
+		(uuid "05316eaf-20f3-bab3-0c0d-7abba2143f78")
+	)
+	(polyline
+		(pts
 			(xy 218.44 191.62) (xy 193.04 191.62)
 		)
 		(stroke
@@ -1203,6 +1214,17 @@
 	)
 	(polyline
 		(pts
+			(xy 148.95 111.76) (xy 148.95 119.38)
+		)
+		(stroke
+			(width 0.5)
+			(type default)
+			(color 170 40 30 1)
+		)
+		(uuid "330adf53-0f1d-9bda-8033-11d15a7798a2")
+	)
+	(polyline
+		(pts
 			(xy 178.82 111.76) (xy 178.82 152.4)
 		)
 		(stroke
@@ -1211,17 +1233,6 @@
 			(color 170 40 30 1)
 		)
 		(uuid "4b42d58c-b632-f1d4-30b4-4488bfb5d42b")
-	)
-	(polyline
-		(pts
-			(xy 143.26 111.76) (xy 143.26 119.38)
-		)
-		(stroke
-			(width 0.5)
-			(type default)
-			(color 170 40 30 1)
-		)
-		(uuid "4e4e16ab-54d3-b9eb-de50-621a80e7ef92")
 	)
 	(polyline
 		(pts
@@ -1379,6 +1390,17 @@
 	)
 	(polyline
 		(pts
+			(xy 148.95 119.38) (xy 75.18 119.38)
+		)
+		(stroke
+			(width 0.5)
+			(type default)
+			(color 170 40 30 1)
+		)
+		(uuid "c4d55433-487b-2719-3bb8-45c4a7a3c385")
+	)
+	(polyline
+		(pts
 			(xy 259.08 111.76) (xy 259.08 127)
 		)
 		(stroke
@@ -1423,17 +1445,6 @@
 	)
 	(polyline
 		(pts
-			(xy 143.26 119.38) (xy 75.18 119.38)
-		)
-		(stroke
-			(width 0.5)
-			(type default)
-			(color 170 40 30 1)
-		)
-		(uuid "e263a500-f83b-53a1-f66c-083843fb8550")
-	)
-	(polyline
-		(pts
 			(xy 178.82 152.4) (xy 205.74 152.4)
 		)
 		(stroke
@@ -1475,17 +1486,6 @@
 			(color 170 40 30 1)
 		)
 		(uuid "f940dc05-bc4a-93de-a077-2efd3825315e")
-	)
-	(polyline
-		(pts
-			(xy 46.74 172.72) (xy 46.74 111.76)
-		)
-		(stroke
-			(width 0.5)
-			(type default)
-			(color 110 110 110 1)
-		)
-		(uuid "fb64370f-66bd-c8b4-97b4-79c0d74626b4")
 	)
 	(sheet
 		(at 121.92 60.96)

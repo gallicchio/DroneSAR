@@ -81,7 +81,7 @@ def draw(root, c, sheets, pages):
     for name, color, both, what in (("ethernet", DATA, False, "the Pi"), ("usb", CT, True, "a PC"), ("navigation", CT, True, "GNSS,")):
         y = mid(name, "l")[1]
         if name == "navigation":
-            path(root, [mid(name, "l"), at_y("fpga", "r", y)], color)
+            path(root, [mid(name, "l"), at_y("fpga", "r", y)], color, both=both)
             path(root, [(383.54, y), mid(name, "r")], color)
             root.text(385.5, y + 3.4, "autopilot", size=1.5, color=color)
         else:
@@ -95,6 +95,6 @@ def draw(root, c, sheets, pages):
     path(root, [mid("fpga_supply", "t"), mid("fpga", "b")], PW)
     a, b = mid("supplies", "b", 0.8), mid("monitor", "b", 0.55)
     path(root, [a, (a[0], a[1] + 7.62), (b[0], a[1] + 7.62), b], PW)
-    root.text(a[0] + 3, a[1] + 6.4, "every rail, to be read", size=1.5, color=PW)
+    root.text(a[0] + 3, a[1] + 6.4, "seven rails, to be read", size=1.5, color=PW)
     a, b = mid("monitor", "t", 0.2), mid("fpga", "r", 0.93)
     return out + sch.done()

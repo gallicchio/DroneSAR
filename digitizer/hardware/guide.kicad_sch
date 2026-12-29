@@ -195,6 +195,17 @@
 		)
 		(uuid "1725fc6a-2a5d-abd3-5b8b-085b56738d62")
 	)
+	(text "with the radar's own clock."
+		(exclude_from_sim no)
+		(at 25.4 76.2 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left bottom)
+		)
+		(uuid "17c391e0-2a8b-0568-a5c8-fe501e6d5238")
+	)
 	(text "sheet: fpga"
 		(exclude_from_sim no)
 		(at 200.66 119.38 0)
@@ -297,29 +308,6 @@
 		)
 		(uuid "2113f100-6d79-9bd5-b675-23a99b079299")
 	)
-	(text "echo of a still thing looks the same in every sweep."
-		(exclude_from_sim no)
-		(at 25.4 101.6 0)
-		(effects
-			(font
-				(size 2 2)
-			)
-			(justify left bottom)
-		)
-		(uuid "21cf7dfb-e962-218d-c090-b2c27a997e61")
-	)
-	(text "3.6 MHz, 3 poles"
-		(exclude_from_sim no)
-		(at 208.28 83.82 0)
-		(effects
-			(font
-				(size 2.2 2.2)
-				(bold yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "223afe15-c7d9-9239-d782-525917194de2")
-	)
 	(text "left, and every echo from nearer than 1.8 km is still in them."
 		(exclude_from_sim no)
 		(at 25.4 127 0)
@@ -330,17 +318,6 @@
 			(justify left bottom)
 		)
 		(uuid "2cadc478-186a-7418-8507-c8a8a56dec54")
-	)
-	(text "step with the radar's own clock."
-		(exclude_from_sim no)
-		(at 25.4 76.2 0)
-		(effects
-			(font
-				(size 2 2)
-			)
-			(justify left bottom)
-		)
-		(uuid "2d2db99a-fe76-dcda-f21a-5fe9ad6ad9db")
 	)
 	(text "436 parts, 338 nets"
 		(exclude_from_sim no)
@@ -398,17 +375,6 @@
 			(justify left bottom)
 		)
 		(uuid "3d0026ab-a4d9-6aee-3a56-f9bb8bcaca11")
-	)
-	(text "band"
-		(exclude_from_sim no)
-		(at 271.78 87.63 0)
-		(effects
-			(font
-				(size 2.2 2.2)
-			)
-			(justify left bottom)
-		)
-		(uuid "3d04df96-8290-6d22-bb35-cfc276c67595")
 	)
 	(text "clock > receiver 2"
 		(exclude_from_sim no)
@@ -491,6 +457,17 @@
 		)
 		(uuid "534e98b8-dcf8-2139-f2fa-b41464d9147c")
 	)
+	(text "Seven supplies, the head's current, the battery, the temperature: over the network. And eight supplies on"
+		(exclude_from_sim no)
+		(at 25.4 161.29 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left bottom)
+		)
+		(uuid "53964ea8-c054-56b5-2afd-7e5dafcc5da9")
+	)
 	(text "VOCM"
 		(exclude_from_sim no)
 		(at 200.66 217.17 0)
@@ -502,17 +479,6 @@
 			(justify left bottom)
 		)
 		(uuid "60fe41ea-5e7a-1e11-698f-b61166542ea1")
-	)
-	(text "head, clock"
-		(exclude_from_sim no)
-		(at 35.56 220.98 0)
-		(effects
-			(font
-				(size 2 2)
-			)
-			(justify left bottom)
-		)
-		(uuid "62e95d7e-5233-35d4-4c88-ac18d6e2508c")
 	)
 	(text "2"
 		(exclude_from_sim no)
@@ -561,17 +527,6 @@
 		)
 		(uuid "68091dab-2db1-868b-1508-68b172236612")
 	)
-	(text "Every supply, the head's current, the battery, the temperature: all of it can be read over the network, or"
-		(exclude_from_sim no)
-		(at 25.4 161.29 0)
-		(effects
-			(font
-				(size 2 2)
-			)
-			(justify left bottom)
-		)
-		(uuid "6a3af999-b797-f579-42c9-f73de9fdeae7")
-	)
 	(text "In packets that each say to which sweep they belong, to a Raspberry Pi in the air or a laptop on the"
 		(exclude_from_sim no)
 		(at 25.4 148.59 0)
@@ -582,6 +537,17 @@
 			(justify left bottom)
 		)
 		(uuid "6e345a6d-2f21-e21c-7e07-66baa88a4354")
+	)
+	(text "back into the band"
+		(exclude_from_sim no)
+		(at 271.78 87.63 0)
+		(effects
+			(font
+				(size 2.2 2.2)
+			)
+			(justify left bottom)
+		)
+		(uuid "6e9419e2-876d-ddbd-d867-1f7b9573d67a")
 	)
 	(text "6.12 V, 2.5 A at most"
 		(exclude_from_sim no)
@@ -640,17 +606,6 @@
 		)
 		(uuid "7bd45142-f0dd-f2e6-c752-0c40cf669baa")
 	)
-	(text "with a meter on nine pads."
-		(exclude_from_sim no)
-		(at 25.4 165.1 0)
-		(effects
-			(font
-				(size 2 2)
-			)
-			(justify left bottom)
-		)
-		(uuid "818665fb-25e9-da65-ab02-7956c039f636")
-	)
 	(text "MON_SCL"
 		(exclude_from_sim no)
 		(at 109.22 205.74 0)
@@ -673,6 +628,17 @@
 			(justify left bottom)
 		)
 		(uuid "8649c438-aa90-cb26-db4a-69cd81ccdefb")
+	)
+	(text "pads, for a meter."
+		(exclude_from_sim no)
+		(at 25.4 165.1 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left bottom)
+		)
+		(uuid "86751e25-44c8-513d-6e70-03205c690f76")
 	)
 	(text "7"
 		(exclude_from_sim no)
@@ -964,6 +930,18 @@
 			(justify left bottom)
 		)
 		(uuid "b35fe157-980d-7ec2-e899-0425c4c0c86a")
+	)
+	(text "flat to 3.6 MHz"
+		(exclude_from_sim no)
+		(at 208.28 83.82 0)
+		(effects
+			(font
+				(size 2.2 2.2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "b380f6d4-2384-7694-dd4e-77a987ad0800")
 	)
 	(text "Read this first: the head makes a chord of the echoes, and this board makes a recording of the chord"
 		(exclude_from_sim no)
@@ -1268,7 +1246,18 @@
 		)
 		(uuid "dd38761d-0ce0-6f92-a0c3-db0cb37a4369")
 	)
-	(text "First by two converters that waste little, then by three small regulators that are quiet. All converters keep"
+	(text "echo changes from sweep to sweep only because we move."
+		(exclude_from_sim no)
+		(at 25.4 101.6 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left bottom)
+		)
+		(uuid "de11f7d4-fffa-7446-1dab-914888f18855")
+	)
+	(text "First by two converters that waste little, then by three small regulators that are quiet. The two keep step"
 		(exclude_from_sim no)
 		(at 25.4 72.39 0)
 		(effects
@@ -1383,7 +1372,7 @@
 		)
 		(uuid "eb83e5a6-3c5c-6064-2de7-83c569555d0d")
 	)
-	(text "the filter before each converter, against what would fold back into the"
+	(text "the filter before each converter, three poles, against what would fold"
 		(exclude_from_sim no)
 		(at 271.78 83.82 0)
 		(effects
@@ -1393,6 +1382,17 @@
 			(justify left bottom)
 		)
 		(uuid "f2adca58-3db7-862f-3f10-17ce55794053")
+	)
+	(text "head > clock"
+		(exclude_from_sim no)
+		(at 35.56 220.98 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left bottom)
+		)
+		(uuid "f33ae368-ee00-6f80-2f8c-7dd606c71c55")
 	)
 	(text "battery, monitor"
 		(exclude_from_sim no)
@@ -1462,10 +1462,10 @@
 		)
 		(uuid "310c2c0c-e9c2-4c6a-a116-985b827ced59")
 	)
-	(text_box "WHY THE RADAR IS TWO BOARDS AND NOT ONE\nEverything that depends on the radio band is on the head, and everything that\ndoes not is here. A head for another band, 10 GHz say, then fits on this same\nboard, and each half can be tried without the other. Between them stands one\nconnector and no cable: what comes loose in the air is what was plugged by hand."
+	(text_box "WHY THE RADAR IS TWO BOARDS AND NOT ONE\nEverything that depends on the radio band is on the head, and most of what does\nnot is here. A head for another band, 10 GHz say, then fits on this same board,\nand each half can be tried without the other. Between them stands one connector\nand no cable: what comes loose in the air is what was plugged by hand."
 		(exclude_from_sim no)
 		(at 17.78 228.6 0)
-		(size 135.89 17.78)
+		(size 133.35 17.78)
 		(margins 0.9525 0.9525 0.9525 0.9525)
 		(stroke
 			(width 0)

@@ -57,7 +57,7 @@ only the amplifier passes its limit ([LAYOUT.md](LAYOUT.md)). The digitizer's me
 ## Echoes
 
 - Four differential pairs. Each leg is 50 ohm behind a 3.3 nF capacitor with 536 ohm to ground on the head's side: the middle is at 0 V.
-- Full scale: 2 V peak to peak between the legs.
+- How large: the head can swing 9.2 V peak to peak between the legs before it clips, and its own noise is about 1.2 mV rms. What the receiving end should take is under rule 4 below.
 - **The receiving end must be high impedance.** The 536 ohm and the 3.3 nF are the second high-pass filter, near 85 kHz. A 50 ohm
   input on each leg would move it to 500 kHz and halve what is left.
 - Band: 135 kHz to 5.6 MHz at 3 dB down (two high-pass poles at 91 and 82 kHz; 50 kHz is 12 dB down). Range is 1.77 kHz a metre with the standard sweep, so the ground
@@ -111,7 +111,7 @@ for a low and 2.64 V or more for a high (0.2 and 0.8 of its supply, data sheet p
 | CAL_CHOP | low | some 500 kHz in a calibration sweep; else low, which is off |
 
 - Each has 330 ohm in series and 10 k to ground on the head. **Unplugged, or with an FPGA that is not configured, nothing is sent**: the
-  amplifier is off, its input is at full attenuation and its output is on the dummy load. That is three things, any one enough.
+  amplifier is off, its input is at full attenuation and its output is on the dummy load. That is three things; the first is enough by itself (at full attenuation alone 0.4 mW would still reach a jack).
 - **No line is driven high while the head has no power.** Four of them (SCK, MOSI, PLL_LE, RAMP_TRIG) go to the synthesizer,
   whose inputs may be 0.3 V over its supply at most; with its supply at zero a 3.3 V output would put 9.6 mA through each 330 ohm
   into its protection diodes and feed its rail from behind. A fifth, PA_EN, goes to the amplifier, whose data sheet says "Turn off PA

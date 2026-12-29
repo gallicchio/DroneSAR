@@ -8154,27 +8154,6 @@
 		)
 		(uuid "fddefdbf-96f8-a028-30db-3f65862f94b4")
 	)
-	(text_box "WHY 14 BITS\nThe faintest ground and the loudest wall come in at the same moment. This\nconverter adds 0.2 dB to the receiver's own noise, and a large building 150 m\naway still stays 26 dB under its full scale."
-		(exclude_from_sim no)
-		(at 17.78 240.03 0)
-		(size 114.3 12.7)
-		(margins 0.9525 0.9525 0.9525 0.9525)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(fill
-			(type color)
-			(color 219 234 254 1)
-		)
-		(effects
-			(font
-				(size 1.7 1.7)
-			)
-			(justify left top)
-		)
-		(uuid "0245b136-fc6b-f988-a810-a1f5da43f644")
-	)
 	(text_box "WHY BOTH CHANNELS ON ONE SET OF PINS\nI on one edge of the clock, Q on the other: 16\nlines and not 32, one FPGA bank a chip. It is\nswitched on over the serial port (register\n0x14). Should that fail, channel A still comes,\nand I1 with I2 still makes an image."
 		(exclude_from_sim no)
 		(at 335.28 157.48 0)
@@ -8238,10 +8217,31 @@
 		)
 		(uuid "11eb4250-9311-cfab-f52e-eae5f8361963")
 	)
-	(text_box "WHY 5 % COILS AND 1 % CAPACITORS\nWhat all four channels do alike, a calibration\ntakes out. What differs between I and Q is a\nghost of every echo on the wrong side."
+	(text_box "WHY 14 BITS\nThe faintest ground and the loudest wall come in at the same moment. Driver and\nconverter add 0.2 dB to the receiver's own noise, and a large building 150 m\naway still stays 26 dB under full scale. Twelve bits would do; this one was in\nstock, and cheaper."
+		(exclude_from_sim no)
+		(at 16.51 240.03 0)
+		(size 119.38 15.24)
+		(margins 0.9525 0.9525 0.9525 0.9525)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill
+			(type color)
+			(color 219 234 254 1)
+		)
+		(effects
+			(font
+				(size 1.7 1.7)
+			)
+			(justify left top)
+		)
+		(uuid "2ed5b132-5094-56c9-b45b-be4760f19b6e")
+	)
+	(text_box "WHY 5 % COILS AND 1 % CAPACITORS\nWhat differs between I and Q is a ghost of every\necho on the wrong side. These leave 0.25 dB of\ndifference at the band's end, and the head's own\ntest signal takes all but 0.004 of it out."
 		(exclude_from_sim no)
 		(at 335.28 129.54 0)
-		(size 59.69 11.43)
+		(size 64.77 13.97)
 		(margins 0.9525 0.9525 0.9525 0.9525)
 		(stroke
 			(width 0)
@@ -8322,10 +8322,10 @@
 		)
 		(uuid "8db2505b-651f-2f88-52b1-5677dee0f8fe")
 	)
-	(text_box "A QUARTER OF IT\nabout 1.07 V; 2 V between the\nlegs is full scale"
+	(text_box "A QUARTER OF IT\nabout 1.07 V; 2 V peak to peak\nbetween the legs is full scale"
 		(exclude_from_sim no)
 		(at 142.24 106.68 0)
-		(size 35.56 8.89)
+		(size 36.83 8.89)
 		(margins 0.9525 0.9525 0.9525 0.9525)
 		(stroke
 			(width 0)
@@ -8385,10 +8385,10 @@
 		)
 		(uuid "e040982f-1347-8645-f54d-0b19d480c64f")
 	)
-	(text_box "WHY A GAIN OF A QUARTER\nA half would fill the converter with the head's\n4 V. But when something overloads the receiver\nthe head can swing 2.3 V a leg, and a half would\nput 2.5 V on a pin that stands 1.93. At a\nquarter the head clips first. It costs 0.15 dB\nof noise and not one part."
+	(text_box "WHY A GAIN OF A QUARTER\nA half would fill the converter with 4 V peak to\npeak from the head. But when something overloads\nthe receiver the head can swing 2.3 V a leg, and\na half would put 2.5 V on a pin that stands\n1.93. At a quarter it never sees more than 1.90.\nIt costs 0.15 dB of noise and not one part."
 		(exclude_from_sim no)
 		(at 335.28 45.72 0)
-		(size 66.04 19.05)
+		(size 67.31 19.05)
 		(margins 0.9525 0.9525 0.9525 0.9525)
 		(stroke
 			(width 0)

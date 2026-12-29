@@ -111,7 +111,20 @@ PARTS = [
         ("pod_flying", "Under a hexacopter that flies sideways, the beams in blue (a sketch)."),
         ("pod_x6_front", "Under the battery of the first aircraft, hung from its two rails."),
     ]),
+    ("The schematics, sheet by sheet", "README.md#a-look-inside", [("sheets/" + n, None) for n in
+     ("c_root c_guide c_synthesizer c_oscillator c_transmitter c_receiver_1 c_baseband_1 c_calibration c_connector c_power "
+      "d_root d_guide d_battery d_supplies d_clock d_head d_receiver_1 d_fpga d_fpga_supply d_ethernet d_navigation d_usb d_monitor").split()]),
 ]
+
+
+def sheet_says(name):
+    """What a sheet says of itself: the line at its top, read from the KiCad file."""
+    board, sheet = name.split("_", 1)
+    folder, whole = {"c": ("head", "DroneSAR-C"), "d": ("digitizer", "DroneSAR-D")}[board]
+    text = open(os.path.join(ROOT, folder, "hardware", (whole if sheet == "root" else sheet) + ".kicad_sch"), encoding="utf-8").read()
+    texts = re.findall(r'\(text "((?:[^"\\]|\\.)*)"\s*\(exclude_from_sim no\)\s*\(at ([\d.]+) ([\d.]+)', text)
+    line = min((float(y), words) for words, x, y in texts if abs(float(x) - 20.32) < 0.01)[1]            # the uppermost at the left margin
+    return "%s. %s" % ({"c": "Head", "d": "Digitizer"}[board], line)
 
 
 def seconds(name):
@@ -134,6 +147,7 @@ def main():
            "| SVG, letters as outlines | `docs/slides/` | diagrams and charts on a large screen or in print, sharp at any size |",
            "| MP4 | `docs/slides/` | the animations, at twice the page's size, the last frame held for two seconds; each caption stands long enough to be read |",
            "| GIF | `docs/images/sar/`, `circuit/` and `board/` | the same animations as the page shows them, where a film cannot be played |", "",
+           "The page of the tutorials weighs about 100 MB, most of it films: for a talk take a clone of the repository along, not the browser.", "",
            "`python3 tutorial/make.py` makes all of them again from the design (5 to 15 minutes); `python3 tutorial/slides_index.py` writes this page.", "",]
     long, short = (re.findall(r"`(\w+)`", t) for t in (" ".join(TALK[:3]), TALK[3]))
     build = re.findall(r"`(\w+)`", TALK[4])
@@ -147,6 +161,7 @@ def main():
         out += ["## %s" % title, "", "*The words for these are in [the page](../%s).*" % link, "", "| | says | files |", "|---|---|---|"]
         for name, says in rows:
             base = os.path.basename(name)
+            says = says or sheet_says(base)
             still = next((p for p in ("slides/%s.png" % base, "images/%s.png" % name) if os.path.exists(os.path.join(DOCS, p))), None)
             gif = "images/%s.gif" % name if os.path.exists(os.path.join(DOCS, "images", name + ".gif")) else None
             show = gif or still

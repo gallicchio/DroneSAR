@@ -7193,6 +7193,18 @@
 		)
 		(uuid "96b93c9a-93b1-0b24-61e1-e723e0489962")
 	)
+	(text "Our three switching converters keep the head's clock: their ripple is the same in each sweep and goes with the average"
+		(exclude_from_sim no)
+		(at 20.32 20.32 0)
+		(effects
+			(font
+				(size 2.5 2.5)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "abebbe83-6f36-1a8e-622d-b246f80790d8")
+	)
 	(text "6 V  ->  3.3 V"
 		(exclude_from_sim no)
 		(at 71.12 49.53 0)
@@ -7217,22 +7229,10 @@
 		)
 		(uuid "f22a9607-a0e8-1931-9f87-079c8b6aff04")
 	)
-	(text "Every switching converter is locked to the head's clock: its ripple is the same in each sweep and goes away with the average"
-		(exclude_from_sim no)
-		(at 20.32 20.32 0)
-		(effects
-			(font
-				(size 2.5 2.5)
-				(bold yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "fbf39b2b-f82a-171d-2bfd-7ccb9450d1d3")
-	)
-	(text_box "U4: the converters' analog side and nothing\nelse, 171 of 300 mA."
+	(text_box "U4: the converters' analog side and the\ndrivers' middle voltage, 171 of 300 mA."
 		(exclude_from_sim no)
 		(at 285.75 88.9 0)
-		(size 49.53 6.35)
+		(size 44.45 6.35)
 		(margins 0.9525 0.9525 0.9525 0.9525)
 		(stroke
 			(width 0)
@@ -7439,10 +7439,10 @@
 		)
 		(uuid "c91a8dd8-3e03-0ce0-46a3-c859799b3234")
 	)
-	(text_box "WHY THREE STEPS AND NOT ONE\nA switching converter wastes little and is loud, a linear regulator is quiet and\nwastes what it drops. So the big step, 6 V to 3.3, is switched, and the last\nstep to a part that hears is linear and small: 3.3 to 1.8 V at 0.17 A is a\nquarter of a watt. The FPGA's core hears nothing, so its 1.1 V comes straight\nfrom a converter."
+	(text_box "WHY THREE STEPS AND NOT ONE\nA switching converter wastes little and is loud, a linear regulator is quiet and\nwastes what it drops. So the big step, 6 V to 3.3, is switched, and the last\nstep to the converters is linear and small: 3.3 to 1.8 V at 0.17 A is a quarter\nof a watt. The FPGA's core hears nothing, so its 1.1 V comes straight from a\nconverter."
 		(exclude_from_sim no)
 		(at 17.78 193.04 0)
-		(size 119.38 19.05)
+		(size 120.65 19.05)
 		(margins 0.9525 0.9525 0.9525 0.9525)
 		(stroke
 			(width 0)

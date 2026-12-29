@@ -25,12 +25,12 @@ def draw(c):
     sig(129.54, yb["2V5"] - 7 * G, "2V5: ITS AUXILIARY SUPPLY", cols=30)
     sig(251.46, yb["3V3"] - 7 * G, "3V3: BANKS 0 TO 3 AND 8\nall the rest", cols=30)
     why(17.78, 181.61, "WHY A CAPACITOR AT EVERY PIN OR TWO\n"
-        "Twenty thousand cells change at the same tick, and each wants its sip of current within a nanosecond. The regulator is centimetres away, and a centimetre of copper is some nanohenries: too slow. "
+        "Thousands of cells change at the same tick, and each wants its sip of current within a nanosecond. The regulator is centimetres away, and a centimetre of copper is some nanohenries: too slow. "
         "So a little charge waits behind each pin: 100 nF for the nanoseconds, 4.7 and 22 uF for the microseconds after.", cols=80, size=1.8)
     why(157.48, 181.61, "WHY EACH BANK HAS A VOLTAGE OF ITS OWN\n"
         "A pin can speak only the voltage of its bank, and that made the plan of the pins (digitizer/gen/fpga.py).\n"
         "- Banks 6 and 7, at 1.8 V, have a converter each. The converters' pins stand their supply and 0.3 V more: nothing at 3.3 V may touch them.\n"
-        "- Banks 0 and 1, the top, take every line that leaves the board: only they may be driven while the FPGA has no supply.\n"
+        "- Banks 0 and 1, the top, take the head's lines, the satellite receiver's and the autopilot's: they may be driven while the FPGA has no supply.\n"
         "- Bank 8 is configuration and nothing else.", cols=80, size=1.8)
     note(297.18, 181.61, "WHICH COMES FIRST\nIt starts to read its memory once 1.1 V, 2.5 V and bank 8's 3.3 V are up, and bank 8 must not be the last of the three, since the memory hangs on it (data sheet, 3.5). "
          "It cannot be: the 2.5 V is made from the 3.3 V.", cols=60, size=1.8)

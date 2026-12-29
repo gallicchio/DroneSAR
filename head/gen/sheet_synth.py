@@ -14,7 +14,7 @@ SAYS = "A 50 MHz clock; a synthesizer that ramps a 5.5 to 6.1 GHz oscillator thr
 def draw(c):
     title(20.32, 20.32, "A 50 MHz crystal, multiplied by 116 and swept: 5655 to 5920 MHz in one millisecond, nine hundred times a second")
     y = 104.14
-    section(13.97, 43.18, 106.68, 187.96, "CLOCK", "crystal  ->  2.2 V  ->  synthesizer")
+    section(13.97, 43.18, 106.68, 187.96, "CLOCK", "crystal  ->  2.1 V  ->  synthesizer")
     section(109.22, 43.18, 198.12, 187.96, "SYNTHESIZER", "compares, and pushes")
     section(200.66, 43.18, 336.55, 128.27, "LOOP FILTER", "pulses of current  ->  integrator  ->  tuning voltage")
     section(200.66, 130.81, 336.55, 187.96, "FEEDBACK", "what the oscillator really makes, back to be compared", low=True)
@@ -53,7 +53,7 @@ def draw(c):
     flag("3V3_PLL", e[0], e[1], rot=270)
     tag(q[0] - 3.5 * G, q[1], "PLL_CE", size=0.8)
     # its supplies
-    decouple(u, ["6", "7", "8", "18", "19"], ["C111", "C112", "C113", "C114", "C115", "C116"], side=-1, first=4 * G, rise=13 * G, pitch=3.5 * G)
+    decouple(u, ["6", "7", "8", "18", "19"], ["C111", "C112", "C113", "C114", "C115", "C116"], side=-1, first=3 * G, rise=13 * G, pitch=4 * G, text="right")
     yb = decouple(u, ["22"], ["C118", "C117"], side=-1, rise=5 * G)
     v = xy(u, "22")
     f = (v[0] - 12 * G, yb)
@@ -129,9 +129,9 @@ def draw(c):
     tag(q[0] + 3 * G, q[1], "FIN_N", size=0.8, up=False)
     finish(u)
     vt = (t[0] + 9 * G, z[1])
-    sig(54.61, 81.28, "BEHIND 33 OHM\n50 MHz, 3.3 V", cols=18, at=(xo[0], y))
+    sig(54.61, 81.28, "BEHIND 33 OHM\n50 MHz, 3.1 V", cols=18, at=(xo[0], y))
     sig(81.28, 73.66, "AT THE CHIP\n2.1 V from top to bottom: 2.8 is allowed, and faster edges are quieter", cols=22, at=(d[0] + 3 * G, y))
-    note(17.78, 137.16, "Y1, YXC, 50 MHz, 3.3 V. If it runs 10 parts in a million fast, every distance is 1 cm in 1 km short. What it may not be is noisy: "
+    note(17.78, 137.16, "Y1, YXC, 50 MHz, 3.3 V. If it runs 10 parts in a million fast, every distance is 1 cm in 1 km too long. What it may not be is noisy: "
          "a quieter one fits the same pads.", cols=42)
     why(17.78, 157.48, "WHY THE CLOCK LIVES ON THIS BOARD\n"
         "The synthesizer multiplies it by 116, and its noise with it: 41 dB. The digitizer's converters multiply it by nothing. So the crystal stands "
@@ -144,11 +144,11 @@ def draw(c):
         "into a node that never moves, half its supply, so its pushes up and down stay alike.", cols=36)
     sig(341.63, 81.28, "TUNING VOLTAGE, VTUNE\nA sawtooth of 2.5 V, 909 times a second; somewhere between 2.3 and 5.5 V, by the temperature", cols=30, at=(t[0] + 8 * G, vt[1]))
     note(203.2, 80.01, "250 to 330 kHz wide, 68 degrees of margin: it has settled 7 us after the sweep turns (sim/pll_sweep.py). C302 is C0G: X7R is a microphone on a drone.", cols=30)
-    sig(269.24, 134.62, "FROM THE BUFFER\n%+.0f dBm" % N.LINE, cols=20)
+    sig(255.27, 134.62, "FROM THE BUFFER\n%+.0f dBm" % N.LINE, cols=20)
     why(203.2, 160.02, "HOW A CRYSTAL OF 50 MHz STEERS 5.8 GHz\n"
         "The chip divides what comes back here by N, compares it with the doubled clock, and pushes until both edges fall together: the output is N times 100 MHz. To sweep, it changes N "
         "from 56.55 to 59.20 in 50,000 steps of 20 ns.", cols=54)
-    note(276.86, 160.02, "91 ohm and 49.9 bring the line down to %+.1f dBm, the middle of the -5 to +5 the input asks. The other input sees the same through C502 and R504." % N.FIN, cols=38)
+    note(276.86, 160.02, "91 ohm and 49.9 bring the line down to %+.1f dBm, inside the -5 to +5 the input asks. The other input sees the same through C502 and R504." % N.FIN, cols=38)
     why(341.63, 53.34, "WHY NOT A CHIP WITH ITS\nOSCILLATOR INSIDE\n"
         "Those (LMX2594 and its kind) hop between dozens of narrow bands. A sweep of 265 MHz would cross several, with a jump of phase at each.", cols=34)
     note(341.63, 137.16, "U2, HMC431LP4E: 5.5 to 6.1 GHz in one stretch, 94 to 121 MHz for each volt. A microvolt on its supply or its tuning pin is a wobble in the sweep, so it has a 3.0 V "

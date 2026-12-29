@@ -92,7 +92,7 @@ def linear(ref, x, y):
 
 
 def draw(c):
-    title(20.32, 20.32, "Every switching converter is locked to the head's clock: its ripple is the same in each sweep and goes away with the average")
+    title(20.32, 20.32, "Our three switching converters keep the head's clock: their ripple is the same in each sweep and goes with the average")
     x, y1 = 88.9, 60.96
     section(15.24, 43.18, 67.31, 187.96, "THREE CLOCKS")
     section(68.58, 43.18, 280.67, 115.57, "6 V  ->  3.3 V")
@@ -122,11 +122,11 @@ def draw(c):
     note(218.44, 154.94, "0.8 V at FB: 14.7 k over 4.7 k makes 3.3 V, 1.78 k over 4.7 k makes 1.1.", cols=40)
     warn(17.78, 153.67, "SYNC RESTING LOW MUST NOT KILL THE BOARD\n10 us of low at EN is a shutdown, and U2 feeds the FPGA that holds the line. So it comes through 3.3 nF: a clock that stops is "
          "forgotten in 7 us.", cols=32)
-    note(285.75, 88.9, "U4: the converters' analog side and nothing else, 171 of 300 mA.", cols=46)
+    note(285.75, 88.9, "U4: the converters' analog side and the drivers' middle voltage, 171 of 300 mA.", cols=46)
     note(285.75, 139.7, "U5: the converters' outputs, and the two FPGA banks that read them.", cols=46)
     note(355.6, 171.45, "U6: the clock's fan-out, and the FPGA's 2.5 V.", cols=30)
     why(17.78, 193.04, "WHY THREE STEPS AND NOT ONE\n"
-        "A switching converter wastes little and is loud, a linear regulator is quiet and wastes what it drops. So the big step, 6 V to 3.3, is switched, and the last step to a part that hears is linear and small: "
+        "A switching converter wastes little and is loud, a linear regulator is quiet and wastes what it drops. So the big step, 6 V to 3.3, is switched, and the last step to the converters is linear and small: "
         "3.3 to 1.8 V at 0.17 A is a quarter of a watt. The FPGA's core hears nothing, so its 1.1 V comes straight from a converter.", cols=80, size=1.8)
     why(157.48, 193.04, "WHY THE CONVERTERS HAVE TWO 1.8 V AND NOT ONE\n"
         "Sixteen output lines a chip change up to a hundred million times a second and pull at their supply as they do. The other half of the chip weighs signals of a ten-thousandth of a volt. Each half has its regulator, "

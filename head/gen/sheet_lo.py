@@ -57,7 +57,7 @@ def draw(c):
     sig(j[0] + 14 * G, k[1] - 2 * G, "ON THIS LINE\n%+.0f dBm. The synthesizer's sheet takes %+.1f dBm of it with 91 ohm, where its input wants -5 to +5." % (N.LINE, N.FIN), cols=38)
     # words
     why(17.78, 154.94, "WHY 6 dB ARE THROWN AWAY BEFORE AN AMPLIFIER\n"
-        "An oscillator changes its frequency when its load changes: this one by up to 9 MHz. The pad and the amplifier's isolation stand between it and "
+        "An oscillator changes its frequency when its load changes: this one by some 9 MHz. The pad and the amplifier's isolation stand between it and "
         "everything that switches or can be unplugged. The loop would correct such a push too, but only as fast as it is wide, some 300 kHz.", cols=52)
     note(17.78, 180.34, "U4, QPL9503: the receivers' low-noise amplifier, used for its 21.6 dB (one part, three places). Here it just begins to compress, which steadies the level over the "
          "sweep. 4.3 k sets its 56 mA, 18 nH feeds it, 0.2 and 0.4 pF match it at 5 to 6 GHz (its maker's board).", cols=52)
@@ -77,5 +77,5 @@ def draw(c):
         "mixers. The calibration path measures it instead.", cols=50)
     why(20.32, 210.82, "WHY ONE OSCILLATOR, AND NOT ONE FOR EACH JOB\n"
         "A receiver here does not measure a frequency. It compares the echo with the sweep that is being sent at that moment, and an image is made of the phase between the two: "
-        "3 mm of path are 45 degrees of it. What this oscillator does wrong it does on both sides of that comparison, so for a short delay it cancels: of its phase noise 1 MHz away, all but 1/1000 of the "
+        "a thing 3 mm nearer is 45 degrees of it. What this oscillator does wrong it does on both sides of that comparison, so for a short delay it cancels: of its phase noise 1 MHz away, all but 1/1000 of the "
         "power for the transmitter's own leakage, 5 ns late. Two oscillators, however good, would share nothing to cancel.", cols=80, size=1.5)

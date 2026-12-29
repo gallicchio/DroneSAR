@@ -7719,6 +7719,18 @@
 		)
 		(uuid "3f4a9f46-9b75-aef6-1af0-263124865705")
 	)
+	(text "OUT   clock: CLKP/N;   receiver 1: I1P/N, Q1P/N;   receiver 2: I2P/N, Q2P/N;   monitor: U7_ILM"
+		(exclude_from_sim no)
+		(at 20.32 33.02 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "4afbb1a1-810a-8bba-bdb4-5c6c05c199f1")
+	)
 	(text "Forty pins to the radio head. Its 6 V comes on when the FPGA asks, with a limit of 2.5 A; its control lines, echoes and clock."
 		(exclude_from_sim no)
 		(at 20.32 27.94 0)
@@ -7767,17 +7779,26 @@
 		)
 		(uuid "d44f4498-f4d3-1145-3d7b-5469369e4f3c")
 	)
-	(text "OUT   receiver 1: I1P/N, Q1P/N;   receiver 2: I2P/N, Q2P/N;   monitor: U7_ILM"
+	(text_box "3.3 V LOGIC\nthe nine orders: 330 ohm\nin series, 10 k to ground,\non the head"
 		(exclude_from_sim no)
-		(at 20.32 33.02 0)
+		(at 185.42 134.62 0)
+		(size 30.48 10.16)
+		(margins 0.9525 0.9525 0.9525 0.9525)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill
+			(type color)
+			(color 222 245 222 1)
+		)
 		(effects
 			(font
 				(size 1.27 1.27)
-				(italic yes)
 			)
-			(justify left bottom)
+			(justify left top)
 		)
-		(uuid "d4717373-8704-2d12-8f44-094d32a03406")
+		(uuid "079179ab-9465-75dd-c32b-54c7f87fc349")
 	)
 	(text_box "ECHOES, FOUR PAIRS\nEach leg 50 ohm behind 3.3 nF, about\n0 V. A converter for each receiver"
 		(exclude_from_sim no)
@@ -7800,10 +7821,10 @@
 		)
 		(uuid "1177a495-b5e2-5bf7-a14b-f6cb72285267")
 	)
-	(text_box "AFTER AN OVERVOLTAGE IT RAISES NO FLAG\nand stays open until the FPGA takes HEAD_EN low and lifts it again."
+	(text_box "AFTER AN OVERVOLTAGE IT RAISES NO FLAG\nand may stay open until the FPGA takes HEAD_EN low and lifts it again."
 		(exclude_from_sim no)
 		(at 284.48 101.6 0)
-		(size 88.9 7.62)
+		(size 92.71 7.62)
 		(margins 0.9525 0.9525 0.9525 0.9525)
 		(stroke
 			(width 0)
@@ -7884,27 +7905,6 @@
 		)
 		(uuid "62ea88b0-1d5c-c57a-6f7e-9f26c2c3a23a")
 	)
-	(text_box "3.3 V LOGIC\n330 ohm in series and 10 k\nto ground, on the head"
-		(exclude_from_sim no)
-		(at 185.42 134.62 0)
-		(size 33.02 8.89)
-		(margins 0.9525 0.9525 0.9525 0.9525)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(fill
-			(type color)
-			(color 222 245 222 1)
-		)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "77577462-48f7-bce6-4f2f-fbd6b62b75e0")
-	)
 	(text_box "WHY THE HEAD HAS A SWITCH\n- Nothing there is alive until the FPGA says so: a transmitter should\n  not wake by itself.\n- A short on the head does not take this board down with it, and this\n  board can say what happened.\n- The head stands 7.0 V. Over 6.4 to 6.9 V the switch opens, whatever\n  the converter does."
 		(exclude_from_sim no)
 		(at 284.48 48.26 0)
@@ -7947,7 +7947,28 @@
 		)
 		(uuid "9d73cbdc-bb81-ceaf-e4b9-3f5741f19f96")
 	)
-	(text_box "WHY 10 k AND 100 k TO GROUND\nWhile the FPGA is not configured its pins\nfloat. 10 k holds the head off. With the head\noff its three answers float: 100 k holds\nthose."
+	(text_box "TO THE HEAD\n5.79 to 6.29 V: 0.8 A with the\namplifier asleep, 1.5 A with 250\nmW sent, 2 A at most (budget)"
+		(exclude_from_sim no)
+		(at 204.47 73.66 0)
+		(size 36.83 10.16)
+		(margins 0.9525 0.9525 0.9525 0.9525)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill
+			(type color)
+			(color 222 245 222 1)
+		)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "acf21249-40b2-3dcf-3ed6-404999a92ff2")
+	)
+	(text_box "WHY 10 k AND 100 k TO GROUND\nUntil the FPGA is configured it drives\nnothing. 10 k holds the head off. With the\nhead off its three answers float: 100 k holds\nthose."
 		(exclude_from_sim no)
 		(at 17.78 168.91 0)
 		(size 59.69 13.97)
@@ -8030,27 +8051,6 @@
 			(justify left top)
 		)
 		(uuid "e945a5bf-09bf-af26-1617-fd330a27d504")
-	)
-	(text_box "TO THE HEAD\n5.85 to 6.27 V: 0.8 A with the\namplifier asleep, 1.5 A with 250\nmW sent, 2 A at most (budget)"
-		(exclude_from_sim no)
-		(at 204.47 73.66 0)
-		(size 36.83 10.16)
-		(margins 0.9525 0.9525 0.9525 0.9525)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(fill
-			(type color)
-			(color 222 245 222 1)
-		)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "f40c92eb-7a22-8991-9853-e12863db3bd6")
 	)
 	(junction
 		(at 125.73 100.33)
@@ -9945,7 +9945,7 @@
 		)
 	)
 	(global_label "CLKN"
-		(shape input)
+		(shape output)
 		(at 307.34 226.06 0)
 		(fields_autoplaced yes)
 		(effects
@@ -10198,7 +10198,7 @@
 		)
 	)
 	(global_label "CLKP"
-		(shape input)
+		(shape output)
 		(at 307.34 220.98 0)
 		(fields_autoplaced yes)
 		(effects

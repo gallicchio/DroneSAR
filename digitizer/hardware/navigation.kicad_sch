@@ -6807,18 +6807,6 @@
 		)
 		(uuid "e704146c-bff9-3ee4-5285-8689d8457fc6")
 	)
-	(text "WRITTEN DOWN"
-		(exclude_from_sim no)
-		(at 254 49.53 0)
-		(effects
-			(font
-				(size 2 2)
-				(bold yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "12e9450b-f450-3167-1d0d-2147a619ef1e")
-	)
 	(text "A GNSS module on a cable, with its time pulse; a motion sensor on the board; the autopilot's own stream, listened to and never answered."
 		(exclude_from_sim no)
 		(at 20.32 27.94 0)
@@ -6830,6 +6818,18 @@
 			(justify left bottom)
 		)
 		(uuid "518a6067-6d07-60c1-4d6b-9b577065742c")
+	)
+	(text "THE FPGA'S END"
+		(exclude_from_sim no)
+		(at 254 49.53 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "60ac0e32-8784-fa5a-5e5f-451a06cac8ad")
 	)
 	(text "WHERE, AND WHEN      a satellite receiver on a cable"
 		(exclude_from_sim no)
@@ -6921,7 +6921,7 @@
 		)
 		(uuid "10c42173-1095-025a-2a24-8a36a3efd522")
 	)
-	(text_box "WHY A MARK BACK TO THE MODULE\nIt times an edge of ours by its own clock. If the two disagree,\none of them is wrong, and it is known before the flight. The check\ncosts one wire."
+	(text_box "WHY A MARK BACK TO THE MODULE\nIt times an edge of ours by its own clock. If the two disagree,\none of them is wrong. The check costs one wire; no program asks\nfor it yet."
 		(exclude_from_sim no)
 		(at 302.26 146.05 0)
 		(size 86.36 11.43)
@@ -6963,27 +6963,6 @@
 		)
 		(uuid "280b83bb-320a-e413-763e-c2fb4cabd9fc")
 	)
-	(text_box "U60, ISM330DHCX. INT1 and INT2 say when\na sample is ready, and the FPGA writes\ndown its 50 MHz count."
-		(exclude_from_sim no)
-		(at 196.85 220.98 0)
-		(size 48.26 8.89)
-		(margins 0.9525 0.9525 0.9525 0.9525)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(fill
-			(type color)
-			(color 255 255 194 1)
-		)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "2f9576ce-8232-8dd7-15a3-8758966120de")
-	)
 	(text_box "WHY A SENSOR OF OUR OWN, WHEN THE AUTOPILOT HAS ONE\nIt is fixed to the antennas and not to the aircraft, and its\nsamples are timed here. The autopilot's words are recorded too,\nbyte for byte: a second opinion."
 		(exclude_from_sim no)
 		(at 302.26 172.72 0)
@@ -7005,7 +6984,7 @@
 		)
 		(uuid "58a5d826-7132-c744-12fa-760f11090114")
 	)
-	(text_box "WHY A SATELLITE RECEIVER AND A MOTION SENSOR\nThe receiver is right on the average and slow: ten measurements a\nsecond, each off by a centimetre. The sensor is quick, and drifts\nwithin seconds. One holds the other."
+	(text_box "WHY A SATELLITE RECEIVER AND A MOTION SENSOR\nThe receiver is right on the average and slow: ten measurements a\nsecond, each a centimetre off if there is a base station. The\nsensor is quick, and drifts within seconds. One holds the other."
 		(exclude_from_sim no)
 		(at 302.26 80.01 0)
 		(size 86.36 11.43)
@@ -7109,6 +7088,27 @@
 			(justify left top)
 		)
 		(uuid "b176756d-b174-9d3f-2b1e-12eb7421b53e")
+	)
+	(text_box "U60, ISM330DHCX. INT1 says when a sample\nis ready, and the FPGA writes down its\n50 MHz count."
+		(exclude_from_sim no)
+		(at 196.85 220.98 0)
+		(size 49.53 8.89)
+		(margins 0.9525 0.9525 0.9525 0.9525)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill
+			(type color)
+			(color 255 255 194 1)
+		)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "f0e458d0-872b-60e5-fd2e-2b48ecd743f8")
 	)
 	(text_box "TO THE RECEIVER\n3.0 V or so behind D6, 130 mA\n(estimated: module and antenna)"
 		(exclude_from_sim no)

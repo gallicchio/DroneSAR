@@ -92,6 +92,7 @@ each step himself.
     python3 sim/system_budget.py x   the same numbers for the X-band head
     python3 sim/antenna_plan.py      how many patches, what beam and gain, what the feed lines lose, where to point; x: for X-band (15 s)
     nice -n 19 $EM antenna/sim/element.py run NAME [key=value ...]   one dual-polarized patch solved in 3D (15 min on two threads; drive=2: its other port); show: the cases solved; draw F.png: its copper
+    $EM antenna/gen/panel.py [draw FILE.png] [band=x]    the panel's copper checked against itself; band=x: the 10 GHz trial panel's (62 mm square), which solve_panel.py takes too
     $EM antenna/gen/boards.py        the panel's two boards from panel.py's numbers, KiCad's rules, the plotted copper and mask held against them (15 s); prove: seven planted faults
     nice -n 19 $EM antenna/sim/solve_panel.py whole NAME [drive=2]     the panel solved whole (20 min on two threads; its top lists the smaller pieces); couple.py: from panel to panel;
                                      join.py: what tolerances do; anchor.py: the solver against a measured antenna. **After a change of the panel run mech/build.py too**
@@ -140,7 +141,7 @@ each step himself.
     $EM sim/plate.py                 the heat plate as drawn: the amplifier's temperature in the stack (2 s; head/build.py runs it)
     python3 digitizer/gen/circuit.py the digitizer's circuit: checks, power tree (1 s)
     python3 tools/prove_digitizer.py plants faults in it (5 s); sweep: exchanges every two neighbouring pins (15 s)
-    python3 digitizer/gen/draw.py    the digitizer's sheets, KiCad's netlist against the model, ERC, texts that overlap (10 s); --only NAME: one sheet as a picture. **Then tools/render.py sheets: the two PDFs and the README's picture**
+    python3 digitizer/gen/draw.py    the digitizer's sheets, KiCad's netlist against the model, ERC, texts that overlap (10 s); --only NAME: one sheet as a picture. **Then tools/render.py sheets and tutorial/slides_index.py: the two PDFs, and every sheet as a picture for a slide (docs/images/sheets)**
     python3 digitizer/gen/prove_draw.py   plants ten faults in the drawing and sees that they are found
     python3 digitizer/gen/dboard.py  the digitizer's board from its plans: dstack.py (layers), dplace.py (places), dcopper.py (planned copper), droute.py (what the router does)
     python3 tools/pcb_check_d.py     KiCad's rules on it and the board against the sheets; tools/net_lengths_d.py; $EM tools/ground_check_d.py; $EM sim/digitizer_supply_drop.py; tools/plot_layers_d.py

@@ -32,13 +32,13 @@ def reader(ref, x, y, ways):
             flag(rail, far - 4 * G, q[1], rot=90)
         else:
             port(far - 4 * G, q[1], rail, shape="input")
-    decouple(u, ["VDD"], ["C6101" if ref == "U61" else "C6102"], side=-1, first=6 * G, rise=2 * G)
+    decouple(u, ["VDD"], ["C6101" if ref == "U61" else "C6102"], side=-1, first=6 * G, rise=3 * G)
     return u
 
 
 def draw(c):
-    title(20.32, 20.32, "The monitor: a board that does not start says which rail is wrong, before anyone finds a meter")
-    y1, y2 = 71.12, 154.94
+    title(20.32, 20.32, "The monitor: while the FPGA runs, the board says which rail is wrong, and nobody needs a meter")
+    y1, y2 = 73.66, 156.21
     section(15.24, 43.18, 144.78, 264.16, "ONE BUS")
     section(147.32, 43.18, 274.32, 214.63, "SEVEN RAILS AND A CURRENT", "a third, or whole  ->  16 bits")
     section(147.32, 217.17, 274.32, 264.16, "A NAME", low=True)
@@ -46,8 +46,8 @@ def draw(c):
     x = 187.96
     u1 = reader("U61", x, y1, [("AIN0", "R6111", "R6121", "C6111"), ("AIN1", "R6112", "R6122", "C6112"), ("AIN2", "R6113", "R6123", "C6113"), ("AIN3", "R6131", None, "C6131")])
     u2 = reader("U62", x, y2, [("AIN0", "R6132", None, "C6132"), ("AIN1", "R6133", None, "C6133"), ("AIN2", "R6134", None, "C6134"), ("AIN3", "R6135", None, "C6135")])
-    n = chip("U63", 157.48, 238.76, pin="SCL")
-    decouple(n, ["VCC"], ["C6301"], side=1, first=6 * G, rise=2 * G)
+    n = chip("U63", 157.48, 241.3, pin="SCL")
+    decouple(n, ["VCC"], ["C6301"], side=1, first=6 * G, rise=3 * G)
     f = fpga_unit("the monitor's bus", 60.96, 119.38, pin="MON_SCL")
     # the bus: two lines down the page, a branch to each chip
     top = y1 - 2 * G
@@ -73,9 +73,9 @@ def draw(c):
         W(a, (xp, yy))
         tp("TP%d" % (k + 1), xp, yy)
         word(xp + 4.5 * G, yy, what)
-    sig(17.78, 96.52, "I2C, 3.3 V, 100 OR 400 kHz\n0x40 the battery's meter (on its own sheet), 0x48 and 0x49 these two, 0x50 the name", cols=30)
+    sig(17.78, 96.52, "I2C, 3.3 V, 100 kHz\n0x40 the battery's meter (on its own sheet), 0x48 and 0x49 these two, 0x50 the name", cols=30)
     why(17.78, 146.05, "WHY TWO SLOW CONVERTERS\n"
-        "A board that will not start is a dead thing with eight supplies. This one says which of them is wrong, over the network or the serial line, before anybody finds a meter. Before a flight the recorder asks for all of them, "
+        "A board that behaves oddly often has one bad supply of eight. As long as the FPGA runs this one says which of seven it is, over the network or the serial line. Before a flight the recorder checks them "
         "and stops if one is off. ECP5-2ADC-2DAC had nothing of the kind.", cols=42, size=1.5)
     note(17.78, 193.04, "What feeds these two is one of the rails they read. With 3.3 V gone they are silent, and that says it too: then the pads.", cols=42, size=1.5)
     note(228.6, 106.68, "V6, V6H and 3V3 stand at or over the converter's own supply, so it gets a third of them (100 k and 49.9 k). The others come in whole.", cols=34)
@@ -86,4 +86,4 @@ def draw(c):
     why(279.4, 185.42, "WHY PADS, WHEN THE BOARD CAN SAY IT ITSELF\n"
         "Because the thing that says it may be what is broken. A pad is there on the first evening, when nothing is loaded yet: black lead on TP9, and go down the row (docs/BRINGUP_DIGITIZER.md).", cols=70)
     why(279.4, 215.9, "WHY SLOW ONES\n"
-        "860 readings a second are plenty for a supply, and 16 bits show a rail that sags by a millivolt. What is quicker than that belongs to a scope.", cols=70)
+        "100 k and 100 nF let 16 Hz through, plenty for a supply, and 16 bits show a rail that sags by a millivolt. What is quicker than that belongs to a scope.", cols=70)

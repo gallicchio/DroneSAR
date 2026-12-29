@@ -36,7 +36,19 @@ import panel as gen                                     # noqa: E402
 OUT = os.path.join(HERE, "results")
 TMP = os.environ.get("EM_SCRATCH") or os.path.join(HERE, "out")
 C0 = 299.792458                                         # mm GHz
-FREQS = [5.650e9, 5.71875e9, 5.7875e9, 5.85625e9, 5.925e9]      # where the fields are kept
+BAND = (5.650, 5.7875, 5.925)                           # GHz: C-band's ends and middle, for results stored before the generator knew of another
+FREQS = [5.650e9, 5.71875e9, 5.7875e9, 5.85625e9, 5.925e9]      # where the fields are kept; main() sets them for another band
+
+
+def freqs(p):
+    """Where the fields are kept: five frequencies across the band, Hz."""
+    return [1e9 * (p["flo"] + (p["fhi"] - p["flo"]) * k / 4) for k in range(5)]
+
+
+def band3(p):
+    return tuple(p.get(k, v) for k, v in zip(("flo", "f0", "fhi"), BAND))
+
+
 
 S = dict(
     fspan=2.5, edge=0.15, fine=0.60, coarse_div=16, nz=3, ngap=6, under=1,       # GHz; mesh as in element.py: at edges, on the boards, in air
@@ -535,7 +547,7 @@ def coax(name, s, p, dry):
     M = Mesh(e)
     for r, sd in ((a, 1), (b, -1)):
         M.edge(r, sd), M.edge(-r, -sd)
-    ax = M.fill(b + 2 * e, s["fine"], s["fine"], b + 2 * e)
+    ax = M.fill(-(b + 2 * e), b + 2 * e, s["fine"], s["fine"], 1.0)
     z = np.unique(np.round(np.concatenate([[-0.8, -0.4], np.arange(0, 40, 0.5)]), 4))
     ptfe, metal = csx.AddMaterial("ptfe", epsilon=s["er_c"]), csx.AddMetal("m")
     metal.AddBox([ax[0], ax[0], z[0]], [ax[-1], ax[-1], z[-1]], priority=1)
@@ -553,7 +565,7 @@ def coax(name, s, p, dry):
     shutil.rmtree(path, ignore_errors=True)
     os.makedirs(path)
     fdtd.Run(path, cleanup=True, verbose=0, numThreads=int(os.environ.get("EM_THREADS", "2")))
-    f = np.array([5.65e9, 5.7875e9, 5.925e9])
+    f = np.array(band3(p)) * 1e9
     port.CalcPort(path, f)
     zin = port.uf_tot / port.if_tot
     s11 = port.uf_ref / port.uf_inc
@@ -599,7 +611,7 @@ def solve(mode, name, s, p, dry=False):
     t0 = time.time()
     fdtd.Run(path, cleanup=True, verbose=1, numThreads=int(os.environ.get("EM_THREADS", "2")))
     took = time.time() - t0
-    f = np.linspace(4.8e9, 6.8e9, 201)
+    f = np.linspace(4.8e9, 6.8e9, 201) if p["f0"] < 8 else np.linspace(p["f0"] - 1.5, p["f0"] + 1.5, 301) * 1e9
     n = "HV"[int(s["drive"]) - 1]
     d = ports[n if mode != "quad" else n + "+1+1"]
     for q in list(ports.values()) + [q for _, q in ends]:
@@ -691,14 +703,18 @@ def summary(r):
     f = np.array(r["f"]) / 1e9
     c = lambda v: np.array([complex(*q) for q in v])                               # noqa: E731
     s11 = db(c(r["s11"]))
-    band = (f >= 5.65 - 1e-6) & (f <= 5.925 + 1e-6)
-    k = int(np.argmin(np.where((f > 5.3) & (f < 6.3), s11, 0)))
+    three = band3(r["p"])
+    lo, mid_f, hi = three
+    near = (f > lo - 0.35 * lo / 5.65) & (f < hi + 0.375 * hi / 5.925)                          # where a best match is looked for
+    said = "%.4g, %.5g, %.4g GHz" % three
+    band = (f >= lo - 1e-6) & (f <= hi + 1e-6)
+    k = int(np.argmin(np.where(near, s11, 0)))
     n = "HV"[int(r["s"]["drive"]) - 1]
-    ok = f[(s11 < -14) & (f > 5.3) & (f < 6.3)]
+    ok = f[(s11 < -14) & near]
     out = ["%s: %s, the %s jack driven (%.1f M cells, %d s)" % (r["name"], r["mode"], n, r["cells"] / 1e6, r["seconds"]),
-           "  return loss in the band %.1f dB at worst; best %.1f dB at %.3f GHz; 14 dB or better %s; at 5.65, 5.7875, 5.925 GHz: %s"
-           % (-max(s11[band].max(), *np.interp((5.65, 5.925), f, s11)), -s11[k], f[k], "from %.3f to %.3f" % (ok.min(), ok.max()) if len(ok) else "nowhere",
-              ", ".join("%.1f" % -np.interp(q, f, s11) for q in (5.65, 5.7875, 5.925)))]
+           "  return loss in the band %.1f dB at worst; best %.1f dB at %.3f GHz; 14 dB or better %s; at %s: %s"
+           % (-max(s11[band].max(), *np.interp((lo, hi), f, s11)), -s11[k], f[k], "from %.3f to %.3f" % (ok.min(), ok.max()) if len(ok) else "nowhere", said,
+              ", ".join("%.1f" % -np.interp(q, f, s11) for q in three))]
     if r["mode"] in ("feed", "launch", "bar", "arm"):
         tot = np.zeros(len(f))
         ref = None
@@ -706,9 +722,9 @@ def summary(r):
             s = c(e["s"])
             tot += abs(s) ** 2
             ref = s if ref is None else ref
-            row = ["%.2f dB %+.1f deg" % (np.interp(q, f, db(s)), np.degrees(np.angle(np.interp(q, f, (s / ref).real) + 1j * np.interp(q, f, (s / ref).imag)))) for q in (5.65, 5.7875, 5.925)]
+            row = ["%.2f dB %+.1f deg" % (np.interp(q, f, db(s)), np.degrees(np.angle(np.interp(q, f, (s / ref).real) + 1j * np.interp(q, f, (s / ref).imag)))) for q in three]
             out.append("  patch at %+d %+d: %s" % (e["at"][0], e["at"][1], "; ".join(row)))
-        out.append("  all four together: " + ", ".join("%.2f dB" % (10 * np.log10(np.interp(q, f, tot))) for q in (5.65, 5.7875, 5.925)))
+        out.append("  all four together: " + ", ".join("%.2f dB" % (10 * np.log10(np.interp(q, f, tot))) for q in three))
         return "\n".join(out)
     if r["mode"] in ("one", "patch"):
         return "\n".join(out + ["  slot to slot in the band: %.1f dB at worst; the port %.2f mm from the slot's middle" % (db(c(r["s21"]))[band].max(), r["way"])])
@@ -719,8 +735,8 @@ def summary(r):
     if r["mode"] == "pair":
         for k in ("H2", "V2"):
             s = db(c(r["out"][k]))
-            out.append("  %s jack to the second panel's %s jack, %.0f mm along and %.0f mm up, fence %.0f mm: %.1f dB at worst in the band; at 5.65, 5.7875, 5.925 GHz: %s"
-                       % (n, k[0], r["s"]["pair_x"], r["s"]["pair_y"], r["s"]["fence"], s[band].max(), ", ".join("%.1f" % np.interp(q, f, s) for q in (5.65, 5.7875, 5.925))))
+            out.append("  %s jack to the second panel's %s jack, %.0f mm along and %.0f mm up, fence %.0f mm: %.1f dB at worst in the band; at %s: %s"
+                       % (n, k[0], r["s"]["pair_x"], r["s"]["pair_y"], r["s"]["fence"], s[band].max(), said, ", ".join("%.1f" % np.interp(q, f, s) for q in three)))
         if "far" not in r:
             return "\n".join(out)
     s21 = db(c(r["s21"]))
@@ -765,6 +781,8 @@ def main(argv):
     if dry:
         argv = argv[1:]
     s, p = case(argv[2:])
+    global FREQS
+    FREQS = freqs(p)
     if argv[0] == "coax":
         coax(argv[1], s, p, dry)
     else:

@@ -7962,27 +7962,6 @@
 		)
 		(uuid "fa055888-133e-f229-3dba-e1eb64ff9443")
 	)
-	(text_box "RGMII, 3.3 V\nfour bits on each edge of 125 MHz:\na gigabit a second each way"
-		(exclude_from_sim no)
-		(at 17.78 68.58 0)
-		(size 40.64 8.89)
-		(margins 0.9525 0.9525 0.9525 0.9525)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(fill
-			(type color)
-			(color 222 245 222 1)
-		)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "0c1f369f-23f8-85c2-b842-95dfa7d047e9")
-	)
 	(text_box "WHY 22 ohm IN EVERY LINE, AT THE END THAT DRIVES\nAn edge that leaves on a 50 ohm track meets nothing at its end, comes back, and\nwould run up and down. The resistance of the driver and these 22 ohm together\ncome near the track's 50: what comes back is swallowed on arrival."
 		(exclude_from_sim no)
 		(at 17.78 251.46 0)
@@ -8004,7 +7983,7 @@
 		)
 		(uuid "25b53e8d-7dac-c086-0ac9-4fb6caf820fa")
 	)
-	(text_box "WHY ETHERNET AND NOT USB OR A CARD ON THIS BOARD\n26 megabytes a second, as long as the flight lasts. Any computer records\nthat from a cable: a laptop on the bench, a Raspberry Pi in the air. And the\ntransformers keep the computer's ground, with its noise, out of the radar's."
+	(text_box "WHY ETHERNET AND NOT USB OR A CARD ON THIS BOARD\n26 megabytes a second, as long as the flight lasts. Any computer records\nthat from a cable: a laptop on the bench, a Raspberry Pi in the air. And the\ntransformers keep the noise on the computer's ground off the pairs."
 		(exclude_from_sim no)
 		(at 269.24 45.72 0)
 		(size 111.76 12.7)
@@ -8046,27 +8025,6 @@
 		)
 		(uuid "7e6c8d75-015f-cf83-e5c0-47e547957ad3")
 	)
-	(text_box "FOUR PAIRS, 100 ohm EACH\n125 million symbols a second on\nevery one, both ways at once"
-		(exclude_from_sim no)
-		(at 212.09 184.15 0)
-		(size 38.1 8.89)
-		(margins 0.9525 0.9525 0.9525 0.9525)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(fill
-			(type color)
-			(color 222 245 222 1)
-		)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "842e6070-e469-a717-f06b-9d06028764f4")
-	)
 	(text_box "U40, RTL8211F, as on ECP5-2ADC-2DAC, where\nit runs.\n- LED0 high, LED1 and LED2 low at its reset:\n  its lines to the FPGA run from 3.3 V.\n- 4.7 k and 1 uF hold its reset low 5 ms or\n  so."
 		(exclude_from_sim no)
 		(at 205.74 220.98 0)
@@ -8088,10 +8046,10 @@
 		)
 		(uuid "8fa09a32-c10f-263e-c393-cb74d394ec67")
 	)
-	(text_box "J3, HR911130A. A transformer in each pair: no wire\njoins the two ends, so two grounds may differ.\nGround at C4051 takes what both wires of a pair\nhave in common."
+	(text_box "J3, HR911130A. A transformer in each pair: no wire\nof a pair joins the two ends. Ground at C4051\ntakes what both wires of a pair have in common."
 		(exclude_from_sim no)
 		(at 335.28 157.48 0)
-		(size 57.15 10.16)
+		(size 57.15 8.89)
 		(margins 0.9525 0.9525 0.9525 0.9525)
 		(stroke
 			(width 0)
@@ -8130,6 +8088,27 @@
 		)
 		(uuid "ba24e23c-5868-89a8-3845-2e64ce91db76")
 	)
+	(text_box "FOUR PAIRS, 100 ohm EACH\n125 million symbols a second on\nevery one, both ways at once"
+		(exclude_from_sim no)
+		(at 212.09 92.71 0)
+		(size 38.1 8.89)
+		(margins 0.9525 0.9525 0.9525 0.9525)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill
+			(type color)
+			(color 222 245 222 1)
+		)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "bda699d6-c1aa-55d1-44d0-8ae2cee59b0a")
+	)
 	(text_box "WHY A JACK WITH TRANSFORMERS\nA separate one takes as much room again."
 		(exclude_from_sim no)
 		(at 320.04 99.06 0)
@@ -8150,6 +8129,27 @@
 			(justify left top)
 		)
 		(uuid "c8fcd32b-3c36-4193-51b9-75fea960c59b")
+	)
+	(text_box "3.3 V LOGIC\na gigabit a second each way"
+		(exclude_from_sim no)
+		(at 97.79 92.71 0)
+		(size 33.02 6.35)
+		(margins 0.9525 0.9525 0.9525 0.9525)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill
+			(type color)
+			(color 222 245 222 1)
+		)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "f6bb3e77-db39-7272-0254-5e8b0c111fbe")
 	)
 	(junction
 		(at 62.23 144.78)
@@ -8368,6 +8368,12 @@
 		(uuid "7c3d82ed-ba16-726e-72b4-31c71a809f86")
 	)
 	(junction
+		(at 167.64 53.34)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "7ef66563-2c92-28f2-0808-5bf6803d9d14")
+	)
+	(junction
 		(at 113.03 139.7)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -8534,12 +8540,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "edb136b6-2d7f-d408-4bd4-72770584ca13")
-	)
-	(junction
-		(at 167.64 55.88)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "f01af3e0-f329-de7c-7d3c-879c72e0548d")
 	)
 	(junction
 		(at 62.23 106.68)
@@ -9239,6 +9239,16 @@
 	)
 	(wire
 		(pts
+			(xy 152.4 53.34) (xy 152.4 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4c6add2a-278a-8d6b-c6b6-a66d6da5ed31")
+	)
+	(wire
+		(pts
 			(xy 62.23 132.08) (xy 62.23 130.81)
 		)
 		(stroke
@@ -9566,16 +9576,6 @@
 			(type default)
 		)
 		(uuid "756195d0-9daf-33b5-4299-bf1bfbfee069")
-	)
-	(wire
-		(pts
-			(xy 152.4 55.88) (xy 152.4 58.42)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "75d0c4ca-188f-83d5-c8e2-c253b30f43df")
 	)
 	(wire
 		(pts
@@ -9919,16 +9919,6 @@
 	)
 	(wire
 		(pts
-			(xy 167.64 91.44) (xy 167.64 55.88)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a0ae1a56-33ae-3c65-ff07-69bc00405300")
-	)
-	(wire
-		(pts
 			(xy 113.03 139.7) (xy 147.32 139.7)
 		)
 		(stroke
@@ -9936,16 +9926,6 @@
 			(type default)
 		)
 		(uuid "a0cc8bad-e435-818d-1b20-80c093dd0d3e")
-	)
-	(wire
-		(pts
-			(xy 167.64 55.88) (xy 167.64 53.34)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a1019677-09b8-ffa7-1a9c-1d0a5679aeb6")
 	)
 	(wire
 		(pts
@@ -10009,13 +9989,13 @@
 	)
 	(wire
 		(pts
-			(xy 167.64 55.88) (xy 152.4 55.88)
+			(xy 167.64 53.34) (xy 152.4 53.34)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "b3f89a89-10bb-bfbf-00c0-411fdaa56887")
+		(uuid "b7d08930-35dd-c9d6-34a5-b481505e1614")
 	)
 	(wire
 		(pts
@@ -10096,6 +10076,16 @@
 			(type default)
 		)
 		(uuid "c20572f6-0186-ec32-72c8-ad3dd19d7501")
+	)
+	(wire
+		(pts
+			(xy 167.64 91.44) (xy 167.64 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c298d037-0cfa-39d7-7f34-6469118c9596")
 	)
 	(wire
 		(pts
@@ -10326,6 +10316,16 @@
 			(type default)
 		)
 		(uuid "e596f1dd-b975-1f32-615d-9140ab5d6a5f")
+	)
+	(wire
+		(pts
+			(xy 167.64 53.34) (xy 167.64 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e61a08bf-244a-9769-6c27-afbed1325fab")
 	)
 	(wire
 		(pts
@@ -12953,6 +12953,102 @@
 		)
 	)
 	(symbol
+		(lib_id "DroneSAR-D:C")
+		(at 152.4 59.69 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "22642ddf-1a87-6013-22cf-1e30f9f367c1")
+		(property "Reference" "C4021"
+			(at 149.6 59.34 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify right bottom)
+			)
+		)
+		(property "Value" "100n"
+			(at 149.6 60.04 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify right top)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 152.4 59.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify left)
+			)
+		)
+		(property "Datasheet" ""
+			(at 152.4 59.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify left)
+			)
+		)
+		(property "Description" ""
+			(at 152.4 59.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify left)
+			)
+		)
+		(property "LCSC" "C1525"
+			(at 152.4 59.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+				(justify left)
+			)
+		)
+		(pin "1"
+			(uuid "7094af37-798d-971b-220e-1348dd247fdd")
+		)
+		(pin "2"
+			(uuid "043b4e23-9195-6ca6-0953-de5ce4a3fd94")
+		)
+		(instances
+			(project "DroneSAR-D"
+				(path "/437a5bbf-8fdf-ef29-5b56-212f0a1f9c20/904df19d-9a32-3db1-fc69-e0d32f90d7d4"
+					(reference "C4021")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "DroneSAR-D:PWR_GND")
 		(at 111.76 226.06 0)
 		(unit 1)
@@ -14717,6 +14813,83 @@
 		)
 	)
 	(symbol
+		(lib_id "DroneSAR-D:PWR_3V3")
+		(at 167.64 50.8 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4d4f84b3-dab1-f10c-b4e6-d13041d134ff")
+		(property "Reference" "#PWR"
+			(at 167.64 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "3V3"
+			(at 167.64 46.99 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 167.64 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 167.64 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 167.64 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "4be31b38-2369-7257-f497-890b3078ef46")
+		)
+		(instances
+			(project "DroneSAR-D"
+				(path "/437a5bbf-8fdf-ef29-5b56-212f0a1f9c20/904df19d-9a32-3db1-fc69-e0d32f90d7d4"
+					(reference "#PWR")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "DroneSAR-D:PWR_GND")
 		(at 124.46 83.82 0)
 		(unit 1)
@@ -15753,84 +15926,6 @@
 		)
 	)
 	(symbol
-		(lib_id "DroneSAR-D:PWR_GND")
-		(at 152.4 66.04 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "67e02993-6b0e-c2e2-70e2-f9f5567ad26c")
-		(property "Reference" "#PWR"
-			(at 152.4 66.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 152.4 69.85 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 152.4 66.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 152.4 66.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 152.4 66.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "2272da8e-8960-f2f6-40c5-ecf73679602e")
-		)
-		(instances
-			(project "DroneSAR-D"
-				(path "/437a5bbf-8fdf-ef29-5b56-212f0a1f9c20/904df19d-9a32-3db1-fc69-e0d32f90d7d4"
-					(reference "#PWR")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "DroneSAR-D:PWR_3V3")
 		(at 96.52 73.66 0)
 		(unit 1)
@@ -16081,102 +16176,6 @@
 		)
 	)
 	(symbol
-		(lib_id "DroneSAR-D:C")
-		(at 152.4 62.23 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "763db332-df27-cb96-7a84-d916359b8bc1")
-		(property "Reference" "C4021"
-			(at 149.6 61.88 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-				(justify right bottom)
-			)
-		)
-		(property "Value" "100n"
-			(at 149.6 62.58 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-				(justify right top)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 152.4 62.23 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-				(justify left)
-			)
-		)
-		(property "Datasheet" ""
-			(at 152.4 62.23 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-				(justify left)
-			)
-		)
-		(property "Description" ""
-			(at 152.4 62.23 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-				(justify left)
-			)
-		)
-		(property "LCSC" "C1525"
-			(at 152.4 62.23 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1 1)
-				)
-				(justify left)
-			)
-		)
-		(pin "1"
-			(uuid "7094af37-798d-971b-220e-1348dd247fdd")
-		)
-		(pin "2"
-			(uuid "043b4e23-9195-6ca6-0953-de5ce4a3fd94")
-		)
-		(instances
-			(project "DroneSAR-D"
-				(path "/437a5bbf-8fdf-ef29-5b56-212f0a1f9c20/904df19d-9a32-3db1-fc69-e0d32f90d7d4"
-					(reference "C4021")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "DroneSAR-D:PWR_3V3")
 		(at 292.1 218.44 0)
 		(unit 1)
@@ -16418,6 +16417,84 @@
 		)
 		(pin "1"
 			(uuid "fa351376-9eec-8050-1cd2-a8de699923a1")
+		)
+		(instances
+			(project "DroneSAR-D"
+				(path "/437a5bbf-8fdf-ef29-5b56-212f0a1f9c20/904df19d-9a32-3db1-fc69-e0d32f90d7d4"
+					(reference "#PWR")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "DroneSAR-D:PWR_GND")
+		(at 152.4 63.5 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "8d9aa242-b5dc-8ef3-e4c6-b00f1b677b8f")
+		(property "Reference" "#PWR"
+			(at 152.4 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 152.4 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 152.4 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 152.4 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 152.4 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "6ae348a7-be7e-551c-dea9-71db50e843a6")
 		)
 		(instances
 			(project "DroneSAR-D"
@@ -17156,83 +17233,6 @@
 		)
 		(pin "1"
 			(uuid "c9c5c050-640c-c5a4-6c58-73cc463f6791")
-		)
-		(instances
-			(project "DroneSAR-D"
-				(path "/437a5bbf-8fdf-ef29-5b56-212f0a1f9c20/904df19d-9a32-3db1-fc69-e0d32f90d7d4"
-					(reference "#PWR")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "DroneSAR-D:PWR_3V3")
-		(at 167.64 53.34 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "bbbb4efa-5a5e-0f56-72d8-4526a87830c0")
-		(property "Reference" "#PWR"
-			(at 167.64 53.34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "3V3"
-			(at 167.64 49.53 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 167.64 53.34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 167.64 53.34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 167.64 53.34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "8cc00fb7-e323-051b-15b0-11e49eaf013d")
 		)
 		(instances
 			(project "DroneSAR-D"

@@ -37,7 +37,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 C0 = 299.792458                                         # mm GHz
 
 P = dict(
-    f0=5.7875,                                          # GHz, the band's middle
+    f0=5.7875, flo=5.650, fhi=5.925,                    # GHz: the band's middle and its ends
     er=3.66, h=0.508, tand=0.0037,                      # the feed board: RO4350B, 20 mil, its design permittivity
     size=90.0, corner=3.0,                              # both boards, square
     dx=35.0, dy=37.0,                                   # between patch centres
@@ -51,7 +51,7 @@ P = dict(
     w71v=0.80,                                          # V's narrow quarter waves, wider than 70.7 ohm asks: they fit the patch as the panel has it (sim/join.py)
     lam=31.20,                                          # a wavelength on the 50 ohm line at f0 (feed.py)
     q35=8.65,                                           # V's wide quarter wave: 7.45 by formula, but it begins 1.3 mm out from the bar's middle (sim/split.py)
-    q71=7.82, qdc=8.00,                                 # quarter-waves on the wide, narrow and thin lines
+    q71=7.82, qdc=8.00, dcx=4.3,                        # quarter-waves on the narrow and thin lines; how far V's thin one goes left before it turns down
     ybar=29.0, yout=38.5, xside=37.2,                   # V: the bars, the lines outside them, the line down the left side
     # the jack: Samtec SMA-J-P-H-ST-TH1, a vertical SMA with a flat base (its print, revision H: base 7.00 mm square, four legs 1.02 mm
     # square on 5.08 mm, pin 1.27 mm round, all 3.95 mm long, holes 1.60 mm). The legs and the pin have to be cut to 0.8 mm in front of
@@ -68,9 +68,22 @@ P = dict(
     post_hole=2.7, post_od=5.0,                         # M2.5
 )
 
+# The same panel for 10.0 to 10.5 GHz (docs/XBAND.md): a trial of the design at the band where a line and a via are twice as long in waves. Every length
+# begins as the C-band one times 5.7875 / 10.25 and is then solved again; the laminate, the jack and the drills stay as they are.
+X = dict(
+    f0=10.25, flo=10.0, fhi=10.5, size=62.0, dx=19.76, dy=20.9, L=9.95, Ly=10.30, gap=1.7, tp=0.4,
+    ls=4.25, ws=0.45, lb=1.85, wb=0.45, off=1.70, lst=2.0, wst=1.10, tee=2.55, lsb=4.75, lbb=2.15, lstb=1.35, wstb=1.60,
+    w50=1.10, w35=1.87, w71=0.60, w71v=0.66, lam=17.14, q35=5.4, q71=4.40, qdc=4.5, dcx=2.2, ybar=16.5, yout=22.7, xside=24.3,
+    hole_at=27.5, posts=((0.0, 12.65), (0.0, -12.65), (18.2, 0.0), (-18.4, -4.6)),
+)
+
 
 def case(argv):
+    """key=value ...; band=x takes the X-band panel's numbers first."""
     p = dict(P)
+    if "band=x" in argv:
+        p.update(X)
+        argv = [a for a in argv if a != "band=x"]
     for a in argv:
         k, v = a.split("=")
         assert k in p, k
@@ -173,7 +186,7 @@ def geometry(p, slots=True):
     # the two jacks: pin, via, the coplanar line on the front, the ground pad on the back, the stub to ground
     jacks, dc_ends, front, cpw, pads_b, gvias, svias = {}, {}, [], [], [], [], []
     for net, (vx, vy), dc in (("H", (xt, 0.0), [(xt, 0.0), (xt - p["qdc"], 0.0)]),
-                              ("V", (xs, ys), [(xs, ys), (xs - 4.3, ys), (xs - 4.3, ys - (p["qdc"] - 4.3))])):
+                              ("V", (xs, ys), [(xs, ys), (xs - p["dcx"], ys), (xs - p["dcx"], ys - (p["qdc"] - p["dcx"]))])):
         px, py = vx + p["reach"], vy
         jacks[net] = (px, py)
         svias.append((vx, vy))

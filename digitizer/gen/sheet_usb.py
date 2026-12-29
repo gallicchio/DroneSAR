@@ -107,7 +107,7 @@ def draw(c):
     decouple(u, ["49", "12", "37", "64"], ["C5002", "C5003", "C5004", "C5001"], side=1, first=5 * G, rise=3 * G)
     grounds(u, [str(k) for k in (1, 5, 10, 11, 15, 25, 35, 47, 51)])
     finish(u)
-    sig(78.74, 58.42, "VBUS\n4.4 to 5.5 V: used for the reset and nothing else", cols=28)
+    sig(78.74, 58.42, "VBUS\n4.4 to 5.5 V: it lifts the reset, and nothing here runs from it", cols=28)
     sig(78.74, 121.92, "480 Mb/s\n90 ohm between the two", cols=22)
     sig(278.13, 58.42, "JTAG, 3.3 V\nto the FPGA (its own sheet) and J7", cols=30)
     note(17.78, 160.02, "J4, USB-C. 5.1 k from each CC pin to ground asks for 5 V, whichever way the plug is turned.", cols=50)
@@ -119,5 +119,5 @@ def draw(c):
     note(332.74, 190.5, "U51, 93LC56B: who the chip is, and which channel does what.", cols=40)
     note(332.74, 205.74, "DO and DI share one line: behind 2.2 k the chip can win over the memory. R5102 lifts DO itself; behind the 2.2 k a zero would not come under the 0.8 V that the chip asks.", cols=46)
     why(17.78, 232.41, "WHY THREE THINGS HERE ARE NOT AS ON ECP5-2ADC-2DAC\n"
-        "That board had three mistakes in this corner. Its chip never attached, for two reasons: 1.8 V on pins that want 3.3, and D+ and D- exchanged. And the memory's pull-up stood on the wrong side of the 2.2 k, "
+        "That board had three mistakes in this corner. Until it was mended its chip never attached, for two reasons: 1.8 V on pins that want 3.3, and D+ and D- exchanged. And the memory's pull-up stood on the wrong side of the 2.2 k, "
         "which nobody noticed until this board was reviewed. A board that has been used is the best reviewer of the next one.", cols=80, size=1.8)

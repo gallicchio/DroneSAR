@@ -5,7 +5,7 @@
     docs/images/head_front.png  straight from above, the frames left off: every part
     docs/images/head_back.png   from below
     docs/images/head_top.png    the top copper, from the plots
-    docs/images/sheet_receiver.png, docs/DroneSAR-C_schematic.pdf, docs/DroneSAR-D_schematic.pdf    one sheet, and all of them for both boards; these alone: render.py sheets
+    docs/DroneSAR-C_schematic.pdf, docs/DroneSAR-D_schematic.pdf, docs/images/sheets/*.png    the schematics of both boards, and each sheet as a picture for a slide; these alone: render.py sheets
 
 KiCad exports the copper, the mask, the print and the parts' bodies as one scene; Blender lights it and traces the light (tools/render_scene.py). Three
 Blenders run at once on 7 threads each, niced: 2 to 5 minutes, by what else the machine is doing. quick: rough pictures in head/build/render/ only, half a minute to one. The board file is
@@ -81,25 +81,36 @@ def scene(pcb=BI.PCB, stem="", known=()):
     return glb, ink
 
 
-def sheets():
-    """The schematic as a PDF, and the first receiver's sheet as a picture, cut to what is drawn on it."""
+SHEETS = {"c": ("head/hardware", "DroneSAR-C guide synthesizer oscillator transmitter receiver_1 baseband_1 calibration connector power"),
+          "d": ("digitizer/hardware", "DroneSAR-D guide battery supplies clock head receiver_1 fpga fpga_supply ethernet navigation usb monitor")}
+
+
+def sheet(job):
+    """One sheet as a picture for a slide, cut to what is drawn on it (the second receiver's are the first's again)."""
     from PIL import Image
-    os.makedirs(WORK, exist_ok=True)
-    hw = os.path.dirname(BI.PCB)
-    kienv.run_cli(["sch", "export", "pdf", "-o", os.path.join(ROOT, "docs", "DroneSAR-C_schematic.pdf"), os.path.join(hw, "DroneSAR-C.kicad_sch")])
-    kienv.run_cli(["sch", "export", "pdf", "-o", os.path.join(ROOT, "docs", "DroneSAR-D_schematic.pdf"), os.path.join(ROOT, "digitizer", "hardware", "DroneSAR-D.kicad_sch")])
-    one = os.path.join(WORK, "receiver")
-    kienv.run_cli(["sch", "export", "pdf", "--exclude-drawing-sheet", "-o", one + ".pdf", os.path.join(hw, "receiver_1.kicad_sch")])
-    subprocess.run(["pdftoppm", "-r", "150", "-png", "-singlefile", one + ".pdf", one], check=True)
+    board, folder, name = job
+    to = "%s_%s" % (board, "root" if name.startswith("DroneSAR") else name)
+    one = os.path.join(WORK, "sheet_" + to)
+    kienv.run_cli(["sch", "export", "pdf", "--exclude-drawing-sheet"] + (["--pages", "1"] if to.endswith("root") else []) + ["-o", one + ".pdf", os.path.join(ROOT, folder, name + ".kicad_sch")])
+    subprocess.run(["pdftoppm", "-r", "170", "-png", "-singlefile", one + ".pdf", one], check=True)
     im = Image.open(one + ".png").convert("RGB")
-    back = im.getpixel((2, 2))
-    ink = im.convert("L").point(lambda v, b=sum(back) // 3: 255 if abs(v - b) > 24 else 0).getbbox()
-    dark = im.convert("L").point(lambda v, b=sum(back) // 3: 255 if abs(v - b) > 24 else 0)
-    rows = [y for y in range(ink[1], ink[3]) if dark.crop((0, y, im.width, y + 1)).getbbox()]
-    gap, top = max((b - a, b) for a, b in zip(rows, rows[1:]))          # the title stands far above the circuit: begin under it
-    im = im.crop((max(ink[0] - 30, 0), (top if gap > 200 else ink[1]) - 30, ink[2] + 30, ink[3] + 30))
-    im.convert("P", palette=Image.ADAPTIVE, colors=48).save(os.path.join(OUT, "sheet_receiver.png"), optimize=True)
-    print("sheet_receiver %d x %d" % im.size)
+    back = sum(im.getpixel((2, 2))) // 3
+    ink = im.convert("L").point(lambda v: 255 if abs(v - back) > 24 else 0).getbbox()
+    im = im.crop((max(ink[0] - 34, 0), max(ink[1] - 34, 0), min(ink[2] + 34, im.width), min(ink[3] + 34, im.height)))
+    im.convert("P", palette=Image.ADAPTIVE, colors=48).save(os.path.join(OUT, "sheets", to + ".png"), optimize=True)
+    return "%s %d x %d" % ((to,) + im.size)
+
+
+def sheets():
+    """Both schematics as PDFs, and their sheets as pictures."""
+    os.makedirs(WORK, exist_ok=True)
+    os.makedirs(os.path.join(OUT, "sheets"), exist_ok=True)
+    with ThreadPoolExecutor(4) as pool:
+        whole = [pool.submit(kienv.run_cli, ["sch", "export", "pdf", "-o", os.path.join(ROOT, "docs", b + "_schematic.pdf"), os.path.join(ROOT, d, b + ".kicad_sch")])
+                 for b, d in (("DroneSAR-C", "head/hardware"), ("DroneSAR-D", "digitizer/hardware"))]
+        print("\n".join(pool.map(sheet, [(b, d, n) for b, (d, names) in SHEETS.items() for n in names.split()])))
+        for w in whole:
+            w.result()
 
 
 def main():

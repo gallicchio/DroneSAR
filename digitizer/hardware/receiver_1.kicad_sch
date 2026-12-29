@@ -8217,10 +8217,10 @@
 		)
 		(uuid "39d6c1ae-78dd-8aad-ed4a-54eb4bd5242f")
 	)
-	(text_box "A QUARTER OF IT\nabout 1.07 V; 2 V between the\nlegs is full scale"
+	(text_box "A QUARTER OF IT\nabout 1.07 V; 2 V peak to peak\nbetween the legs is full scale"
 		(exclude_from_sim no)
 		(at 142.24 106.68 0)
-		(size 35.56 8.89)
+		(size 36.83 8.89)
 		(margins 0.9525 0.9525 0.9525 0.9525)
 		(stroke
 			(width 0)
@@ -8280,10 +8280,10 @@
 		)
 		(uuid "879f4304-4bc5-6654-3439-4a793ef10c7b")
 	)
-	(text_box "WHY 5 % COILS AND 1 % CAPACITORS\nWhat all four channels do alike, a calibration\ntakes out. What differs between I and Q is a\nghost of every echo on the wrong side."
+	(text_box "WHY 5 % COILS AND 1 % CAPACITORS\nWhat differs between I and Q is a ghost of every\necho on the wrong side. These leave 0.25 dB of\ndifference at the band's end, and the head's own\ntest signal takes all but 0.004 of it out."
 		(exclude_from_sim no)
 		(at 335.28 129.54 0)
-		(size 59.69 11.43)
+		(size 64.77 13.97)
 		(margins 0.9525 0.9525 0.9525 0.9525)
 		(stroke
 			(width 0)
@@ -8300,27 +8300,6 @@
 			(justify left top)
 		)
 		(uuid "91c61e1c-bcd7-9bdf-738f-d4f7c46cbe2a")
-	)
-	(text_box "WHY 14 BITS\nThe faintest ground and the loudest wall come in at the same moment. This\nconverter adds 0.2 dB to the receiver's own noise, and a large building 150 m\naway still stays 26 dB under its full scale."
-		(exclude_from_sim no)
-		(at 17.78 240.03 0)
-		(size 114.3 12.7)
-		(margins 0.9525 0.9525 0.9525 0.9525)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(fill
-			(type color)
-			(color 219 234 254 1)
-		)
-		(effects
-			(font
-				(size 1.7 1.7)
-			)
-			(justify left top)
-		)
-		(uuid "a33e0b53-1475-3d98-35d8-66ea335639dd")
 	)
 	(text_box "U21, AD9251: two converters of 14 bits. SENSE low: its own\n1.0 V reference, a span of 2 V. SYNC, OEB, PDWN low: free-\nrunning, outputs on, awake."
 		(exclude_from_sim no)
@@ -8342,6 +8321,27 @@
 			(justify left top)
 		)
 		(uuid "ad45fe08-65b8-6745-42d5-60ae9330e38b")
+	)
+	(text_box "WHY 14 BITS\nThe faintest ground and the loudest wall come in at the same moment. Driver and\nconverter add 0.2 dB to the receiver's own noise, and a large building 150 m\naway still stays 26 dB under full scale. Twelve bits would do; this one was in\nstock, and cheaper."
+		(exclude_from_sim no)
+		(at 16.51 240.03 0)
+		(size 119.38 15.24)
+		(margins 0.9525 0.9525 0.9525 0.9525)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill
+			(type color)
+			(color 219 234 254 1)
+		)
+		(effects
+			(font
+				(size 1.7 1.7)
+			)
+			(justify left top)
+		)
+		(uuid "c73e2018-5e1c-7ded-4660-95c5371911a8")
 	)
 	(text_box "WHY THREE LOW-PASS POLES\nSampled at 50 MHz, a signal at 47 looks exactly\nlike one at 3. Wi-Fi comes out of the mixer up\nthere, so it has to go before it is sampled:\nwith the head's own pole, 61 dB from 46 MHz up\n(sim/digitizer_frontend.py). 5.1 pF over 2.49 k\nis one; 47 ohm, 2.2 uH and 82 pF make two."
 		(exclude_from_sim no)
@@ -8385,10 +8385,10 @@
 		)
 		(uuid "ed42c11c-49a3-7599-61c8-e490f891f18f")
 	)
-	(text_box "WHY A GAIN OF A QUARTER\nA half would fill the converter with the head's\n4 V. But when something overloads the receiver\nthe head can swing 2.3 V a leg, and a half would\nput 2.5 V on a pin that stands 1.93. At a\nquarter the head clips first. It costs 0.15 dB\nof noise and not one part."
+	(text_box "WHY A GAIN OF A QUARTER\nA half would fill the converter with 4 V peak to\npeak from the head. But when something overloads\nthe receiver the head can swing 2.3 V a leg, and\na half would put 2.5 V on a pin that stands\n1.93. At a quarter it never sees more than 1.90.\nIt costs 0.15 dB of noise and not one part."
 		(exclude_from_sim no)
 		(at 335.28 45.72 0)
-		(size 66.04 19.05)
+		(size 67.31 19.05)
 		(margins 0.9525 0.9525 0.9525 0.9525)
 		(stroke
 			(width 0)

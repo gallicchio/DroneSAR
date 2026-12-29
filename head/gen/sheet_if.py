@@ -72,29 +72,29 @@ def draw(c, k):
     title(20.32, 20.32, "Receiver %d, baseband: take the transmitter's own leakage away, then make the echoes %.0f times larger" % (k, 10 ** (N.L.IF_GAIN_DB / 20)))
     sch.SIZE = 1.5
     y1, y2 = 88.9, 195.58
-    section(15.24, 43.18, 111.76, 241.3, "HIGH-PASS", "a wall at 91 kHz")
-    section(114.3, 43.18, 240.03, 241.3, "GAIN, AND A LOW-PASS")
-    section(242.57, 43.18, 403.86, 241.3, "THE SECOND WALL, AND OUT")
+    section(15.24, 43.18, 111.76, 241.3, "HIGH-PASS", "weakens what is under 91 kHz")
+    section(114.3, 43.18, 237.49, 241.3, "GAIN, AND A LOW-PASS")
+    section(240.03, 43.18, 403.86, 241.3, "THE SECOND HIGH-PASS, AND OUT")
     n = 10 * (k + 1)
     u = amp("U%d" % (n + 3), "I%d" % k, y1)
     v = amp("U%d" % (n + 4), "Q%d" % k, y2)
     for name, ym in (("I", y1), ("Q", y2)):
         text(20.32, ym + 7.62, name, size=6.0, bold=True)
-    sig(17.78, 60.96, "FROM THE MIXER\nEchoes from 90 kHz up. The transmitter's leakage at 1.3 kHz, 30 to 40 dB over the loudest of them", cols=44)
-    why(17.78, 111.76, "WHY A WALL BEFORE THE GAIN\n"
+    sig(17.78, 60.96, "FROM THE MIXER\nEchoes from 190 kHz up. The transmitter's leakage at 1.3 kHz, 30 to 40 dB over the loudest of them", cols=44)
+    why(17.78, 111.76, "WHY A HIGH-PASS BEFORE THE GAIN\n"
         "The loudest thing in this receiver is its own transmitter, heard across the gap between the antennas. It is also the nearest, so it hums lowest. Made %.0f times larger it would fill the "
-        "amplifier; so it goes first. 10 nF, 150 ohm and the mixer's own 25 stop what lies under 91 kHz, which is ground nearer than %.0f m: there is none." % (10 ** (N.L.IF_GAIN_DB / 20), 91e3 / N.PER_M), cols=54)
-    note(17.78, 210.82, "C0G here and at the output, never X7R: such a capacitor is a microphone, and it hangs under four propellers.", cols=54)
+        "amplifier; so it goes first. 10 nF, 150 ohm and the mixer's own 25 weaken all that lies under 91 kHz, which is ground nearer than %.0f m: there is none." % (10 ** (N.L.IF_GAIN_DB / 20), 91e3 / N.PER_M), cols=54)
+    note(17.78, 210.82, "C0G here and at the output, never X7R: such a capacitor is a microphone, and it hangs under six propellers.", cols=54)
     xm = xy(u, "Vocm")[0]
     why(116.84, 134.62, "WHY TWO WIRES FOR EACH SIGNAL\n"
         "What a supply or a neighbour does to both alike drops out of the difference: here, across the connector, and up to the converter's own two pins.", cols=62)
     note(116.84, 53.34, "U%d, U%d, THS4541.\n5.1 k over 175 ohm: 29 dB.\n5.6 pF over 5.1 k: a low-pass at 5.6 MHz, 3 km. The digitizer adds three poles more." % (n + 3, n + 4), cols=36)
     warn(116.84, 218.44, "10 pF BETWEEN THE INPUTS,\nAT THE PINS\nWithout them the 5.6 pF make this an oscillator near 765 MHz (sim/if_stability.py).", cols=36)
     why(245.11, 124.46, "WHY A SECOND ONE BEHIND THE GAIN\n"
-        "One wall takes %.0f dB off a hum of 1.3 kHz, two take %.0f, and an echo from 300 m loses %.1f. This one also takes out what the amplifier adds of its own that stands still: the pair rests at 0 V." % (
+        "One high-pass takes %.0f dB off a hum of 1.3 kHz, two take %.0f, and an echo from 300 m loses %.1f. This one also takes out what the amplifier adds of its own that stands still: the pair rests at 0 V." % (
             N.high_pass(1.3e3) / 2, N.high_pass(1.3e3), N.high_pass(300 * N.PER_M)), cols=62)
-    sig(330.2, 71.12, "TO THE CONNECTOR\n1 V each way between the two wires is full scale. The receiver's own noise over the 5.6 MHz: about 1.2 mV", cols=44)
-    warn(330.2, 177.8, "THE FAR END MUST NOT LOAD IT\n50 ohm on a leg would move this wall to 500 kHz and halve the rest. On the bench: the instrument at high impedance.", cols=42)
+    sig(330.2, 71.12, "TO THE CONNECTOR\n4 V each way between the two wires fill the digitizer's converter. The receiver's own noise over the 5.6 MHz: about 1.2 mV", cols=44)
+    warn(330.2, 177.8, "THE FAR END MUST NOT LOAD IT\n50 ohm on a leg would move this corner to 500 kHz and halve the rest. On the bench: the instrument at high impedance.", cols=42)
     note(330.2, 95.25, "The jacks carry one wire of the pair, so half its voltage.", cols=42)
     why(17.78, 246.38, "WHY %.0f dB FROM ANTENNA TO CONNECTOR, AND NOT MORE\n"
         "The receiver's own noise has to arrive larger than what the next stage adds, or the first amplifier was good for nothing; the loudest ground must still fit. With this gain the digitizer "

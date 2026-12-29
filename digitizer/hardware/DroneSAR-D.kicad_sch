@@ -15,6 +15,21 @@
 	(lib_symbols)
 	(polyline
 		(pts
+			(xy 208.28 227.33) (xy 205.68 228.43) (xy 205.68 226.23) (xy 208.28 227.33)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+			(color 200 120 0 1)
+		)
+		(fill
+			(type color)
+			(color 200 120 0 1)
+		)
+		(uuid "0055bf96-81d3-0d39-959b-b28887b9f84c")
+	)
+	(polyline
+		(pts
 			(xy 68.07 66.04) (xy 69.17 63.44) (xy 66.97 63.44) (xy 68.07 66.04)
 		)
 		(stroke
@@ -86,7 +101,7 @@
 			(type color)
 			(color 110 110 110 1)
 		)
-		(uuid "5b097ef0-742d-87f7-9eca-f08407f9a707")
+		(uuid "4f94b7aa-0ce0-c5ef-507d-632c29f20fe7")
 	)
 	(polyline
 		(pts
@@ -102,21 +117,6 @@
 			(color 110 110 110 1)
 		)
 		(uuid "5cb76e81-d4b3-670b-b370-4bd05d5f7620")
-	)
-	(polyline
-		(pts
-			(xy 243.84 190.5) (xy 242.74 193.1) (xy 244.94 193.1) (xy 243.84 190.5)
-		)
-		(stroke
-			(width 0.1)
-			(type solid)
-			(color 200 120 0 1)
-		)
-		(fill
-			(type color)
-			(color 200 120 0 1)
-		)
-		(uuid "65a25053-4a52-dd92-dd8b-e51e57299d71")
 	)
 	(polyline
 		(pts
@@ -165,6 +165,21 @@
 	)
 	(polyline
 		(pts
+			(xy 46.74 190.5) (xy 45.64 193.1) (xy 47.84 193.1) (xy 46.74 190.5)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+			(color 200 120 0 1)
+		)
+		(fill
+			(type color)
+			(color 200 120 0 1)
+		)
+		(uuid "787142c5-5097-7b5b-5bf1-428fb60f03ee")
+	)
+	(polyline
+		(pts
 			(xy 208.28 128.27) (xy 205.68 129.37) (xy 205.68 127.17) (xy 208.28 128.27)
 		)
 		(stroke
@@ -177,36 +192,6 @@
 			(color 170 40 30 1)
 		)
 		(uuid "78e99b9c-b561-9bd2-e131-0f7ee544ebdb")
-	)
-	(polyline
-		(pts
-			(xy 116.84 227.33) (xy 114.24 228.43) (xy 114.24 226.23) (xy 116.84 227.33)
-		)
-		(stroke
-			(width 0.1)
-			(type solid)
-			(color 200 120 0 1)
-		)
-		(fill
-			(type color)
-			(color 200 120 0 1)
-		)
-		(uuid "8b67bb8f-5854-0d6a-bc96-65117c1bbfee")
-	)
-	(polyline
-		(pts
-			(xy 338.84 243.84) (xy 337.74 246.44) (xy 339.94 246.44) (xy 338.84 243.84)
-		)
-		(stroke
-			(width 0.1)
-			(type solid)
-			(color 200 120 0 1)
-		)
-		(fill
-			(type color)
-			(color 200 120 0 1)
-		)
-		(uuid "8b69d48a-66cd-fd63-7e80-e8703b9788d1")
 	)
 	(polyline
 		(pts
@@ -225,6 +210,21 @@
 	)
 	(polyline
 		(pts
+			(xy 299.72 173.99) (xy 297.12 175.09) (xy 297.12 172.89) (xy 299.72 173.99)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+			(color 110 110 110 1)
+		)
+		(fill
+			(type color)
+			(color 110 110 110 1)
+		)
+		(uuid "9296fca5-764d-8e27-04a5-fd784f0e0340")
+	)
+	(polyline
+		(pts
 			(xy 208.28 173.99) (xy 205.68 175.09) (xy 205.68 172.89) (xy 208.28 173.99)
 		)
 		(stroke
@@ -240,7 +240,7 @@
 	)
 	(polyline
 		(pts
-			(xy 46.74 190.5) (xy 45.64 193.1) (xy 47.84 193.1) (xy 46.74 190.5)
+			(xy 116.84 227.33) (xy 114.24 228.43) (xy 114.24 226.23) (xy 116.84 227.33)
 		)
 		(stroke
 			(width 0.1)
@@ -251,7 +251,22 @@
 			(type color)
 			(color 200 120 0 1)
 		)
-		(uuid "b4eac9f6-5c01-c9d0-da9f-88ef0c0598a1")
+		(uuid "9b2fc839-7a7d-d488-ba76-157d5cb57c58")
+	)
+	(polyline
+		(pts
+			(xy 243.84 190.5) (xy 242.74 193.1) (xy 244.94 193.1) (xy 243.84 190.5)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+			(color 200 120 0 1)
+		)
+		(fill
+			(type color)
+			(color 200 120 0 1)
+		)
+		(uuid "a5f74140-fc8f-4660-7712-e3ebe2ae7fe2")
 	)
 	(polyline
 		(pts
@@ -300,21 +315,6 @@
 	)
 	(polyline
 		(pts
-			(xy 208.28 227.33) (xy 205.68 228.43) (xy 205.68 226.23) (xy 208.28 227.33)
-		)
-		(stroke
-			(width 0.1)
-			(type solid)
-			(color 200 120 0 1)
-		)
-		(fill
-			(type color)
-			(color 200 120 0 1)
-		)
-		(uuid "ea2480ed-0ff3-30d6-8052-180c649e69f2")
-	)
-	(polyline
-		(pts
 			(xy 279.4 173.99) (xy 282 172.89) (xy 282 175.09) (xy 279.4 173.99)
 		)
 		(stroke
@@ -357,6 +357,21 @@
 			(color 20 95 190 1)
 		)
 		(uuid "f473e6f6-e710-c84f-bcda-17e0f0bf5c1c")
+	)
+	(polyline
+		(pts
+			(xy 338.84 243.84) (xy 337.74 246.44) (xy 339.94 246.44) (xy 338.84 243.84)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+			(color 200 120 0 1)
+		)
+		(fill
+			(type color)
+			(color 200 120 0 1)
+		)
+		(uuid "f8c7307c-e22e-c80b-0789-9addeeae73b6")
 	)
 	(text "ECP5-2ADC-2DAC, and a jack with its"
 		(exclude_from_sim no)
@@ -469,18 +484,6 @@
 		)
 		(uuid "26168cda-e61a-66e7-ca44-733d14aa9123")
 	)
-	(text "6 V, and the battery itself"
-		(exclude_from_sim no)
-		(at 49.53 201.93 0)
-		(effects
-			(font
-				(size 1.5 1.5)
-				(color 200 120 0 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "2b48ae02-d6bd-df6c-3688-b2fc0da6686b")
-	)
 	(text "three low-pass poles, 14 bits at 50"
 		(exclude_from_sim no)
 		(at 119.38 80.01 0)
@@ -560,18 +563,6 @@
 		)
 		(uuid "3ea26168-7de4-fffe-c061-da6c867c84e6")
 	)
-	(text "autopilot"
-		(exclude_from_sim no)
-		(at 386.08 177.8 0)
-		(effects
-			(font
-				(size 1.5 1.5)
-				(color 110 110 110 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "3f5228e7-4e48-07a6-9d38-07387f508260")
-	)
 	(text "converters and the FPGA; the converters'"
 		(exclude_from_sim no)
 		(at 119.38 125.73 0)
@@ -615,18 +606,6 @@
 			(justify left bottom)
 		)
 		(uuid "4f94bbf0-9332-870c-8139-0ce11552c343")
-	)
-	(text "every rail, to be read"
-		(exclude_from_sim no)
-		(at 176.53 250.19 0)
-		(effects
-			(font
-				(size 1.5 1.5)
-				(color 200 120 0 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "4fe4b1c9-fd9e-38bb-69a1-c6ede794befb")
 	)
 	(text "supply."
 		(exclude_from_sim no)
@@ -775,6 +754,18 @@
 		)
 		(uuid "78e0010f-ff1a-766e-8a02-8eebef0fc390")
 	)
+	(text "6 V, and the battery itself"
+		(exclude_from_sim no)
+		(at 49.53 201.93 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+				(color 200 120 0 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "7956a5bf-c9f4-c2e7-7cfb-33a6f2aa1d8d")
+	)
 	(text "Monitor"
 		(exclude_from_sim no)
 		(at 302.26 215.9 0)
@@ -786,18 +777,6 @@
 			(justify left bottom)
 		)
 		(uuid "7a23000c-34fa-e24f-24ca-e533488549ff")
-	)
-	(text "GNSS,"
-		(exclude_from_sim no)
-		(at 386.08 173.99 0)
-		(effects
-			(font
-				(size 1.5 1.5)
-				(color 110 110 110 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "7bffe077-a1ca-e0de-157e-4fad9526433b")
 	)
 	(text "A GNSS module on a cable, with its time"
 		(exclude_from_sim no)
@@ -912,6 +891,18 @@
 		)
 		(uuid "aa3ad8ff-4224-9e35-4c46-e42d2c7ca55f")
 	)
+	(text "seven rails, to be read"
+		(exclude_from_sim no)
+		(at 176.53 250.19 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+				(color 200 120 0 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "aaa84025-57ff-406f-1951-5b9e8ae022cf")
+	)
 	(text "are on the sheets they serve."
 		(exclude_from_sim no)
 		(at 210.82 87.63 0)
@@ -1001,6 +992,18 @@
 			(justify left bottom)
 		)
 		(uuid "c1a79c7d-9442-b846-f781-fd16c54f432f")
+	)
+	(text "autopilot"
+		(exclude_from_sim no)
+		(at 386.08 177.8 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+				(color 110 110 110 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "c23cb6ba-386f-90b8-9362-c4113ceefdad")
 	)
 	(text "a PC"
 		(exclude_from_sim no)
@@ -1117,6 +1120,18 @@
 		)
 		(uuid "d8358a45-bdb4-1bf5-c6f4-43e30b6eafbc")
 	)
+	(text "GNSS,"
+		(exclude_from_sim no)
+		(at 386.08 173.99 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+				(color 110 110 110 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "d8864420-0e96-307b-954d-ab9d5986b0b9")
+	)
 	(text "three low-pass poles, 14 bits at 50"
 		(exclude_from_sim no)
 		(at 119.38 171.45 0)
@@ -1199,6 +1214,17 @@
 	)
 	(polyline
 		(pts
+			(xy 96.52 227.33) (xy 116.84 227.33)
+		)
+		(stroke
+			(width 0.5)
+			(type default)
+			(color 200 120 0 1)
+		)
+		(uuid "08001bf2-a489-b0d7-b5ef-ccf23915ab34")
+	)
+	(polyline
+		(pts
 			(xy 236.73 66.04) (xy 236.73 55.88)
 		)
 		(stroke
@@ -1207,17 +1233,6 @@
 			(color 110 110 110 1)
 		)
 		(uuid "0e286e33-3571-fe55-45e4-f16909cff5d3")
-	)
-	(polyline
-		(pts
-			(xy 187.96 227.33) (xy 208.28 227.33)
-		)
-		(stroke
-			(width 0.5)
-			(type default)
-			(color 200 120 0 1)
-		)
-		(uuid "0e87ab44-e90c-2bf2-8b3d-b008b5075874")
 	)
 	(polyline
 		(pts
@@ -1232,17 +1247,6 @@
 	)
 	(polyline
 		(pts
-			(xy 96.52 227.33) (xy 116.84 227.33)
-		)
-		(stroke
-			(width 0.5)
-			(type default)
-			(color 200 120 0 1)
-		)
-		(uuid "16fb6de1-e922-fe44-a16f-c8e045ea924c")
-	)
-	(polyline
-		(pts
 			(xy 299.72 173.99) (xy 279.4 173.99)
 		)
 		(stroke
@@ -1251,6 +1255,17 @@
 			(color 110 110 110 1)
 		)
 		(uuid "18201f66-d9d5-e0a8-4e26-a469c2120471")
+	)
+	(polyline
+		(pts
+			(xy 243.84 210.82) (xy 243.84 190.5)
+		)
+		(stroke
+			(width 0.5)
+			(type default)
+			(color 200 120 0 1)
+		)
+		(uuid "3446dc54-0359-daae-aa95-b4eb170c9332")
 	)
 	(polyline
 		(pts
@@ -1283,7 +1298,29 @@
 			(type default)
 			(color 200 120 0 1)
 		)
-		(uuid "51faa742-ec85-3c38-e43a-dffd01a937b9")
+		(uuid "408c8e54-a22f-30b3-5e8b-6a1c6cc8538a")
+	)
+	(polyline
+		(pts
+			(xy 173.74 251.46) (xy 338.84 251.46)
+		)
+		(stroke
+			(width 0.5)
+			(type default)
+			(color 200 120 0 1)
+		)
+		(uuid "471c2e66-4414-bb6c-e226-20c4d0976fe6")
+	)
+	(polyline
+		(pts
+			(xy 187.96 227.33) (xy 208.28 227.33)
+		)
+		(stroke
+			(width 0.5)
+			(type default)
+			(color 200 120 0 1)
+		)
+		(uuid "527d94e0-0c54-9cbd-1f0f-1d91e8e0f02c")
 	)
 	(polyline
 		(pts
@@ -1342,17 +1379,6 @@
 	)
 	(polyline
 		(pts
-			(xy 383.54 173.99) (xy 370.84 173.99)
-		)
-		(stroke
-			(width 0.5)
-			(type default)
-			(color 110 110 110 1)
-		)
-		(uuid "6cfb784f-3f51-12ac-ea3e-df4a7c4b6335")
-	)
-	(polyline
-		(pts
 			(xy 370.84 82.55) (xy 383.54 82.55)
 		)
 		(stroke
@@ -1375,17 +1401,6 @@
 	)
 	(polyline
 		(pts
-			(xy 338.84 251.46) (xy 338.84 243.84)
-		)
-		(stroke
-			(width 0.5)
-			(type default)
-			(color 200 120 0 1)
-		)
-		(uuid "982d66ed-afba-6230-51f5-6e63f54182ab")
-	)
-	(polyline
-		(pts
 			(xy 152.4 144.78) (xy 152.4 157.48)
 		)
 		(stroke
@@ -1397,36 +1412,14 @@
 	)
 	(polyline
 		(pts
-			(xy 243.84 210.82) (xy 243.84 190.5)
+			(xy 383.54 173.99) (xy 370.84 173.99)
 		)
 		(stroke
 			(width 0.5)
 			(type default)
-			(color 200 120 0 1)
+			(color 110 110 110 1)
 		)
-		(uuid "a8f1cfb7-afcf-4051-86b4-08be866065ed")
-	)
-	(polyline
-		(pts
-			(xy 173.74 251.46) (xy 338.84 251.46)
-		)
-		(stroke
-			(width 0.5)
-			(type default)
-			(color 200 120 0 1)
-		)
-		(uuid "b7993fbc-727f-a239-6b1a-fb6c46bedb86")
-	)
-	(polyline
-		(pts
-			(xy 173.74 243.84) (xy 173.74 251.46)
-		)
-		(stroke
-			(width 0.5)
-			(type default)
-			(color 200 120 0 1)
-		)
-		(uuid "c14ccf71-03fc-a384-21ff-6dfd5823faa1")
+		(uuid "b82d0c6a-dd46-d373-7eae-3934ffd1eae0")
 	)
 	(polyline
 		(pts
@@ -1438,6 +1431,17 @@
 			(color 110 110 110 1)
 		)
 		(uuid "c1d7a3b6-94c1-8a79-4514-216fa782acca")
+	)
+	(polyline
+		(pts
+			(xy 173.74 243.84) (xy 173.74 251.46)
+		)
+		(stroke
+			(width 0.5)
+			(type default)
+			(color 200 120 0 1)
+		)
+		(uuid "c5ce948a-f643-5a43-3e1b-4d14d2f1dfb3")
 	)
 	(polyline
 		(pts
@@ -1460,6 +1464,17 @@
 			(color 110 110 110 1)
 		)
 		(uuid "d6ed5cb9-39f2-cb80-b383-6fd6baf25e75")
+	)
+	(polyline
+		(pts
+			(xy 338.84 251.46) (xy 338.84 243.84)
+		)
+		(stroke
+			(width 0.5)
+			(type default)
+			(color 200 120 0 1)
+		)
+		(uuid "dae1d336-c512-92fc-a839-4f52f5a3d530")
 	)
 	(polyline
 		(pts

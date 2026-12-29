@@ -141,7 +141,7 @@ def draw(c, k):
     word(xb[0] + 2 * G, xb[1] + 8.2 * G, "both channels leave on channel A's pins.")
     # what is on the wires, and why it is as it is
     sig(17.78, 53.34, "FROM THE HEAD\nEchoes, 0.15 to 3.6 MHz, about 0 V, never more than 2.3 V each way on a leg", cols=30)
-    sig(e1["N"][0] - 15 * G, y1 + 5 * G, "A QUARTER OF IT\nabout 1.07 V; 2 V between the legs is full scale", cols=30)
+    sig(e1["N"][0] - 15 * G, y1 + 5 * G, "A QUARTER OF IT\nabout 1.07 V; 2 V peak to peak between the legs is full scale", cols=30)
     sig(xa - 22 * G, qp[1] + 2 * G, "50 MHz, LVDS, from the fan-out", cols=16)
     sig(xy(f, "AD%s_DCO" % t)[0] - 9 * G, xy(f, "AD%s_DCO" % t)[1] + 5 * G, "TO THE FPGA\n1.8 V. I on one edge of DCO, Q on the other: 100 Mb/s a line", cols=44)
     note(260.35, xb[1] + 20 * G, "%s, AD9251: two converters of 14 bits. SENSE low: its own 1.0 V reference, a span of 2 V. SYNC, OEB, PDWN low: free-running, outputs on, awake." % adc, cols=60)
@@ -149,17 +149,17 @@ def draw(c, k):
     sch.SIZE = 1.5
     X = 335.28
     why(X, 45.72, "WHY A GAIN OF A QUARTER\n"
-        "A half would fill the converter with the head's 4 V. But when something overloads the receiver the head can swing 2.3 V a leg, and a half would put 2.5 V on a pin that stands 1.93. "
-        "At a quarter the head clips first. It costs 0.15 dB of noise and not one part.", cols=48)
+        "A half would fill the converter with 4 V peak to peak from the head. But when something overloads the receiver the head can swing 2.3 V a leg, and a half would put 2.5 V on a pin that stands 1.93. "
+        "At a quarter it never sees more than 1.90. It costs 0.15 dB of noise and not one part.", cols=48)
     why(X, 83.82, "WHY THREE LOW-PASS POLES\n"
         "Sampled at 50 MHz, a signal at 47 looks exactly like one at 3. Wi-Fi comes out of the mixer up there, so it has to go before it is sampled: with the head's own pole, 61 dB from 46 MHz up "
         "(sim/digitizer_frontend.py). 5.1 pF over 2.49 k is one; 47 ohm, 2.2 uH and 82 pF make two.", cols=48)
     why(X, 129.54, "WHY 5 % COILS AND 1 % CAPACITORS\n"
-        "What all four channels do alike, a calibration takes out. What differs between I and Q is a ghost of every echo on the wrong side.", cols=48)
+        "What differs between I and Q is a ghost of every echo on the wrong side. These leave 0.25 dB of difference at the band's end, and the head's own test signal takes all but 0.004 of it out.", cols=48)
     why(X, 157.48, "WHY BOTH CHANNELS ON ONE SET OF PINS\n"
         "I on one edge of the clock, Q on the other: 16 lines and not 32, one FPGA bank a chip. It is switched on over the serial port (register 0x14). Should that fail, channel A still comes, and I1 with I2 "
         "still makes an image.", cols=48)
     why(X, 200.66, "WHY 1.8 V AND 33 OHM\n"
         "Every edge on these lines is a small transmitter beside the signal. Low swings and slow edges make it smaller.", cols=48)
     why(17.78, 240.03, "WHY 14 BITS\n"
-        "The faintest ground and the loudest wall come in at the same moment. This converter adds 0.2 dB to the receiver's own noise, and a large building 150 m away still stays 26 dB under its full scale.", cols=80, size=1.7)
+        "The faintest ground and the loudest wall come in at the same moment. Driver and converter add 0.2 dB to the receiver's own noise, and a large building 150 m away still stays 26 dB under full scale. Twelve bits would do; this one was in stock, and cheaper.", cols=80, size=1.7)

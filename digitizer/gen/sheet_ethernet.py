@@ -68,7 +68,7 @@ def draw(c):
     e = ser("FB40", xy(u, "11")[0] - 21 * G, yb, dx=-1, lead=0, text="below")
     W((xy(u, "11")[0] - 17 * G, yb), (xy(u, "11")[0] - 21 * G, yb))
     flag("3V3", *e)
-    decouple(u, ["28"], ["C4021"], side=-1, first=6 * G, rise=14 * G)
+    decouple(u, ["28"], ["C4021"], side=-1, first=6 * G, rise=15 * G)
     pins = ["3", "8", "38", "21"]
     y1 = decouple(u, pins, ["C4002", "C4003", "C4004", "C4005", "C4001"], side=1, first=7 * G, rise=7 * G)
     q = xy(u, "REG_OUT")
@@ -107,15 +107,15 @@ def draw(c):
         for i, w_ in enumerate(what):
             if w_:
                 word(x - 7 * G, ys + (6.6 + 0.9 * i) * G, w_)
-    sig(17.78, 68.58, "RGMII, 3.3 V\nfour bits on each edge of 125 MHz: a gigabit a second each way", cols=34)
-    sig(212.09, 177.8, "FOUR PAIRS, 100 ohm EACH\n125 million symbols a second on every one, both ways at once", cols=36)
+    sig(97.79, 92.71, "3.3 V LOGIC\na gigabit a second each way", cols=30)
+    sig(212.09, 92.71, "FOUR PAIRS, 100 ohm EACH\n125 million symbols a second on every one, both ways at once", cols=36)
     note(205.74, 220.98, "U40, RTL8211F, as on ECP5-2ADC-2DAC, where it runs.\n- LED0 high, LED1 and LED2 low at its reset: its lines to the FPGA run from 3.3 V.\n- 4.7 k and 1 uF hold its reset low 5 ms or so.", cols=44)
-    note(335.28, 157.48, "J3, HR911130A. A transformer in each pair: no wire joins the two ends, so two grounds may differ. Ground at C4051 takes what both wires of a pair have in common.", cols=50)
+    note(335.28, 157.48, "J3, HR911130A. A transformer in each pair: no wire of a pair joins the two ends. Ground at C4051 takes what both wires of a pair have in common.", cols=50)
     warn(335.28, 181.61, "NOT PROVEN YET\nIts pins are read from its maker's drawing. No board of ours has used it.", cols=50)
     why(320.04, 99.06, "WHY A JACK WITH TRANSFORMERS\nA separate one takes as much room again.", cols=60)
     why(269.24, 236.22, "WHY THE CHIP DELAYS BOTH CLOCKS BY 2 ns\nThe edge of the clock then stands in the middle of the data, and the tracks need not be drawn longer for it.", cols=78)
     why(17.78, 251.46, "WHY 22 ohm IN EVERY LINE, AT THE END THAT DRIVES\n"
         "An edge that leaves on a 50 ohm track meets nothing at its end, comes back, and would run up and down. The resistance of the driver and these 22 ohm together come near the track's 50: what comes back is swallowed on arrival.", cols=80, size=1.7)
     why(269.24, 45.72, "WHY ETHERNET AND NOT USB OR A CARD ON THIS BOARD\n"
-        "26 megabytes a second, as long as the flight lasts. Any computer records that from a cable: a laptop on the bench, a Raspberry Pi in the air. And the transformers keep the "
-        "computer's ground, with its noise, out of the radar's.", cols=76, size=1.7)
+        "26 megabytes a second, as long as the flight lasts. Any computer records that from a cable: a laptop on the bench, a Raspberry Pi in the air. And the transformers keep "
+        "the noise on the computer's ground off the pairs.", cols=76, size=1.7)

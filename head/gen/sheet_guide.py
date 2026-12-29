@@ -21,8 +21,8 @@ def draw(c):
         ("It is sent", "transmitter", "Its strength is set, then a power amplifier lifts it to a tenth or a quarter of a watt. A filter takes the harmonics off, and a switch gives it to the H antenna, the V antenna, or a resistor."),
         ("The ground answers", None, "Every stone and wall sends a little back, 6.7 ns later for each metre of distance. A 30 cm corner reflector at 300 m returns a million millionth of what was sent."),
         ("Echo times sweep: distance becomes pitch", "receiver_1", "When an echo comes in, the sweep has gone on. Multiplied together the two leave their difference, a steady tone: %.2f kHz for each metre. All the ground at once is a chord." % (N.PER_M / 1e3)),
-        ("The transmitter's own whisper is taken away", "baseband_1", "What leaks straight from antenna to antenna is the loudest thing of all, and the lowest tone. Two filters stop it, and what is left is made %.0f times larger." % (10 ** (N.L.IF_GAIN_DB / 20))),
-        ("The chord goes to the digitizer", "connector", "Four pairs of wires, I and Q of both receivers, nothing over 5.6 MHz. The other board turns them into numbers and sends them to be recorded."),
+        ("The transmitter's own whisper is taken away", "baseband_1", "What leaks straight from antenna to antenna is the loudest thing of all, and the lowest tone. One filter before a gain of %.0f and one after it stop it." % (10 ** (N.L.IF_GAIN_DB / 20))),
+        ("The chord goes to the digitizer", "connector", "Four pairs of wires, I and Q of both receivers, fading above 5.6 MHz. The other board turns them into numbers and sends them to be recorded."),
         ("And it listens to itself", "calibration", "A sample of what is sent can be let into both receivers, so that the board's own unevenness is known and taken out."),
     ), size=2.0)
     out += GD.numbers(205.74, 43.18, 403.86, 137.16, (
@@ -42,7 +42,7 @@ def draw(c):
     warn(297.18, 195.58, "- Moving air whenever the board has power: in still air the amplifier passes its limit.\n"
          "- A load or an antenna on both TX jacks before PA_EN goes high.\n"
          "- Pin 40 of the connector is the battery. No line high while V6 is off.\n"
-         "- Nothing is sent over the air before the plan's section 9 is settled: into the dummy load and into cables with attenuators, all you like.\n"
+         "- Nothing is sent over the air before the plan's section 9 is settled: into cables with attenuators all you like, into the dummy load by its own red box.\n"
          "- docs/BRINGUP.md has the first ten steps, and what each should show.", cols=52, size=1.8)
     text(297.18, 246.38, "Drawn from gen/circuit.py: change that, never these files.", size=1.27, italic=True)
     sch.EXTRA += out

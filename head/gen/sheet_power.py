@@ -60,10 +60,10 @@ def draw(c):
     sch.SIZE = 1.5
     section(15.24, 43.18, 190.5, 116.84, "WHAT COMES IN", "two supplies, each with its bodyguard")
     section(294.64, 43.18, 403.86, 116.84, "9 V, FOR THE TUNING")
-    section(15.24, 119.38, 153.67, 205.74, "5 V FOR THE AMPLIFIER ALONE", "0.4 to 0.9 A, in steps")
+    section(15.24, 119.38, 153.67, 205.74, "5 V FOR THE AMPLIFIER ALONE", "0 to 0.9 A, in steps")
     section(156.21, 119.38, 292.1, 205.74, "5 V FOR ALL THE REST", "0.8 A, steady")
     section(294.64, 119.38, 403.86, 205.74, "THREE SHIELDS")
-    section(15.24, 208.28, 292.1, 250.19, "THREE SMALL ONES", "from the quiet 5 V, down to what each part wants")
+    section(15.24, 208.28, 292.1, 250.19, "THREE SMALL REGULATORS", "from the quiet 5 V, down to what each part wants")
     section(15.24, 252.73, 292.1, 271.78, "NINE PLACES FOR A PROBE", low=True)
     # what comes in
     x, y = 38.1, 63.5
@@ -131,19 +131,19 @@ def draw(c):
     why(193.04, 45.72, "WHY NOTHING SWITCHES ON THIS BOARD\n"
         "A switching converter is a small transmitter: hundreds of thousands of times a second it lets go of an ampere. That is a pitch, and this radar hears pitch as distance: 500 kHz would be a wall "
         "%.0f m away, in every image.\nA linear regulator turns what is too much into heat and is silent. Here that costs some 1.7 W; the one converter that is needed sits on the other board, in step with the sweep." % (500e3 / N.PER_M), cols=58, size=1.7)
-    note(297.18, 109.22, "U43, TPS7A4901, some 21 uV of noise. The op amp needs 9 V to reach 5.5.", cols=62, size=1.27)
+    note(297.18, 109.22, "U43, TPS7A4901, some 21 uV of noise. The slowest oscillator asks 8.3 V of tuning.", cols=62, size=1.27)
     why(17.78, 189.23, "WHY A 5 V OF ITS OWN\nIts current steps by half an ampere each time it is keyed. On a shared supply the receivers would feel the step.", cols=54)
     note(96.52, 172.72, "U41, TPS7A4700. Each pin that is grounded adds what its name says to 1.4 V: 0.4 and 3.2 make 5.0 V.", cols=36)
     why(91.44, 189.23, "WHY TWO RESISTORS TO CHOOSE\nMove R4101 to R4102 and it is 3.4 V: the cheap way to halve the amplifier's heat. To be tried on the bench (BRINGUP, 8b).", cols=42)
     note(158.75, 186.69, "U42, the same regulator: 4 uV of noise. What it lets through is what the mixers and the first amplifiers hear of the rest of the aircraft.", cols=46)
     why(232.41, 175.26, "WHY 4 uV MATTER\nThe buffer and the mixers stand on this supply. A ripple here comes out beside every echo as a pair of false ones.", cols=38)
-    why(297.18, 157.48, "WHY THREE SMALL ONES AND NOT ONE\n"
+    why(297.18, 157.48, "WHY THREE SHIELDS AND NOT ONE\n"
         "A closed box rings, like a bottle. One over everything would ring inside the sweep and carry the transmitter to the receivers at that pitch. These ring at 7.0 and 7.9 GHz, over all we send "
         "(sim/can_modes.py, and solved in 3D).", cols=62)
-    warn(297.18, 182.88, "A SHEET OF ABSORBER UNDER SH1's COVER\nThe amplifier still has 16 dB of gain where that box rings. Without the sheet it may hear itself and howl (BRINGUP, step 8).", cols=62)
+    warn(297.18, 182.88, "ABSORBER UNDER THE COVERS OF SH1 AND SH3\nThe amplifier still has 16 dB of gain where its box, SH1, rings. Without the sheet it may hear itself and howl (BRINGUP, step 8).", cols=62)
     note(76.2, 238.76, "The synthesizer and the crystal.", cols=20)
     why(167.64, 236.22, "THE OSCILLATOR ALONE: a microvolt here is 12 Hz of wobble.", cols=22)
-    note(259.08, 238.76, "Switches, attenuator, I2C.", cols=18)
+    note(259.08, 238.76, "Logic, clock drivers, switches.", cols=18)
     why(297.18, 212.09, "WHY SIX SUPPLIES AND NOT ONE\n"
         "Parts that share a supply hear each other. So the one that shouts (the amplifier) has its own, the one that must not tremble (the oscillator) has its own, and so has everything that switches between 0 and 1. "
-        "Each regulator is a wall that sound does not cross: 50 dB and more at the pitches that matter.", cols=64, size=1.7)
+        "Each regulator holds back what comes up its supply: 50 dB and more at low pitches, some 40 at 1 MHz for the small ones.", cols=64, size=1.7)

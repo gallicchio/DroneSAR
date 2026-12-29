@@ -948,12 +948,12 @@ heat and the weight.
 positioning at its best. On the right, autofocus has found most of that error from the echoes alone.
 ([`sim/torchbp_check.py`](sim/torchbp_check.py))
 
-[![Schematic of the first receiver](docs/images/sheet_receiver.png)](docs/DroneSAR-C_schematic.pdf)
+[![Schematic of the first receiver](docs/images/sheets/c_receiver_1.png)](docs/DroneSAR-C_schematic.pdf)
 
 **One of the two receivers, as its schematic sheet.** Filter, one low-noise amplifier, and a mixer whose oscillator is the sweep being sent, so that an echo comes
 out as a tone. **Every sheet of both boards can be read without a data sheet beside it**: a dashed frame round each part of the circuit says what it does, blue boxes say why
 it is done this way, yellow ones what a part is and what its values were chosen for, green ones what a probe should find on the wire, red ones what breaks if it is ignored.
-The second page of each explains the board in nine steps. [The head's whole schematic, 12 pages](docs/DroneSAR-C_schematic.pdf), and [the digitizer's, 14](docs/DroneSAR-D_schematic.pdf).
+The second page of each explains the board in nine steps. [The head's whole schematic, 12 pages](docs/DroneSAR-C_schematic.pdf), and [the digitizer's, 14](docs/DroneSAR-D_schematic.pdf); [each sheet as a picture for a slide](docs/SLIDES.md#the-schematics-sheet-by-sheet).
 
 [![One antenna patch with its two slots and feed lines](docs/images/antenna_element.png)](docs/images/antenna_element.png)
 

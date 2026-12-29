@@ -73,21 +73,21 @@ def draw(c):
         port(x, 175.26, net, face="down", shape="bidirectional", size=1.0)
         up(r, x, 175.26, rise=0)
     why(17.78, 116.84, "WHY AN ORDINARY HEADER\n"
-        "The fastest thing here is a 50 MHz pair; the echoes end at 5.6 MHz. Pins 2.54 mm apart take a laboratory's loose leads, so this board can be tried before its digitizer exists. "
+        "The fastest thing here is a 50 MHz pair; the echoes fade from 5.6 MHz on. Pins 2.54 mm apart take a laboratory's loose leads, so this board can be tried before its digitizer exists. "
         "A finer one would save 20 mm and cost that.", cols=74)
     warn(17.78, 135.89, "PIN 40 IS THE BATTERY, UP TO 25 V. This is not a Raspberry Pi's header.", cols=78)
     why(228.6, 118.11, "WHY TWO RESISTORS IN EACH\n"
         "10 k: with nothing plugged in, or an FPGA not awake yet, each line rests where nothing is sent.\n"
-        "330 ohm: a line driven while this board has no supply pushes 8 mA into a sleeping chip, and no more.", cols=70)
-    warn(325.12, 88.9, "NO LINE HIGH WHILE THIS\nBOARD HAS NO POWER\n"
+        "330 ohm: a line driven while this board has no supply pushes 10 mA at most into a sleeping chip.", cols=70)
+    warn(228.6, 134.62, "NO LINE HIGH WHILE THIS BOARD HAS NO POWER\n"
          "SCK, MOSI, PLL_LE, RAMP_TRIG and PA_EN end in chips that do not allow it, and the 330 ohm bound the current but do not make it right. The controller keeps the rule in logic; a buffer here "
-         "is marked for a second version.", cols=50)
-    note(325.12, 121.92, "All three float until the synthesizer has been programmed: do not believe LOCK before that.", cols=50)
+         "is marked for a second version.", cols=78)
+    note(325.12, 91.44, "All three float until the synthesizer has been programmed: do not believe LOCK before that.", cols=50)
     note(17.78, 215.9, "U51, 24AA025E48, address 0x50: a number that no other board has, and 128 bytes for this head's own label: its number, and the attenuator's settings that give 100 and 250 mW on it.", cols=54)
     why(17.78, 233.68, "WHY THE LABEL IS ON THE BOARD\nChange the head and the right numbers come with it.", cols=60)
     note(111.76, 215.9, "U52, TMP1075, address 0x48: beside the power amplifier.", cols=44)
     warn(111.76, 228.6, "85 C HERE: STOP SENDING\nThe amplifier's inside is then near its limit (sim/plate.py).", cols=50)
-    note(182.88, 170.18, "U53, ADS1115, 16 bits, slow, address 0x49. It wakes with the wrong range: set +-4.096 V before believing it.\n"
+    note(182.88, 170.18, "U53, ADS1115, 16 bits, slow, address 0x49. It wakes with the wrong range and input: set +-4.096 V, one input to ground.\n"
          "- AIN0: the amplifier's own detector.\n"
          "- AIN1: a third of the tuning voltage, the loop's health in one number: 2.3 to 5.5 V when it holds, a rail when it does not.\n"
          "- AIN2, AIN3: a third of the 6 V and of the 9 V.", cols=40)

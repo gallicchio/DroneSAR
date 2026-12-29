@@ -2921,7 +2921,7 @@
 		)
 		(uuid "85fe2d10-a62c-d229-4526-cf5caa287017")
 	)
-	(text "Power comes in on one lead: whatever pack is plugged in, and whichever way round, 6.12 V comes out or nothing does"
+	(text "Power comes in on one lead: a pack of 4 to 6 cells, whichever way round, gives 6.12 V or nothing"
 		(exclude_from_sim no)
 		(at 20.32 20.32 0)
 		(effects
@@ -3053,10 +3053,10 @@
 		)
 		(uuid "34c79f54-55ea-40ac-1aab-3282d864689b")
 	)
-	(text_box "D1 holds a surge at 42 V; U1 stands 65. It is behind Q1:\nbefore it, a pack put in backwards would blow the fuse\nthrough D1.\n- C101 is an electrolytic on purpose: its losses quiet the\n  ring of a long lead."
+	(text_box "D1 holds a surge at 42 V; U1 stands 65, U8 only 40\n(computed: 34 at most when a pack is plugged in). It is\nbehind Q1: before it, a pack put in backwards would blow\nthe fuse through D1.\n- C101 is an electrolytic on purpose: its losses quiet the\n  ring of a long lead."
 		(exclude_from_sim no)
 		(at 115.57 55.88 0)
-		(size 64.77 12.7)
+		(size 64.77 13.97)
 		(margins 0.9525 0.9525 0.9525 0.9525)
 		(stroke
 			(width 0)
@@ -3095,31 +3095,10 @@
 		)
 		(uuid "4e693dc8-e467-4369-9c70-867357c63133")
 	)
-	(text_box "WHY 6.12 V\nThe head's regulators want 5.7 at least and\ndie over 7.0. Each volt more would be 1.5 W of\nheat there. 66.5 k over 10 k on 0.8 V."
-		(exclude_from_sim no)
-		(at 279.4 124.46 0)
-		(size 53.34 10.16)
-		(margins 0.9525 0.9525 0.9525 0.9525)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(fill
-			(type color)
-			(color 219 234 254 1)
-		)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "634e34d4-b308-376a-0075-dc51f603a5d6")
-	)
-	(text_box "WHY A CONVERTER MAY SWITCH IN THE MIDDLE OF THE ECHOES\nEchoes are tones from 150 kHz to 3.6 MHz, and so is the ripple of any converter\nwith parts of a reasonable size. To filter it off would take larger coils than\nthere is room for. So it is made to keep time instead. 500 kHz is the head's 50\nMHz over 100, and from one sweep to the next, 1100 us, exactly 550 of its cycles\ngo by: the ripple is the same in every sweep. What is the same in every sweep\ndoes not come from the ground, and it goes when the average sweep is taken off.\nThe other two converters do the same at 1 MHz."
+	(text_box "WHY A CONVERTER MAY SWITCH IN THE MIDDLE OF THE ECHOES\nEchoes are tones from 150 kHz to 3.6 MHz, and so is the ripple of any converter\nwith parts of a reasonable size. It is filtered, and what is left is made to\nkeep time. 500 kHz is the head's 50 MHz over 100, and from one sweep to the\nnext, 1100 us, exactly 550 of its cycles go by: the ripple is the same in every\nsweep. What is the same in every sweep does not come from the ground, and it\ngoes when the average sweep is taken off. The other two converters do the same\nat 1 MHz."
 		(exclude_from_sim no)
 		(at 17.78 191.77 0)
-		(size 128.27 25.4)
+		(size 125.73 25.4)
 		(margins 0.9525 0.9525 0.9525 0.9525)
 		(stroke
 			(width 0)
@@ -3221,6 +3200,27 @@
 		)
 		(uuid "be01ac76-3582-5e83-7bbe-7bf3b438b3e1")
 	)
+	(text_box "WHY Q1 TAKES PULSES OF 200 A\nPushing the plug on is the worst second of its life. The empty 100 uF\nbehind it draws 70 to 145 A for some 20 us, through Q1's own diode\n(sim/plug_in.py: computed, for a lead of 30 cm or more). The first\nchoice stood 60.\nA diode in its place would do against a pack turned round, and lose\nhalf a volt all day: half a watt at 1.1 A. This channel loses a\nfiftieth of one."
+		(exclude_from_sim no)
+		(at 157.48 191.77 0)
+		(size 96.52 22.86)
+		(margins 0.9525 0.9525 0.9525 0.9525)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill
+			(type color)
+			(color 219 234 254 1)
+		)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left top)
+		)
+		(uuid "c499b5c5-649a-9f02-cf8e-83fb8260e009")
+	)
 	(text_box "FROM THE PACK\n4S to 6S: 12.0 to 25.2 V. 1.1 A in use,\n1.7 A at most (an empty 4S pack;\ncomputed)"
 		(exclude_from_sim no)
 		(at 17.78 53.34 0)
@@ -3242,6 +3242,27 @@
 		)
 		(uuid "e64c9f8b-c008-390a-e156-213177d98fb3")
 	)
+	(text_box "WHY 6.12 V\nThe head wants 5.7 at least, and its surge\nclamp allows 7.0. Each volt more would be 1.5\nW of heat there. 66.5 k over 10 k on 0.8 V."
+		(exclude_from_sim no)
+		(at 279.4 124.46 0)
+		(size 53.34 10.16)
+		(margins 0.9525 0.9525 0.9525 0.9525)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill
+			(type color)
+			(color 219 234 254 1)
+		)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "eb89fcbe-a270-e195-5fdc-d027e4ba0ac7")
+	)
 	(text_box "D2 is the hotter part of the two: 0.7 W.\nR116 alone gives 500 kHz or so, until the\nFPGA is awake."
 		(exclude_from_sim no)
 		(at 201.93 160.02 0)
@@ -3262,27 +3283,6 @@
 			(justify left top)
 		)
 		(uuid "ed709a3c-4518-b0d0-c123-15726070f7df")
-	)
-	(text_box "WHY Q1 IS RATED FOR 200 A\nPushing the plug on is the worst second of its life. The empty 100 uF\nbehind it draws 70 to 145 A for some 20 us, through Q1's own diode\n(sim/plug_in.py: computed, over leads of 0.15 to 1 uH). The first\nchoice stood 60.\nA diode in its place would do against a pack turned round, and lose\nhalf a volt all day: half a watt at 1.1 A. This channel loses a\nfiftieth of one."
-		(exclude_from_sim no)
-		(at 157.48 191.77 0)
-		(size 96.52 22.86)
-		(margins 0.9525 0.9525 0.9525 0.9525)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(fill
-			(type color)
-			(color 219 234 254 1)
-		)
-		(effects
-			(font
-				(size 1.6 1.6)
-			)
-			(justify left top)
-		)
-		(uuid "f541545c-b4da-b058-43d9-e119ed1381a1")
 	)
 	(junction
 		(at 81.28 96.52)

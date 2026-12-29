@@ -73,7 +73,7 @@ def draw(root, c, sheets, pages):
     for name, words in (("receiver_1", "I and Q: %s for 300 m" % N.tone(300)),):
         p = mid(name, "l", 0.62)
         root.text(p[0] - 22.0, p[1] + 3.81, "tones", size=1.5, color=DC)
-    a, b = mid("oscillator", "b", 0.3), mid("synthesizer", "b", 0.7)
+    a, b = mid("oscillator", "b", 0.38), mid("synthesizer", "b", 0.7)
     path(root, [a, (a[0], a[1] + 7.62), (b[0], a[1] + 7.62), b])
     root.text(b[0] + 3, a[1] + 6.4, "a sample back, to lock it", size=1.5, color=RF)
     xm = 205.74                                            # the mixers' oscillator, down between the columns
@@ -102,7 +102,7 @@ def draw(root, c, sheets, pages):
     path(root, [p, (at["connector"][0] + 71.12, p[1])], DC)
     q = mid("baseband_2", "l", 0.62)
     path(root, [q, (109.22, q[1]), (109.22, 210.82), (96.52, 210.82)], DC)
-    s = mid("connector", "t", 0.3)
+    s = mid("connector", "t", 0.4)
     path(root, [s, (s[0], at["synthesizer"][1] + 50.8)], CT)
     root.text(s[0] + 2, 146.0, "ramp trigger, serial lines", size=1.5, color=CT)
     return out + sch.done()

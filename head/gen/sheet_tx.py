@@ -8,7 +8,7 @@ from sch_blocks import pi_pad
 G = 2.54
 PAPER = "A3"
 TITLE = "the transmitter"
-SAYS = "A step attenuator, an amplifier of up to 0.6 W, a harmonic filter, and a switch: to the H antenna, the V antenna or a dummy load."
+SAYS = "A step attenuator, an amplifier of 1 W, a harmonic filter, and a switch: to the H antenna, the V antenna or a dummy load."
 
 
 def draw(c):
@@ -16,7 +16,7 @@ def draw(c):
     y = 104.14
     x = 27.94
     section(15.24, 43.18, 134.62, 168.91, "SET THE POWER", "8 dB away  ->  0 to 31.75 dB more")
-    section(137.16, 43.18, 312.42, 168.91, "AMPLIFY", "a milliwatt  ->  up to 0.6 W")
+    section(137.16, 43.18, 312.42, 168.91, "AMPLIFY", "a milliwatt  ->  up to 1.2 W")
     section(314.96, 43.18, 403.86, 168.91, "TAKE THE HARMONICS OFF")
     section(137.16, 171.45, 297.18, 284.48, "CHOOSE WHERE IT GOES")
     port(x, y, "TX_A", face="left", shape="input")
@@ -116,9 +116,9 @@ def draw(c):
     note(259.08, 53.34, "U12, QPA9501: 32 dB, 4.9 to 5.9 GHz. DET is its own detector, read slowly over I2C.\n"
          "- 10 uF at each end carry the step when it is keyed; 220 pF behind 2 ohm keep them from ringing.", cols=44)
     warn(140.97, 144.78, "NEVER LESS ATTENUATION THAN GIVES 250 mW ON THIS VERY BOARD\n"
-         "From part to part its gain is 29.5 to 36 dB: 4 dB on one board, 14 on another. 1 us of silence at its input before PA_EN changes. Moving air whenever the board has power.", cols=70)
+         "From part to part its gain is 29.5 to 36 dB: 4 dB on one board, 14 on another. Silence at its input from 1 us before PA_EN changes to 1 us after. Moving air whenever the board has power.", cols=70)
     why(317.5, 53.34, "WHY A FILTER HERE\n"
-        "An amplifier bends the wave, and a bent wave also holds 11.6 and 17.4 GHz, where we have no leave to send. 33 dB off the second, 22 off the third, for 0.8 dB of the power. It stands "
+        "An amplifier bends the wave, and a bent wave also holds 11.6 and 17.4 GHz, where we have no leave to send. 33 dB or more off the second, 22 off the third, for 0.8 dB of the power. It stands "
         "before the switch, so that one serves both antennas.", cols=50)
     note(317.5, 132.08, "FL2, LFCN-6000+: its short way to ground is what makes it a filter, so its two ground pads have vias beside them. It bears 9 W.", cols=50)
     why(140.97, 187.96, "WHY ONE TRANSMITTER\nAND A SWITCH\n"
@@ -127,7 +127,7 @@ def draw(c):
     note(140.97, 248.92, "U13, PE42442, 33 dBm.\nSEL1 SEL0: 00 dummy load (at rest), 01 H, 10 V, 11 spare.\nR1301: it wants 0 V on its microwave pins.", cols=40)
     warn(241.3, 261.62, "THE SPARE THROW NEVER WITH THE AMPLIFIER ON\nR1302 bears a sixteenth of a watt. The controller's logic refuses.", cols=48)
     why(17.78, 175.26, "WHY NOTHING IS SENT UNTIL IT IS TOLD\n"
-        "Three things keep a fresh or unplugged board silent, and any one would do: PA_EN lies low through 10 k, the attenuator wakes at 31.75 dB, the switch rests on the dummy load.\n"
+        "Three things keep a fresh or unplugged board silent: PA_EN lies low through 10 k, which would do by itself; the switch rests on the dummy load; the attenuator wakes at 31.75 dB, which leaves 0.4 mW.\n"
         "A radar that wakes sending also sends with no antenna on it, and with a hand at the jack.", cols=66, size=1.6)
     note(17.78, 223.52, "HOW A SWEEP IS KEYED (docs/HEAD_INTERFACE.md)\n"
          "- RAMP_FLAG falls: attenuator to 31.75 dB, 1 us, PA_EN low.\n"
@@ -136,5 +136,5 @@ def draw(c):
          "- 8 us before the next trigger the attenuator returns to its setting.\n"
          "All of it inside the 100 us between two sweeps.", cols=66, size=1.6)
     why(302.26, 175.26, "WHY 0.1 W IS ENOUGH\n"
-        "A spot 1 km away is lit by some 4,000 sweeps on the way past and heard for a millisecond in each. Added in step they lift it 71 dB over the noise of one sample. More power also makes "
+        "A spot 1 km away is lit by some 4,000 sweeps on the way past and heard for a millisecond in each. Added in step they raise its echo by 71 dB against the noise. More power also makes "
         "the transmitter's own leakage louder, and its noise with it: from 250 to 630 mW buys 1.5 dB of image, not 4 (docs/SYSTEM.md).", cols=54, size=1.5)

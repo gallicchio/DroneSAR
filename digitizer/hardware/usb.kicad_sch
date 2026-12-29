@@ -8826,10 +8826,10 @@
 		)
 		(uuid "82b4c375-a79f-918a-28aa-e06461e506db")
 	)
-	(text_box "VBUS\n4.4 to 5.5 V: used for the\nreset and nothing else"
+	(text_box "VBUS\n4.4 to 5.5 V: it lifts the\nreset, and nothing here runs\nfrom it"
 		(exclude_from_sim no)
 		(at 78.74 58.42 0)
-		(size 30.48 8.89)
+		(size 33.02 10.16)
 		(margins 0.9525 0.9525 0.9525 0.9525)
 		(stroke
 			(width 0)
@@ -8845,7 +8845,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "90dee79e-3d15-5b25-aa92-cbc23e0b1632")
+		(uuid "9fcf7d27-50ba-55cc-3f3c-da46fb143720")
 	)
 	(text_box "DO and DI share one line: behind 2.2 k the\nchip can win over the memory. R5102 lifts DO\nitself; behind the 2.2 k a zero would not come\nunder the 0.8 V that the chip asks."
 		(exclude_from_sim no)
@@ -8931,10 +8931,10 @@
 		)
 		(uuid "e52dd23b-4474-a5ac-d9e3-75ec990f0c66")
 	)
-	(text_box "WHY THREE THINGS HERE ARE NOT AS ON ECP5-2ADC-2DAC\nThat board had three mistakes in this corner. Its chip never attached, for two\nreasons: 1.8 V on pins that want 3.3, and D+ and D- exchanged. And the memory's\npull-up stood on the wrong side of the 2.2 k, which nobody noticed until this\nboard was reviewed. A board that has been used is the best reviewer of the next\none."
+	(text_box "WHY THREE THINGS HERE ARE NOT AS ON ECP5-2ADC-2DAC\nThat board had three mistakes in this corner. Until it was mended its chip never\nattached, for two reasons: 1.8 V on pins that want 3.3, and D+ and D- exchanged.\nAnd the memory's pull-up stood on the wrong side of the 2.2 k, which nobody\nnoticed until this board was reviewed. A board that has been used is the best\nreviewer of the next one."
 		(exclude_from_sim no)
 		(at 17.78 232.41 0)
-		(size 129.54 19.05)
+		(size 128.27 19.05)
 		(margins 0.9525 0.9525 0.9525 0.9525)
 		(stroke
 			(width 0)

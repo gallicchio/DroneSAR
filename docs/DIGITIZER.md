@@ -66,7 +66,7 @@ Many of the loads behind that are estimates, marked in the script.
 - **It starts at 9.8 V and stops at 8.8**, with the worst part its sheet allows at 11.1 V, so every board starts on an empty 4S pack (12.0 V). Until the reviews of 2026-12-25 the worst one would have asked 12.1.
 - **Pin 40 of the head's connector is the battery, always live.** F2 holds 50 mA and trips at 150. A 100 ohm resistor stood there first: a short would have put 6.8 W into it, and the head has 100 ohm of its own behind the pin.
 - **Q1 has to survive a pack pushed on to the plug, not only a pack the wrong way round.** The empty 100 uF behind it draws 70 to 145 A for some 20 microseconds through its diode in likely cases (`sim/plug_in.py`,
-  over leads of 0.15 to 1 uH; a bare corner gives 288). The AOD409 that stood here is rated for 60 A in pulses; the SQD50P06-15L (Vishay, same package and pins, 65 cents more) for 200. Two reviews had looked at Q1 with a steady current. The other
+  over leads of 0.4 to 1 uH, 30 cm of wire and more, with C101's losses at 0.1 ohm or more; a bare corner, 0.15 uH and no losses, gives 288). The AOD409 that stood here is rated for 60 A in pulses; the SQD50P06-15L (Vishay, same package and pins, 65 cents more) for 200. Two reviews had looked at Q1 with a steady current. The other
   way is a slow start by its gate: more parts, and the diode conducts before the gate has any say. Changed 2026-12-26, before anything was ordered.
 - **The three coils saturate before their converters' current limits act** (L1 5.5 A, the limit 6.3 to 8.3; L2 2.4 to 3.0 and L3 4 to 5, the limits 3.7 to 5.1): only with a supply shorted on the board. They are moulded, so their inductance
   sags and does not collapse, and the limits still act cycle by cycle. In use L1 peaks at 3.3 A, and L2 and L3 carry 1.0 A and half their ripple. Larger coils would cost height under the head. Kept.
@@ -81,7 +81,7 @@ Many of the loads behind that are estimates, marked in the script.
 ## FPGA and what leaves the board
 
 LFE5U-25F in the 256-ball package, as on ECP5-2ADC-2DAC. `digitizer/gen/fpga.py` says which signal is on which ball, and why each bank has the voltage
-it has. All lines that leave the board are on the top side, the one side that may be driven while the FPGA has no supply.
+it has. The lines to the head, to the satellite receiver and to the autopilot are on the top side, which may be driven while the FPGA has no supply; the plugs for the bench (JTAG, serial) are elsewhere.
 
 | block | choice | why, and the trade-off |
 |---|---|---|

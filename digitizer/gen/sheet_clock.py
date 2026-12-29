@@ -10,7 +10,7 @@ SAYS = "The head's 50 MHz, copied to both converters and the FPGA; the converter
 def draw(c):
     title(20.32, 20.32, "One clock: what samples and what counts run from the head's 50 MHz, so that every sample has a fixed place in the sweep")
     x, y = 45.72, 73.66
-    section(15.24, 43.18, 205.74, 187.96, "ONE CLOCK IN, FOUR ALIKE OUT")
+    section(15.24, 43.18, 205.74, 187.96, "ONE CLOCK IN, THREE ALIKE OUT")
     section(208.28, 43.18, 403.86, 187.96, "THE FPGA COUNTS BY IT", "and commands the converters")
     section(160.02, 190.5, 222.25, 248.92, "THE MIDDLE VOLTAGE")
     section(224.79, 190.5, 297.18, 248.92, "THE DRIVERS' SUPPLY")
@@ -43,7 +43,7 @@ def draw(c):
             q = xy(u, "OUT%s%d" % (s, k))
             W(q, (q[0] + 2 * G, q[1]))
             port(q[0] + 2 * G, q[1], "CK%s_%s" % (t, l), shape="output", size=1.0)
-        word(q[0] + 6.8 * G, q[1] - 1.5, "to receiver %d" % (k + 1))
+        word(q[0] + 5.6 * G, q[1] - 1.5, "to receiver %d" % (k + 1))
     # the bench's clock and the choice between the two, back from the FPGA
     y1, y2 = 149.86, 167.64
     q, r = xy(f, "TEST_CLK"), xy(u, "INP1")
@@ -113,13 +113,13 @@ def draw(c):
     note(17.78, 116.84, "U20, CDCLVD1204: two inputs, four outputs.\n- IN_SEL low is the head's clock.\n- 120 over 240 ohm brings the FPGA's 3.3 V down to 2.2, 1.2 k over 2.7 k to 2.3: "
          "its inputs may not pass its 2.5 V supply.\n- The second input is one wire, so its other leg rests on the chip's own reference.", cols=38)
     why(121.92, 154.94, "WHY A SECOND CLOCK, FROM THE FPGA\nSo that the board can be tried with no head on it. In use it is off.", cols=58)
-    note(266.7, 121.92, "The FPGA ends its pair outside, in R2006: its own termination wants a bank at 2.5 V, and this one is at 1.8 V for the converters.", cols=60)
+    note(266.7, 121.92, "The FPGA's pair ends outside it, in R2006, at the balls.", cols=60)
     note(266.7, 139.7, "SCLK and SDIO go to both converters, and each has a select of its own.", cols=60)
     warn(320.04, 139.7, "DRV_EN LOW IS OFF\nThe drivers must not push into converters that have no supply. R3003 holds them off until the FPGA runs.", cols=44)
     warn(266.7, 160.02, "THE SERIAL PORT IS SILENT WHILE RECORDING\nIts edges would be in the samples.", cols=50)
     sig(162.56, 238.76, "VOCM, 1.07 V: over the drivers' least of 1.0 V, within the converters' 0.5 to 1.3.", cols=44, size=1.27)
     note(227.33, 238.76, "A bead between the drivers and the logic's 3.3 V.", cols=40)
-    why(17.78, 193.04, "WHY THE CONVERTERS NEVER GET THEIR CLOCK FROM THE FPGA\n"
+    why(17.78, 193.04, "WHY THE FPGA DOES NOT CLOCK THE CONVERTERS IN FLIGHT\n"
         "A sample taken a little late is a sample of a little later signal. An FPGA's own clocks tremble by tens of picoseconds with whatever its logic is doing, and that tremble would be written into every sample. "
         "So the crystal on the head goes to the converters by way of one quiet chip, and the FPGA only listens to it.", cols=80, size=1.7)
     why(17.78, 233.68, "WHY THE HEAD'S CRYSTAL AND NOT ONE OF OUR OWN\n"

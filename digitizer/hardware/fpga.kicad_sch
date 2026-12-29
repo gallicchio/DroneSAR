@@ -6730,6 +6730,19 @@
 	)
 	(polyline
 		(pts
+			(xy 15.24 40.64) (xy 299.72 40.64) (xy 299.72 175.26) (xy 15.24 175.26) (xy 15.24 40.64)
+		)
+		(stroke
+			(width 0.25)
+			(type dash)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "31eb6a4d-c6b2-982b-019d-0486c154266a")
+	)
+	(polyline
+		(pts
 			(xy 15.24 176.53) (xy 134.62 176.53) (xy 134.62 271.78) (xy 15.24 271.78) (xy 15.24 176.53)
 		)
 		(stroke
@@ -6740,19 +6753,6 @@
 			(type none)
 		)
 		(uuid "a2db07ab-a6bb-9150-f70a-b0481e180a7a")
-	)
-	(polyline
-		(pts
-			(xy 15.24 41.91) (xy 299.72 41.91) (xy 299.72 175.26) (xy 15.24 175.26) (xy 15.24 41.91)
-		)
-		(stroke
-			(width 0.25)
-			(type dash)
-		)
-		(fill
-			(type none)
-		)
-		(uuid "e2b01eed-fd1b-bc54-a32f-604735defae0")
 	)
 	(text "OUT   usb: TDO"
 		(exclude_from_sim no)
@@ -6849,9 +6849,9 @@
 		)
 		(uuid "dd9a5ef8-5a40-e699-ca7a-3801b671e92d")
 	)
-	(text "IT LOADS ITSELF      memory  ->  FPGA"
+	(text "IT LOADS ITSELF      memory  ->  FPGA;  or a programmer on J7"
 		(exclude_from_sim no)
-		(at 17.78 48.26 0)
+		(at 17.78 46.99 0)
 		(effects
 			(font
 				(size 2 2)
@@ -6859,7 +6859,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "f43caa49-99b1-9b27-1352-281cddd51462")
+		(uuid "ef9df50d-5418-98f6-9b5b-623949827364")
 	)
 	(text_box "25 MHz"
 		(exclude_from_sim no)
@@ -6945,27 +6945,6 @@
 		)
 		(uuid "8345d22f-56a9-ff22-93a0-eccdd12394f7")
 	)
-	(text_box "WHY A SECOND CRYSTAL ON THE BOARD\nThe radar counts by the head's 50 MHz, and the head may be off, or\nnot there. Ethernet has to run all the same, and somebody has to\nnotice when the head's clock stops: this one does both, and touches\nno sample."
-		(exclude_from_sim no)
-		(at 17.78 238.76 0)
-		(size 90.17 13.97)
-		(margins 0.9525 0.9525 0.9525 0.9525)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(fill
-			(type color)
-			(color 219 234 254 1)
-		)
-		(effects
-			(font
-				(size 1.5 1.5)
-			)
-			(justify left top)
-		)
-		(uuid "c4fc4532-b428-b91f-672c-dce28797bf06")
-	)
 	(text_box "WHY JTAG HAS A PLUG AND THE USB CHIP\nThe USB chip is the easy way. The plug is the way that is left\nwhen the USB chip is what does not work."
 		(exclude_from_sim no)
 		(at 302.26 158.75 0)
@@ -7029,10 +7008,10 @@
 		)
 		(uuid "d81e7c64-762d-49a5-b778-38a4b6198677")
 	)
-	(text_box "WHY AN FPGA, AND THIS ONE\nFour converters pour out 350 megabytes a second, in step with the\nsweep, without a pause. A processor cannot promise that; wires and\ncounters can. The ECP5 is large enough, its tools are free and\nopen, and ECP5-2ADC-2DAC had proven this very wiring."
+	(text_box "WHY AN FPGA, AND THIS ONE\nFour converters pour out 350 megabytes a second, in step with the\nsweep, without a pause. A processor cannot promise that; wires and\ncounters can. The ECP5 is large enough, its tools are free and\nopen, and ECP5-2ADC-2DAC had proven its memory, JTAG and Ethernet."
 		(exclude_from_sim no)
 		(at 302.26 45.72 0)
-		(size 87.63 13.97)
+		(size 93.98 13.97)
 		(margins 0.9525 0.9525 0.9525 0.9525)
 		(stroke
 			(width 0)
@@ -7049,6 +7028,27 @@
 			(justify left top)
 		)
 		(uuid "e43d141e-5aa5-2e97-5f3d-52e17b26fff1")
+	)
+	(text_box "WHY THE FPGA HAS A CRYSTAL OF ITS OWN\nThe radar counts by the head's 50 MHz, and the head may be off, or\nnot there. Ethernet has to run all the same, and somebody has to\nnotice when the head's clock stops: this one does both, and touches\nno sample."
+		(exclude_from_sim no)
+		(at 17.78 238.76 0)
+		(size 90.17 13.97)
+		(margins 0.9525 0.9525 0.9525 0.9525)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill
+			(type color)
+			(color 219 234 254 1)
+		)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left top)
+		)
+		(uuid "f5862ce9-a9ed-d14f-ee5d-01cc886ac6bc")
 	)
 	(junction
 		(at 119.38 123.19)
