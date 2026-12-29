@@ -394,7 +394,7 @@ The echo's own arm is 600 m longer and nothing cancels there, but the echo is so
 Anyone who has built a homodyne detector, or a correlator fed from one local oscillator, knows this arrangement: noise common to both arms drops out, and what remains grows with the
 square of the difference in delay. Here it says how good the antennas must be. With the mixer's own dislike of a strong signal beside a weak one counted in
 ([`sim/level_plan.py`](sim/level_plan.py)), the receiver's 2.9 dB becomes 3.3 at 100 mW, 3.8 at 250 mW and 4.9 at 0.6 W: **the isolation between the panels has to be the power in dBm
-and some 33 dB more**, or the transmitter costs more than a decibel. That one line is why the pod has a fence, and why the first flights use a quarter of a watt and not all the amplifier has.
+and 32 dB more**, and even then the transmitter costs 1.1 dB of sensitivity. That one line is why the pod has a fence, and why the first flights use a quarter of a watt and not all the amplifier has.
 
 ### 6. One clock for everything
 

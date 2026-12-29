@@ -132,7 +132,6 @@ def say():
     _, sig, amp, adc = DF.noise(DF.VAL)
     top = v["tx"][-1][1]
     quiet_nf = L.cascade(L.RX)[0]
-    need = [next(i for i in range(40, 80) if L.leaky(p, i, TAU) < quiet_nf + 1.0) - p for p in (20, 24, 28)]
     return [
         ("the oscillator's power, mW", 10 ** (v["src"][0][1] / 10), "1.6 mW", None),
         ("after buffer and filter, mW", 10 ** (v["src"][3][1] / 10), "49 mW", None),
@@ -175,7 +174,8 @@ def say():
         ("noise figure at 100 mW, dB", L.leaky(20, ISOLATION, TAU), "3.3 at 100 mW", None),
         ("at 250 mW", L.leaky(24, ISOLATION, TAU), "3.8 at 250 mW", None),
         ("at all it can", L.leaky(top, ISOLATION, TAU), "4.9 at 0.6 W", None),
-        ("isolation over the power for 1 dB, dB", max(need), "33 dB", None),
+        ("what the leakage costs with isolation 32 dB over the power, dB", max(L.leaky(p, p + 32, TAU) - quiet_nf for p in (20, 24, 28)), "1.1 dB", None),
+        ("the rule in docs/SYSTEM.md: the power in dBm plus", 32, "32 dB more", 0),
         ("clock ticks from sweep to sweep", R.PRI * 50e6, "55,000", 0),
         ("the synthesizer multiplies its clock by", lp["times"], "116 and", None),
         ("bytes off the converters, million a second", dd["raw"], "350 million", None),
