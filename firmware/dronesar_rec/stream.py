@@ -13,6 +13,9 @@ SIZE, WORDS, RECORDS = 1344, 160, 80
 CLOCK, RATE = 50e6, 50e6 / 15
 SAMPLES, LOG, RAW = 1, 2, 3
 FLAGS = dict(sent=0, gate_all=1, gate_any=2, clipped=3, over=4, lost_before=5, up=8, pattern=9, last=11)
+# the flags of the 21 packets of a sweep that was sent with nothing cut or over, without its polarization (bits 7:6), as the gateware writes them: firmware/test/test_core.py holds them
+# against it. The sweep begins inside the first packet and ends inside the last. "sent" says that all was well when the packet ENDED, so the last one, which ends after the sweep, never has it
+PLAIN = (0x005,) + (0x007,) * 19 + (0x804,)
 RECORD = {1: "pps", 2: "imu_rates", 3: "imu_acc", 4: "gnss", 5: "autopilot", 6: "mark", 7: "event"}
 DELAY = -218.5                                       # sample k of a sweep belongs to input clock 15 k + DELAY after the sweep's first (dsp/ddc_design.py)
 
@@ -57,6 +60,11 @@ def sweeps(p, n_pkt=None):
     x = np.stack([s["iq"][i:i + n_pkt].reshape(-1, 4) for i in whole]).astype(np.float32) if whole else np.zeros((0, n_pkt * WORDS, 4), np.float32)
     f = np.stack([s["flags"][i:i + n_pkt] for i in whole]) if whole else np.zeros((0, n_pkt), "u2")
     return s["sweep"][whole], s["t_trig"][whole], np.stack([x[..., 0] + 1j * x[..., 1], x[..., 2] + 1j * x[..., 3]], -1), f
+
+
+def sent(flags):
+    """Of whole sweeps' flags, (sweep, packet): which went out with nothing wrong. The last packet is not asked, see PLAIN."""
+    return (flags[:, :-1] >> FLAGS["sent"] & 1).astype(bool).all(1)
 
 
 def missing(p):

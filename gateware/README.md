@@ -260,8 +260,9 @@ delay that is set, and is taken at the next edge, 11 ns later. The wires between
 |---|---|
 | `test/test_ddc.py` | the down-converter against `dsp/ddc_design.py`, bit for bit; seven planted faults |
 | `../firmware/test/test_net.py [fast] [prove]` | the network side played from Python: 177 things tried, broken frames and lost answers among them; twelve planted faults |
-| `../firmware/test/test_core.py [prove]` | the core with the models of the head, a motion sensor, a GNSS receiver: 26,880 samples, every header; the clock and the supply taken away in mid-sweep; twelve planted faults |
-| `../firmware/test/test_digi.py [prove]` | the whole digitizer among models of the converters, the monitors, the supply switch; thirteen planted faults |
+| `../firmware/test/test_core.py [prove]` | the core with the models of the head, a motion sensor, a GNSS receiver: 26,880 samples, every header; the clock and the supply taken away in mid-sweep; the motion sensor set by `dronesar_rec/motion.py` and running before the log begins; thirteen planted faults |
+| `../firmware/test/test_digi.py [prove]` | the whole digitizer among models of the converters, the monitors, the supply switch; a flight in small, `dronesar_rec/fly.py` from switch-on to switch-off; fourteen planted faults |
+| `../firmware/test/test_gnss.py` | the GNSS receiver's set-up and its raw file against a small model of the module: three rates it may come with, messages dropped by a slow line, one bit broken |
 | `../firmware/test/test_record.py` | the recorder against a stand-in for the board: holes counted, disks that pause, are too slow, are full; the pause without the second thread must lose packets, and does |
 | `../firmware/test/try_stream.py sim` | the bench board's trial, simulated first. With `--port` and `--ip`: the real one |
 
@@ -271,4 +272,5 @@ They need numpy, scipy and Verilator; `run_tests.sh` runs all but the planted fa
 
 - It has not met the digitizer's own converters: the delay of their clock (`0x17` = 87) is chosen from the data sheet, which gives one typical number. `digitizer.py`'s `eye()` measures which settings are right.
 - The board has not sent to a Raspberry Pi, only to a much larger computer. A Raspberry Pi 5 has recorded the same stream from a program that plays the board: [`../firmware/README.md`](../firmware/README.md#a-raspberry-pi-needs-no-drive).
+- The motion sensor and the GNSS receiver are models here: no register of either was ever written on a real part.
 - Nothing writes the configuration memory from the network; that is done over JTAG.

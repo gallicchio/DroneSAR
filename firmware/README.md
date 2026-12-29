@@ -9,6 +9,10 @@ with the gateware's own. Simulated, never yet run with a board.
 
 `dronesar_rec/record.py` writes the digitizer's stream to a file: 25.7 MB/s for two receivers, 1.5 GB a minute, 15 GB for ten minutes of flight. It is meant for a Raspberry Pi 5 on the aircraft. Python's standard library only.
 
+**A flight begins with [`dronesar_rec/fly.py`](dronesar_rec/fly.py)**, which calls the recorder in the right place of an order that matters: rails looked at, the head's supply, converters and drivers, the synthesizer, the motion sensor
+([`motion.py`](dronesar_rec/motion.py)), the GNSS receiver ([`gnss.py`](dronesar_rec/gnss.py)), the log, then the sweeps, into the dummy load unless told otherwise; twice a second a word that the host is still there; and at the end everything dark again. Then it reads its own file and says whether
+all is in it that a picture needs. These three want numpy (`sudo apt install python3-numpy`). What becomes of the file: [`../processing/`](../processing/README.md#from-a-recordings-own-records). Simulated with the whole digitizer; no board has run it.
+
 **One thread receives, a second one writes, and between them stands memory** (512 MB, 20 s of the stream). A disk pauses. The large computer that this was written on has a set of hard disks that stood still for up to 1.8 s in a 15 s
 recording, and a memory card has pauses of its own. With one thread for both, a pause of 1.5 s lost 25,000 packets in the test; with two it loses none. The price is that a power cut takes what still waits in memory, besides the last 32 MB,
 which are pushed out to the card once a second or so.

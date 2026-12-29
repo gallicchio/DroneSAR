@@ -20,7 +20,7 @@ sys.path[:0] = [HERE, os.path.dirname(HERE), G + "/dsp"]
 import ddc_design                                                               # noqa: E402
 import fastsim                                                                  # noqa: E402
 from dronesar_head import ctrl                                                  # noqa: E402
-from dronesar_rec import stream                                                 # noqa: E402
+from dronesar_rec import gnss, motion, stream                                                 # noqa: E402
 from dronesar_rec.udpbus import BusError, UdpBus                                # noqa: E402
 from wire import Sock, Wire                                                     # noqa: E402
 
@@ -139,6 +139,9 @@ def part_sweep(r):
     a, e = first, first + 2400
     need((bit(1) == (a >= rise) & (e <= fall)).all() and (bit(2) == (a < fall) & (e > rise)).all(), "the gate's marks: %s %s" % (bit(1) * 1, bit(2) * 1))
     need((bit(0) == (e < fall + 100)).all() or bit(0)[:20].all(), "sent: %s" % (bit(0) * 1))
+    ok = stream.sent(stream.sweeps(p)[3])
+    need(ok[1] and not ok[0], "the reader's rule takes the sweeps %s as sent; the first after a start is not, the second is" % ok.tolist())
+    need([int(v) & ~(3 << 6 | 1 << 3 | 1 << 4 | 1 << 5) for v in fl] == list(stream.PLAIN), "a sweep's flags are not what stream.py has: %s" % ["%03X" % v for v in fl])
     need((bit(11) == (s["index"] == 20)).all() and (s["n"] == 160).all(), "the last packet's mark")
     pol = [int(p[(p["type"] == 1) & (p["sweep"] == k)]["flags"][5]) >> 6 & 3 for k in n]
     need(all(a != c and {a, c} == {1, 2} for a, c in zip(pol[1:], pol[2:])), "the antennas: %s" % pol)
@@ -284,18 +287,9 @@ def part_log(r):
     r.program()
     r.rbus.write(0x0210, 1)
     b.many([("w", 0x0134, 100), ("w", 0x0138, 100), ("w", 0x0144, 2), ("w", 0x0104, 2)])
-    # the motion sensor by hand
-    def imu(read, reg, val=0):
-        b.write(0x0148, read << 15 | reg << 8 | val)
-        for _ in range(20):
-            v = b.read(0x0148)
-            if not v & 0x100:
-                return v & 0xFF
-        raise AssertionError("the motion sensor's command does not end")
-    need(imu(1, 0x0F) == 0x6B, "who are you: %02X" % imu(1, 0x0F))
-    imu(0, 0x10, 0xA5)
-    need(imu(1, 0x10) == 0xA5, "a register written and read")
-    imu(0, 0x0D, 1)
+    nap = lambda s: w.wait(min(s, 20e-6))                                       # noqa: E731
+    motion.start(b, nap)                                                        # who it is, every register written and read back
+    w.wait(3e-3)                                                                 # the sensor's INT1 is up, unread, before the log begins: no edge will come
     r.go(2 | 0x20)
     said = {"gnss": b"$GNGGA,not a real one*00\r\n" + bytes(range(256))[::9], "autopilot": bytes([0xFD, 9, 0, 0, 0xFF, 0x55, 0xAA])}
     pulses = []
@@ -306,11 +300,13 @@ def part_log(r):
         if k % 9 == 4:
             pulses.append(w.x(4))
             w.wait(20e-6)
-    for c in b"HELLO, receiver":
-        b.write(0x013C, c)
+    told = gnss.settings(**gnss.FLIGHT)
+    gnss.send(b, told, lambda s: w.wait(50e-6))
     w.wait(7e-3)
     b.write(ctrl.CTRL, 0)
     w.wait(1.2e-3)
+    late = b.read(0x014C) >> 16
+    need(late == 1, "%d of the motion sensor's readings counted as late, not the first alone" % late)
     b.write(0x0104, 0)
     w.wait(0.6e-3)
     p = r.packets()
@@ -331,12 +327,12 @@ def part_log(r):
         n = x[2][0]
         need(x[2] + y[2][:6] == bytes((n + 16 * k) & 0xFF for k in range(14)) and y[2][6] == 7, "the motion sensor's numbers: %s %s" % (x[2].hex(), y[2].hex()))
     seen = [x[2][0] for x in a]
-    need(seen == list(range(seen[0], seen[0] + len(seen))) and w.x(11) - len(a) <= 1, "sets of numbers %s of %d" % (seen, w.x(11)))
-    d = np.diff([x[1] for x in a])
+    need(seen == list(range(seen[0], seen[0] + len(seen))) and seen[0] <= 3 and w.x(11) - seen[-1] <= 1, "sets of numbers %s of %d" % (seen, w.x(11)))
+    d = np.diff([x[1] for x in a])[1:]                                          # the first was found standing: its time is when it was found
     need((np.abs(d - 60000) < 1700).all(), "INT1's times: %s apart" % d)
     need(w.x(8) == 0, "the motion sensor's wires moved %d times during a sweep" % w.x(8))
     heard = bytes(iter(lambda: w.x(14), 256))
-    need(heard == b"HELLO, receiver", "the GNSS receiver heard %r" % heard)
+    need(heard == told and len(told) > 64, "the GNSS receiver heard %r" % heard)
     need(b.read(0x0158) == 0, "characters without a stop bit")
     return len(rec)
 
@@ -398,7 +394,8 @@ def job(prog, part):
         w.close()
 
 
-FAULTS = [("core", "sweep", "the receivers exchanged", "{oq2, oi2, oq1, oi1};", "{oq1, oi1, oq2, oi2};"),
+FAULTS = [("imu", "log", "an INT1 that was up before the log is never read", "(!i1[2] || &up)", "!i1[2]"),
+          ("core", "sweep", "the receivers exchanged", "{oq2, oi2, oq1, oi1};", "{oq1, oi1, oq2, oi2};"),
           ("core", "sweep", "sample 0 a clock late", "if (start_at == 16'd0) begin start <= 1'b1; st_run <= 1'b0; end", "if (1'b0) begin start <= 1'b1; st_run <= 1'b0; end"),
           ("pkt_samples", "sweep", "a square lost at each packet's end", "(full ? 44'd0 : p1_now) + ((yv & ~ys) ?", "(full ? 44'd0 : p1_now) + ((yv & ~ys & ~full & (n != 8'd0)) ?"),
           ("pkt_samples", "raw", "over-range counted at another channel", "g_ov[i] <= ov[i];", "g_ov[i] <= ov[i ^ 1];"),

@@ -21,7 +21,7 @@ import ddc_design                                                               
 import fastsim                                                                  # noqa: E402
 import test_core                                                                # noqa: E402
 from dronesar_head import ctrl                                                  # noqa: E402
-from dronesar_rec import digitizer as D, stream                                 # noqa: E402
+from dronesar_rec import digitizer as D, fly, gnss, stream                                 # noqa: E402
 from dronesar_rec.udpbus import BusError, UdpBus                                # noqa: E402
 from wire import Sock, Wire                                                     # noqa: E402
 
@@ -272,6 +272,44 @@ def part_hot(r):
     return 7
 
 
+def part_flight(r):
+    """fly.py from switch-on to switch-off: H and V in turn, the motion sensor's records beside the sweeps, and everything dark at the end."""
+    w = r.w
+    gnss.MAY_BE = (gnss.BAUD,)                                                  # the other rates are test_gnss.py's: here each takes minutes
+    f = fly.Flight(r.bus, sleep=lambda s: w.wait(max(1e-6, min(s, 20e-3) * 1e-3)))
+    ask = f.d.rail
+
+    def rail(name):                                                             # the model's monitors have one voltage for all inputs: before each reading, the right one
+        w.x(15, (D.RAILS[name][0] == 0x49) << 31 | round((D.RAILS[name][3] or 1.0) / D.RAILS[name][2] / 4.096 * 32768))
+        return ask(name)
+    f.d.rail = rail
+    f.wake(verify=False, least_db=4)
+    need(w.x(4) >> 16 == 0 and f.h.status()["transmitted"] == 0, "something was transmitted while it woke")
+    UdpBus("10.0.0.2", sock=r.rec, timeout=400e-6).write(0x0210, 1)
+    f.listen()
+    w.wait(2.6e-3)
+    f.sweep(10, ("H", "V"))
+    w.wait(2.4e-3)
+    f.kick()
+    w.wait(2.4e-3)
+    s = f.h.status()
+    need(s["transmitted"] >= 3 and not s["faults"] and s["att_db"] == 10, "in the middle of it: %s" % s)
+    wrong = f.rest()
+    need(not wrong, "at the end: %s" % wrong)
+    need(w.x(3) & 0xF == 0 and w.x(4) & 0x1FF == 0, "something is still on")
+    w.wait(1.2e-3)
+    p = stream.packets(b"".join(g.data for g in w.take("udp", r.rec.port) if len(g.data) == stream.SIZE))
+    n, t, _, flags = stream.sweeps(p)
+    sent = stream.sent(flags)
+    to = (flags[sent, 0] >> 6 & 3).tolist()
+    need(len(to) >= 3 and sent[1:].all() and all({a, b} == {1, 2} for a, b in zip(to, to[1:])), "%d sweeps, sent %s, into %s" % (len(n), sent.tolist(), to))
+    rec = stream.records(p)
+    k = [x[1] for x in rec if x[0] == "imu_acc"]
+    need(len(k) >= 4 and min(k) < t[0] < max(k) and stream.missing(p) == (0, 0), "%d readings of the motion sensor, the first %d clocks before the first sweep" % (len(k), t[0] - min(k) if k else 0))
+    need(w.x(5) == 0, "%d rules broken at the head" % w.x(5))
+    return len(n) + len(k)
+
+
 def part_eye(r):
     """The model's converters answer after 3 ns; the real ones may be earlier or later. For the setting that is meant, and for others: which times are caught right?"""
     w, d = r.w, r.d
@@ -320,6 +358,7 @@ FAULTS = [
     ("order", "house", "a fault that nobody keeps", "if (&f_n) tripped <= 1'b1;", ""),
     ("hot", "house", "one hot reading believed at 89 C", "HOT = 8'd45", "HOT = 8'd44"),
     ("hot", "house", "the supply off with the lines", "off == 12'd2500", "off == 12'd2"),
+    ("flight", "imu", "an INT1 that was up before the log is never read", "(!i1[2] || &up)", "!i1[2]"),
     ("order", "house", "the head on while the bench clock runs", " || (wdata[0] && clk_sel)", ""),
 ]
 

@@ -47,27 +47,29 @@ _G = {}                                                 # what the worker proces
 
 
 # ---------------------------------------------------------------- the ideal echoes
-def tones(P, S, xs, h=R.H, m=4 * R.N, chunk=404):
+def tones(P, S, xs, h=R.H, m=4 * R.N, chunk=404, ys=None):
     """tutorial/radar.py's `samples` over a longer time: the same `_tones`, asked for twice as fine a grid, which keeps its kernel exact twice as far from the sweep's
     middle. -> (channel, sweep, NS) in root-watts at the jack; sample k is 1.25 us x (k + N0S) after the sweep's first, and the tones run on beyond the sweep's ends.
-    `python3 processing/checks.py tones` holds it against a direct sum."""
-    r = np.sqrt((R.Y0 + P[:, 1]) ** 2 + (h - P[:, 2]) ** 2)
+    `python3 processing/checks.py tones` holds it against a direct sum. ys, h: how far aside and how high the drone was at each sweep, or one height for all."""
+    h, ys = np.broadcast_to(np.asarray(h, float), (len(xs),)), np.zeros(len(xs)) if ys is None else np.asarray(ys, float)
+    r = np.sqrt((R.Y0 + P[:, 1]) ** 2 + (h.mean() - P[:, 2]) ** 2)
     a = (S.T * (math.sqrt(R.PT * R.LAM ** 2 / (4 * math.pi) ** 3) / r ** 2)).astype(np.complex128).copy()
     n = np.arange(N0S, N1S) - R.N // 2
     z = np.sqrt(R.KB ** 2 - (math.pi * R.KW * n / m) ** 2 + 0j)
     window = (R.KW * np.sinh(z) / z / np.i0(R.KB)).real
     out = np.empty((a.shape[0], len(xs), NS), np.complex64)
     for k in range(0, len(xs), chunk):
-        t = np.fft.ifft(R._tones(np.asarray(xs[k:k + chunk], float), np.zeros(len(xs[k:k + chunk])), np.full(len(xs[k:k + chunk]), float(h)), P, a, m), axis=2) * m
+        t = np.fft.ifft(R._tones(np.asarray(xs[k:k + chunk], float), ys[k:k + chunk], np.ascontiguousarray(h[k:k + chunk]), P, a, m), axis=2) * m
         out[:, k:k + chunk] = t[:, :, n % m] / window
     return out
 
 
-def echoes(P, S, xh, xv):
+def echoes(P, S, xh, xv, off=None):
     """Both polarizations' echoes of scatterers P with the scattering amplitudes S (HH, HV, VV), without noise: H sent and heard at the H and the V jack (HH, VH),
-    V sent likewise (HV, VV), the panels' gains in."""
+    V sent likewise (HV, VV), the panels' gains in. off: a crooked flight's ((y, z) at the H sweeps, (y, z) at the V sweeps)."""
     gh, gx, gv = R.GH, math.sqrt(R.GH * R.GV), R.GV
-    return dict(eh=tones(P, S[:, :2] * np.array([gh, gx]), xh), ev=tones(P, S[:, 1:] * np.array([gx, gv]), xv), xh=xh, xv=xv)
+    (yh, zh), (yv, zv) = off if off is not None else ((None, R.H), (None, R.H))
+    return dict(eh=tones(P, S[:, :2] * np.array([gh, gx]), xh, zh, ys=yh), ev=tones(P, S[:, 1:] * np.array([gx, gv]), xv, zv, ys=yv), xh=xh, xv=xv)
 
 
 def ideal(r0=300.0, length=R.AP, quiet=False):
@@ -325,10 +327,11 @@ def nmea(body):
     return ("$%s*%02X\r\n" % (body, x)).encode()
 
 
-def log_packets(c_end, where, off=0):
+def log_packets(c_end, where, off=0, more=()):
     """The log as the digitizer would send it: a pulse at every second of the satellites' clock, counted by the head's, and 80 ms later the receiver's two sentences for that
-    second as its serial line brings them, eight bytes a record (gateware/rtl/pkt_log.v, serial_rec.v). -> [(clock count at which the packet leaves, its bytes)]"""
-    rec = []
+    second as its serial line brings them, eight bytes a record (gateware/rtl/pkt_log.v, serial_rec.v). more: other records, (clock, type, bytes), such as the motion sensor's (test_motion.py makes them).
+    -> [(clock count at which the packet leaves, its bytes)]"""
+    rec = list(more)
     first = int(math.ceil(float(when(0))))
     for k, sec in enumerate(range(first, int(math.floor(float(when(c_end)))) + 1)):
         c = int(round((sec - float(when(0))) * clock_rate()))
@@ -359,14 +362,16 @@ FAULTS = {"iq": "I and Q exchanged", "down": "the sweep's sign reversed (Q turne
           "pol": "H and V exchanged in the packets' flags", "second": "the GNSS receiver's sentences name the second after"}
 
 
-def write(res, path, lose=(), fault=None):
+def write(res, path, lose=(), fault=None, flight=None):
     """The flight's packets to `path` through the recorder's own writer, and the track beside it as `path`.track. lose: numbers of packets left out, as a cable would.
-    fault: one of FAULTS, planted for test_roundtrip.py. -> the recorder's own count of what it wrote."""
+    fault: one of FAULTS, planted for test_roundtrip.py. flight: a crooked one's (clock count of the first trigger, clocks of log after the last, the motion sensor's records):
+    then no track is written, since nobody would know it. -> the recorder's own count of what it wrote."""
     assert fault is None or fault in FAULTS
     case, iq = res["case"], res["iq"]
     n = len(iq)
     p = np.zeros((n, 21), DTYPE)
-    trig = T_FIRST + CH.PERIOD * np.arange(n, dtype=np.int64)
+    first, after, more = flight or (T_FIRST, int(1.2 * CH.FS), ())
+    trig = first + CH.PERIOD * np.arange(n, dtype=np.int64)
     idx = np.arange(21)
     p["magic"], p["type"], p["n"] = 0x31525344, stream.SAMPLES, stream.WORDS
     p["seq"] = np.arange(n * 21).reshape(n, 21)
@@ -374,25 +379,24 @@ def write(res, path, lose=(), fault=None):
     p["t_trig"] = trig[:, None]
     p["t"] = trig[:, None] + 2400 * idx                                 # as firmware/test/stand_in.py has it; the header's own delay is not modelled, and nothing reads it
     p["index"] = idx
-    gate_all, gate_any = (idx >= 1) & (idx <= 19), True                 # the flag is up from 20 us to 1000 us after the trigger
     pol = np.where((np.arange(n) % 2 == 0) != (fault == "pol"), CH.ctrl.ANTENNA["H"], CH.ctrl.ANTENNA["V"])
     F = stream.FLAGS
-    p["flags"] = (1 << F["sent"] | gate_all << F["gate_all"] | gate_any << F["gate_any"] | (idx == 20) << F["last"])[None] | (pol << 6)[:, None] \
+    p["flags"] = np.array(stream.PLAIN)[None] | (pol << 6)[:, None] \
         | res["cut"] << F["clipped"] | (res["over"].sum(2) > 0) << F["over"]
     p["over"] = np.minimum(res["over"], 255)
     p["power1"], p["power2"] = res["power"][..., 0], res["power"][..., 1]
     p["rise"] = int(round(CH.T_LEAD * CH.FS))
     p["att_qdb"] = int(round(4 * case.att))
-    p["status"] = 0x50                                                  # the amplifier on, LOCK
+    p["status"] = np.where(idx == 20, 0x10, 0x50)                       # the amplifier on, LOCK; the last packet ends after the sweep, with the amplifier off
     q = (np.roll(iq, 1, axis=1) if fault == "late" else iq).reshape(n, 21, stream.WORDS, 4)
     p["iq"] = q[..., [1, 0, 3, 2]] if fault == "iq" else q * np.array([1, -1, 1, -1], q.dtype) if fault == "down" else q
     p = p.reshape(-1)
-    c_end = int(trig[-1]) + int(1.2 * CH.FS)
+    c_end = int(trig[-1]) + after
     mid = RD.middle(CH.PLAN) * clock_rate()
     x0, v = res["xh"][0], (res["xv"][0] - res["xh"][0]) / (CH.PERIOD / clock_rate())
-    t0 = float(when(T_FIRST + mid))
+    t0 = float(when(first + mid))
     where = lambda t: (x0 + v * (t - t0), 0.0, R.H)                    # noqa: E731  a straight and steady flight, the tutorial's
-    logs = log_packets(c_end, where, off=int(fault == "second"))
+    logs = log_packets(c_end, where, off=int(fault == "second"), more=more)
     disk = record.Disk(path)
     lose, k = set(lose), 0
     t_pkt = p["t"]
@@ -408,14 +412,17 @@ def write(res, path, lose=(), fault=None):
         last = e
     disk.close()
     assert not disk.refused, "the recorder's memory was full"
+    y = disk.tally
+    told = dict(packets=y.n, log=y.log, lost=y.lost, dropped=y.dropped, written=disk.written)
+    if flight:
+        return told
     ts = np.arange(math.floor(float(when(0)) * 10) / 10, float(when(c_end)) + 0.2, 0.1)
     with open(path + ".track", "w") as f:
         f.write("# Where the antennas were: seconds of the UTC day, then metres along the flight, across it toward the scene, and up.\n"
                 "# SIMULATED by processing/twin.py: the tutorial's straight flight at %.4f m/s, %g m up; the scene's middle lies %.3f m across.\n" % (v, R.H, scene_y(case.r0)))
         for t in ts:
             f.write("%.3f %.6f %.6f %.6f\n" % ((t,) + where(t)))
-    y = disk.tally
-    return dict(packets=y.n, log=y.log, lost=y.lost, dropped=y.dropped, written=disk.written)
+    return told
 
 
 def make(case, path=None, workers=6, **kw):

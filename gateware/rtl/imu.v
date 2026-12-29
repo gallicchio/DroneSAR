@@ -3,6 +3,9 @@
 // When it raises INT1 the time is noted, and its status, temperature, three rates and three accelerations are read in one go (17 bytes, 27 us) **as soon as no sweep is being
 // received**: the wires switch 3.3 V beside the receivers, so they are still while RAMP_FLAG is high. They become two records of the log: type 2 (temperature, rates) and
 // type 3 (accelerations, status), both with INT1's time. The host reads and writes single registers through `cmd` at the same quiet times.
+//
+// INT1 stays up until the sensor is read. If it was up before `auto` came, or a read went wrong and left it up, no edge would ever come again and the flight would have no
+// motion records: so an INT1 that has stood for 0.66 ms with nothing asked is read as well (its time is then late, and it is counted among the late ones).
 `timescale 1ns/1ps
 `default_nettype none
 module imu (
@@ -30,6 +33,7 @@ module imu (
     reg [15:0]  out, cw;
     reg [127:0] in;
     reg [3:0]   rest = 4'd0;
+    reg [14:0]  up = 15'd0;                     // clocks for which INT1 has stood with nothing asked
     initial begin sck = 1'b1; sdi = 1'b1; cs_n = 1'b1; has_a = 1'b0; has_b = 1'b0; cmd_busy = 1'b0; n_read = 16'd0; n_late = 16'd0; end
     always @(posedge clk) begin
         i1 <= {i1[1:0], int1}; so <= {so[0], sdo};
@@ -64,7 +68,8 @@ module imu (
                 if (ph == 4'd1 && left != (burst ? 8'd136 : 8'd16)) in <= {in[126:0], so[1]};     // two clocks later we take its
             end
             // (last, so that an edge on the very clock at which the read begins is not lost)
-            if (auto && i1[1] && !i1[2]) begin want <= 1'b1; t <= now[47:0]; if (want) n_late <= n_late + 16'd1; end
+            up <= (auto && i1[1] && !want && !run) ? up + 15'd1 : 15'd0;
+            if (auto && i1[1] && (!i1[2] || &up)) begin want <= 1'b1; t <= now[47:0]; if (want || &up) n_late <= n_late + 16'd1; end
             else if (!auto) want <= 1'b0;
         end
     end

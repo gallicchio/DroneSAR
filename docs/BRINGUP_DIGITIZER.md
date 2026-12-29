@@ -63,7 +63,12 @@ peak: the four channels alike to 0.1 dB and 1 degree. **One pair at a time, and 
 
 **8. The head on it.** Ohms first, as [BRINGUP.md](BRINGUP.md) says for its header, and both transmit jacks in 50 ohm. `HEAD_EN`, 30 ms, then the lines. From here it is the head's own list, with this board in the controller's place.
 
-**9. The satellites, before the pod flies.** The boards' 25 MHz crystals have a harmonic at 1575.0 MHz, 0.42 MHz from the GPS L1 carrier (the 63rd), and the head's 50 MHz one at 1600, inside GLONASS's band (the 32nd). GNSS module and
+**9. The three witnesses of the path, on the bench.** `python3 -m dronesar_rec.fly ADDRESS FILE --seconds 60` (from `firmware/`): everything in a flight's order, into the dummy load. Its last lines say whether time pulses, motion records and raw measurements are all there.
+- **The motion sensor's axes.** The pod level and at rest reads +9.8 m/s² along z (`processing/track.py`'s `records`; the board hangs face down, so the sensor itself reads -1 g). Nose down: x goes negative. The side with the antennas down: y goes negative. Any other answer: `motion.TO_POD` is wrong, before any flight.
+- **The GNSS receiver.** `python3 -m dronesar_rec.gnss FILE OUT.ubx`: ten epochs a second, none missing. No raw measurements at all: the module refused the message with its settings, which it does as a whole when its firmware does not know one of the keys (they are from HPG 1.32): ask it for its version with u-center.
+- Then the same on the aircraft with the propellers turning, held down: how much louder is the motion sensor than its sheet? `processing/flight.py` assumes three times, and still gives 1.2 mm with ten.
+
+**10. The satellites, before the pod flies.** The boards' 25 MHz crystals have a harmonic at 1575.0 MHz, 0.42 MHz from the GPS L1 carrier (the 63rd), and the head's 50 MHz one at 1600, inside GLONASS's band (the 32nd). GNSS module and
 antenna in their places on the aircraft, open sky, ten minutes each: signal strength (C/N0) of every satellite with the pod off, with it on, and with it transmitting into its loads. A loss of 1 to 2 dB is nothing. **5 dB or
 more on GPS L1 alone is the crystals**: move the antenna up and away first, then copper foil under it, then the lead's ferrite. Nothing on the boards was shown to do this; it is the one meeting of our clocks with a receiver
 that the flight depends on.

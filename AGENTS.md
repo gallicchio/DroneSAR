@@ -44,7 +44,7 @@ each step himself.
 | [`docs/DIGITIZER.md`](docs/DIGITIZER.md) | The second board: each choice with its trade-off, how its circuit was checked, the rules for its FPGA |
 | [`gateware/README.md`](gateware/README.md) | The head's controller and the digitizer's gateware in Verilog, the host's drivers in Python, the models they are tested against, what a real board showed and what the tests found |
 | [`docs/BRINGUP.md`](docs/BRINGUP.md) | The first head on the bench: ten steps, what each should show, what it means if it does not |
-| [`docs/BRINGUP_DIGITIZER.md`](docs/BRINGUP_DIGITIZER.md) | The first digitizer on the bench: five ways to break it, eight steps |
+| [`docs/BRINGUP_DIGITIZER.md`](docs/BRINGUP_DIGITIZER.md) | The first digitizer on the bench: five ways to break it, ten steps |
 | [`docs/MECHANICS.md`](docs/MECHANICS.md) | The pod: the three boards on each other, the head's heat plate, where the antenna panels stand, every lead, the weight, what is not known |
 | [`docs/ANTENNA.md`](docs/ANTENNA.md) | The antennas: what is asked, how many patches, how they are fed, what the field solver says so far |
 | [`docs/XBAND.md`](docs/XBAND.md) | The X-band head's plan: what changes at 10 GHz, which parts, what is not known. [`docs/reference/XBAND_PARTS.md`](docs/reference/XBAND_PARTS.md) and [`XBAND_RULES.md`](docs/reference/XBAND_RULES.md) are the surveys under it |
@@ -105,6 +105,10 @@ each step himself.
                                      **Run compare.py and fig_twin.py after a change of a level, a filter, the sweep or the leakage's delay (sim/level_plan.py TAU_LEAK)**; focus.py RECORDING TRACK: a real recording into an image
     python3 processing/flight.py     a flight in wind, what the receiver and the motion sensor write of it, and the track made of that: how far off (20 s; prove: planted faults)
     python3 processing/selfcal.py [test|table|bare WHAT|TRACK ...]    the track mended by the echoes (autofocus): the farm with nine tracks (3 min, its top says how to split it). Then tutorial/fig_track.py and anim_method.py selfcal
+    python3 processing/flown.py      a flight in wind from the air to the picture, with nothing handed over but the recording and the fixes (2.5 min; again: the recording made again); test_motion.py: the motion sensor from its place on
+                                     the board to the track, with planted faults (7 s). **Run both after a change of the packets, the reader, the sensor's settings or place, or the pod's antennas**; track.py RECORDING FIXES OUT.track: a real one's track
+    cd firmware && python3 -m dronesar_rec.fly ADDRESS FILE --seconds 60     a recording from switch-on to switch-off, into the dummy load unless told otherwise; check FILE: is all in it that a picture needs?
+                                     gnss RECORDING OUT.ubx: the receiver's raw file; python3 firmware/test/test_gnss.py: its set-up against a model (1 s). The motion sensor's settings and axes: motion.py
     python3 sim/propellers.py        the drone's own blades in front of its radar: how strong, at what frequency (5 s)
     python sim/torchbp_check.py      the same data through torchbp and its autofocus (its top says how to install it; 20 s)
     gateware/run_tests.sh            the head's controller, the host's drivers and the digitizer's gateware, simulated (7 min, numpy, scipy and Verilator for the digitizer's; all: the driver against the chips' models, 2 to 15 min more)

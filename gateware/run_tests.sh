@@ -35,6 +35,7 @@ EM=${EM:-$HOME/.local/micromamba/envs/em/bin/python}
 if [ -x "$EM" ] && command -v verilator > /dev/null; then
     run "the down-converter against its model" $EM test/test_ddc.py
     run "the network side" $EM ../firmware/test/test_net.py fast
+    run "the GNSS receiver's set-up" python3 ../firmware/test/test_gnss.py
     run "the digitizer's core" $EM ../firmware/test/test_core.py
     collect
     run "the whole digitizer" $EM ../firmware/test/test_digi.py

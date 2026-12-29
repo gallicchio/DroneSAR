@@ -9,12 +9,14 @@ the drone was then, and the Fourier transform that turns a sweep's samples into 
 Nothing here has met a real recording: the only ones there are come from twin.py and from firmware/test (the board's known pattern).
 """
 import os
+import re
 import sys
 
 import numpy as np
 
 import chain as CH
 from chain import stream
+from dronesar_rec import gnss                           # noqa: E402
 
 import radar as R                                       # noqa: E402  tutorial/radar.py: the focusing, and the frequency its phases are counted at
 
@@ -24,15 +26,18 @@ GUARD = ((CH.D.TAPS - 1) / 2 * CH.D.R1 + CH.D.ORDER * (CH.D.R1 - 1) / 2) / CH.FS
 
 class Recording:
     """A file of packets. `x[sweep, sample, receiver]` are the whole sweeps (one with a packet missing is left out, by stream.sweeps), `number`, `trigger` (clock
-    counts), `pol` ("H" or "V": what was sent) go with them; `pps`, `gnss` and `imu` are the log's."""
+    counts), `pol` ("H" or "V": what was sent) go with them; `pps`, `gnss` and `imu` are the log's. between: two seconds of the UTC day; then only the sweeps between them are
+    taken out of the file, and the log whole; log_only: no sweep at all. Five minutes of flight are 7.7 GB, twice that unpacked; the 8 s that see one place are 0.2."""
 
-    def __init__(self, path):
+    def __init__(self, path, between=None, log_only=False):
         raw = np.memmap(path, dtype=np.uint8, mode="r")
         self.cut = len(raw) % stream.SIZE               # bytes of a last packet that was not written whole (a power cut)
         p = self.packets = stream.packets(raw[:len(raw) - self.cut])
         self.lost, self.dropped = stream.missing(p)
-        self.number, self.trigger, self.x, flags = stream.sweeps(p)
-        s = p[p["type"] != stream.LOG]
+        log = p["type"] == stream.LOG
+        self._log(stream.records(p[log]))
+        s = p[:0] if log_only else p[~log] if between is None else p[self._window(p, log, between)]
+        self.number, self.trigger, self.x, flags = stream.sweeps(s)
         self.sample_packets = len(s)
         first = s[s["index"] == 0]
         first = first[np.isin(first["sweep"], self.number)]
@@ -40,11 +45,24 @@ class Recording:
         self.head = first[k] if len(first) else first   # the first packet's header of every whole sweep
         self.pol = np.array([POL.get(int(v), "?") for v in (flags[:, 0] >> 6 & 3)]) if len(flags) else np.zeros(0, "U5")
         bit = lambda b: (flags >> stream.FLAGS[b] & 1).astype(bool)              # noqa: E731
-        self.sent = bit("sent").all(1) if len(flags) else np.zeros(0, bool)      # the sweep went out and nothing had gone wrong
+        self.sent = stream.sent(flags) if len(flags) else np.zeros(0, bool)      # the sweep went out and nothing had gone wrong
         self.clipped, self.over, self.up = (bit(b).any(1) if len(flags) else np.zeros(0, bool) for b in ("clipped", "over", "up"))
         self.over_in = bit("over")[:, 1:-1].any(1) if len(flags) else np.zeros(0, bool)      # over the converter's range in a packet that lies wholly inside the sweep
         self.rise = self.head["rise"].astype(np.int64) if len(self.head) else np.zeros(0, np.int64)     # clocks from the trigger to the flag: the lead-in
-        rec = stream.records(p)
+
+    def _window(self, p, log, between):
+        """The sample packets of the sweeps triggered between two seconds."""
+        t = p["t_trig"]
+        if len(self.pps) < 2:
+            raise ValueError("without the receiver's pulses no second has a name: leave `between` away")
+        a, b = np.interp(between, self.seconds(self.pps[:, 0])[0], self.pps[:, 0].astype(float), left=-1, right=-1)
+        if min(a, b) < 0:
+            raise ValueError("the recording's pulses cover the seconds %.1f to %.1f of the day" % tuple(self.seconds(self.pps[[0, -1], 0])[0]))
+        return np.flatnonzero(~log & (t >= a) & (t < b))
+
+    def _log(self, rec):
+        self.trigger = np.zeros(0, np.int64)            # until the sweeps are read
+        self._said = None
         self.pps = np.array([(c, int.from_bytes(d, "little")) for n, c, d in rec if n == "pps"], dtype=np.int64).reshape(-1, 2)    # clock count, pulse number
         self.gnss = [(c, d) for n, c, d in rec if n == "gnss"]                   # (clock count of the first byte, bytes)
         self.autopilot = [(c, d) for n, c, d in rec if n == "autopilot"]
@@ -54,21 +72,20 @@ class Recording:
 
     # ------------------------------------------------------------ time
     def sentences(self):
-        """The GNSS receiver's NMEA sentences that carry a time of day: (clock count of the sentence's first byte, seconds of the UTC day, the sentence)."""
-        out, line, t0 = [], b"", None
-        for c, d in self.gnss:
-            for k, ch in enumerate(d):
-                if ch == 0x24:                          # $
-                    line, t0 = b"", c + k * 10 * 434    # a character is ten bits of 434 clocks at 115200 baud (gateware/rtl/core.v: GNSS_DIV)
-                line += bytes([ch])
-                if ch == 0x0A and t0 is not None:
-                    f = line.decode("ascii", "replace").strip().split(",")
-                    if len(f) > 1 and f[0][3:] in ("RMC", "GGA", "ZDA", "GLL") and nmea_ok(line):
-                        h = f[5 if f[0][3:] == "GLL" else 1]
-                        if len(h) >= 6 and h.replace(".", "").isdigit():
-                            out.append((t0, int(h[:2]) * 3600 + int(h[2:4]) * 60 + float(h[4:]), line.decode("ascii", "replace").strip()))
-                    line, t0 = b"", None
-        return out
+        """The GNSS receiver's NMEA sentences that carry a time of day: (clock count of the sentence's first byte, seconds of the UTC day, the sentence). They stand between its
+        raw measurements, which are bytes of any value."""
+        if self._said is None:
+            self._said = []
+            raw = b"".join(d for _, d in self.gnss)
+            at = np.cumsum([0] + [len(d) for _, d in self.gnss])
+            for m in re.finditer(rb"\$[A-Z]{2}(RMC|GGA|ZDA|GLL),[ -~]{4,120}\*[0-9A-F]{2}\r?\n", raw):
+                f = m.group().decode("ascii").strip().split(",")
+                h = f[5 if f[0][3:] == "GLL" else 1]
+                if nmea_ok(m.group()) and len(h) >= 6 and h.replace(".", "").isdigit():
+                    k = int(np.searchsorted(at, m.start(), "right")) - 1
+                    t0 = self.gnss[k][0] + (m.start() - int(at[k])) * 10 * round(CH.FS / gnss.BAUD)       # a character is ten bits
+                    self._said.append((t0, int(h[:2]) * 3600 + int(h[2:4]) * 60 + float(h[4:]), m.group().decode("ascii").strip()))
+        return self._said
 
     def seconds(self, clock):
         """Clock counts as seconds of the UTC day: counted between the receiver's pulses, each pulse named by the sentence that follows it. Without pulses the clock
@@ -110,7 +127,8 @@ class Recording:
             if len(d):
                 o.append("triggers %d to %d clocks apart; the flag rises %s clocks after them" % (d.min(), d.max(), "/".join(str(v) for v in np.unique(self.rise))))
             o.append("time by " + self.seconds(self.trigger)[1])
-        o.append("log: %d pulses, %d bytes from the GNSS receiver (%d sentences with a time), %d from the autopilot, %d readings of the motion sensor (not used here)" % (
+        o.append("the receiver: " + gnss.tell(b"".join(d for _, d in self.gnss)))
+        o.append("log: %d pulses, %d bytes from the GNSS receiver (%d sentences with a time), %d from the autopilot, %d readings of the motion sensor (track.py uses them)" % (
             len(self.pps), sum(len(d) for _, d in self.gnss), len(self.sentences()), sum(len(d) for _, d in self.autopilot), len(self.imu)))
         return o
 
