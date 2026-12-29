@@ -44,7 +44,7 @@ each step himself.
 | [`docs/DIGITIZER.md`](docs/DIGITIZER.md) | The second board: each choice with its trade-off, how its circuit was checked, the rules for its FPGA |
 | [`gateware/README.md`](gateware/README.md) | The head's controller and the digitizer's gateware in Verilog, the host's drivers in Python, the models they are tested against, what a real board showed and what the tests found |
 | [`docs/BRINGUP.md`](docs/BRINGUP.md) | The first head on the bench: ten steps, what each should show, what it means if it does not |
-| [`docs/BRINGUP_DIGITIZER.md`](docs/BRINGUP_DIGITIZER.md) | The first digitizer on the bench: five ways to break it, ten steps |
+| [`docs/BRINGUP_DIGITIZER.md`](docs/BRINGUP_DIGITIZER.md) | The first digitizer on the bench: five ways to break it, eleven steps |
 | [`docs/MECHANICS.md`](docs/MECHANICS.md) | The pod: the three boards on each other, the head's heat plate, where the antenna panels stand, every lead, the weight, what is not known |
 | [`docs/ANTENNA.md`](docs/ANTENNA.md) | The antennas: what is asked, how many patches, how they are fed, what the field solver says so far |
 | [`docs/XBAND.md`](docs/XBAND.md) | The X-band head's plan: what changes at 10 GHz, which parts, what is not known. [`docs/reference/XBAND_PARTS.md`](docs/reference/XBAND_PARTS.md) and [`XBAND_RULES.md`](docs/reference/XBAND_RULES.md) are the surveys under it |
@@ -55,6 +55,7 @@ each step himself.
 | [`docs/reference/FORSTEN_BLOG.md`](docs/reference/FORSTEN_BLOG.md) | His 14 radar posts, digested: what he built, measured and got wrong; and the parts his schematic names |
 | [`docs/reference/PRIOR_ART.md`](docs/reference/PRIOR_ART.md) | Other drone SARs, software, data and courses, each marked with how far it was checked |
 | [`docs/reference/REGULATORY.md`](docs/reference/REGULATORY.md) | What may be transmitted, under which rule, and the point still to confirm |
+| [`docs/SLIDES.md`](docs/SLIDES.md), [`docs/QUESTIONS.md`](docs/QUESTIONS.md) | For Jason's talks: every picture and film with what it says and two paths through them; what people ask afterwards, answered in a few lines each |
 | [`docs/TO_FETCH.md`](docs/TO_FETCH.md) | What only a person can fetch or settle |
 | [`CLAUDE_CODE_CHAT.md`](CLAUDE_CODE_CHAT.md) | Every prompt and response |
 
@@ -93,6 +94,7 @@ each step himself.
     $EM antenna/gen/boards.py        the panel's two boards from panel.py's numbers, KiCad's rules, the plotted copper and mask held against them (15 s); prove: seven planted faults
     nice -n 19 $EM antenna/sim/solve_panel.py whole NAME [drive=2]     the panel solved whole (20 min on two threads; its top lists the smaller pieces); couple.py: from panel to panel;
                                      join.py: what tolerances do; anchor.py: the solver against a measured antenna. **After a change of the panel run mech/build.py too**
+    nice -n 10 $EM sim/field/can.py run tx|rx|syn    a whole shield with its cover on: does the amplifier under it hear itself, at the box's own ring? (an hour or two on eight threads); show NAME; test (1 s)
     $EM sim/field/stretches.py list  the head's RF copper as laid, in windows, each pad a port (show NAME: what is solved; EM_THREADS=4 ... run NAME PORT: one drive, ten minutes and more; a port that falls between mesh lines stops it);
                                      results.py: the tables from what is stored in sim/em_lib/data/em3d; ref_land.py: a land against the maker's own test board; cascade.py: the harmonic filter joined to its copper.
                                      **After a change of a pad on an RF net solve its window again**; the report is docs/reviews/2026-12-28-field.md
@@ -103,6 +105,8 @@ each step himself.
     python3 processing/checks.py     its assumptions one by one: stop-and-go, the high-passes' phase, the filter's droop, I/Q error, lost packets, jitter, the slope (4 min); chain.py: the chain's numbers, each from its own script
     python3 processing/compare.py    the farm eight ways (300 m and 1 km, 100 and 250 mW, panels 57 and 45 dB apart; 25 min, kept in processing/build); table: the table again; fig_twin.py [cases]: docs/images/twin.png, twin_cases.png.
                                      **Run compare.py and fig_twin.py after a change of a level, a filter, the sweep or the leakage's delay (sim/level_plan.py TAU_LEAK)**; focus.py RECORDING TRACK: a real recording into an image
+    python3 processing/interference.py [table|test|look REC [between=SEC,SEC]]    other people's transmitters: found in the sweeps and weighed out of them, simulated with a suburb's and a campus's Wi-Fi and with our own clocks' tones (table: half an
+                                     hour, kept in processing/build; test: half a minute, planted faults); look: a recording made with nothing sent, who is in the band and what that costs. focus.py ... clean: a recording cleaned before it is focused
     python3 processing/flight.py     a flight in wind, what the receiver and the motion sensor write of it, and the track made of that: how far off (20 s; prove: planted faults)
     python3 processing/selfcal.py [test|table|bare WHAT|TRACK ...]    the track mended by the echoes (autofocus): the farm with nine tracks (3 min, its top says how to split it). Then tutorial/fig_track.py and anim_method.py selfcal
     python3 processing/flown.py      a flight in wind from the air to the picture, with nothing handed over but the recording and the fixes (2.5 min; again: the recording made again); test_motion.py: the motion sensor from its place on
@@ -155,19 +159,20 @@ each step himself.
     python3 tutorial/anim_circuit.py [whole air first mixer delay arrow wander lock bits packet fold chord sum]    its thirteen films: the whole radar in thirteen steps, one for each idea a first-time reader needs, why noise that both arms share cancels, and why adding in step lifts an echo out of the noise (docs/images/circuit/NAME.gif, docs/slides/NAME.mp4; a minute each).
                                      **Jason, 2026-12-28: explanations for people who meet these techniques for the first time come before detailed simulated results; the board gives them numbers and a destination**
     python3 tutorial/anim_method.py [pair slits selfcal]    the first tutorial's films drawn in the second's style: two things at one distance, told apart by the flight; from one echo by way of two slits to a lens; the drone's path found in the echoes (docs/images/sar/NAME.gif; two and six minutes)
+    python3 tutorial/fig_strangers.py    sweeps among Wi-Fi and clocks, and the farm as recorded, cut and weighed (docs/images/circuit/strangers.png, from what processing/interference.py keeps)
     python3 tutorial/fig_track.py    the farm with three beliefs about the path, before and after autofocus (docs/images/sar/tracks.png)
     $EM tutorial/board_shapes.py     the head's copper read from its KiCad file, by what each net carries. **Run it after the head's board changes**, then:
     python3 tutorial/fig_board.py [tour path five]; python3 tutorial/fig_layout.py [line opening cans heat gates]    the third tutorial's pictures (docs/images/board)
-    python3 tutorial/anim_board.py [journey line back walk_in load ring]    its films: one sweep's way round the board's own copper, lit in the order of its distance along the copper (docs/images/board/journey.gif, docs/slides/journey.mp4; two minutes);
+    python3 tutorial/anim_board.py [journey line back walk_in load ring threshold]    its films: one sweep's way round the board's own copper, lit in the order of its distance along the copper (docs/images/board/journey.gif, docs/slides/journey.mp4; two minutes);
                                      what a 50 ohm line is and what a pad on it does (line_wave.gif; a minute); where the current comes back in the plane and what a slot costs (back.gif, from
                                      python3 tutorial/return_current.py: a line over a piece of In1 solved from 100 Hz to 10 MHz, 2 min; test: its checks);
-                                     two dummy loads while the frequency climbs, from the stored solves (load.gif); one lid over everything, which rings, and three small ones, which do not in the band (ring.gif);
+                                     two dummy loads while the frequency climbs, from the stored solves (load.gif); one lid over everything, which rings, and three small ones, which do not in the band (ring.gif); an amplifier in a box that rings, trip by trip (threshold.gif);
                                      an echo's wave on receiver 1's copper from the jack to the mixer (walk_in.gif, three minutes; its field from $EM tutorial/echo_field.py, which needs
                                      sim/em_lib/data/em3d/anim_rx1.npz, 6 MB and not in git: `$EM sim/field/results.py anim rx` makes it from the stored solves). **Films share one folder,
                                      docs/slides: two may not have one name** (slides_index.py asks)
     python3 tutorial/slides_index.py docs/SLIDES.md: every picture and film with what it is there to say. **A new picture needs its row there**
     python3 tutorial/radar.py test   the simulated radar against a direct sum and the radar equation (5 s). Without test: the farm's samples and image; passes: sixteen heights
-    python3 tutorial/check_numbers.py    every number the three tutorials give, computed, and whether README.md still says so (10 s). **Run it after a change of the sweep, the antennas, the flight, a level
+    python3 tutorial/check_numbers.py    every number the three tutorials and docs/QUESTIONS.md give, computed, and whether the pages still say so (10 s). **Run it after a change of the sweep, the antennas, the flight, a level
                                      in the circuit, or the head's board**
 
 **There are three tutorials in `README.md`** (the method: "How a flight becomes an image"; the circuit: "How the circuit does it"; the board: "How the board is made for it") **and their scripts are in `tutorial/`**: `radar.py` (the farm, the samples, the focusing), `bounce.py` (waves on the ground, FDTD, checked

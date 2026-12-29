@@ -24,6 +24,12 @@ def refractivity(t, p=1013.0, e=10.0):
     return 77.6 * (p - e) / t + 72.0 * e / t + 3.75e5 * e / t ** 2
 
 
+def strangers(who, how):
+    """dB of noise in the image that other people's transmitters add, as recorded (raw) or cleaned (weigh): processing/interference.py's table."""
+    import json
+    return json.load(open(os.path.join(os.path.dirname(R.HERE), "processing", "results", "interference.json")))["cases"][who]["noise"][how]
+
+
 def say():
     quantum = h * F
     sent = P100 * T / quantum
@@ -41,6 +47,12 @@ def say():
         ("one degree in the air's temperature, mm in 300 m", abs(refractivity(289) - refractivity(288)) * 1e-6 * 300e3, "0.4 mm"),
         ("and in 1 km, mm", abs(refractivity(289) - refractivity(288)) * 1e-6 * 1e6, "1.3 mm"),
         ("the air's delay over 300 m, cm of path", refractivity(288) * 1e-6 * 300e2, "10 cm", 0.5),
+        ("noise that a suburb's Wi-Fi adds, dB", strangers("suburb", "raw"), "5.2 dB of noise to"),
+        ("what the cleaner leaves of it, dB", strangers("suburb", "weigh"), "0.2 are left after"),
+        ("a campus's, dB", strangers("campus", "raw"), "12.5, and"),
+        ("what is left of that, dB", strangers("campus", "weigh"), "2.9 are left. How"),
+        ("fifteen steady tones of -95 dBm, dB", strangers("clocks", "raw"), "4.7 dB of noise. They"),
+        ("what is left of them, dB", strangers("clocks", "weigh"), "0.4 dB are left."),
         ("what the Sun adds in the beam, K, at least", t_sun, "1.2 K"),
         ("the receiver's scatter in one second, K", sigma, "0.2 K"),
         ("thermal photons in a mode at 290 K", k * 290 / quantum, "about 1000", 60),

@@ -114,7 +114,7 @@ def zone(r0):
 # ---------------------------------------------------------------- a case
 class Case:
     def __init__(self, r0=300.0, p_dbm=20.0, isolation=None, tau=CH.TAU_LEAK, seed=1, echoes=True, thermal=True, leak=True, leak_noise=True, echo_noise=True,
-                 converter=True, iq=True, jitter=0.0, exact=False, length=R.AP, parts2=None, name=None):
+                 converter=True, iq=True, jitter=0.0, exact=False, length=R.AP, parts2=None, name=None, guests=None):
         self.r0, self.p_dbm, self.tau, self.seed, self.length = float(r0), float(p_dbm), tau, seed, length
         self.isolation = dict(CH.ISOLATION) if isolation is None else isolation if isinstance(isolation, dict) else {k: float(isolation) for k in CH.ISOLATION}
         self.echoes, self.thermal, self.leak, self.leak_noise, self.converter, self.iq = echoes, thermal, leak, leak_noise, converter, iq
@@ -122,6 +122,7 @@ class Case:
         self.jitter = jitter                            # s: every sweep begins so much early or late at random (gateware/README.md, "What writing and simulating it found", 5)
         self.exact = exact                              # no rounding anywhere: the converter and the FPGA's arithmetic as real numbers (for checks.py)
         self.parts2 = parts2                            # other values for the second receiver's digitizer parts: what tolerances do between H and V
+        self.guests = guests                            # other people's transmitters: guests(sweep, receiver) -> what they put on the jack through one period (interference.py)
         self.att = CH.ATT_FOR.get(self.p_dbm, 8.0 - (self.p_dbm - 20.0))
         self.name = name or "farm%d_%gdBm_%s%s" % (r0, p_dbm, "57dB" if isolation is None else "%gdB" % min(self.isolation.values()), "" if echoes else "_quiet")
 
@@ -193,7 +194,7 @@ def prepare(case, e):
     return g
 
 
-def analog(g, s, rng, parts=("echo", "leak", "noise")):
+def analog(g, s, rng, parts=("echo", "leak", "noise", "guests")):
     """One sweep (number s of the flight: even ones send H) as both converters' inputs, in their steps: (2 receivers, PERIOD) complex, I + jQ, sample 0 at the trigger."""
     case, n = g["case"], g["n"]
     sent, i = "HV"[s % 2], s // 2
@@ -224,6 +225,8 @@ def analog(g, s, rng, parts=("echo", "leak", "noise")):
             x += g["leak_f"][(sent, rx)]
             if phi is not None:
                 x += sf.fft(g["leak"][(sent, rx)] * 1j * phi)
+        if "guests" in parts and case.guests is not None:
+            x += sf.fft(case.guests(s, rx))
         if case.iq:
             x = g["alpha"] * x + g["beta"] * np.conj(np.roll(x[::-1], 1))
         if "noise" in parts and case.thermal:

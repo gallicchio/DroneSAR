@@ -32,8 +32,9 @@ million samples are added in step.
 | `flight.py`, `selfcal.py` | A flight in wind, its sensors' records and the track made from them; and the track mended by the echoes. [Below](#the-drones-path) |
 | `track.py` | The command: a recording's motion records and the receiver's fixes into the track that `focus.py` asks for |
 | `flown.py`, `test_motion.py` | A flight in wind from the air to the picture, with nothing handed over but the recording and the fixes; and the motion sensor alone, from its place on the board to the track, with four planted faults |
+| `interference.py` | Other people's transmitters and our own clocks: put into the model, found in a recording, weighed out of it. [Below](#somebody-elses-radio) |
 | `fig_twin.py` | The two pictures, with `tutorial/draw.py`'s colours and letters |
-| `results/` | What the last runs gave: `cases.md`, `cases.json`, `checks.json`, `flight.json`, `selfcal.json`, `selfcal_bare_*.json`, `flown.json` |
+| `results/` | What the last runs gave: `cases.md`, `cases.json`, `checks.json`, `flight.json`, `selfcal.json`, `selfcal_bare_*.json`, `flown.json`, `interference.json` |
 | `build/` | Scratch: recordings (205 MB each), images, the compiler's cache. git ignores it; `PROCESSING_BUILD` puts it elsewhere |
 
 ## The commands
@@ -42,7 +43,7 @@ million samples are added in step.
     python3 processing/twin.py [300 20 57] [quiet]       a recording of the farm: distance of its middle in m, dBm at the jack, dB between the panels (57: as computed for
                                                          each pair of jacks); quiet: nothing in front of the radar. -> processing/build/farm300_20dBm_57dB.rec and .rec.track (1 min, 205 MB)
     python3 processing/reader.py RECORDING               what is in a recording: sweeps, polarizations, losses, pulses, sentences
-    python3 processing/focus.py RECORDING TRACK IMAGE.npz [across=279.106] [sweep=plan|registers] [fill=1] [profiles=FILE.npz] [png]
+    python3 processing/focus.py RECORDING TRACK IMAGE.npz [across=279.106] [sweep=plan|registers] [fill=1] [profiles=FILE.npz] [clean] [png]
                                                          the image (20 s for the farm). Its top says the rest
     python3 processing/compare.py                        the eight cases -> results/cases.md (25 min the first time; then it only measures)
     python3 processing/checks.py [NAME ...]              tones ddc verilog stopgo filters droop transient quantize clutter iq lost jitter slope -> results/checks.json
@@ -53,6 +54,8 @@ million samples are added in step.
     python3 processing/track.py RECORDING FIXES OUT.track [heading=0] [base=no]       where the antennas were, from the recording's motion sensor and the fixes
     python3 processing/focus.py RECORDING OUT.track IMAGE.npz selfcal between=SEC,SEC png       one pass out of a long flight, with autofocus
     python3 processing/flown.py [again]                  a whole flight in wind, from the air to the picture (2.5 min); test_motion.py: the motion sensor's way alone (7 s)
+    python3 processing/interference.py [table]           the farm among other people's transmitters, as recorded and cleaned (half an hour the first time); test: half a minute, planted faults
+    python3 processing/interference.py look RECORDING    a recording made with nothing sent: who is in the band, how strong, what it would cost an image
     python3 processing/fig_twin.py [cases]               docs/images/twin.png (twin_cases.png), from compare.py's images
 
 They need numpy, scipy, numba and matplotlib (`python3` here has them; the `em` environment has no numba). `checks.py verilog` needs iverilog.
@@ -241,6 +244,42 @@ One path has one error, so autofocus finds it in the H sweeps' echoes and hands 
 
 `firmware/dronesar_rec/fly.py` is the order of a flight from switch-on to switch-off, into the dummy load unless told otherwise, simulated with the whole digitizer and its head. **All of it is simulation; the first real recording is still to come.**
 
+## Somebody else's radio
+
+Wi-Fi shares 240 of the sweep's 265 MHz, and the Raspberry Pi, the Ethernet and the clocks stand a hand's breadth from the receivers. `interference.py` asks what that does to the image, and takes out what it can.
+
+**Why it can be seen at all.** A transmitter stands still in frequency while the sweep runs past it. After the mixer a steady tone comes down through the receiver's band and out at the other side in some 12 us, a Wi-Fi channel in 80, and
+that short piece spreads evenly over all distances, as noise does. A transmitter as strong at the jack as the noise of the whole swept band, -87 dBm, doubles the image's noise. But the receiver listens to 3.3 MHz at a time, not to 265, and there
+the same transmitter stands up to 19 dB over the noise. **What is strong enough to spoil an image is strong enough to be seen in the sweep.**
+
+**How it is told from the ground.** The drone moves a centimetre between two sweeps of one polarization, so the ground looks nearly the same in both, and somebody else's radio does not. Each sweep is foretold from its six neighbours; what is left over
+is looked at in pieces of 4.8 us, singly and in runs of up to sixteen, the strongest first (radio astronomers' SumThreshold, [Offringa and others 2010](https://arxiv.org/abs/1002.1957), with neighbours in place of a smooth surface).
+
+**What is done about it.** Not cutting: a sweep with a gap answers one echo at many distances, and the farm's own echoes, 36 dB over the noise, then smear over the picture. The ground is worked out from everything that was measured, each sample
+trusted as far as it deserves, and stands in where the sweep was hit (a weighted least-squares fit, with the ground's own spectrum, read from the recording, as what is expected of it).
+
+The farm at 300 m, 100 mW, HH; how much noise the image has over what the receiver alone puts there:
+
+| who is there | samples hit | as recorded | **weighed** | cut, filled from six neighbours | cut, the holes left |
+|---|---|---|---|---|---|
+| nobody | 0.3 % | +0.0 dB | **+0.0 dB** | +0.0 dB | +0.7 dB |
+| a suburb's Wi-Fi: 45 transmitters, each on for 2 % of the time | 6.3 % | +5.2 dB | **+0.2 dB** | +1.2 dB | +21.7 dB |
+| a campus: 60 transmitters, each on for 3.5 % of the time | 20.3 % | +12.5 dB | **+2.9 dB** | +15.1 dB | +29.4 dB |
+| the pod's own computers: 15 steady tones of -95 dBm at the jack | 1.2 % | +4.7 dB | **+0.4 dB** | +0.4 dB | +0.8 dB |
+| the suburb and the tones together | 7.2 % | +7.1 dB | **+0.7 dB** | +1.5 dB | +21.8 dB |
+
+- **Of a suburb next to nothing is left; a campus still costs 3 dB.** The grass stands 35 dB over the noise at 300 m, so there even a campus as recorded would leave a picture. At 1 km, where it stands 19 dB over, the cleaning is what decides.
+- **Filling the holes matters more than finding the strangers.** The same bursts cut out and left empty are far worse than the bursts were.
+- **Where nobody is, nothing changes**: 0.3 % of the samples are suspected, and the noise changes by 0.0 dB.
+- **Steady tones are found by their direction, not by their strength**: a tone comes with a phase of its own in every sweep but always runs the same way through the receiver's band. Tones 10 dB weaker than a single sweep would show are found in a thousand.
+
+`python3 processing/interference.py look RECORDING` reads a recording made with nothing sent and lists who is in the band, how strong at the jack, and what it would cost an image: for the bench (does the pod's own computer blind it?,
+[step 9](../docs/BRINGUP_DIGITIZER.md)) and for the listen-only flight.
+
+**What is not known**: how much Wi-Fi there is 60 m over a real field. The two cases are made so that the noise comes out as [the review of 2026-12-24](../docs/reviews/2026-12-24-first-principles.md) computed it from others' measurements; bursts are
+noise of one channel's width with a random start and length, and their strength holds while they last. A transmitter stronger than -33 dBm
+at the jack (an access point sending 1 W, some 25 m away in the middle of the beam) drives the converter over its range while the sweep passes it; that piece is lost and counts as hit, and what the amplifiers do afterwards is not in the model.
+
 ## What the model leaves out
 
 It is a model of the chain as drawn, with typical values. A first board will differ, and these are not in it at all:
@@ -256,7 +295,7 @@ It is a model of the chain as drawn, with typical values. A first board will dif
 - **The flight**: the twin's track is straight, level and known to the reader exactly. A crooked one, the sensors and autofocus are tried apart from the chain ([above](#the-drones-path)).
 - **The clocks' wander**: the head's oscillator is a steady 2 parts in a million off, and the receiver's pulse is exact.
 - **The converter's own faults** beyond noise, offset and rounding: no nonlinearity, no spurs, no crosstalk between its two halves.
-- **Supplies and interference**: no ripple, no Wi-Fi, no cross-polar leakage in the panels' beams.
+- **Supplies**: no ripple. Other people's transmitters are put in only where they are asked for ([above](#somebody-elses-radio)). No cross-polar leakage in the panels' beams.
 - **The head's calibration path** (the chopper) and what it would measure: the reader takes the chain's response from the design's numbers, which a real radar
   cannot.
 - The packets' headers are filled as `pkt_samples.v` describes them, but the header's time and power sums are not proven against the Verilog here

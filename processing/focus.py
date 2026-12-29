@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """A recording and a track into an image: stage 4b of PLAN.md.
 
-    python3 processing/focus.py RECORDING TRACK IMAGE.npz [across=279.106] [half=45,35] [step=0.25] [channels=HH,VV,HV] [sweep=plan|registers] [fill=1] [profiles=FILE.npz] [raw] [png] [selfcal] [between=SEC,SEC]
+    python3 processing/focus.py RECORDING TRACK IMAGE.npz [across=279.106] [half=45,35] [step=0.25] [channels=HH,VV,HV] [sweep=plan|registers] [fill=1] [profiles=FILE.npz] [raw] [png] [clean] [selfcal] [between=SEC,SEC]
 
 RECORDING   what firmware/dronesar_rec/record.py wrote
 TRACK       where the antennas were: lines of "seconds of the UTC day, x, y, z" in metres, x along the flight, y across it toward the scene, z up (reader.load_track)
@@ -15,6 +15,7 @@ profiles    also write every sweep's echoes by distance with its place, for anot
             conjugate, and the phase counted at the sweep's first frequency). The sign and the spacing were tried by summing at a reflector; torchbp itself was NOT
 between     two seconds of the UTC day: only the sweeps between them are taken from the recording. A place 300 m off is seen for 8 s; a long flight does not fit into memory
 raw         the chain's gain and phase are left in: the image is in the recording's own numbers
+clean       other people's transmitters are taken out first (interference.py): steady tones and bursts, Wi-Fi's above all. Some minutes for each channel, and nothing changes where nobody was there
 selfcal     autofocus (selfcal.py): the first channel's own echoes say how far each sweep is out of step, and all channels are mended by that. It takes out what a track
             from the receiver and the motion sensor (track.py) leaves over, and finds nothing where nothing is wrong
 png         also IMAGE.png, HH in grey, 50 dB from its 99.9th percentile down
@@ -76,7 +77,7 @@ def image(rec, track, Q, channels=("HH", "VV", "HV"), across=R.Y0, ramp=CH.PLAN,
 def main(argv):
     opt = dict(a.split("=", 1) for a in argv if "=" in a)
     flags = [a for a in argv if "=" not in a]
-    words = [a for a in flags if a not in ("raw", "png", "selfcal")]
+    words = [a for a in flags if a not in ("raw", "png", "clean", "selfcal")]
     if len(words) != 3:
         print(__doc__)
         return 2
@@ -88,6 +89,9 @@ def main(argv):
     x, y, Q = R.grid(float(opt.get("step", 0.25)), float(opt.get("step", 0.25)), half=half)
     names = opt.get("channels", "HH,VV,HV").split(",")
     ramp = {"plan": CH.PLAN, "registers": CH.REGISTERS}[opt.get("sweep", "plan")]
+    if "clean" in flags:
+        import interference
+        interference.clean(rec, tell=print, only=[(ch[1], "HV".index(ch[0])) for ch in names])
     keep = {} if "profiles" in opt else None
     img, _ = image(rec, track, Q, names, float(opt.get("across", R.Y0)), ramp, None if "raw" in flags else CH.counts, tell=print, fill=int(opt.get("fill", 1)), keep=keep,
                    selfcal=(x, y) if "selfcal" in flags else None)

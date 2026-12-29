@@ -1,0 +1,65 @@
+{
+ "grass_over_noise": 35.1,
+ "cases": {
+  "nothing": {
+   "what": "nobody",
+   "hit": 0.3,
+   "kept": 99.8,
+   "tones": 0,
+   "noise": {
+    "raw": 0.0,
+    "weigh": 0.0,
+    "neighbours": 0.0,
+    "zero": 0.7
+   }
+  },
+  "suburb": {
+   "what": "a suburb's Wi-Fi: 45 transmitters, each on for 2 % of the time",
+   "hit": 6.3,
+   "kept": 96.0,
+   "tones": 0,
+   "noise": {
+    "raw": 5.2,
+    "weigh": 0.2,
+    "neighbours": 1.2,
+    "zero": 21.7
+   }
+  },
+  "campus": {
+   "what": "a campus: 60 transmitters, each on for 3.5 % of the time",
+   "hit": 20.3,
+   "kept": 83.5,
+   "tones": 0,
+   "noise": {
+    "raw": 12.5,
+    "weigh": 2.9,
+    "neighbours": 15.1,
+    "zero": 29.4
+   }
+  },
+  "clocks": {
+   "what": "the pod's own computers: 15 steady tones of -95 dBm at the jack",
+   "hit": 1.2,
+   "kept": 99.4,
+   "tones": 66,
+   "noise": {
+    "raw": 4.7,
+    "weigh": 0.4,
+    "neighbours": 0.4,
+    "zero": 0.8
+   }
+  },
+  "both": {
+   "what": "the suburb and the tones together",
+   "hit": 7.2,
+   "kept": 95.6,
+   "tones": 65,
+   "noise": {
+    "raw": 7.1,
+    "weigh": 0.7,
+    "neighbours": 1.5,
+    "zero": 21.8
+   }
+  }
+ }
+}

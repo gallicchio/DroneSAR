@@ -157,7 +157,7 @@ air's part is a guess), with 40 C around it:
 ## Navigation: what has to be stiff
 
 The motion sensor on the digitizer, the head and both panels are screwed to each other and move as one body. Any damper goes **between the pod and the aircraft**, never inside the pod. The GNSS antenna is
-not on that body, and wants distance from the boards: their 25 MHz crystals have a harmonic on GPS L1 (step 9 of [BRINGUP_DIGITIZER.md](BRINGUP_DIGITIZER.md) measures what it does). Of its place: the vector from it to the panels has to be measured (to a centimetre, which autofocus then takes over), and it changes by what the dampers give.
+not on that body, and wants distance from the boards: their 25 MHz crystals have a harmonic on GPS L1 (step 11 of [BRINGUP_DIGITIZER.md](BRINGUP_DIGITIZER.md) measures what it does). Of its place: the vector from it to the panels has to be measured (to a centimetre, which autofocus then takes over), and it changes by what the dampers give.
 
 ## Meeting the aircraft
 

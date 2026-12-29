@@ -633,6 +633,17 @@ tutorial's circuit is for: one oscillator, one clock, and I and Q.
 
 *Simulated samples and a plain sum. The windows that keep a strong echo from spilling over its neighbours, and the edges of the beam, give a few dB of it back.*
 
+[![Sweeps under each other, with bursts of Wi-Fi as short dashes and steady tones as upright lines; and the farm four times: as recorded, with the hits cut out, with them weighed, and with nobody there](docs/images/circuit/strangers.png)](docs/images/circuit/strangers.png)
+
+**And when somebody else is on the air?** Wi-Fi shares this band, and the computers that ride along have clocks. No filter helps against a transmitter in the band itself. What helps is the sweep. A stranger stands still in frequency
+while the sweep runs past, so it is heard only for the moment in which the sweep crosses it: a short streak, which would spread over the whole picture as noise. On the left every line is one sweep. The bursts of Wi-Fi are dashes, as long as their channel is wide;
+clocks, which never pause, are upright lines. The ground is not to be seen at all, because it has been taken away first: it looks nearly the same from one sweep to the next, and a stranger does not. Radio astronomers find interference in much the same way ([SumThreshold](https://arxiv.org/abs/1002.1957)).
+
+Then the surprise: cutting the streaks out makes it far worse (2). A sweep with a hole in it answers one echo at many distances, and the strong echoes spill over the weak ones. What works (3) is to ask what the ground would have said in the
+hole, which everything else that was measured knows, and to let each sample count for as much as it deserves. Of 7.1 dB of extra noise 0.7 dB are left ([`processing/interference.py`](processing/interference.py); more cases, a campus among them, [here](processing/README.md#somebody-elses-radio)).
+
+*Simulated. How much Wi-Fi there is above a real field is not known: the first flight will only listen.*
+
 - **What the model says to measure first** is the isolation between the two panels. Here it is the computed 57 dB. Were it 45 dB, the synthesizer's noise on the leakage would
   be half of all noise and the receiver 3 dB worse at 100 mW; more power would then buy little
   ([the eight cases](docs/images/twin_cases.png), [`processing/README.md`](processing/README.md)).
@@ -764,15 +775,22 @@ No check of this board had asked for it, since at low frequency both are 50 ohms
 
 ### 4. Three shields, each too small to ring
 
-[![One lid over the whole RF part, seen from above: at 4.0, 4.8 and 5.9 GHz the amplifier's leak fills it from end to end; three small frames ring only above the sweep](docs/images/board/ring.gif)](docs/slides/ring.mp4)
+[![One lid over the whole RF part, seen from above: at 4.2, 5.0 and 6.1 GHz the amplifier's leak fills it from end to end; three small frames ring only above the sweep](docs/images/board/ring.gif)](docs/slides/ring.mp4)
 
 [![The lowest resonance of each shield frame that Laird makes, beside the sweep's band](docs/images/board/cans.png)](docs/images/board/cans.png)
 
 The transmitter and the receivers each stand under a soldered metal frame with a lid, and so does the synthesizer between them. A lid over a circuit is a cavity, and a cavity
 resonates: at its lowest resonance half a wave fits along each side, and at that frequency the cover couples together everything under it. One cover over the whole RF part
-of this board would resonate at 4.0, 4.8 and 5.9 GHz, the third of them at the sweep's upper edge. A frame of 37 by 34 mm would do it at 5.7 GHz, inside the sweep.
+of this board would resonate at 4.2, 5.0 and 6.1 GHz, with the sweep between the second and the third. A frame of 37 by 34 mm would do it at 5.9 GHz, at the sweep's upper edge.
 
-So there are three. For the transmitter and for the two receivers it is the largest that still resonates clear of the band, 38 by 25 mm at 6.7 GHz; the synthesizer needs less, 26 by 26 mm at 7.6 GHz ([`sim/can_modes.py`](sim/can_modes.py), with the board and its parts inside). The lines pass under the walls through notches 3 mm wide.
+So there are three. For the transmitter and for the two receivers it is the largest that still resonates clear of the band, 38 by 25 mm at 7.0 GHz; the synthesizer needs less, 26 by 26 mm at 7.9 GHz ([`sim/can_modes.py`](sim/can_modes.py), with the parts inside). The lines pass under the walls through notches 3 mm wide.
+
+[![What is left of a wave after each trip through the amplifier and back through the box: less than half, all of it in the cold, more once the filter's echo is added, which is an oscillator; and nearly nothing with absorber under the lid](docs/images/board/threshold.gif)](docs/slides/threshold.mp4)
+
+Ringing above the sweep is only half of what a box must do. The other half was asked last: does the amplifier under it still have gain at that pitch? An amplifier in a box that rings is a laser's recipe. If the
+gain, times the share that the box brings back, is more than one, every trip round adds, and the amplifier oscillates, here at 7 GHz, where nobody looks. Solved in 3D with everything in it, the transmitter's box brings back
+1.2 parts in 100 of the power at most, and the amplifier makes them 36 times as strong, or 81 times at −40 °C. So 44 % of a wave is left after a trip, or in the cold 100 %, the threshold itself. And the filter behind the amplifier, which at 7 GHz sends part of the wave back, can lift even a warm one to 117 %. The cure is a tenth of
+a millimetre of rubber filled with iron powder, stuck under the lid. It eats the ringing, 0.9 % is left at worst, and the board stays as it is ([the solve](docs/reviews/2026-12-28-field.md), section 3.5).
 
 **What is not known here is what the shields are worth.** By the usual rule for a slot, the two walls between transmitter and receivers give some 38 dB; only the bench can say.
 It is one of the first things the first board will be asked ([docs/BRINGUP.md](docs/BRINGUP.md), step 8).
@@ -836,8 +854,8 @@ The numbers below are worked out with the rest ([`tutorial/circuit_numbers.py`](
   ([a film of both, on the same samples](#8-the-whole-chain-tried-before-it-is-built)).
 - **The receiver in your units**: a noise figure of 2.9 dB is a receiver temperature of 280 K. The antenna looks at ground at 290 K, so the system is at 570 K, and a receiver with no noise at all
   would win 2.9 dB at most. Cooling is not where the decibels are: at 250 mW the transmitter's leakage alone adds 0.9 dB ([section 5 of the second tutorial](#5-an-interferometer-with-unequal-arms)), as much as the first amplifier.
-- **Polarimetry** is the 2 by 2 scattering matrix, with phases, where yours is usually the Stokes parameters of what arrives. And the radar is its own interference: it shares its band with wireless networks, and
-  keeps the half of its spectrum that can hold no echo as a monitor.
+- **Polarimetry** is the 2 by 2 scattering matrix, with phases, where yours is usually the Stokes parameters of what arrives. And you will know the interference: it shares its band with wireless networks,
+  finds them [much as you do](#8-the-whole-chain-tried-before-it-is-built), and keeps the half of its spectrum that can hold no echo as a monitor.
 
 **From quantum optics and circuit QED**
 

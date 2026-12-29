@@ -18,7 +18,9 @@ TALK = [
     "**A path through them for a first talk of half an hour**, by the names in the tables below: `three` (what this has to do with your own instruments: shown quickly here, and once more at the end, when its words have been explained), `hero` (what it makes), `whole` (one sweep through the whole radar),",
     "`air`, `first`, `mixer`, `delay`, `chord`, `arrow` (the ideas in the order the signal meets them), `phase`, `walk`, `pair`, `slits` (the sum that makes the picture) and `voxels` (sixteen flights, one above the other, give height), `selfcal` (the path, found in the echoes),",
     "`five` (what the method asks, and which part of the board answers), `lock`, `bits`, `packet`, `fold`, `twin` (the whole chain on a model: it works on paper), `journey`, `line_wave` and `walk_in` (the same as copper), `pod_front` (the thing itself).",
-    "For a short one: `hero`, `delay`, `phase`, `walk`, `slits`, `selfcal`, `five`, `journey`, `pod_front`. The rest are for the questions afterwards, and [the likeliest questions have answers](QUESTIONS.md)."]
+    "For a short one: `hero`, `delay`, `phase`, `walk`, `slits`, `selfcal`, `five`, `journey`, `pod_front`. The rest are for the questions afterwards, and [the likeliest questions have answers](QUESTIONS.md).",
+    "**For an audience that builds receivers and qubit readouts rather than radars**, the electronics by itself, each a thing that any such board meets: `three` (the same blocks in three instruments), `first` (amplify first), `arms` and `wander` (one oscillator in both arms: its noise cancels), `lock` (an oscillator held to a clock), "
+    "`fold` (filter, then sample), `sum` (averaging arrows and averaging powers), `strangers` (interference, found and taken out), `line_wave`, `back` and `load` (what copper does at 5.8 GHz), `ring` and `threshold` (a shield is a cavity, and an amplifier in a cavity is a laser's recipe), `walk_in` (all of it at once, on the real copper), `gates` (a program draws the board, and every check has first caught a planted fault)."]
 PARTS = [
     ("1. The method: how a flight becomes an image", "README.md#how-a-flight-becomes-an-image", [
         ("sar/hero", "The whole idea in ten seconds: fly 40 m past a farm, and the picture sharpens as the echoes are added with their phases."),
@@ -72,6 +74,7 @@ PARTS = [
     ("2c. The whole chain, tried on a model before it is built", "README.md#8-the-whole-chain-tried-before-it-is-built", [
         ("twin", "The first tutorial's farm through a model of the circuit as designed, read back from the recorder's own file: the same image. And why: one sweep at the converter on one axis, with the leakage, the filters, the echoes and the noise each in its place."),
         ("circuit/sum", "Why an echo under the noise in every sample is still seen: added in step, echoes grow as N and noise as the square root of N. 12 million samples, 71 dB; the same data averaged as powers, as a radiometer would, shows a bump of 0.9 %, lost in the scatter of 1.7 %."),
+        ("circuit/strangers", "For radio astronomers above all: interference. Every line is one sweep with the ground taken away, and what is left are bursts of Wi-Fi and clocks. Cutting them out makes the picture far worse, because a sweep with holes smears; working out what the ground would have said there brings it back."),
         ("twin_cases", "The same farm eight ways: at 300 m and at 1 km, with 100 and 250 mW, with 57 dB between the panels as computed and with only 45: if they leak, more power buys little."),
     ]),
     ("3. The board: how the circuit becomes copper", "README.md#how-the-board-is-made-for-it", [
@@ -83,6 +86,7 @@ PARTS = [
         ("board/line", "A 50 \u03a9 line is a strip 0.32 mm wide over a ground 0.2 mm below; the wave travels in the glass between."),
         ("board/load", "Where a line ends: at 5.8 GHz two resistors that make 50 ohms send half of the power back, and a ladder of five does not."),
         ("board/ring", "Why three small shields and not one lid: a lid makes a box, a box rings, and one over everything would carry the transmitter's leak to the receivers."),
+        ("board/threshold", "For quantum physicists above all: an amplifier in a box that rings is a laser's recipe. What is left of a wave after each trip round, for this board's amplifier under its lid: less than half between matched ends, all of it in the cold, more once the filter behind the amplifier sends its part back, and then it grows; nearly nothing once there is absorber."),
         ("board/walk_in", "An echo walks in: its wave on the board's own copper, solved in 3D, through the filter, the first amplifier and the balun to the mixer. For a first meeting with what each part does, and with a signal that is a wave."),
         ("board/opening", "Where a part sits in a line, the ground under it is cut away: 0.3 dB of every echo won back, found by a 3D field solve."),
         ("board/cans", "A shield is a cavity: three small ones, each too small to resonate in the band, and not one large one."),
@@ -130,10 +134,12 @@ def main():
            "| GIF | `docs/images/sar/`, `circuit/` and `board/` | the same animations as the page shows them, where a film cannot be played |", "",
            "`python3 tutorial/make.py` makes all of them again from the design (5 to 15 minutes); `python3 tutorial/slides_index.py` writes this page.", "",]
     long, short = (re.findall(r"`(\w+)`", t) for t in (" ".join(TALK[:3]), TALK[3]))
-    path = long + short
+    build = re.findall(r"`(\w+)`", TALK[4])
+    path = long + short + build
     known = {os.path.basename(n) for _, _, rows in PARTS for n, _ in rows}
     minutes = lambda q: sum(seconds(n) for n in q if os.path.exists(os.path.join(DOCS, "slides", n + ".mp4"))) / 60       # noqa: E731
-    out += [" ".join(TALK) + " The films of the long path run %.0f minutes together, those of the short one %.0f." % (minutes(long), minutes(short)), ""]
+    out += [" ".join(TALK[:4]) + " The films of the long path run %.0f minutes together, those of the short one %.0f." % (minutes(long), minutes(short)), "",
+            TALK[4] + " Its films run %.0f minutes." % minutes(build), ""]
     missing = [n + " (in the path for a talk)" for n in path if n not in known]
     for title, link, rows in PARTS:
         out += ["## %s" % title, "", "*The words for these are in [the page](../%s).*" % link, "", "| | says | files |", "|---|---|---|"]

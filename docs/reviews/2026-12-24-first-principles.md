@@ -120,6 +120,9 @@ Its check: the model's suburb gives -91 dBm per 20 MHz at the jack; Ofcom measur
 *For Jason:* first flights over open land; **a listen-only flight** (receivers on, amplifier asleep, no licence question) gives the missing
 number; X-band moves from "possible later" to the planned head for flying near buildings.
 
+*2026-12-29:* the bursts can be taken out after the flight, and more fully than was thought here. Not by cutting: a sweep with holes smears the strong echoes over the weak. The ground is worked out from everything else that was measured. Simulated on
+the farm at 300 m, a suburb's 5.2 dB leave 0.2 and a campus's 12.5 leave 2.9 ([`processing/`](../../processing/README.md#somebody-elses-radio)).
+
 **3. The antenna figures were his. The antenna is the largest lever left, and it is free.**
 - 0.3 m of azimuth resolution needs 5 degrees of beam; 50 to 60 wastes the rest. About **14 dBi, 20 to 30 degrees along the track**
   (10 to 15 cm long), 35 degrees in elevation aimed 10 to 15 down: 8 dB of image, where I/Q bought 3.

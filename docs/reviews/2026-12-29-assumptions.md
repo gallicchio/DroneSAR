@@ -9,8 +9,9 @@ what was asked, what it changed, and where the reports are. **Everything is comp
 |---|---|---|
 | the whole chain | a recording written as the recorder writes it, from a farm, through every stage as designed, read back and made into an image; eight cases of distance, power and isolation | [chain](2026-12-28-chain.md), [`processing/`](../../processing/README.md) |
 | the drone's path | a flight in wind; the path from the satellite receiver and the motion sensor; the path found in the echoes; then all of it again from nothing but the recording's own records | [`processing/README.md`](../../processing/README.md#from-a-recordings-own-records) |
+| other people's radio | Wi-Fi as over a suburb and over a campus, and our own computers' clocks, put into the recording; found, and weighed out of it | [`processing/README.md`](../../processing/README.md#somebody-elses-radio) |
 | the circuit | every part at its data sheet's limits, -40 to +85 C, both ends of the sweep; 400 to 1000 boards drawn at random | [circuit](2026-12-28-circuit.md) |
-| the head's copper | the 5.8 GHz lines as laid, with their pads, in windows, solved in 3D | [field](2026-12-28-field.md) |
+| the head's copper | the 5.8 GHz lines as laid, with their pads, in windows, solved in 3D; then each shield whole, with its cover on | [field](2026-12-28-field.md) |
 | the antennas | the panels with the pod, the leads and the aircraft round them; what the boards' makers do not promise | [antenna](2026-12-28-antenna.md) |
 | the words | the three tutorials, read by somebody new to them | [tutorials](2026-12-28-tutorials.md) |
 
@@ -23,9 +24,15 @@ what was asked, what it changed, and where the reports are. **Everything is comp
 - The dummy load: a ladder of five resistors for two. Two of 0402 that make 50 ohms at DC send half of a 5.8 GHz wave back.
 - A gate that asks every pad on an RF line for its capacitance (number 36), so that the next one is found in seconds.
 
+**The transmitter's shield**: a piece of absorber sheet inside its cover, and a step in the bring-up. The box under the cover rings at 7.0 GHz, where the power amplifier still has 16 dB of gain, and its own output came back
+to it somewhere between 13 dB short of making an oscillator and 4 dB over. With the sheet it is 21 dB short at worst. No copper changes ([field](2026-12-28-field.md), section 3.5). The receivers' cover gets a piece too; the synthesizer's needs none.
+
 **The controller**: the least attenuation that a host may ask for is a number of each board's own, behind a key, and 14 dB after every reset. The amplifier's gain differs by 6.5 dB from part to part.
 
 **The digitizer's gateware**: the motion sensor's "data ready" line is taken by its level too. It stays up until it is read, and a recording that began with it up would have held no motion record.
+
+**The processing**: a cleaner for other people's transmitters, and a report on a recording in which nothing was sent (`processing/interference.py`). Wi-Fi was the plan's largest known risk to the image near houses; in the simulation a suburb's 5.2 dB of extra
+noise become 0.2 and a campus's 12.5 become 2.9. The digitizer's bring-up has a step for our own computers' clocks, which nobody had asked about: ten tones of 0.2 pW at the jack would cost 3 dB.
 
 **The pod**: the printed arm stands 2 mm off the panel's feed lines and clear of a jack that it had overlapped; the fence between the panels reaches 35 mm in front of them, not 20.
 
@@ -49,5 +56,6 @@ recording from end to end:
 | how well the two panels are parted | 55.5 dB as solved with the aircraft, 56 asked at 250 mW; materials are estimates | the network analyzer on the first pod. If it says less: a whole sheet of metal, 90 by 98 mm, on each side (4 dB in the solver; foil on the small printed plates does nothing or harm), or 100 mW, which asks 52 dB |
 | the antenna's frequency | the solver was 0.8 % low against one measured antenna and did not reproduce another | two trial panels, a micrometer, shims |
 | how bright real ground is | the grass was the plan's own estimate until this night, -15 dB over the sine of the grazing angle. Published averages for farmland agree with it to 1 to 3 dB (`sim/system_budget.py` says which), and one field differs from another by 5. Flat bare land is 5 dB darker: at 300 m the picture has 35 dB of room for that, at 1 km 19 | the first image |
+| how much Wi-Fi and how many of our own clocks the receivers hear | the two cases that were tried are made from others' measurements; nobody has listened over the field, or beside this Raspberry Pi | the digitizer's bring-up, step 9, and a flight that only listens |
 | the path | good to 1 mm in the simulated flight with a base station, 6 without; propellers' shaking of the motion sensor is a guess | a flight with two or three corner reflectors in the scene, everything recorded raw |
 | four parts of which few are left in stock | [`tools/consign.py`](../../tools/consign.py) counts them | buying them ahead of the order |
