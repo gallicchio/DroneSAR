@@ -1385,7 +1385,114 @@ def add_up(frames=186):
     return out
 
 
-ALL = dict(whole=whole, air=air, first=first, mixer=mixer, delay=delay, arrow=arrow, wander=wander, lock=lock, bits=bits, packet=packet, fold=fold, chord=chord, sum=add_up)
+def streak(frames=300):
+    """A stranger in the band: the sweep crosses a Wi-Fi channel, the short streak spreads over every distance, the next sweep gives it away, and the hole must be filled, not left. One sweep of this radar with four
+    made-up echoes, the receiver's own noise and a transmitter of -68 dBm at the jack; everything after that is computed. processing/interference.py does it with a whole flight."""
+    rng = np.random.default_rng(11)
+    fs, n, T = 10e6 / 3, 3333, R.T
+    B, lo = R.BW, 5655.0
+    t = np.arange(n) / fs
+    per_m = 2 * (R.BW / R.T) / 299792458.0                                  # Hz of pitch for each metre
+    noise_db = lambda x: 10 * np.log10(np.maximum(x, 1e-9))             # noqa: E731
+    w = np.hanning(n)
+    gain = np.sum(w) ** 2 / np.sum(w ** 2)                              # what a tone wins over noise in one sweep
+    tone = lambda r, db, ph: math.sqrt(10 ** (db / 10) / gain) * np.exp(1j * (2 * math.pi * (per_m * r - 5e5) * t + ph))      # noqa: E731  db: over the noise, after the sweep is sorted by distance
+    BIG, WEAK = 300.0, (288.0, 311.0, 322.0)
+    ground = tone(BIG, 52, 0.4) + sum(tone(r, 15, 2.1 * i) for i, r in enumerate(WEAK))
+    again = tone(BIG, 52, 0.55) + sum(tone(r, 15, 2.1 * i + 0.15) for i, r in enumerate(WEAK))              # a centimetre further on
+    cn = lambda: (rng.standard_normal(n) + 1j * rng.standard_normal(n)) / math.sqrt(2)                      # noqa: E731
+    f0, f1 = 5745.0, 5765.0
+    t0, t1 = (f0 - lo) / (B / 1e6) * T, (f1 - lo) / (B / 1e6) * T
+    hit = (t >= t0) & (t < t1)
+    full = -174 + 2.9 + 10 * math.log10(B)                              # dBm: the noise of the whole swept band
+    burst = np.where(hit, cn(), 0) * math.sqrt(10 ** ((-68.0 - full) / 10) * (B / 20e6))                    # in a channel's width the whole power, against the noise there
+    one, two = ground + cn(), again + cn()
+    dist = np.arange(276.0, 334.0, 0.1)
+    steer = np.exp(-2j * math.pi * np.outer(per_m * dist - 5e5, t))
+    sort = lambda x: noise_db(np.abs(steer @ (x * w)) ** 2 / np.sum(w ** 2))                                # noqa: E731
+    fill = np.where(hit, two * np.exp(-0.15j), one + burst)             # what the next sweep says, turned by the centimetre
+    curves = dict(clean=sort(one), hit=sort(one + burst), hole=sort(np.where(hit, 0, one + burst)), filled=sort(fill))
+    top = np.abs(one + burst).max()
+
+    fig = plt.figure(figsize=(12.8, 7.2), dpi=D.DPI)
+    G.head(fig, "A stranger in the band is a short streak in the sweep", "Wi-Fi shares this band, and no filter can part them. But it stands still while the sweep runs past.", x=0.03,
+           foot="one sweep of this radar, computed; the echoes and the transmitter (\u221268 dBm at the antenna's jack) are made up")
+    state = fig.text(0.03, 0.852, "", fontsize=12.5, weight="semibold", color=ECHO, va="center")
+    ms = 1e6
+    a = fig.add_axes((0.075, 0.565, 0.40, 0.215))
+    a.set(xlim=(0, 1000), ylim=(lo, lo + B / 1e6))
+    a.set_yticks([5700, 5800, 5900]), a.set_xticklabels([]), a.set_ylabel("in the air, MHz")
+    a.axhspan(f0, f1, color=LEAK, alpha=0.25, lw=0), a.text(985, 5733, "a Wi-Fi channel, 20 MHz wide", color=LEAK, fontsize=11, weight="semibold", ha="right", va="center")
+    a.plot([0, 1000], [lo, lo + B / 1e6], color=SWEEP, lw=1.2, alpha=0.3)
+    line, = a.plot([], [], color=SWEEP, lw=3.2)
+    ball, = a.plot([], [], "o", ms=10, color=SWEEP, mec="white", mew=1.4, zorder=5)
+    a.text(20, 5897, "the sweep", color=SWEEP, fontsize=11, weight="semibold", va="center")
+    rows = []
+    for y, name in ((0.355, "this sweep"), (0.145, "the next one")):
+        b = fig.add_axes((0.075, y, 0.40, 0.155))
+        b.set(xlim=(0, 1000), ylim=(-top, top)), b.set_yticks([]), b.spines["left"].set_visible(False)
+        b.axhline(0, color=LINE_, lw=0.8, zorder=0)
+        c, = b.plot([], [], color=TONE, lw=0.5)
+        h, = b.plot([], [], color=LEAK, lw=0.5)
+        rows.append((b, c, h, b.set_title(name, fontsize=11.5, weight="semibold", color=INK, pad=3)))
+    rows[0][0].set_xticklabels([]), rows[1][0].set_xlabel("time in the sweep, \u00b5s", labelpad=2)
+    d = fig.add_axes((0.56, 0.145, 0.415, 0.61))
+    d.set(xlim=(dist[0], dist[-1]), ylim=(-8, 62), xlabel="distance, m", ylabel="echo power, dB over the receiver's noise")
+    d.grid(axis="y")
+    d.set_title("The same sweep, sorted by distance", fontsize=12.5, weight="semibold", color=INK, pad=8)
+    ref, = d.plot([], [], color="#adb5bd", lw=1.3)
+    now, = d.plot([], [], color=ECHO, lw=2.0)
+    marks = [d.annotate("a weak echo" if i == 1 else "", (r, 17), (r, 33), fontsize=11.5, color=INK, ha="center", va="bottom", arrowprops=dict(arrowstyle="-|>", color=INK, lw=1.4)) for i, r in enumerate(WEAK)]
+    marks.append(d.text(BIG + 1.5, 53, "a barn", fontsize=11.5, color=INK, ha="left", va="center"))
+    key = d.text(0.985, 0.975, "", transform=d.transAxes, fontsize=11.5, color=SOFT, ha="right", va="top")
+    out = []
+
+    def draw(row, x, upto=1.0, marked=True):
+        """x: the sweep's samples (their I); in the stranger's colour where it was hit."""
+        k = t <= upto * T
+        y = x.real
+        row[1].set_data(ms * t[k], np.where(hit & marked, np.nan, y)[k]), row[2].set_data(ms * t[k], np.where(hit & marked, y, np.nan)[k])
+
+    def show(words, m=1):
+        state.set_text(words)
+        for _ in range(m):
+            out.append(D.shot(fig))
+
+    for m in marks:
+        m.set_visible(False)
+    s1 = "1  The sweep climbs through the band. The Wi-Fi stays where it is, and is heard only while the sweep crosses it: %.0f \u00b5s." % (ms * (t1 - t0))
+    for u in np.linspace(0, 1, 84):
+        line.set_data([0, 1000 * u], [lo, lo + u * B / 1e6]), ball.set_data([1000 * u], [lo + u * B / 1e6])
+        draw(rows[0], one + burst, u)
+        show(s1)
+    ref.set_data(dist, curves["clean"]), key.set_text("grey: nobody there")
+    for m in marks:
+        m.set_visible(True)
+    show("2  Sorted by distance, nobody there: a barn, and three weak echoes over the noise.", 34)
+    for q in np.linspace(0, 1, 16):
+        now.set_data(dist, noise_db((1 - q) * 10 ** (curves["clean"] / 10) + q * 10 ** (curves["hit"] / 10)))
+        show("3  With the streak: it is no echo, so it has no distance, and lies over all of them alike. The weak echoes have drowned.")
+    show("3  With the streak: it is no echo, so it has no distance, and lies over all of them alike. The weak echoes have drowned.", 34)
+    for u in np.linspace(0.05, 1, 14):
+        draw(rows[1], two, u, False)
+        show("4  The next sweep, a millisecond later: the ground says nearly the same, the stranger does not. So the streak gives itself away.")
+    show("4  The next sweep, a millisecond later: the ground says nearly the same, the stranger does not. So the streak gives itself away.", 40)
+    for q in np.linspace(0, 1, 12):
+        draw(rows[0], np.where(hit, (1 - q) * (one + burst), one + burst))
+        now.set_data(dist, noise_db((1 - q) * 10 ** (curves["hit"] / 10) + q * 10 ** (curves["hole"] / 10)))
+        show("5  Cut it out? A sweep with a hole in it smears the barn over everything beside it. That is no better.")
+    show("5  Cut it out? A sweep with a hole in it smears the barn over everything beside it. That is no better.", 36)
+    for q in np.linspace(0, 1, 16):
+        draw(rows[0], np.where(hit & (t < t0 + q * (t1 - t0)), fill, np.where(hit, 0, one)), 1.0, False)
+        now.set_data(dist, noise_db((1 - q) * 10 ** (curves["hole"] / 10) + q * 10 ** (curves["filled"] / 10)))
+        show("6  Fill the hole with what the ground says in the sweeps beside it: the weak echoes are back.")
+    show("6  Fill the hole with what the ground says in the sweeps beside it: the weak echoes are back.", 30)
+    plt.close(fig)
+    D.gif("streak", out, fps=12, colours=64, dither="none", hold=36, folder=OUT)
+    return {k: float(np.median(v)) for k, v in curves.items()}
+
+
+ALL = dict(whole=whole, air=air, first=first, mixer=mixer, delay=delay, arrow=arrow, wander=wander, lock=lock, bits=bits, packet=packet, fold=fold, chord=chord, sum=add_up, streak=streak)
 
 if __name__ == "__main__":
     for n in sys.argv[1:] or ALL:

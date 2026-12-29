@@ -633,14 +633,17 @@ tutorial's circuit is for: one oscillator, one clock, and I and Q.
 
 *Simulated samples and a plain sum. The windows that keep a strong echo from spilling over its neighbours, and the edges of the beam, give a few dB of it back.*
 
-[![Sweeps under each other, with bursts of Wi-Fi as short dashes and steady tones as upright lines; and the farm four times: as recorded, with the hits cut out, with them weighed, and with nobody there](docs/images/circuit/strangers.png)](docs/images/circuit/strangers.png)
+[![A sweep crosses a Wi-Fi channel and hears a short streak; sorted by distance it covers the weak echoes; cut out, the barn smears; filled from the next sweep, the weak echoes are back](docs/images/circuit/streak.gif)](docs/slides/streak.mp4)
 
 **And when somebody else is on the air?** Wi-Fi shares this band, and the computers that ride along have clocks. No filter helps against a transmitter in the band itself. What helps is the sweep. A stranger stands still in frequency
-while the sweep runs past, so it is heard only for the moment in which the sweep crosses it: a short streak, which would spread over the whole picture as noise. On the left every line is one sweep. The bursts of Wi-Fi are dashes, as long as their channel is wide;
-clocks, which never pause, are upright lines. The ground is not to be seen at all, because it has been taken away first: it looks nearly the same from one sweep to the next, and a stranger does not. Radio astronomers find interference in much the same way ([SumThreshold](https://arxiv.org/abs/1002.1957)).
+while the sweep runs past, so it is heard only for the moment in which the sweep crosses it: a short streak. It is no echo, so it has no distance, and spreads evenly over all of them, as noise does. But the ground looks nearly the same from one
+sweep to the next, and a stranger does not: that gives it away. Radio astronomers find interference in much the same way ([SumThreshold](https://arxiv.org/abs/1002.1957)). Cutting the streak out is no cure: a sweep with a hole in it answers one
+echo at many distances, and the strong echoes smear over the weak. The hole has to be filled with what the ground would have said there.
 
-Then the surprise: cutting the streaks out makes it far worse (2). A sweep with a hole in it answers one echo at many distances, and the strong echoes spill over the weak ones. What works (3) is to ask what the ground would have said in the
-hole, which everything else that was measured knows, and to let each sample count for as much as it deserves. Of 7.1 dB of extra noise 0.7 dB are left ([`processing/interference.py`](processing/interference.py); more cases, a campus among them, [here](processing/README.md#somebody-elses-radio)).
+[![Sweeps under each other, with bursts of Wi-Fi as short dashes and steady tones as upright lines; and the farm four times: as recorded, with the hits cut out, with them weighed, and with nobody there](docs/images/circuit/strangers.png)](docs/images/circuit/strangers.png)
+
+The same with a whole flight. On the left every line is one sweep with the ground taken away. The bursts of Wi-Fi are dashes, as long as their channel is wide; clocks, which never pause, are upright lines. On the right is the farm. With the
+hits cut out it is far worse than as it was recorded (2). What works (3) is to ask everything else that was measured what the ground would have said in the holes, and to let each sample count for as much as it deserves. Of 7.1 dB of extra noise 0.7 dB are left ([`processing/interference.py`](processing/interference.py); more cases, a campus among them, [here](processing/README.md#somebody-elses-radio)).
 
 *Simulated. How much Wi-Fi there is above a real field is not known: the first flight will only listen.*
 
