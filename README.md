@@ -619,7 +619,7 @@ heat and the weight.
 | Error of the sweep | | 0.03 kHz rms; false echoes 77 dB down at 300 m | TBD | [`pll_sweep.py`](sim/pll_sweep.py) |
 | Phase noise, 100 kHz from the carrier | | -103 dBc/Hz | TBD | the same |
 | Fastest flight, two polarizations | 5 m/s | 9.3 m/s | TBD | [`system_budget.py`](sim/system_budget.py) |
-| Data to the recorder | | 24 MB/s | TBD | the same |
+| Data to the recorder | | 25.7 MB/s, as the FPGA packs it | 25.7 MB/s from a development board over Ethernet, nothing dropped; no head yet | [gateware/](gateware/README.md#the-digitizers-gateware) |
 | Power from the battery, 4S to 6S | | 14 W, 20 at most, without the recorder | TBD | [`digitizer_power.py`](sim/digitizer_power.py) |
 | Size of the head | | 100 by 58 mm, six layers, 333 parts | | [docs/LAYOUT.md](docs/LAYOUT.md), [`circuit.py`](head/gen/circuit.py) |
 | Leakage from the sending antennas into the receiving ones | 56 dB down at 250 mW | 57 dB from V to V with the fence between them, 70 or more the other ways | TBD | [`antenna/PANEL_NUMBERS.md`](antenna/PANEL_NUMBERS.md) |

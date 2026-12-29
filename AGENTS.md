@@ -133,13 +133,22 @@ each step himself.
                                      (LAB_BOUGHT at its top; ~/pcbs/BUY_FOR_LAB.md): **keep both lists true in the session that changes a part, a number or a decision**
     python3 tools/bom.py             the bill of materials with today's stock and price (network)
 
-    python3 tutorial/make.py         everything the README's tutorial shows, made again: samples, images, waves, pictures (5 to 15 min; from=STEP: from there on)
+    python3 tutorial/make.py         everything the README's three tutorials show, made again: samples, images, waves, pictures, films, the page of slides (5 to 15 min; from=STEP: from there on;
+                                     from=circuit: the second and third tutorials' alone, a minute; TUTORIAL_K=1: at half the pixels)
+    python3 tutorial/fig_circuit.py [chain band levels arms loop timing thin]    the second tutorial's pictures, each from the circuit's own scripts (docs/images/circuit; SVG in docs/slides)
+    $EM tutorial/board_shapes.py     the head's copper read from its KiCad file, by what each net carries. **Run it after the head's board changes**, then:
+    python3 tutorial/fig_board.py [tour path five]; python3 tutorial/fig_layout.py [line opening cans heat gates]    the third tutorial's pictures (docs/images/board)
+    python3 tutorial/slides_index.py docs/SLIDES.md: every picture and film with what it is there to say. **A new picture needs its row there**
     python3 tutorial/radar.py test   the simulated radar against a direct sum and the radar equation (5 s). Without test: the farm's samples and image; passes: sixteen heights
-    python3 tutorial/check_numbers.py    every number the tutorial gives, computed, and whether README.md still says so (1 s). **Run it after a change of the sweep, the antennas or the flight**
+    python3 tutorial/check_numbers.py    every number the three tutorials give, computed, and whether README.md still says so (10 s). **Run it after a change of the sweep, the antennas, the flight, a level
+                                     in the circuit, or the head's board**
 
-**The tutorial is in `README.md` ("How a flight becomes an image") and its scripts in `tutorial/`**: `radar.py` (the farm, the samples, the focusing), `bounce.py` (waves on the ground, FDTD, checked
-against Fresnel), `scene_farm.py` and `stills.py` (Blender, from the same farm), `fig_*.py` (the pictures, to `docs/images/sar/`), `panel_field.py` (the panel's near field, half an hour of openEMS).
-Everything in it is simulated, and it says so. What is made on the way lies in `tutorial/build/`, which git ignores.
+**There are three tutorials in `README.md`** (the method: "How a flight becomes an image"; the circuit: "How the circuit does it"; the board: "How the board is made for it") **and their scripts are in `tutorial/`**: `radar.py` (the farm, the samples, the focusing), `bounce.py` (waves on the ground, FDTD, checked
+against Fresnel), `scene_farm.py` and `stills.py` (Blender, from the same farm), `fig_*.py` (the pictures, to `docs/images/sar/`, `circuit/` and `board/`), `panel_field.py` (the panel's near field, half an hour of openEMS),
+`diagram.py` (boxes and arrows in the pictures' style), `circuit_numbers.py` and `board_numbers.py` (the sums that the second and third tutorials' pictures and words share, each taken from the design's own script).
+**They are made for slides** (Jason, 2026-12-28: "The diagrams and renderings will go directly into my presentation"): every picture has its own headline and says in a corner what kind of number it shows, stills are 2560 pixels wide,
+each animation is also a film and each diagram an SVG in `docs/slides/`, and `docs/SLIDES.md` lists them all. Look at a picture after making it: a label on a curve passes every check.
+Everything in them is simulated or computed, and they say so. What is made on the way lies in `tutorial/build/`, which git ignores.
 **The pod is `mech/`**: `settings.json` holds every choice, `parts.py` the bought bodies (each number says where it is from), `x6.py` what hangs it from the Tarot X6 (its rails are measured, the rest of the aircraft estimated), `pod.py` the frame, the leads and the
 check; the pictures are drawn from the same solids, so they show what was checked. When a board's edge, holes or tall parts change, run `mech/build.py`.
 **The digitizer is `digitizer/gen/`**: `circuit.py`, `dlib.py` (parts), `fpga.py` (balls), `wires.py` (the connections again, by pin number); it uses the head's `model.py` and `lib.py`,

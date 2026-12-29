@@ -123,6 +123,7 @@ def save(fig, name, folder, vector=True):
     fig.savefig(os.path.join(folder, name + ".png"), dpi=D.DPI)
     if vector:
         plt.rcParams["svg.fonttype"] = "path"
-        fig.savefig(os.path.join(D.SLIDES, name + ".svg"))
+        plt.rcParams["svg.hashsalt"] = "dronesar"        # the same names inside the file every time, and no date: a picture that has not changed is the same file
+        fig.savefig(os.path.join(D.SLIDES, name + ".svg"), metadata={"Date": None})
     print("%-26s %d x %d" % (name + ".png", fig.get_figwidth() * D.DPI, fig.get_figheight() * D.DPI), flush=True)
     plt.close(fig)
