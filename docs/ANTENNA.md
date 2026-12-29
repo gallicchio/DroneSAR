@@ -353,6 +353,9 @@ is not what its table says, or slots with cross-bars over foam are where this so
 | the patch board's FR-4 4.2 | +31; 19.2 | +32; 14.8 |
 | the patch board 0.7 mm thick, where 0.6 is ordered | **-86; 13.4** | **-80**; 15.6 |
 | the patch board 0.5 mm thick | **+84**; 15.6 | **+86; 12.4** |
+| 0.7 mm thick, and the air set to 2.75 mm for it | -20; 13.6 | -4; 15.0 |
+| 0.5 mm thick, and the air set to 3.25 mm for it | +51; 17.6 | +31; 13.6 |
+| 0.45 mm thick, and the air set to 3.375 mm for it | +80; 15.6 | +53; **12.6** |
 | solder mask of 0.03 mm on both faces of the patch board, and on the ground plane | -61; 14.5 | -54; 17.1 |
 | the ground plane's mask alone | -11; 17.0 | -10; 16.6 |
 | RO4350B's permittivity 0.05 less, more | 0, -3; 16.7, 17.8 | -3, -3; 17.8, 15.3 |
@@ -361,7 +364,9 @@ is not what its table says, or slots with cross-bars over foam are where this so
 
 The spacers and the FR-4 are what matters, its thickness first; the expensive laminate's tolerance hardly shows, and nor does a crooked patch board. **Solder mask had been forgotten**: no solve had it, the board had it on
 both faces, and it always pulls down, where there is the least room. So the patch board has none within 5 mm of a patch (2026-12-29), and of the 55 to 60 MHz 10 are left. **Measure the patch board's thickness with a
-micrometer when it comes**: a tenth of the ordered 0.6 mm, the usual tolerance for a board (to be confirmed for one so thin), is 50 MHz, and both boards of an order are likely to be alike. **Set the corners' air to 3.0 mm by measuring, and sooner 3.1 than 2.9**: for the two trial panels with spacers of 2.5 mm and shims to 0.5 (why: the trimming table below), later with spacers of 3.00 +-0.10 mm. The FR-4's
+micrometer when it comes.** JLCPCB holds +-0.1 mm on a board under 1 mm (its [capabilities page](https://jlcpcb.com/capabilities/pcb-capabilities), read 2026-12-29), not the tenth that was assumed here before: that is 85 MHz either way. And its 0.6 mm is the finished board, with copper and mask,
+where the solver has 0.6 mm of laminate, so 0.5 is as likely as 0.6. Both boards of an order are likely to be alike. **A thin board gets more air, 0.25 mm for each 0.1 that is missing; a thick one stays at 3.0**: less air brings its frequency back and loses as much in depth (the rows above, solved together). Nothing between 0.45 and 0.7 mm falls under 12 dB,
+which costs 0.3 dB. **Set the air by measuring, and sooner 3.1 than 2.9.** The corners' spacers are stacks of steel shim rings, 3 x 6 mm (DIN 988, sold in 0.1, 0.2, 0.3, 0.5 and 1.0 mm, true to 0.02 to 0.05): any air from 2 mm up, taken apart with a screwdriver. The four inner ones carry no load and are printed to the same height. The FR-4's
 +-0.3 is an assumption: nobody states it for a 0.6 mm board.
 
 **The sum: a trial.** The match at 14 dB may move up by 240 MHz (H) and 140 (V) before the band's lower end falls out of it, and down by 85 and 75 before the upper end does. It was drawn so, low, because the solver
@@ -374,7 +379,7 @@ ordered as one**: most likely they hold 14 dB over the band, and nobody can prom
 | the band sits | do | how much for 50 MHz |
 |---|---|---|
 | too high, both ports | **more air**: shims under the patch board at all eight spacers | 0.13 to 0.17 mm |
-| too low, both ports | less air: fewer shims. So start from spacers of 2.5 mm and 0.5 mm of shims, and both ways are open (Harwin's series begins at 3.00 mm: a 2.5 mm one has to come from another maker, and none is chosen) | the same |
+| too low, both ports | less air: fewer shims. A stack of shim rings is open both ways, a turned spacer of 3.0 mm is not | the same |
 | too high or low, one port only | that port's own side of the patch: x for H, y for V, 270 MHz for each millimetre. Shave copper off both ends to go up, add foil tape to go down | 0.19 mm in all, 0.09 at each end |
 | in the right place but shallow | the stubs past the slots, on the back: shave to shorten. It moves the depth, hardly the frequency | 0.1 mm at a time |
 
@@ -421,12 +426,16 @@ that needs the gain. The mount should allow 10 to 20 degrees, because the first 
 `antenna/gen/boards.py` writes both from the numbers that were solved (`antenna/gen/panel.py`), runs KiCad's rules, plots the gerbers and holds the plotted copper against the solved copper.
 On the final sizes: **0 errors, 0 warnings, 0 unconnected on both boards; the copper is the solved one to 0.05 mm on its three layers; no solder mask within 5 mm of a patch; seven planted faults of seven found.**
 
+**The order's files are in [`antenna/mfg/release/`](../antenna/mfg/release/)** (2026-12-29; until then the plots lay in a folder that git ignores, and nobody had asked for the drill files): a zip for each board and a page of notes that follows JLCPCB's form line by line, says what
+is meant to look odd (eight slots, lines that end in nothing, a layer without copper), and what to do when the boards come, the micrometer first. What is in the zips is read back and held against the solver's shapes: copper, mask, and each hole's place and size. The price of RO4350B is not known: the cart will say.
+
 **When the patch board is ordered, say that the four windows in its solder mask are meant**, on both faces, bare laminate included: a factory may ask, or "mend" them.
 
     PY=~/.local/micromamba/envs/em/bin/python
     $PY antenna/gen/boards.py            both boards, KiCad's rules, gerbers, the comparison (10 s)
     $PY antenna/gen/boards.py -v         with every finding and its place
     $PY antenna/gen/boards.py prove      the planted faults
+    $PY antenna/mfg/make_release.py      the order's two zips and their notes, in antenna/mfg/release/; prove: nine planted faults; --stale
 
 **What the rules are told not to report**, found by running them once more on a copy with everything switched on:
 

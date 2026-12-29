@@ -1,0 +1,71 @@
+DroneSAR-A_patch rev A: ORDER NOTES (design date 2026-12-29)
+
+The patch board of the antenna panel, 5.65 to 5.925 GHz. A panel is two bare boards, 3 mm of air apart: this one and its feed board.
+Computed and never built: the first two panels are a trial (docs/ANTENNA.md, "How far to trust the frequency").
+Order it with the feed board: one parcel.
+
+THE ORDER FORM, line by line
+
+1. Upload DroneSAR-A_patch_gerbers.zip.
+2. Set the form from top to bottom. A line marked >> is not the form's default.
+
+  PCB
+     Base Material ................................. FR-4
+     Layers ........................................ 2
+     Dimensions .................................... 90 x 90 mm                      the form reads it from the zip: check it
+     PCB Qty ....................................... 5                               one radar takes two panels
+     Product Type .................................. Industrial/Consumer electronics
+
+  PCB Specifications
+     Different Design .............................. 1
+     Delivery Format ............................... Single PCB
+  >> PCB Thickness ................................. 0.6mm                           NOT 1.6mm. the thickness is part of the antenna
+     PCB Color ..................................... Green
+     Silkscreen .................................... White
+     Material Type ................................. FR4 TG135                       if the form changes it to TG155 by itself, leave that
+  >> Surface Finish ................................ ENIG                            NOT HASL. HASL is uneven, and the patches are bare
+     Gold Thickness ................................ 1 U"
+
+  High-spec Options
+     Outer Copper Weight ........................... 1 oz
+     Via Covering .................................. Tented                          this board has no via
+     Min via hole size/diameter .................... 0.3mm/(0.4/0.45mm)              no via: leave the default
+     Board Outline Tolerance ....................... +-0.2mm (Regular)
+  >> Confirm Production file ....................... Yes                             NOT No. look there for the windows in the mask, step 3
+     Mark on PCB ................................... Remove Mark                     ink and copper marks do not belong on an antenna
+     Electrical Test ............................... Flying Probe Fully Test
+     Gold Fingers .................................. No
+     Castellated Holes ............................. No
+     Press-Fit Hole ................................ No
+     Edge Plating .................................. No
+  >> PCB Remark .................................... "Antenna. Top copper is EMPTY on purpose. The 4 square windows in the solder mask, on BOTH sides, are intended: bare laminate and copper there. Add no copper (thieving), no marks."
+                                                       NOT empty. 178 of 200 characters: paste what stands between the quotes
+
+  PCB Assembly
+     PCB Assembly .................................. Off                             it carries no part
+
+  Stencil
+     Stencil ....................................... Off
+
+3. The production file, when it comes: on both sides four square windows without solder mask, 28.3 mm on an edge, and copper on the back alone.
+
+IF JLCPCB ASKS
+  No copper on the top, no net, no via: right. It is a piece of laminate that holds four squares of copper.
+  Holes by tool, mm: bare 2.7 x 4, bare 3.2 x 4.
+
+WHEN IT COMES
+  1. MEASURE ITS THICKNESS with a micrometer, on the laminate in a window, before anything is put together. JLCPCB holds +-0.1 mm on a board this thin
+     (jlcpcb.com/capabilities/pcb-capabilities, read 2026-12-29), and that is more of the antenna's frequency than anything else in it.
+     Expect less than 0.6 there: their figure is for the finished board, with copper and mask on both sides, and the antenna was computed with 0.6 of laminate.
+  2. Set the air between the boards by it, with shims at all eight spacers (computed):
+
+        the board measures, mm   0.45  0.50  0.55  0.60  0.65  0.70
+        the air to set, mm       3.38  3.25  3.12  3.00  3.00  3.00
+        return loss then, dB     12.6  13.6        16.4        13.4    (the worst of the band and of both jacks; 10 still works)
+
+     Steel shim rings of 3 x 6 mm (DIN 988: 0.1, 0.2, 0.3, 0.5, 1.0 mm) stack to any of these on the four corner screws; the four inner screws are nylon, with printed rings.
+  3. The copper faces the feed board (it is printed there), the arrow and TOP the same way on both.
+  4. Then the network analyzer decides, and docs/ANTENNA.md has the table: too high or too low, what to do.
+
+Checked in the zip itself, against the shapes the field solver had: copper to 0.05 mm, slots, solder mask, every hole's place and size. KiCad's rules: 0 errors.
+Files: DroneSAR-A_patch-B_Cu.gbr, DroneSAR-A_patch-B_Mask.gbr, DroneSAR-A_patch-B_Silkscreen.gbr, DroneSAR-A_patch-Edge_Cuts.gbr, DroneSAR-A_patch-F_Cu.gbr, DroneSAR-A_patch-F_Mask.gbr, DroneSAR-A_patch-F_Silkscreen.gbr, DroneSAR-A_patch-NPTH.drl, DroneSAR-A_patch-PTH.drl

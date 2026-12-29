@@ -499,8 +499,8 @@ Tasks 1 to 5 (stage 0's models, the survey, the interface, the schematic) were d
    Its power comes in on one XT60 from a 4S to 6S pack (12.0 to 25.2 V): a fuse and a suppressor there, one switching converter to
    6 V kept out of 50 kHz to 5.6 MHz, and the filtered battery passed to the head's V12 pin as it is.
 3b. The antennas ([docs/ANTENNA.md](docs/ANTENNA.md)), the largest lever left on the image: **the panel of four has its two boards, drawn from a generator and
-   solved whole, and so has the pair as the pod holds it (2026-12-25).** All computed. Next: a price for the feed board on RO4350B; two panels ordered **as a trial**, on spacers of
-   2.5 mm (none chosen: Harwin's begin at 3.0) with shims to 3.0; both jacks on the network analyzer, trimmed as ANTENNA.md says; then TX V into RX 2 on the pod, with the fence and without.
+   solved whole, and so has the pair as the pod holds it (2026-12-25).** All computed. **The order's files are made and read back (2026-12-29, `antenna/mfg/release/`).** Next: the price in the cart; two panels ordered **as a trial**, on stacks
+   of shim rings chosen by the patch board's measured thickness; both jacks on the network analyzer, trimmed as ANTENNA.md says; then TX V into RX 2 on the pod, with the fence and without.
 3c. The X-band head ([docs/XBAND.md](docs/XBAND.md)). Begun: the plan and the candidate parts. **First its passive hardware, for the
    8720ES while Jason has it (until May 2027): the X-band panel, and a coupon of the head's six layers with a line, two launches, the
    divider and the filters' lands.** The head's schematic waits on one data sheet nobody could open; its receiver chip is taken at

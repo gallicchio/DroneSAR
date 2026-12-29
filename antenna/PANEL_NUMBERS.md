@@ -26,7 +26,7 @@ One design, used four times or fewer: every panel has an H jack and a V jack and
 | behind the feed board | jacks 9.6 mm; with a right-angle plug on them allow 20 mm (estimate: measure the plug that is bought) |
 | holes to mount it | four, 3.2 mm, for M3, on an 82 x 82 mm square; plated and on the feed board's ground, so a metal frame is at the panel's ground |
 | other holes | four, 2.7 mm, for M2.5 nylon screws, at x, y = (0, +23), (0, -23), (+32, 0), (-29.5, -6). Nothing of the mount may lean on them |
-| spacers | corners: Harwin R30-6200314, aluminium, 3.00 +-0.10 mm long, 5.0 mm across, for M3 (maker's drawing). Inside: nylon R30-6700394, 3.00 +-0.20: measure them and take those within 0.1. **For the two trial panels sooner spacers of 2.5 mm and shims to 0.5 mm, at all eight**: the air is what trims the frequency ([how](../docs/ANTENNA.md#how-far-to-trust-the-frequency-and-how-to-trim-a-built-panel)); 3.0 mm in all either way, so nothing else moves |
+| spacers | corners: Harwin R30-6200314, aluminium, 3.00 +-0.10 mm long, 5.0 mm across, for M3 (maker's drawing). Inside: nylon R30-6700394, 3.00 +-0.20: measure them and take those within 0.1. **For the two trial panels sooner stacks of steel shim rings, 3 x 6 mm (DIN 988), at the corners and printed rings inside**: the air is what trims the frequency, and it is chosen by the patch board's measured thickness ([how](../docs/ANTENNA.md#how-far-to-trust-the-frequency-and-how-to-trim-a-built-panel)); 3.0 to 3.4 mm, so nothing else moves by more |
 | mass | about 32 g (estimate from volumes: boards 20, two jacks 6, screws and spacers 6) |
 | top edge | the arrow and TOP on both boards |
 

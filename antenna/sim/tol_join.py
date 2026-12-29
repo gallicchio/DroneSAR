@@ -31,7 +31,9 @@ CASES = [("air 0.1 mm less (2.9)", "v_%s_gaplo", +1), ("air 0.1 mm more (3.1)", 
          ("RO4350B 3.61", "v_%s_erlo", 0), ("RO4350B 3.71", "v_%s_erhi", 0),
          ("patch board 0.2 mm along x", "v_%s_px", 0), ("patch board 0.2 mm along y", "v_%s_py", 0),
          ("patch board 0.4 mm along x and 0.4 along y", "tol_p%s_pxy", 0),
-         ("FR-4 of 4.7 and 0.2 mm less air, solved together", "tol_p%s_fr47_g28", 0), ("FR-4 of 4.2 and 0.2 mm more air, solved together", "tol_p%s_fr42_g32", 0)]
+         ("FR-4 of 4.7 and 0.2 mm less air, solved together", "tol_p%s_fr47_g28", 0), ("FR-4 of 4.2 and 0.2 mm more air, solved together", "tol_p%s_fr42_g32", 0),
+         ("patch board 0.7 mm thick and the air set to 2.75, solved together", "tol_p%s_tp07_g275", 0), ("patch board 0.5 mm thick and the air set to 3.25, solved together", "tol_p%s_tp05_g325", 0),
+         ("patch board 0.45 mm thick and the air set to 3.375, solved together", "tol_p%s_tp045_g3375", 0)]
 # does adding the changes of impedance give what solving both together gives? (the two together, the two alone)
 TOGETHER = [("tol_p%s_fr47_g28", ("v_%s_fr47", "v_%s_gap28")), ("tol_p%s_fr42_g32", ("tol_p%s_fr42", "v_%s_gap32"))]
 # the shims: what the air can be set to afterwards (docs/ANTENNA.md, "How to trim a built panel")

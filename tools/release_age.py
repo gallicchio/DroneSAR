@@ -7,6 +7,7 @@ import hashlib
 import os
 import re
 import subprocess
+import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BOTH = ["tools/check_order_notes.py", "tools/check_lands.py", "tools/mask_dams.py", "tools/plotted.py", "tools/under_metal.py", "tools/fit_pdf.py", "digitizer/mfg/placement_check.py", "head/mfg/*.py", "head/gen/circuit.py", "head/gen/lib.py", "head/gen/model.py", "head/gen/stack.py", "head/gen/lands.json"]
@@ -61,4 +62,5 @@ if __name__ == "__main__":
             print("%-10s %s" % (b, q))
         bad |= bool(o)
         print("%-10s %s" % (b, "no release" if o is None else "MAKE IT AGAIN before it is ordered: " + o if o else "as new as its board and its scripts"))
+    bad |= subprocess.run([sys.executable, os.path.join(ROOT, "antenna", "mfg", "make_release.py"), "--stale"]).returncode      # the antenna's two panels
     raise SystemExit(1 if bad else 0)

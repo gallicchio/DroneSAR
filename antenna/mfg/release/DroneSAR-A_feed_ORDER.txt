@@ -1,0 +1,64 @@
+DroneSAR-A_feed rev A: ORDER NOTES (design date 2026-12-29)
+
+The feed board of the antenna panel, 5.65 to 5.925 GHz. A panel is two bare boards, 3 mm of air apart: this one and its patch board.
+Computed and never built: the first two panels are a trial (docs/ANTENNA.md, "How far to trust the frequency").
+Not known: the price. JLCPCB's page of 2023 said from $99.50 for five Rogers boards of 100 x 100 mm, and prices changed in June 2026: read it in the cart.
+
+THE ORDER FORM, line by line
+
+1. Upload DroneSAR-A_feed_gerbers.zip.
+2. Set the form from top to bottom. A line marked >> is not the form's default.
+
+  PCB
+  >> Base Material ................................. Rogers                          NOT FR-4. it opens the rows for the laminate
+     Layers ........................................ 2
+     Dimensions .................................... 90 x 90 mm                      the form reads it from the zip: check it
+     PCB Qty ....................................... 5                               one radar takes two panels
+     Product Type .................................. Industrial/Consumer electronics
+
+  PCB Specifications
+     Different Design .............................. 1
+     Delivery Format ............................... Single PCB
+  >> PCB Thickness ................................. 0.51mm                          NOT 1.6mm. the laminate; finished it is about 0.6 mm by their page of 2023
+     PCB Color ..................................... Green                           the only one their page names for Rogers
+     Silkscreen .................................... White
+  >> Material Type ................................. RO4350B (Dk=3.48)               NOT any other. the row may be called PCB Laminates. Theirs is the 3.48 of the data sheet's process value; the design uses the same sheet's 3.66
+  >> Surface Finish ................................ ENIG                            NOT HASL. they make no HASL on high-frequency boards
+     Gold Thickness ................................ 1 U"
+
+  High-spec Options
+     Outer Copper Weight ........................... 1 oz
+     Via Covering .................................. Tented
+     Min via hole size/diameter .................... 0.3mm/(0.4/0.45mm)              ours are 0.3 mm in 0.6 mm
+     Board Outline Tolerance ....................... +-0.2mm (Regular)
+  >> Confirm Production file ....................... Yes                             NOT No. look there for the slots, step 3
+     Mark on PCB ................................... Remove Mark                     ink and copper marks do not belong on an antenna
+     Electrical Test ............................... Flying Probe Fully Test
+     Gold Fingers .................................. No
+     Castellated Holes ............................. No
+     Press-Fit Hole ................................ No
+     Edge Plating .................................. No
+  >> PCB Remark .................................... "Microwave antenna feed: please change NO copper. The 8 H-shaped slots in the top copper are intended, and so are lines with an open end. Add no copper (thieving), no test marks."
+                                                       NOT empty. 177 of 200 characters: paste what stands between the quotes
+
+  PCB Assembly
+     PCB Assembly .................................. Off                             the two jacks are soldered by hand
+
+  Stencil
+     Stencil ....................................... Off
+
+3. The production file, when it comes: eight slots shaped like an H lying or standing in the top copper, none filled; the lines on the back with their open ends;
+   and by each jack a round opening in the copper with one pad in its middle.
+
+IF JLCPCB ASKS
+  A pad joined to ground copper on one side and to a line on the other: meant, twice. It drains static, and at the panel's frequency it is not there.
+  Lines that end in nothing, under the slots: meant.
+  Holes by tool, mm: bare 2.7 x 4, plated 0.3 x 20, plated 0.5 x 2, plated 1.5 x 2, plated 1.6 x 8, plated 3.2 x 4.
+
+WHEN IT COMES
+  1. Two jacks a board, Samtec SMA-J-P-H-ST-TH1, stand on the back (the side with H and V beside their places) and are soldered from the front.
+  2. Cut the pin and the legs to 0.8 mm in front: as delivered they reach 3.4 mm out, and the patch board is at 3 mm.
+  3. A meter from each jack's pin to its body reads a short: right. That is the drain for static.
+
+Checked in the zip itself, against the shapes the field solver had: copper to 0.05 mm, slots, solder mask, every hole's place and size. KiCad's rules: 0 errors.
+Files: DroneSAR-A_feed-B_Cu.gbr, DroneSAR-A_feed-B_Mask.gbr, DroneSAR-A_feed-B_Silkscreen.gbr, DroneSAR-A_feed-Edge_Cuts.gbr, DroneSAR-A_feed-F_Cu.gbr, DroneSAR-A_feed-F_Mask.gbr, DroneSAR-A_feed-F_Silkscreen.gbr, DroneSAR-A_feed-NPTH.drl, DroneSAR-A_feed-PTH.drl

@@ -5,6 +5,7 @@
     $PY antenna/gen/boards.py            writes antenna/hardware/, runs KiCad's rules, plots gerbers into antenna/build/ and holds the
                                          plotted copper against panel.py's (15 s)
     $PY antenna/gen/boards.py prove      plants faults in the plotted copper and sees that the comparison finds them
+    $PY antenna/gen/boards.py band=x     the same for the trial panel at 10.0 to 10.5 GHz: DroneSAR-X_trial_feed and _patch (docs/XBAND.md). band=x prove: its proof
 
     DroneSAR-A_feed     RO4350B 0.508 mm, two layers. F.Cu: the ground plane with the slots, towards the patches. B.Cu: lines and jacks
     DroneSAR-A_patch    FR-4 0.6 mm. B.Cu: four patches, towards the feed board. F.Cu: nothing; its silkscreen is what the world sees.
@@ -23,9 +24,12 @@ ANT = os.path.dirname(HERE)
 ROOT = os.path.dirname(ANT)
 HW, BUILD = os.path.join(ANT, "hardware"), os.path.join(ANT, "build")
 LIB = os.path.join(HW, "DroneSAR-A.pretty")
-FEED, PATCH = os.path.join(HW, "DroneSAR-A_feed.kicad_pcb"), os.path.join(HW, "DroneSAR-A_patch.kicad_pcb")
+XB = "band=x" in sys.argv                               # the trial panel for 10 GHz
+NAME = "DroneSAR-X_trial" if XB else "DroneSAR-A"
+FEED, PATCH = os.path.join(HW, NAME + "_feed.kicad_pcb"), os.path.join(HW, NAME + "_patch.kicad_pcb")
+SHAPES = os.path.join(BUILD, "panel_x.json" if XB else "panel.json")
 REV, DATE = "A", "2026-12-29"
-BARE = 5.0                                              # mm round each patch without solder mask
+BARE = 3.0 if XB else 5.0                                # mm round each patch without solder mask
 ORIGIN = (150.0, 100.0)                                 # the panel's centre on KiCad's page; KiCad's y is ours upside down
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 sys.path.insert(0, HERE)
@@ -36,7 +40,7 @@ def inside():
     import pcbnew
     mm = lambda v: pcbnew.FromMM(float(v))                                         # noqa: E731
     at = lambda x, y: pcbnew.VECTOR2I(mm(ORIGIN[0] + x), mm(ORIGIN[1] - y))        # noqa: E731
-    g = json.load(open(os.path.join(BUILD, "panel.json")))
+    g = json.load(open(SHAPES))
     p = g["p"]
     F, B = pcbnew.F_Cu, pcbnew.B_Cu
 
@@ -164,7 +168,7 @@ def inside():
             pcbnew.SaveBoard(path, self.b)
 
     # ---- the feed board
-    b = Board(p["h"], "DroneSAR-A feed board")
+    b = Board(p["h"], NAME + " feed board")
     b.outline()
     b.zone(g["ground"], F, "GND")
     for i, q in enumerate(g["slots"]):
@@ -189,7 +193,62 @@ def inside():
         b.footprint("M3_grounded", "H%d" % (i + 1), x, y, {"1": "GND"})
     for i, (x, y, d) in enumerate(g["posts"]):
         b.footprint("M2.5_post", "H%d" % (i + 5), x, y, {})
-    S = pcbnew.B_SilkS
+    S, f = pcbnew.B_SilkS, pcbnew.F_SilkS
+    if XB:
+        ink_x(b, g, S, f)
+    else:
+        ink_a(b, g, S, f)
+    b.save(FEED)
+
+    # ---- the patch board
+    b = Board(p["tp"], NAME + " patch board")
+    b.outline()
+    for i, q in enumerate(g["patches"]):
+        b.poly(q, B, "PATCH%d" % (i + 1))
+        for layer in (pcbnew.F_Mask, pcbnew.B_Mask):                                # a window in the mask on both faces, which also shows where the patch is
+            b.poly(g["windows"][i], layer)
+    for i, (x, y, d) in enumerate(g["holes"]):
+        b.footprint("M3_plain", "H%d" % (i + 1), x, y, {})
+    for i, (x, y, d) in enumerate(g["posts"]):
+        b.footprint("M2.5_post", "H%d" % (i + 5), x, y, {})
+    h = p["size"] / 2
+    if XB:                                                                          # its windows meet: ink only on the rim
+        b.arrow(f, 0.0, h - 5.0, 2.6)
+        b.text("TOP", 5.0, h - 3.6, f, 1.6, bold=True)
+        b.text("DroneSAR-X trial  10.0-10.5 GHz  H + V", 0.0, -h + 3.6, f, 1.0)
+        b.text("this side out;  rev %s, FR-4 %.1f mm" % (REV, p["tp"]), 0.0, -h + 1.8, f, 0.8)
+        b.arrow(S, 0.0, h - 5.0, 2.6)
+        b.text("TOP", 5.0, h - 3.6, S, 1.6, bold=True)
+        b.text("THIS SIDE TO THE FEED BOARD, %.1f mm" % p["gap"], 0.0, -h + 2.8, S, 1.0)
+    else:
+        b.arrow(f, 0.0, 38.6, 4.0)
+        b.text("TOP", 6.6, 40.4, f, 2.2, bold=True)
+        b.text("DroneSAR", 0.0, 1.5, f, 2.4, bold=True)                             # between the rows: ink on bare laminate does not hold
+        b.text("A  %.2f-%.3f GHz  H + V" % (5.65, 5.925), 0.0, -2.6, f, 1.0)
+        b.text("this side out;  patch board rev %s, FR-4 0.6 mm" % REV, 0.0, -40.6, f, 1.0)
+        b.arrow(S, 0.0, 40.2, 2.6)
+        b.text("TOP", 5.4, 41.3, S, 1.6, bold=True)
+        b.text("THIS SIDE TO THE FEED BOARD, 3.0 mm", 0.0, -40.6, S, 1.0)
+    b.save(PATCH)
+
+
+def ink_x(b, g, S, f):
+    """The trial panel's feed board: what its two faces say."""
+    h = g["p"]["size"] / 2
+    b.arrow(S, 0.0, h - 5.0, 2.6)
+    b.text("TOP", 5.0, h - 3.6, S, 1.6, bold=True)
+    b.text("DroneSAR-X trial feed  rev %s" % REV, 0.0, -h + 3.4, S, 1.0)
+    b.text("RO4350B 0.508 mm; cut pins and legs to 0.5 mm in front", 0.0, -h + 1.6, S, 0.8)
+    for n in "HV":
+        x, y = g["jacks"][n]
+        b.text(n, x + 5.4, y, S, 2.0, bold=True)
+    b.arrow(f, 0.0, h - 5.0, 2.6)
+    b.text("TOP", 5.0, h - 3.6, f, 1.6, bold=True)
+    b.text("FRONT: patches %.1f mm above this side" % g["p"]["gap"], 0.0, -h + 3.4, f, 1.0)
+    b.text("pins and legs 0.5 mm high at most", 0.0, -h + 1.6, f, 0.8)
+
+
+def ink_a(b, g, S, f):
     b.arrow(S, 0.0, 40.2, 2.6)
     b.text("TOP", 5.4, 41.3, S, 1.6, bold=True)
     b.text("DroneSAR-A  feed board  rev %s" % REV, 21.5, 41.6, S, 1.0)
@@ -202,33 +261,10 @@ def inside():
     b.text("V", jx + 5.6, jy - 2.6, S, 2.4, bold=True)
     b.text("field up", jx + 9.4, jy - 2.8, S, 0.8)
     b.text("cut the jacks' pins and legs to 0.8 mm in front", 14.0, -41.2, S, 0.8)
-    f = pcbnew.F_SilkS
     b.arrow(f, 0.0, 40.2, 2.6)
     b.text("TOP", 5.4, 41.3, f, 1.6, bold=True)
     b.text("FRONT: patches 3.0 mm above this side", 0.0, -34.0, f, 1.0)
     b.text("pins and legs 0.8 mm high at most", 0.0, -36.0, f, 1.0)
-    b.save(FEED)
-
-    # ---- the patch board
-    b = Board(p["tp"], "DroneSAR-A patch board")
-    b.outline()
-    for i, q in enumerate(g["patches"]):
-        b.poly(q, B, "PATCH%d" % (i + 1))
-        for layer in (pcbnew.F_Mask, pcbnew.B_Mask):                                # a window in the mask on both faces, which also shows where the patch is
-            b.poly(g["windows"][i], layer)
-    for i, (x, y, d) in enumerate(g["holes"]):
-        b.footprint("M3_plain", "H%d" % (i + 1), x, y, {})
-    for i, (x, y, d) in enumerate(g["posts"]):
-        b.footprint("M2.5_post", "H%d" % (i + 5), x, y, {})
-    b.arrow(f, 0.0, 38.6, 4.0)
-    b.text("TOP", 6.6, 40.4, f, 2.2, bold=True)
-    b.text("DroneSAR", 0.0, 1.5, f, 2.4, bold=True)                                 # between the rows: ink on bare laminate does not hold
-    b.text("A  %.2f-%.3f GHz  H + V" % (5.65, 5.925), 0.0, -2.6, f, 1.0)
-    b.text("this side out;  patch board rev %s, FR-4 0.6 mm" % REV, 0.0, -40.6, f, 1.0)
-    b.arrow(S, 0.0, 40.2, 2.6)
-    b.text("TOP", 5.4, 41.3, S, 1.6, bold=True)
-    b.text("THIS SIDE TO THE FEED BOARD, 3.0 mm", 0.0, -40.6, S, 1.0)
-    b.save(PATCH)
 
 
 # ---------------------------------------------------------------------------------------------- footprints, by hand from the drawings
@@ -293,7 +329,7 @@ def numbers():
     """panel.py's geometry as lists of points for KiCad's Python, which has no shapely."""
     import panel
     from shapely.geometry import Point
-    p = panel.case([])
+    p = panel.case(["band=x"] if XB else [])
     g = panel.geometry(p)
     ring = lambda q: [(round(x, 5), round(y, 5)) for x, y in list(q.exterior.coords)[:-1]]      # noqa: E731
     many = lambda s: [ring(q) for q in getattr(s, "geoms", [s])]                                # noqa: E731
@@ -439,15 +475,23 @@ def main(argv):
     p, g, js = numbers()
     if argv and argv[0] == "prove":
         from shapely.geometry import Point, box
+        from shapely.ops import unary_union
         q = plots()
         assert not compare(g, q), "not clean to begin with"
         s = g["slots"][0].centroid
-        faults = {"a slot filled": ("F", q["F"].union(Point(s.x, s.y).buffer(0.6))), "a line cut": ("B", q["B"].difference(box(5, 15, 5.3, 16))),
-                  "a line 0.1 mm wider": ("B", q["B"].union(box(-5, 15.4, 5, 16.16))), "a patch 0.1 mm longer": ("P", q["P"].union(box(20, 9, 20.1 + 6.6, 20))),
+        u = max(g["patches"][0].bounds[2], g["patches"][0].bounds[0])               # a patch's right edge
+        lo, hi = g["patches"][0].bounds[1], g["patches"][0].bounds[3]
+        across = box(s.x - 0.15, s.y - 3, s.x + 0.15, s.y + 3), box(s.x - 3, s.y - 0.15, s.x + 3, s.y + 0.15)       # the feed line runs under the slot's middle: one of the two cuts it
+        n = lambda v: len(getattr(v, "geoms", [v]))                                 # noqa: E731
+        cut = max((q["B"].difference(b) for b in across), key=n)
+        assert n(cut) > n(q["B"]), "the cut parts no line"
+        faults = {"a slot filled": ("F", q["F"].union(Point(s.x, s.y).buffer(0.6))), "a line cut": ("B", cut),
+                  "a line 0.1 mm wider": ("B", q["B"].union(unary_union(list(g["back"].values())).buffer(0.1).intersection(Point(s.x, s.y).buffer(2.0)))), "a patch 0.1 mm longer": ("P", q["P"].union(box(u - 1, lo + 1, u + 0.1, hi - 1))),
                   "a window in the mask forgotten": ("MF", q["MF"].difference(box(0, 0, 45, 45))), "the back's windows 1 mm smaller": ("MB", q["MB"].buffer(-1.0, join_style=2)),
                   "the pin's opening closed": ("F", q["F"].union(Point(g["jacks"]["H"]).buffer(1.6)))}
         ok = True
         for k, (l, v) in faults.items():
+            assert v.symmetric_difference(q[l]).area > 1e-3, "planted on nothing: " + k
             hit = compare(g, dict(q, **{l: v}))
             ok &= bool(hit)
             print("%-28s %s" % (k, "found: " + hit[0] if hit else "NOT FOUND"))
@@ -457,11 +501,11 @@ def main(argv):
         raise SystemExit("\n".join(bad))
     os.makedirs(HW, exist_ok=True)
     os.makedirs(BUILD, exist_ok=True)
-    json.dump(js, open(os.path.join(BUILD, "panel.json"), "w"))
+    json.dump(js, open(SHAPES, "w"))
     footprints(p)
     for b in (FEED, PATCH):
         project(b)
-    r = subprocess.run(kienv.python() + [os.path.abspath(__file__), "--inside"], text=True, capture_output=True)
+    r = subprocess.run(kienv.python() + [os.path.abspath(__file__), "--inside"] + (["band=x"] if XB else []), text=True, capture_output=True)
     if r.returncode:
         raise SystemExit(r.stdout + r.stderr)
     stackup(FEED, p["h"], "Rogers RO4350B", p["er"], p["tand"])
@@ -519,4 +563,4 @@ if __name__ == "__main__":
     if "--inside" in sys.argv:
         inside()
     else:
-        sys.exit(main(sys.argv[1:]))
+        sys.exit(main([a for a in sys.argv[1:] if a != "band=x"]))
