@@ -6137,7 +6137,7 @@
 		)
 		(uuid "3a38d3bb-c579-4b68-296f-b868a5d68901")
 	)
-	(text_box "WHICH COMES FIRST\nIt starts to read its memory once 1.1 V, 2.5 V and bank 8's\n3.3 V are up, and bank 8 must not be the last of the three,\nsince the memory hangs on it (data sheet, 3.5). It cannot\nbe: the 2.5 V is made from the 3.3 V. And the pins' supplies\ncome with the core's, not after it: 3.3 V and 1.1 V start on\none signal and at one pace, 470 nF each."
+	(text_box "WHICH COMES FIRST\nIt starts to read its memory once 1.1 V, 2.5 V and bank 8's\n3.3 V are up, and bank 8 must not be the last of the three,\nsince the memory hangs on it (data sheet, 3.5). It cannot\nbe: the 2.5 V is made from the 3.3 V. And the pins' supplies\ncome with the core's, not after it: 3.3 V and 1.1 V start\ntogether and rise at one pace."
 		(exclude_from_sim no)
 		(at 297.18 181.61 0)
 		(size 93.98 22.86)
