@@ -363,6 +363,8 @@ The receive panel stands 22 cm from the transmit panel, with a metal fence betwe
 ([`antenna/PANEL_NUMBERS.md`](antenna/PANEL_NUMBERS.md)), and that is still 62 dB more than comes back from the reflector. Without a remedy the leakage alone would take 61 % of the
 converter's range at 100 mW and nearly all of it at 250.
 
+[![A reflector moves away: its echo comes later and its tone climbs, while the transmitter's own tone stays at 1.3 kHz, under the filter](docs/images/circuit/delay.gif)](docs/slides/delay.mp4)
+
 The remedy is the method itself. A mixer turns delay into pitch, 265 Hz for each nanosecond. The leakage is about 5 ns late and comes out at 1.3 kHz; the reflector's echo is 2 µs late
 and comes out at 530 kHz. **Two high-pass poles near 90 kHz take 73 dB off the one and 0.1 dB off the other.** A filter that works on pitch has sorted by distance: this is the
 same trick as the FFT of the first tutorial, done with two capacitors before the signal is ever a number.

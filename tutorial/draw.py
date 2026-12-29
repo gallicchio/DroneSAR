@@ -165,15 +165,15 @@ def shot(fig):
     return np.asarray(fig.canvas.buffer_rgba())[..., :3].copy()
 
 
-def gif(name, frames, fps=12, colours=200, dither="bayer:bayer_scale=4", hold=0):
-    """Frames (h, w, 3), bytes or 0..1, to docs/images/sar/<name>.gif with one palette for all of it."""
+def gif(name, frames, fps=12, colours=200, dither="bayer:bayer_scale=4", hold=0, folder=None):
+    """Frames (h, w, 3), bytes or 0..1, to docs/images/sar/<name>.gif (or to folder) with one palette for all of it."""
     frames = [f if f.dtype == np.uint8 else (np.clip(f, 0, 1) * 255 + 0.5).astype(np.uint8) for f in frames]
     frames += [frames[-1]] * hold
     if K > 1:
         film(name, frames, fps)
         frames = [f.reshape(f.shape[0] // K, K, f.shape[1] // K, K, 3).mean((1, 3)).round().astype(np.uint8) for f in (g[:g.shape[0] // K * K, :g.shape[1] // K * K] for g in frames)]
     h, w = frames[0].shape[:2]
-    out = os.path.join(OUT, name + ".gif")
+    out = os.path.join(folder or OUT, name + ".gif")
     p = subprocess.Popen(["nice", "ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "%dx%d" % (w, h), "-r", str(fps), "-i", "-", "-filter_complex",
                           "[0]split[a][b];[a]palettegen=max_colors=%d:stats_mode=full[p];[b][p]paletteuse=dither=%s:diff_mode=rectangle" % (colours, dither), "-loop", "0", out], stdin=subprocess.PIPE)
     for f in frames:

@@ -136,6 +136,7 @@ each step himself.
     python3 tutorial/make.py         everything the README's three tutorials show, made again: samples, images, waves, pictures, films, the page of slides (5 to 15 min; from=STEP: from there on;
                                      from=circuit: the second and third tutorials' alone, a minute; TUTORIAL_K=1: at half the pixels)
     python3 tutorial/fig_circuit.py [chain band levels arms loop timing thin]    the second tutorial's pictures, each from the circuit's own scripts (docs/images/circuit; SVG in docs/slides)
+    python3 tutorial/anim_circuit.py its film: delay becomes pitch (docs/images/circuit/delay.gif, docs/slides/delay.mp4; a minute)
     $EM tutorial/board_shapes.py     the head's copper read from its KiCad file, by what each net carries. **Run it after the head's board changes**, then:
     python3 tutorial/fig_board.py [tour path five]; python3 tutorial/fig_layout.py [line opening cans heat gates]    the third tutorial's pictures (docs/images/board)
     python3 tutorial/slides_index.py docs/SLIDES.md: every picture and film with what it is there to say. **A new picture needs its row there**

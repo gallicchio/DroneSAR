@@ -39,6 +39,7 @@ PARTS = [
         ("circuit/chain", "The whole radar on one page: one oscillator feeds the transmitter and both mixers; two receivers, each I and Q; one clock."),
         ("circuit/loop", "The sweep is a straight line because a loop holds it to the clock, not because the oscillator is straight."),
         ("circuit/levels", "A ladder of powers: 1.6 mW becomes 100 mW on the way out, and 0.13 pW becomes 2 mV on the way back, with the leakage 62 dB over the echo in the same chain."),
+        ("circuit/delay", "Delay becomes pitch: move the reflector away and its tone climbs, while the transmitter's own tone stays where it is, under the filter."),
         ("circuit/band", "The radar hears its own transmitter 62 dB louder than the echo, but at a pitch 400 times lower: a filter that sorts by pitch has sorted by distance."),
         ("circuit/arms", "The radar is an interferometer with unequal arms and one oscillator: its phase noise cancels on the short arm, and that sets how good the antennas' isolation must be."),
         ("circuit/timing", "One 50 MHz clock steps the sweep, takes the samples and stamps the time, so phase can be compared from sweep to sweep."),
