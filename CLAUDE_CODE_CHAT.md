@@ -2249,3 +2249,9 @@ While it was being worked on (18:45 and 18:52):
 > The diagrams and renderings will go directly into my presentation.
 
 > I want to use the diagrams to walk people through the method in general, and how this PCB is optimized to implement it in particular.
+
+And at 19:50, with a correction a minute later:
+
+> Keep going. I want some animations and explanations of the basic processes that the PCB implements, from concept to what's happening with bits and poverty the air.
+
+> Sorry,  Over the air
