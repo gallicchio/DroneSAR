@@ -51,6 +51,7 @@ whether each is still needed; `~/pcbs/CONSIGNMENT.md` gathers them with those of
 | Amphenol 132322 | 4 | 10 | soldered by hand (2026-12-24): they stand past two adjacent edges, where JLCPCB rails two opposite ones, and they had 1 | Digi-Key ACX1652-ND: $10.49, from 10 $8.92, from 50 $7.96 (2026-12-26, asked by BenchRF, which takes 76: buy together) |
 | Laird BMI-S-205-F and its cover -C | 2 | 6 | soldered by hand after the first tests | DigiKey, about $1.90 the pair |
 | Laird BMI-S-203-F and its cover -C | 1 | 3 | the same | DigiKey, about $2.07 the pair |
+| KEMET EFG3(01)-80X80T0800, absorber sheet 80 x 80 x 0.1 mm with adhesive | two pieces of 36 x 23 mm | 1 | stuck inside the covers of the transmitter and the receivers (2026-12-29; [why](reviews/2026-12-28-field.md), section 3.5) | DigiKey, $6.60, 24 there by a web search of 2026-12-29 |
 | 2 x 20 header, 2.54 mm (PZ254V-12-40P or any like it) | 1 | 3 | on the back: a second assembly side costs more than soldering it | any |
 
 **Going from the shelf while the order waits** (free on 2026-12-26 in the morning, and at 00:30 on 2026-12-28): the filter LFCN-6000+ 14, then 6; the synthesizer LMX2491 37, then 35; the ESD diode

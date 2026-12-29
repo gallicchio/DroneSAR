@@ -337,6 +337,7 @@ class Window:
         for a, b in self.sheets:
             pec.AddBox([a[0], a[1], ZF1 + a[2]], [b[0], b[1], ZF1 + b[2]], priority=36)
             zextra += [ZF1 + a[2], ZF1 + b[2]]
+        zextra += [ZF1 + z for z in getattr(self, "zmore", ())]           # heights over the board that want a mesh line: a thin layer between two lines is not there, or twice as thick
         # ---- the mesh
         fx, fy = self.lines()
         if self.jack:
@@ -361,6 +362,9 @@ class Window:
         zs = [zb, zt, ZF0, ZF1] + [em3d.ZPL[l] for l in self.layers if l not in ("F.Cu", "B.Cu")] + ([] if self.floor else [ZB0, ZB1])
 
         def zres(z):
+            fine = getattr(self, "zfine", None)                          # (from, to, step), heights over the board: a thin layer's own step, or its lines would be merged into one
+            if fine and ZF1 + fine[0] - 1e-9 <= z <= ZF1 + fine[1] + 1e-9:
+                return fine[2]
             base = 0.07 if (ZB0 - 0.35 if not self.floor else zb) <= z <= ZF1 + (LG.PIN_D + 0.1 if self.jack else 0.35) else (self.zair if z > ZF1 else 0.25)
             return min([base] + [(b - a) / (4 if m == "prepreg" and b >= em3d.ZPL["In1.Cu"] + 0.05 else 3) for a, b, m in LS.SLABS if a - 1e-9 <= z <= b + 1e-9])
         for z in zextra:
@@ -369,6 +373,8 @@ class Window:
         zp = (NPML + 1) * 0.25 + (0.25 - 0.07) / LS.GRADE_K + 0.25
         zpt = zp if self.zair == 0.25 else (NPML + 1) * self.zair + (self.zair - 0.07) / LS.GRADE_K + self.zair
         zs = LS.grade(zs + [zt + zpt] + ([] if self.floor else [zb - zp]), zres, merge=0.25)
+        for z in getattr(self, "zmore", ()):                             # 2026-12-29: a sheet of 0.1 mm had lost the line at the cover, its one cell was half metal, and it damped nothing
+            assert min(abs(ZF1 + z - q) for q in zs) < 1e-3, "no mesh line at %.3f mm over the board: a layer there would be solved as something else" % z
         mesh = CSX.GetGrid()
         mesh.SetDeltaUnit(UNIT)
         for a, v in (("x", xs), ("y", ys), ("z", zs)):

@@ -91,13 +91,18 @@ Three bought frames, Laird BMI-S-205 (38 by 25 mm) over the transmitter and over
 after the first tests; the covers snap on and off.
 
 - **A can is a cavity, and a cavity rings.** The first resonance has to lie over 5.925 GHz, or the can couples what it should part. Computed in
-  [`sim/can_modes.py`](../sim/can_modes.py), with the board in it: 6.7 GHz for the larger, 7.6 for the smaller. The next size up would ring in the band.
+  [`sim/can_modes.py`](../sim/can_modes.py), with the parts in it: 7.0 GHz for the larger, 7.9 for the smaller. The next size up would ring at the sweep's upper edge. (Until 2026-12-29 this said 6.7 and 7.6: the parts under the
+  cover were a guess. Two shields solved in 3D have set it right.)
+- **The transmitter's cover gets a sheet of absorber inside.** A ring outside the sweep is only half of the question; the other half is whether the amplifier under the cover still has gain there. The power
+  amplifier has 16 dB at 7.0 GHz, where the whole shield rings when it is solved in 3D, and without a sheet it stands between 13 dB short of oscillating and 4 dB over. A tenth of a millimetre of iron-filled rubber stuck to the cover
+  ends the ring: 21 dB short at worst. No copper changes for it. The receivers' cover gets a piece of the same sheet, for good measure; the buffer's needs none ([the report](reviews/2026-12-28-field.md), section 3.5; solved, not measured).
 - **The lines go under the wall.** The frame's foot is cut away every 6 mm; each notch is 3 mm wide and 0.5 mm high. RF lines cross there on the top. Slow lines cross on
   inner layers, so none needs a filter at the wall.
 - **Soldering the frames.** They stand 1.1 mm apart and no iron gets between them. Covers off; paste on the lands, the frame set down, hot air from inside, and the middle one (SH2) first. Or
   an iron from inside, a corner first and then the opposite one. The nearest parts inside are 0.44 mm from a land (C3422, C3412). Point the SYN jack's cable south, away from the can.
   No washers under the screws by the receivers' can.
-- **Both receivers share one can.** Two cans would part them by 20 dB more, but the wall between them would take 5 mm of board, and what they hear is the same scene.
+- **Both receivers share one can.** Two cans would part them by 20 dB more, but the wall between them would take 5 mm of board, and what they hear is the same scene. Solved with the cover on, one
+  receiver's amplified echo reaches the other's input some 55 dB down in the sweep: under the antennas' own cross-polarization, about 25 dB.
 
 ## Ground, supplies, heat
 

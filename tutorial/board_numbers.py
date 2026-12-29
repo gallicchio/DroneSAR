@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """The sums behind the third tutorial's words: python3 tutorial/board_numbers.py prints them. Each comes from the script or the stored solve the design rests on.
 COMPUTED, NOT MEASURED. tutorial/check_numbers.py holds README.md against say()."""
+import json
 import math
 import os
 import sys
@@ -56,6 +57,10 @@ def counts():
                 sheets=len([f for f in os.listdir(os.path.join(ROOT, "head", "hardware")) if f.endswith(".kicad_sch")]))
 
 
+CAN = json.load(open(os.path.join(ROOT, "sim", "field", "can_loop.json")))          # sim/field/can.py table
+LOOP = CAN["transmitter, 2200"]                         # the least lossy box
+
+
 def say():
     """(what, its value, the words README.md must hold, how far the value may be from the words)."""
     import can_modes as CM
@@ -85,12 +90,19 @@ def say():
         ("loss with layer 2 whole, dB", whole[1], "0.49 dB", None),
         ("with the cut, dB", cut[1], "0.20 dB", None),
         ("what the cut wins, dB", whole[1] - cut[1], "0.3 dB", None),
-        ("the larger frame's first resonance, GHz", CM.first_mode(*CM.FRAMES[CM.CHOSEN["transmitter"]])[1], "6.7 GHz", None),
-        ("the smaller frame's, GHz", CM.first_mode(*CM.FRAMES[CM.CHOSEN["synthesizer"]])[1], "7.6 GHz", None),
-        ("one cover over all: first, GHz", modes[0], "4.0, 4.8 and 5.9 GHz", None),
-        ("second", modes[1], "4.8 and 5.9 GHz", None),
-        ("third", modes[2], "5.9 GHz", None),
-        ("a frame of 37 by 34 mm, GHz", CM.first_mode(*CM.FRAMES["BMI-S-206-F"])[1], "5.7 GHz", None),
+        ("the larger frame's first resonance, GHz", CM.first_mode(*CM.FRAMES[CM.CHOSEN["transmitter"]])[1], "7.0 GHz", None),
+        ("the smaller frame's, GHz", CM.first_mode(*CM.FRAMES[CM.CHOSEN["synthesizer"]])[1], "7.9 GHz", None),
+        ("one cover over all: first, GHz", modes[0], "4.2, 5.0 and 6.1 GHz", None),
+        ("second", modes[1], "5.0 and 6.1 GHz", None),
+        ("third", modes[2], "6.1 GHz", None),
+        ("a frame of 37 by 34 mm, GHz", CM.first_mode(*CM.FRAMES["BMI-S-206-F"])[1], "5.9 GHz", None),
+        ("what the transmitter's box brings back at most, parts in 100", 100 * 10 ** (LOOP["back"] / 10), "1.2 parts in 100", None),
+        ("the amplifier there, typical, times", 10 ** (LOOP["gain"][0] / 10), "36 times as strong", None),
+        ("in the cold, times", 10 ** (LOOP["gain"][1] / 10), "81 times at", None),
+        ("of a wave left after a trip, typical part, %", 100 * 10 ** (LOOP["loop"][0] / 10), "44 %", None),
+        ("in the cold, %", 100 * 10 ** (LOOP["loop"][1] / 10), "100 %", 1.5),
+        ("with the filter's echo, typical part, %", 100 * 10 ** (CAN["transmitter, filter in place, none, 2200, L"]["loop"][0] / 10), "117 %", 1.5),
+        ("with the absorber, at worst, %", 100 * 10 ** (max(CAN["transmitter, filter in place, 0.1 mm of EFG3, 2200, %s" % m]["loop"][1] for m in "LC") / 10), "0.9 %", None),
         ("heat at 250 mW, W", with_plate[4], "8.4 W", None),
         ("of it in the amplifier, W", PT.TH.PA[250][1], "2.8 W", None),
         ("the amplifier's junction, stacked without a plate, C", bare[2]["U12"], "174 \u00b0C", None),

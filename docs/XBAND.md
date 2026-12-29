@@ -275,6 +275,22 @@ of power after the amplifier: so the jacks stand at the chips, and the long runs
 alternative is four layers of FR408HR from another maker (0.35 dB/cm), unassembled: 0.3 dB better for two centimetres, and every part
 soldered by hand.
 
+**The shields: at 10 GHz a can that holds the amplifier rings where the amplifier has gain** (added 2026-12-29, from what the C-band
+head's shields taught: [field](reviews/2026-12-28-field.md), section 3.5). There the question "does the box ring in the sweep?" was answered no,
+and the one that counts had not been asked: "has the amplifier under the cover still gain where the box rings?" Here both answers are bad. By the
+formula that was fitted to the C-band solves (`sim/can_modes.py`), with the same parts inside:
+
+| Laird frame | rings at, GHz | against a sweep in 10 to 10.5 GHz and the QPA0813's band of 8 to 11 GHz (19.5 dB) |
+|---|---|---|
+| 38 x 25 mm, the C-band transmitter's | 6.97, **9.67**, 12.2 | the second ring stands beside the sweep |
+| 29 x 18 mm | **9.44**, 12.8 | inside the amplifier's band |
+| 26 x 26 mm | 7.92, 12.5 | the first ring at the band's lower edge |
+| 16.5 x 16.5 mm | 12.5 | the only one clear of both; the amplifier with its capacitors has to fit |
+
+So a sheet of absorber under the cover is part of this head's circuit from the first sketch and not a cure found later, or the frame is the smallest
+one. The C-band head's sheet (KEMET EFG3) still serves: the lossy part of its permeability is 8.5 at 10 GHz where it is 11 at 7, read by
+eye from its curve. And the whole can is solved with the amplifier's gain at the ring before the frame is chosen (`sim/field/can.py` is written for that).
+
 To be solved in 3D before anything is drawn, as the C-band lines were (`sim/field/groups.py`): the line itself at 10 GHz, the jack's
 launch (the C-band head's SMA has a 0.76 mm pin on a 0.37 mm line; Amphenol's 901-10510-2 has a 0.25 mm pin, is rated to 26.5 GHz and
 stands at JLCPCB, 1709 at $6), the printed divider, and each filter's land.

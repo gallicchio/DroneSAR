@@ -222,9 +222,9 @@ def cans():
         if used:
             a.text(f + 0.22, y, "used: " + " and ".join(used), fontsize=9.8, va="center", color=SWEEP, weight="semibold")
         if used is None:
-            a.text(more[1] + 0.22, y, "rings at %.1f, %.1f and %.1f GHz: the third at the sweep's edge" % (f, more[0], more[1]), fontsize=9.8, va="center", color=LEAK, bbox=dict(fc="white", ec="none", pad=1.5, alpha=0.9), zorder=5)
+            a.text(more[1] + 0.22, y, "rings at %.1f, %.1f and %.1f GHz, on both sides of the sweep" % (f, more[0], more[1]), fontsize=9.8, va="center", color=LEAK, bbox=dict(fc="white", ec="none", pad=1.5, alpha=0.9), zorder=5)
             a.plot(more, [y, y], "o", ms=8, color=LEAK, mec="white", mew=1.5, zorder=6)
-    a.set(xlim=(3.4, 12.5), ylim=(-0.7, len(rows) - 0.3), yticks=[], xlabel="the cover's lowest resonance, GHz (with the board and its parts inside)")
+    a.set(xlim=(3.4, 13.0), ylim=(-0.7, len(rows) - 0.3), yticks=[], xlabel="the cover's lowest resonance, GHz (with the board's parts inside)")
     a.spines["left"].set_visible(False)
     a.text(sum(BAND) / 2, -0.62, "the sweep", fontsize=9.4, color=SWEEP, ha="right", va="bottom")
     a.text(CM.TOP * 1.1 + 0.06, -0.62, "must lie right of this line: 10 % over the band", fontsize=9, color=SOFT, ha="left", va="bottom")
@@ -232,9 +232,9 @@ def cans():
     fig.text(0.735, 0.70, "A metal cover over a circuit\nis a cavity.", fontsize=11, weight="semibold", va="top", linespacing=1.3)
     fig.text(0.735, 0.615, "Its lowest resonance has half a wave\nacross each side. For an empty box:", fontsize=9.6, color=SOFT, va="top", linespacing=1.4)
     fig.text(0.735, 0.515, r"$f = \dfrac{c}{2}\sqrt{\dfrac{1}{a^2}+\dfrac{1}{b^2}}$", fontsize=13, va="top")
-    fig.text(0.735, 0.40, "At that frequency the cover joins\nwhat it was meant to part: the\namplifier's output finds its input.\n\n(The board inside lowers it by 5 to 7 %.)\n\nSo each frame rings only above the\nband, and the walls between them are\nsoldered to ground all the way round.", fontsize=9.6, color=SOFT, va="top", linespacing=1.4)
+    fig.text(0.735, 0.40, "At that frequency the cover joins\nwhat it was meant to part: the\namplifier's output finds its input.\n\n(The parts inside lower it by 2 %.)\n\nSo each frame rings only above the\nband, and the walls between them are\nsoldered to ground all the way round.", fontsize=9.6, color=SOFT, va="top", linespacing=1.4)
     G.head(fig, "Three small shields and not one large one: a cover is a cavity, and it must not ring in the band",
-           "The frames part the transmitter (half a watt) from the receivers (a tenth of a picowatt). One of 37 by 34 mm would ring inside the sweep.", x=0.03)
+           "The frames part the transmitter (half a watt) from the receivers (a tenth of a picowatt). One of 37 by 34 mm would ring at the sweep's upper edge.", x=0.03)
     G.save(fig, "cans", OUT)
     return dict(one=one, tx=CM.first_mode(*CM.FRAMES[CM.CHOSEN["transmitter"]])[1], syn=CM.first_mode(*CM.FRAMES[CM.CHOSEN["synthesizer"]])[1])
 

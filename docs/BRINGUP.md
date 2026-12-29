@@ -29,6 +29,7 @@ The spectrum analyzer wants its own 30 dB attenuator, good for 1 W, on the trans
   (`check_wires`, `tune`, `program`, `start`); the I2C of step 2 they do not do yet.
 - The spectrum analyzer (to 7 GHz), an oscilloscope of 100 MHz or more, the VNA (to 6 GHz).
 - A signal at 5.8 GHz a megahertz from the oscillator's: the X310 with a UBX board, whose clock is not the head's.
+- A sheet of magnetic absorber with adhesive (KEMET EFG3(01)-80X80T0800, 0.1 mm) for the covers of the transmitter and the receivers: step 8.
 - Two 50 ohm loads, attenuators of 30, 20 and 10 dB, two MMCX cables (straight plugs under 6 mm thick: J7 to J10 stand 6.3 mm apart), 20 to 30 m of low-loss coax.
 
 ## The steps
@@ -130,7 +131,7 @@ the top, with a jump of 52 MHz at each start: found by running the register tabl
 - **The noise figure is the noise and the gain together.** A receiver with little gain reads *less* noise at the header and is the worse one: divide the noise by the gain
   that the -60 dBm line showed. From the parts' limits a board may lie anywhere from 2.7 to 8.4 dB, and 95 in 100 under 4.8 (`sim/tolerance.py`): 1 dB of noise figure is
   1 dB of every image, so write the number on the board.
-- **Signal into receive jack 1, read receiver 2**: both live in one can. 40 dB down or better.
+- **Signal into receive jack 1, read receiver 2**: both live in one can. 40 dB down or better (the solver says about 55, with the cover on; the traces, supplies and baseband are not in that).
 - Covers on: do it again. Anything that changes is worth a note.
 
 **7. The transmitter.** Loads on both jacks, fan on, V6's limit to 2 A. TX_SEL 00 (the dummy load), attenuator 31.75 dB, PA_EN high: the current steps up. PA_EN low, TX_SEL 01, PA_EN
@@ -167,7 +168,20 @@ lands with only solder mask over them, so measure to ground **before the frames 
 | RAMP_FLAG | J20 pin 27 | no fixed value: as before | 100 ohm |
 | the synthesizer's reference | across R103 | 300 ohm or somewhat less: as before | 0 |
 
-Then the covers. Loads on all four jacks, 24 dBm, the sweep running. Whatever is above the noise of step 6 leaks inside the head. The covers and the walls
+**Does the power amplifier hear itself under its cover?** The transmitter's cover first, before the other two. Under it is a box that rings at about 7.0 GHz by the field solver, where the amplifier still has 16 dB of
+gain; without absorber its own output comes back to it somewhere between 13 dB short of what makes an oscillator and 4 dB more than it takes ([the report](reviews/2026-12-28-field.md), section 3.5). So stick a piece of the absorber sheet, 36 by 23 mm, to
+the inside of that cover, and one to the inside of the receivers'. Then, with loads on both jacks, the 30 dB attenuator before the analyzer, the oscillator standing still at 5787.5 MHz, TX_SEL 01 and the attenuator at 31.75 dB:
+
+| | look for |
+|---|---|
+| cover off, PA_EN high | the carrier alone, and the supply's current: write both down |
+| cover on, with its sheet | the same. **A line that comes with the cover, or a current that changes by more than 20 mA, is an oscillation**: PA_EN low at once, the cover off, and the head flies without it |
+| the spare cover, without a sheet, if you are curious | here a line near 7 GHz would be no surprise. It is the measurement that tells whether the solver was right: a minute, no longer |
+
+Look from 4.5 GHz as far up as the analyzer goes. Ours ends at 7.0 GHz, just where the line would be: borrow the FieldFox (26.5 GHz) for this. Do the second row once more with the cover cold from a
+freezer spray: at -40 C the amplifier has 3.5 dB more gain, and a winter morning is a part of the way there.
+
+Then all three covers. Loads on all four jacks, 24 dBm, the sweep running. Whatever is above the noise of step 6 leaks inside the head. The covers and the walls
 between them are estimated at 38 dB; the first number for that is this one.
 
 **8b. The amplifier on 3.4 V.** Only after steps 7 and 8 have their numbers at 5 V. Power off; move the link from R4101 to R4102 (beside U41: grounding the 1.6 V pin in place of the 3.2 V

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""The third tutorial's films: python3 tutorial/anim_board.py [journey line back walk_in load ring]  -> docs/images/board/journey.gif, line_wave.gif, back.gif, walk_in.gif, load.gif, ring.gif and docs/slides/NAME.mp4 (two minutes and one).
+"""The third tutorial's films: python3 tutorial/anim_board.py [journey line back walk_in load ring threshold]  -> docs/images/board/journey.gif, line_wave.gif, back.gif, walk_in.gif, load.gif, ring.gif, threshold.gif and docs/slides/NAME.mp4 (two minutes and one).
 line: what a 50 ohm line is and what a pad on it does, for a first meeting with transmission lines. back: where the current comes back in the plane, and what a slot costs. load: the end of a line, and why
-two resistors that make 50 ohms do not make a load at 5.8 GHz. ring: a lid over a circuit is a box and rings, so the board has three small ones. walk_in: an echo's wave on receiver 1's own copper. journey:
+two resistors that make 50 ohms do not make a load at 5.8 GHz. ring: a lid over a circuit is a box and rings, so the board has three small ones. threshold: an amplifier in such a box is a laser's recipe. walk_in: an echo's wave on receiver 1's own copper. journey:
 One sweep's way round the head's own copper: the clock, the sweep out to the jacks and across to the mixers, the echo in, the tone away to the digitizer.
 The copper is the board's (tutorial/board_shapes.py); the order in which it lights is the distance along the copper from where each signal begins, found here.
 It shows where things go, not how fast: on the board the sweep is everywhere within a nanosecond."""
@@ -653,7 +653,7 @@ def ring():
     first, mid_frame = (CM.first_mode(*can[k])[1] for k in ("SH1", "SH2"))
     fig = plt.figure(figsize=(12.8, 7.2), dpi=D.DPI)
     G.head(fig, "A lid over a circuit makes a box, and a box rings", "The transmitter's amplifier leaks a little into the space under its cover. Seen from above: the field of that leak, at one frequency after another.", x=0.03,
-           foot="computed for flat boxes with perfect walls, the board and its parts inside; how fast a ring fades is a guess, and the frames' notches are left out")
+           foot="computed for flat boxes with perfect walls and the board's parts inside (fitted to two frames solved in 3D); how fast a ring fades is a guess; no notches")
     state = fig.text(0.03, 0.853, "", fontsize=12.5, weight="semibold", color=D.ORANGE, va="center")
     a = fig.add_axes((0.03, 0.385, 0.94, 0.435))
     a.set_xlim(-14.5, 108.5), a.set_ylim(42.2, -0.4), a.set_aspect("equal"), a.axis("off")
@@ -721,7 +721,7 @@ def ring():
             i += 1
     line.set_data(f, db(big))
     mode["upto"] = False
-    w = "4  The third ring stands at the sweep's upper edge. Such a lid would join what it was meant to part."
+    w = "4  The sweep lies between the second ring and the third. There the field is weaker, but it is there: the lid joins what it was meant to part."
     for u in np.linspace(0, 1, D.reading(w) + 6):
         show(i, 5.655 + 0.265 * u, w, "through the sweep,\n5.66 to 5.92 GHz")
         i += 1
@@ -732,7 +732,7 @@ def ring():
     for u in np.linspace(0, 1, D.reading(w) + 6):
         show(i, 5.655 + 0.265 * u, w, "through the sweep: no box\nrings here. Pale: the one\nlarge lid, to compare")
         i += 1
-    w = "6  They ring too, but higher: the first at %.1f GHz, clear of the sweep. The smaller the box, the higher its lowest note." % first
+    w = "6  They ring too, but higher: the smaller the box, the higher its lowest note. The amplifier's rings at %.1f GHz, clear of the sweep." % first
     for q in marks:
         q.set_visible(True)
     for v in np.concatenate([np.linspace(5.92, first, 34), np.full(D.reading(w) - 34 + 8, first)]):
@@ -743,7 +743,109 @@ def ring():
     return dict(peaks=peaks, first=first)
 
 
-ALL = dict(journey=journey, line=line, back=back, walk_in=walk_in, load=load, ring=ring)
+def threshold():
+    """An amplifier in a box that rings is a laser's recipe. The transmitter's shield from the side: the amplifier's output fills the box, the box gives a little back to its input, and the bars show what is
+    left of a wave after each trip round. As solved in 3D (sim/field/can_loop.json): between matched ends, typical and cold; then with what the filter behind it sends back; then with the absorber under the lid. The trips are drawn one by one:
+    in the real box they overlap, and the wave dies or grows smoothly."""
+    import json
+    LEAK, IRON = "#d6336c", "#495057"
+    L = json.load(open(os.path.join(FB.ROOT, "sim", "field", "can_loop.json")))
+    best, real, sheet = L["transmitter, 2200"], L["transmitter, filter in place, none, 2200, L"], max((L["transmitter, filter in place, 0.1 mm of EFG3, 2200, %s" % m] for m in "LC"), key=lambda v: v["loop"][1])
+    ring_, (g_typ, g_cold) = best["ring"], best["gain"]
+    left = [10 ** (v / 10) for v in (best["loop"][0], best["loop"][1], real["loop"][0], sheet["loop"][1])]     # of the power, after one trip
+    fig = plt.figure(figsize=(12.8, 7.2), dpi=D.DPI)
+    G.head(fig, "An amplifier in a box that rings is a laser's recipe",
+           "The power amplifier under its lid, from the side. The box rings at %.1f GHz, above the sweep, and the amplifier still amplifies there." % ring_, x=0.03,
+           foot="computed: the shield solved in 3D, the least lossy box, the amplifier's gain from its data sheet; 1 and 2 between matched ends. Drawn trip by trip: in the real box they overlap")
+    state = fig.text(0.03, 0.853, "", fontsize=12.5, weight="semibold", color=D.ORANGE, va="center")
+    a = fig.add_axes((0.03, 0.045, 0.50, 0.77))
+    a.set_xlim(0, 100), a.set_ylim(4, 79), a.axis("off")
+    a.add_patch(plt.Rectangle((4, 9), 92, 5, fc="#2f7d4f", ec="none", zorder=1)), a.text(50, 11.4, "the board", fontsize=11, color="white", ha="center", va="center", zorder=2)
+    a.plot([8, 8, 92, 92], [14, 72, 72, 14], color="#868e96", lw=6, solid_joinstyle="round", zorder=3)
+    a.text(50, 76.6, "the lid", fontsize=11.5, color=SOFT, ha="center", va="center")
+    rubber = a.add_patch(plt.Rectangle((9.2, 66.8), 81.6, 3.6, fc=IRON, ec="none", zorder=4, visible=False))
+    rubber_name = a.text(50, 68.6, "rubber full of iron powder", fontsize=10, color="white", ha="center", va="center", zorder=5, visible=False)
+    xs = np.linspace(8, 92, 200)
+    shape = np.sin(np.pi * (xs - 8) / 84)
+    mid = 48.5
+    a.plot([8, 92], [mid, mid], color="#dfe3e8", lw=0.9, zorder=0)
+    pale = [a.fill_between([0], [0], [0])]
+    wave, = a.plot([], [], color=LEAK, lw=2.6, zorder=2)
+    a.add_patch(plt.Polygon([(42, 15.5), (42, 30.5), (57, 23)], closed=True, fc="white", ec=INK, lw=2.4, zorder=6))
+    gain = a.text(53.0, 17.4, "", fontsize=11.5, weight="semibold", color=INK, ha="left", va="center", zorder=7)
+    a.plot([24, 42], [23, 23], color=INK, lw=2.4, zorder=5), a.plot([57, 76], [23, 23], color=INK, lw=2.4, zorder=5)
+    a.text(23, 23, "in", fontsize=11, color=SOFT, ha="right", va="center"), a.text(77, 23, "out", fontsize=11, color=SOFT, ha="left", va="center")
+    # the trip: out of the amplifier, up into the box, back down to its input, through it
+    u = np.linspace(0, 1, 60)
+    way = np.vstack([np.column_stack([57 + 13 * u, 23 + 0 * u])[::3], np.column_stack([50 + 20 * np.cos(np.pi * u), 23 + 34 * np.sin(np.pi * u)]), np.column_stack([30 + 12 * u, 23 + 0 * u])[::3], np.column_stack([42 + 15 * u, 23 + 0 * u])[::3]])
+    a.plot(way[:, 0], way[:, 1], color=LEAK, lw=1.2, ls=(0, (3, 3)), alpha=0.7, zorder=1)
+    a.annotate("", (48.5, 57), (51.5, 57), arrowprops=dict(arrowstyle="-|>", color=LEAK, lw=1.6), zorder=4)
+    ball, = a.plot([], [], "o", color=LEAK, mec="white", mew=1.4, zorder=8)
+    c = fig.add_axes((0.60, 0.145, 0.375, 0.445))
+    trips = 12
+    c.set_xlim(-0.6, trips + 0.6), c.set_xticks(range(0, trips + 1, 2))
+    c.set_xlabel("trips round", labelpad=2), c.set_ylabel("power of the wave (1 at the start)", fontsize=10.5)
+    c.axhline(1, color="#adb5bd", lw=1.0, ls=(0, (4, 3)), zorder=0)
+    most = c.axhline(4, color=INK, lw=1.0, ls=(0, (2, 2)), zorder=0, visible=False)
+    most_name = c.text(-0.4, 4.08, "all that the amplifier can give", fontsize=10, color=INK, ha="left", va="bottom", visible=False)
+    bars = c.bar(range(trips + 1), [0] * (trips + 1), width=0.72, color=LEAK, zorder=3)
+    sums = fig.text(0.60, 0.765, "", fontsize=13, color=INK, va="top", linespacing=1.5)
+    keep = fig.text(0.60, 0.635, "", fontsize=16, weight="semibold", color=LEAK, va="center")
+    out, i = [], 0
+
+    def show(size, words, k, u):
+        """size: the power of the wave now; k trips are done, u of the next."""
+        nonlocal i
+        swing = 17 * np.sqrt(min(size, 4) / 4)
+        pale[0].remove()
+        pale[0] = a.fill_between(xs, mid - swing * shape, mid + swing * shape, color=LEAK, alpha=0.12, lw=0, zorder=0)
+        wave.set_data(xs, mid + swing * shape * np.cos(2 * np.pi * i / 13.0))
+        at = way[int(round(u * (len(way) - 1)))]
+        ball.set_data([at[0]], [at[1]]), ball.set_markersize(4 + 15 * np.sqrt(min(size, 4) / 4) if size > 0.004 else 0)
+        state.set_text(words)
+        out.append(D.shot(fig))
+        i += 1
+
+    db = lambda v: "\u2212%.1f dB" % -v if v < 0 else "+%.1f dB" % v                        # noqa: E731
+    scenes = [
+        (left[0], "1  A little of the amplifier's output comes back to its input by way of the box, and goes round again. Less than half is left each time: it dies.", g_typ, best["back"], "of the power is left after a trip"),
+        (left[1], "2  At \u221240 \u00b0C the amplifier gives more. Now all of it can be left, trip after trip. This is the threshold.", g_cold, best["back"], "of the power is left after a trip"),
+        (left[2], "3  The filter behind it sends a part back too. Now each trip can add, until the amplifier has no more to give. With light: a laser.", g_typ, real["back"], "of the power after a trip"),
+        (left[3], "4  Thin rubber full of iron powder under the lid eats the ringing. Of a wave next to nothing is left after one trip, even in the cold.", g_cold, sheet["back"], "of the power is left after a trip")]
+    for no, (x, words, g, back, tail) in enumerate(scenes):
+        for b in bars:
+            b.set_height(0)
+        most.set_visible(no == 2), most_name.set_visible(no == 2), rubber.set_visible(no == 3), rubber_name.set_visible(no == 3)
+        c.set_ylim(0, 4.35 if no == 2 else 1.09), c.set_yticks([0, 1, 2, 3, 4] if no == 2 else [0, 0.25, 0.5, 0.75, 1])
+        gain.set_text("\u00d7 %.0f" % 10 ** (g / 10))
+        sums.set_text("the amplifier: %s\nthe way back through the box: %s" % (db(g), db(back)))
+        keep.set_text(("%.0f %% " % (100 * x) if x > 0.02 else "%.1f %% " % (100 * x)) + tail)
+        size = 1.0
+        each = 9 if no != 3 else 14
+        want = D.reading(words) + 14
+        n = 0
+        for k in range(trips + 1):
+            bars[k].set_height(size)
+            if k == trips:
+                break
+            after = min(size * x, 4.0)
+            for q in range(each):
+                v = (q + 1) / each
+                s = size * (after / size) ** v                                             # smoothly from one trip to the next
+                show(s, words, k, v)
+                n += 1
+            size = after
+            if no == 3 and k >= 3:
+                break
+        for _ in range(max(6, want - n)):
+            show(size, words, trips, 0 if no != 2 else (n % each) / each)
+            n += 1
+    plt.close(fig)
+    D.gif("threshold", out, fps=12, colours=64, dither="none", hold=30, folder=FB.OUT)
+    return dict(left=left, ring=ring_, gain=(g_typ, g_cold), back=best["back"], sheet=sheet["back"])
+
+
+ALL = dict(journey=journey, line=line, back=back, walk_in=walk_in, load=load, ring=ring, threshold=threshold)
 
 if __name__ == "__main__":
     for n in sys.argv[1:] or ALL:
