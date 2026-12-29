@@ -43,7 +43,7 @@ The cable leaves straight back, or in any direction in the panel's plane with a 
 leave a hole of at least 16 mm at each jack for the plug's nut and a wrench. **Tighten with a second wrench on the jack's body**: the
 board is 0.5 mm thick.
 
-**Keep metal away from the back**, except the four corners: the feed's lines are on that face, unshielded. A plate has to be 13 mm behind
+**Keep metal away from the back**, except the four corners: the feed's lines are on that face, unshielded. **And keep everything but air 2 mm off the lines**: plastic that lies on an open line is part of it (the wave on it 9 % slower, under 1 % with 1.5 mm of air between: `antenna/sim/tol_cover.py`). `mech/pod.py` asks for 1.5 mm. A plate has to be 13 mm behind
 it or more (not solved yet). Carbon fibre counts as metal.
 
 ## Where to put two panels: the short answer

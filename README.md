@@ -630,7 +630,7 @@ heat and the weight.
 | Size of the head | | 100 by 58 mm, six layers, 333 parts | | [docs/LAYOUT.md](docs/LAYOUT.md), [`circuit.py`](head/gen/circuit.py) |
 | Leakage from the sending antennas into the receiving ones | 56 dB down at 250 mW | 57 dB from V to V with the fence between them, 70 or more the other ways | TBD | [`antenna/PANEL_NUMBERS.md`](antenna/PANEL_NUMBERS.md) |
 | Size of the digitizer | | 100 by 66 mm, six layers, 436 parts | | [docs/DIGITIZER.md](docs/DIGITIZER.md) |
-| Mass in the air, all of it | 350 g for a 7-inch aircraft; no limit that matters on a large one | 514 g, half of it from estimates | TBD | [docs/MECHANICS.md](docs/MECHANICS.md) |
+| Mass in the air, all of it | 350 g for a 7-inch aircraft; no limit that matters on a large one | 508 g, half of it from estimates | TBD | [docs/MECHANICS.md](docs/MECHANICS.md) |
 | Cost of a first system | a few thousand dollars | $2,700 to $3,200 (estimate), of which five of each board, two of them assembled: heads $1,050, digitizers $965 | | [PLAN.md](PLAN.md), section 12 |
 
 ## A look inside

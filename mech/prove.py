@@ -20,6 +20,8 @@ CASES = [
     ("antenna.y=50", ("TOO TIGHT", ""), "the panels 12 mm too near the boards: no room for a lead's bend"),
     ("web.x=66", ("METAL BEHIND", ""), "the stack's side plates and their screws 14 mm further out, behind the panels"),
     ("antenna.fence.behind=30", ("fence", "head"), "the fence between the panels 21 mm too deep, into the head"),
+    ("antenna.arm_air=0", ("ON A LINE", "arm"), "the arms lying on the feed boards, as they were drawn until 2026-12-28: plastic on V's side line"),
+    ("antenna.arm_open=3", ("arm", "panel jack V"), "the arm's window not opened toward the panel's middle: its rail in the V jack"),
     ("leads.TX_V.head_turn=-22", ("lead TX H", "lead TX V"), "two leads through each other"),
     ("coax.bend=40", ("TOO TIGHT", ""), "a cable that may only be bent to 40 mm"),
     ("x6.legs=205 x6.leg_d=28 x6.battery_low=54 x6.hangers=172", None, "the Tarot's estimates all wrong at once, to the bad side"),
@@ -40,7 +42,7 @@ def main():
     bad = 0
     for (c, want, what), p in zip(CASES, runs):
         said = p.stdout
-        faults = [line.strip() for line in said.split("\n") if re.search("OVERLAP|TOO TIGHT|METAL BEHIND|METAL BEFORE|Error", line)]
+        faults = [line.strip() for line in said.split("\n") if re.search("OVERLAP|TOO TIGHT|METAL BEHIND|METAL BEFORE|ON A LINE|Error", line)]
         ok = (p.returncode == 0 and not faults) if want is None else p.returncode != 0 and any(all(w in f for w in want) for f in faults)
         bad += not ok
         print("%-6s %s%s" % ("ok" if ok else "MISSED", what, "" if want is None and ok else ": " + (faults[0] if faults else "no fault reported")))

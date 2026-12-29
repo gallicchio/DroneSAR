@@ -77,7 +77,7 @@ air's part is a guess), with 40 C around it:
 | looking | across the track and down; 12 degrees below the horizon, to be set from 8 to 20 |
 | middle to middle | 216 mm; less does not clear the side plates, more is a longer tube |
 | panel | 90 by 90 mm, 2 boards with 3 mm of air ([ANTENNA.md](ANTENNA.md)), its two jacks on the back |
-| holds | four nylon M3 screws a panel, 82 mm apart, into printed arms clamped round the tubes |
+| holds | four nylon M3 screws a panel, 82 mm apart, into printed arms clamped round the tubes. **An arm stands on two feet at its screws and is 2 mm clear of the feed board between them**, open toward the panel's middle where the V jack stands |
 
 - **Why side by side and not one above the other:** the pod stays 99 mm high, which is what fits under an airframe, and it is the better of the two: one above the other, the
   H jacks hear each other 46 dB down at 200 mm.
@@ -207,7 +207,7 @@ the battery 14 mm lower, the rails' hangers 1 mm nearer to each arm), so the sha
 
 | | g | from |
 |---|---|---|
-| printed parts: carrier 8, four arms 40, two side plates 38, two collars 6, two fence rings 5, mount 21 | 116 | volume, solid PETG |
+| printed parts: carrier 8, four arms 34, two side plates 38, two collars 6, two fence rings 5, mount 21 | 110 | volume, solid PETG |
 | two panels | 35 | volume |
 | two glass-fibre tubes, 320 mm | 34 | volume |
 | heat plate and pad 33, fence 9 | 42 | volume |
@@ -215,7 +215,7 @@ the battery 14 mm lower, the rails' hangers 1 mm nearer to each arm), so the sha
 | coaxial cable, eight plugs, four jacks | 44 | volume, and an estimate of 3 g each |
 | the head with frames and covers; the digitizer; the Raspberry Pi 5 | 141 | estimates: 50, 45, 46 |
 | GNSS module 7, its antenna and lead 40, converter 12, Ethernet lead 10, battery's plug and lead 15 | 84 | the module: SparkFun's listing; the rest estimates |
-| **together** | **514** | |
+| **together** | **508** | |
 | for the Tarot: four arms 90, the plate 127, screws and rings 20 | 237 | volume; the last an estimate |
 
 **That is over the 350 g that [PLAN.md](../PLAN.md) set for a 7-inch aircraft.** On the Tarot it does not matter. What would bring it down: printed parts with ribs, thinner tubes, and the Raspberry Pi as a compute module.
@@ -247,6 +247,14 @@ a panel's feed lines, and what metal stands before its face.
 
 It has found, so far: the sketch's Ethernet jack and XT60 facing into the board; panels too close for the side plates at 200 mm; two transmit leads through each other; the converter inside the Raspberry Pi's card; the screws of the Tarot's front arms 11 to 15 mm in
 front of the antennas' faces.
+
+**What it did not find, and why (2026-12-28).** Until that day each arm lay flat on its panel's feed board. The V network's side line ran under the left arm's rail for 77 mm, and the
+same rail stood 0.7 mm inside the V jack's base. The check passed both: plastic was no fault behind a panel (only metal was asked about), and arm against panel was on the list of pairs
+that are meant to touch, which covered the panel's jacks too. The antenna's review found it by reading the solids ([reviews/2026-12-28-antenna.md](reviews/2026-12-28-antenna.md), 1.1). A
+feed line is open microstrip: half its field is in the air behind the board, and plastic lying on it made the wave 9 % slower there and V's upper row of patches 9 to 14 degrees late
+(solved; the plastic's permittivity, 2.8, is an estimate). The radar would have worked, with V's beam 2 degrees off and a panel on the bench that was not the panel in the air.
+Now the arm is 2 mm off the board (under 1 % at 1.5 mm), **the check asks that nothing but air stands within 1.5 mm behind a feed line** (`on_lines` in `mech/pod.py`), the list of
+meant pairs names the feed board and no longer the whole panel, and `mech/prove.py` plants both faults. The rule that would have caught it: **a pair is meant to touch by its bodies, not by its assembly.**
 
 ## Open
 

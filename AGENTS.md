@@ -106,8 +106,8 @@ each step himself.
     python3 firmware/test/try_board.py PORT      the controller on the real board without a head (half a minute; sim: the same steps simulated, 2 min). **The board is another project's: ask its session first**
     cd firmware && python3 -m dronesar_head.lmx2491     the synthesizer's registers for the sweep, and the quiet start frequencies
     python3 tools/render.py          the README's pictures of the board as it is now, by KiCad's export and Blender (minutes; quick: rough ones in head/build/render; sheets: the schematic's)
-    python3 mech/build.py            the pod: solids from the boards' own files and mech/settings.json, clashes at three leans, metal before and behind the panels, leads, weight, the parts to print (1 min)
-    python3 mech/prove.py            plants 15 faults in the pod and sees that the check finds them (1 min)
+    python3 mech/build.py            the pod: solids from the boards' own files and mech/settings.json, clashes at three leans, metal before and behind the panels, anything but air on a feed line, leads, weight, the parts to print (1 min)
+    python3 mech/prove.py            plants 17 faults in the pod and sees that the check finds them (1 min)
     $EM sim/x6_plate.py              does the plate that hangs the pod from the Tarot X6 shake at the propellers' rate? (5 s, after mech/build.py)
     python3 tools/render_stack.py    pictures of the stack, the pod, a panel (stack, pod, flying, x6, panel; quick: rough, in head/build/render). Run mech/build.py first
     $EM sim/plate.py                 the heat plate as drawn: the amplifier's temperature in the stack (2 s; head/build.py runs it)

@@ -266,7 +266,8 @@ def on_panel(centre_x, tilt, turned=False):
 
 # In that frame the x of the drawing seen from the front runs toward the pod's -x: a viewer in front of the pod looks back at it.
 TUBES = {"upper": A["tube_v"], "lower": -A["tube_v"]}
-TUBE_W = -PANEL["h"] - A["arm_t"] - 1.5 - GLASS["d"] / 2                 # the tubes' middle behind the ground plane
+TUBE_W = -PANEL["h"] - A["arm_t"] - 1.5 - GLASS["d"] / 2                 # the tubes' middle behind the ground plane. The arms' strips now stand arm_air further back and the tubes do not:
+# moved back with them, a collar met the Raspberry Pi's USB jacks at the steepest lean (tried 2026-12-28). So each tube lies 0.5 mm deep in its strip's back, inside the ring.
 
 
 FENCE, FENCE_TAB = A["fence"], 13.0                                    # the tab's screw is this far in front of the tube's middle
@@ -335,14 +336,19 @@ def panel_drawn():
 
 
 def arm():
-    """One of four strips behind the panels' edges: two of the panel's screws at its ends, a ring round each tube. In the panel's frame, its middle at x = 0."""
-    q, t, h = PANEL["hole_at"], A["arm_t"], PANEL["h"]
-    s = P.box(-6, -q - 4, -h - t, 6, q + 4, -h, 2.0)
-    s = s.cut(P.box(-3, -14, -h - t - 1, 3, 14, -h + 1, 2.0))            # lighter, and out of the way of a lead
+    """One of four strips behind the panels' edges: two of the panel's screws at its ends, a ring round each tube. In the panel's frame, its middle at x = 0.
+    It stands on two feet at the screws and is clear of the board between them: the feed lines are open microstrip, and plastic that lies on one is part of the line.
+    Lying on the board (as drawn until 2026-12-28) it covered the V network's side line, made its wave 9 % slower there and overlapped the V jack's base
+    (docs/reviews/2026-12-28-antenna.md, 1.1). The feet are the 6 mm washers that antenna/gen/panel.py keeps every line 0.3 mm away from."""
+    q, t, h, air = PANEL["hole_at"], A["arm_t"], PANEL["h"], A["arm_air"]
+    s = P.box(-6, -q - 4, -h - air - t, 6, q + 4, -h - air, 2.0)
+    for v in (-q, q):
+        s = s.fuse(P.rod(6.0, (0, v, -h - air - 0.1), (0, v, -h))) if air else s
+    s = s.cut(P.box(-3, -14, -h - air - t - 1, A["arm_open"], 14, -h + 1, 2.0))   # lighter; open toward the panel's middle, where the V jack's base and its plug's nut stand
     for v in TUBES.values():
         r = GLASS["d"] / 2 + 3.5
         ear = -1 if v > 0 else 1                                        # the pinch screws' ears toward the panel's middle
-        ring = Part.makeCylinder(r, 12, V(-6, v, TUBE_W), V(1, 0, 0)).fuse(P.box(-6, v - r, TUBE_W, 6, v + r, -h - 0.5))
+        ring = Part.makeCylinder(r, 12, V(-6, v, TUBE_W), V(1, 0, 0)).fuse(P.box(-6, v - r, TUBE_W, 6, v + r, -h - max(air, 0.5)))
         ring = ring.fuse(P.box(-6, min(v, v + ear * (r + 7)), TUBE_W - 4, 6, max(v, v + ear * (r + 7)), TUBE_W + 4))
         s = s.fuse(ring)
         s = s.cut(Part.makeCylinder(GLASS["d"] / 2 + 0.1, 14, V(-7, v, TUBE_W), V(1, 0, 0)))
@@ -579,7 +585,7 @@ def ethernet(mouth):
 
 # Pairs that touch because they are made to: (a word in one's name, a word in the other's). Anything else nearer than NEAR is reported, and overlap is an error.
 NEAR = 0.4
-MEANT = [("pi ", "pi "), ("tx panel", "tx panel"), ("rx panel", "rx panel"), ("patch", "panel"), ("patch", "patch"), ("arm", "panel"), ("arm", "tube"), ("side plate", "tube"), ("collar", "tube"),
+MEANT = [("pi ", "pi "), ("tx panel", "tx panel"), ("rx panel", "rx panel"), ("patch", "panel"), ("patch", "patch"), ("arm", "panel feed board"), ("arm", "tube"), ("side plate", "tube"), ("collar", "tube"),
          ("collar", "side plate"), ("side plate", "column"), ("side plate", "lug screw"), ("lug screw", "column"), ("side plate", "mount"), ("mount", "mount screw"), ("standoff", "board"),
          ("column", "board"), ("washer", "board"), ("washer", "heat"), ("washer", "standoff"), ("heat plate", "heat pad"), ("heat pad", "board"), ("standoff", "heat plate"), ("standoff", "heat pad"), ("carrier", "standoff"),
          ("carrier", "nut"), ("nut", "standoff"), ("carrier", "screw pi"), ("standoff pi", "screw pi"), ("standoff pi", "pi "), ("screw pi", "pi "), ("header", "socket"), ("socket", "J2"), ("header", "J20"),
@@ -636,6 +642,27 @@ def behind_panels(things, tilt):
                 continue
             if body.distToShape(room)[0] < 1e-6:
                 out.append((n, name, body.distToShape(face)[0]))
+    return out
+
+
+def on_lines(things, tilt):
+    """Anything but air over a feed line on a panel's back, for the depth settings.json gives (line_air): [(which panel, which network, body)]. The lines are open microstrip:
+    half their field is in the air behind the board, and printed plastic lying on one makes its wave 9 % slower (antenna/sim/tol_cover.py); 1.5 mm of air brings that under 1 %.
+    The panel's own jacks stand on their lines' ends and do not count."""
+    h, deep, out = PANEL["h"], A["line_air"], []
+    for sx, n in ((-1, "tx"), (1, "rx")):
+        m = tilted(sx * A["spacing"] / 2, tilt, n == "rx" and A["rx_turned"])
+        for net in ("H", "V"):
+            room = P.moved([("", "", copper(PANEL["copper"][net], -h - deep, -h - 0.02))], m)[0][2]
+            b = room.BoundBox
+            for name, colour, body in things:
+                if " panel " in name:
+                    continue
+                c = body.BoundBox
+                if any(getattr(c, k + "Min") > getattr(b, k + "Max") or getattr(b, k + "Min") > getattr(c, k + "Max") for k in "XYZ"):
+                    continue
+                if body.distToShape(room)[0] < 1e-6:
+                    out.append((n, net, name))
     return out
 
 
@@ -778,6 +805,9 @@ def check(tilt, talk):
         if talk or not lead_there:
             print("  %s %s, %.1f mm behind the %s panel's lines" % ("a lead's metal:" if lead_there else "METAL BEHIND:", body, d, n))
         bad += not lead_there
+    for n, net, body in on_lines(whole + boards, tilt):
+        print("  ON A LINE: %s, less than %.1f mm behind the %s panel's %s feed line" % (body, A["line_air"], n, net))
+        bad += 1
     if talk:
         bb = [s.BoundBox for _, _, s in whole]
         print("  the pod: %.0f along the track, %.0f across, %.0f high" % tuple(max(getattr(b, c + "Max") for b in bb) - min(getattr(b, c + "Min") for b in bb) for c in "XYZ"))
