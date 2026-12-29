@@ -107,11 +107,13 @@ def transmitter():
     jx, jy = jack("J1")
     line("TX_H", (x, y), (jx + 0.6, y), (jx, y - 0.6), "C1303")
     line("ANT_H", "C1303", (jx, jy))
+    line("ANT_H", (jx, pad("R1303", "ANT_H")[1]), "R1303")
     x, y = pad("U13", "TX_V")
     jx, jy = jack("J2")
     v = 10.65
     line("TX_V", (x, y), (x, v + 0.5), (x + 0.5, v), (jx - 0.6, v), (jx, v - 0.6), "C1304")
     line("ANT_V", "C1304", (jx, jy))
+    line("ANT_V", (jx, pad("R1304", "ANT_V")[1]), "R1304")
     x, y = pad("U13", "TX_NC")
     rx, ry = pad("R1302", "TX_NC")
     line("TX_NC", (x, y), (x, ry + 0.25), (rx, ry))
@@ -237,7 +239,8 @@ WINDOW = (0.70, 1.60)                                   # across the line, along
 # the parts that hang on a receive jack's line, diode and calibration tap: (name, box on the board). Sized in sim/field/groups.py
 # (none: 11.9 dB of return loss at 5.8 GHz for the two parts together; 1.55 by 1.42 mm: 22.6; this, 1.95 by 1.42: 27.9). Receiver 2's is the mirror image
 GROUPS = (("D20 and R1431", (93.55, 10.85, 95.50, 12.27)), ("D30 and R1432", (93.55, 28.73, 95.50, 30.15)),
-          ("R1401 and R1402 and R1403 and R1405 and R1406 and R1407", (21.05, 13.10, 27.40, 14.60)))     # the dummy load's ladder (sim/field/stretches.py, ldn)
+          ("R1401 and R1402 and R1403 and R1405 and R1406 and R1407", (21.05, 13.10, 27.40, 14.60)),     # the dummy load's ladder (sim/field/stretches.py, ldn)
+          ("R1303", (9.95, 4.72, 11.20, 5.90)), ("R1304", (28.50, 4.72, 29.75, 5.90)))       # the transmit jacks' 10 k, joined to the opening under C1303 and C1304 (stretches.py, txh)
 
 
 # In1 is opened under each end land of the harmonic filter too. The filter's figures were taken on its maker's board (TB-270 with the land PL-137, drawn on the data sheet:

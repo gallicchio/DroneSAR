@@ -134,21 +134,21 @@ def draw(c):
     note(17.78, 137.16, "Y1, YXC, 50 MHz, 3.3 V. If it runs 10 parts in a million fast, every distance is 1 cm in 1 km too long. What it may not be is noisy: "
          "a quieter one fits the same pads.", cols=42)
     why(17.78, 157.48, "WHY THE CLOCK LIVES ON THIS BOARD\n"
-        "The synthesizer multiplies it by 116, and its noise with it: 41 dB. The digitizer's converters multiply it by nothing. So the crystal stands "
-        "beside the part that is particular, and the other board gets a copy.", cols=44, size=1.5)
+        "The synthesizer multiplies it by 116, and its noise with it: 41 dB. The digitizer's converters multiply it by nothing. So the crystal is on "
+        "the board and the ground of the part that is particular, and the other board gets a copy.", cols=44, size=1.5)
     note(111.76, 173.99, "U1, LMX2491. The clock is doubled inside: it compares every 10 ns. LOCK says that the loop holds; "
          "RAMP_FLAG marks the straight part of the sweep; MISO reads its registers back.", cols=46)
     warn(111.76, 53.34, "IT WAKES ASLEEP AND THE WRONG WAY ROUND\nWrite every register; CPPOL = 1, because the op amp inverts.", cols=48)
     why(203.2, 53.34, "WHY AN OP AMP\n"
         "Hot, the oscillator wants 5.5 V to reach the top of the sweep. A charge pump on 5 V stops short of that; an op amp on 9 V does not. And the pump then works "
         "into a node that never moves, half its supply, so its pushes up and down stay alike.", cols=36)
-    sig(341.63, 81.28, "TUNING VOLTAGE, VTUNE\nA sawtooth of 2.5 V, 909 times a second; somewhere between 2.3 and 5.5 V, by the temperature", cols=30, at=(t[0] + 8 * G, vt[1]))
+    sig(341.63, 81.28, "TUNING VOLTAGE, VTUNE\nA sawtooth of 2.5 V, 909 times a second; between 2.3 and 5.5 V on a typical part, 0.8 and 8.3 at the corners", cols=30, at=(t[0] + 8 * G, vt[1]))
     note(203.2, 80.01, "250 to 330 kHz wide, 68 degrees of margin: it has settled 7 us after the sweep turns (sim/pll_sweep.py). C302 is C0G: X7R is a microphone on a drone.", cols=30)
     sig(255.27, 134.62, "FROM THE BUFFER\n%+.0f dBm" % N.LINE, cols=20)
     why(203.2, 160.02, "HOW A CRYSTAL OF 50 MHz STEERS 5.8 GHz\n"
         "The chip divides what comes back here by N, compares it with the doubled clock, and pushes until both edges fall together: the output is N times 100 MHz. To sweep, it changes N "
         "from 56.55 to 59.20 in 50,000 steps of 20 ns.", cols=54)
-    note(276.86, 160.02, "91 ohm and 49.9 bring the line down to %+.1f dBm, inside the -5 to +5 the input asks. The other input sees the same through C502 and R504." % N.FIN, cols=38)
+    note(276.86, 160.02, "91 ohm and 49.9 bring the line down to %+.1f dBm by the plan, +0.6 at the top of the sweep: the input asks -5 to +5. The other input sees the same through C502 and R504." % N.FIN, cols=38)
     why(341.63, 53.34, "WHY NOT A CHIP WITH ITS\nOSCILLATOR INSIDE\n"
         "Those (LMX2594 and its kind) hop between dozens of narrow bands. A sweep of 265 MHz would cross several, with a jump of phase at each.", cols=34)
     note(341.63, 137.16, "U2, HMC431LP4E: 5.5 to 6.1 GHz in one stretch, 94 to 121 MHz for each volt. A microvolt on its supply or its tuning pin is a wobble in the sweep, so it has a 3.0 V "
@@ -169,15 +169,17 @@ def draw(c):
     q = xy(b2, "Y")
     e = ser("R701", *q, lead=4 * G, text="inline")
     tag(q[0] + 0.5 * G, yy, "CLK_Y", size=0.8)
-    W(e, (e[0] + 5 * G, yy))
-    tag(e[0] + G, yy, "CLK_J", size=0.8)
-    bench_jack("J6", e[0] + 5 * G, yy, "CLK", "50 MHz, 3.3 V behind 50 ohm")
+    tag(e[0] + 0.5 * G, yy, "CLK_S", size=0.8)
+    e = ser("C702", *e, lead=3 * G, text="inline")
+    W(e, (e[0] + 4 * G, yy))
+    tag(e[0] + 0.5 * G, yy, "CLK_J", size=0.8)
+    bench_jack("J6", e[0] + 4 * G, yy, "CLK", "50 MHz, behind 50 ohm")
     finish(b2)
     why(17.78, 251.46, "WHY THE DIGITIZER COUNTS BY THIS CLOCK\n"
         "Every sample then has a fixed place in the sweep, every sweep starts on the same edge, and no beat between two clocks can appear in an image. "
         "A pair, because what the ground between two boards does to both wires cancels at the far end.", cols=66, size=1.5)
     note(157.48, 251.46, "U7: a counter reads the true frequency here, or ECP5-2ADC-2DAC takes its clock from it (that board can record two of the four channels "
-         "before the digitizer exists). With nothing plugged in, U7 and 39 ohm drive a jack and nothing else.", cols=66, size=1.5)
+         "before the digitizer exists). C702 keeps direct current out of the instrument, which would ask more of U7 than it is made for.", cols=66, size=1.5)
     why(299.72, 195.58, "WHY 265 MHz IN ONE MILLISECOND\n"
         "Width is resolution: c/2B = %.2f m. It is the amateur band less 5 MHz at each end.\n"
         "Slowness is ease: %.2f kHz of tone for a metre, so ground at 1.5 km is %s, for converters of megahertz and not gigahertz. And a longer sweep puts more energy into an echo.\n"

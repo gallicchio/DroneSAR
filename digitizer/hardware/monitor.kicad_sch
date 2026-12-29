@@ -7400,10 +7400,10 @@
 		)
 		(uuid "f05a33c0-b399-aac3-f904-746d46badebf")
 	)
-	(text_box "U7_ILM is the head's current. The 100 k is there\nbecause that pin may see 50 pF and no more."
+	(text_box "U7_ILM is the head's current: 0.24 V for each\nampere. The 100 k is there because that pin may\nsee 50 pF and no more."
 		(exclude_from_sim no)
 		(at 214.63 204.47 0)
-		(size 54.61 6.35)
+		(size 55.88 8.89)
 		(margins 0.9525 0.9525 0.9525 0.9525)
 		(stroke
 			(width 0)
@@ -7421,10 +7421,10 @@
 		)
 		(uuid "05cdfd6b-25c6-0194-fcb4-26d1cdda4722")
 	)
-	(text_box "WHY SLOW ONES\n100 k and 100 nF let 16 Hz through, plenty for a supply, and 16 bits\nshow a rail that sags by a millivolt. What is quicker than that\nbelongs to a scope."
+	(text_box "WHY SLOW ONES\n100 k and 100 nF let 16 Hz through (48 where a divider feeds them),\nplenty for a supply, and 16 bits show a rail that sags by a millivolt.\nWhat is quicker than that belongs to a scope."
 		(exclude_from_sim no)
 		(at 279.4 215.9 0)
-		(size 96.52 12.7)
+		(size 97.79 12.7)
 		(margins 0.9525 0.9525 0.9525 0.9525)
 		(stroke
 			(width 0)
@@ -7568,10 +7568,10 @@
 		)
 		(uuid "eba99568-c969-56ad-233c-487a447f78b0")
 	)
-	(text_box "V6, V6H and 3V3 stand at or over\nthe converter's own supply, so it\ngets a third of them (100 k and\n49.9 k). The others come in whole."
+	(text_box "V6, V6H and 3V3 stand at or over\nthe converter's own supply, so it\ngets a third of them (100 k and\n49.9 k). The others come in whole,\nand read 1 or 2 % low: the\nconverter draws a little through\nthe 100 k."
 		(exclude_from_sim no)
 		(at 228.6 121.92 0)
-		(size 39.37 10.16)
+		(size 39.37 16.51)
 		(margins 0.9525 0.9525 0.9525 0.9525)
 		(stroke
 			(width 0)

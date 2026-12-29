@@ -83,7 +83,7 @@ parts only.
 | the amplifier's input, attenuator at 0 dB | -3 to -1 dBm | under +5 |
 | from the amplifier to a transmit jack, the copper and its reflections alone | 0.5 dB to H, 0.7 to V; -3.3 to +1.8 as the phases fall | the level plan has 0.4; 1.0 in the middle stops the build |
 
-The level over the 275 MHz of a sweep changes by 0.3 dB, 0.6 at worst. That matters: a ripple of 0.5 dB from crest to trough makes a false echo on each side of the true one, 37 dB under it.
+The level over the 265 MHz of a sweep changes by 0.3 dB, 0.6 at worst. That matters: a ripple of 0.5 dB from crest to trough makes a false echo on each side of the true one, 37 dB under it.
 
 ## Shields
 
@@ -119,7 +119,7 @@ after the first tests; the covers snap on and off.
   | a small fan on both faces, 250 mW | 156 C | 69 C |
   | the same, 100 mW | 137 C | 67 C |
   | the same, an amplifier at the top of its data sheet's current | **186 C** | 72 C |
-  | **stacked on the digitizer, the fan reaching the top face only** | **186 C** | 98 C |
+  | **stacked on the digitizer, the fan reaching the top face only** ([`sim/plate.py`](../sim/plate.py), as the next row; the coarser `sim/thermal.py` says 186 and 98) | **174 C** | 88 C |
   | the same with a plate in the gap against the back, at its drawn shape ([`sim/plate.py`](../sim/plate.py)) | 148 C | 75 C |
   | still air, 250 mW | **200 C** | 113 C |
   | still air, amplifier asleep | 74 C; 128 C in the low-noise amplifiers | 83 C |
@@ -132,7 +132,7 @@ after the first tests; the covers snap on and off.
 ## The echoes
 
 Four balanced pairs from the amplifiers to the connector. None crosses another. Receiver 1's are on In2 and receiver 2's on In3, one above the other with their own ground on
-both sides, going round the receivers' can on its east and south. They carry under 6 MHz: their impedance does not matter, only that both legs of a pair see the same things.
+both sides, going down inside the receivers' can along its east wall, and out below its south wall. They carry under 6 MHz: their impedance does not matter, only that both legs of a pair see the same things.
 
 The supply and the clock of the calibration's chopper go round outside them. The chopper runs at 500 kHz, in the middle of the echoes' band.
 
@@ -157,7 +157,7 @@ ground, a divider's value changed, the clock's pair or the chopper's lines excha
 ## What is not known
 
 - No RF number here is measured. The first board's first task is to compare the jacks and lines with them on the network analyzer.
-- The amplifier is specified to 5900 MHz; the sweep ends at 5925.
+- The amplifier is specified to 5900 MHz; the sweep ends at 5920.
 - What the shields are worth. By the usual rule for a slot a 3 mm notch passes 19 dB less than an open wall, so the two walls between transmitter and receivers make
   some 38 dB; the bench has the last word ([BRINGUP.md](BRINGUP.md), step 8). What a wall does to the line under it is computed and is nothing: 48.5 ohm for 0.2 mm,
   54 dB of return loss (`sim/notch.py`).

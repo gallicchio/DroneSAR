@@ -1504,7 +1504,7 @@
 		)
 		(uuid "4a09ad8e-42cd-1fd5-b945-448a04dbae80")
 	)
-	(text_box "- Not on a flight pack: 12 V from a bench supply\n  with its limit at 0.3 A.\n- The head stays off until every supply here has\n  been measured.\n- Pin 40 of J2 is the battery, whenever the battery\n  is in.\n- Drive nothing into J7, J8 or J2 while the board is\n  off.\n- USB does not feed it.\n- docs/BRINGUP_DIGITIZER.md has the first eleven\n  steps, and what each should show."
+	(text_box "- Not on a flight pack: 12 V from a bench supply,\n  its limit at 0.3 A for the first two steps.\n- The head stays off until every supply here has\n  been measured.\n- Pin 40 of J2 is the battery, whenever the battery\n  is in.\n- Drive nothing into J7, J8 or J2 while the board is\n  off.\n- USB does not feed it.\n- docs/BRINGUP_DIGITIZER.md has the first eleven\n  steps, and what each should show."
 		(exclude_from_sim no)
 		(at 297.18 195.58 0)
 		(size 81.28 34.29)

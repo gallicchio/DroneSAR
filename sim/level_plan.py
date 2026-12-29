@@ -203,10 +203,10 @@ def main():
             print("| %d dBm | %.0f ns | " % (ptx, tau * 1e9) + " | ".join("%.1f" % leaky(ptx, i, tau) for i in isos) + " |")
 
     print("\n**The IF band.** Beat frequency is 265 Hz for each ns of delay, 1.77 kHz for each metre.\n\n"
-          "| echo | beat | high-pass (two poles at 90 kHz) | low-pass (one pole at 5.6 MHz) |\n|---|---|---|---|")
+          "| echo | beat | high-pass (poles at 91 and 82 kHz) | low-pass (one pole at 5.6 MHz) |\n|---|---|---|---|")
     for nme, fb in (("leakage, 5 ns", 1.3e3), ("calibration path, 2 ns", 530.0), ("50 m", 88e3), ("110 m, straight down", 194e3),
                     ("300 m", 530e3), ("1000 m", 1.77e6), ("1500 m", 2.65e6)):
-        hp = 2 * db((fb / 90e3) ** 2 / (1 + (fb / 90e3) ** 2))
+        hp = -high_pass(fb)
         lp = -db(1 + (fb / 5.57e6) ** 2)
         print("| %s | %.1f kHz | %.1f dB | %.1f dB |" % (nme, fb / 1e3, hp, lp))
 
@@ -218,9 +218,17 @@ def main():
                         ("large building, 10,000 m2", 150, 1e4), ("large building, 10,000 m2", 500, 1e4)):
         pr = db(undb(28) * 100 * lam ** 2 * sig / ((4 * math.pi) ** 3 * r ** 4))
         f = 1.77e3 * r
-        h = 2 * db((f / 90e3) ** 2 / (1 + (f / 90e3) ** 2))
+        h = -high_pass(f)
         v = math.sqrt(undb(pr + g + MIX_OPEN + IF_GAIN_DB + h) * 1e-3 * 50 * 2)
         print("| %s at %d m | %.0f dBm | %.0f mV | %.1f mV | %.0f dB |" % (nme, r, pr, v * 1e3, v * DIGI_GAIN * 1e3, 20 * math.log10(v * DIGI_GAIN / ADC_FS_PK)))
+
+
+HIGH_PASS = 1 / (2 * math.pi * (150.0 + 25.0) * 10e-9), 1 / (2 * math.pi * (49.9 + 536.0) * 3.3e-9)       # Hz: 10 nF, 150 ohm and the mixer's 25; 3.3 nF, 49.9 and 536 ohm (head/gen/circuit.py)
+
+
+def high_pass(f):
+    """dB that the two high-pass poles of the baseband take off a tone. (Until 2026-12-29 two poles at 90 kHz stood for them, which says 0.7 dB too much.)"""
+    return sum(db(1 + (h / f) ** 2) for h in HIGH_PASS)
 
 
 def leaky(ptx, isolation, tau):

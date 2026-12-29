@@ -91,7 +91,7 @@ def draw(c):
         "The radar counts by the head's 50 MHz, and the head may be off, or not there. Ethernet has to run all the same, and somebody has to notice when the head's clock stops: this one does both, "
         "and touches no sample.", cols=68, size=1.5)
     warn(238.76, 182.88, "3.3 V ONLY, AND NOTHING WHILE THE BOARD IS OFF\nThis side of the FPGA does not stand it. 100 ohm a pin, for a slip of the probe.", cols=38)
-    note(238.76, 199.39, "D11 to D13 green, D14 red: the FPGA's design says what they mean. D15 is the 3.3 V itself.", cols=38)
+    note(238.76, 199.39, "D11: the 50 MHz is there (slow blink: only this board is awake). D12: sweeps. D13: data go out. D14, red: a fault. D15 is the 3.3 V itself.", cols=38)
     sch.SIZE = 1.5
     X = 302.26
     why(X, 45.72, "WHY AN FPGA, AND THIS ONE\n"
@@ -102,8 +102,8 @@ def draw(c):
          "- U11, W25Q128, 128 Mbit: one design takes less than 6.\n"
          "- 4.7 k lifts PROGRAMN, INITN and DONE. A low on PROGRAMN makes it start again; 100 nF keep a spark from doing so.\n"
          "- 1 k on the clock and 10 k on the data, as Lattice asks (FPGA-TN-02039): nothing floats before it wakes.\n"
-         "- 33 ohm in the memory's clock, at the FPGA: one clean edge.", cols=66)
+         "- 33 ohm on the way of the memory's clock: one clean edge.", cols=66)
     why(X, 158.75, "WHY JTAG HAS A PLUG AND THE USB CHIP\n"
-        "The USB chip is the easy way. The plug is the way that is left when the USB chip is what does not work.", cols=66)
+        "The USB chip is the easy way. The plug is the way that is left when the USB chip is what does not work: pull the USB cable, or ground pin 6 of J7, which holds that chip in reset.", cols=66)
     why(X, 185.42, "WHY EIGHT PINS GO NOWHERE\n"
         "The first board has questions nobody has thought of. A pin that can carry any inner signal out to a scope answers most of them.", cols=66)

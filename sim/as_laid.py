@@ -230,7 +230,7 @@ def main():
     # The way out. A chip's own loss is its line in the level plan; here is what the copper between them takes, and what their reflections do to each other over it. Every pad counts
     # as a piece of line: that this is so is gate 36's to say (tools/rf_gates.py), and the field solve's (docs/reviews/2026-12-28-field.md).
     way = [("The amplifier to the harmonic filter", ["PA_OUT", "PA_F"], ["C1209"], "U12.13", "FL2.1"), ("The harmonic filter to the four-way switch", ["TX_SW"], ["R1301"], "FL2.3", "U13.22"),
-           ("The four-way switch to jack H", ["TX_H", "ANT_H"], ["C1303"], "U13.14", "J1.1"), ("The four-way switch to jack V", ["TX_V", "ANT_V"], ["C1304"], "U13.11", "J2.1")]
+           ("The four-way switch to jack H", ["TX_H", "ANT_H"], ["C1303", "R1303"], "U13.14", "J1.1"), ("The four-way switch to jack V", ["TX_V", "ANT_V"], ["C1304", "R1304"], "U13.11", "J2.1")]
     got = {b: run(title, nets, refs, a, [b])[b] for title, nets, refs, a, b in way}
     plan = next(s[1] for s in LP.TX if s[0] == "line and jack")
     for jack in ("J1.1", "J2.1"):

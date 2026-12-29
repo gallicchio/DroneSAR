@@ -86,10 +86,11 @@ target, cured with a loop of 60 kHz. Ours is 290 kHz, and until the review of 20
 | what the second board adds, its driver and its converter | 0.2 dB |
 
 **Leakage rules the design**, not echoes. The strongest echo listed, a large building at 150 m, reaches 26 dB under the converter's full
-scale (until 2026-12-28 this page said 15: the sum had left out the second board's gain of a quarter). The transmitter heard directly, 50 dB down across the gap between antennas, is 30 to 40 dB stronger than that:
+scale (until 2026-12-28 this page said 15: the sum had left out the second board's gain of a quarter). That is with 100 mW sent from the panels as they came out, 13.9 dBi; the plan's table reaches the same with 28 dBm and
+10 dBi; at 250 mW it is 22 dB. The transmitter heard directly, 57 dB down across the gap as computed for our panels, arrives 21 dB over that building, and 28 dB over it if the gap were worth only 50:
 
-- It must not overload the mixer. With 28 dBm sent it is 11 dB under, and the isolation could fall to 42 dB before it came within 3 dB.
-- It must not reach the baseband gain. It beats at about 1 kHz, and two high-pass filters at 90 kHz take 74 dB off it.
+- It must not overload the mixer. With 28 dBm sent and 50 dB between the antennas it is 11 dB under, and the isolation could fall to 42 dB before it came within 3 dB.
+- It must not reach the baseband gain. It beats at about 1 kHz, and two high-pass filters near 90 kHz take 73 dB off it.
 - It raises the noise, in two ways that both grow with power: the demodulator is noisier beside a strong signal (its data sheet's figure 40),
   and the leakage brings the oscillator's phase noise with it. Sent and heard 5 ns apart, most of that noise cancels in the mixer. What is left
   (`sim/level_plan.py`, corrected by the review of 2026-12-24):
@@ -101,7 +102,7 @@ scale (until 2026-12-28 this page said 15: the sum had left out the second board
   | 28 dBm | 4.2 dB | 6.5 dB | 8.8 dB | 13.5 dB |
 
   **So: short antenna leads; isolation of the power in dBm plus 32 dB, not a flat 50; and from 24 to 28 dBm the 4 dB of power buy 1.5 dB of
-  image.** The noise that matters is 0.3 to 3 MHz from the carrier, weighted by the square of that distance, which argues for a narrower loop
+  image** if the antennas are 50 dB apart, and 2.9 dB at the 57 that are computed for ours. The noise that matters is 0.3 to 3 MHz from the carrier, weighted by the square of that distance, which argues for a narrower loop
   than the one drawn: 110 kHz (R302 240 ohm, C302 33 nF, C303 680 pF, C304 1 nF) gives -122 dBc/Hz at 1 MHz against -115 and settles in
   35 us, a reviewer's figures from this model, to be decided on the bench with the spur measurement of step 4b.
 - **One of I or Q carries the noise of both sidebands**, 3 dB more than the single-sideband sum that the first version of the level plan

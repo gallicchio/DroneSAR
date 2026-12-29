@@ -8154,10 +8154,10 @@
 		)
 		(uuid "f859808d-ddc2-6c5d-0f80-84d9e1114709")
 	)
-	(text_box "FROM THE HEAD\nEchoes, 0.15 to 3.6 MHz, about\n0 V, never more than 2.3 V\neach way on a leg"
+	(text_box "FROM THE HEAD\nEchoes, 0.2 to 3.1 MHz, about\n0 V, never more than 2.3 V\neach way on a leg"
 		(exclude_from_sim no)
 		(at 17.78 53.34 0)
-		(size 36.83 10.16)
+		(size 35.56 10.16)
 		(margins 0.9525 0.9525 0.9525 0.9525)
 		(stroke
 			(width 0)
@@ -8322,7 +8322,7 @@
 		)
 		(uuid "ad45fe08-65b8-6745-42d5-60ae9330e38b")
 	)
-	(text_box "WHY 14 BITS\nThe faintest ground and the loudest wall come in at the same moment. Driver and\nconverter add 0.2 dB to the receiver's own noise, and a large building 150 m\naway still stays 26 dB under full scale. Twelve bits would do; this one was in\nstock, and cheaper."
+	(text_box "WHY 14 BITS\nThe faintest ground and the loudest wall come in at the same moment. Driver and\nconverter add 0.2 dB to the receiver's own noise, and with 100 mW sent a large\nbuilding 150 m away still stays 26 dB under full scale. Twelve bits would do;\nthis one was in stock, and cheaper."
 		(exclude_from_sim no)
 		(at 16.51 240.03 0)
 		(size 119.38 15.24)

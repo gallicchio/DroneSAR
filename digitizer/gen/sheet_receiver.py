@@ -140,7 +140,7 @@ def draw(c, k):
     word(xb[0] + 2 * G, xb[1] + 7 * G, "Channel B's own outputs stay open:")
     word(xb[0] + 2 * G, xb[1] + 8.2 * G, "both channels leave on channel A's pins.")
     # what is on the wires, and why it is as it is
-    sig(17.78, 53.34, "FROM THE HEAD\nEchoes, 0.15 to 3.6 MHz, about 0 V, never more than 2.3 V each way on a leg", cols=30)
+    sig(17.78, 53.34, "FROM THE HEAD\nEchoes, 0.2 to 3.1 MHz, about 0 V, never more than 2.3 V each way on a leg", cols=30)
     sig(e1["N"][0] - 15 * G, y1 + 5 * G, "A QUARTER OF IT\nabout 1.07 V; 2 V peak to peak between the legs is full scale", cols=30)
     sig(xa - 22 * G, qp[1] + 2 * G, "50 MHz, LVDS, from the fan-out", cols=16)
     sig(xy(f, "AD%s_DCO" % t)[0] - 9 * G, xy(f, "AD%s_DCO" % t)[1] + 5 * G, "TO THE FPGA\n1.8 V. I on one edge of DCO, Q on the other: 100 Mb/s a line", cols=44)
@@ -162,4 +162,4 @@ def draw(c, k):
     why(X, 200.66, "WHY 1.8 V AND 33 OHM\n"
         "Every edge on these lines is a small transmitter beside the signal. Low swings and slow edges make it smaller.", cols=48)
     why(17.78, 240.03, "WHY 14 BITS\n"
-        "The faintest ground and the loudest wall come in at the same moment. Driver and converter add 0.2 dB to the receiver's own noise, and a large building 150 m away still stays 26 dB under full scale. Twelve bits would do; this one was in stock, and cheaper.", cols=80, size=1.7)
+        "The faintest ground and the loudest wall come in at the same moment. Driver and converter add 0.2 dB to the receiver's own noise, and with 100 mW sent a large building 150 m away still stays 26 dB under full scale. Twelve bits would do; this one was in stock, and cheaper.", cols=80, size=1.7)

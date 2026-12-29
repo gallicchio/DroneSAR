@@ -3,7 +3,7 @@
 	(paper "A3")
 	(title_block
 		(title "DroneSAR-C: the digitizer's connector and housekeeping")
-		(date "2026-12-28")
+		(date "2026-12-29")
 		(rev "A")
 		(company "Jason Gallicchio with Claude")
 		(comment 1 "Drawn by gen/sheet_connector.py from the circuit (gen/circuit.py): a view, not the source")
@@ -3354,7 +3354,7 @@
 	(text_box "85 C HERE: STOP SENDING\nThe amplifier's inside is then near its limit\n(sim/plate.py)." (exclude_from_sim no) (at 111.7600 228.6000 0) (size 48.2600 8.8900)
 		(margins 0.9525 0.9525 0.9525 0.9525) (stroke (width 0) (type default))
 		(fill (type color) (color 255 218 218 1)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "238af2c7-0382-bc5f-c55e-6e3d72ba0eca"))
-	(text_box "U53, ADS1115, 16 bits, slow, address\n0x49. It wakes with the wrong range and\ninput: set +-4.096 V, one input to\nground.\n- AIN0: the amplifier's own detector.\n- AIN1: a third of the tuning voltage,\n  the loop's health in one number: 2.3\n  to 5.5 V when it holds, a rail when it\n  does not.\n- AIN2, AIN3: a third of the 6 V and of\n  the 9 V." (exclude_from_sim no) (at 177.8000 170.1800 0) (size 45.7200 24.1300)
+	(text_box "U53, ADS1115, 16 bits, slow, address\n0x49. It wakes with the wrong range and\ninput: set +-4.096 V, one input to\nground.\n- AIN0: the amplifier's own detector.\n- AIN1: a third of the tuning voltage,\n  the loop's health in one number: the\n  sweep's mean, some 3 to 5 V on a\n  typical part. LOCK says whether it\n  holds.\n- AIN2, AIN3: a third of the 6 V and of\n  the 9 V." (exclude_from_sim no) (at 177.8000 170.1800 0) (size 45.7200 26.6700)
 		(margins 0.9525 0.9525 0.9525 0.9525) (stroke (width 0) (type default))
 		(fill (type color) (color 255 255 194 1)) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "047c2d4f-b99f-4d56-37aa-23f49f868e59"))
 	(text_box "SILENT WHILE A SWEEP RUNS\nThe edges on these two wires would be echoes.\nOne look at the thermometer in ten seconds\nspoils one sweep in nine thousand." (exclude_from_sim no) (at 337.8200 203.2000 0) (size 53.3400 10.1600)

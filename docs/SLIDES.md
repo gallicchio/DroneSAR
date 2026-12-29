@@ -143,7 +143,7 @@ The page of the tutorials weighs about 100 MB, most of it films: for a talk take
 
 | | says | files |
 |---|---|---|
-| <a href="slides/head_3d.png"><img src="slides/head_3d.png" width="300"></a> | The RF head, DroneSAR-C: 100 by 58 mm, six layers, 336 parts. | [PNG](slides/head_3d.png) 2400 × 1519 |
+| <a href="slides/head_3d.png"><img src="slides/head_3d.png" width="300"></a> | The RF head, DroneSAR-C: 100 by 58 mm, six layers, 339 parts. | [PNG](slides/head_3d.png) 2400 × 1519 |
 | <a href="slides/head_front.png"><img src="slides/head_front.png" width="300"></a> | Its front, the shield frames left off. | [PNG](slides/head_front.png) 2400 × 1480 |
 | <a href="slides/head_back.png"><img src="slides/head_back.png" width="300"></a> | Its back: ground, and the connector to the digitizer. | [PNG](slides/head_back.png) 2400 × 1480 |
 | <a href="slides/stack_above.png"><img src="slides/stack_above.png" width="300"></a> | The head on the digitizer on a Raspberry Pi 5. | [PNG](slides/stack_above.png) 2400 × 1631 |

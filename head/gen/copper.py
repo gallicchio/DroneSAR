@@ -358,6 +358,40 @@ class lifted:
         self.R.drop("GND")
 
 
+class signals_only:
+    """While signals and rails are routed: no via and no track on In2 that would take ground from under an opening (half its width and the pour's clearance: a track 0.25 mm off took 4 % of R1102's), and no via within FRAME_ROOM of a shield frame's land. The frames are soldered by hand, with more solder than a stencil gives, and solder mask alone
+    between a land and a via is what a hot iron and a scratch go through. (Until 2026-12-29 five signal vias stood 0.17 to 0.28 mm from them, and the bring-up asked to measure each.)"""
+    FRAME_ROOM, VIA_BY, TRACK_BY = 0.5, 0.45, 0.33
+
+    def __init__(self, R):
+        self.R = R
+
+    def __enter__(self):
+        g, self.mine = self.R.g, []
+        lands = [it.shape for it in self.R.items if it.net == "GND" and it.what.split(".")[0] in PL.CANS]
+        if not lands:
+            raise SystemExit("signals_only: found no frame's land")
+        for s in lands:
+            for k in g.shape_cells(s, VIA[0] / 2 + self.FRAME_ROOM + 0.03):         # 0.03: the grid's rounding
+                self.shut(g.novia, k)
+        for a, b, c, d in OPENINGS:
+            for what, room in ((g.novia, self.VIA_BY), (g.keep[IN2], self.TRACK_BY)):
+                for k in g.shape_cells(("rect", (a + c) / 2, (b + d) / 2, (c - a) / 2, (d - b) / 2, 0), room):
+                    self.shut(what, k)
+
+    def shut(self, what, k):
+        if not what[k]:
+            what[k] = 1
+            self.mine.append((what, k))
+
+    def __exit__(self, *a):
+        for what, k in self.mine:
+            what[k] = 0
+        for it in self.R.items:                         # what the vias laid meanwhile keep free for themselves
+            if it.what == "via":
+                self.R._novia(it.shape[1], it.shape[2], VIA[1] + 0.27)
+
+
 def try_via(R, x, y, what="stitch", printed=False):
     """A ground via at (x, y) if every layer has room for it. Only inside lifted(R). printed: under the legends too (the vias are filled, capped and under mask: ink lies flat on them)."""
     if not (0.7 < x < W - 0.7 and 0.7 < y < H - 0.7):
@@ -812,8 +846,9 @@ def lay(board, fps, c, args):
                 R.g.novia[R.g.k(i / 10, j / 10)] = 1
     local, rest = plan(R, c)
     if "--planned" not in args:
-        for n in local:
-            route_one(R, n, widths(n), TOP, local=True)
+        with signals_only(R):
+            for n in local:
+                route_one(R, n, widths(n), TOP, local=True)
         print("local nets: %d, %.0f s" % (len(local), time.time() - t0), flush=True)
         R.keepout(*LOOP, [IN2], via=False)              # no line that comes from elsewhere under the oscillator, the op amp and the loop's filter
     for net in ("GND", *POURS):
@@ -821,11 +856,12 @@ def lay(board, fps, c, args):
         print("fan-out %s: %d vias" % (net, n))
     if "--planned" not in args:
         R.g.weight = 1.7
-        for n in rest:
-            t1 = time.time()
-            route_one(R, n, widths(n), stack.RAILS if widths(n) > 0.2 else stack.ANY)
-            if time.time() - t1 > 8:
-                print("      %s took %.0f s" % (n, time.time() - t1), flush=True)
+        with signals_only(R):
+            for n in rest:
+                t1 = time.time()
+                route_one(R, n, widths(n), stack.RAILS if widths(n) > 0.2 else stack.ANY)
+                if time.time() - t1 > 8:
+                    print("      %s took %.0f s" % (n, time.time() - t1), flush=True)
         print("routed: %d tracks, %d vias, %.0f s" % (R.n_tracks, R.n_vias, time.time() - t0))
     with lifted(R):
         fences(R)

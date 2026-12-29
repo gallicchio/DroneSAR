@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The RF gates of the shared list that no script of the head asked until 2026-12-26 (ai-pcb-design, guide/verification/gates.md, by its numbers), measured on the filled board.
 
-    ~/.local/micromamba/envs/em/bin/python tools/rf_gates.py [--planted]        5 s; --planted: eight faults in copies in memory, each must be found. Exit 1 on a fault
+    ~/.local/micromamba/envs/em/bin/python tools/rf_gates.py [--planted]        5 s; --planted: nine faults in copies in memory, each must be found. Exit 1 on a fault
 
 21  every exposed pad has its ground holes: as many as HOLES says, its footprint's own ones counted.
 24  no RF net is much longer than the shortest tree through its pads: 1.5 times, or 10 mm.
@@ -47,6 +47,7 @@ FENCE, FENCE_WIDE, RUN = 0.5, 1.6, 5.5                  # vias a millimetre, wit
 QUIET = r"A[23][34]_.*|[IQ][12](P|N|_HI|_LO)|VTUNE|LF_.*|CP|MON_TUNE"
 PAD_C = 0.05                                            # pF more than a line: alone it returns 27 dB at 5.8 GHz
 BENEATH = 0.97                                          # of an opening's area that must be ground on the layer below it
+FRAME = 0.5                                             # mm from a hand-soldered frame's land to a via that is not ground (head/gen/copper.py, signals_only)
 PAD_OK = {}                                             # "REF.PIN": why it may
 COVER, OWN = 0.95, 0.35                                 # of a line's area; mm of opening round its own via's or pin's copper
 
@@ -192,6 +193,11 @@ def check(I, c, say=print):
     say("36 openings in In1 made on purpose: %d; ground on In2 under them, least: %s" % (len(beneath), ", ".join("%s %.0f %%" % (n, 100 * f) for f, n in sorted(beneath)[:3])))
     say("36 pads on RF lines as plates over the ground below, pF more than a line: %s; allowed with a reason: %s" % (
         ", ".join("%s %+.2f" % (r, m) for m, r in sorted(wide, reverse=True)[:4]), ", ".join(sorted(PAD_OK)) or "none"))
+    # by hand
+    lands = shapely.union_all([p[4] for p in I["pads"] if p[0] in ("SH1", "SH2", "SH3")])
+    d = sorted((lands.distance(Point(v[0], v[1])) - v[2] / 2, v[4]) for v in I["vias"] if v[4] != "GND")
+    say("by hand: the shield frames' lands: the nearest vias that are not ground stand %s from them" % ", ".join("%.2f mm (%s)" % x for x in d[:3]))
+    faults += ["by hand: a via of %s stands %.2f mm from a shield frame's land, which is soldered by hand: %.1f is asked" % (n, x, FRAME) for x, n in d if x < FRAME]
     return faults
 
 
@@ -223,6 +229,9 @@ def planted(I, c):
     with_("36", fills=I["fills"] + [("In1.Cu", "GND", land.buffer(0.1))])
     strip = land.buffer(0.3).intersection(LineString([(land.centroid.x - 2, land.centroid.y - 2), (land.centroid.x + 2, land.centroid.y + 2)]).buffer(0.15))
     with_("36", fills=[(f[0], f[1], f[2].difference(strip)) if f[0] == "In2.Cu" else f for f in I["fills"]])
+    frame = next(p[4] for p in I["pads"] if p[0] == "SH2")
+    v = next(v for v in I["vias"] if v[4] == "SCK_R")
+    with_("by hand", vias=I["vias"] + [(frame.bounds[0] - 0.4, frame.centroid.y) + tuple(v[2:])])
     return out
 
 

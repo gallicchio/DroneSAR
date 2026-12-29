@@ -58,7 +58,7 @@ reasonable parts. Rather than filter hard, all three are locked to the head's cl
 number of their cycles (550 and 1100). Their ripple is then the same in every sweep, and it goes away with the average sweep, as the
 transmitter's own leakage does. Until the FPGA runs, each converter runs on a resistor of its own.
 
-Computed: 0.05 mV of ripple at the head, where 10 mV is allowed; 41 mV of dip when the amplifier is keyed; 14 W from the battery in use, 20 W at most.
+Computed: 0.03 mV of ripple at the head, where 10 mV is allowed; 41 mV of dip when the amplifier is keyed; 14 W from the battery in use, 20 W at most.
 Many of the loads behind that are estimates, marked in the script.
 
 - **The lead needs a fuse of its own at the pack.** F1 on this board breaks at most 50 A, and a flight pack gives more than that into a short. F1 protects the board; the
@@ -140,7 +140,7 @@ and so are several of the loads.
 ## Rules for the FPGA's design
 
 1. The drivers (`DRV_EN`) stay off until the converters have their supply.
-2. The head's switch (`HEAD_EN`) comes on first, and only then may any line to the head go high: `gateware/rtl/head_ctrl.v` keeps that rule already.
+2. The head's switch (`HEAD_EN`) comes on first, and only then may any line to the head go high: `gateware/rtl/house.v` waits 30 ms after the switch and `core.v` opens the lines only then.
 3. The converters are set over the serial port before use, and each group of settings needs a write of 0x01 to register 0xFF to take effect. **Their clock leaves together with their data (0.1 ns apart): register 0x17 = 0x87 moves it 4.48 ns, into the middle
    of the 10 ns for which a word stands.** The port then stays silent while recording.
 4. The clocks to the three supplies start once the 50 MHz is steady. **SYNC3 and SYNC1 are 50 % squares, 50 MHz over 50. SYNC6 is a pulse of 60 to 100 ns every 2 us, never a square**; its converter

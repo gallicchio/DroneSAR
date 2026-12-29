@@ -10,7 +10,7 @@ SAYS = "A gigabit to the Raspberry Pi: the transceiver that works on ECP5-2ADC-2
 def draw(c):
     title(20.32, 20.32, "Ethernet: what the radar heard leaves here, thinned out by the FPGA, at a gigabit")
     y = 106.68
-    section(64.77, 43.18, 264.16, 88.26, "ITS SUPPLIES", "3.3 V in, 1.0 V of its own making")
+    section(64.77, 43.18, 264.16, 88.26, "ITS SUPPLIES", "3.3 V in, 1.0 V from a converter in U40")
     section(15.24, 89.53, 138.43, 246.38, "FOUR BITS ON EACH EDGE", "RGMII, 125 MHz")
     section(140.97, 89.53, 264.16, 246.38, "BITS TO WIRES AND BACK", low=True)
     section(266.7, 89.53, 403.86, 201.93, "THE JACK", "with its transformers inside")
@@ -109,9 +109,9 @@ def draw(c):
                 word(x - 7 * G, ys + (6.6 + 0.9 * i) * G, w_)
     sig(97.79, 92.71, "3.3 V LOGIC\na gigabit a second each way", cols=30)
     sig(212.09, 92.71, "FOUR PAIRS, 100 ohm EACH\n125 million symbols a second on every one, both ways at once", cols=36)
-    note(205.74, 220.98, "U40, RTL8211F, as on ECP5-2ADC-2DAC, where it runs.\n- LED0 high, LED1 and LED2 low at its reset: its lines to the FPGA run from 3.3 V.\n- 4.7 k and 1 uF hold its reset low 5 ms or so.", cols=44)
+    note(205.74, 220.98, "U40, RTL8211F, as on ECP5-2ADC-2DAC, where it runs.\n- LED0 high, LED1 and LED2 low at its reset: its lines to the FPGA run from 3.3 V.\n- 4.7 k and 1 uF hold its reset low 5 ms or so; then the FPGA holds it for the 10 ms that its sheet asks.", cols=44)
     note(335.28, 157.48, "J3, HR911130A. A transformer in each pair: no wire of a pair joins the two ends. Ground at C4051 takes what both wires of a pair have in common.", cols=50)
-    warn(335.28, 181.61, "NOT PROVEN YET\nIts pins are read from its maker's drawing. No board of ours has used it.", cols=50)
+    warn(335.28, 181.61, "NOT PROVEN YET\nIts 14 pins are read, twice, from its maker's drawing. No board of ours has used it: try one in the bare board first.\nIts green lamp says 100 Mb/s, its yellow 1000: at full speed the green stays dark.", cols=50)
     why(320.04, 99.06, "WHY A JACK WITH TRANSFORMERS\nA separate one takes as much room again.", cols=60)
     why(269.24, 236.22, "WHY THE CHIP DELAYS BOTH CLOCKS BY 2 ns\nThe edge of the clock then stands in the middle of the data, and the tracks need not be drawn longer for it.", cols=78)
     why(17.78, 251.46, "WHY 22 ohm IN EVERY LINE, AT THE END THAT DRIVES\n"

@@ -27,7 +27,7 @@ $46 is the two mixers, $30 the oscillator and $25 the four baseband amplifiers. 
 
 | Shields | Laird BMI-S-205-F and -203-F, covers -C | Two pieces: the cover comes off for a probe. The foot has notches that lines pass through | one-piece cans; the next size up, whose cavity rings near the band |
 
-**Power amplifier's band.** The QPA9501 is specified from 4900 to 5900 MHz; the sweep ends at 5925. 25 MHz past its table it will have a little less gain: to measure.
+**Power amplifier's band.** The QPA9501 is specified from 4900 to 5900 MHz; the sweep ends at 5920. 20 MHz past its table it will have a little less gain: to measure.
 
 ## To buy and solder by hand
 
@@ -100,11 +100,11 @@ Marked by Jason on 2026-12-24: **the amplifier stays as it is for the first boar
 build**, and a change of amplifier is the first item of a possible rev B. The second (2026-12-24, after the outside review): a buffer
 that tolerates a driven input without supply, between the header and the five lines that must not be high while the head has no power
 (SCK, MOSI, PLL_LE, RAMP_TRIG, PA_EN); the first boards keep that as a rule of the interface. From the walk of every path (2026-12-24):
-a path to ground for DC at each transmit jack (10 k, or a diode as on the receive jacks: a charged antenna now meets a 10 pF capacitor and
-the switch's pin); a capacitor in series with the CLK jack; an 0805 for the spare throw's resistor, or none and the throw left unused.
+an 0805 for the spare throw's resistor, or none and the throw left unused.
 From the review by eye (2026-12-24, evening): a shrouded header, or "V12 26 V" and "1" printed at J20's ends on the top; the two
-warnings (loads on both transmit jacks, moving air) on the top too; the five signal vias near the frames' lands (SCK twice, REF_D, PA_EN,
-RAMP_FLAG) moved to 0.5 mm from them; three or four ground vias beside pad 4 of the low-pass filter FL2, whose test board has eight.
+warnings (loads on both transmit jacks, moving air) on the top too.
+**Taken off this list and done while nothing is ordered:** three ground vias under FL2 (2026-12-28, solved in 3D); and on 2026-12-29 10 k to ground at each transmit jack, a capacitor in series with the CLK jack,
+and no signal via within 0.5 mm of a shield frame's land ([`reviews/2026-12-29-comments.md`](reviews/2026-12-29-comments.md)).
 From the shared guide's gates (2026-12-25, held against the digitizer first): three fiducials on the head's own face. It relies on those of JLCPCB's rails, which is the house's normal way.
 
 | what | why | what would be wanted | what it costs |

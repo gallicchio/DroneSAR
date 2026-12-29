@@ -6882,10 +6882,10 @@
 		)
 		(uuid "17ace519-f6bc-38cd-d79b-5df82382a902")
 	)
-	(text_box "D11 to D13 green, D14 red: the FPGA's\ndesign says what they mean. D15 is the\n3.3 V itself."
+	(text_box "D11: the 50 MHz is there (slow blink:\nonly this board is awake). D12:\nsweeps. D13: data go out. D14, red: a\nfault. D15 is the 3.3 V itself."
 		(exclude_from_sim no)
 		(at 238.76 199.39 0)
-		(size 45.72 8.89)
+		(size 43.18 10.16)
 		(margins 0.9525 0.9525 0.9525 0.9525)
 		(stroke
 			(width 0)
@@ -6901,7 +6901,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "2f982209-aaae-dcfe-d722-561968c52cda")
+		(uuid "3f11c6f6-03b6-fc51-98bf-4c40456b1091")
 	)
 	(text_box "U10, LFE5U-25F, 256 balls, 24 k logic cells. On these sheets it is\ndrawn in twelve parts, each beside what it serves, so that its\nlines are wires and not names to look for on another page."
 		(exclude_from_sim no)
@@ -6945,10 +6945,10 @@
 		)
 		(uuid "8345d22f-56a9-ff22-93a0-eccdd12394f7")
 	)
-	(text_box "WHY JTAG HAS A PLUG AND THE USB CHIP\nThe USB chip is the easy way. The plug is the way that is left\nwhen the USB chip is what does not work."
+	(text_box "WHY JTAG HAS A PLUG AND THE USB CHIP\nThe USB chip is the easy way. The plug is the way that is left\nwhen the USB chip is what does not work: pull the USB cable, or\nground pin 6 of J7, which holds that chip in reset."
 		(exclude_from_sim no)
 		(at 302.26 158.75 0)
-		(size 81.28 8.89)
+		(size 85.09 11.43)
 		(margins 0.9525 0.9525 0.9525 0.9525)
 		(stroke
 			(width 0)
@@ -6987,7 +6987,7 @@
 		)
 		(uuid "d24cf38e-6418-15df-a05c-6d2244e69988")
 	)
-	(text_box "- CFG = 010: it is the master, and reads U11 over a serial port.\n- U11, W25Q128, 128 Mbit: one design takes less than 6.\n- 4.7 k lifts PROGRAMN, INITN and DONE. A low on PROGRAMN makes it\n  start again; 100 nF keep a spark from doing so.\n- 1 k on the clock and 10 k on the data, as Lattice asks (FPGA-\n  TN-02039): nothing floats before it wakes.\n- 33 ohm in the memory's clock, at the FPGA: one clean edge."
+	(text_box "- CFG = 010: it is the master, and reads U11 over a serial port.\n- U11, W25Q128, 128 Mbit: one design takes less than 6.\n- 4.7 k lifts PROGRAMN, INITN and DONE. A low on PROGRAMN makes it\n  start again; 100 nF keep a spark from doing so.\n- 1 k on the clock and 10 k on the data, as Lattice asks (FPGA-\n  TN-02039): nothing floats before it wakes.\n- 33 ohm on the way of the memory's clock: one clean edge."
 		(exclude_from_sim no)
 		(at 302.26 107.95 0)
 		(size 93.98 19.05)

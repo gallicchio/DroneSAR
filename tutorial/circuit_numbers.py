@@ -16,7 +16,9 @@ ROOT = os.path.dirname(R.HERE)
 sys.path.insert(0, os.path.join(ROOT, "sim"))
 sys.path.insert(0, os.path.join(ROOT, "gateware", "dsp"))
 sys.path.insert(0, os.path.join(ROOT, "firmware"))
+sys.path.append(os.path.join(ROOT, "head", "gen"))
 import level_plan as L                                  # noqa: E402
+import sch_numbers as SN                                # noqa: E402
 import system_budget as B                               # noqa: E402
 
 
@@ -226,8 +228,8 @@ def say():
         ("tuning voltage at 5920 MHz, +85 C", lp["hot"], "5.5 V", None),
         ("the amplifier's gain, dB", L.TX[2][1], "32 dB", None),
         ("most power at the jack, W", 10 ** (top / 10) / 1000, "0.6 W", None),
-        ("with 4 dB set, mW", 10 ** ((top - 4) / 10), "240 mW with 4 dB set", 6),
-        ("with 8 dB set, mW", 10 ** ((top - 8) / 10), "95 mW with 8", 3),
+        ("with 4 dB set, mW", SN.mw(SN.at_jack(4)[1]), "236 mW with 4 dB set", None),
+        ("with 8 dB set, mW", SN.mw(SN.at_jack(8)[1]), "94 mW with 8", None),
         ("the first amplifier's gain, dB", L.RX[2][1], "21.6 dB", None),
         ("its noise figure, dB", L.RX[2][2], "0.95 dB", None),
         ("the filter before it, dB", -L.RX[1][1], "0.6 dB", None),

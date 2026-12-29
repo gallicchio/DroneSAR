@@ -80,7 +80,7 @@ def draw(c, k):
     v = amp("U%d" % (n + 4), "Q%d" % k, y2)
     for name, ym in (("I", y1), ("Q", y2)):
         text(20.32, ym + 7.62, name, size=6.0, bold=True)
-    sig(17.78, 60.96, "FROM THE MIXER\nEchoes from 190 kHz up. The transmitter's leakage at 1.3 kHz, 30 to 40 dB over the loudest of them", cols=44)
+    sig(17.78, 60.96, "FROM THE MIXER\nEchoes from 190 kHz up. The transmitter's leakage at 1.3 kHz, 20 to 30 dB over the loudest of them", cols=44)
     why(17.78, 111.76, "WHY A HIGH-PASS BEFORE THE GAIN\n"
         "The loudest thing in this receiver is its own transmitter, heard across the gap between the antennas. It is also the nearest, so it hums lowest. Made %.0f times larger it would fill the "
         "amplifier; so it goes first. 10 nF, 150 ohm and the mixer's own 25 weaken all that lies under 91 kHz, which is ground nearer than %.0f m: there is none." % (10 ** (N.L.IF_GAIN_DB / 20), 91e3 / N.PER_M), cols=54)
@@ -98,4 +98,4 @@ def draw(c, k):
     note(330.2, 95.25, "The jacks carry one wire of the pair, so half its voltage.", cols=42)
     why(17.78, 246.38, "WHY %.0f dB FROM ANTENNA TO CONNECTOR, AND NOT MORE\n"
         "The receiver's own noise has to arrive larger than what the next stage adds, or the first amplifier was good for nothing; the loudest ground must still fit. With this gain the digitizer "
-        "adds 0.2 dB to the noise, and a large building 150 m away stays 26 dB under the converter's full scale: room for what strangers send (docs/SYSTEM.md)." % N.TO_PAIR, cols=80, size=1.8)
+        "adds 0.2 dB to the noise, and with 100 mW sent a large building 150 m away stays 26 dB under the converter's full scale: room for what strangers send (docs/SYSTEM.md)." % N.TO_PAIR, cols=80, size=1.8)

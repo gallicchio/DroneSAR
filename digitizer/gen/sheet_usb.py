@@ -114,7 +114,7 @@ def draw(c):
     why(17.78, 177.8, "WHY USB DOES NOT FEED THE BOARD\nThe radar at work takes 14 W and a plain port gives 2.5. And two supplies on one board want something that decides between them. The battery's plug is the only way in, on the bench too.", cols=50)
     why(17.78, 204.47, "WHY D5\nA finger that touches the plug first can carry some kilovolts. D5 takes it to ground before the chip sees it.", cols=50)
     note(130.81, 180.34, "U50, FT2232H: channel A is JTAG, channel B the serial line.\n- VPHY and VPLL want 3.3 V.\n- 12 k on REF sets the size of the USB signal.", cols=34)
-    why(226.06, 187.96, "WHY ITS RESET COMES FROM THE CABLE\n4.7 k over 10 k make 3.4 V of the cable's 5. No cable, no reset lifted: the chip lets go of TCK, TMS and TDI, and a programmer on J7 has them.", cols=36)
+    why(226.06, 187.96, "WHY ITS RESET COMES FROM THE CABLE\n4.7 k over 10 k make 3.4 V of the cable's 5. No cable, no reset lifted: the chip lets go of TCK, TMS and TDI, and a programmer on J7 has them. With the cable in, the two would push against each other.", cols=36)
     note(278.13, 73.66, "The serial line is the way in when Ethernet is what does not work.", cols=38)
     note(332.74, 190.5, "U51, 93LC56B: who the chip is, and which channel does what.", cols=40)
     note(332.74, 205.74, "DO and DI share one line: behind 2.2 k the chip can win over the memory. R5102 lifts DO itself; behind the 2.2 k a zero would not come under the 0.8 V that the chip asks.", cols=46)

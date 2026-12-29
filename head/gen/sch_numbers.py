@@ -60,9 +60,17 @@ def tone(metres):
     return "%.0f kHz" % (f / 1e3) if f < 1e6 else "%.2f MHz" % (f / 1e6)
 
 
+ISOLATION = 57.0                                        # dB from the transmit panel's jack to the receive panel's, V to V, as solved (antenna/PANEL_NUMBERS.md)
+
+
+def more_power(a=24.0, b=28.0):
+    """dB of image that going from a to b dBm buys, the leakage's noise taken off."""
+    return (b - a) - (L.leaky(b, ISOLATION, L.TAU_LEAK) - L.leaky(a, ISOLATION, L.TAU_LEAK))
+
+
 def high_pass(f):
     """dB that the two high-pass poles near 90 kHz take off a tone (sim/level_plan.py's "The IF band")."""
-    return -20 * math.log10((f / 90e3) ** 2 / (1 + (f / 90e3) ** 2))
+    return L.high_pass(f)
 
 
 if __name__ == "__main__":

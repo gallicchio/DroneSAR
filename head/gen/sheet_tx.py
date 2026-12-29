@@ -86,9 +86,11 @@ def draw(c):
         q = xy(s, pin)
         tag(q[0] + 0.5 * G, q[1], netof("U13", pin), size=0.8)
         e = ser(cap, *q, lead=4 * G, text="inline")
-        W(e, (e[0] + 7 * G, e[1]))
-        tag(e[0] + 2 * G, e[1], ant, size=0.8)
-        p = sch.jack(j, e[0] + 7 * G, e[1], face="left")
+        far = 7 * G
+        W(e, (e[0] + far, e[1]))
+        tag(e[0] + 0.5 * G, e[1], ant, size=0.8)
+        down("R130" + ("3" if name == "H" else "4"), e[0] + (4 if name == "H" else 5) * G, e[1], text="left" if name == "H" else "right")
+        p = sch.jack(j, e[0] + far, e[1], face="left")
         word(p[0] + 3 * G, e[1], "TX " + name, size=3.0, bold=True)
     q = xy(s, "RF3")
     e = ser("R1302", *q, lead=4 * G, text="inline")
@@ -113,7 +115,7 @@ def draw(c):
     why(259.08, 121.92, "WHY A 1 W AMPLIFIER FOR 0.1 TO 0.25 W\n"
         "It is in stock, runs from 5 V and has its own power detector. But it is made for Wi-Fi, which needs a straight line, and a steady sweep does not: it "
         "turns 2.8 W into heat to send 0.25. A stage that saturates would waste 0.5, and none was in stock: marked for a second version.", cols=44)
-    note(259.08, 53.34, "U12, QPA9501: 32 dB, 4.9 to 5.9 GHz. DET is its own detector, read slowly over I2C.\n"
+    note(259.08, 53.34, "U12, QPA9501: 32 dB. Its sheet ends at 5900 MHz, the sweep at 5920: to be measured there. DET is its own detector, read slowly over I2C; R1204 and C1208 are its load. R1201: its maker's, for 5 V.\n"
          "- 10 uF at each end carry the step when it is keyed; 220 pF behind 2 ohm keep them from ringing.", cols=44)
     warn(140.97, 144.78, "NEVER LESS ATTENUATION THAN GIVES 250 mW ON THIS VERY BOARD\n"
          "From part to part its gain is 29.5 to 36 dB: 4 dB on one board, 14 on another. Silence at its input from 1 us before PA_EN changes to 1 us after. Moving air whenever the board has power.", cols=70)
@@ -124,7 +126,7 @@ def draw(c):
     why(140.97, 187.96, "WHY ONE TRANSMITTER\nAND A SWITCH\n"
         "Sent H and V in turn and heard both ways at once: HH, HV, VH, VV, four pictures from one amplifier. Two would each want measuring. The price is half the sweeps: %.0f a second each way, where "
         "an image at 5 m/s needs 243." % (909.09 / 2), cols=32)
-    note(140.97, 248.92, "U13, PE42442, 33 dBm.\nSEL1 SEL0: 00 dummy load (at rest), 01 H, 10 V, 11 spare.\nR1301: it wants 0 V on its microwave pins.", cols=40)
+    note(140.97, 248.92, "U13, PE42442, 33 dBm.\nSEL1 SEL0: 00 dummy load (at rest), 01 H, 10 V, 11 spare.\nR1301: it wants 0 V on its microwave pins. R1303 and R1304: an antenna that has charged itself gets rid of it.", cols=40)
     warn(241.3, 261.62, "THE SPARE THROW NEVER WITH THE AMPLIFIER ON\nR1302 bears a sixteenth of a watt. The controller's logic refuses.", cols=48)
     why(17.78, 175.26, "WHY NOTHING IS SENT UNTIL IT IS TOLD\n"
         "Three things keep a fresh or unplugged board silent: PA_EN lies low through 10 k, which would do by itself; the switch rests on the dummy load; the attenuator wakes at 31.75 dB, which leaves 0.4 mW.\n"
@@ -136,5 +138,5 @@ def draw(c):
          "- 8 us before the next trigger the attenuator returns to its setting.\n"
          "All of it inside the 100 us between two sweeps.", cols=66, size=1.6)
     why(302.26, 175.26, "WHY 0.1 W IS ENOUGH\n"
-        "A spot 1 km away is lit by some 4,000 sweeps on the way past and heard for a millisecond in each. Added in step they raise its echo by 71 dB against the noise. More power also makes "
-        "the transmitter's own leakage louder, and its noise with it: from 250 to 630 mW buys 1.5 dB of image, not 4 (docs/SYSTEM.md).", cols=54, size=1.5)
+        "An image takes 45 m of the flight for a spot 1 km away: some 4,000 sweeps, each heard for a millisecond. Added in step they raise its echo by 71 dB against the noise. More power also makes "
+        "the transmitter's own leakage louder, and its noise with it: from 250 to 630 mW buys %.0f dB of image, not 4 (docs/SYSTEM.md)." % N.more_power(), cols=54, size=1.5)

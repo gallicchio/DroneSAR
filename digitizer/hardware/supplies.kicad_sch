@@ -7193,7 +7193,7 @@
 		)
 		(uuid "96b93c9a-93b1-0b24-61e1-e723e0489962")
 	)
-	(text "Our three switching converters keep the head's clock: their ripple is the same in each sweep and goes with the average"
+	(text "Our three switching converters keep the head's clock, so their ripple goes with the average sweep. The fourth, inside the Ethernet chip, keeps its own"
 		(exclude_from_sim no)
 		(at 20.32 20.32 0)
 		(effects

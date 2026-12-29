@@ -49,10 +49,10 @@ Then **from each jack's pin to its own shell**, no cable on it. A jack's grounde
 
 | jack | ohms, from the netlist | |
 |---|---|---|
-| J1, J2, transmit | open | 10 pF in series |
+| J1, J2, transmit | 10,000 | R1303, R1304: what lets a charged antenna down. The way on is 10 pF in series |
 | J3, J4, receive | 1050, or near zero | R1431 and R1421 to ground; what the filter FL20 is for direct current its data sheet does not say. **The two must read alike** |
 | J5, SYN | 270 or more | R503 stands in series |
-| J6, CLK | thousands | an unpowered buffer behind 39 ohm |
+| J6, CLK | open | C702 stands in series |
 | J7 to J10, the echoes | 536 | R2341 and its three sisters. A plug-in amplifier with a low input would halve it |
 
 On an edge jack hold the body with a second wrench whenever a nut is turned, or the nut bends the board at the solder.
@@ -75,11 +75,10 @@ its data sheet recommends 2.2 (`sim/tolerance.py`). Its output capacitor is what
 
 **2. The I2C parts.** The identity chip, the thermometer (0x48) and the monitor converter (0x49) answer. The converter's readings of V6 and 9 V, each a third of the truth, agree with a voltmeter. This proves the header, the pull-ups and your bit shifting.
 
-**3. The clock.** 50 MHz at the CLK jack, 3.3 V behind 50 ohm, and LVDS on pins 17 and 18 with 100 ohm across them. **Measure its phase noise**: its data sheet gives only a
+**3. The clock.** 50 MHz at the CLK jack, behind 50 ohm: 3.3 V from top to bottom, half of that into 50 ohm, and LVDS on pins 17 and 18 with 100 ohm across them. **Measure its phase noise**: its data sheet gives only a
 limit (0.7 ps from 12 kHz to 20 MHz, which is -149 dBc/Hz if it is flat) and the synthesizer multiplies it by 116 (41 dB). Measure its duty cycle too: the synthesizer's doubler
 wants 50 % and the oscillator promises 45 to 55.
-**The CLK jack carries DC** (the buffer's output through 39 ohm, no capacitor): a DC block or a 20 dB pad before a spectrum analyzer, and into 50 ohm the buffer
-gives 28 to 37 mA where its data sheet recommends 24, so for minutes, not for a day. With a probe, look at the oscillator's own high level on R101's far pad:
+The jack carries no DC (C702, since 2026-12-29), and into 50 ohm the buffer gives some 17 mA either way, where its data sheet recommends 24 at most. +8 dBm is more than some analyzers like: a 10 dB pad. With a probe, look at the oscillator's own high level on R101's far pad:
 it drives 483 ohm of resistors where its sheet names 15 pF, and the two gates behind it want 2.04 V. 2.8 V and more is expected.
 
 **4. The synthesizer, one frequency.** Write R2 (wake) and R39 = 0x3A (MUXout becomes the read-back pin) first: until then nothing answers, because the pin wakes tri-stated.
@@ -95,11 +94,11 @@ Then read register 0: 0x18. Then 5787.5 MHz: LOCK high, one line at the SYN jack
 At 3 MHz the fractional divider's own noise (-128 dBc/Hz, third order) is the largest part: it was left out of the first version of this table.
 
 Worse by the same amount everywhere inside 300 kHz: the clock. A hump near 300 kHz: the loop's phase margin. Then 5655 and 5920 MHz, and both ends again with a hair drier on the
-oscillator: the monitor converter shows a third of the tuning voltage, which must stay between 2.2 and 5.6 V. It is
+oscillator: the monitor converter shows a third of the tuning voltage, which on a typical board stays between 2.2 and 5.6 V, and between 0.8 and 8.3 at the parts' corners (`sim/tolerance.py`). It is
 filtered; the live voltage is on the inner pad of R5311, with the cover off.
 **If lock depends on how the board was powered up**, and the tuning voltage sits at its upper rail when it fails (the converter reads 2.8 V and more), the
 synthesizer's RF input is starved: it asks -5 to +5 dBm and gets +0.6 typical at the top of the sweep, but -6 with the oscillator, the buffer and the filter all at their minimums
-and hot, and -8 at the rail, where the buffer has 2.75 dB less gain (`sim/tolerance.py`). R501 (91 ohm since 2026-12-28, beside the synthesizer) to 68 ohm gives 1.6 dB more there for 0.4 dB less elsewhere.
+and hot, and -8 at the rail, where the buffer has 2.75 dB less gain (`sim/tolerance.py`). R501 (91 ohm since 2026-12-28, beside the filter FL1) to 68 ohm gives 1.6 dB more there for 0.4 dB less elsewhere.
 **Why it would start at a rail:** until the synthesizer is written its pump is off, and the op amp's own input current (60 nA typical, of either sign) moves the loop filter's 4.7 nF by 13 V and more a second;
 nothing else holds that node. The lower rail is safe (a starved divider there pushes upward, into the band), the upper is not. Not tried, and it needs no part: write the pump's polarity inverted with a
 frequency above the band for a millisecond before each lock, so that the loop always comes from below.
@@ -162,8 +161,8 @@ for 20 dBm go into the board's own memory, where every later flight finds them: 
 - **The call sign, into the load and the 30 dB attenuator**: `morse.identify(h, "N0CALL", "H", att_db=14)`. The spectrum analyzer in zero span at 5787.5 MHz shows the letters, 67 ms a dot; read them once against a table, with your own call sign.
 - V lies some 32 dB under H while H transmits, 27 at least: that is the switch's own figure at 6 GHz, and the limit of how pure a polarization this head can send. The thermometer inside the can tells the fan's story; watch it for ten minutes.
 
-**8. Can the transmitter be heard in the receivers?** First the shield frames, all power off ([LAYOUT.md](LAYOUT.md), "Soldering the frames"). Five signal vias stand 0.17 to 0.28 mm from their
-lands with only solder mask over them, so measure to ground **before the frames go on and again after**:
+**8. Can the transmitter be heard in the receivers?** First the shield frames, all power off ([LAYOUT.md](LAYOUT.md), "Soldering the frames"). No signal via stands nearer than 0.5 mm to their
+lands since 2026-12-29 (five stood at 0.17 to 0.28, with only solder mask over them). Measure to ground all the same, **before the frames go on and again after**: it takes a minute:
 
 | line | where | a good board | bridged to a frame |
 |---|---|---|---|

@@ -48,7 +48,7 @@ standoffs have to make that impossible, not a label.
 | antenna jacks | transmit H and V on the north edge at 10.85 and 28.85 from the west; receivers 1 and 2 on the east edge at 11.5 and 29.5 from the north. They stand out 9.5 |
 | height over the head's top | the shield covers: 6.0 over the transmitter and receivers, 5.1 over the synthesizer (Laird's catalogue) |
 
-**The digitizer is 100 by 66**: the same width, holes and connector, and 8 mm more past the head's north edge, because its parts did not fit into 58 with room to route. The pod is drawn and
+**The digitizer is 100 by 66**: the same width, holes and connector, and 8 mm more past the head's south edge, beyond the connector, because its parts did not fit into 58 with room to route. The pod is drawn and
 checked with that ([MECHANICS.md](MECHANICS.md)).
 
 The digitizer lies under the head, parts facing down or away from the head's flat back. Between them air has to pass, **or a plate has to lie against the head's bare back**: the head makes 8.4 W, and with air on its top face
@@ -61,7 +61,7 @@ only the amplifier passes its limit ([LAYOUT.md](LAYOUT.md)). The digitizer's me
 - **The receiving end must be high impedance.** The 536 ohm and the 3.3 nF are the second high-pass filter, near 85 kHz. A 50 ohm
   input on each leg would move it to 500 kHz and halve what is left.
 - Band: 135 kHz to 5.6 MHz at 3 dB down (two high-pass poles at 91 and 82 kHz; 50 kHz is 12 dB down). Range is 1.77 kHz a metre with the standard sweep, so the ground
-  straight below from 110 m, at 194 kHz, loses 1.7 dB and everything farther nearly nothing: the high-pass removes the leakage and does not level the ranges.
+  straight below from 110 m, at 194 kHz, loses 1.6 dB and everything farther nearly nothing: the high-pass removes the leakage and does not level the ranges.
 - Noise with a load on the receive jack: 495 nV/rtHz across a pair. Gain from jack to pair: 54.8 dB.
 - An echo farther away has a higher frequency. Which sign it has in I + jQ is settled on the bench with a cable of known length.
 

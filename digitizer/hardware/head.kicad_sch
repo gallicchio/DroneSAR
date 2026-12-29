@@ -7821,10 +7821,10 @@
 		)
 		(uuid "1177a495-b5e2-5bf7-a14b-f6cb72285267")
 	)
-	(text_box "AFTER AN OVERVOLTAGE IT RAISES NO FLAG\nand may stay open until the FPGA takes HEAD_EN low and lifts it again."
+	(text_box "AFTER AN OVERVOLTAGE IT RAISES NO FLAG\nand may stay open until the FPGA takes HEAD_EN low and lifts it again.\nNothing does that by itself: the host sees the head's clock gone and\nhas to ask."
 		(exclude_from_sim no)
 		(at 284.48 101.6 0)
-		(size 92.71 7.62)
+		(size 92.71 11.43)
 		(margins 0.9525 0.9525 0.9525 0.9525)
 		(stroke
 			(width 0)
@@ -7842,10 +7842,10 @@
 		)
 		(uuid "2cdf03b3-f20e-2a80-b5f8-6ddde315c997")
 	)
-	(text_box "PIN 40 IS THE BATTERY, ALWAYS LIVE\nUp to 25 V, for the head's tuning\nvoltage: 5 to 10 mA. F2 holds 50 mA\nand opens over 150; cold again, it\ncloses."
+	(text_box "PIN 40 IS THE BATTERY, ALWAYS LIVE\nUp to 25 V, for the head's tuning\nvoltage: 5 mA, never over 10. F2\nholds 50 mA and opens over 150; cold\nagain, it closes."
 		(exclude_from_sim no)
 		(at 327.66 182.88 0)
-		(size 49.53 13.97)
+		(size 52.07 13.97)
 		(margins 0.9525 0.9525 0.9525 0.9525)
 		(stroke
 			(width 0)
@@ -7863,10 +7863,10 @@
 		)
 		(uuid "4e2d6224-7884-128a-5969-64706818ea1b")
 	)
-	(text_box "HEAD_EN FIRST, THE REST 30 ms LATER\nA chip with no supply takes no voltage at its\ninputs. So no line to the head goes high\nbefore the head is up. The rule is kept in\nlogic (gateware/rtl/head_ctrl.v)."
+	(text_box "HEAD_EN FIRST, THE REST 30 ms LATER\nA chip with no supply takes no voltage at its\ninputs. So no line to the head goes high\nbefore the head is up. The rule is kept in\nlogic (gateware/rtl/house.v waits, core.v\nopens the lines)."
 		(exclude_from_sim no)
 		(at 17.78 134.62 0)
-		(size 59.69 13.97)
+		(size 59.69 16.51)
 		(margins 0.9525 0.9525 0.9525 0.9525)
 		(stroke
 			(width 0)

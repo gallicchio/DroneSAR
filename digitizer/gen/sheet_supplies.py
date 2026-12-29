@@ -92,7 +92,7 @@ def linear(ref, x, y):
 
 
 def draw(c):
-    title(20.32, 20.32, "Our three switching converters keep the head's clock: their ripple is the same in each sweep and goes with the average")
+    title(20.32, 20.32, "Our three switching converters keep the head's clock, so their ripple goes with the average sweep. The fourth, inside the Ethernet chip, keeps its own")
     x, y1 = 88.9, 60.96
     section(15.24, 43.18, 67.31, 187.96, "THREE CLOCKS")
     section(68.58, 43.18, 280.67, 115.57, "6 V  ->  3.3 V")

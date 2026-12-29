@@ -123,18 +123,19 @@ def draw(c):
         u = chip(ref, 320.04 + 12.5 * G * k, 137.16)
         grounds(u, ["1"])
         finish(u)
+        text(320.04 + 12.5 * G * k, 130.81, says, size=1.5, bold=True)
     note(17.78, 83.82, "V6 is 5.7 to 6.5 V, up to 2 A, from the digitizer's converter or a bench supply. The regulators need that bit over 5 V to work with, and every volt more would be heat.\n"
-         "V12 is 10.5 to 26 V at 5 mA: 12 V on the bench, and in flight the battery itself, 4S to 6S.", cols=48)
+         "V12 is 10.5 to 26 V, 5 mA and never over 10: 12 V on the bench, and in flight the battery itself, 4S to 6S.", cols=48)
     why(101.6, 83.82, "WHY THE BATTERY ITSELF\n"
         "A 4S pack nearly empty is at 12 V, so a steady 12 V would need a second converter on the other board: one more thing that switches beside a receiver. For 5 mA a linear regulator does.", cols=52)
     note(101.6, 104.14, "R4003 takes the motors' ripple off with C4003, and bounds what D2 must carry when a pack is plugged in.", cols=66, size=1.27)
     why(193.04, 45.72, "WHY NOTHING SWITCHES ON THIS BOARD\n"
         "A switching converter is a small transmitter: hundreds of thousands of times a second it lets go of an ampere. That is a pitch, and this radar hears pitch as distance: 500 kHz would be a wall "
         "%.0f m away, in every image.\nA linear regulator turns what is too much into heat and is silent. Here that costs some 1.7 W; the one converter that is needed sits on the other board, in step with the sweep." % (500e3 / N.PER_M), cols=58, size=1.7)
-    note(297.18, 109.22, "U43, TPS7A4901, some 21 uV of noise. The slowest oscillator asks 8.3 V of tuning.", cols=62, size=1.27)
+    note(297.18, 109.22, "U43, TPS7A4901, some 21 uV of noise. R4301 and R4302 make 9.1 V of its 1.19. The slowest oscillator asks 8.3 V.", cols=62, size=1.27)
     why(17.78, 189.23, "WHY A 5 V OF ITS OWN\nIts current steps by half an ampere each time it is keyed. On a shared supply the receivers would feel the step.", cols=54)
     note(96.52, 172.72, "U41, TPS7A4700. Each pin that is grounded adds what its name says to 1.4 V: 0.4 and 3.2 make 5.0 V.", cols=36)
-    why(91.44, 189.23, "WHY TWO RESISTORS TO CHOOSE\nMove R4101 to R4102 and it is 3.4 V: the cheap way to halve the amplifier's heat. To be tried on the bench (BRINGUP, 8b).", cols=42)
+    why(91.44, 189.23, "WHY TWO RESISTORS TO CHOOSE\nR4102 for R4101, 0 ohm for the transmitter's R1201: 3.4 V, by an estimate half its heat (BRINGUP, 8b).", cols=42)
     note(158.75, 186.69, "U42, the same regulator: 4 uV of noise. What it lets through is what the mixers and the first amplifiers hear of the rest of the aircraft.", cols=46)
     why(232.41, 175.26, "WHY 4 uV MATTER\nThe buffer and the mixers stand on this supply. A ripple here comes out beside every echo as a pair of false ones.", cols=38)
     why(297.18, 157.48, "WHY THREE SHIELDS AND NOT ONE\n"

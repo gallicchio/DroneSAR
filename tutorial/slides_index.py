@@ -102,7 +102,7 @@ PARTS = [
         ("circuit/three", "One circuit, three instruments: this radar, a radio telescope of many dishes and the readout of a superconducting qubit are the same blocks in the same order. To open with, or to end on."),
     ]),
     ("The thing itself, rendered from its own files", "README.md#the-radar-as-a-thing", [
-        ("head_3d", "The RF head, DroneSAR-C: 100 by 58 mm, six layers, 336 parts."),
+        ("head_3d", "The RF head, DroneSAR-C: 100 by 58 mm, six layers, 339 parts."),
         ("head_front", "Its front, the shield frames left off."),
         ("head_back", "Its back: ground, and the connector to the digitizer."),
         ("stack_above", "The head on the digitizer on a Raspberry Pi 5."),

@@ -80,7 +80,7 @@ def line():
     a = fig.add_axes((0.03, 0.07, 0.29, 0.70))
     a.axis("off"), a.set(xlim=(0, 10), ylim=(-1.72, 0.22))
     import xsec
-    rows = {"F.Cu": ("top", "parts and every 50 \u03a9 line", SWEEP), "In1.Cu": ("layer 2", "ground; open under parts", GROUND), "In2.Cu": ("layer 3", "control; receiver 1's tones", TONE),
+    rows = {"F.Cu": ("top", "parts and the 50 \u03a9 lines", SWEEP), "In1.Cu": ("layer 2", "ground; open under parts", GROUND), "In2.Cu": ("layer 3", "control; receiver 1's tones", TONE),
             "In3.Cu": ("layer 4", "supplies; receiver 2's tones", TONE), "In4.Cu": ("layer 5", "ground", GROUND), "B.Cu": ("back", "ground; the calibration line", GROUND)}
     yy = 0.0
     for name, kind, t, _, _ in xsec.STACK:

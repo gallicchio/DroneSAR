@@ -328,6 +328,7 @@ def part_flight(r):
     need(s["transmitted"] >= 3 and not s["faults"] and s["att_db"] == 10, "in the middle of it: %s" % s)
     w.x(16, 0x5400)
     need(f.warm() == 84.0 and not f.hot and f.h.status()["running"], "84 C is not too warm")
+    need(re.match(r"battery \d+\.\d V, -?\d+\.\d\d A; +\d+ sweeps, .*; head 84 C, FPGA ", f.how()), "the ten-second line: %s" % f.how())
     w.x(16, 0x5500)
     need(f.warm() == 85.0 and f.hot and not f.h.status()["running"], "85 C beside the amplifier, and the sweeps go on")
     wrong = f.rest()

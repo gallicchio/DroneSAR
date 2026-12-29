@@ -892,7 +892,7 @@ def supplies_block():
     for volts, what in ((12.0, "a 4S pack empty"), (25.2, "a 6S pack full")):
         lo_, hi_, _ = rail_uf(c, "V12F", volts)
         if volts > 20:
-            row(blk, "capacitance at the 9 V regulator's input (C4003, C4301), %s" % what, "%.1f uF (6.9 as written)" % hi_, "%.1f uF" % lo_,
+            row(blk, "capacitance at the 9 V regulator's input (C4003, C4301), %s" % what, "%.1f uF (%.1f as written)" % (hi_, 9.4), "%.1f uF" % lo_,
                 ">= 2.2 uF recommended; it is fed through 100 ohm and gives 6 mA", hi_ >= 2.2, lo_ >= 2.2,
                 "TPS7A4901 6.3 (recommended, input); an ESTIMATE: no bias curve of these parts is in datasheets/")
     cp = left("C52923", 5.0)[1] + left("C1525", 5.0)[1]

@@ -24,7 +24,7 @@ BY_NUMBER = {       # where the dielectric, the Q or the voltage matters, the ma
     "C|1u|0402": "CL05A105KA5NQNC", "C|4u7|0402": "CL05A475MP5NRNC", "C|1u 25V|0603": "CL10B105KA8NNNC",
     "C|10u 16V|0805": "CL21B106KOQNNNE", "C|10u 25V|0805": "CL21A106KAYNNNE", "C|22u 10V|0805": "CL21A226MPQNNNE",
     "C|22u 16V|1206": "CL31A226KOHNNNE", "L|18n|0402": "LQW15AN18NJ00D",
-    "C|4u7 50V|0805": "GRM21BZ71H475KE15L", "C|2u2 50V|0603": "CL10A225KB8NNNC"}     # on the battery: 25.2 V of a 6S pack, X7R where there is one
+    "C|4u7 50V|0805": "GRM21BZ71H475KE15L", "R|27R 0.1W|0402": "ERJ2RKF27R0X"}     # on the battery: 25.2 V of a 6S pack, X7R where there is one
 
 BY_NUMBER.update({  # the digitizer's
     "C|82p 1%|0402": "CC0402FRNPO9BN820", "C|5p1|0402": "0402CG5R1C500NT", "C|22u 25V|1210": "CS3225X7R226K250NRL",

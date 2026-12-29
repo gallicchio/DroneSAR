@@ -78,12 +78,12 @@ def draw(c):
         "A board that behaves oddly often has one bad supply of eight. As long as the FPGA runs this one says which of seven it is, over the network or the serial line. Before a flight the recorder checks them "
         "and stops if one is off. ECP5-2ADC-2DAC had nothing of the kind.", cols=42, size=1.5)
     note(17.78, 193.04, "What feeds these two is one of the rails they read. With 3.3 V gone they are silent, and that says it too: then the pads.", cols=42, size=1.5)
-    note(228.6, 106.68, "V6, V6H and 3V3 stand at or over the converter's own supply, so it gets a third of them (100 k and 49.9 k). The others come in whole.", cols=34)
+    note(228.6, 106.68, "V6, V6H and 3V3 stand at or over the converter's own supply, so it gets a third of them (100 k and 49.9 k). The others come in whole, and read 1 or 2 % low: the converter draws a little through the 100 k.", cols=34)
     note(228.6, 158.75, "100 nF at each input takes the converters' ripple off.", cols=30)
-    note(205.74, 200.66, "U7_ILM is the head's current. The 100 k is there because that pin may see 50 pF and no more.", cols=50)
+    note(205.74, 200.66, "U7_ILM is the head's current: 0.24 V for each ampere. The 100 k is there because that pin may see 50 pF and no more.", cols=50)
     note(208.28, 231.14, "U63, 24AA025E48: a number that no other chip has, and it is an Ethernet address: two boards on one network do not answer to one name.", cols=44)
     sch.SIZE = 1.6
     why(279.4, 185.42, "WHY PADS, WHEN THE BOARD CAN SAY IT ITSELF\n"
         "Because the thing that says it may be what is broken. A pad is there on the first evening, when nothing is loaded yet: black lead on TP9, and go down the row (docs/BRINGUP_DIGITIZER.md).", cols=70)
     why(279.4, 215.9, "WHY SLOW ONES\n"
-        "100 k and 100 nF let 16 Hz through, plenty for a supply, and 16 bits show a rail that sags by a millivolt. What is quicker than that belongs to a scope.", cols=70)
+        "100 k and 100 nF let 16 Hz through (48 where a divider feeds them), plenty for a supply, and 16 bits show a rail that sags by a millivolt. What is quicker than that belongs to a scope.", cols=70)

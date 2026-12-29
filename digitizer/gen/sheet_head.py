@@ -102,10 +102,10 @@ def draw(c):
     note(284.48, 81.28, "U7, TPS259470. Limit 2.5 A (3334 / 1.33 k). 3.3 nF makes the 6 V rise in 10 ms, 27 at the slowest; 2.2 nF lets a short peak pass. "
          "FB1 keeps the converter's edges from the head, and the capacitors behind it feed the amplifier's steps.", cols=70)
     note(195.58, 97.79, "ILM is also a meter: its voltage follows the head's current, and the monitor reads it.", cols=44)
-    warn(284.48, 101.6, "AFTER AN OVERVOLTAGE IT RAISES NO FLAG\nand may stay open until the FPGA takes HEAD_EN low and lifts it again.", cols=70)
+    warn(284.48, 101.6, "AFTER AN OVERVOLTAGE IT RAISES NO FLAG\nand may stay open until the FPGA takes HEAD_EN low and lifts it again. Nothing does that by itself: the host sees the head's clock gone and has to ask.", cols=70)
     warn(17.78, 134.62, "HEAD_EN FIRST, THE REST 30 ms LATER\nA chip with no supply takes no voltage at its inputs. So no line to the head goes high before the head is up. The rule is kept in logic "
-         "(gateware/rtl/head_ctrl.v).", cols=46)
+         "(gateware/rtl/house.v waits, core.v opens the lines).", cols=46)
     why(17.78, 168.91, "WHY 10 k AND 100 k TO GROUND\nUntil the FPGA is configured it drives nothing. 10 k holds the head off. With the head off its three answers float: 100 k holds those.", cols=46)
     why(17.78, 200.66, "WHY SDA AND SCL ARE LIFTED ON THE HEAD\nThe bus is alive when the head is, and dead with it.", cols=46)
     why(17.78, 223.52, "WHY WIRES AND NOT NAMES\nEvery line here is drawn from the FPGA's ball to the connector's pin: the way to follow it is with a finger.", cols=46)
-    warn(x, 182.88, "PIN 40 IS THE BATTERY, ALWAYS LIVE\nUp to 25 V, for the head's tuning voltage: 5 to 10 mA. F2 holds 50 mA and opens over 150; cold again, it closes.", cols=36)
+    warn(x, 182.88, "PIN 40 IS THE BATTERY, ALWAYS LIVE\nUp to 25 V, for the head's tuning voltage: 5 mA, never over 10. F2 holds 50 mA and opens over 150; cold again, it closes.", cols=36)

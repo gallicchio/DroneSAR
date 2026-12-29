@@ -147,20 +147,20 @@ def draw(c):
     warn(64.77, 53.34, "A FUSE AT THE PACK, TOO\nF1 can break 50 A, and a flight pack gives more. F1 saves this board; the fuse at the pack saves the lead and the aircraft.", cols=38)
     note(17.78, 91.44, "Q1, a P-channel transistor, 60 V, its drain to the battery. Its own diode conducts first, then the gate is pulled 12 V under the source and the channel takes over. Turned round, "
          "both stay shut.\n- D3: the gate stands 20 V, a full pack is 25.", cols=46)
-    note(115.57, 55.88, "D1 holds a surge at 42 V; U1 stands 65, U8 only 40 (computed: 34 at most when a pack is plugged in). It is behind Q1: before it, a pack put in backwards would blow the fuse through D1.\n"
+    note(115.57, 55.88, "D1 holds a surge at 42 V; U1 stands 65, U8 breaks at 40 (computed: 34 at most when a pack is plugged in). It is behind Q1: before it, a pack put in backwards would blow the fuse through D1.\n"
          "- C101 is an electrolytic on purpose: its losses quiet the ring of a long lead.", cols=58)
-    note(134.62, 127.0, "U8, INA226, address 0x40. 10 milliohm: 1.7 A is 17 mV. It counts what this board and the head take, and nothing else. Its sense pins stand 36 V.", cols=44)
+    note(134.62, 127.0, "U8, INA226, address 0x40. 10 milliohm: 1.7 A is 17 mV. It counts what this board and the head take, and nothing else. Its sense pins are made for 36 V, and break at 40.", cols=44)
     why(134.62, 149.86, "WHY VBUS HAS A WIRE OF ITS OWN\n30 uA flow into that pin. Through R802 they would be 0.3 mV across it, and the meter would show 30 mA that nobody takes.", cols=44)
-    why(17.78, 124.46, "WHY A METER\nWhat this takes from the flight battery is the first thing a pilot asks. The recorder's software can read it at any time.", cols=28)
+    why(17.78, 124.46, "WHY A METER\nWhat this takes from the flight battery is the first thing a pilot asks. The recorder's software asks every ten seconds.", cols=28)
     sig(332.74, 71.12, "6 V OUT\n6.12 V: 0.5 A here and 1.5 A to the head; 2.8 A at most", cols=40)
     sig(201.93, 137.16, "FROM THE FPGA\nA pulse of 60 to 100 ns every 2 us: 50 MHz over 100", cols=30)
     note(201.93, 55.88, "U1, TPS54560, 60 V, 5 A. R111 and R112: it starts at 9.8 V and stops at 8.8. The worst one its sheet allows asks 11.1, and an empty 4S pack has 12.0.", cols=58)
     why(279.4, 124.46, "WHY 6.12 V\nThe head wants 5.7 at least, and its surge clamp allows 7.0. Each volt more would be 1.5 W of heat there. 66.5 k over 10 k on 0.8 V.", cols=46)
     why(279.4, 147.32, "WHY A PULSE, AND BEHIND 18 pF\nThe FPGA lives on this supply, so a pin of it that rests high or low must do nothing: only edges pass a capacitor. A square "
-        "would swing round 0 V there, 1.7 V under it, where the pin stands 0.3. A pulse of 3 to 5 % does not.", cols=60)
+        "would swing round 0 V there, 1.7 V under it, where the pin stands 0.3. A pulse of 3 to 5 % does not: it tops out between 2.2 V, where 2.0 are asked, and 3.6, the most allowed. Computed, for a pin of a few picofarads: measure it first (docs/BRINGUP_DIGITIZER.md, step 5).", cols=60)
     note(201.93, 160.02, "D2 is the hotter part of the two: 0.7 W.\nR116 alone gives 500 kHz or so, until the FPGA is awake.", cols=42)
     why(17.78, 191.77, "WHY A CONVERTER MAY SWITCH IN THE MIDDLE OF THE ECHOES\n"
-        "Echoes are tones from 150 kHz to 3.6 MHz, and so is the ripple of any converter with parts of a reasonable size. It is filtered, and what is left is made to keep time. "
+        "Echoes are tones from 0.2 to 3.1 MHz, and so is the ripple of any converter with parts of a reasonable size. It is filtered, and what is left is made to keep time. "
         "500 kHz is the head's 50 MHz over 100, and from one sweep to the next, 1100 us, exactly 550 of its cycles go by: the ripple is the same in every sweep. What is the same in every sweep does not come from the ground, "
         "and it goes when the average sweep is taken off. The other two converters do the same at 1 MHz.", cols=80, size=1.8)
     why(157.48, 191.77, "WHY Q1 TAKES PULSES OF 200 A\n"

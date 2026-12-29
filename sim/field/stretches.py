@@ -153,13 +153,13 @@ def pad_edges(B, ref, nums):
 
 # ---- the windows -------------------------------------------------------------------------------------------------------------------
 DUMP = [5.65e9, 5.8e9, 5.925e9]     # where the field between the top copper and In1 is kept, for pictures
-YC = 5.2            # north of this the transmit windows have plain line: In1's opening under C1303 and C1304 begins at 5.28
+YC = 4.6            # north of this the transmit windows have plain line: the launch's taper ends at 4.50 and In1's opening under R1303 and R1304 begins at 4.72
 TX_PORTS = {1: ("pad", "U12", "13"), 2: ("plane", "FL2", "1", (18.65, 21.40)), 3: ("plane", "FL2", "3", (18.65, 18.80)), 4: ("pad", "U13", "22"),
             5: ("pad", "U13", "14"), 6: ("pad", "U13", "11"), 7: ("line", "ANT_H", "y0"), 8: ("line", "ANT_V", "y0"), 9: ("pad", "U13", "8"),
             10: ("pad", "U13", "5")}
 TX_NAMES = {1: "amplifier's output pin", 2: "filter's input land", 3: "filter's output land", 4: "switch, common pin", 5: "switch, H pin",
             6: "switch, V pin", 7: "line to the H jack", 8: "line to the V jack", 9: "switch, spare pin", 10: "switch, load pin"}
-TX_FOCUS = [(16.1, 12.3, 20.7, 16.9), (17.5, 17.7, 19.8, 22.5), (19.6, 24.1, 22.8, 25.1), (10.4, 5.25, 11.3, 6.95), (28.4, 5.25, 29.3, 6.95)]
+TX_FOCUS = [(16.1, 12.3, 20.7, 16.9), (17.5, 17.7, 19.8, 22.5), (19.6, 24.1, 22.8, 25.1), (9.2, 4.7, 11.3, 7.65), (28.4, 4.7, 30.5, 7.65)]
 # FL2's end lands are 1.80 by 1.04 mm, the maker's (PL-137). What if In1 is open under each, 0.15 mm larger all round, and the pad sees In2?
 FL2_OPEN = {"a": [(17.60, 17.805, 19.70, 19.145), (17.60, 21.055, 19.70, 22.395)], "h": [(17.65, 17.855, 19.65, 19.095), (17.65, 21.105, 19.65, 22.345)]}
 
@@ -183,8 +183,8 @@ def txh(res=(0.09, 0.15, 0.4)):
     """A small one, to try the tools: the H line with its capacitor, from the plain line before the launch to 9 mm from the edge."""
     B, V, h = board()
     N = plain_line(B, {"ANT_H": 10.85}, YC)
-    w = FM.Window(N, "txh", (8.6, 2.8, 13.1, 9.0), {1: ("line", "ANT_H", "y0"), 2: ("line", "TX_H", "y1")}, focus=[(10.4, 5.25, 11.3, 6.95)],
-                  floor="In2.Cu", res=res, parts=V, lens={("ANT_H", "y0"): 1.8})
+    w = FM.Window(N, "txh", (8.6, 2.8, 13.1, 9.0), {1: ("line", "ANT_H", "y0"), 2: ("line", "TX_H", "y1")}, focus=[(9.2, 4.7, 11.3, 7.65)],
+                  floor="In2.Cu", res=res, parts=V, lens={("ANT_H", "y0"): 1.4})
     w.drive, w.names, w.board = [1, 2], {1: "line to the H jack", 2: "line from the switch"}, h
     w.dump = [5.8e9]
     return w

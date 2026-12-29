@@ -218,7 +218,9 @@ def transmitter():
     shunt("C1301", "3V3_D", (15.1, 15.8), "L")
     shunt("R1302", "TX_NC", (19.4, 11.75), "R")
     for ref, jack in (("C1303", "J1"), ("C1304", "J2")):
-        shunt(ref, _C.parts[jack].net["1"], (P[jack][0], 5.6), "D")
+        shunt(ref, _C.parts[jack].net["1"], (P[jack][0], 6.3), "D")
+    for ref, jack, s in (("R1303", "J1", -1), ("R1304", "J2", 1)):       # what lets a charged antenna down: its pad stands off the line's middle and touches its edge
+        shunt(ref, _C.parts[jack].net["1"], (P[jack][0] + 0.42 * s, 5.2), "L" if s < 0 else "R")
     y = pin("U13", net_pad("U13", "TX_LOAD"))[1]        # the load: a ladder along one straight line, and the calibration's tap at its first rung
     shunts((21.6, y), up=("R1401", "TX_LOAD"), down=("R1403", "TX_LOAD"))
     put("R1402", 21.6 + 1.31, y, 0)
@@ -335,6 +337,7 @@ def clock():
     put("U7", 51.2, 40.8, 180)
     shunt("C701", "3V3_D", (49.2, 42.4), "R")
     shunt("R701", "CLK_Y", (48.8, 40.2), "U")
+    shunt("C702", "CLK_S", (47.75, 39.25), "L")
     put("J6", 42.6, 37.4, 0)
     put("J5", 48.85, 36.6, 0)
     put("U46", 61.2, 43.9, 180)

@@ -40,11 +40,12 @@ GATES = [
     ("both", "16 20", "copper balance, net classes", "*tools/balance_check.py"), ("both", "A3", "the socket on the pins", "tools/mate_check.py"), ("both", "metal", "under the connectors' metal", "tools/under_metal.py"),
     ("both", "23", "every PDF fills its page", "tools/fit_pdf.py check docs/DroneSAR-C_schematic.pdf docs/DroneSAR-D_schematic.pdf " + " ".join(
         "%s/mfg/release/%s_assembly_%s.pdf" % (b, n, s) for b, n in (("head", "DroneSAR-C"), ("digitizer", "DroneSAR-D")) for s in ("top", "bottom"))),
+    ("both", "5 23", "what the sheets' boxes name", "tools/sheet_words.py"),
     ("both", "17", "are the releases current", "tools/release_age.py"),
 ]
 PROOFS = [("head", "tools/prove_circuit.py"), ("head", "*tools/prove_checks.py"), ("head", "*tools/rf_gates.py --planted"), ("head", "*tools/plotted.py head --planted"), ("head", "*tools/mask_dams.py --planted " + CZ),
           ("digitizer", "tools/prove_digitizer.py"), ("digitizer", "*tools/plotted.py digitizer --planted"), ("digitizer", "gateware/digitizer_pins.py prove"),
-          ("both", "tools/prove_lands.py"), ("both", "*tools/neck_check.py prove")]
+          ("both", "tools/prove_lands.py"), ("both", "tools/sheet_words.py prove"), ("both", "*tools/neck_check.py prove")]
 ELSEWHERE = {"sch_text_check.py": "both boards' draw.py", "check_order_notes.py": "", "prove_lands.py": "", "prove_circuit.py": "", "prove_digitizer.py": "", "prove_checks.py": ""}
 SHOW = {"tools/release_age.py"}
 

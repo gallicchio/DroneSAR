@@ -59,7 +59,7 @@ def supply_59(c, ref, rail, volts):
 
 def power(c):
     """Two supplies come in and nothing on this board switches: every regulator is linear, so no converter can put a line in the
-    50 kHz to 4 MHz where the echoes are. The amplifier has a 5 V of its own, because its current steps when it is keyed.
+    0.1 to 5.6 MHz where the echoes are. The amplifier has a 5 V of its own, because its current steps when it is keyed.
     12 V is for the VCO's tuning voltage only."""
     c.block = "power"
     c.add("D1", lib.tvs("SMAJ7.0A"), K="V6", A="GND")
@@ -76,8 +76,8 @@ def power(c):
     c.add("D2", lib.tvs("SMAJ26A"), K="V12F", A="GND")
     c.two("C4001", C("22u 16V", "1206"), "V6", "GND")
     c.two("C4002", C("22u 16V", "1206"), "V6", "GND")
-    c.two("C4003", C("4u7 50V", "0805"), "V12F", "GND")     # with C4301 some 2.5 uF are left at a full 6S pack's 25.2 V (an estimate from
-    #                                                         typical bias curves, to be read off the makers'); the regulator asks 2.2
+    c.two("C4003", C("4u7 50V", "0805"), "V12F", "GND")     # with C4301, one of the same, some 3 to 4 uF are left at a full 6S pack's 25.2 V (an
+    #                                                         estimate from typical bias curves, to be read off the maker's); the regulator asks 2.2
     # The amplifier is a linear one that idles at 0.35 A whatever it sends, and its junction is the hottest thing on the board
     # (sim/thermal.py). Its maker allows 3.15 to 5.5 V and gives curves at 5 V only. So 5 V is fitted, and one resistor moved makes 3.4 V,
     # to be tried on the bench: about 3 dB less power to be had, and by an estimate half the heat (docs/BRINGUP.md, step 8b).
@@ -85,7 +85,7 @@ def power(c):
     supply_47(c, "U42", "5V_RX")
     c.add("U43", lib.tps7a49(), IN="V12F", EN="V12F", OUT="9V0", FB="FB_9V", NR="NR_43", GND="GND", EP="GND", NC=None, DNC=None)
     c.regulator("U43", "OUT", "9V0", 9.06, 0.035, "V12F", dropout=0.6, imax=150)
-    c.two("C4301", C("2u2 50V", "0603"), "V12F", "GND")
+    c.two("C4301", C("4u7 50V", "0805"), "V12F", "GND")     # 2u2 in an 0603 until 2026-12-29: at 25 V the two together might have kept 1.5 uF
     c.two("C4302", C("10u 25V", "0805"), "9V0", "GND")      # 25 V, not 16: the release's check had this net under a wrong name until 2026-12-24
     c.two("C4303", C("10n"), "NR_43", "GND")
     c.two("C4304", C("10n"), "9V0", "FB_9V")
@@ -99,7 +99,7 @@ def power(c):
 
 
 def clock(c):
-    """The clock lives on the head, beside the synthesizer, because its noise is multiplied by 116 on the way to 5.8 GHz and by
+    """The clock lives on the head, on the same ground and 19 mm from the synthesizer, because its noise is multiplied by 116 on the way to 5.8 GHz and by
     nothing on the way to the converters. 50 MHz: doubled in the synthesizer to a 100 MHz phase detector; sent to the digitizer
     as LVDS for its converters and FPGA; and on a jack for the bench."""
     c.block = "clock"
@@ -116,7 +116,8 @@ def clock(c):
     c.pair("clock", "CLKP", "CLKN")
     c.add("U7", lib.lvc1g17(), VCC="3V3_D", GND="GND", A="XO_R", Y="CLK_Y", NC=None)
     c.two("C701", C("100n"), "3V3_D", "GND")
-    c.two("R701", R("39R"), "CLK_Y", "CLK_J")
+    c.two("R701", R("39R"), "CLK_Y", "CLK_S")               # with the buffer's own 11 or so: a 50 ohm source
+    c.two("C702", C("100n"), "CLK_S", "CLK_J")              # no direct current into a 50 ohm instrument: 17 mA either way where it was 30 to 37 one way (24 recommended)
     c.add("J6", lib.mmcx(), SIG="CLK_J", GND="GND")
 
 
@@ -215,7 +216,7 @@ def transmitter(c):
     c.two("C1201", C("10p RF"), "TX_C", "PA_IN")
     c.add("U12", lib.qpa9501(), RFIN="PA_IN", RFOUT="PA_OUT", PA_EN="PA_EN_R", DET="PA_DET", DET_ALT=None, NC="GND", GND="GND", EP="GND",
           VCC1="PA_V1", VCC2="5V_PA", VCC3="5V_PA")
-    c.two("R1201", R("27R"), "5V_PA", "PA_V1")              # the data sheet's, for a 5 V supply
+    c.two("R1201", R("27R 0.1W"), "5V_PA", "PA_V1")         # the data sheet's, for a 5 V supply, and its tenth of a watt; 0 ohm at 3.4 V
     c.filtered("PA_V1", "5V_PA", 1.2)
     c.two("C1202", C("100n"), "PA_V1", "GND")
     c.two("C1203", C("100n"), "5V_PA", "GND")
@@ -235,6 +236,8 @@ def transmitter(c):
     c.two("R1302", R("49R9"), "TX_NC", "GND")               # an 0402, a sixteenth of a watt: the amplifier is never on with the switch here (HEAD_INTERFACE.md)
     c.two("C1303", C("10p RF"), "TX_H", "ANT_H")
     c.two("C1304", C("10p RF"), "TX_V", "ANT_V")
+    c.two("R1303", R("10k"), "ANT_H", "GND")                # an antenna or a lead may be charged, and behind a 10 pF capacitor it would stay so
+    c.two("R1304", R("10k"), "ANT_V", "GND")
     c.add("J1", lib.sma(), SIG="ANT_H", GND="GND")
     c.add("J2", lib.sma(), SIG="ANT_V", GND="GND")
 
@@ -304,9 +307,9 @@ def receiver(c, k):
 
 def if_amplifier(c, ref, name):
     """From the mixer to the connector: two high-pass poles near 90 kHz, which take the leakage (a few kHz) down by 73 dB and leave the ground
-    alone (straight below from 110 m it beats at 194 kHz and loses 1.7 dB); 29 dB of gain; one low-pass pole at 5.6 MHz, which is not an
+    alone (straight below from 110 m it beats at 194 kHz and loses 1.6 dB); 29 dB of gain; one low-pass pole at 5.6 MHz, which is not an
     anti-alias filter: the digitizer adds three more. C0G throughout, because X7R capacitors are microphones. Out: 0 V
-    in the middle, +-1 V between the legs at full scale, 50 ohm in each."""
+    in the middle, 4 V each way between the legs at the converter's full scale, 50 ohm in each leg."""
     n = ref[1:]
     a = "A%s" % n
     for leg, k, inp, out in (("HI", 1, "P", "N"), ("LO", 2, "N", "P")):       # the feedback crosses: IN+ to OUT-
@@ -314,7 +317,7 @@ def if_amplifier(c, ref, name):
         c.two("R%s0%d" % (n, k), R("150R"), "%s_C%d" % (a, k), "%s_I%s" % (a, inp))
         c.two("R%s1%d" % (n, k), R("5k1"), "%s_F%s" % (a, out), "%s_I%s" % (a, inp))
         c.two("C%s1%d" % (n, k), C("5p6 RF"), "%s_F%s" % (a, out), "%s_I%s" % (a, inp))
-    c.two("C%s24" % n, C("10p RF"), a + "_IP", a + "_IN")   # without it the 5.6 pF make this an oscillator near 800 MHz (sim/if_stability.py)
+    c.two("C%s24" % n, C("10p RF"), a + "_IP", a + "_IN")   # without it the 5.6 pF make this an oscillator near 765 MHz (sim/if_stability.py)
     c.add(ref, lib.ths4541(), **{"IN+": a + "_IP", "IN-": a + "_IN", "FB-": a + "_FN", "FB+": a + "_FP", "OUT+": a + "_OP", "OUT-": a + "_ON",
                                 "Vocm": a + "_CM", "PD": "5V_RX", "Vs+": "5V_RX", "Vs-": "GND", "EP": "GND"})
     c.two("C%s21" % n, C("100n"), a + "_CM", "GND")
@@ -361,7 +364,7 @@ REST = ("SCK", "MOSI", "PLL_LE", "ATT_LE", "RAMP_TRIG", "PA_EN", "CAL_CHOP", "TX
 
 def connector(c):
     """Forty pins at 2.54 mm: a bench cable of loose leads fits it as well as the digitizer does. 330 ohm in every line that comes in: a line
-    held high while this board has no supply can push 8 mA and no more. 10 k to ground behind it: with no digitizer, or one not yet configured,
+    held high while this board has no supply can push 10 mA and no more. 10 k to ground behind it: with no digitizer, or one not yet configured,
     the transmitter is off, on its dummy load, at full attenuation."""
     c.block = "connector"
     conn = {n: n for n in set(lib.HEADER.values())}

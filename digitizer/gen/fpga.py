@@ -2,9 +2,9 @@
 """Which ball carries what. A bank has one supply, and that decides the plan:
 
   banks 6, 7 (left)    1.8 V   a converter each: its data at both edges of its own clock, which must land on a clock ball (PCLKT); the 50 MHz pair
-  bank 2 (right)       3.3 V   Ethernet, as on ECP5-2ADC-2DAC, with the receive clock moved to one of the bank's own clock balls
-  bank 3 (right)       3.3 V   USB serial, motion sensor, lamps, spare pins
-  banks 0, 1 (top)     3.3 V   everything that leaves the board: the top may be driven while the FPGA has no supply (FPGA-TN-02032, 4.6)
+  bank 2 (right)       3.3 V   Ethernet, as on ECP5-2ADC-2DAC, with the receive clock moved to one of the bank's own clock balls; the USB serial line
+  bank 3 (right)       3.3 V   motion sensor, two slow lines of the Ethernet chip, spare pins
+  banks 0, 1 (top)     3.3 V   everything that leaves the board, and the lamps: the top may be driven while the FPGA has no supply (FPGA-TN-02032, 4.6)
   bank 8 (bottom)      3.3 V   configuration only: its pins have no double-rate output cells (REVB row 1 of ECP5-2ADC-2DAC)
 
 The balls inside a bank may be exchanged at layout; the bank, and the balls marked "clock", may not.

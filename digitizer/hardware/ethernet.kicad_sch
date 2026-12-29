@@ -7846,7 +7846,7 @@
 		)
 		(uuid "15eddc92-1b0c-ffbc-95d8-79c00a19e83f")
 	)
-	(text "ITS SUPPLIES      3.3 V in, 1.0 V of its own making"
+	(text "ITS SUPPLIES      3.3 V in, 1.0 V from a converter in U40"
 		(exclude_from_sim no)
 		(at 67.31 49.53 0)
 		(effects
@@ -7983,6 +7983,27 @@
 		)
 		(uuid "25b53e8d-7dac-c086-0ac9-4fb6caf820fa")
 	)
+	(text_box "NOT PROVEN YET\nIts 14 pins are read, twice, from its maker's\ndrawing. No board of ours has used it: try one in\nthe bare board first.\nIts green lamp says 100 Mb/s, its yellow 1000: at\nfull speed the green stays dark."
+		(exclude_from_sim no)
+		(at 335.28 181.61 0)
+		(size 57.15 13.97)
+		(margins 0.9525 0.9525 0.9525 0.9525)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill
+			(type color)
+			(color 255 218 218 1)
+		)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "60a0fd10-731c-71a6-c742-f5b93c50262c")
+	)
 	(text_box "WHY ETHERNET AND NOT USB OR A CARD ON THIS BOARD\n26 megabytes a second, as long as the flight lasts. Any computer records\nthat from a cable: a laptop on the bench, a Raspberry Pi in the air. And the\ntransformers keep the noise on the computer's ground off the pairs."
 		(exclude_from_sim no)
 		(at 269.24 45.72 0)
@@ -8025,10 +8046,10 @@
 		)
 		(uuid "7e6c8d75-015f-cf83-e5c0-47e547957ad3")
 	)
-	(text_box "U40, RTL8211F, as on ECP5-2ADC-2DAC, where\nit runs.\n- LED0 high, LED1 and LED2 low at its reset:\n  its lines to the FPGA run from 3.3 V.\n- 4.7 k and 1 uF hold its reset low 5 ms or\n  so."
+	(text_box "U40, RTL8211F, as on ECP5-2ADC-2DAC, where\nit runs.\n- LED0 high, LED1 and LED2 low at its reset:\n  its lines to the FPGA run from 3.3 V.\n- 4.7 k and 1 uF hold its reset low 5 ms or\n  so; then the FPGA holds it for the 10 ms\n  that its sheet asks."
 		(exclude_from_sim no)
 		(at 205.74 220.98 0)
-		(size 53.34 13.97)
+		(size 53.34 16.51)
 		(margins 0.9525 0.9525 0.9525 0.9525)
 		(stroke
 			(width 0)
@@ -8066,27 +8087,6 @@
 			(justify left top)
 		)
 		(uuid "a25b3272-70bc-c73f-fb89-d3673d90a8a8")
-	)
-	(text_box "NOT PROVEN YET\nIts pins are read from its maker's drawing. No\nboard of ours has used it."
-		(exclude_from_sim no)
-		(at 335.28 181.61 0)
-		(size 52.07 8.89)
-		(margins 0.9525 0.9525 0.9525 0.9525)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(fill
-			(type color)
-			(color 255 218 218 1)
-		)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "ba24e23c-5868-89a8-3845-2e64ce91db76")
 	)
 	(text_box "FOUR PAIRS, 100 ohm EACH\n125 million symbols a second on\nevery one, both ways at once"
 		(exclude_from_sim no)

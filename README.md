@@ -477,7 +477,7 @@ there. Along the track there is no sweep to do this work, and that is where [the
 
 [![The whole circuit: clock, synthesizer, oscillator, transmitter, two receivers with I/Q mixers, converters, FPGA, recorder](docs/images/circuit/chain.png)](docs/images/circuit/chain.png)
 
-Read it from the clock. An oscillator makes the sweep, a buffer lifts it to 49 mW, a filter takes its harmonics off. There it is split three ways: to the transmitter and to the two receivers' I/Q mixers.
+Read it from the clock. An oscillator makes the sweep, a buffer lifts it and a filter takes its harmonics off, which leaves 49 mW. There it is split three ways: to the transmitter and to the two receivers' I/Q mixers.
 **The split comes before the attenuator and the power amplifier**, so the mixers' reference has one size and one phase whatever the transmitter is set to or is switching.
 The transmitter is an attenuator (how much power), the amplifier, a low-pass filter, and a switch that gives one sweep to the H port of the transmit panel and the next to its V port.
 Each port of the receive panel has a whole receiver to itself: filter, amplifier, mixer. Out of each mixer come two tones a quarter turn apart, I and Q. They are amplified and filtered,
@@ -523,7 +523,7 @@ the error is 0.03 kHz rms of 265,000. What that leaves beside a reflector at 300
 **Out.** The oscillator gives 1.6 mW. A 6 dB attenuator of three resistors comes first, so that whatever is reflected further on hardly pulls the oscillator's frequency. The buffer is driven up to where it
 starts to flatten, on purpose: a sweep has one size, so nothing is lost, and its output moves a little less than the oscillator's does. Splitters and one more attenuator follow, of plain resistors: a splitter
 loses 6 dB, but they are flat over the whole band, they are three small parts, and they keep every stage from seeing the next one's reflections. The attenuator sets the power in
-steps of 0.25 dB, and the amplifier adds 32 dB: 0.6 W at most, 240 mW with 4 dB set, 95 mW with 8.
+steps of 0.25 dB, and the amplifier adds 32 dB: 0.6 W at most, 236 mW with 4 dB set, 94 mW with 8.
 
 **Back.** The echo of a 30 cm corner reflector at 300 m is 0.13 pW. The first amplifier decides how well it is heard: 21.6 dB of gain with 0.95 dB of noise of its own, so that the
 mixer behind it, which adds over a hundred times as much noise of its own, hardly counts. The filter before that amplifier costs 0.6 dB and is worth it: without it every telephone near by and all Wi-Fi at 2.4 GHz would be amplified too.
@@ -577,7 +577,7 @@ The echo's own arm is 600 m longer and nothing cancels there, but the echo is so
 Anyone who has built a homodyne detector, or a correlator fed from one local oscillator, knows this arrangement: noise common to both arms drops out, and what remains grows with the
 square of the difference in delay. Here it says how good the antennas must be. With the mixer's own dislike of a strong signal beside a weak one counted in
 ([`sim/level_plan.py`](sim/level_plan.py)), the receiver's 2.9 dB becomes 3.3 at 100 mW, 3.8 at 250 mW and 4.8 at 0.6 W: **the isolation between the panels has to be the power in dBm
-and 32 dB more**, and even then the transmitter costs 1.1 dB of sensitivity. That one line is why the pod has a fence, and why the first flights use a quarter of a watt and not all the amplifier has.
+and 32 dB more**, and even then the transmitter costs 1.1 dB of sensitivity. That one line is why the pod has a fence, and why the first flights use a tenth to a quarter of a watt and not all the amplifier has.
 
 ### 6. One clock for everything
 
@@ -931,19 +931,19 @@ heat and the weight.
 | Sweep | inside the 5650 to 5925 MHz amateur band | 5655 to 5920 MHz in 1 ms, 909 a second | TBD | [`system_budget.py`](sim/system_budget.py) |
 | Resolution in range | 0.6 m | 0.57 m | TBD | the same |
 | Resolution along the track, at 300 m | | 0.69 m from 16 m of track | TBD | [`image.py`](sim/image.py) |
-| Weakest ground seen at 1 km, 250 mW | under the ground's own echo, about -25 dB (estimate) | -38 dB with antennas of 14 dBi; the panels as solved give 13.9 (H) and 13.4 (V) before the copper's own loss, so up to 1.8 dB less with it | TBD | [`system_budget.py`](sim/system_budget.py) |
+| Weakest ground seen at 1 km, 250 mW | under the ground's own echo, about -25 dB (estimate) | -38 dB with antennas of 14 dBi; the panels as solved give 13.9 (H) and 13.4 (V) before the copper's own loss, so up to 1.8 dB less with it. Reckoned with the panels 50 dB apart, as the plan asks; at the 57 dB computed the receiver is 2.5 dB quieter | TBD | [`system_budget.py`](sim/system_budget.py) |
 | Power at the antenna jack | 100 to 250 mW at first | 0.4 mW to 0.6 W, in steps of 0.25 dB | TBD | [`level_plan.py`](sim/level_plan.py) |
 | Receiver noise figure | | 2.9 dB; 3.8 beside strong leakage | TBD | the same |
 | Receiver gain, jack to connector | | 54.8 dB | TBD | [docs/SYSTEM.md](docs/SYSTEM.md) |
 | Error of the sweep | | 0.03 kHz rms; false echoes 77 dB down at 300 m | TBD | [`pll_sweep.py`](sim/pll_sweep.py) |
 | Phase noise, 100 kHz from the carrier | | -103 dBc/Hz | TBD | the same |
-| Fastest flight, two polarizations | 5 m/s | 9.3 m/s | TBD | [`system_budget.py`](sim/system_budget.py) |
+| Fastest flight, two polarizations | 5 m/s | 9.3 m/s: then an echo comes every 20 mm of each polarization, which is enough for an image to one side whatever the beam lets in | TBD | [`system_budget.py`](sim/system_budget.py) |
 | Data to the recorder | | 25.7 MB/s, as the FPGA packs it | 25.7 MB/s from a development board over Ethernet, nothing dropped; no head yet | [gateware/](gateware/README.md#the-digitizers-gateware) |
 | Power from the battery, 4S to 6S | | 14 W, 20 at most, without the recorder | TBD | [`digitizer_power.py`](sim/digitizer_power.py) |
-| Size of the head | | 100 by 58 mm, six layers, 336 parts | | [docs/LAYOUT.md](docs/LAYOUT.md), [`circuit.py`](head/gen/circuit.py) |
+| Size of the head | | 100 by 58 mm, six layers, 339 parts | | [docs/LAYOUT.md](docs/LAYOUT.md), [`circuit.py`](head/gen/circuit.py) |
 | Leakage from the sending antennas into the receiving ones | 56 dB down at 250 mW | 57 dB from V to V with the fence between them and the pod round them, 55.5 with the aircraft too, 63 or more the other ways | TBD | [`antenna/PANEL_NUMBERS.md`](antenna/PANEL_NUMBERS.md) |
 | Size of the digitizer | | 100 by 66 mm, six layers, 436 parts | | [docs/DIGITIZER.md](docs/DIGITIZER.md) |
-| Mass in the air, all of it | 350 g for a 7-inch aircraft; no limit that matters on a large one | 508 g, half of it from estimates | TBD | [docs/MECHANICS.md](docs/MECHANICS.md) |
+| Mass in the air, all of it | 350 g for a 7-inch aircraft; no limit that matters on a large one | 513 g, half of it from estimates | TBD | [docs/MECHANICS.md](docs/MECHANICS.md) |
 | Cost of a first system | a few thousand dollars | $2,700 to $3,200 (estimate), of which five of each board, two of them assembled: heads $1,050, digitizers $965 | | [PLAN.md](PLAN.md), section 12 |
 
 ## A look inside

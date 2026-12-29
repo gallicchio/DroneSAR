@@ -81,6 +81,12 @@ class Flight:
             self.h.stop()
         return t
 
+    def how(self):
+        """One line on how the flight goes, the battery's first: it is what a pilot asks."""
+        (volts, amperes), s, t = self.d.battery(), self.h.status(), self.warm()
+        return "battery %.1f V, %.2f A; %6d sweeps, %d of them transmitted, %d skipped; head %.0f C%s, FPGA %d C%s" % (
+            volts, amperes, s["sweeps"], s["transmitted"], s["skipped"], t, ": TOO WARM, the sweeps are stopped" if self.hot else "", self.d.temperature()[0], "; " + ", ".join(s["faults"]) if s["faults"] else "")
+
     def rest(self):
         wrong = []
         def last_word():
@@ -147,8 +153,10 @@ def main():
             f.kick()
             k += 1
             if k % 20 == 0:
-                s, t = f.h.status(), f.warm()
-                print("%6d sweeps, %d of them transmitted, %d skipped; head %.0f C%s, FPGA %d C%s" % (s["sweeps"], s["transmitted"], s["skipped"], t, ": TOO WARM, the sweeps are stopped" if f.hot else "", f.d.temperature()[0], "; " + ", ".join(s["faults"]) if s["faults"] else ""), flush=True)
+                try:
+                    print(f.how(), flush=True)
+                except Exception as e:                  # its switch may have opened (an overvoltage raises no flag): what still answers is kept awake, and the log goes on
+                    print("**THE HEAD DOES NOT ANSWER** (%s). To bring it back end this recording and start another" % e, flush=True)
     worker = threading.Thread(target=keep, daemon=True)
     try:
         f.wake(least_db=a.least)

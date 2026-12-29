@@ -89,7 +89,7 @@ def draw(c):
     warn(111.76, 228.6, "85 C HERE: STOP SENDING\nThe amplifier's inside is then near its limit (sim/plate.py).", cols=50)
     note(182.88, 170.18, "U53, ADS1115, 16 bits, slow, address 0x49. It wakes with the wrong range and input: set +-4.096 V, one input to ground.\n"
          "- AIN0: the amplifier's own detector.\n"
-         "- AIN1: a third of the tuning voltage, the loop's health in one number: 2.3 to 5.5 V when it holds, a rail when it does not.\n"
+         "- AIN1: a third of the tuning voltage, the loop's health in one number: the sweep's mean, some 3 to 5 V on a typical part. LOCK says whether it holds.\n"
          "- AIN2, AIN3: a third of the 6 V and of the 9 V.", cols=40)
     warn(337.82, 203.2, "SILENT WHILE A SWEEP RUNS\nThe edges on these two wires would be echoes. One look at the thermometer in ten seconds spoils one sweep in nine thousand.", cols=48)
     note(337.82, 226.06, "R5101 and R5102 are the bus's only pull-ups, so it lies low when the head has no power.", cols=48)

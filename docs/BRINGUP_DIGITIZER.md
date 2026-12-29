@@ -2,14 +2,14 @@
 
 As [BRINGUP.md](BRINGUP.md) is for the head: each step trusts only what the step before has shown. The numbers are computed (`sim/digitizer_power.py`,
 `sim/digitizer_frontend.py`, `sim/digitizer_supply_drop.py`) or from data sheets. **Nothing here is measured yet**: write what you find beside them.
-**The head stays off this board until step 7.** Its gateware is written and simulated ([`gateware/`](../gateware/README.md#the-digitizers-gateware)); this board will be the first to run all of it. `gateware/build.sh digi_top` makes the bit file, and from step 4 on `firmware/dronesar_rec/digitizer.py` does what is asked here: `rails()`, `battery()`, `temperature()`, `bench(True)`, `converters()`, `eye()`, `head(True)`.
+**The head stays off this board until step 8.** Its gateware is written and simulated ([`gateware/`](../gateware/README.md#the-digitizers-gateware)); this board will be the first to run all of it. `gateware/build.sh digi_top` makes the bit file, and from step 4 on `firmware/dronesar_rec/digitizer.py` does what is asked here: `rails()`, `battery()`, `temperature()`, `bench(True)`, `converters()`, `eye()`, `head(True)`.
 
 ## Five ways to break it
 
 | do not | because |
 |---|---|
-| start on a flight pack | a pack gives hundreds of amperes into a short, and F1 can break 50. Begin on a bench supply at 12 V with its limit at 0.3 A |
-| drive J7, J8 or the head's connector while the board is off | those pins of the FPGA are not made to be driven without supply (rule 10 of [DIGITIZER.md](DIGITIZER.md)) |
+| start on a flight pack | a pack gives hundreds of amperes into a short, and F1 can break 50. Begin on a bench supply at 12 V with its limit at 0.3 A, and raise the limit with the steps: 0.5 A from step 3 on (0.28 A usual, 0.45 at most, computed), 0.8 for step 7's 10 ohm load, 3 for its trip and with the head on |
+| drive J7, J8 or the head's connector while the board is off | the balls behind J7 and J8 are not made to be driven without supply (rule 10 of [DIGITIZER.md](DIGITIZER.md)). Those behind J2 are, but its clock pair goes to U20, which is not |
 | expect the USB cable to power it | it does not. The USB chip runs from the board's own 3.3 V, so programming needs the battery input too |
 | touch pin 40 of J2, or let a probe slip there | it is the battery, live whenever the battery is, with the head's 6 V beside it. F2 opens on a short and comes back when it is cold |
 | fly it on a lead without a fuse at the pack | F1 protects the board, not the lead |
@@ -46,12 +46,12 @@ Turned round (limit 0.1 A), nothing: no current at all.
 On the oscilloscope: V6, 3V3 and 1V1 rise once and without a step back, 3V3 in about 5 ms; **2V5 rises no faster than 30 mV in a microsecond**, which is what the FPGA's sheet allows. Then 16.8 V and 25.2 V, with the same
 readings.
 
-**3. JTAG.** With USB, then with J7: the FPGA answers with its number (`openFPGALoader --detect`). Load a design that blinks into the FPGA, then into the memory, and take the power away: it has to come back by itself.
+**3. JTAG.** With USB, then with J7 and the USB cable pulled out (or pin 6 of J7 grounded: it holds the USB chip in reset, which would otherwise drive the same wires): the FPGA answers with its number (`openFPGALoader --detect`). Load a design that blinks into the FPGA, then into the memory, and take the power away: it has to come back by itself.
 
 **4. Every supply read by the board itself**: the three monitors at 0x40, 0x48 and 0x49, against a voltmeter. The battery's current against the bench supply's display.
 
-**5. The clocks to the converters.** First with the head's clock or a generator at the bench input, 50 MHz. **Before anything else look at pin 4 of U1 (RT/CLK) with a short ground lead**: the first pulse may
-reach 3.57 V by computation, where 3.6 is the limit, and that rests on a guess of the pin's capacitance (2 to 6 pF). Over 3.5 V: stop, and make C118 smaller. Then the enables of U2 and U3: low under 0.4 V, high over 1.1.
+**5. The clocks to the converters.** First with the board's own 50 MHz, which the FPGA makes: `bench(True)`. There is no jack for another, and the head comes in step 8. **Before anything else look at pin 4 of U1 (RT/CLK) with a short ground lead**: the first pulse may
+reach 3.57 V by computation, where 3.6 is the limit, and that rests on a guess of the pin's capacitance (2 to 6 pF). Over 3.6 V or under 2.1 at its top: stop. A smaller C118 moves both ends down alike (15 pF, computed: 2.08 V at the least, 3.52 at the most), so there is no value that gives room at both; measure before you change. Then the enables of U2 and U3: low under 0.4 V, high over 1.1.
 The three switching nodes stand still against the 50 MHz.
 
 **6. The echoes' path without a head.** `DRV_EN` high after the supplies. No input: noise as `sim/digitizer_frontend.py` prints it, and no line over it between 150 kHz and 3.6 MHz. If there is one, find its owner:

@@ -41,7 +41,7 @@ def draw(c):
     why(157.48, 228.6, "WHY A RADAR IS MOSTLY A CLOCK\n"
         "An image is a sum over thousands of sweeps, taken in step. So the same crystal starts the sweep, takes the samples, and dates every fix of the path. If it runs a little fast, everything here runs fast together.", cols=76, size=1.9)
     section(294.64, 185.42, 403.86, 250.19, "BEFORE YOU SWITCH IT ON")
-    warn(297.18, 195.58, "- Not on a flight pack: 12 V from a bench supply with its limit at 0.3 A.\n"
+    warn(297.18, 195.58, "- Not on a flight pack: 12 V from a bench supply, its limit at 0.3 A for the first two steps.\n"
          "- The head stays off until every supply here has been measured.\n"
          "- Pin 40 of J2 is the battery, whenever the battery is in.\n"
          "- Drive nothing into J7, J8 or J2 while the board is off.\n"

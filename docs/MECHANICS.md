@@ -17,7 +17,7 @@ two antenna panels, every lead, and what meets the aircraft. The numbers are com
 |---|---|
 | ![the pod from the front](images/pod_front.png) | ![the pod from behind](images/pod_back.png) |
 
-*The head is its real board. The digitizer is its board file, as far as its layout has come. The Raspberry Pi is drawn from its maker's sheet of dimensions.*
+*The head and the digitizer are drawn from their finished board files. The Raspberry Pi is drawn from its maker's sheet of dimensions.*
 
 ## The stack
 

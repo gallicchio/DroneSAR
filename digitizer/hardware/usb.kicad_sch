@@ -8910,10 +8910,10 @@
 		)
 		(uuid "d91932ef-bf9f-aa7f-b01d-46d1a6e50409")
 	)
-	(text_box "WHY ITS RESET COMES FROM THE CABLE\n4.7 k over 10 k make 3.4 V of the\ncable's 5. No cable, no reset\nlifted: the chip lets go of TCK, TMS\nand TDI, and a programmer on J7 has\nthem."
+	(text_box "WHY ITS RESET COMES FROM THE CABLE\n4.7 k over 10 k make 3.4 V of the\ncable's 5. No cable, no reset\nlifted: the chip lets go of TCK, TMS\nand TDI, and a programmer on J7 has\nthem. With the cable in, the two\nwould push against each other."
 		(exclude_from_sim no)
 		(at 224.79 196.85 0)
-		(size 45.72 13.97)
+		(size 45.72 16.51)
 		(margins 0.9525 0.9525 0.9525 0.9525)
 		(stroke
 			(width 0)
