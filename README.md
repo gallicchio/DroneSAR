@@ -11,9 +11,9 @@ this page.*
 
 [![The RF head, DroneSAR-C, rendered from its KiCad files](docs/images/head_3d.png)](docs/images/head_3d.png)
 
-> **Status, 2026-12-28: nothing is ordered, built or measured yet.** Both boards, the RF head above and the digitizer under it, have a schematic, a
+> **Status, 2026-12-29: nothing is ordered, built or measured yet.** Both boards, the RF head above and the digitizer under it, have a schematic, a
 > routed six-layer board and order files; they pass their checks, and the reviews they have had (all by AI models) are answered. The digitizer's FPGA design is written,
-> and its core has streamed from a real FPGA board over real Ethernet. The antenna panel is drawn as two boards and solved in 3D. The pictures are renders (chips without a
+> and its core has streamed from a real FPGA board over real Ethernet. The antenna panel is two boards, solved in 3D, with order files too. The pictures are renders (chips without a
 > maker's 3D model are plain blocks of the right size), and every figure below is computed or from a data sheet.
 
 | the front, shield frames left off | the back |
@@ -960,8 +960,6 @@ The second page of each explains the board in nine steps. [The head's whole sche
 
 **One antenna patch, two polarizations**, solved in 3D with openEMS. Each slot in the ground feeds one polarization; in the T they form, almost nothing couples from one to the other: 44 dB or better. Four of them make a panel. ([docs/ANTENNA.md](docs/ANTENNA.md))
 
-The top copper and the sweeping loop, which stood here, are now [the third](#how-the-board-is-made-for-it) and [the second tutorial](#2-a-sweep-held-to-a-clock).
-
 ## Where it stands
 
 | | |
@@ -971,8 +969,8 @@ The top copper and the sweeping loop, which stood here, are now [the third](#how
 | **DroneSAR-D**, the digitizer | schematic, board and order files made ([docs/DIGITIZER.md](docs/DIGITIZER.md)) |
 | **Its FPGA's design** | written; its core has streamed 25.7 MB/s from a real FPGA over real Ethernet, the rest is simulated ([gateware/](gateware/README.md#the-digitizers-gateware)) |
 | **The recorder** | a Raspberry Pi 5 wrote ten minutes of the full stream to its memory card without losing a packet, the digitizer played by a program ([firmware/](firmware/README.md#a-raspberry-pi-needs-no-drive)) |
-| **Antennas** | a panel of four patches drawn and solved, and two of them side by side; not ordered ([docs/ANTENNA.md](docs/ANTENNA.md)) |
-| **DroneSAR-X**, a head for 10 GHz | a plan and candidate parts ([docs/XBAND.md](docs/XBAND.md)) |
+| **Antennas** | a panel of four patches, solved alone and as a pair in the pod; its order files made, the first two panels to be a trial ([docs/ANTENNA.md](docs/ANTENNA.md)) |
+| **DroneSAR-X**, a head for 10 GHz | a plan and candidate parts ([docs/XBAND.md](docs/XBAND.md)); a trial antenna for it solved, with order files |
 | **The pod** that carries it all | drawn, checked for clashes, not printed ([docs/MECHANICS.md](docs/MECHANICS.md)) |
 | **Flight** | first on a Tarot X6, once it works on the bench and on the ground: [six outings, from listening only to a picture on a map](docs/FIRST_FLIGHT.md) |
 
@@ -980,7 +978,7 @@ The top copper and the sweeping loop, which stood here, are now [the third](#how
 
 | to | read |
 |---|---|
-| learn how a synthetic aperture radar works | [the tutorial above](#how-a-flight-becomes-an-image) |
+| learn how a synthetic aperture radar works | [the tutorials above](#three-tutorials) |
 | see the plan, the decisions and the risks | [PLAN.md](PLAN.md) |
 | follow the numbers | [docs/SYSTEM.md](docs/SYSTEM.md) |
 | know why each part was chosen, and what it costs | [docs/PARTS.md](docs/PARTS.md), [the bill of materials](head/docs/BOM.md) |
