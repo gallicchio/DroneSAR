@@ -1,0 +1,91 @@
+# Slides
+
+Every picture and film of [the three tutorials](../README.md#three-tutorials), with the one thing each is there to say. They are made to stand alone on a slide: each carries its own
+headline, and the small print in a corner says what kind of number it shows. **Nothing here is measured**: no board is built yet, and every figure is computed from the design's own scripts.
+
+| form | where | for |
+|---|---|---|
+| PNG, 2560 pixels wide (films' stills smaller) | `docs/images/` | any slide; click a picture below for the full size |
+| SVG, letters as outlines | `docs/slides/` | diagrams and charts on a large screen or in print, sharp at any size |
+| MP4 | `docs/slides/` | the animations, at twice the page's size, the last frame held for two seconds |
+| GIF | `docs/images/sar/` | the same animations as the page shows them, where a film cannot be played |
+
+`python3 tutorial/make.py` makes all of them again from the design (5 to 15 minutes); `python3 tutorial/slides_index.py` writes this page.
+
+## 1. The method: how a flight becomes an image
+
+*The words for these are in [the page](../README.md#how-a-flight-becomes-an-image).*
+
+| | says | files |
+|---|---|---|
+| <a href="images/sar/hero.gif"><img src="images/sar/hero.gif" width="300"></a> | The whole idea in fifteen seconds: fly 40 m past a farm, and the picture sharpens as the echoes are added with their phases. | [MP4](slides/hero.mp4)<br>[GIF](images/sar/hero.gif) 900 × 378 |
+| <a href="images/sar/patch.gif"><img src="images/sar/patch.gif" width="300"></a> | An antenna patch is a resonator that leaks: the field under two patches through one period, solved from the panel's own copper. | [MP4](slides/patch.mp4)<br>[GIF](images/sar/patch.gif) 960 × 530 |
+| <a href="images/sar/leaving.gif"><img src="images/sar/leaving.gif" width="300"></a> | The wave leaves as a broad beam: an antenna 9 cm wide lights 190 m of ground at 300 m. Direction is what this radar does not have. | [MP4](slides/leaving.mp4)<br>[GIF](images/sar/leaving.gif) 960 × 472 |
+| <a href="images/sar/bounce.gif"><img src="images/sar/bounce.gif" width="300"></a> | Why anything comes back: smooth ground sends the wave onward, rough ground scatters a little home, a wall on the ground sends much. | [MP4](slides/bounce.mp4)<br>[GIF](images/sar/bounce.gif) 980 × 520 |
+| <a href="images/sar/echo.gif"><img src="images/sar/echo.gif" width="300"></a> | One sweep over the farm: the echoes return in the order of their distances, 2 µs for 300 m. | [MP4](slides/echo.mp4)<br>[GIF](images/sar/echo.gif) 800 × 674 |
+| <a href="images/sar/sweep.png"><img src="images/sar/sweep.png" width="300"></a> | The trick of a sweeping radar: multiply the echo by what is being sent, and delay becomes pitch. An FFT then sorts by distance, to 0.57 m. | [PNG](images/sar/sweep.png) 2200 × 1480 |
+| <a href="images/sar/phase.gif"><img src="images/sar/phase.gif" width="300"></a> | Fly past one reflector: the echo's size hardly notices, and its phase turns four times. The direction is in the phase. | [MP4](slides/phase.mp4)<br>[GIF](images/sar/phase.gif) 960 × 600 |
+| <a href="images/sar/matrix.png"><img src="images/sar/matrix.png" width="300"></a> | What the recorder holds after a flight: stripes by distance, and in their phase the place along the track. | [PNG](images/sar/matrix.png) 2400 × 880 |
+| <a href="images/sar/walk.gif"><img src="images/sar/walk.gif" width="300"></a> | Feynman's arrows: undo the phase that a guessed spot would have made, and lay the echoes head to tail. For the right spot they run straight; for a wrong one they curl up. | [MP4](slides/walk.mp4)<br>[GIF](images/sar/walk.gif) 960 × 500 |
+| <a href="images/sar/rings.gif"><img src="images/sar/rings.gif" width="300"></a> | The same as a picture: each sweep paints rings on the ground, and the rings agree only where something stands. | [MP4](slides/rings.mp4)<br>[GIF](images/sar/rings.gif) 960 × 610 |
+| <a href="images/sar/compare.png"><img src="images/sar/compare.png" width="300"></a> | The same samples added without phase, with phase, and with the track wrong by 1 cm: why the drone's place must be known to millimetres. | [PNG](images/sar/compare.png) 2520 × 830 |
+| <a href="images/sar/pol_turns.png"><img src="images/sar/pol_turns.png" width="300"></a> | Two polarizations are sent by turns, and both receivers always listen: four images from one flight. | [PNG](images/sar/pol_turns.png) 1960 × 500 |
+| <a href="images/sar/pol_kinds.gif"><img src="images/sar/pol_kinds.gif" width="300"></a> | What four kinds of things do to H and to V: three plates send both back alike, two turn one over, the same two at 45° exchange them, a twig answers only along itself. | [MP4](slides/pol_kinds.mp4)<br>[GIF](images/sar/pol_kinds.gif) 1040 × 509 |
+| <a href="images/sar/pol_images.png"><img src="images/sar/pol_images.png" width="300"></a> | The farm in HH, VV and HV, and their sums and differences as colours: the image now says what kind of thing reflects, not only how strongly. | [PNG](images/sar/pol_images.png) 2080 × 1720 |
+| <a href="images/sar/layover.png"><img src="images/sar/layover.png" width="300"></a> | One pass gives a flat picture: a high thing near by and a low thing further off are the same to it. The barn's eave lands in front of its own wall. | [PNG](images/sar/layover.png) 1960 × 1120 |
+| <a href="images/sar/fringes.png"><img src="images/sar/fringes.png" width="300"></a> | Fly the line again 2.4 m higher: the phase between the two images draws height as rings, one turn for each 3.2 m. | [PNG](images/sar/fringes.png) 2400 × 900 |
+| <a href="images/sar/voxels.gif"><img src="images/sar/voxels.gif" width="300"></a> | Sixteen passes are a synthetic antenna 9 m high: the same sum once more, upward, and the farm in three dimensions. | [MP4](slides/voxels.mp4)<br>[GIF](images/sar/voxels.gif) 760 × 430 |
+
+## From the method to the board, on one page
+
+*The words for these are in [the page](../README.md#three-tutorials).*
+
+| | says | files |
+|---|---|---|
+| <a href="images/board/five.png"><img src="images/board/five.png" width="300"></a> | Five things the method asks, the block that answers each, and where that block stands on the board. The hinge of the talk. | [PNG](images/board/five.png) 2560 × 1440<br>[SVG](slides/five.svg) |
+
+## 2. The circuit: how the method becomes electronics
+
+*The words for these are in [the page](../README.md#how-the-circuit-does-it).*
+
+| | says | files |
+|---|---|---|
+| <a href="images/circuit/chain.png"><img src="images/circuit/chain.png" width="300"></a> | The whole radar on one page: one oscillator feeds the transmitter and both mixers; two receivers, each I and Q; one clock. | [PNG](images/circuit/chain.png) 2560 × 1440<br>[SVG](slides/chain.svg) |
+| <a href="images/circuit/loop.png"><img src="images/circuit/loop.png" width="300"></a> | The sweep is a straight line because a loop holds it to the clock, not because the oscillator is straight. | [PNG](images/circuit/loop.png) 2560 × 1320<br>[SVG](slides/loop.svg) |
+| <a href="images/circuit/levels.png"><img src="images/circuit/levels.png" width="300"></a> | A ladder of powers: 1.6 mW becomes 100 mW on the way out, and 0.13 pW becomes 2 mV on the way back, with the leakage 62 dB over the echo in the same chain. | [PNG](images/circuit/levels.png) 2560 × 1320<br>[SVG](slides/levels.svg) |
+| <a href="images/circuit/band.png"><img src="images/circuit/band.png" width="300"></a> | The radar hears its own transmitter 62 dB louder than the echo, but at a pitch 400 times lower: a filter that sorts by pitch has sorted by distance. | [PNG](images/circuit/band.png) 2560 × 1320<br>[SVG](slides/band.svg) |
+| <a href="images/circuit/arms.png"><img src="images/circuit/arms.png" width="300"></a> | The radar is an interferometer with unequal arms and one oscillator: its phase noise cancels on the short arm, and that sets how good the antennas' isolation must be. | [PNG](images/circuit/arms.png) 2560 × 1320<br>[SVG](slides/arms.svg) |
+| <a href="images/circuit/timing.png"><img src="images/circuit/timing.png" width="300"></a> | One 50 MHz clock steps the sweep, takes the samples and stamps the time, so phase can be compared from sweep to sweep. | [PNG](images/circuit/timing.png) 2560 × 1320<br>[SVG](slides/timing.svg) |
+| <a href="images/circuit/thin.png"><img src="images/circuit/thin.png" width="300"></a> | The FPGA keeps the one band that can hold an echo: 350 MB/s become 25.7. | [PNG](images/circuit/thin.png) 2560 × 1320<br>[SVG](slides/thin.svg) |
+
+## 3. The board: how the circuit becomes copper
+
+*The words for these are in [the page](../README.md#how-the-board-is-made-for-it).*
+
+| | says | files |
+|---|---|---|
+| <a href="images/board/tour.png"><img src="images/board/tour.png" width="300"></a> | The board is the block diagram bent once round, with seven reasons for where things stand. | [PNG](images/board/tour.png) 2560 × 1440<br>[SVG](slides/tour.svg) |
+| <a href="images/board/path.png"><img src="images/board/path.png" width="300"></a> | Every block of the diagram, where it stands: to put beside the circuit's page. | [PNG](images/board/path.png) 2560 × 1440<br>[SVG](slides/path.svg) |
+| <a href="images/board/line.png"><img src="images/board/line.png" width="300"></a> | A 50 Ω line is a strip 0.32 mm wide over a ground 0.2 mm below; the wave travels in the glass between. | [PNG](images/board/line.png) 2560 × 1320<br>[SVG](slides/line.svg) |
+| <a href="images/board/opening.png"><img src="images/board/opening.png" width="300"></a> | Where a part sits in a line, the ground under it is cut away: 0.3 dB of every echo won back, found by a 3D field solve. | [PNG](images/board/opening.png) 2560 × 1320<br>[SVG](slides/opening.svg) |
+| <a href="images/board/cans.png"><img src="images/board/cans.png" width="300"></a> | A shield is a cavity: three small ones, each too small to resonate in the band, and not one large one. | [PNG](images/board/cans.png) 2560 × 1320<br>[SVG](slides/cans.svg) |
+| <a href="images/board/heat.png"><img src="images/board/heat.png" width="300"></a> | 8.4 W on a board the size of a playing card: an aluminium plate on the back keeps the amplifier 26 °C cooler. | [PNG](images/board/heat.png) 2560 × 1320 |
+| <a href="images/board/gates.png"><img src="images/board/gates.png" width="300"></a> | Nobody drew the board: Python writes it, checks stand under every step, and every check has first caught a planted fault. | [PNG](images/board/gates.png) 2560 × 1440<br>[SVG](slides/gates.svg) |
+
+## The thing itself, rendered from its own files
+
+*The words for these are in [the page](../README.md#the-radar-as-a-thing).*
+
+| | says | files |
+|---|---|---|
+| <a href="slides/head_3d.png"><img src="slides/head_3d.png" width="300"></a> | The RF head, DroneSAR-C: 100 by 58 mm, six layers, 333 parts. | [PNG](slides/head_3d.png) 2400 × 1519 |
+| <a href="slides/head_front.png"><img src="slides/head_front.png" width="300"></a> | Its front, the shield frames left off. | [PNG](slides/head_front.png) 2400 × 1480 |
+| <a href="slides/head_back.png"><img src="slides/head_back.png" width="300"></a> | Its back: ground, and the connector to the digitizer. | [PNG](slides/head_back.png) 2400 × 1480 |
+| <a href="images/stack_above.png"><img src="images/stack_above.png" width="300"></a> | The head on the digitizer on a Raspberry Pi 5. | [PNG](images/stack_above.png) 1400 × 951 |
+| <a href="images/stack_apart.png"><img src="images/stack_apart.png" width="300"></a> | The same drawn apart, seen from underneath, with the heat plate between. | [PNG](images/stack_apart.png) 1400 × 2254 |
+| <a href="images/pod_front.png"><img src="images/pod_front.png" width="300"></a> | The pod: the boards between two antenna panels, one to send and one to receive. | [PNG](images/pod_front.png) 1400 × 845 |
+| <a href="images/pod_back.png"><img src="images/pod_back.png" width="300"></a> | The pod from behind. | [PNG](images/pod_back.png) 1400 × 819 |
+| <a href="images/panel_front.png"><img src="images/panel_front.png" width="300"></a> | One antenna panel drawn apart: four patches, and the slots that feed them. | [PNG](images/panel_front.png) 1400 × 1196 |
+| <a href="images/panel_back.png"><img src="images/panel_back.png" width="300"></a> | The panel from behind: one network of lines for each polarization. | [PNG](images/panel_back.png) 1400 × 1197 |
+| <a href="images/pod_flying.png"><img src="images/pod_flying.png" width="300"></a> | Under a hexacopter that flies sideways, the beams in blue (a sketch). | [PNG](images/pod_flying.png) 1400 × 667 |
+| <a href="images/pod_x6_front.png"><img src="images/pod_x6_front.png" width="300"></a> | Under the battery of the first aircraft, hung from its two rails. | [PNG](images/pod_x6_front.png) 1400 × 1036 |

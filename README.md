@@ -42,6 +42,8 @@ This page is three tutorials, each resting on the one before. Every picture in t
 | **2. [How the circuit does it](#how-the-circuit-does-it)** | what must electronics do for that method to work? | a sweep held to a clock, a receiver that hears a tenth of a picowatt beside its own transmitter, one clock for everything |
 | **3. [How the board is made for it](#how-the-board-is-made-for-it)** | why does each part stand where it stands? | the same circuit as copper: lines, ground, shields, heat, and the field solver's word on each |
 
+[![Five things the method asks, the block of the circuit that answers each, and where that block stands on the board](docs/images/board/five.png)](docs/images/board/five.png)
+
 **For a talk**: [docs/SLIDES.md](docs/SLIDES.md) lists every picture at slide size, each animation as a film, and what each one is there to say.
 
 ## How a flight becomes an image

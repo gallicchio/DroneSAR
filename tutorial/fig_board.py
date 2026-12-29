@@ -45,7 +45,7 @@ class Frame:
                 verts += p
                 codes += [Path.MOVETO] + [Path.LINETO] * (len(p) - 2) + [Path.CLOSEPOLY]
         if verts:
-            self.ax.add_patch(PathPatch(Path(verts, codes), fc=colour, ec=edge, lw=lw, alpha=alpha, zorder=z))
+            return self.ax.add_patch(PathPatch(Path(verts, codes), fc=colour, ec=edge, lw=lw, alpha=alpha, zorder=z))
 
     def box(self, b, pad=0.0, **kw):
         (xa, ya), (xb, yb) = self.xy(b[0] - pad, b[3] + pad), self.xy(b[2] + pad, b[1] - pad)
@@ -191,7 +191,69 @@ def path():
     G.save(fig, "path", OUT)
 
 
-ALL = dict(tour=tour, path=path)
+def five():
+    """The hinge between the tutorials: what the method asks, which block answers, where it stands. Five small boards, each with one thing in colour."""
+    import circuit_numbers as N
+    S = shapes()
+    lp = N.loop_numbers()
+    v = N.levels_of()
+    cut = -20 * np.log10(N.baseband([N.PER_NS * N.TAU * 1e9])[0][0])
+    fig, ax = G.canvas()
+    ax.text(5.0, 85.6, "Five things the method asks, the block that answers each, and where it stands on the board", fontsize=14.6, weight="semibold", va="center")
+    ax.text(5.0, 80.9, "Read each column downward: the first tutorial's need, the second's circuit, the third's copper. Grey is the rest of the board.", fontsize=10.2, color=SOFT, va="center")
+    cu = S["copper"]
+    box = {r: S["parts"][r]["box"] for r in ("SH1", "SH2", "SH3")}
+    whole = (0, 0, BW, BH)
+    north, east = (0, 0, 40, 8.2), (93.0, 0, BW, 40)
+    cols = [
+        ("A sweep that is a\nstraight line in time", "an oscillator in a loop,\nheld to the clock", "%.2f kHz rms of 265,000" % lp["rms"], "In the middle, under a shield\nof its own, the clock beside it",
+         [("F.Cu loop", SWEEP, box["SH2"]), ("F.Cu sweep", SWEEP, box["SH2"]), ("F.Cu clock", CLOCK, whole)], ["SH2"]),
+        ("Echoes that stand\nover the noise", "an amplifier out,\na quieter one in", "0.6 W at most; %.1f dB of noise" % v["nf"], "The amplifier west, a plate behind it;\neach receiver's 12 mm from its jack",
+         [("F.Cu sweep", SWEEP, box["SH1"]), ("F.Cu echo", ECHO, whole)], ["SH1"]),
+        ("A tone for\neach distance", "two I/Q mixers, fed by\nthe sweep being sent", "%.0f Hz for each nanosecond" % N.PER_NS, "One drawing, laid twice;\nthe tones leave between grounds",
+         [("F.Cu sweep", SWEEP, box["SH3"]), ("F.Cu tone", TONE, whole), ("In2.Cu tone", TONE, whole), ("In3.Cu tone", TONE, whole)], ["SH3"]),
+        ("To listen\nwhile it sends", "two antennas, and filters\nthat sort by pitch", "%.0f dB off the leakage" % cut, "Strong and weak on different\nedges, 70 mm apart, three shields",
+         [("F.Cu sweep", SWEEP, north), ("F.Cu echo", ECHO, east)], ["SH1", "SH2", "SH3"]),
+        ("A phase to compare\nfrom sweep to sweep", "one clock for the sweep,\nthe samples and the time", "%s ticks from sweep to sweep" % format(int(round(R.PRI * 50e6)), ","), "The clock beside the synthesizer;\na copy goes down the connector",
+         [("F.Cu clock", CLOCK, whole), ("In2.Cu clock", CLOCK, whole)], []),
+    ]
+    w, s = 28.4, 0.278
+    for i, (need, block, number, where, show, frames_) in enumerate(cols):
+        x0 = 5.0 + i * 30.6
+        cx = x0 + w / 2
+        G.badge = badge
+        badge(ax, x0 + 2.0, 71.6, i + 1)
+        ax.text(x0 + 5.0, 71.6, need, fontsize=11.2, weight="semibold", va="center", linespacing=1.2)
+        ax.add_patch(FancyBboxPatch((x0, 47.5), w, 14.5, boxstyle="round,pad=0,rounding_size=1.2", fc="white", ec=BITS, lw=1.4, zorder=3))
+        ax.text(cx, 57.0, block, fontsize=9.8, ha="center", va="center", linespacing=1.25, zorder=4)
+        ax.text(cx, 50.4, number, fontsize=9.0, ha="center", va="center", color=SOFT, zorder=4)
+        G.wire(ax, [(cx, 66.2), (cx, 62.0)], BITS, lw=1.8)
+        G.wire(ax, [(cx, 47.5), (cx, 43.6)], BITS, lw=1.8)
+        F = Frame(ax, x0 + (w - BW * s) / 2, 42.4, s)
+        (xa, ya), (xb, yb) = F.xy(0, BH), F.xy(BW, 0)
+        ax.add_patch(FancyBboxPatch((xa, ya), xb - xa, yb - ya, boxstyle="round,pad=0,rounding_size=0.45", fc=BASE, ec=EDGE, lw=1.0, zorder=1))
+        for k in cu:
+            if k.startswith("F.Cu"):
+                F.poly(cu[k], "#d3d8dd", z=2)
+        for k, colour, (bx0, by0, bx1, by1) in show:
+            pt = F.poly(cu.get(k, []), colour, z=3)
+            if pt is not None:
+                (ca, cb), (cc, cd) = F.xy(bx0, by1), F.xy(bx1, by0)
+                pt.set_clip_path(Rectangle((ca, cb), cc - ca, cd - cb, transform=ax.transData))
+        for r in frames_:
+            b = box[r]
+            (fa, fb), (fc_, fd) = F.xy(b[0], b[3]), F.xy(b[2], b[1])
+            ax.add_patch(Rectangle((fa, fb), fc_ - fa, fd - fb, fc="none", ec="#50585f", lw=1.2, ls=(0, (4, 2.4)), zorder=5))
+        ax.text(cx, 20.2, where, fontsize=9.4, ha="center", va="center", linespacing=1.3)
+    for y, word in ((71.6, "the method"), (54.8, "the circuit"), (34.0, "the board")):
+        ax.text(158.2, y, word, fontsize=9.6, color=SOFT, rotation=90, ha="center", va="center")
+    G.key(ax, 5.2, 9.5, [(SWEEP, "the sweep", False), (ECHO, "its echoes", False), (TONE, "their difference, I and Q", False), (CLOCK, "the clock", False)], gap=2.6)
+    ax.text(155.0, 9.5, "broken lines: the shield frames", fontsize=8.8, color=SOFT, va="center", ha="right")
+    ax.text(155.0, 3.6, "DroneSAR \u00b7 computed, not measured", fontsize=8.5, color="#9a9a9a", ha="right", va="center")
+    G.save(fig, "five", OUT)
+
+
+ALL = dict(tour=tour, path=path, five=five)
 
 if __name__ == "__main__":
     if "refs" in sys.argv:
