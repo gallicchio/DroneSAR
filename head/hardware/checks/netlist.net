@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "../DroneSAR-C.kicad_sch")
-		(date "2026-12-26")
+		(date "2026-12-28")
 		(tool "Eeschema 10.0.7")
 		(textvar
 			(name "DATE") "2026-12-26")
@@ -16,7 +16,7 @@
 				(title "DroneSAR-C: the block diagram")
 				(company "Jason Gallicchio with Claude")
 				(rev "A")
-				(date "2026-12-26")
+				(date "2026-12-28")
 				(source "DroneSAR-C.kicad_sch")
 				(comment
 					(number "1")
@@ -64,7 +64,7 @@
 				(title "DroneSAR-C: the clock and the sweeping synthesizer")
 				(company "Jason Gallicchio with Claude")
 				(rev "A")
-				(date "2026-12-26")
+				(date "2026-12-28")
 				(source "synthesizer.kicad_sch")
 				(comment
 					(number "1")
@@ -112,7 +112,7 @@
 				(title "DroneSAR-C: the sweep's buffer, filter and splitters")
 				(company "Jason Gallicchio with Claude")
 				(rev "A")
-				(date "2026-12-26")
+				(date "2026-12-28")
 				(source "oscillator.kicad_sch")
 				(comment
 					(number "1")
@@ -160,7 +160,7 @@
 				(title "DroneSAR-C: the transmitter")
 				(company "Jason Gallicchio with Claude")
 				(rev "A")
-				(date "2026-12-26")
+				(date "2026-12-28")
 				(source "transmitter.kicad_sch")
 				(comment
 					(number "1")
@@ -208,7 +208,7 @@
 				(title "DroneSAR-C: the calibration path")
 				(company "Jason Gallicchio with Claude")
 				(rev "A")
-				(date "2026-12-26")
+				(date "2026-12-28")
 				(source "calibration.kicad_sch")
 				(comment
 					(number "1")
@@ -256,7 +256,7 @@
 				(title "DroneSAR-C: receiver 1: filter, amplifier, I/Q mixer")
 				(company "Jason Gallicchio with Claude")
 				(rev "A")
-				(date "2026-12-26")
+				(date "2026-12-28")
 				(source "receiver_1.kicad_sch")
 				(comment
 					(number "1")
@@ -304,7 +304,7 @@
 				(title "DroneSAR-C: receiver 1: baseband amplifiers")
 				(company "Jason Gallicchio with Claude")
 				(rev "A")
-				(date "2026-12-26")
+				(date "2026-12-28")
 				(source "baseband_1.kicad_sch")
 				(comment
 					(number "1")
@@ -352,7 +352,7 @@
 				(title "DroneSAR-C: receiver 2: filter, amplifier, I/Q mixer")
 				(company "Jason Gallicchio with Claude")
 				(rev "A")
-				(date "2026-12-26")
+				(date "2026-12-28")
 				(source "receiver_2.kicad_sch")
 				(comment
 					(number "1")
@@ -400,7 +400,7 @@
 				(title "DroneSAR-C: receiver 2: baseband amplifiers")
 				(company "Jason Gallicchio with Claude")
 				(rev "A")
-				(date "2026-12-26")
+				(date "2026-12-28")
 				(source "baseband_2.kicad_sch")
 				(comment
 					(number "1")
@@ -448,7 +448,7 @@
 				(title "DroneSAR-C: the digitizer's connector and housekeeping")
 				(company "Jason Gallicchio with Claude")
 				(rev "A")
-				(date "2026-12-26")
+				(date "2026-12-28")
 				(source "connector.kicad_sch")
 				(comment
 					(number "1")
@@ -496,7 +496,7 @@
 				(title "DroneSAR-C: supplies")
 				(company "Jason Gallicchio with Claude")
 				(rev "A")
-				(date "2026-12-26")
+				(date "2026-12-28")
 				(source "power.kicad_sch")
 				(comment
 					(number "1")
@@ -2404,7 +2404,7 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "LCSC") "C2909374")
+					(name "LCSC") "C137951")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
 				(field
@@ -2421,7 +2421,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C2909374")
+				(value "C137951")
 			)
 			(property
 				(name "Sheetname")
@@ -2644,6 +2644,8 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
+					(name "LCSC") "C2998110")
+				(field
 					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
 				(field
 					(name "Datasheet")
@@ -2656,6 +2658,10 @@
 				(lib "DroneSAR-C")
 				(part "R")
 				(description "Resistor")
+			)
+			(property
+				(name "LCSC")
+				(value "C2998110")
 			)
 			(property
 				(name "Sheetname")
@@ -4565,7 +4571,7 @@
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "LCSC") "C2909342")
+					(name "LCSC") "C163474")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
 				(field
@@ -4582,7 +4588,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C2909342")
+				(value "C163474")
 			)
 			(property
 				(name "Sheetname")

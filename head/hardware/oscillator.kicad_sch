@@ -3,7 +3,7 @@
 	(paper "A3")
 	(title_block
 		(title "DroneSAR-C: the sweep's buffer, filter and splitters")
-		(date "2026-12-26")
+		(date "2026-12-28")
 		(rev "A")
 		(company "Jason Gallicchio with Claude")
 		(comment 1 "Drawn by gen/sheet_lo.py from the circuit (gen/circuit.py): a view, not the source")
@@ -1502,7 +1502,7 @@
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 219.7100 81.2800 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
 		(property "Datasheet" "~" (at 219.7100 81.2800 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
 		(property "Description" "" (at 219.7100 81.2800 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
-		(property "LCSC" "C2909342" (at 219.7100 81.2800 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
+		(property "LCSC" "C163474" (at 219.7100 81.2800 90) (effects (font (size 1.00 1.00)) (justify left) (hide yes)))
 		(pin "1" (uuid "565acfb6-cc01-c761-0990-f078fc79e88c"))
 		(pin "2" (uuid "87b5c9ca-8bf5-d430-1d07-5bde772938da"))
 		(instances (project "DroneSAR-C" (path "/46fda84d-4727-3a69-0545-8881980ebd27/0164fa37-7c8e-9caa-8b2d-14e92d4b0d65" (reference "R503") (unit 1)))))
