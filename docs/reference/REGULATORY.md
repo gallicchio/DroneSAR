@@ -128,7 +128,7 @@ conventional licence for the field site in parallel.
 | 97.11 | On an aircraft: approved by the pilot in command, separate from and independent of the aircraft's other radio apparatus, no interference to it, no hazard | The payload is self-contained already. Whether 97.11 is meant for unmanned aircraft we did not establish |
 | 97.113(a)(3)(iii) | A teacher may be paid while an amateur station is used "as a part of classroom instruction at an educational institution" | Jason may run it in a class |
 | 97.7, 97.105 (memory) | A licensed control operator is responsible for every transmission | Jason (or another licensee) at the controls; unlicensed students do not operate it alone |
-| 97.13(c) (memory) | The licensee evaluates RF exposure | Our arithmetic: 1 W into 10 dBi is 10 W EIRP, which falls to 1 mW/cm² (the general-population limit at this frequency, from memory) at 0.28 m on boresight; at 100 mW, 0.09 m. Nobody is that near a flying antenna; keep clear of it on the bench |
+| 97.13(c) (memory) | The licensee evaluates RF exposure | Our arithmetic: 1 W into 10 dBi is 10 W EIRP, which falls to 1 mW/cm² (the general-population limit from 1.5 to 100 GHz: [47 CFR 1.1310](https://www.law.cornell.edu/cfr/text/47/1.1310), table 1, by a search of 2026-12-29) at 0.28 m on boresight; at 100 mW, 0.09 m. Nobody is that near a flying antenna; keep clear of it on the bench |
 
 Jason holds the highest class of licence (Amateur Extra; he wrote "Expert Class",
 2026-12-23), and will operate on it himself at this stage. Any class from Technician up has

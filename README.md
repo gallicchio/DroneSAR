@@ -814,7 +814,7 @@ For anyone who builds instruments, this may be the part that carries furthest: t
 
 ## For radio astronomers and for quantum physicists
 
-Most of this radar is something you already own under another name.
+Most of this radar is something you already own under another name. (What people ask after the talk, from "does it work?" to "would squeezed light help?", has [short answers of its own](docs/QUESTIONS.md).)
 
 [![Three rows of the same blocks: this radar, a radio telescope of many dishes, and the readout of a superconducting qubit, each with an oscillator, what the wave meets, a first amplifier, mixers, a sum, and what the phase says](docs/images/circuit/three.png)](docs/images/circuit/three.png)
 

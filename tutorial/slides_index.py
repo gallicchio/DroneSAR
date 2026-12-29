@@ -18,7 +18,7 @@ TALK = [
     "**A path through them for a first talk of half an hour**, by the names in the tables below: `three` (what this has to do with your own instruments: shown quickly here, and once more at the end, when its words have been explained), `hero` (what it makes), `whole` (one sweep through the whole radar),",
     "`air`, `first`, `mixer`, `delay`, `chord`, `arrow` (the ideas in the order the signal meets them), `phase`, `walk`, `pair`, `slits` (the sum that makes the picture) and `voxels` (sixteen flights, one above the other, give height), `selfcal` (the path, found in the echoes),",
     "`five` (what the method asks, and which part of the board answers), `lock`, `bits`, `packet`, `fold`, `twin` (the whole chain on a model: it works on paper), `journey`, `line_wave` and `walk_in` (the same as copper), `pod_front` (the thing itself).",
-    "For a short one: `hero`, `delay`, `phase`, `walk`, `slits`, `selfcal`, `five`, `journey`, `pod_front`. The rest are for the questions afterwards."]
+    "For a short one: `hero`, `delay`, `phase`, `walk`, `slits`, `selfcal`, `five`, `journey`, `pod_front`. The rest are for the questions afterwards, and [the likeliest questions have answers](QUESTIONS.md)."]
 PARTS = [
     ("1. The method: how a flight becomes an image", "README.md#how-a-flight-becomes-an-image", [
         ("sar/hero", "The whole idea in ten seconds: fly 40 m past a farm, and the picture sharpens as the echoes are added with their phases."),

@@ -90,6 +90,8 @@ def main():
         there = say in text
         bad += not (fits and there)
         print("%-62s %10.4g   %-10s %s" % (name, v, say, "" if fits and there else "WRONG" if not fits else "NOT IN THE README"))
+    import question_numbers                             # and docs/QUESTIONS.md, a page of its own
+    bad += question_numbers.main()
     print("ok" if not bad else "%d to mend" % bad)
     return 1 if bad else 0
 
