@@ -58,6 +58,7 @@ FAULTS = [
     ("the 1.1 V converter's clock without its capacitor", lambda c: drop(c, "C307")),
     ("the USB memory's pull-up on the wrong side of the 2.2 k", lambda c: swap_net(c, "R5102", "EE_DO", "EE_DATA")),
     ("the 6 V converter's clock through 10 pF: its pulse too low to be seen", lambda c: value(c, "C118", "10p")),
+    ("one of the six capacitors on V6 left out: the supplies' model would count one that is not there", lambda c: drop(c, "C112")),
     ("the 6 V converter's start divider for 20 V (40k2 becomes 19k1)", lambda c: value(c, "R112", "19k1")),
     ("the start divider as it was until 2026-12-25: a board with the worst U1 asks 12.1 V (40k2 becomes 36k5)", lambda c: value(c, "R112", "36k5")),
     ("the head's overvoltage trip at 5.6 V (45k3 becomes 36k5)", lambda c: value(c, "R702", "36k5")),

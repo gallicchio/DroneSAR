@@ -527,6 +527,14 @@ def settings(c):
             got = si(value)
             if got is None or abs(got - want) > 0.002 * want:
                 say("simulated value", "%s is %s and sim/%s has %s = %.4g" % (ref, value, path, name, want))
+    # ... and the supplies' model counts the capacitors that are there. Until 2026-12-28 it had four on V6 where the board has six, and its loop came out
+    # stable for another board than this one (docs/reviews/2026-12-28-circuit.md): a value can be compared part by part, a count must be asked of the net.
+    text = open(os.path.join(D.ROOT, "sim", "digitizer_power.py")).read()
+    for name, net in (("C1", "V6"), ("C2", "V6_S")):
+        m = re.search(r"^%s, %s_ESR = (\d+) \* " % (name, name), text, re.M)
+        have = sum(1 for ref, _ in c.nets.get(net, []) if ref in c.parts and ref.startswith("C") and str(c.parts[ref].value).startswith("22u"))
+        if not m or int(m.group(1)) != have:
+            say("simulated value", "%s carries %d capacitors of 22 uF and sim/digitizer_power.py counts %s as %s" % (net, have, m.group(1) if m else "none that can be read", name))
     seen = {}
     for ref, addr in (("U8", 0x40), ("U61", 0x48 + (_nets(c, "U61", "ADDR") == ["3V3"])), ("U62", 0x48 + (_nets(c, "U62", "ADDR") == ["3V3"])), ("U63", 0x50)):
         if addr in seen:
