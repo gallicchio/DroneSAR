@@ -11,10 +11,10 @@ this page.*
 
 [![The RF head, DroneSAR-C, rendered from its KiCad files](docs/images/head_3d.png)](docs/images/head_3d.png)
 
-> **Status, 2026-12-25: nothing is ordered, built or measured yet.** Both boards, the RF head above and the digitizer under it, have a schematic, a
-> routed six-layer board and order files. They pass their checks, and the reviews they have had (eight and two, all by AI models) are answered.
-> The antenna panel is drawn as two boards and solved in 3D. The digitizer's FPGA has no design yet. The pictures are renders (chips without a maker's 3D model are plain blocks of the right size), and every figure below is
-> computed or from a data sheet.
+> **Status, 2026-12-28: nothing is ordered, built or measured yet.** Both boards, the RF head above and the digitizer under it, have a schematic, a
+> routed six-layer board and order files; they pass their checks, and the reviews they have had (all by AI models) are answered. The digitizer's FPGA design is written,
+> and its core has streamed from a real FPGA board over real Ethernet. The antenna panel is drawn as two boards and solved in 3D. The pictures are renders (chips without a
+> maker's 3D model are plain blocks of the right size), and every figure below is computed or from a data sheet.
 
 | the front, shield frames left off | the back |
 |---|---|
@@ -32,9 +32,21 @@ orbit; the same arithmetic works from a drone, at a scale where one person can b
 - **Open from end to end**: a survey of what others have published ([docs/reference/PRIOR_ART.md](docs/reference/PRIOR_ART.md)) found no
   drone SAR with complete open hardware.
 
+## Three tutorials
+
+This page is three tutorials, each resting on the one before. Every picture in them is made by a script from the design's own numbers.
+
+| | asks | answers |
+|---|---|---|
+| **1. [How a flight becomes an image](#how-a-flight-becomes-an-image)** | the method: how can an antenna 9 cm wide make a picture as sharp as one of 80 m? | waves, echoes, tones, phases, and the sum that focuses them |
+| **2. [How the circuit does it](#how-the-circuit-does-it)** | what must electronics do for that method to work? | a sweep held to a clock, a receiver that hears a tenth of a picowatt beside its own transmitter, one clock for everything |
+| **3. [How the board is made for it](#how-the-board-is-made-for-it)** | why does each part stand where it stands? | the same circuit as copper: lines, ground, shields, heat, and the field solver's word on each |
+
+**For a talk**: [docs/SLIDES.md](docs/SLIDES.md) lists every picture at slide size, each animation as a film, and what each one is there to say.
+
 ## How a flight becomes an image
 
-*A tutorial, from the antenna to the picture. It asks for fields and waves at the level of Purcell, and for what an FFT and I/Q samples are. Nothing in it has been
+*The first tutorial, from the antenna to the picture. It asks for fields and waves at the level of Purcell, and for what an FFT and I/Q samples are. Nothing in it has been
 flown or measured: the antenna's field is solved from its own copper, and the farm exists only in [`tutorial/radar.py`](tutorial/radar.py), which works out the I/Q samples this
 radar would record over it and makes the images from those samples alone. The sweep, the antennas, the power and the geometry are this design's. The drone is drawn 24 times
 too large. Blue is what goes out and orange is what comes back; only in pictures of a field do red and blue stand for its two directions.*
@@ -123,8 +135,8 @@ One turn is 25.9 mm of distance, half a wavelength, because the wave goes there 
 Over 16 m of flight the reflector's distance changes by 0.11 m. That is a fifth of the 0.57 m just found, so **the size of the echo hardly notices. The phase turns 4.1 turns**, down and up again.
 With $R \approx R_0 + x^2/2R_0$ the phase is a parabola in $x$, the drone's place along the track. A phase that goes as the square is a frequency that climbs steadily: this is a chirp again,
 drawn this time by flying and not by an oscillator. (It is the Doppler effect. While the drone comes nearer the echo is higher than what was sent, and once it has passed, lower;
-the mixer takes the echo from what is being sent, so on record it runs the other way, from below zero to above.) I and Q
-are both needed here; one alone could not tell turning forward from turning back.
+the mixer takes the echo from what is being sent, so on record it runs the other way, from below zero to above.) The arrow is the tone's
+own bin of the FFT, which is a complex number; why this radar mixes each echo twice, as I and Q, is in [the second tutorial](#1-the-whole-circuit-on-one-page).
 
 ![What the recorder holds: sizes over the whole farm, and the phase of one reflector](docs/images/sar/matrix.png)
 
@@ -254,6 +266,8 @@ A real drone does not, so this is where the project may go and not what its firs
 | where the drone was | a GNSS receiver, its time pulse counted by the clock that also makes the sweep |
 | the FFTs, the sums, the colours | on a laptop after landing: [torchbp](https://github.com/Ttl/torchbp), or the twenty lines above |
 
+[**How the circuit does it**](#how-the-circuit-does-it) takes each of these rows apart.
+
 **What the simulation leaves out**: losses in cables and filters (about 4 dB), leakage from one panel into the other, the oscillator's noise, wind in the trees, the 5 mm flown during a sweep, echoes of more than two bounces, the beam's fall-off across
 this small scene, and that a smooth wall answers only while the drone is square to it (here it is bright from the whole track). How strongly each thing on the farm reflects was chosen, within what is usual at 5 cm.
 
@@ -261,9 +275,152 @@ this small scene, and that a smooth wall answers only while the drone is square 
 numpy and numba and leaves the raw I/Q samples in a file: take the phase away, bend the track, thin out the sweeps, and see what happens to the farm.
 [`tutorial/check_numbers.py`](tutorial/check_numbers.py) works out every number above and complains if this page says otherwise.
 
-## How the hardware works
+## How the circuit does it
 
-![Block diagram: the RF head, the digitizer and the recorder](docs/images/system.svg)
+*The second tutorial: the same radar as electronics. It asks for what a mixer, a filter and a decibel are. The colours go on from the first: blue is the sweep, orange its echoes,
+green their difference, which is the tone; violet is the clock. Every number is worked out from data sheets by the script named beside it, and
+[`tutorial/fig_circuit.py`](tutorial/fig_circuit.py) draws these pictures from the same scripts. Nothing is measured.*
+
+**What the method asks of a circuit** is five things, and they are the sections below:
+
+| the method needs | so the circuit must | what does it here |
+|---|---|---|
+| a sweep that is a straight line in time | steer an oscillator along a ramp and hold it to a clock | a phase-locked loop (section 2) |
+| echoes that stand over the noise | send a tenth to a quarter of a watt, and add little noise of its own | a power amplifier; a low-noise amplifier first in each receiver (3) |
+| a tone for each distance | multiply each echo with the sweep that is being sent | two I/Q mixers fed by the oscillator itself (1) |
+| to listen while it sends | live with its own transmitter, a million times stronger than any echo | two antennas, a filter that sorts by pitch, one oscillator for both arms (4, 5) |
+| a phase that can be compared from sweep to sweep | start every sweep and take every sample on one clock | a single 50 MHz oscillator (6) |
+
+### 1. The whole circuit on one page
+
+[![The whole circuit: clock, synthesizer, oscillator, transmitter, two receivers with I/Q mixers, converters, FPGA, recorder](docs/images/circuit/chain.png)](docs/images/circuit/chain.png)
+
+Read it from the clock. An oscillator makes the sweep, a buffer lifts it to 49 mW, a filter takes its harmonics off. There it is split three ways: to the transmitter and to the two mixers.
+**The split comes before the attenuator and the power amplifier**, so the mixers' reference has one size and one phase whatever the transmitter is set to or is switching.
+The transmitter is an attenuator (how much power), the amplifier, a low-pass filter, and a switch that gives one sweep to the H port of the transmit panel and the next to its V port.
+Each port of the receive panel has a whole receiver to itself: filter, amplifier, mixer. Out of each mixer come two tones a quarter turn apart, I and Q. They are amplified and filtered,
+and leave the board as balanced pairs. The second board turns them into numbers and keeps the part that can hold an echo.
+
+Three choices shape everything else:
+
+- **Two panels, and no switch between sending and listening.** An echo from 300 m is 2 µs late and the sweep lasts 1000: the radar has to hear while it sends. The price is
+  its own transmitter in its receiver, which sections 4 and 5 pay.
+- **The echo is multiplied by the very sweep it came from**, straight down to a tone of some hundreds of kilohertz, with no second oscillator and no stage between. So there is nothing to
+  drift between the two, no image to filter away at 5.8 GHz, and the oscillator's own noise largely cancels (section 5). The price is that everything near zero pitch is lost with
+  the leakage: the nearest hundred metres. The drone flies at 110 m.
+- **Each mixer is two, a quarter turn apart.** One mixer would already give the FFT a complex number, the arrow of the first tutorial. Two tell a tone above zero from one below. No echo
+  can lie below (it would have come back before it left), so that half holds only noise and interference: left out of the image it is 3 dB of noise saved, and looked at by itself it is a
+  watch on other people's transmitters.
+
+### 2. A sweep held to a clock
+
+[![The loop that steers the oscillator, the oscillator's own bent tuning curve, and the error of the sweep with the loop](docs/images/circuit/loop.png)](docs/images/circuit/loop.png)
+
+The oscillator (HMC431) goes where its tuning voltage sends it, along a curve that is bent and that moves 75 MHz between a cold day and a hot one. A sweep that is not a
+straight line gives an echo a tone that wanders, and the FFT then smears one reflector over several cells of distance. So the oscillator sits in a loop. A chip (LMX2491) divides
+its frequency by a number N, compares what comes out with the clock a hundred million times a second, and pumps a little charge into or out of a filter whose voltage tunes the
+oscillator. **To sweep, the chip never touches the oscillator: it lets N climb, a step of 2.65 kHz every 10 ns, and the loop pulls the oscillator after it.**
+
+Simulated cycle by cycle ([`sim/pll_sweep.py`](sim/pll_sweep.py)): after the jump back to the start the loop has settled in 7 µs, and over the part of the sweep that is used
+the error is 0.03 kHz rms of 265,000. What that leaves beside a reflector at 300 m is 77 dB under it.
+
+- **The loop is 250 to 335 kHz wide** (the oscillator's slope falls from 121 to 94 MHz per volt along the sweep, and the loop's width with it), with 68 degrees of phase margin.
+  Half as wide would still settle in time, and is three values on the board if the bench asks for it. A fifth as wide, which cured the spurs below on the radar this one follows,
+  would not settle in the 100 µs between sweeps.
+- **The filter is an op amp on 9 V**, where a few resistors and capacitors would do in most loops: on a hot day the top of the sweep needs 5.5 V, and the chip's own pump does
+  not reach that.
+- **A separate oscillator**, though chips exist with one inside: those switch between dozens of narrow tuning bands, and a 265 MHz sweep would cross several, each with a jump of phase in mid-sweep.
+- **Where the sweep starts is chosen to the kilohertz.** Each time it crosses a whole multiple of 100 MHz (at 5700, 5800, 5900) the chip makes a short burst of spurious modulation.
+  The burst rides on the transmitter's leakage, is the same in every sweep, and so adds up along a pass as an echo does. Started at 5654.216 MHz, its phase is the same in every sweep:
+  it then sits at zero Doppler with the leakage and is taken away with it ([`sim/boundary_spurs.py`](sim/boundary_spurs.py); the burst's size is assumed until a board is measured).
+
+### 3. A ladder of powers
+
+[![Power along the transmitter, stage by stage, and along a receiver for the leakage, an echo and the noise](docs/images/circuit/levels.png)](docs/images/circuit/levels.png)
+
+**Out.** The oscillator gives 1.6 mW. A 6 dB pad comes first, so that whatever is reflected further on cannot pull the oscillator's frequency. The buffer is driven up to where it
+starts to flatten, on purpose: a sweep has one size, so nothing is lost, and its output then hardly moves when the oscillator's does. Splitters and pads follow, of plain resistors: each
+loses 6 dB, but they are flat over the whole band, they are three small parts, and they keep every stage from seeing the next one's reflections. The attenuator sets the power in
+steps of 0.25 dB, and the amplifier adds 32 dB: 0.6 W at most, 250 mW with 4 dB set, 100 mW with 8.
+
+**Back.** The echo of a 30 cm corner reflector at 300 m is 0.13 pW. The first amplifier decides how well it is heard: 21.6 dB of gain with 0.9 dB of noise of its own, so that the
+mixer behind it, which adds thirty times as much noise of its own, hardly counts. The filter before that amplifier costs 0.6 dB and is worth it: without it every Wi-Fi network at 5.2 GHz would be amplified too.
+Together a receiver adds 2.9 dB to the noise that physics puts there. From jack to connector the gain is 55 dB, which turns that 0.13 pW into 2 mV and lifts the receiver's own noise 13 dB
+over the converter's: any more gain would only use up the converter's range.
+
+The right half of the picture is the awkward fact of this kind of radar. The same chain carries the echo, the noise 40 dB under it, and the transmitter's leakage 62 dB over it,
+and nothing in it may bend under the largest while the smallest is still wanted.
+
+### 4. The transmitter is in the room
+
+[![Everything that comes out of a mixer, by pitch: the leakage near 1 kHz, the echoes from 0.2 MHz up, the noise, and what the filters let through](docs/images/circuit/band.png)](docs/images/circuit/band.png)
+
+The receive panel stands 22 cm from the transmit panel, with a metal fence between. As solved, 57 dB are lost on the way from one jack to the other
+([`antenna/PANEL_NUMBERS.md`](antenna/PANEL_NUMBERS.md)), and that is still 62 dB more than comes back from the reflector. Without a remedy the leakage alone would take 61 % of the
+converter's range at 100 mW and nearly all of it at 250.
+
+The remedy is the method itself. A mixer turns delay into pitch, 265 Hz for each nanosecond. The leakage is about 5 ns late and comes out at 1.3 kHz; the reflector's echo is 2 µs late
+and comes out at 530 kHz. **Two high-pass poles near 90 kHz take 73 dB off the one and 0.1 dB off the other.** A filter that works on pitch has sorted by distance: this is the
+same trick as the FFT of the first tutorial, done with two capacitors before the signal is ever a number.
+
+- **The corner at 90 kHz is a choice of how near the radar may see.** The ground straight below, at 110 m, is 194 kHz and loses 1.5 dB. A lower corner would let more of the
+  leakage through, and more of what the amplifiers add at low frequencies.
+- **One pole stands before the gain and one after it.** The first keeps the leakage from ever being amplified; the second takes off what the amplifier itself adds near zero.
+- **Above the echoes** a pole at 5.6 MHz and three more on the second board keep everything from 46 MHz up, which sampling would fold on to the echoes, 61 dB down.
+
+### 5. An interferometer with unequal arms
+
+[![The radar as an interferometer: the oscillator feeds the mixer directly and through the leakage and the echo; how much of its noise cancels; what the leakage costs the receiver](docs/images/circuit/arms.png)](docs/images/circuit/arms.png)
+
+The filter removes the leakage's tone. It cannot remove the oscillator's noise that rides on the leakage, because that noise is spread over every pitch, the echoes' among them: at
+1 MHz from the carrier this oscillator's noise is 115 dB under it in each hertz, and on a leakage of this size that would stand 19 dB over the receiver's own noise.
+
+What saves it is that the mixer compares the leakage with **the same oscillator**. Write the oscillator's phase as $\phi(t)$. What reaches the mixer by the leakage is $\phi(t-\tau)$,
+and the mixer takes the difference:
+
+```math
+\phi(t) - \phi(t-\tau) \quad\Longrightarrow\quad S_{\text{out}}(f) = 4\sin^2(\pi f \tau)\; S_\phi(f)
+```
+
+For slow changes the two arms carry the same noise, and it cancels. With $\tau$ = 5 ns the factor is 1/1000 at 1 MHz: **1.5 m of path difference is worth 30 dB of oscillator.**
+The echo's own arm is 600 m longer and nothing cancels there, but the echo is so weak that the noise it carries is far below everything else.
+
+Anyone who has built a homodyne detector, or a correlator fed from one local oscillator, knows this arrangement: noise common to both arms drops out, and what remains grows with the
+square of the difference in delay. Here it says how good the antennas must be. With the mixer's own dislike of a strong signal beside a weak one counted in
+([`sim/level_plan.py`](sim/level_plan.py)), the receiver's 2.9 dB becomes 3.3 at 100 mW, 3.8 at 250 mW and 4.9 at 0.6 W: **the isolation between the panels has to be the power in dBm
+and some 33 dB more**, or the transmitter costs more than a decibel. That one line is why the pod has a fence, and why the first flights use a quarter of a watt and not all the amplifier has.
+
+### 6. One clock for everything
+
+[![Four sweeps with the amplifier, the antenna and the samples of each, and the 100 microseconds between two sweeps](docs/images/circuit/timing.png)](docs/images/circuit/timing.png)
+
+The sweep is stepped by a 50 MHz crystal oscillator on the head. The same oscillator, sent down the connector, takes the samples, starts each sweep exactly 55,000 of its ticks after the
+last, and counts the arrival of the satellite receiver's pulse each second. So a sample's place in a sweep never moves by even a fraction of a tick, and the phase of an echo can be
+compared between sweeps, which is all the first tutorial rests on, and between flights, which is what its section on height rests on.
+
+The clock stands beside the synthesizer and not on the digitizer, because the synthesizer multiplies its clock's noise by 116 and the converters by nothing.
+
+Between two sweeps there are 100 µs, and an order to keep. The power amplifier's maker wants no signal at its input while it is switched on or off, and the H/V switch must not move
+under power. So the attenuator goes to its full 31.75 dB first, then the amplifier off, then the switch; the oscillator flies back in 30 µs and settles; then the amplifier on, and last
+the attenuator back to its setting. **That order is kept in logic that the host computer cannot overrule**, with a handful of other rules of the same kind: an amplifier burnt by a
+slip in a script is a week lost.
+
+### 7. From tones to numbers
+
+[![The filter in the FPGA, which keeps 0.22 to 3.12 MHz on one side of zero, and the bytes before and after](docs/images/circuit/thin.png)](docs/images/circuit/thin.png)
+
+On the second board four converters take the two receivers' I and Q 50 million times a second, with 14 bits: 350 million bytes a second, three times what its network line carries.
+Nearly all of that is empty. Echoes from 123 m to 1.76 km lie between 0.22 and 3.12 MHz on one side of zero, and the FPGA keeps just that: it turns the middle of the band to zero,
+filters, and passes on one sample in fifteen. What would fold on to the echoes at the new rate is 76 dB down; the band is flat to 0.03 dB. 25.7 million bytes a second leave for the
+recorder, each packet stamped with its sweep, the time, the antenna and the attenuator's setting, so that a packet that arrives alone still says where it belongs.
+
+- **Fifty million samples a second, for echoes that end at 3 MHz**: with a slower converter the Wi-Fi channels a multiple of the sample rate away from the sweep fold straight on to the
+  echoes, and the analog filter that would stop them has no room.
+- **The other side of zero is not thrown away unseen**: its power is one number in every packet. Nothing but noise and other people's transmitters can be there.
+
+[**How the board is made for it**](#how-the-board-is-made-for-it) goes on from here: where each of these blocks stands, and why.
+
+## How the hardware works
 
 Two boards, stacked on one connector with no cable between them. **The head** holds everything that belongs to the band, so another band is
 another head. **The digitizer** holds everything that does not. One clock, the head's, makes the sweep, samples the echoes and counts the

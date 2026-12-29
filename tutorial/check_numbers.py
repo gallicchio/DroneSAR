@@ -69,10 +69,15 @@ SAY = [
 def main():
     text = open(os.path.join(os.path.dirname(R.HERE), "README.md"), encoding="utf-8").read()
     bad = 0
-    for name, v, say in SAY:
-        word = "".join(c for c in say.replace("−", "-").split()[0] if c in "0123456789.-")
-        num, digits = float(word), len(word.partition(".")[2])
-        fits = abs(v - num) <= 0.5001 * 10 ** -digits or (num >= 100 and abs(v / num - 1) < 0.01)
+    import circuit_numbers                              # the second tutorial's, from the circuit's own scripts
+    for name, v, say, *tol in SAY + circuit_numbers.say():
+        tol = tol[0] if tol else None
+        word = "".join(c for c in say.replace("−", "-").replace(",", "").split()[0] if c in "0123456789.-")
+        if tol == 0:                                    # a number that the page gives in words
+            fits = abs(v - round(v)) < 1e-6
+        else:
+            num, digits = float(word), len(word.partition(".")[2])
+            fits = abs(v - num) <= (tol or 0.5001 * 10 ** -digits) or (num >= 100 and abs(v / num - 1) < 0.01)
         there = say in text
         bad += not (fits and there)
         print("%-62s %10.4g   %-10s %s" % (name, v, say, "" if fits and there else "WRONG" if not fits else "NOT IN THE README"))

@@ -2,8 +2,6 @@
 """The circuit, picture by picture: python3 tutorial/fig_circuit.py [chain levels band arms loop timing]  -> docs/images/circuit/, and the same as SVG in docs/slides/.
 COMPUTED, NOT MEASURED. Every number drawn is taken from the scripts that the design itself rests on (sim/level_plan.py, sim/system_budget.py, sim/pll_sweep.py), so a picture
 cannot say something else than the board's own sums."""
-import contextlib
-import io
 import math
 import os
 import sys
@@ -16,34 +14,12 @@ import radar as R
 from diagram import BITS, CLOCK, ECHO, SWEEP, TONE
 from draw import INK, SOFT, plt
 
-ROOT = os.path.dirname(R.HERE)
-sys.path.insert(0, os.path.join(ROOT, "sim"))
-import level_plan as L                                  # noqa: E402
-import system_budget as B                               # noqa: E402
+import circuit_numbers as N                             # noqa: E402
+from circuit_numbers import B, ISOLATION, L, PER_NS, PT_DBM, ROOT, SLOPE, TAU, at_pair, baseband, corner_dbm, dbm, ground_dbm, levels_of     # noqa: E402
+
+LEAK = "#d6336c"                                        # the transmitter's own signal where it is not wanted
 
 OUT = os.path.join(ROOT, "docs", "images", "circuit")
-
-
-def quiet(f, *a, **k):
-    with contextlib.redirect_stdout(io.StringIO()):
-        return f(*a, **k)
-
-
-def levels_of():
-    """The level plan's own sums: dBm after each stage of the source, the transmitter and a receiver."""
-    def run(start, stages):
-        out, p = [], start
-        for name, g, p1, *_ in stages:
-            p = g if p is None else p + g
-            if p1 is not None and p > p1 - 0.5:
-                p = min(p, p1)
-            out.append((name, p))
-        return out
-    src = run(None, L.SYNTH)
-    tx = run(src[-1][1], L.TX)
-    lo = run(src[-1][1], L.LO)
-    nf, gain = L.cascade(L.RX)
-    return dict(src=src, tx=tx, lo=lo, nf=nf, gain=gain, to_pair=gain + L.MIX_OPEN + L.IF_GAIN_DB)
 
 
 def antenna(ax, x, y, colour, label, k=1.0):
@@ -130,48 +106,6 @@ def chain():
     G.key(ax, 7.0, 4.2, [(SWEEP, "the sweep, 5655 to 5920 MHz", False), (ECHO, "its echoes", False), (TONE, "their difference: a tone for each distance, as I and Q", True), (BITS, "numbers", False),
                           ("clock", "runs from the one clock", False)], gap=2.6)
     G.save(fig, "chain", OUT)
-
-
-# ---------------------------------------------------------------- what the figures below share
-SLOPE = R.K * 2 / R.C                                   # Hz of tone for a metre of distance
-PER_NS = R.K * 1e-9                                     # Hz of tone for a nanosecond of delay
-ISOLATION, TAU = 57.0, 5e-9                             # dB from the transmit panel's jack to the receive panel's, as solved (antenna/PANEL_NUMBERS.md); s by which that way is longer than the mixers' own (estimate, 3 to 5 ns)
-LEAK = "#d6336c"                                        # the transmitter's own signal where it is not wanted
-PT_DBM = 10 * math.log10(R.PT * 1000)
-
-
-def dbm(w):
-    return 10 * math.log10(w * 1000)
-
-
-def corner_dbm(r=R.R0):
-    """The 30 cm reflector's echo at the receive jack, as tutorial/check_numbers.py has it."""
-    s = R.PT * R.GH / (4 * math.pi * r ** 2)
-    return dbm(s * R.CORNER / (4 * math.pi * r ** 2) * R.GH * R.LAM ** 2 / (4 * math.pi))
-
-
-def ground_dbm(r):
-    """One cell of open ground (sim/system_budget.py's gamma, an estimate) in one sweep: a strip one cell of distance deep and as wide as the panel's beam."""
-    psi = np.arcsin(R.H / r)
-    area = R.C / (2 * R.BW) / np.cos(psi) * 2 * r * math.tan(math.radians(17.5))
-    sig = 10 ** (B.P["gamma_db"] / 10) * np.sin(psi) * area
-    return 10 * np.log10(R.PT * R.GH ** 2 * R.LAM ** 2 * sig / ((4 * math.pi) ** 3 * r ** 4) * 1000)
-
-
-def baseband(f):
-    """(what the two high-pass poles, the head's low-pass and the digitizer's filter leave of a tone, as a ratio to the middle of the band; the pair's peak voltage that fills the converter)."""
-    import digitizer_frontend as DF
-    f = np.atleast_1d(np.asarray(f, float))
-    mid = np.array([0.7e6])
-    o, pin, _ = DF.leg(f, DF.VAL)
-    om, pm, _ = DF.leg(mid, DF.VAL)
-    hp = lambda x: 1 / (1 + 91e3 / (1j * x))            # noqa: E731  the first high-pass, between mixer and amplifier
-    return np.abs(o * hp(f)) / np.abs(om * hp(mid)), 1.0 * abs(pm[0]) / abs(om[0])
-
-
-def at_pair(dbm_jack, to_pair):
-    """Peak volts across a pair at the header for a tone of that power at the receive jack, in the middle of the band."""
-    return math.sqrt(2 * 50 * 1e-3 * 10 ** (dbm_jack / 10)) * 10 ** (to_pair / 20)
 
 
 def band():
@@ -489,15 +423,9 @@ def timing():
 
 def thin():
     """What the FPGA does to the samples: one side of zero, one sample in fifteen, a fourteenth of the bytes."""
-    sys.path.insert(0, os.path.join(ROOT, "gateware", "dsp"))
     import ddc_design as DD
-    h = DD.design()
-    mid = DD.FS / DD.NCO
-    out = DD.FS / DD.R1 / DD.R2
-
-    def resp(f):
-        k = np.arange(DD.TAPS) - (DD.TAPS - 1) / 2
-        return np.abs(np.exp(-2j * np.pi * np.outer((np.asarray(f) - mid) / (DD.FS / DD.R1), k)) @ h) * DD.cic(np.asarray(f) - mid)
+    dd = N.ddc_numbers()
+    resp, mid, out, lo, hi = dd["resp"], dd["mid"], dd["out"], dd["lo"], dd["hi"]
 
     fig = plt.figure(figsize=(12.8, 6.6), dpi=D.DPI)
     a = fig.add_axes((0.065, 0.13, 0.60, 0.585))
@@ -515,15 +443,14 @@ def thin():
     a.grid(axis="y")
     a.text((lo + hi) / 2e6, 4.0, "kept: echoes from\n%.0f m to %.2f km" % (lo / SLOPE, hi / SLOPE / 1000), ha="center", va="center", fontsize=10, color="#00664f", linespacing=1.2)
     a.text(-3.6, -14, "no echo can lie on this side of zero.\nIts power is kept as one number\na sweep: a watch on interference", fontsize=9.6, color=SOFT, ha="center", va="top", linespacing=1.3)
-    worst = 20 * math.log10(max(resp(np.linspace(flo + k * out, fhi + k * out, 400)).max() for k in (-3, -2, -1, 1, 2, 3, 4, 5, 6)))
+    worst = -dd["folds"]
     a.text(7.6, -40, "tinted red: what would fold\non to the echoes at the new\nsample rate. All of it is\n%.0f dB down or more" % -worst, fontsize=9.6, color="#8e1f47", ha="center", va="center", linespacing=1.3)
     top = a.secondary_xaxis("top", functions=(lambda x: x * 1e6 / SLOPE / 1000, lambda x: x * 1000 * SLOPE / 1e6))
     top.set_xticks([0, 1, 2, 3, 4, 5, 6]), top.set_xlabel("distance, km", labelpad=7), top.spines["top"].set_visible(True)
     a.set_title("1  Turn %.3f MHz to zero, filter, keep one sample in %d" % (mid / 1e6, DD.R1 * DD.R2), pad=42)
     # ---- the bytes
     b = fig.add_axes((0.745, 0.13, 0.235, 0.585))
-    raw = 4 * 14 * DD.FS / 8 / 1e6
-    kept = 21 * (160 * 2 * 4 + 64) / R.PRI / 1e6
+    raw, kept = dd["raw"], dd["kept"]
     rows = [("off the four converters", raw, BITS), ("a gigabit line carries", 118.0, "#c9ced4"), ("after the FPGA", kept, TONE)]
     for i, (name, v, colour) in enumerate(rows):
         yy = 2 - i

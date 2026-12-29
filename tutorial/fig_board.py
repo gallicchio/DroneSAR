@@ -162,8 +162,8 @@ def tour(refs=False):
 
 PATH = [  # words, mm east, mm south, how it is set, colour
     ("H/V switch", 15.5, 15.7, "right", INK), ("low-pass", 16.5, 20.1, "right", INK), ("power amp", 21.2, 26.5, "right", INK), ("attenuator", 29.0, 31.4, "right", INK),
-    ("oscillator", 45.6, 8.6, "center", INK), ("op amp", 53.1, 8.6, "center", INK), ("synthesizer", 60.0, 19.4, "left", INK), ("buffer", 44.2, 22.4, "right", INK),
-    ("50 MHz clock", 58.0, 36.2, "left", CLOCK), ("I/Q mixer", 72.0, 8.3, "center", INK), ("low-noise amp", 85.4, 13.5, "center", INK), ("filter", 91.0, 9.8, "center", INK),
+    ("oscillator", 45.6, 8.6, "center", INK), ("op amp", 53.1, 8.6, "center", INK), ("synthesizer", 57.2, 23.2, "center", INK), ("buffer", 44.2, 22.4, "right", INK),
+    ("50 MHz clock", 58.0, 36.2, "left", CLOCK), ("I/Q mixer", 72.0, 8.3, "center", INK), ("low-noise amp", 85.6, 13.9, "center", INK), ("filter", 91.0, 9.8, "center", INK),
     ("gain, filters", 86.6, 2.5, "center", INK), ("5 V for the amplifier", 14.5, 36.8, "center", SOFT), ("5 V for the receivers", 32.0, 36.8, "center", SOFT), ("9 V for the loop", 25.0, 47.8, "left", SOFT),
     ("test jacks:\nI and Q", 95.9, 46.2, "center", SOFT), ("test jacks:\nsweep, clock", 44.3, 41.0, "center", SOFT), ("header to the digitizer, on the back", 66.0, 57.0, "center", SOFT),
     ("receiver 1", 99.3, 6.3, "right", INK), ("receiver 2", 99.3, 34.8, "right", INK), ("H", 6.7, 2.4, "right", INK), ("V", 33.0, 2.4, "left", INK), ("to the transmit panel", 19.9, 5.0, "center", INK),
@@ -181,6 +181,9 @@ def path():
     frames(F, S, dict(SH1=(8.5, 3), SH2=(62.0, 3), SH3=(80.0, 3)), size=8.2)
     for s, x, y, ha, colour in PATH:
         label(F, x, y, s, ha=ha, color=colour, fontsize=9.6 if len(s) > 1 else 11, weight="regular" if len(s) > 1 else "semibold", linespacing=1.15)
+    for s, y in (("H", 11.5), ("V", 29.5)):               # the receive jacks, named outside the board as the transmit jacks are named beside theirs
+        F.text(101.6, y, s, fontsize=11, weight="semibold", ha="left", va="center")
+    F.text(104.6, 20.5, "from the receive panel", fontsize=9.6, rotation=90, ha="center", va="center")
     G.key(ax, 14.2, 3.0, [(SWEEP, "the sweep", False), (ECHO, "its echoes", False), (TONE, "their difference, I and Q", False), (CLOCK, "the clock", False)], gap=2.6)
     ax.text(144.0, 3.0, "pale: inner layer or back; grey: supplies, control; ground not drawn", fontsize=8.8, color=SOFT, va="center", ha="right")
     ax.text(14.2, 86.2, "Every block of the diagram, where it stands on the board", fontsize=15, weight="semibold", va="center")

@@ -1,0 +1,193 @@
+#!/usr/bin/env python3
+"""The sums that the circuit's pictures and the page's words share: python3 tutorial/circuit_numbers.py prints them.
+Each is taken from the script the design itself rests on (sim/level_plan.py, pll_sweep.py, digitizer_frontend.py, gateware/dsp/ddc_design.py), at the tutorial's
+own power and reflector (radar.py). COMPUTED, NOT MEASURED. tutorial/check_numbers.py holds README.md against say()."""
+import contextlib
+import io
+import math
+import os
+import sys
+
+import numpy as np
+
+import radar as R
+
+ROOT = os.path.dirname(R.HERE)
+sys.path.insert(0, os.path.join(ROOT, "sim"))
+sys.path.insert(0, os.path.join(ROOT, "gateware", "dsp"))
+import level_plan as L                                  # noqa: E402
+import system_budget as B                               # noqa: E402
+
+
+def quiet(f, *a, **k):
+    with contextlib.redirect_stdout(io.StringIO()):
+        return f(*a, **k)
+
+
+def levels_of():
+    """The level plan's own sums: dBm after each stage of the source, the transmitter and a receiver."""
+    def run(start, stages):
+        out, p = [], start
+        for name, g, p1, *_ in stages:
+            p = g if p is None else p + g
+            if p1 is not None and p > p1 - 0.5:
+                p = min(p, p1)
+            out.append((name, p))
+        return out
+    src = run(None, L.SYNTH)
+    tx = run(src[-1][1], L.TX)
+    lo = run(src[-1][1], L.LO)
+    nf, gain = L.cascade(L.RX)
+    return dict(src=src, tx=tx, lo=lo, nf=nf, gain=gain, to_pair=gain + L.MIX_OPEN + L.IF_GAIN_DB)
+
+
+# ---------------------------------------------------------------- what the figures below share
+SLOPE = R.K * 2 / R.C                                   # Hz of tone for a metre of distance
+PER_NS = R.K * 1e-9                                     # Hz of tone for a nanosecond of delay
+ISOLATION, TAU = 57.0, 5e-9                             # dB from the transmit panel's jack to the receive panel's, as solved (antenna/PANEL_NUMBERS.md); s by which that way is longer than the mixers' own (estimate, 3 to 5 ns)
+PT_DBM = 10 * math.log10(R.PT * 1000)
+
+
+def dbm(w):
+    return 10 * math.log10(w * 1000)
+
+
+def corner_dbm(r=R.R0):
+    """The 30 cm reflector's echo at the receive jack, as tutorial/check_numbers.py has it."""
+    s = R.PT * R.GH / (4 * math.pi * r ** 2)
+    return dbm(s * R.CORNER / (4 * math.pi * r ** 2) * R.GH * R.LAM ** 2 / (4 * math.pi))
+
+
+def ground_dbm(r):
+    """One cell of open ground (sim/system_budget.py's gamma, an estimate) in one sweep: a strip one cell of distance deep and as wide as the panel's beam."""
+    psi = np.arcsin(R.H / r)
+    area = R.C / (2 * R.BW) / np.cos(psi) * 2 * r * math.tan(math.radians(17.5))
+    sig = 10 ** (B.P["gamma_db"] / 10) * np.sin(psi) * area
+    return 10 * np.log10(R.PT * R.GH ** 2 * R.LAM ** 2 * sig / ((4 * math.pi) ** 3 * r ** 4) * 1000)
+
+
+def baseband(f):
+    """(what the two high-pass poles, the head's low-pass and the digitizer's filter leave of a tone, as a ratio to the middle of the band; the pair's peak voltage that fills the converter)."""
+    import digitizer_frontend as DF
+    f = np.atleast_1d(np.asarray(f, float))
+    mid = np.array([0.7e6])
+    o, pin, _ = DF.leg(f, DF.VAL)
+    om, pm, _ = DF.leg(mid, DF.VAL)
+    hp = lambda x: 1 / (1 + 91e3 / (1j * x))            # noqa: E731  the first high-pass, between mixer and amplifier
+    return np.abs(o * hp(f)) / np.abs(om * hp(mid)), 1.0 * abs(pm[0]) / abs(om[0])
+
+
+def at_pair(dbm_jack, to_pair):
+    """Peak volts across a pair at the header for a tone of that power at the receive jack, in the middle of the band."""
+    return math.sqrt(2 * 50 * 1e-3 * 10 ** (dbm_jack / 10)) * 10 ** (to_pair / 20)
+
+
+def loop_numbers():
+    """The sweeping loop, as sim/pll_sweep.py's own report works it out."""
+    import pll_sweep as P
+    lp = P.Loop()
+    t, fe, _, _ = P.run(lp, retrace=30e-6)
+    n1, ns = int(round((P.T_SWEEP + P.T_GAP) * P.F_PD)), int(round(P.T_SWEEP * P.F_PD))
+    e = fe[n1:n1 + ns]
+    e = e - np.median(e[ns // 2:])
+    bad = np.nonzero(np.abs(e) > 10e3)[0]
+    use = e[int(20e-6 * P.F_PD):]
+    x = np.linspace(-1, 1, len(use))
+    res = use - np.polyval(np.polyfit(x, use, 1), x)
+    ph = 2 * math.pi * res * (2 * R.R0 / R.C)
+    false = 20 * math.log10((np.abs(np.fft.rfft(ph - ph.mean())) / len(ph)).max())
+    lin = [P.linear(lp, g) for g in (5.655, 5.920)]
+    at = lambda temp, volts: float(np.interp(volts, P.tuning(temp)[0], P.tuning(temp)[1]))   # noqa: E731
+    hot = float(np.interp(P.F_HI, P.tuning("+85 C")[1], P.tuning("+85 C")[0]))
+    return dict(settle=(bad[-1] + 1) / P.F_PD * 1e6, rms=use.std() / 1e3, false=-false, bw=(lin[1][2] / 1e3, lin[0][2] / 1e3), kv=(lin[0][0] / 1e6, lin[1][0] / 1e6), pm=lin[0][3],
+                drift=(at("-40 C", 4.0) - at("+85 C", 4.0)) / 1e6, hot=hot, step=(P.F_HI - P.F_LO) / (P.T_SWEEP * P.F_PD) / 1e3, pd=P.F_PD / 1e6,
+                noise_1mhz=-float(P.noise(lp, np.array([1e6]))["total"][0]), times=2 * (P.F_LO + P.F_HI) / 2 / P.F_PD)
+
+
+def ddc_numbers():
+    """The digitizer's filter and the bytes, from gateware/dsp/ddc_design.py."""
+    import ddc_design as DD
+    h, mid, out = DD.design(), DD.FS / DD.NCO, DD.FS / DD.R1 / DD.R2
+    k = np.arange(DD.TAPS) - (DD.TAPS - 1) / 2
+    resp = lambda f: np.abs(np.exp(-2j * np.pi * np.outer((np.asarray(f) - mid) / (DD.FS / DD.R1), k)) @ h) * DD.cic(np.asarray(f) - mid)   # noqa: E731
+    lo, hi = mid - 1.45e6, mid + 1.45e6                 # the band the design asks to be flat: 0.22 to 3.12 MHz
+    hint, shift, _ = DD.integers()                      # flatness with the taps as the FPGA has them, whole numbers
+    flat = 20 * np.log10(DD.response(hint, shift, np.linspace(lo, hi, 400) - mid))
+    inner = np.linspace(-1.40e6, 1.40e6, 141)            # as the design's own report asks: the band without the filter's skirts, every multiple of the new rate away
+    worst = 20 * math.log10(max(DD.response(hint, shift, inner + j * out).max() for j in range(-7, 8) if j))
+    return dict(raw=4 * 14 * DD.FS / 8 / 1e6, kept=21 * (160 * 2 * 4 + 64) / R.PRI / 1e6, near=lo / SLOPE, far=hi / SLOPE / 1e3, folds=-worst, flat=max(abs(flat.max()), abs(flat.min())),
+                one_in=DD.R1 * DD.R2, rate=out / 1e6, resp=resp, mid=mid, out=out, lo=lo, hi=hi)
+
+
+def say():
+    """(what, its value, the words README.md must hold, how far the value may be from the words)."""
+    import digitizer_frontend as DF
+    v, lp, dd = levels_of(), loop_numbers(), ddc_numbers()
+    f_leak = PER_NS * TAU * 1e9
+    resp, full = baseband([f_leak, SLOPE * R.R0, SLOPE * R.H * 1.0])
+    cut, echo_cut, near_cut = (-20 * math.log10(x) for x in resp)
+    leak = PT_DBM - ISOLATION
+    fs = lambda p: 20 * math.log10(at_pair(p, v["to_pair"]) / full)     # noqa: E731
+    noise1 = dbm(B.K * B.T0 * R.NF / R.T)
+    _, sig, amp, adc = DF.noise(DF.VAL)
+    top = v["tx"][-1][1]
+    quiet_nf = L.cascade(L.RX)[0]
+    need = [next(i for i in range(40, 80) if L.leaky(p, i, TAU) < quiet_nf + 1.0) - p for p in (20, 24, 28)]
+    return [
+        ("the oscillator's power, mW", 10 ** (v["src"][0][1] / 10), "1.6 mW", None),
+        ("after buffer and filter, mW", 10 ** (v["src"][3][1] / 10), "49 mW", None),
+        ("the oscillator between a cold and a hot day, MHz at 4 V", lp["drift"], "75 MHz", None),
+        ("phase comparisons, millions a second", lp["pd"], "hundred million", 0),
+        ("one step of N, kHz", lp["step"], "2.65 kHz", None),
+        ("settled after the jump back, us", lp["settle"], "7 µs", None),
+        ("error over the used sweep, kHz rms", lp["rms"], "0.03 kHz", None),
+        ("false echo beside a reflector at 300 m, dB under", lp["false"], "77 dB", None),
+        ("the loop's width at the top of the sweep, kHz", lp["bw"][0], "250 to 335 kHz", None),
+        ("at the bottom, kHz", lp["bw"][1], "335 kHz", None),
+        ("the oscillator's slope at the bottom, MHz/V", lp["kv"][0], "121 to 94 MHz per volt", None),
+        ("at the top", lp["kv"][1], "94 MHz per volt", None),
+        ("phase margin, degrees", lp["pm"], "68 degrees", None),
+        ("tuning voltage at 5920 MHz, +85 C", lp["hot"], "5.5 V", None),
+        ("the amplifier's gain, dB", L.TX[2][1], "32 dB", None),
+        ("most power at the jack, W", 10 ** (top / 10) / 1000, "0.6 W", None),
+        ("with 4 dB set, mW", 10 ** ((top - 4) / 10), "250 mW", 6),
+        ("with 8 dB set, mW", 10 ** ((top - 8) / 10), "100 mW", 3),
+        ("the first amplifier's gain, dB", L.RX[2][1], "21.6 dB", None),
+        ("its noise figure, dB", L.RX[2][2], "0.9 dB", None),
+        ("the filter before it, dB", -L.RX[1][1], "0.6 dB", None),
+        ("a receiver's noise figure, dB", v["nf"], "2.9 dB", None),
+        ("gain from jack to connector, dB", v["to_pair"], "55 dB", None),
+        ("the reflector's echo at the connector, mV", at_pair(corner_dbm(), v["to_pair"]) * 1e3, "2 mV", None),
+        ("the receiver's noise over the converter's, dB", float(20 * np.log10(sig[1] / np.hypot(amp, adc))), "13 dB", None),
+        ("one sweep's noise under the echo, dB", corner_dbm() - noise1, "40 dB", None),
+        ("the leakage over the echo, dB", leak - corner_dbm(), "62 dB", None),
+        ("unfiltered, % of the converter's range at 100 mW", 100 * 10 ** (fs(leak) / 20), "61 %", None),
+        ("tone for a nanosecond, Hz", PER_NS, "265 Hz", None),
+        ("the leakage's tone, kHz", f_leak / 1e3, "1.3 kHz", None),
+        ("what the high-pass takes off it, dB", cut, "73 dB", None),
+        ("off the reflector's echo, dB", echo_cut, "0.1 dB", None),
+        ("the ground below, kHz", SLOPE * R.H / 1e3, "194 kHz", None),
+        ("what it loses, dB", near_cut, "1.5 dB", None),
+        ("from 46 MHz up, dB down", DF.figures(DF.VAL)["rej"], "61 dB", None),
+        ("the oscillator's noise at 1 MHz, dBc/Hz", lp["noise_1mhz"], "115 dB", None),
+        ("on the leakage, over the receiver's noise, dB", leak - lp["noise_1mhz"] - (L.K_T + quiet_nf), "19 dB", None),
+        ("what cancels at 1 MHz for 5 ns, dB", -10 * math.log10(4 * math.sin(math.pi * 1e6 * TAU) ** 2), "30 dB", None),
+        ("noise figure at 100 mW, dB", L.leaky(20, ISOLATION, TAU), "3.3 at 100 mW", None),
+        ("at 250 mW", L.leaky(24, ISOLATION, TAU), "3.8 at 250 mW", None),
+        ("at all it can", L.leaky(top, ISOLATION, TAU), "4.9 at 0.6 W", None),
+        ("isolation over the power for 1 dB, dB", max(need), "33 dB", None),
+        ("clock ticks from sweep to sweep", R.PRI * 50e6, "55,000", 0),
+        ("the synthesizer multiplies its clock by", lp["times"], "116 and", None),
+        ("bytes off the converters, million a second", dd["raw"], "350 million", None),
+        ("nearest echo kept, m", dd["near"], "123 m", None),
+        ("farthest, km", dd["far"], "1.76 km", None),
+        ("what folds on to the echoes, dB down", dd["folds"], "76 dB", None),
+        ("flat to, dB", dd["flat"], "0.03 dB", None),
+        ("bytes to the recorder, million a second", dd["kept"], "25.7 million", None),
+        ("one sample kept in", dd["one_in"], "one sample in fifteen", 0),
+    ]
+
+
+if __name__ == "__main__":
+    for name, val, words, _ in say():
+        print("%-58s %10.4g   %s" % (name, val, words))
