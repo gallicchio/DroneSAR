@@ -3,9 +3,9 @@
 The board under the radio head. It takes the head's four signals, turns them into numbers at 50 MS/s, thins them out, and sends them to the
 recorder by Ethernet with the time and the motion they belong to. It also feeds and commands the head.
 
-**Status, 2026-12-25: the circuit is checked (`digitizer/gen/circuit.py`, 433 parts, 338 nets) and drawn: 12 sheets and a block diagram
+**Status, 2026-12-29: the circuit is checked (`digitizer/gen/circuit.py`, 436 parts, 338 nets) and drawn: 13 sheets and a block diagram
 (`digitizer/hardware/DroneSAR-D.kicad_sch`), KiCad's rules 0 errors and 0 warnings, its netlist the same as the circuit's, pin for pin. The board is laid out and
-routed (`DroneSAR-D.kicad_pcb`): KiCad's rules 0 errors, 0 warnings, 0 open. It is being read by reviewers who did not draw it. There is no FPGA design for this board yet, and nothing is ordered. Every number here is computed or from a data sheet; nothing is measured.**
+routed (`DroneSAR-D.kicad_pcb`): KiCad's rules 0 errors, 0 warnings, 0 open. Two reviewers who did not draw it have read it, its FPGA design is written and simulated ([gateware/README.md](../gateware/README.md#the-digitizers-gateware)), and its order files are made. Nothing is ordered. Every number here is computed or from a data sheet; nothing is measured.**
 Parts for one board cost $149 at JLCPCB's prices that day, half of it the two converters.
 
     python3 digitizer/gen/circuit.py            the circuit's own checks, and the power tree
@@ -180,7 +180,8 @@ leave under the back wall, and the green lamp's runs under one tab as well, so s
 | **The mask opened 0.04 mm round each ball's land**, not KiCad's 0.075 | Between two balls the nearest copper is 0.137 mm from a land, and JLCPCB asks 0.09 from an opening to the next track; nearer, the track's edge can lie bare beside a ball and solder can join them. Now it has 0.097 | The mask may lie 0.04 mm off its place before it touches a land, where it had 0.075. JLCPCB images it by laser and offers openings as small as the land |
 | **The lines choose the balls** | With the balls fixed 40 slow lines stayed open. Each now ends at a ball its way reached, inside the bank it needs | `digitizer/gen/fpga.py` is the only list of balls to trust |
 
-The sheets as one PDF: [DroneSAR-D_schematic.pdf](DroneSAR-D_schematic.pdf).
+The sheets as one PDF: [DroneSAR-D_schematic.pdf](DroneSAR-D_schematic.pdf). Its second page is the one to read first. On every sheet blue boxes say why, yellow ones what and how much,
+green ones what is on the wire, red ones what to mind.
 
 [`digitizer/docs/LAYOUT_REVIEW.md`](../digitizer/docs/LAYOUT_REVIEW.md) holds the board against each data sheet's layout section, with distances measured in the file: 53 rules, 13 not followed, each with
 its reason. The loss along each supply's copper is computed (`sim/digitizer_supply_drop.py`): at most 22 mV of 60 allowed on the head's 6 V, 14 of 50 on the board's own, 6 of 20 on the FPGA's 1.1 V.

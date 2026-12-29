@@ -70,7 +70,9 @@ def draw(c, k):
     (n1, a1, adc, h1), (n2, a2, adc_, h2) = names
     assert adc == adc_ and (h1, h2) == ("A", "B")
     t = "AB"[k - 1]
-    x, y1 = 40.64, 71.12
+    x, y1 = 40.64, 93.98
+    section(15.24, 43.18, 134.62, 234.95, "SCALE TO A QUARTER", "10 k  ->  driver  ->  first pole")
+    section(137.16, 43.18, 332.74, 250.19, "FILTER, CONVERT, HAND OVER", "coil and capacitor  ->  14 bits  ->  33 ohm  ->  FPGA")
     y2 = y1 + 36 * G                                                     # as far apart as the converter's two inputs
     e1 = driver(n1, a1, x, y1)
     e2 = driver(n2, a2, x, y2)
@@ -138,20 +140,26 @@ def draw(c, k):
     word(xb[0] + 2 * G, xb[1] + 7 * G, "Channel B's own outputs stay open:")
     word(xb[0] + 2 * G, xb[1] + 8.2 * G, "both channels leave on channel A's pins.")
     # what is on the wires, and why it is as it is
-    sig(20.32, y1 - 10 * G, "Echoes from the head: 0.15 to 3.6 MHz, centred on 0 V, never more than 2.3 V each way on a leg.", cols=26)
-    sig(e1["N"][0] - 17 * G, y1 + 5 * G, "A quarter of it, about 1.07 V: 2 V between the legs fills the converter.", cols=30)
+    sig(17.78, 53.34, "FROM THE HEAD\nEchoes, 0.15 to 3.6 MHz, about 0 V, never more than 2.3 V each way on a leg", cols=30)
+    sig(e1["N"][0] - 15 * G, y1 + 5 * G, "A QUARTER OF IT\nabout 1.07 V; 2 V between the legs is full scale", cols=30)
     sig(xa - 22 * G, qp[1] + 2 * G, "50 MHz, LVDS, from the fan-out", cols=16)
-    sig(xy(f, "AD%s_DCO" % t)[0] + 5 * G, xy(f, "AD%s_DCO" % t)[1] + 3 * G, "1.8 V. I on one edge of DCO, Q on the other: 100 Mb/s a line.", cols=36)
-    note(20.32, y2 + 18 * G, "THS4521, differential amplifier, 1 mA.\n"
-         "- 2.49 k over 10 k: a gain of a quarter. A half would fill the converter with the head's 4 V, but the head's amplifiers can swing 2.3 V a leg, and that would put "
-         "2.5 V on a pin that stands 1.93 V. At a quarter the head clips first.\n"
-         "- 5.1 pF over 2.49 k is one pole; 47 ohm, 2.2 uH and 82 pF make two more. With the head's own: 61 dB down from 46 MHz up, where strong Wi-Fi would "
-         "fold onto the echoes (computed, sim/digitizer_frontend.py).\n"
-         "- 10 k at the input leaves the head's high-pass where it is.", cols=66)
-    about(u, "AD9251, two converters of 14 bits, 80 MS/s, run at 50.\n"
-             "- SENSE low: its own 1.0 V reference, a span of 2 V. SYNC, OEB, PDWN low: free-running, outputs on, awake.\n"
-             "- Its double-rate mode puts both channels on channel A's pins, one at each clock edge: 16 lines and not 32. It is switched on over the serial port "
-             "(register 0x14). Should that fail, channel A still arrives, and the two channels A, I1 and I2, make an image.\n"
-             "- 33 ohm in each line: less current in the edges, less of it back into the analog side.", cols=66, dy=9 * G)
-
-
+    sig(xy(f, "AD%s_DCO" % t)[0] - 9 * G, xy(f, "AD%s_DCO" % t)[1] + 5 * G, "TO THE FPGA\n1.8 V. I on one edge of DCO, Q on the other: 100 Mb/s a line", cols=44)
+    note(260.35, xb[1] + 20 * G, "%s, AD9251: two converters of 14 bits. SENSE low: its own 1.0 V reference, a span of 2 V. SYNC, OEB, PDWN low: free-running, outputs on, awake." % adc, cols=60)
+    note(17.78, 116.84, "%s, %s, THS4521, 1 mA each: the band ends at 3.6 MHz, and a faster one would only be hotter.\n- 10 k at the input leaves the head's high-pass where it is.\n- 1.07 V in the middle: their least is 1.0." % (a1, a2), cols=28)
+    sch.SIZE = 1.5
+    X = 335.28
+    why(X, 45.72, "WHY A GAIN OF A QUARTER\n"
+        "A half would fill the converter with the head's 4 V. But when something overloads the receiver the head can swing 2.3 V a leg, and a half would put 2.5 V on a pin that stands 1.93. "
+        "At a quarter the head clips first. It costs 0.15 dB of noise and not one part.", cols=48)
+    why(X, 83.82, "WHY THREE LOW-PASS POLES\n"
+        "Sampled at 50 MHz, a signal at 47 looks exactly like one at 3. Wi-Fi comes out of the mixer up there, so it has to go before it is sampled: with the head's own pole, 61 dB from 46 MHz up "
+        "(sim/digitizer_frontend.py). 5.1 pF over 2.49 k is one; 47 ohm, 2.2 uH and 82 pF make two.", cols=48)
+    why(X, 129.54, "WHY 5 % COILS AND 1 % CAPACITORS\n"
+        "What all four channels do alike, a calibration takes out. What differs between I and Q is a ghost of every echo on the wrong side.", cols=48)
+    why(X, 157.48, "WHY BOTH CHANNELS ON ONE SET OF PINS\n"
+        "I on one edge of the clock, Q on the other: 16 lines and not 32, one FPGA bank a chip. It is switched on over the serial port (register 0x14). Should that fail, channel A still comes, and I1 with I2 "
+        "still makes an image.", cols=48)
+    why(X, 200.66, "WHY 1.8 V AND 33 OHM\n"
+        "Every edge on these lines is a small transmitter beside the signal. Low swings and slow edges make it smaller.", cols=48)
+    why(17.78, 240.03, "WHY 14 BITS\n"
+        "The faintest ground and the loudest wall come in at the same moment. This converter adds 0.2 dB to the receiver's own noise, and a large building 150 m away still stays 26 dB under its full scale.", cols=80, size=1.7)

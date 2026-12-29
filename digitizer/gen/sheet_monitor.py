@@ -32,19 +32,23 @@ def reader(ref, x, y, ways):
             flag(rail, far - 4 * G, q[1], rot=90)
         else:
             port(far - 4 * G, q[1], rail, shape="input")
-    decouple(u, ["VDD"], ["C6101" if ref == "U61" else "C6102"], side=-1, first=6 * G)
+    decouple(u, ["VDD"], ["C6101" if ref == "U61" else "C6102"], side=-1, first=6 * G, rise=2 * G)
     return u
 
 
 def draw(c):
     title(20.32, 20.32, "The monitor: a board that does not start says which rail is wrong, before anyone finds a meter")
-    y1, y2 = 55.88, 142.24
+    y1, y2 = 71.12, 154.94
+    section(15.24, 43.18, 144.78, 264.16, "ONE BUS")
+    section(147.32, 43.18, 274.32, 214.63, "SEVEN RAILS AND A CURRENT", "a third, or whole  ->  16 bits")
+    section(147.32, 217.17, 274.32, 264.16, "A NAME", low=True)
+    section(276.86, 43.18, 403.86, 180.34, "NINE PADS FOR A PROBE")
     x = 187.96
     u1 = reader("U61", x, y1, [("AIN0", "R6111", "R6121", "C6111"), ("AIN1", "R6112", "R6122", "C6112"), ("AIN2", "R6113", "R6123", "C6113"), ("AIN3", "R6131", None, "C6131")])
     u2 = reader("U62", x, y2, [("AIN0", "R6132", None, "C6132"), ("AIN1", "R6133", None, "C6133"), ("AIN2", "R6134", None, "C6134"), ("AIN3", "R6135", None, "C6135")])
-    n = chip("U63", 157.48, 228.6, pin="SCL")
-    decouple(n, ["VCC"], ["C6301"], side=1, first=6 * G)
-    f = fpga_unit("the monitor's bus", 60.96, 106.68, pin="MON_SCL")
+    n = chip("U63", 157.48, 238.76, pin="SCL")
+    decouple(n, ["VCC"], ["C6301"], side=1, first=6 * G, rise=2 * G)
+    f = fpga_unit("the monitor's bus", 60.96, 119.38, pin="MON_SCL")
     # the bus: two lines down the page, a branch to each chip
     top = y1 - 2 * G
     for net, xt, part, xp in (("MON_SCL", 88.9, "R6102", 0), ("MON_SDA", 104.14, "R6101", 0)):
@@ -61,8 +65,7 @@ def draw(c):
     for p in (f, u1, u2, n):
         finish(p)
     # the pads
-    xp, yp = 335.28, 55.88
-    heading(xp - 10 * G, yp - 5 * G, "Nine pads for a probe")
+    xp, yp = 325.12, 60.96
     for k, (net, what) in enumerate(PADS.items()):
         yy = yp + 5 * G * k
         a = (xp - 6 * G, yy)
@@ -70,12 +73,17 @@ def draw(c):
         W(a, (xp, yy))
         tp("TP%d" % (k + 1), xp, yy)
         word(xp + 4.5 * G, yy, what)
-    word(20.32, y2 - 2.5 * G, "On this bus too: U8, the battery's")
-    word(20.32, y2 - 1.6 * G, "monitor, on the battery's sheet")
-    sig(20.32, 83.82, "I2C at 3.3 V, 100 or 400 kHz: 0x40 battery, 0x48, 0x49, 0x50", cols=26)
-    note(213.36, y2 + 33 * G, "24AA025E48: a serial number that is an Ethernet address, so two boards on one network do not answer to one name.", cols=40)
-    note(284.48, 175.26, "ADS1115, a converter of 16 bits with four inputs, twice; 0x48 with ADDR low, 0x49 with ADDR high.\n"
-         "- V6, V6H and 3V3 stand at or over its own supply, so it gets a third of them (100 k and 49.9 k). The other rails come in whole.\n"
-         "- 100 nF at each input takes off the converters' ripple.\n"
-         "- U7_ILM is the head's current: the switch puts a voltage in proportion on its limit resistor. The 100 k is there because that pin may see 50 pF and no more.\n"
-         "- Every rail can be read over the network: a wrong one is then found in a minute, without a probe.", cols=60)
+    sig(17.78, 96.52, "I2C, 3.3 V, 100 OR 400 kHz\n0x40 the battery's meter (on its own sheet), 0x48 and 0x49 these two, 0x50 the name", cols=30)
+    why(17.78, 146.05, "WHY TWO SLOW CONVERTERS\n"
+        "A board that will not start is a dead thing with eight supplies. This one says which of them is wrong, over the network or the serial line, before anybody finds a meter. Before a flight the recorder asks for all of them, "
+        "and stops if one is off. ECP5-2ADC-2DAC had nothing of the kind.", cols=42, size=1.5)
+    note(17.78, 193.04, "What feeds these two is one of the rails they read. With 3.3 V gone they are silent, and that says it too: then the pads.", cols=42, size=1.5)
+    note(228.6, 106.68, "V6, V6H and 3V3 stand at or over the converter's own supply, so it gets a third of them (100 k and 49.9 k). The others come in whole.", cols=34)
+    note(228.6, 158.75, "100 nF at each input takes the converters' ripple off.", cols=30)
+    note(205.74, 200.66, "U7_ILM is the head's current. The 100 k is there because that pin may see 50 pF and no more.", cols=50)
+    note(208.28, 231.14, "U63, 24AA025E48: a number that no other chip has, and it is an Ethernet address: two boards on one network do not answer to one name.", cols=44)
+    sch.SIZE = 1.6
+    why(279.4, 185.42, "WHY PADS, WHEN THE BOARD CAN SAY IT ITSELF\n"
+        "Because the thing that says it may be what is broken. A pad is there on the first evening, when nothing is loaded yet: black lead on TP9, and go down the row (docs/BRINGUP_DIGITIZER.md).", cols=70)
+    why(279.4, 215.9, "WHY SLOW ONES\n"
+        "860 readings a second are plenty for a supply, and 16 bits show a rail that sags by a millivolt. What is quicker than that belongs to a scope.", cols=70)

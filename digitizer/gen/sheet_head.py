@@ -10,6 +10,9 @@ SAYS = "Forty pins to the radio head. Its 6 V comes on when the FPGA asks, with 
 def draw(c):
     title(20.32, 20.32, "The head: dark until the FPGA switches its 6 V on, and every line named here is a wire to one pin of the connector")
     y = 58.42
+    section(15.24, 43.18, 403.86, 120.65, "THE HEAD'S 6 V, SWITCHED", "bead  ->  switch with a limit  ->  three pins")
+    section(15.24, 123.19, 231.14, 250.19, "THE FPGA COMMANDS THE HEAD")
+    section(233.68, 123.19, 403.86, 250.19, "FORTY PINS")
     # 6 V: a bead, capacitors, the switch
     flag("V6", 27.94, y)
     a = ser("FB1", 27.94, y, lead=G, text="below")
@@ -87,15 +90,22 @@ def draw(c):
     finish(j, shapes={"CLKP": "input", "CLKN": "input"})
     x = xy(j, "CLKP")[0] + 9 * G
     yy = xy(j, "1")[1]
-    sig(x, yy, "Echoes, four pairs: each leg is 50 ohm behind 3.3 nF, about 0 V. To the two converters, one receiver each.", cols=28)
-    sig(x, xy(j, "CLKP")[1] - G, "50 MHz, LVDS: the head owns the clock. 100 ohm at the fan-out ends it.", cols=28)
-    sig(v[0] - 20 * G, y + 7 * G, "5.85 to 6.27 V, 0.8 A with the amplifier asleep, 1.5 A with 250 mW sent, 2 A at most (budget)", cols=30)
-    sig(xy(p, "SCK")[0] + 6 * G, y0 - 9 * G, "3.3 V logic. On the head each line it takes has 330 ohm in series and 10 k to ground; SDA and SCL are open drain, with their pull-ups there.", cols=30)
-    note(20.32, 127.0, "TPS259470, a switch with a current limit: nothing on the head is alive until the FPGA says so, and a short there does not take this board "
-         "down with it.\n"
-         "- Limit 2.5 A (3334 / 1.33 k).\n- Off above 6.4 to 6.9 V: the head stands 7.0. It then waits for less than 6.0 V and raises no flag, so the FPGA must take HEAD_EN low and lift it again.\n- 3.3 nF makes the 6 V rise in 10 ms, 27 at the slowest; 2.2 nF lets a short peak pass.\n"
-         "- 10 k holds HEAD_EN low while the FPGA is not configured.\n"
-         "- FB1 keeps the converter's edges from the head; the capacitors after it feed the amplifier's steps.", cols=46)
-    note(20.32, 210.82, "Rules for the FPGA's design (docs/HEAD_INTERFACE.md): HEAD_EN first, and only 30 ms later may a line to the head go high, since a chip without supply "
-         "takes no voltage at its inputs. SDA and SCL are lifted on the head. With the head off, 100 k holds the three lines that come back.", cols=46)
-    note(x - 9 * G, k[1] - 13 * G, "Pin 40 is the battery itself, for the head's tuning supply: 5 to 10 mA. It is live whenever the battery is. F2 holds 50 mA and opens above 150: a short to the pin next to it heats F2, and it comes back when it is cold.", cols=40)
+    sig(x, yy, "ECHOES, FOUR PAIRS\nEach leg 50 ohm behind 3.3 nF, about 0 V. A converter for each receiver", cols=36)
+    sig(x, xy(j, "CLKP")[1] - G, "THE HEAD OWNS THE CLOCK\n50 MHz, LVDS; 100 ohm at the fan-out ends it", cols=36)
+    sig(v[0] - 24 * G, y + 6 * G, "TO THE HEAD\n5.85 to 6.27 V: 0.8 A with the amplifier asleep, 1.5 A with 250 mW sent, 2 A at most (budget)", cols=34)
+    sig(185.42, 134.62, "3.3 V LOGIC\n330 ohm in series and 10 k to ground, on the head", cols=26)
+    sch.SIZE = 1.5
+    why(284.48, 48.26, "WHY THE HEAD HAS A SWITCH\n"
+        "- Nothing there is alive until the FPGA says so: a transmitter should not wake by itself.\n"
+        "- A short on the head does not take this board down with it, and this board can say what happened.\n"
+        "- The head stands 7.0 V. Over 6.4 to 6.9 V the switch opens, whatever the converter does.", cols=70)
+    note(284.48, 81.28, "U7, TPS259470. Limit 2.5 A (3334 / 1.33 k). 3.3 nF makes the 6 V rise in 10 ms, 27 at the slowest; 2.2 nF lets a short peak pass. "
+         "FB1 keeps the converter's edges from the head, and the capacitors behind it feed the amplifier's steps.", cols=70)
+    note(195.58, 97.79, "ILM is also a meter: its voltage follows the head's current, and the monitor reads it.", cols=44)
+    warn(284.48, 101.6, "AFTER AN OVERVOLTAGE IT RAISES NO FLAG\nand stays open until the FPGA takes HEAD_EN low and lifts it again.", cols=70)
+    warn(17.78, 134.62, "HEAD_EN FIRST, THE REST 30 ms LATER\nA chip with no supply takes no voltage at its inputs. So no line to the head goes high before the head is up. The rule is kept in logic "
+         "(gateware/rtl/head_ctrl.v).", cols=46)
+    why(17.78, 168.91, "WHY 10 k AND 100 k TO GROUND\nWhile the FPGA is not configured its pins float. 10 k holds the head off. With the head off its three answers float: 100 k holds those.", cols=46)
+    why(17.78, 200.66, "WHY SDA AND SCL ARE LIFTED ON THE HEAD\nThe bus is alive when the head is, and dead with it.", cols=46)
+    why(17.78, 223.52, "WHY WIRES AND NOT NAMES\nEvery line here is drawn from the FPGA's ball to the connector's pin: the way to follow it is with a finger.", cols=46)
+    warn(x, 182.88, "PIN 40 IS THE BATTERY, ALWAYS LIVE\nUp to 25 V, for the head's tuning voltage: 5 to 10 mA. F2 holds 50 mA and opens over 150; cold again, it closes.", cols=36)

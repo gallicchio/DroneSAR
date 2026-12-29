@@ -9,7 +9,8 @@ SAYS = "Four supplies and 28 capacitors: 1.1 V for the core, 2.5 V, 3.3 V for fi
 
 def draw(c):
     title(20.32, 20.32, "The FPGA's supplies: the bank's voltage decides what a pin can speak to")
-    f = fpga_unit("supplies", 210.82, 165.1)
+    f = fpga_unit("supplies", 210.82, 144.78)
+    section(15.24, 43.18, 403.86, 176.53, "FOUR SUPPLIES, 28 CAPACITORS", "the small ones nearest the pins")
     pins = {rail: [p.num for nm in names for p in sch.M.parts["U10"].type.by_name[nm]] for rail, names in SUPPLY_PINS}
     # the outer two rails' capacitors beside the chip, the inner two's a storey higher
     yb = {}
@@ -19,13 +20,17 @@ def draw(c):
         yb[rail] = decouple(f, pins[rail], [k for k in caps if k not in big] + big, side=side, rise=rise * G, pitch=5 * G)          # the small ones nearest the pins
     grounds(f, [p.num for p in sch.M.parts["U10"].type.by_name["GND"]])
     finish(f)
-    sig(86.36, yb["1V1"] - 7 * G, "1V1, the core: 0.4 A (estimated)", cols=36)
-    sig(251.46, yb["1V8D"] - 6 * G, "1V8D: banks 6 and 7, which read the converters", cols=30)
-    sig(129.54, yb["2V5"] - 7 * G, "2V5: its auxiliary supply", cols=30)
-    sig(251.46, yb["3V3"] - 7 * G, "3V3: banks 0 to 3 and 8, all the rest", cols=40)
-    note(97.79, 205.74, "One supply a bank, and that made the plan of the pins (digitizer/gen/fpga.py).\n"
-         "- Banks 6 and 7, on the left, are at 1.8 V: a converter each. The converters' pins stand their supply and 0.3 V more, so nothing at 3.3 V may touch them.\n"
-         "- Banks 0 and 1, the top, take every line that leaves the board: only they may be driven while the FPGA has no supply.\n"
-         "- Bank 8 is configuration and nothing else: its pins cannot send or take data on both edges of a clock.", cols=72)
-    note(215.9, 205.74, "It starts reading its memory once 1.1 V, 2.5 V and bank 8's 3.3 V are up, and bank 8 must not be the last of the three, since the memory hangs on it "
-         "(data sheet, 3.5). It cannot be: the 2.5 V is made from the 3.3 V.", cols=50)
+    sig(86.36, yb["1V1"] - 7 * G, "1V1: THE CORE\n0.4 A (estimated)", cols=30)
+    sig(251.46, yb["1V8D"] - 6 * G, "1V8D: BANKS 6 AND 7\nwhich read the converters", cols=30)
+    sig(129.54, yb["2V5"] - 7 * G, "2V5: ITS AUXILIARY SUPPLY", cols=30)
+    sig(251.46, yb["3V3"] - 7 * G, "3V3: BANKS 0 TO 3 AND 8\nall the rest", cols=30)
+    why(17.78, 181.61, "WHY A CAPACITOR AT EVERY PIN OR TWO\n"
+        "Twenty thousand cells change at the same tick, and each wants its sip of current within a nanosecond. The regulator is centimetres away, and a centimetre of copper is some nanohenries: too slow. "
+        "So a little charge waits behind each pin: 100 nF for the nanoseconds, 4.7 and 22 uF for the microseconds after.", cols=80, size=1.8)
+    why(157.48, 181.61, "WHY EACH BANK HAS A VOLTAGE OF ITS OWN\n"
+        "A pin can speak only the voltage of its bank, and that made the plan of the pins (digitizer/gen/fpga.py).\n"
+        "- Banks 6 and 7, at 1.8 V, have a converter each. The converters' pins stand their supply and 0.3 V more: nothing at 3.3 V may touch them.\n"
+        "- Banks 0 and 1, the top, take every line that leaves the board: only they may be driven while the FPGA has no supply.\n"
+        "- Bank 8 is configuration and nothing else.", cols=80, size=1.8)
+    note(297.18, 181.61, "WHICH COMES FIRST\nIt starts to read its memory once 1.1 V, 2.5 V and bank 8's 3.3 V are up, and bank 8 must not be the last of the three, since the memory hangs on it (data sheet, 3.5). "
+         "It cannot be: the 2.5 V is made from the 3.3 V.", cols=60, size=1.8)

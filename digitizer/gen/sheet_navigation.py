@@ -9,7 +9,11 @@ SAYS = "A GNSS module on a cable, with its time pulse; a motion sensor on the bo
 
 def draw(c):
     title(20.32, 20.32, "Where the aircraft was, and when: without this the echoes are sweeps and not an image")
-    y = 66.04
+    y = 76.2
+    section(15.24, 43.18, 248.92, 146.05, "WHERE, AND WHEN", "a satellite receiver on a cable")
+    section(15.24, 148.59, 133.35, 238.76, "WHAT THE AUTOPILOT SAYS")
+    section(135.89, 157.48, 248.92, 238.76, "HOW IT TURNS AND SHAKES")
+    section(251.46, 43.18, 299.72, 238.76, "WRITTEN DOWN")
     xf = 259.08
     f = fpga_unit("navigation", xf, y, pin="GNSS_TX")
     # the GNSS module
@@ -33,41 +37,52 @@ def draw(c):
     finish(j)
     # the autopilot, listened to
     q = xy(f, "AP_RX")
-    j = chip("J6", 48.26, q[1], pin="TX", mirror="y")
+    ya = q[1] + 7 * G                                                    # its row, lower than the FPGA's pin
+    j = chip("J6", 48.26, ya, pin="TX", mirror="y")
     t = xy(j, "TX")
-    e = ser("R6401", *t, lead=10 * G, text="inline")
+    e = ser("R6401", *t, lead=6 * G, text="inline")
     tag(t[0] + 0.5 * G, t[1], "J6_TX", size=0.8)
-    n = (e[0] + 6 * G, q[1])
+    n = (e[0] + 3 * G, ya)
     W(e, n)
     up("R6402", *n, rise=0)
-    u = chip("U64", n[0] + 12 * G, q[1], pin="A")
+    u = chip("U64", n[0] + 8 * G, ya, pin="A")
     W(n, xy(u, "A"))
-    tag(n[0] + 4 * G, n[1], "U64_A", size=0.8)
-    W(xy(u, "Y"), q)
-    tag(xy(u, "Y")[0] + 6 * G, q[1], "AP_RX", size=0.8)
-    decouple(u, ["VCC"], ["C6401"], side=1, first=6 * G)
+    tag(n[0] + 3 * G, n[1], "U64_A", size=0.8)
+    o = xy(u, "Y")
+    W(o, (134.62, ya), (134.62, q[1]), q)
+    tag(139.7, q[1], "AP_RX", size=0.8)
+    decouple(u, ["VCC"], ["C6401"], side=1, first=4 * G)
     finish(u)
     finish(j)
     # the motion sensor
-    u = chip("U60", 154.94, xy(f, "IMU_CS")[1], pin="CS", mirror="y")
+    u = chip("U60", 193.04, xy(f, "IMU_CS")[1], pin="CS", mirror="y")
     for s in ("CS", "SCK", "SDI", "SDO", "INT1", "INT2"):
         a, b = xy(u, s), xy(f, "IMU_" + s)
         W(a, b)
         tag(a[0] + 0.5 * G, a[1], "IMU_" + s, size=0.8)
-    up("R6007", 200.66, xy(f, "IMU_CS")[1], rise=0)
+    up("R6007", 226.06, xy(f, "IMU_CS")[1], rise=0)
     decouple(u, ["VDD", "VDDIO"], ["C6011", "C6012"], side=-1, first=5 * G)
     grounds(u, ["2", "3", "6", "7"])
     finish(u)
     finish(f)
-    sig(99.06, y - 11.5 * G, "3.0 V or so behind D6, 130 mA (estimated: module and antenna)", cols=34)
-    sig(66.04, y + 23 * G, "3.3 V: a serial line each way, PPS one edge a second", cols=40)
-    note(304.8, 58.42, "J5, a ZED-F9P module on a cable (JST GH, six ways).\n"
-         "- PPS, its time pulse, puts the board's 50 MHz on GPS time.\n"
-         "- MARK goes the other way: the module times an edge of ours. That checks the time pulse, and costs one wire.\n"
-         "- D6 lets a module on its own USB run without feeding this board.\n"
-         "- 330 ohm in each line: the module may be alive while this board is dark.\n"
-         "- 100 k holds RX and PPS at rest with no module there.", cols=50)
-    note(304.8, 139.7, "J6, the autopilot's telemetry plug, and only its transmit line. The other four pins are open, so nothing here can speak to the aircraft, whatever the FPGA does.\n"
-         "- 4.7 k and a buffer that takes 5.5 V with no supply: the autopilot sees one input, alive or dead.", cols=50)
-    note(142.24, 228.6, "ISM330DHCX: acceleration and rotation, for the motion between two GNSS fixes.\n"
-         "- INT1 and INT2 say when a sample is ready; the FPGA can then write down its 50 MHz count.", cols=56)
+    sig(116.84, 55.88, "TO THE RECEIVER\n3.0 V or so behind D6, 130 mA (estimated: module and antenna)", cols=40)
+    sig(66.04, 130.81, "3.3 V\na serial line each way; PPS, one edge a second", cols=30)
+    note(121.92, 127.0, "J5: a ZED-F9P module, six wires. MARK goes the other way: the module times an edge of ours. 100 k hold RX and PPS at rest with no module there.", cols=52)
+    note(191.77, 127.0, "330 ohm in each line: the module may be alive while this board is dark. D6: a module on its own USB does not feed this board.", cols=44)
+    warn(48.26, 200.66, "LISTEN ONLY\nOf the autopilot's plug only its transmit line is joined. The other four pins are open, so nothing here can speak to the aircraft, whatever the FPGA does. A check fails if that ever changes.", cols=52)
+    note(48.26, 222.25, "4.7 k and a buffer that takes 5.5 V with no supply: the autopilot sees one input, alive or dead.", cols=52)
+    note(196.85, 220.98, "U60, ISM330DHCX. INT1 and INT2 say when a sample is ready, and the FPGA writes down its 50 MHz count.", cols=40)
+    sch.SIZE = 1.5
+    X = 302.26
+    why(X, 45.72, "WHY THE PATH MATTERS MORE THAN THE RADAR\n"
+        "The image is made by adding thousands of sweeps in step, and in step means that the way to each spot is known to a sixteenth of a wavelength: 3 mm. No receiver is that good by itself. So two are joined, "
+        "and the echoes mend what is left.", cols=66)
+    why(X, 80.01, "WHY A SATELLITE RECEIVER AND A MOTION SENSOR\n"
+        "The receiver is right on the average and slow: ten measurements a second, each off by a centimetre. The sensor is quick, and drifts within seconds. One holds the other.", cols=66)
+    why(X, 109.22, "WHY EVERYTHING IS TIMED BY ONE COUNTER\n"
+        "PPS, the module's time pulse, is an edge at the start of every second, good to some 30 ns. The FPGA writes down its count at that edge, as it does for each sweep and each motion sample. "
+        "Afterwards every one of them can be put on the same clock, however late its message came.", cols=66)
+    why(X, 146.05, "WHY A MARK BACK TO THE MODULE\n"
+        "It times an edge of ours by its own clock. If the two disagree, one of them is wrong, and it is known before the flight. The check costs one wire.", cols=66)
+    why(X, 172.72, "WHY A SENSOR OF OUR OWN, WHEN THE AUTOPILOT HAS ONE\n"
+        "It is fixed to the antennas and not to the aircraft, and its samples are timed here. The autopilot's words are recorded too, byte for byte: a second opinion.", cols=66)

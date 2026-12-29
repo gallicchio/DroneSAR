@@ -94,6 +94,10 @@ def linear(ref, x, y):
 def draw(c):
     title(20.32, 20.32, "Every switching converter is locked to the head's clock: its ripple is the same in each sweep and goes away with the average")
     x, y1 = 88.9, 60.96
+    section(15.24, 43.18, 67.31, 187.96, "THREE CLOCKS")
+    section(68.58, 43.18, 280.67, 115.57, "6 V  ->  3.3 V")
+    section(68.58, 118.11, 280.67, 187.96, "6 V  ->  1.1 V, THE FPGA'S CORE")
+    section(283.21, 43.18, 403.86, 187.96, "THREE LINEAR ONES", "3.3 V  ->  quiet")
     y2 = y1 + 28 * G
     u, z1 = converter("U2", x, y1)
     u3, z2 = converter("U3", x, y2)
@@ -108,18 +112,22 @@ def draw(c):
     u4 = linear("U4", xl, y1)
     linear("U5", xl, y1 + 20 * G)
     u6 = linear("U6", xl, y1 + 40 * G)
-    sig(20.32, y1 - 4 * G, "3.3 V squares at 1.000 MHz, half the time high: the head's 50 MHz over 50. They start when that clock is steady.", cols=26)
-    sig(x + 47 * G, y1 - 10 * G, "3V3: 0.7 A in use, 1.0 A at most", cols=34)
-    sig(x + 47 * G, y2 - 7 * G, "1V1, the FPGA's core: 0.4 A in use, 1.0 A at most", cols=34)
-    note(20.32, 210.82, "TPS62913, a quiet 3 A step-down converter, twice.\n"
-         "- 5.1 k over 1.78 k puts EN/SYNC at 1.58 V, over its 1.04 V: it starts by itself, before the FPGA and without it. Then the FPGA's square is its "
-         "clock: 1100 whole cycles in a sweep of 1100 us.\n"
-         "- The capacitor in that line: 10 us of low at EN/SYNC is a shutdown, and U2 feeds the FPGA. A pin of the FPGA that rests low must not switch off "
-         "the FPGA. Through 3.3 nF only edges pass, and a clock that stops low is forgotten in 7 us.\n"
-         "- 9.31 k on S-CONF: near 1 MHz alone, no spreading of its frequency (that would spread its ripple over the echoes), and it takes a clock of 0.9 to 1.2 MHz.\n"
-         "- 470 nF makes the start slow and the reference quiet.\n"
-         "- 0.8 V at FB: 14.7 k over 4.7 k is 3.3 V, 1.78 k over 4.7 k is 1.1 V.", cols=76)
-    note(xl, y1 + 57 * G, "Linear, from 3.3 V.\n"
-         "- 1V8A feeds the converters' analog side and nothing else: 171 of 300 mA.\n"
-         "- 1V8D is their outputs and the two FPGA banks that read them.\n"
-         "- 2V5: the clock's fan-out and the FPGA's auxiliary supply.", cols=46)
+    sig(17.78, 137.16, "SYNC3, SYNC1\n3.3 V squares at 1.000 MHz: the head's 50 MHz over 50. They start when that clock is steady.", cols=32)
+    why(17.78, 54.61, "WHY THE FPGA GIVES THE BEAT\nAlone each converter runs near 1 MHz, no two alike, and their beats would wander through the image. In step with the head's clock 1100 cycles go into "
+        "the 1100 us from sweep to sweep: the same ripple every time, and it goes with the average sweep.", cols=32)
+    sig(247.65, 55.88, "3V3\n0.7 A in use, 1.0 A at most", cols=20)
+    sig(247.65, 127.0, "1V1\n0.4 A in use, 1.0 A at most (estimates)", cols=20)
+    note(218.44, 78.74, "U2 and U3, TPS62913, 3 A, made to be quiet.\n- 5.1 k over 1.78 k holds EN at 1.58 V, over its 1.04: it starts by itself.\n"
+         "- S-CONF, 9.31 k: near 1 MHz, and no spreading of its frequency, which would spread its ripple over the echoes.\n- 470 nF: a slow start and a quiet reference.", cols=44)
+    note(218.44, 154.94, "0.8 V at FB: 14.7 k over 4.7 k makes 3.3 V, 1.78 k over 4.7 k makes 1.1.", cols=40)
+    warn(17.78, 153.67, "SYNC RESTING LOW MUST NOT KILL THE BOARD\n10 us of low at EN is a shutdown, and U2 feeds the FPGA that holds the line. So it comes through 3.3 nF: a clock that stops is "
+         "forgotten in 7 us.", cols=32)
+    note(285.75, 88.9, "U4: the converters' analog side and nothing else, 171 of 300 mA.", cols=46)
+    note(285.75, 139.7, "U5: the converters' outputs, and the two FPGA banks that read them.", cols=46)
+    note(355.6, 171.45, "U6: the clock's fan-out, and the FPGA's 2.5 V.", cols=30)
+    why(17.78, 193.04, "WHY THREE STEPS AND NOT ONE\n"
+        "A switching converter wastes little and is loud, a linear regulator is quiet and wastes what it drops. So the big step, 6 V to 3.3, is switched, and the last step to a part that hears is linear and small: "
+        "3.3 to 1.8 V at 0.17 A is a quarter of a watt. The FPGA's core hears nothing, so its 1.1 V comes straight from a converter.", cols=80, size=1.8)
+    why(157.48, 193.04, "WHY THE CONVERTERS HAVE TWO 1.8 V AND NOT ONE\n"
+        "Sixteen output lines a chip change up to a hundred million times a second and pull at their supply as they do. The other half of the chip weighs signals of a ten-thousandth of a volt. Each half has its regulator, "
+        "and each converter a bead of its own besides.", cols=70, size=1.8)

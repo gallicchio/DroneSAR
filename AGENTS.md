@@ -24,7 +24,7 @@ is ready to submit: what is Jason's to do first is at the end of [`docs/reviews/
 The four edge jacks are now soldered by hand, like the frames and the header. A walk of every signal path and every pin from the netlist, against the data
 sheets' application circuits, found no wiring error and five rules that were missing (the amplifier never on the switch's spare throw; each board's power set
 from its own measurement, since the amplifier's gain varies by 6.5 dB).** **A review by eye that evening found nothing that asks for a change of copper; what it found is in the bring-up and on the rev B list ([`design_reviews/`](design_reviews/README.md)).** **The digitizer (DroneSAR-D) has a checked circuit and a drawn schematic (2026-12-25:
-12 sheets, KiCad's netlist the same as the model's), and a routed board that passes every gate (`digitizer/gen/`, [`docs/DIGITIZER.md`](docs/DIGITIZER.md)); drawing it found three faults that the
+13 sheets, KiCad's netlist the same as the model's), and a routed board that passes every gate (`digitizer/gen/`, [`docs/DIGITIZER.md`](docs/DIGITIZER.md)); drawing it found three faults that the
 circuit's check had passed. **Two outside reviews (2026-12-25) found no wrong pin or net, and two supplies hanging on a strip and on one via, which every gate had passed: mended, and the gates that see such things are new. Its order files are generated and checked (`digitizer/mfg/`); nothing is ordered.** **Its gateware is written (2026-12-25): the core ran that evening on ECP5-2ADC-2DAC, 25.7 MB/s over real Ethernet with nothing dropped by the board, and
 every part that only the digitizer has is simulated against models of its chips ([`gateware/README.md`](gateware/README.md#the-digitizers-gateware)).** The antenna panel has its two boards from a generator and is solved whole, and so is the pair as the pod holds it (`antenna/`,
 [`antenna/PANEL_NUMBERS.md`](antenna/PANEL_NUMBERS.md)). The pod that carries everything is drawn and checked for clashes (`mech/`); nothing of it is made.** **A last review from the concept to the pads (2026-12-26, [`docs/reviews/2026-12-26-top-to-bottom.md`](docs/reviews/2026-12-26-top-to-bottom.md)) changed Q1, the 3.3 V plane and one track on the digitizer and laid ink on the head; both releases were made again. A second pass that night walked the head through the shared gates ([`head/docs/GATES.md`](head/docs/GATES.md)): 230 ground vias more, true dates on both boards, and `tools/gates.py`, which runs every gate.** **Every assumption was tried once more on 2026-12-28 and 29, by simulation only ([`docs/reviews/2026-12-29-assumptions.md`](docs/reviews/2026-12-29-assumptions.md) points at the reports): on the head R501, the lands of the harmonic filter and the dummy load changed and its release was made again; the pod's fence is taller, the antenna's patch board bare round its patches; five faults that would have spoiled the first recorded flight are mended.** What it must do is in
@@ -122,7 +122,7 @@ each step himself.
                                      gnss RECORDING OUT.ubx: the receiver's raw file; python3 firmware/test/test_gnss.py: its set-up against a model (1 s). The motion sensor's settings and axes: motion.py
     python3 sim/propellers.py        the drone's own blades in front of its radar: how strong, at what frequency (5 s)
     python sim/torchbp_check.py      the same data through torchbp and its autofocus (its top says how to install it; 20 s)
-    gateware/run_tests.sh            the head's controller, the host's drivers and the digitizer's gateware, simulated (7 min, numpy, scipy and Verilator for the digitizer's; all: the driver against the chips' models, 2 to 15 min more)
+    gateware/run_tests.sh            the head's controller, the host's drivers and the digitizer's gateware, simulated (7 to 10 min, numpy, scipy and Verilator for the digitizer's; all: the driver against the chips' models, 2 to 15 min more)
     $EM firmware/test/test_digi.py   the whole digitizer among models of its chips (2 min; prove: planted faults); test_core.py, test_net.py fast, gateware/test/test_ddc.py: its pieces, each with prove
     gateware/build.sh digi_top       the digitizer's bit file, its pins from digitizer/gen/fpga.py (6 min); bench_a: its core for ECP5-2ADC-2DAC. THREADS=4: faster
     python3 firmware/test/try_stream.py --port PORT --ip ADDRESS     that core on the real board: stream, echoes through the converters, clock lost, log (a minute; --long 60: more; sim: simulated first, 4 min)
@@ -140,7 +140,7 @@ each step himself.
     $EM sim/plate.py                 the heat plate as drawn: the amplifier's temperature in the stack (2 s; head/build.py runs it)
     python3 digitizer/gen/circuit.py the digitizer's circuit: checks, power tree (1 s)
     python3 tools/prove_digitizer.py plants faults in it (5 s); sweep: exchanges every two neighbouring pins (15 s)
-    python3 digitizer/gen/draw.py    the digitizer's sheets, KiCad's netlist against the model, ERC, texts that overlap (1 min)
+    python3 digitizer/gen/draw.py    the digitizer's sheets, KiCad's netlist against the model, ERC, texts that overlap (10 s); --only NAME: one sheet as a picture. **Then tools/render.py sheets: the two PDFs and the README's picture**
     python3 digitizer/gen/prove_draw.py   plants ten faults in the drawing and sees that they are found
     python3 digitizer/gen/dboard.py  the digitizer's board from its plans: dstack.py (layers), dplace.py (places), dcopper.py (planned copper), droute.py (what the router does)
     python3 tools/pcb_check_d.py     KiCad's rules on it and the board against the sheets; tools/net_lengths_d.py; $EM tools/ground_check_d.py; $EM sim/digitizer_supply_drop.py; tools/plot_layers_d.py
@@ -192,7 +192,10 @@ Everything in them is simulated or computed, and they say so. What is made on th
 check; the pictures are drawn from the same solids, so they show what was checked. When a board's edge, holes or tall parts change, run `mech/build.py`.
 **The digitizer is `digitizer/gen/`**: `circuit.py`, `dlib.py` (parts), `fpga.py` (balls), `wires.py` (the connections again, by pin number); it uses the head's `model.py` and `lib.py`,
 so a change to those is a change to both boards: run both circuits. **The head's circuit is `head/gen/circuit.py`** (parts in `lib.py`, their pins from the data sheets); the KiCad files are written
-from it and are never edited by hand. **The layout is three plans**: `place.py` (where parts stand), `rfplan.py` (every 50 ohm line), `copper.py` (the rest,
+from it and are never edited by hand. **The sheets speak one language** (Jason, 2026-12-29: "annotated with helpful boxes about what each section does and why this is the correct way", after GPSDO-PYNQ-Z2): `section()` draws a frame with a name,
+`why()` blue, `note()` yellow, `sig()` green (what is on the wire), `warn()` red, each with its first line in capitals (`head/gen/sch.py`); `sch_words.py` writes under each title which signals come and go, read off the labels;
+`sch_guide.py` makes the page to read first; the head's levels and tones in the boxes come from `sch_numbers.py`, so they follow the design. **A box states a fact: look it up before writing it.** On 2026-12-29 four old notes were wrong, and every check of the netlist had passed them.
+The sheet scripts are not among a release's sources: redrawing asks for no new release. **The layout is three plans**: `place.py` (where parts stand), `rfplan.py` (every 50 ohm line), `copper.py` (the rest,
 and what the router is told). `gen/route_first.json` holds the nets the router had to take first: delete it when the placement changes much. `gen/model.py` and `gen/sch.py` are BenchRF's, with the changes noted in them.
 
 ## Ground rules

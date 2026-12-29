@@ -825,8 +825,8 @@ parts, and a plate of aluminium 2 mm thick lies against it on a thermal pad. The
 
 [![The board's making, from circuit to order, with the check under each step and the proof of each check](docs/images/board/gates.png)](docs/images/board/gates.png)
 
-Nobody drew this board. The circuit is a Python file that names every part, pin and net, with the pins taken from the data sheets. Other scripts draw the 11 sheets of the
-schematic from it, place the parts, lay every 50 ohm line by a plan, hand the rest to a router, and write the files a factory is sent: some 8,500 lines in 30 files for the head.
+Nobody drew this board. The circuit is a Python file that names every part, pin and net, with the pins taken from the data sheets. Other scripts draw the 12 sheets of the
+schematic from it, place the parts, lay every 50 ohm line by a plan, hand the rest to a router, and write the files a factory is sent: some 9,200 lines in 34 files for the head.
 A change is made in a script, and everything after it is made again, in one to two minutes.
 
 That makes checking cheap, and the checks are where the work went. Both boards pass 37 gates, 21 of them the head's: the design rules, the ground under every line, what etching and
@@ -950,9 +950,10 @@ positioning at its best. On the right, autofocus has found most of that error fr
 
 [![Schematic of the first receiver](docs/images/sheet_receiver.png)](docs/DroneSAR-C_schematic.pdf)
 
-**One of the two receivers.** Filter, one low-noise amplifier, and a mixer whose oscillator is the sweep being sent, so that an echo comes
-out as a tone. The notes on each sheet say why a part is there. [The head's whole schematic, 11 pages](docs/DroneSAR-C_schematic.pdf),
-and [the digitizer's, 13](docs/DroneSAR-D_schematic.pdf).
+**One of the two receivers, as its schematic sheet.** Filter, one low-noise amplifier, and a mixer whose oscillator is the sweep being sent, so that an echo comes
+out as a tone. **Every sheet of both boards can be read without a data sheet beside it**: a dashed frame round each part of the circuit says what it does, blue boxes say why
+it is done this way, yellow ones what a part is and what its values were chosen for, green ones what a probe should find on the wire, red ones what breaks if it is ignored.
+The second page of each explains the board in nine steps. [The head's whole schematic, 12 pages](docs/DroneSAR-C_schematic.pdf), and [the digitizer's, 14](docs/DroneSAR-D_schematic.pdf).
 
 [![One antenna patch with its two slots and feed lines](docs/images/antenna_element.png)](docs/images/antenna_element.png)
 

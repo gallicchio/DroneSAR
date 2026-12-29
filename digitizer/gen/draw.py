@@ -37,6 +37,8 @@ import sch_text_check                                                   # noqa: 
 import sexp                                                             # noqa: E402
 from model import PWR                                                   # noqa: E402
 import sch_diagram                                                      # noqa: E402
+import sch_words                                                        # noqa: E402  (the head's, as sch_guide.py)
+import sheet_guide_d                                                    # noqa: E402
 import sheet_head                                                       # noqa: E402
 import sheet_clock                                                      # noqa: E402
 import sheet_receiver                                                   # noqa: E402
@@ -55,7 +57,7 @@ kisch.POWER_LIB = NAME
 CREDIT = "Jason Gallicchio with Claude"
 Sheet = collections.namedtuple("Sheet", "paper title says module draw")
 SHEETS = collections.OrderedDict()
-for _n, _m in (("head", sheet_head), ("clock", sheet_clock)):
+for _n, _m in (("guide", sheet_guide_d), ("head", sheet_head), ("clock", sheet_clock)):
     SHEETS[_n] = Sheet(_m.PAPER, _m.TITLE, _m.SAYS, _m.__name__, _m.draw)
 for _k in (1, 2):
     SHEETS["receiver_%d" % _k] = Sheet(sheet_receiver.PAPER, sheet_receiver.TITLE % _k, sheet_receiver.SAYS % _k, "sheet_receiver", lambda c, _k=_k: sheet_receiver.draw(c, _k))
@@ -63,7 +65,8 @@ for _n, _m in (("fpga", sheet_fpga), ("fpga_supply", sheet_fpga_supply), ("ether
                ("battery", sheet_battery), ("supplies", sheet_supplies), ("monitor", sheet_monitor)):
     SHEETS[_n] = Sheet(_m.PAPER, _m.TITLE, _m.SAYS, _m.__name__, _m.draw)
 LOOSE = Sheet(sheet_loose.PAPER, sheet_loose.TITLE, sheet_loose.SAYS, "sheet_loose", sheet_loose.draw)
-FIRST = "battery"                                       # ERC's marks for a driven supply stand where it comes from
+# the order they are drawn in: the battery first, because ERC's marks for a driven supply stand where it comes from; the guide last, because it lists the others' signals
+ORDER = ["battery"] + [n for n in SHEETS if n not in ("battery", "guide")] + [n for n in SHEETS if n == "guide"]
 EXPLAINED = {}                                          # ERC warnings that may stand, and why
 
 
@@ -265,7 +268,7 @@ def main():
     share = prepare(c)
     problems, pages = [], collections.OrderedDict((n, None) for n in SHEETS)
     on, pieces = collections.defaultdict(list), collections.OrderedDict()
-    for name in [FIRST] + [n for n in SHEETS if n != FIRST]:
+    for name in ORDER:
         pages[name], p = draw_sheet(c, name, SHEETS[name])
         problems += p
         pieces[name] = by_name()
@@ -284,6 +287,7 @@ def main():
         problems += p
     elif os.path.exists(stale):
         os.remove(stale)
+    problems += sch_words.intros(pages, sheets)
     root, p = draw_root(c, sheets)
     problems += p
     for s in pages.values():
@@ -325,12 +329,16 @@ def preview(names):
     out = os.path.join(ROOT, "build", "sch_preview")
     os.makedirs(out, exist_ok=True)
     dpi = os.environ.get("DPI", "110")
-    bad = 0
+    bad, pages, found = 0, collections.OrderedDict(), {}
+    for name in ORDER + [n for n in names if n not in SHEETS and n != "root"]:       # all of them: what comes and goes is read off the labels
+        pages[name], found[name] = draw_sheet(c, name, SHEETS[name] if name in SHEETS else LOOSE, root=False)
+        found[name] += sch_more.loose_pins()
+    words = sch_words.intros(pages, dict(SHEETS, loose=LOOSE))
     for name in names:
         if name == "root":
             s, problems = draw_root(c, SHEETS)
         else:
-            s, problems = draw_sheet(c, name, SHEETS[name] if name in SHEETS else LOOSE, root=False)
+            s, problems = pages[name], found[name] + [w for w in words if w.startswith(name + ":")]
             s.filename = name + ".kicad_sch"
         path = s.save(out, is_root=True)
         pdf = os.path.join(out, name + ".pdf")
@@ -339,8 +347,6 @@ def preview(names):
         for p in problems:
             print("  " + p)
         bad += len(problems)
-        for p in sch_more.loose_pins():
-            print("  " + p)
         print("%s: %d problems; digitizer/build/sch_preview/%s.png" % (name, len(problems), name))
     return 1 if bad else 0
 

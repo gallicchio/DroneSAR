@@ -100,7 +100,8 @@ def intros(pages, sheets):
                 out.append("%s: a line under the title runs off the page: %r" % (name, t[4][:40]))
             if t[3] > sch.TOP:
                 out.append("%s: more lines under the title than there is room for" % name)
-            for u in page.texts[:before] + page.items:
+            wires = [(min(a, c), min(b, d), max(a, c), max(b, d), "a wire") for a, b, c, d, *_ in page._segs]
+            for u in page.texts[:before] + page.items + [(w[0] - 0.1, w[1] - 0.3, w[2] + 0.1, w[3] + 0.3, w[4]) for w in wires]:
                 if t[0] < u[2] and u[0] < t[2] and t[1] < u[3] - 0.2 and u[1] < t[3] - 0.2:
                     out.append("%s: a line under the title lies over %r at (%.0f, %.0f)" % (name, u[4][:24], u[0], u[1]))
     return out

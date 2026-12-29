@@ -9,7 +9,10 @@ SAYS = "An ECP5 with 24 k logic cells, its memory, JTAG, its own 25 MHz, four la
 
 def draw(c):
     title(20.32, 20.32, "The FPGA by itself: it reads its design from the memory at power-up, or takes one by JTAG")
-    y = 53.34
+    y = 62.23
+    section(15.24, 41.91, 299.72, 175.26, "IT LOADS ITSELF", "memory  ->  FPGA")
+    section(15.24, 176.53, 134.62, 271.78, "ITS OWN CLOCK")
+    section(137.16, 176.53, 297.18, 271.78, "LAMPS, AND EIGHT PINS TO SPARE", low=True)
     j = chip("J7", 45.72, y, pin="TCK")
     f = fpga_unit("configuration", 137.16, y, pin="TCK")
     for k, net in enumerate(("TCK", "TMS", "TDI", "TDO")):
@@ -43,20 +46,21 @@ def draw(c):
         tag(a[0] + 0.5 * G, a[1], net, size=0.8)
         if part:
             up(part, a[0] + 14 * G, a[1], rise=0)
-    decouple(u, ["VCC"], ["C1101"], first=6 * G)
+    decouple(u, ["VCC"], ["C1101"], first=6 * G, rise=2 * G)
     finish(u)
     finish(f)
     finish(j)
     # its own clock, the lamps, the row of spare pins
-    y2 = 185.42
+    y2 = 193.04
     f2 = fpga_unit("clock, lamps, spare pins", 137.16, y2, pin="CLK25")
     q = xy(f2, "CLK25")
-    x = chip("Y1", 78.74, y2, pin="OUT")
+    ye = y2 + 8 * G
+    x = chip("Y1", 78.74, ye, pin="OUT")
     o = xy(x, "OUT")
     e = ser("R1011", *o, lead=4 * G, text="inline")
-    tag(o[0] + 0.5 * G, y2, "Y1_OUT", size=0.8)
-    W(e, q)
-    tag(e[0] + G, y2, "CLK25", size=0.8)
+    tag(o[0] + 0.5 * G, ye, "Y1_OUT", size=0.8)
+    W(e, (e[0] + 4 * G, ye), (e[0] + 4 * G, y2), q)
+    tag(e[0] + 5 * G, y2, "CLK25", size=0.8)
     decouple(x, ["VDD", "EN"], ["C1201"], side=-1, first=6 * G)
     finish(x)
     xl = xy(f2, "LED1")[0]
@@ -82,13 +86,24 @@ def draw(c):
         tag(e[0] + 0.5 * G, e[1], "X%d" % k, size=0.8)
     finish(j)
     finish(f2)
-    sig(20.32, y2 + 5 * G, "25 MHz: Ethernet, and a watch on the head's clock", cols=26)
-    sig(xy(j, "X1")[0] + 14 * G, y2 + 13 * G, "3.3 V only, and nothing may drive these while the board has no supply: this side of the FPGA does not stand it. 100 ohm a pin, for a slip of the probe.", cols=26)
-    note(314.96, 55.88, "LFE5U-25F, 256 balls: as on ECP5-2ADC-2DAC, whose configuration this is. On these sheets the chip is drawn in twelve parts, each beside what it serves, so that "
-         "its lines are wires and not names to look for on another page. Its supplies have a sheet of their own.\n"
-         "- CFG = 010: it is the master and reads its memory over the serial port.\n"
-         "- W25Q128, 128 Mbit: one design takes less than 6, and the rest is free.\n"
-         "- 4.7 k lifts PROGRAMN, INITN and DONE. A low on PROGRAMN makes it start again: the 100 nF is there so that a spark does not.\n"
-         "- 1 k on the clock and 10 k on the data lines: Lattice asks for them (fpga-tn-02039), so that nothing floats before it wakes.\n"
-             "- 33 ohm in the memory's clock, at the FPGA: one clean edge and no echo.", cols=44)
-    note(314.96, 154.94, "D11 to D13 green, D14 red: the FPGA's design says what they mean. D15 is 3.3 V itself.", cols=44)
+    sig(17.78, 226.06, "25 MHz", cols=16)
+    why(17.78, 238.76, "WHY A SECOND CRYSTAL ON THE BOARD\n"
+        "The radar counts by the head's 50 MHz, and the head may be off, or not there. Ethernet has to run all the same, and somebody has to notice when the head's clock stops: this one does both, "
+        "and touches no sample.", cols=68, size=1.5)
+    warn(238.76, 182.88, "3.3 V ONLY, AND NOTHING WHILE THE BOARD IS OFF\nThis side of the FPGA does not stand it. 100 ohm a pin, for a slip of the probe.", cols=38)
+    note(238.76, 199.39, "D11 to D13 green, D14 red: the FPGA's design says what they mean. D15 is the 3.3 V itself.", cols=38)
+    sch.SIZE = 1.5
+    X = 302.26
+    why(X, 45.72, "WHY AN FPGA, AND THIS ONE\n"
+        "Four converters pour out 350 megabytes a second, in step with the sweep, without a pause. A processor cannot promise that; wires and counters can. The ECP5 is large enough, its tools are free and open, and "
+        "ECP5-2ADC-2DAC had proven this very wiring.", cols=66)
+    note(X, 83.82, "U10, LFE5U-25F, 256 balls, 24 k logic cells. On these sheets it is drawn in twelve parts, each beside what it serves, so that its lines are wires and not names to look for on another page.", cols=66)
+    note(X, 107.95, "- CFG = 010: it is the master, and reads U11 over a serial port.\n"
+         "- U11, W25Q128, 128 Mbit: one design takes less than 6.\n"
+         "- 4.7 k lifts PROGRAMN, INITN and DONE. A low on PROGRAMN makes it start again; 100 nF keep a spark from doing so.\n"
+         "- 1 k on the clock and 10 k on the data, as Lattice asks (FPGA-TN-02039): nothing floats before it wakes.\n"
+         "- 33 ohm in the memory's clock, at the FPGA: one clean edge.", cols=66)
+    why(X, 158.75, "WHY JTAG HAS A PLUG AND THE USB CHIP\n"
+        "The USB chip is the easy way. The plug is the way that is left when the USB chip is what does not work.", cols=66)
+    why(X, 185.42, "WHY EIGHT PINS GO NOWHERE\n"
+        "The first board has questions nobody has thought of. A pin that can carry any inner signal out to a scope answers most of them.", cols=66)

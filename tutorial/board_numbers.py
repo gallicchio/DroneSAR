@@ -123,9 +123,9 @@ def say():
         ("return current: and turns back, %", rc["notch_back"], "13 %", None),
         ("gates of both boards", n["gates"], "37 gates", None),
         ("of them the head's", n["head"], "21 of them", None),
-        ("files of Python that make the head", n["files"], "30 files", None),
-        ("their lines", n["lines"], "8,500 lines", 150),
-        ("sheets of the head's schematic", n["sheets"], "11 sheets", None),
+        ("files of Python that make the head", n["files"], "34 files", None),
+        ("their lines", n["lines"], "9,200 lines", 150),
+        ("sheets of the head's schematic", n["sheets"], "12 sheets", None),
     ]
 
 

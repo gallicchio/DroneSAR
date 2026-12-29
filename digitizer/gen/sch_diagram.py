@@ -4,6 +4,7 @@ As head/gen/sch_root.py, for this board."""
 import sch_more                                                         # noqa: F401  (first: it says whose board this is)
 import kisch
 import sch
+import sch_guide as GD
 from sch import title, text
 
 G = 2.54
@@ -24,7 +25,8 @@ BOXES = (("head", X[0], Y[0], W, Y[2] + HR - Y[0], "The head"),
          ("battery", X[0], YB, W, HB, "Battery and 6 V"),
          ("supplies", X[1], YB, W, HB, "Supplies"),
          ("fpga_supply", X[2], YB, W, HB, "The FPGA's supplies"),
-         ("monitor", X[3], YB, W, HB, "Monitor"))
+         ("monitor", X[3], YB, W, HB, "Monitor"),
+         ("guide", 299.72, 20.32, W, HB, "Read this first"))
 
 
 def path(root, pts, color=DATA, width=0.5, both=False):
@@ -39,9 +41,8 @@ def path(root, pts, color=DATA, width=0.5, both=False):
 def draw(root, c, sheets, pages):
     sch.begin(root, c, "root")
     title(20.32, 20.32, "DroneSAR-D: the radar's digital half, four channels at 50 million samples a second", size=3.0)
-    text(20.32, 28.0, "The radio head turns every echo into a tone. This board makes numbers of the tones, thins them out, and sends them to the recorder with the time and the motion they belong to. "
-         "It also feeds and commands the head.", size=1.8)
-    text(20.32, 33.5, "Every box is a sheet.", size=1.8)
+    text(20.32, 28.0, "The radio head turns every echo into a tone. This board makes numbers of the tones, thins them out, and sends them to the recorder with the time and the motion", size=1.8)
+    text(20.32, 32.0, "they belong to. It also feeds and commands the head. Every box is a sheet.", size=1.8)
     for k, (color, words) in enumerate(((DATA, "echoes, and the numbers made of them"), (CLK, "the head's 50 MHz"), (CT, "control"), (PW, "power"))):
         x = 20.32 + (0, 70, 112, 137)[k]
         root.line(x, 38.6, x + 8, 38.6, width=0.6, color=color)
@@ -51,10 +52,10 @@ def draw(root, c, sheets, pages):
         root.sheet(x, y, w, h, name, name + ".kicad_sch", pages[name])
         at[name] = (x, y, w, h)
         root.text(x + G, y + 5.08, head, size=2.0, bold=True)
-        lines = kisch.wrap(sheets[name].says, int((w - 5) / 1.32)).split("\n")
+        lines = GD.fit(sheets[name].says, w - 5, 1.9)
         for k, line in enumerate(lines):
-            root.text(x + G, y + 10.2 + 2.6 * k, line, size=1.5)
-        if 10.2 + 2.6 * (len(lines) - 1) > h - 1.0:
+            root.text(x + G, y + 10.2 + 3.81 * k, line, size=1.9)
+        if 10.2 + 3.81 * (len(lines) - 1) > h - 1.0:
             out.append("root: the words in the box %s run out of it" % name)
     out += ["root: the sheet %s has no box" % n for n in sheets if n not in at]
 

@@ -1,0 +1,1591 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "177e95c4-ec48-29c9-8725-e540ac493352")
+	(paper "A3")
+	(title_block
+		(title "DroneSAR-D: read this first")
+		(date "2026-12-28")
+		(rev "A")
+		(company "Jason Gallicchio with Claude")
+		(comment 1 "Drawn by digitizer/gen/sheet_guide_d.py from the circuit: a view, not the source")
+		(comment 2 "Hardware CERN-OHL-P-2.0, software MIT")
+	)
+	(lib_symbols)
+	(polyline
+		(pts
+			(xy 15.24 43.18) (xy 203.2 43.18) (xy 203.2 182.88) (xy 15.24 182.88) (xy 15.24 43.18)
+		)
+		(stroke
+			(width 0.25)
+			(type dash)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "2a00853d-52fa-ad9e-04ac-4dade106be0d")
+	)
+	(polyline
+		(pts
+			(xy 294.64 185.42) (xy 403.86 185.42) (xy 403.86 250.19) (xy 294.64 250.19) (xy 294.64 185.42)
+		)
+		(stroke
+			(width 0.25)
+			(type dash)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "6d2732fa-fbe8-0749-516f-a79b135cf279")
+	)
+	(polyline
+		(pts
+			(xy 205.74 43.18) (xy 403.86 43.18) (xy 403.86 137.16) (xy 205.74 137.16) (xy 205.74 43.18)
+		)
+		(stroke
+			(width 0.25)
+			(type dash)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "a194989c-3d88-fdb0-f086-12bfa89ad8fc")
+	)
+	(polyline
+		(pts
+			(xy 205.74 139.7) (xy 403.86 139.7) (xy 403.86 182.88) (xy 205.74 182.88) (xy 205.74 139.7)
+		)
+		(stroke
+			(width 0.25)
+			(type dash)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "b0a53d6e-4f91-02a4-c7fa-6348d173ab0d")
+	)
+	(polyline
+		(pts
+			(xy 15.24 185.42) (xy 292.1 185.42) (xy 292.1 271.78) (xy 15.24 271.78) (xy 15.24 185.42)
+		)
+		(stroke
+			(width 0.25)
+			(type dash)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "f4ce699f-2bab-e5d4-76f9-53592707e343")
+	)
+	(text "8"
+		(exclude_from_sim no)
+		(at 17.78 144.78 0)
+		(effects
+			(font
+				(size 3 3)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "024c97a9-3a97-4d70-3cab-a6d4bdbb72f4")
+	)
+	(text "usb > fpga"
+		(exclude_from_sim no)
+		(at 127 224.79 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left bottom)
+		)
+		(uuid "0286e38e-d3f4-eae6-3b79-6eb9d840c3c6")
+	)
+	(text "12.0 to 25.2 V"
+		(exclude_from_sim no)
+		(at 208.28 92.71 0)
+		(effects
+			(font
+				(size 2.2 2.2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "058e9faa-d315-c5df-b144-cd557fa2e105")
+	)
+	(text "Four signals, I and Q of two receivers. Each is filtered, then weighed at every tick on a scale of 16 384"
+		(exclude_from_sim no)
+		(at 25.4 110.49 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left bottom)
+		)
+		(uuid "0aa67aa1-11f6-73a9-7ead-9e33db5a7c56")
+	)
+	(text "times a second"
+		(exclude_from_sim no)
+		(at 271.78 64.77 0)
+		(effects
+			(font
+				(size 2.2 2.2)
+			)
+			(justify left bottom)
+		)
+		(uuid "0ca5612a-f2da-cb32-cbdc-74c4f9eb219a")
+	)
+	(text "1 sample in 15"
+		(exclude_from_sim no)
+		(at 208.28 60.96 0)
+		(effects
+			(font
+				(size 2.2 2.2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "0f022334-e5e9-b4e6-bec4-5f2c50afcce3")
+	)
+	(text "1"
+		(exclude_from_sim no)
+		(at 17.78 55.88 0)
+		(effects
+			(font
+				(size 3 3)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "14b21405-17d7-aaad-e316-57f04e41650b")
+	)
+	(text "I1P/N"
+		(exclude_from_sim no)
+		(at 109.22 198.12 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "15a07807-1857-c399-6438-43e775ceab53")
+	)
+	(text "The head is switched on"
+		(exclude_from_sim no)
+		(at 25.4 81.28 0)
+		(effects
+			(font
+				(size 2.24 2.24)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "168d07b3-26c9-8fd6-6d2e-5a328cd8bfba")
+	)
+	(text "U7_ILM"
+		(exclude_from_sim no)
+		(at 200.66 209.55 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "1725fc6a-2a5d-abd3-5b8b-085b56738d62")
+	)
+	(text "sheet: fpga"
+		(exclude_from_sim no)
+		(at 200.66 119.38 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(italic yes)
+			)
+			(justify right bottom)
+		)
+		(uuid "18369fce-c213-e392-0a1d-6d8682921281")
+	)
+	(text "Through a fuse, and a transistor that lets nothing pass if the plug is the wrong way round. A converter"
+		(exclude_from_sim no)
+		(at 25.4 59.69 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left bottom)
+		)
+		(uuid "1a10f29a-9b02-df94-481c-cb940eaf1302")
+	)
+	(text "I2P/N"
+		(exclude_from_sim no)
+		(at 109.22 201.93 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "1aca86f6-530c-b851-4b9b-6aaf80992af7")
+	)
+	(text "fpga > usb"
+		(exclude_from_sim no)
+		(at 218.44 201.93 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left bottom)
+		)
+		(uuid "1b091f58-7ea8-2692-8911-a19bcc8b790b")
+	)
+	(text "clock > receiver 1"
+		(exclude_from_sim no)
+		(at 35.56 213.36 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left bottom)
+		)
+		(uuid "1c8a0c56-385f-7638-1316-3d908b179c16")
+	)
+	(text "MON_SDA"
+		(exclude_from_sim no)
+		(at 109.22 209.55 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "1ec0bfc9-a6a8-b7a0-7987-d18c2827379a")
+	)
+	(text "on this board; the FPGA is one of them, and is drawn in twelve pieces,"
+		(exclude_from_sim no)
+		(at 271.78 106.68 0)
+		(effects
+			(font
+				(size 2.2 2.2)
+			)
+			(justify left bottom)
+		)
+		(uuid "1f21600f-27f2-be0e-d889-a679a5a9d7d9")
+	)
+	(text "head > receiver 1"
+		(exclude_from_sim no)
+		(at 127 198.12 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left bottom)
+		)
+		(uuid "20536b38-0be2-a018-51ea-2a6f5be9c3b8")
+	)
+	(text "The head's crystal, 50 million ticks a second. It steers the sweep there and takes the samples here, so an"
+		(exclude_from_sim no)
+		(at 25.4 97.79 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left bottom)
+		)
+		(uuid "2113f100-6d79-9bd5-b675-23a99b079299")
+	)
+	(text "echo of a still thing looks the same in every sweep."
+		(exclude_from_sim no)
+		(at 25.4 101.6 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left bottom)
+		)
+		(uuid "21cf7dfb-e962-218d-c090-b2c27a997e61")
+	)
+	(text "3.6 MHz, 3 poles"
+		(exclude_from_sim no)
+		(at 208.28 83.82 0)
+		(effects
+			(font
+				(size 2.2 2.2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "223afe15-c7d9-9239-d782-525917194de2")
+	)
+	(text "left, and every echo from nearer than 1.8 km is still in them."
+		(exclude_from_sim no)
+		(at 25.4 127 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left bottom)
+		)
+		(uuid "2cadc478-186a-7418-8507-c8a8a56dec54")
+	)
+	(text "step with the radar's own clock."
+		(exclude_from_sim no)
+		(at 25.4 76.2 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left bottom)
+		)
+		(uuid "2d2db99a-fe76-dcda-f21a-5fe9ad6ad9db")
+	)
+	(text "436 parts, 338 nets"
+		(exclude_from_sim no)
+		(at 208.28 106.68 0)
+		(effects
+			(font
+				(size 2.2 2.2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "36569b9a-5dfe-0c5d-4722-28ba2193bdb0")
+	)
+	(text "is the band kept: echoes to 1.8 km, flat to 0.03 dB"
+		(exclude_from_sim no)
+		(at 271.78 69.85 0)
+		(effects
+			(font
+				(size 2.2 2.2)
+			)
+			(justify left bottom)
+		)
+		(uuid "38477bf6-bb13-e459-35ee-83aea42b7f01")
+	)
+	(text "How this board works in nine steps, its numbers, what the colours of the boxes mean, what to mind, and where each signal is."
+		(exclude_from_sim no)
+		(at 20.32 27.94 0)
+		(effects
+			(font
+				(size 1.6 1.6)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "396aa826-8268-e6d4-6dae-5e5c1d3759d1")
+	)
+	(text "head > receiver 1"
+		(exclude_from_sim no)
+		(at 127 213.36 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left bottom)
+		)
+		(uuid "3a959cf6-1a73-f319-10f6-3803eaf2b846")
+	)
+	(text "clock > receiver 1, receiver 2"
+		(exclude_from_sim no)
+		(at 35.56 205.74 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left bottom)
+		)
+		(uuid "3d0026ab-a4d9-6aee-3a56-f9bb8bcaca11")
+	)
+	(text "band"
+		(exclude_from_sim no)
+		(at 271.78 87.63 0)
+		(effects
+			(font
+				(size 2.2 2.2)
+			)
+			(justify left bottom)
+		)
+		(uuid "3d04df96-8290-6d22-bb35-cfc276c67595")
+	)
+	(text "clock > receiver 2"
+		(exclude_from_sim no)
+		(at 35.56 201.93 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left bottom)
+		)
+		(uuid "3d6aa671-3424-aa23-3ef2-7af368729604")
+	)
+	(text "TMS"
+		(exclude_from_sim no)
+		(at 200.66 205.74 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "40513af4-235d-3b1e-13d4-922126e993c8")
+	)
+	(text "is kept of each receiver, after a filter: a pair of I and Q 3.3 million"
+		(exclude_from_sim no)
+		(at 271.78 60.96 0)
+		(effects
+			(font
+				(size 2.2 2.2)
+			)
+			(justify left bottom)
+		)
+		(uuid "42d939b8-d928-ea3e-06ed-5fc044835fd4")
+	)
+	(text "4"
+		(exclude_from_sim no)
+		(at 17.78 93.98 0)
+		(effects
+			(font
+				(size 3 3)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "43c7d7f2-84ca-adb5-5f9f-20b209993b2e")
+	)
+	(text "HOW THIS BOARD WORKS"
+		(exclude_from_sim no)
+		(at 17.78 49.53 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "4f8c8bac-c72a-564f-2aad-bb47e572476d")
+	)
+	(text "usb > fpga"
+		(exclude_from_sim no)
+		(at 218.44 198.12 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left bottom)
+		)
+		(uuid "5258e640-1873-dd96-702c-e56a9ccf9e1f")
+	)
+	(text "The chord becomes numbers"
+		(exclude_from_sim no)
+		(at 25.4 106.68 0)
+		(effects
+			(font
+				(size 2.24 2.24)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "534e98b8-dcf8-2139-f2fa-b41464d9147c")
+	)
+	(text "VOCM"
+		(exclude_from_sim no)
+		(at 200.66 217.17 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "60fe41ea-5e7a-1e11-698f-b61166542ea1")
+	)
+	(text "head, clock"
+		(exclude_from_sim no)
+		(at 35.56 220.98 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left bottom)
+		)
+		(uuid "62e95d7e-5233-35d4-4c88-ac18d6e2508c")
+	)
+	(text "2"
+		(exclude_from_sim no)
+		(at 17.78 68.58 0)
+		(effects
+			(font
+				(size 3 3)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "62fb90e7-6895-47ea-e0e8-073c8f1104c2")
+	)
+	(text "most (computed)"
+		(exclude_from_sim no)
+		(at 271.78 96.52 0)
+		(effects
+			(font
+				(size 2.2 2.2)
+			)
+			(justify left bottom)
+		)
+		(uuid "6359c831-f4a6-c599-63bc-f38d15bdfc0b")
+	)
+	(text "TDO"
+		(exclude_from_sim no)
+		(at 200.66 201.93 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "66d6b878-55c3-a9ba-4c74-010e47222402")
+	)
+	(text "DRV_EN"
+		(exclude_from_sim no)
+		(at 17.78 224.79 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "68091dab-2db1-868b-1508-68b172236612")
+	)
+	(text "Every supply, the head's current, the battery, the temperature: all of it can be read over the network, or"
+		(exclude_from_sim no)
+		(at 25.4 161.29 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left bottom)
+		)
+		(uuid "6a3af999-b797-f579-42c9-f73de9fdeae7")
+	)
+	(text "In packets that each say to which sweep they belong, to a Raspberry Pi in the air or a laptop on the"
+		(exclude_from_sim no)
+		(at 25.4 148.59 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left bottom)
+		)
+		(uuid "6e345a6d-2f21-e21c-7e07-66baa88a4354")
+	)
+	(text "6.12 V, 2.5 A at most"
+		(exclude_from_sim no)
+		(at 208.28 101.6 0)
+		(effects
+			(font
+				(size 2.2 2.2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "70966d9d-a509-cfc7-d0c2-900d4d3c1b0d")
+	)
+	(text "sheet: receiver 1"
+		(exclude_from_sim no)
+		(at 200.66 106.68 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(italic yes)
+			)
+			(justify right bottom)
+		)
+		(uuid "7108026c-8f3f-96bd-79f5-7425e8b5d421")
+	)
+	(text "steps."
+		(exclude_from_sim no)
+		(at 25.4 114.3 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left bottom)
+		)
+		(uuid "71ef24d2-8d0b-5b65-9ca4-5b84a96144d8")
+	)
+	(text "a flight pack of 4 to 6 cells: 14 W with the head at work, 20 W at"
+		(exclude_from_sim no)
+		(at 271.78 92.71 0)
+		(effects
+			(font
+				(size 2.2 2.2)
+			)
+			(justify left bottom)
+		)
+		(uuid "73d9a259-217e-fd72-48f8-c270934f9c43")
+	)
+	(text "fpga, usb"
+		(exclude_from_sim no)
+		(at 218.44 213.36 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left bottom)
+		)
+		(uuid "7bd45142-f0dd-f2e6-c752-0c40cf669baa")
+	)
+	(text "with a meter on nine pads."
+		(exclude_from_sim no)
+		(at 25.4 165.1 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left bottom)
+		)
+		(uuid "818665fb-25e9-da65-ab02-7956c039f636")
+	)
+	(text "MON_SCL"
+		(exclude_from_sim no)
+		(at 109.22 205.74 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "857d724f-a991-7f99-2a74-2b9334ab79e4")
+	)
+	(text "clock, receiver 1, receiver 2"
+		(exclude_from_sim no)
+		(at 35.56 209.55 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left bottom)
+		)
+		(uuid "8649c438-aa90-cb26-db4a-69cd81ccdefb")
+	)
+	(text "7"
+		(exclude_from_sim no)
+		(at 17.78 132.08 0)
+		(effects
+			(font
+				(size 3 3)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "870a0f03-a188-a60e-5b2f-690359ea4d68")
+	)
+	(text "TCK"
+		(exclude_from_sim no)
+		(at 109.22 224.79 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "8a4071f9-7c83-f8d2-95ca-9bb544c52c31")
+	)
+	(text "And it can say how it is"
+		(exclude_from_sim no)
+		(at 25.4 157.48 0)
+		(effects
+			(font
+				(size 2.24 2.24)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "8b159a64-e99d-2168-22dc-c72d1cd257a8")
+	)
+	(text "sheet: clock"
+		(exclude_from_sim no)
+		(at 200.66 93.98 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(italic yes)
+			)
+			(justify right bottom)
+		)
+		(uuid "8b69f7a6-2a82-844e-1e83-5a0f1a6b8034")
+	)
+	(text "USB_RST"
+		(exclude_from_sim no)
+		(at 200.66 213.36 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "8c7b03bc-800c-4921-3efe-4ecbb3378b6e")
+	)
+	(text "5"
+		(exclude_from_sim no)
+		(at 17.78 106.68 0)
+		(effects
+			(font
+				(size 3 3)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "8cb28045-d461-8c76-c337-2065aa1d8135")
+	)
+	(text "ADC_CSB"
+		(exclude_from_sim no)
+		(at 17.78 201.93 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "9558ee1a-d6c4-d372-04f4-61a2080a0b32")
+	)
+	(text "CLKP/N"
+		(exclude_from_sim no)
+		(at 17.78 220.98 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "96ffd287-5d12-724b-8c72-c19ce4142731")
+	)
+	(text "Numbers are thinned out"
+		(exclude_from_sim no)
+		(at 25.4 119.38 0)
+		(effects
+			(font
+				(size 2.24 2.24)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "98e0bff2-eeb0-7552-77a3-83f3310ec1fe")
+	)
+	(text "sheet: head"
+		(exclude_from_sim no)
+		(at 200.66 81.28 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(italic yes)
+			)
+			(justify right bottom)
+		)
+		(uuid "99cf13f9-87a8-9ec8-fb70-4af427aaad00")
+	)
+	(text "over Ethernet, 21 packets for each sweep of 1.1 ms: 15 gigabytes in"
+		(exclude_from_sim no)
+		(at 271.78 74.93 0)
+		(effects
+			(font
+				(size 2.2 2.2)
+			)
+			(justify left bottom)
+		)
+		(uuid "9ad71000-241f-3350-f986-2e08bd8cf142")
+	)
+	(text "Drawn from gen/circuit.py: change that, never these files."
+		(exclude_from_sim no)
+		(at 297.18 246.38 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(italic yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "9b5de5c4-b688-b002-21bc-8c3fabd98ba7")
+	)
+	(text "clock > receiver 1"
+		(exclude_from_sim no)
+		(at 35.56 198.12 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left bottom)
+		)
+		(uuid "9cf70631-9402-b4cc-363e-f6a4a5c2adb3")
+	)
+	(text "ticks. Without them there is no image."
+		(exclude_from_sim no)
+		(at 25.4 139.7 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left bottom)
+		)
+		(uuid "9d4dd4f8-4243-cf21-d225-1de6f7c02881")
+	)
+	(text "By the FPGA and not by itself. Then the FPGA tells it each sweep: when to start, how strong, on which"
+		(exclude_from_sim no)
+		(at 25.4 85.09 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left bottom)
+		)
+		(uuid "a3049e1b-d19c-e7d7-ce2a-efd0d9a933b3")
+	)
+	(text "sheet: monitor"
+		(exclude_from_sim no)
+		(at 200.66 157.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(italic yes)
+			)
+			(justify right bottom)
+		)
+		(uuid "a30f01d0-8296-a462-0652-f0322f08e76b")
+	)
+	(text "each on the sheet that it serves"
+		(exclude_from_sim no)
+		(at 271.78 110.49 0)
+		(effects
+			(font
+				(size 2.2 2.2)
+			)
+			(justify left bottom)
+		)
+		(uuid "a7bc3d91-780e-21fa-ab4f-0f27cf10458a")
+	)
+	(text "makes 6 V of it, a meter counts what is taken."
+		(exclude_from_sim no)
+		(at 25.4 63.5 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left bottom)
+		)
+		(uuid "a7eba448-aeb3-4025-6b36-9b85786b777b")
+	)
+	(text "ten minutes"
+		(exclude_from_sim no)
+		(at 271.78 78.74 0)
+		(effects
+			(font
+				(size 2.2 2.2)
+			)
+			(justify left bottom)
+		)
+		(uuid "a81f3628-19eb-7c1f-c476-91b98ac7ae9a")
+	)
+	(text "CKB_P/N"
+		(exclude_from_sim no)
+		(at 17.78 217.17 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "a88fcf89-4421-187e-6c90-276b512bee39")
+	)
+	(text "sheet: battery"
+		(exclude_from_sim no)
+		(at 200.66 55.88 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(italic yes)
+			)
+			(justify right bottom)
+		)
+		(uuid "a8b5b8ff-0e32-c8f3-28c9-19febf7761ad")
+	)
+	(text "from the converters: 350 megabytes a second"
+		(exclude_from_sim no)
+		(at 271.78 55.88 0)
+		(effects
+			(font
+				(size 2.2 2.2)
+			)
+			(justify left bottom)
+		)
+		(uuid "a932d20e-88b1-08ea-670c-4dccbf239eb7")
+	)
+	(text "sheet: navigation"
+		(exclude_from_sim no)
+		(at 200.66 132.08 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(italic yes)
+			)
+			(justify right bottom)
+		)
+		(uuid "a9c5d7d4-ef22-d8bc-c57b-3d3e79a52dc3")
+	)
+	(text "head > receiver 2"
+		(exclude_from_sim no)
+		(at 127 217.17 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left bottom)
+		)
+		(uuid "b20d5bcd-f29c-4c7b-412d-9b26df81d5ae")
+	)
+	(text "BEFORE YOU SWITCH IT ON"
+		(exclude_from_sim no)
+		(at 297.18 191.77 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "b35fe157-980d-7ec2-e899-0425c4c0c86a")
+	)
+	(text "Read this first: the head makes a chord of the echoes, and this board makes a recording of the chord"
+		(exclude_from_sim no)
+		(at 20.32 20.32 0)
+		(effects
+			(font
+				(size 2.5 2.5)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "b3b9db7e-3548-50c8-20ee-438983dea360")
+	)
+	(text "When, and from where"
+		(exclude_from_sim no)
+		(at 25.4 132.08 0)
+		(effects
+			(font
+				(size 2.24 2.24)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "b3beed98-703a-be25-89fb-c7e7ba1dbc92")
+	)
+	(text "to the head, behind a switch"
+		(exclude_from_sim no)
+		(at 271.78 101.6 0)
+		(effects
+			(font
+				(size 2.2 2.2)
+			)
+			(justify left bottom)
+		)
+		(uuid "b4e91292-3a67-c338-a6f7-f2c9e17f491b")
+	)
+	(text "The battery comes in"
+		(exclude_from_sim no)
+		(at 25.4 55.88 0)
+		(effects
+			(font
+				(size 2.24 2.24)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "b784209c-927c-14bb-05b3-2a0b61cd0661")
+	)
+	(text "9"
+		(exclude_from_sim no)
+		(at 17.78 157.48 0)
+		(effects
+			(font
+				(size 3 3)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "bce99134-da72-f6ae-fef1-5244e28157b6")
+	)
+	(text "usb > fpga"
+		(exclude_from_sim no)
+		(at 218.44 205.74 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left bottom)
+		)
+		(uuid "be58f856-1eaf-2fab-f71f-987fc3c98d4d")
+	)
+	(text "ADC_SDIO"
+		(exclude_from_sim no)
+		(at 17.78 209.55 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "bf9612da-b071-fd8d-8077-69b30e0d054d")
+	)
+	(text "ADC_SCLK"
+		(exclude_from_sim no)
+		(at 17.78 205.74 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "c0334e4c-8161-2f2b-a9ed-42feb6202ed8")
+	)
+	(text "4 x 50 MS/s, 14 bits"
+		(exclude_from_sim no)
+		(at 208.28 55.88 0)
+		(effects
+			(font
+				(size 2.2 2.2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "c1030c0e-42a2-aff4-1efa-220a439a6ec4")
+	)
+	(text "antenna."
+		(exclude_from_sim no)
+		(at 25.4 88.9 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left bottom)
+		)
+		(uuid "c4a64161-0d5b-2dfa-89c0-13689ced9b5d")
+	)
+	(text "The FPGA keeps the band in which echoes can be and drops the rest: of 350 megabytes a second 26 are"
+		(exclude_from_sim no)
+		(at 25.4 123.19 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left bottom)
+		)
+		(uuid "c673130d-3c60-25bd-3170-1891a09a6cfe")
+	)
+	(text "ITS NUMBERS      computed from the design's own scripts, not measured"
+		(exclude_from_sim no)
+		(at 208.28 49.53 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "c9b27a07-d71f-ac5c-2af5-d780c8add069")
+	)
+	(text "Q1P/N"
+		(exclude_from_sim no)
+		(at 109.22 213.36 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "ca7600bd-6b7f-081d-d6f1-46a47b4281ba")
+	)
+	(text "SYNC6"
+		(exclude_from_sim no)
+		(at 109.22 220.98 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "cc73780b-8d8f-5908-c0c9-b0b44642bf61")
+	)
+	(text "CKA_P/N"
+		(exclude_from_sim no)
+		(at 17.78 213.36 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "d1414acf-06e1-e6e8-2269-c2abc02e9dad")
+	)
+	(text "WHERE TO FIND A SIGNAL      its name, the sheet it comes from  >  the sheets it goes to"
+		(exclude_from_sim no)
+		(at 17.78 191.77 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "d19d29b3-dcd4-3771-c147-7a82ed856f1e")
+	)
+	(text "One clock for everything"
+		(exclude_from_sim no)
+		(at 25.4 93.98 0)
+		(effects
+			(font
+				(size 2.24 2.24)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "d2d7caa9-513e-c2b1-db19-b7c61efedc42")
+	)
+	(text "sheet: supplies"
+		(exclude_from_sim no)
+		(at 200.66 68.58 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(italic yes)
+			)
+			(justify right bottom)
+		)
+		(uuid "d34737e1-b1e0-a8bb-d91b-1a45c38f78f8")
+	)
+	(text "WHAT THE BOXES MEAN"
+		(exclude_from_sim no)
+		(at 208.28 146.05 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "d49c350b-e5ef-3e0d-ddaf-140b61de1b76")
+	)
+	(text "supplies > battery"
+		(exclude_from_sim no)
+		(at 127 220.98 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left bottom)
+		)
+		(uuid "d5d42d38-7bf5-68ab-7553-5f7ba6ba419f")
+	)
+	(text "monitor > battery"
+		(exclude_from_sim no)
+		(at 127 205.74 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left bottom)
+		)
+		(uuid "d819fbc6-1d35-05ea-c33e-c0e688e72373")
+	)
+	(text "0.22 to 3.12 MHz"
+		(exclude_from_sim no)
+		(at 208.28 69.85 0)
+		(effects
+			(font
+				(size 2.2 2.2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "d8bdfd09-c3d2-b28d-7991-67e20de7c185")
+	)
+	(text "bench."
+		(exclude_from_sim no)
+		(at 25.4 152.4 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left bottom)
+		)
+		(uuid "d93a4484-4ae7-35cb-df7f-8c25cc6cc4eb")
+	)
+	(text "clock > receiver 1, receiver 2"
+		(exclude_from_sim no)
+		(at 35.56 224.79 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left bottom)
+		)
+		(uuid "d9d1d809-c256-bef0-0fa2-ad71ac455afb")
+	)
+	(text "It is sent away"
+		(exclude_from_sim no)
+		(at 25.4 144.78 0)
+		(effects
+			(font
+				(size 2.24 2.24)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "db28c0fb-5004-c3ae-d78d-d82f3c65d16c")
+	)
+	(text "clock > receiver 2"
+		(exclude_from_sim no)
+		(at 35.56 217.17 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left bottom)
+		)
+		(uuid "dd38761d-0ce0-6f92-a0c3-db0cb37a4369")
+	)
+	(text "First by two converters that waste little, then by three small regulators that are quiet. All converters keep"
+		(exclude_from_sim no)
+		(at 25.4 72.39 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left bottom)
+		)
+		(uuid "df1072d8-0e94-c3d2-7c6a-74366f981f32")
+	)
+	(text "sheet: ethernet"
+		(exclude_from_sim no)
+		(at 200.66 144.78 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(italic yes)
+			)
+			(justify right bottom)
+		)
+		(uuid "e12dfdd7-10c5-5692-5b39-ab39fd7dfcab")
+	)
+	(text "A satellite receiver, a motion sensor and the autopilot's own words are written down by the same count of"
+		(exclude_from_sim no)
+		(at 25.4 135.89 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left bottom)
+		)
+		(uuid "e1ee099a-3a73-c5d0-1c9a-b0345b819020")
+	)
+	(text "clock > receiver 1, receiver 2"
+		(exclude_from_sim no)
+		(at 218.44 217.17 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left bottom)
+		)
+		(uuid "e3cb3311-f449-037e-25db-74bc6be2e2a3")
+	)
+	(text "ADC_CSA"
+		(exclude_from_sim no)
+		(at 17.78 198.12 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "e3cf371c-1b1d-3ea9-8201-5e87e7a93988")
+	)
+	(text "25.7 MB/s"
+		(exclude_from_sim no)
+		(at 208.28 74.93 0)
+		(effects
+			(font
+				(size 2.2 2.2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "e63eb4ff-2edf-09a0-02ad-3e8ec8a74f38")
+	)
+	(text "TDI"
+		(exclude_from_sim no)
+		(at 200.66 198.12 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "e6dc66ae-6490-50f9-0078-604ff71f0079")
+	)
+	(text "6"
+		(exclude_from_sim no)
+		(at 17.78 119.38 0)
+		(effects
+			(font
+				(size 3 3)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "e8a429db-7593-e770-3097-b7945002919a")
+	)
+	(text "head > receiver 2"
+		(exclude_from_sim no)
+		(at 127 201.93 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left bottom)
+		)
+		(uuid "eb0bee59-892f-2877-f89f-29b857b01018")
+	)
+	(text "head > monitor"
+		(exclude_from_sim no)
+		(at 218.44 209.55 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left bottom)
+		)
+		(uuid "eb83e5a6-3c5c-6064-2de7-83c569555d0d")
+	)
+	(text "the filter before each converter, against what would fold back into the"
+		(exclude_from_sim no)
+		(at 271.78 83.82 0)
+		(effects
+			(font
+				(size 2.2 2.2)
+			)
+			(justify left bottom)
+		)
+		(uuid "f2adca58-3db7-862f-3f10-17ce55794053")
+	)
+	(text "battery, monitor"
+		(exclude_from_sim no)
+		(at 127 209.55 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left bottom)
+		)
+		(uuid "f42afb76-0fb5-b098-13df-9e9d6f7ab558")
+	)
+	(text "Six volts become five supplies"
+		(exclude_from_sim no)
+		(at 25.4 68.58 0)
+		(effects
+			(font
+				(size 2.24 2.24)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "fd01a857-83df-c8fd-3995-1a2c6dd446ad")
+	)
+	(text "3"
+		(exclude_from_sim no)
+		(at 17.78 81.28 0)
+		(effects
+			(font
+				(size 3 3)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "fd58f8c6-a4ae-78ae-4598-6a8e9ca7954e")
+	)
+	(text "Q2P/N"
+		(exclude_from_sim no)
+		(at 109.22 217.17 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "ffbeb785-06c9-50d1-e369-99ec82556b68")
+	)
+	(text_box "CARE\nwhat breaks something, or makes the radar lie, if it is ignored"
+		(exclude_from_sim no)
+		(at 306.07 165.1 0)
+		(size 86.36 7.62)
+		(margins 0.9525 0.9525 0.9525 0.9525)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill
+			(type color)
+			(color 255 218 218 1)
+		)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left top)
+		)
+		(uuid "310c2c0c-e9c2-4c6a-a116-985b827ced59")
+	)
+	(text_box "WHY THE RADAR IS TWO BOARDS AND NOT ONE\nEverything that depends on the radio band is on the head, and everything that\ndoes not is here. A head for another band, 10 GHz say, then fits on this same\nboard, and each half can be tried without the other. Between them stands one\nconnector and no cable: what comes loose in the air is what was plugged by hand."
+		(exclude_from_sim no)
+		(at 17.78 228.6 0)
+		(size 135.89 17.78)
+		(margins 0.9525 0.9525 0.9525 0.9525)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill
+			(type color)
+			(color 219 234 254 1)
+		)
+		(effects
+			(font
+				(size 1.9 1.9)
+			)
+			(justify left top)
+		)
+		(uuid "3e534c56-df3f-7d58-4697-ef324f76b3c6")
+	)
+	(text_box "WHY\nwhy it is done this way, and what else was thought of"
+		(exclude_from_sim no)
+		(at 208.28 148.59 0)
+		(size 74.93 7.62)
+		(margins 0.9525 0.9525 0.9525 0.9525)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill
+			(type color)
+			(color 219 234 254 1)
+		)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left top)
+		)
+		(uuid "4a09ad8e-42cd-1fd5-b945-448a04dbae80")
+	)
+	(text_box "- Not on a flight pack: 12 V from a bench supply\n  with its limit at 0.3 A.\n- The head stays off until every supply here has\n  been measured.\n- Pin 40 of J2 is the battery, whenever the battery\n  is in.\n- Drive nothing into J7, J8 or J2 while the board is\n  off.\n- USB does not feed it.\n- docs/BRINGUP_DIGITIZER.md has the first eleven\n  steps, and what each should show."
+		(exclude_from_sim no)
+		(at 297.18 195.58 0)
+		(size 81.28 34.29)
+		(margins 0.9525 0.9525 0.9525 0.9525)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill
+			(type color)
+			(color 255 218 218 1)
+		)
+		(effects
+			(font
+				(size 1.8 1.8)
+			)
+			(justify left top)
+		)
+		(uuid "50861e99-6dae-f98f-cd0b-764eec28b505")
+	)
+	(text_box "ON THE WIRE\nwhat a probe should find there: level, frequency, impedance\n(computed: nothing is measured yet)"
+		(exclude_from_sim no)
+		(at 208.28 165.1 0)
+		(size 82.55 10.16)
+		(margins 0.9525 0.9525 0.9525 0.9525)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill
+			(type color)
+			(color 222 245 222 1)
+		)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left top)
+		)
+		(uuid "a7e21087-5f7f-5c77-7d80-07f1b46b2d9f")
+	)
+	(text_box "WHAT AND HOW MUCH\nwhat a part is, and what its values were chosen for"
+		(exclude_from_sim no)
+		(at 306.07 148.59 0)
+		(size 72.39 7.62)
+		(margins 0.9525 0.9525 0.9525 0.9525)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill
+			(type color)
+			(color 255 255 194 1)
+		)
+		(effects
+			(font
+				(size 1.6 1.6)
+			)
+			(justify left top)
+		)
+		(uuid "c8c24c63-3e50-d149-069c-36ddd3bfefad")
+	)
+	(text_box "WHY A RADAR IS MOSTLY A CLOCK\nAn image is a sum over thousands of sweeps, taken in step. So the same\ncrystal starts the sweep, takes the samples, and dates every fix of the\npath. If it runs a little fast, everything here runs fast together."
+		(exclude_from_sim no)
+		(at 157.48 228.6 0)
+		(size 120.65 13.97)
+		(margins 0.9525 0.9525 0.9525 0.9525)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill
+			(type color)
+			(color 219 234 254 1)
+		)
+		(effects
+			(font
+				(size 1.9 1.9)
+			)
+			(justify left top)
+		)
+		(uuid "fdf9f3c6-7fda-6641-19f3-e0c909b02984")
+	)
+)
