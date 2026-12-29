@@ -2239,3 +2239,13 @@ ABM8-272-T3 is still oversold, with a substitute that two other boards took. Whe
 - **The sold-out crystal in that message:** neither of our boards uses it. The digitizer's own 12 MHz crystal has over 370,000 free.
 
 The digitizer files from 00:38 today are still the ones to use. The open decision is still whether to buy the four scarce parts, about $47, into your JLCPCB library.
+
+## Prompt 40 (2026-12-28, 18:32)
+
+> Push on the DroneSAR designs as much you you can until around 2pm pacific time tomorrow. Do simulations and optimizations and checks of all assumptions, from the conceptual level, through the circuit and component choices, down to the layout and 3D electromagnetic simulation. Make sure that the way the circuit accomplishes is goal is clear in the README.md. I'll use three tutorials in the README.md and things linked from it in a presentation to quantum physicists and radio astronomers interested in the problem that this solves, along with building interesting electronics for radio astronomy and quantum physics in general. This is especially true of the diagrams and snimations, so make those clear and presentation quality.
+
+While it was being worked on (18:45 and 18:52):
+
+> The diagrams and renderings will go directly into my presentation.
+
+> I want to use the diagrams to walk people through the method in general, and how this PCB is optimized to implement it in particular.
