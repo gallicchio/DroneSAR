@@ -149,7 +149,7 @@ and so are several of the loads.
 6. A pin that is only read is an `input`, never an `inout` left alone or assigned a plain `1'bz`: yosys ties such a bit to 0, and the FPGA then drives the pin low. The build
    stops on it with `gateware/check_inout.py`, as the head's does. (Found on ECP5-2ADC-2DAC, 2026-12-24; tried here with the same yosys)
 7. After `HEAD_EN` the head's lines wait 30 ms. After an overvoltage the head's switch raises no flag: take `HEAD_EN` low and lift it again.
-8. `ETH_RST` low for 10 ms, then 50 ms before the first word. The gigabit lines need `SLEWRATE=FAST`. **The chip's straps already put 2 ns on both clocks** (TXDLY and RXDLY high): send clock and
+8. `ETH_RST` low for 10 ms by the FPGA (R4031 with C4031 alone hold it for 4.4 only, where the chip's sheet asks 10), then 110 ms before its registers are touched, C4031's 5 ms and the sheet's window of 100 among them. The gigabit lines need `SLEWRATE=FAST`. **The chip's straps already put 2 ns on both clocks** (TXDLY and RXDLY high): send clock and
    data edge on edge, and never shift the received clock by 2 ns again. What the receiving side wants is a small delay of the data, for the FPGA's own clock tree, as on ECP5-2ADC-2DAC (its REVB row 9).
 9. No pull-up on `IMU_INT1`: the motion sensor reads that pin as it wakes. At most 8 global clocks.
 10. The headers J7 and J8 are not on the FPGA's top side: drive nothing into them while the board is off.

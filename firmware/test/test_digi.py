@@ -51,7 +51,7 @@ def part_start(r):
     w, d, b = r.w, r.d, r.bus
     need(w.x(3) & 0xF == 0 and w.x(4) & 0x1FF == 0, "something is on after power-on")
     need((b.read(0x0224), b.read(0x0220)) == (0x0004, 0xA3123456) and d.state()["own_address"], "the board's address: %04X %08X" % (b.read(0x0224), b.read(0x0220)))
-    need(9900 <= w.x(7, 0) <= 10200, "the Ethernet chip's reset: %d ns, thousandths of the real one" % w.x(7, 0))
+    need(10000 <= w.x(7, 0) <= 10200, "the Ethernet chip's reset: %d ns, thousandths of the real one" % w.x(7, 0))
     need(b.read(0x0238) & 1 == 0, "a clock is believed that nobody has switched on")
     try:
         b.read(0x0100)
@@ -78,6 +78,7 @@ def part_start(r):
         need(False, "the head's bus was used without a head")
     except BusError:
         pass
+    need(105_000 <= w.x(7, 4) <= 115_000, "the Ethernet chip's registers open %d ns after its reset, thousandths of the real ones" % w.x(7, 4))
     need(d.mdio_read(1, 2) == 0x001C and d.mdio_read(1, 3) == 0xC916, "the Ethernet chip is not who it is: %04X %04X" % (d.mdio_read(1, 2), d.mdio_read(1, 3)))
     d.mdio_write(1, 9, 0xA55A)
     need(d.mdio_read(1, 9) == 0xA55A == w.x(13, 9) and d.mdio_read(2, 9) == 0xFFFF, "MDIO written and read back")
@@ -385,6 +386,7 @@ PARTS = {k[5:]: v for k, v in list(globals().items()) if k.startswith("part_")}
 FAULTS = [
     ("start", "house", "the last two bytes of the address left out", "8'hFA + {4'd0, ms_n, 1'b0}", "8'hFA + {5'd0, ms_n}"),
     ("start", "i2c_reg", "the second byte read is answered", "~(rd && k == 3'd2)", "1'b0"),
+    ("start", "house", "the Ethernet chip's registers opened too early", "up >= 7'd120", "up >= 7'd62"),
     ("start", "house", "MDIO not let go for the answer", "if (m_rd && m_n >= 7'd45) mdio_low <= 1'b0;", ""),
     ("chain", "adc9251", "the channels exchanged", "swap ? {v[14:0], v[29:15]} : v", "swap ? v : {v[14:0], v[29:15]}"),
     ("chain", "adc9251", "taken at the other edge", "wire [29:0] v = fall ? n : p;", "wire [29:0] v = fall ? p : n;"),

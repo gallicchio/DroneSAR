@@ -78,7 +78,7 @@ module tb_digi;
         .IMU_SCK(isck), .IMU_SDI(isdi), .IMU_CS(ics), .IMU_SDO(isdo), .IMU_INT1(iint), .LED1(), .LED2(), .LED3(), .LED4());
 
     // ---- watching
-    real t_up [0:2], high [0:2], per [0:2], t_rst = 0, t_v = 0, t_line = 0, t_pa = 0, t_off = 0, t_en = 0, t_ok = 0;
+    real t_up [0:2], high [0:2], per [0:2], t_rst = 0, t_reg = 0, t_v = 0, t_line = 0, t_pa = 0, t_off = 0, t_en = 0, t_ok = 0;
     integer k, moved = 0, tests = 0;
     initial for (k = 0; k < 3; k = k + 1) begin t_up[k] = 0; high[k] = 0; per[k] = 0; end
     wire [2:0] sy = {sync1, sync3, sync6};
@@ -88,6 +88,7 @@ module tb_digi;
         always @(negedge sy[g]) high[g] = $realtime - t_up[g];
     end endgenerate
     always @(posedge eth_rst) t_rst = $realtime;
+    always @(posedge dut.u_house.eth_ready) t_reg = $realtime;
     always @(posedge v6h) begin t_v = $realtime; t_line = 0; end
     wire any = sck | mosi | pll_le | att_le | ramp_trig | pa_en | cal_chop | tx0 | tx1;
     integer early = 0;
@@ -108,7 +109,7 @@ module tb_digi;
             4: w.xr = {early[15:0], 7'd0, sck, mosi, pll_le, att_le, ramp_trig, pa_en, cal_chop, tx1, tx0};
             5: w.xr = (arg == 0) ? head.n_viol : head.viol[arg];
             6: begin k = $rtoi(high[arg] + 0.5); w.xr = $rtoi(per[arg] + 0.5); w.xr = w.xr | (k << 16); end
-            7: w.xr = $rtoi(arg == 0 ? t_rst : arg == 1 ? t_line - t_v : arg == 2 ? t_off - t_pa : t_ok - t_en);
+            7: w.xr = $rtoi(arg == 0 ? t_rst : arg == 1 ? t_line - t_v : arg == 2 ? t_off - t_pa : arg == 3 ? t_ok - t_en : t_reg - t_rst);
             8: w.xr = arg[9] ? ub.act[arg[8:0]] : ua.act[arg[8:0]];
             9: here = arg[0];
             10: begin ua.late = arg / 10.0; ub.late = arg / 10.0; end
