@@ -2259,3 +2259,7 @@ And at 19:50, with a correction a minute later:
 And at 19:52:
 
 > Maybe less in the way of detailed stimulated results, and more in the way of Tutorial educational explanations for people learning about these techniques for the first time. This PCB can serve there mostly to give those tutorials specific numbers and a specific destination.
+
+At about 21:37:
+
+> Continue as Opus 5.6
