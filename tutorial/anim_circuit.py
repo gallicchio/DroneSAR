@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""The second tutorial's films: python3 tutorial/anim_circuit.py [air mixer delay arrow lock bits chord]  -> docs/images/circuit/<name>.gif and docs/slides/<name>.mp4 (a minute each).
-One film for each idea that a reader needs who meets these techniques for the first time: the air as a delay line; a mixer multiplies; one distance, one pitch; two mixers
+"""The second tutorial's films: python3 tutorial/anim_circuit.py [air first mixer delay arrow lock bits chord]  -> docs/images/circuit/<name>.gif and docs/slides/<name>.mp4 (a minute each).
+One film for each idea that a reader needs who meets these techniques for the first time: the air as a delay line; amplify first; a mixer multiplies; one distance, one pitch; two mixers
 make an arrow; a loop makes the sweep exact; from volts to numbers; a chord taken apart. Where a wave is drawn slower than it is, or made up for the picture, the film says so.
 The numbers are tutorial/circuit_numbers.py's, as in the stills of fig_circuit.py. COMPUTED, NOT MEASURED."""
 import math
@@ -685,7 +685,90 @@ def chord(frames=190):
     return out
 
 
-ALL = dict(air=air, mixer=mixer, delay=delay, arrow=arrow, lock=lock, bits=bits, chord=chord)
+def first(frames=150):
+    """Why the first part of a receiver is an amplifier. The echo and the noise are followed through the receiver as built, and through the same parts without the amplifier.
+    Every stage adds noise of its own; behind gain it hardly shows. The stages and their figures are sim/level_plan.py's (the data sheets' typical values)."""
+    import level_plan as L
+    kTB = N.dbm(N.B.K * N.B.T0 / R.T)                    # the noise of a warm source in the band of one sweep, 1 kHz
+    echo = corner_dbm()
+    built = [(s[0], s[1], s[2]) for s in L.RX]
+    names = ["at the jack", "filter", "amplifier", "balun", "mixer"]
+    bare = [built[0], built[1], ("no amplifier", 0.0, 0.0), built[3], built[4]]
+
+    def walk(stages):
+        """[(echo dBm, noise dBm)] after each stage, the jack's own loss counted with the filter's."""
+        s, n, out = echo, kTB, [(echo, kTB)]
+        for k, (_, gain, nf) in enumerate(stages):
+            n = 10 * math.log10(10 ** ((n + gain) / 10) + (10 ** (nf / 10) - 1) * 10 ** ((kTB + gain) / 10))
+            s += gain
+            if k:                                         # the jack and its line are drawn with the filter: one step
+                out.append((s, n))
+        return out
+
+    A_, B_ = walk(built), walk(bare)
+    fig = plt.figure(figsize=(12.8, 7.2), dpi=D.DPI)
+    G.head(fig, "Amplify first: every stage adds noise, and behind gain it hardly shows",
+           "The echo and the noise in one sweep, followed through a receiver. What counts is the gap between them. A loss before the first amplifier closes it; a loss after does not.", x=0.03)
+    state = fig.text(0.03, 0.853, "", fontsize=12.5, weight="semibold", color=ECHO, va="center")
+    panels = []
+    for j, (title, data) in enumerate((("this board: the amplifier comes first", A_), ("the same parts without the amplifier", B_))):
+        ax = fig.add_axes((0.075 + j * 0.485, 0.135, 0.41, 0.60))
+        ax.set_xlim(-0.35, 4.95), ax.set_ylim(-152, -62)
+        ax.set_xticks(range(5)), ax.set_xticklabels(names if j == 0 else names[:2] + ["(none)"] + names[3:], fontsize=10.5)
+        ax.set_title(title, loc="left", fontsize=11.5, weight="semibold", pad=9)
+        if j == 0:
+            ax.set_ylabel("power, dBm (noise: in the 1 kHz of one sweep)")
+        else:
+            ax.set_yticklabels([])
+        e_line, = ax.plot([], [], color=ECHO, lw=2.8, marker="o", ms=7)
+        n_line, = ax.plot([], [], color=BITS, lw=2.8, marker="o", ms=7)
+        gap = ax.annotate("", xy=(0, 0), xytext=(0, 1), arrowprops=dict(arrowstyle="<->", color=INK, lw=1.3, shrinkA=0, shrinkB=0))
+        gap_text = ax.text(0, 0, "", fontsize=12, weight="semibold", color=INK, ha="left", va="center")
+        ax.text(-0.25, data[0][0] + 3.5, "the echo", color=ECHO, fontsize=10.5, ha="left", va="bottom")
+        ax.text(-0.25, data[0][1] - 3.5, "the noise", color=BITS, fontsize=10.5, ha="left", va="top")
+        panels.append((ax, e_line, n_line, gap, gap_text, data))
+    words = [
+        "At the jack the echo stands %.0f dB over the noise that every warm thing sends. No receiver can do better than keep that." % (echo - kTB),
+        "A filter first, against other people's transmitters. It loses %.1f dB of the echo, and the noise does not fall with it." % -(built[0][1] + built[1][1]),
+        "Left, the amplifier: echo and noise go up together by %.1f dB, and it adds %.2f dB of noise of its own. Right, nothing." % (built[2][1], built[2][2]),
+        "The balun, a small transformer, loses %.0f dB. Behind the amplifier both fall together. Without it, only the echo falls." % -built[3][1],
+        "The mixer is a noisy part: %.1f dB. Seen through %.1f dB of gain that hardly shows. With no gain before it, it is nearly all of the loss." % (built[4][2], built[2][1]),
+    ]
+    lost = [(A_[0][0] - A_[0][1]) - (d[-1][0] - d[-1][1]) for d in (A_, B_)]
+    final = "In all: %.1f dB of the gap lost with the amplifier first, %.1f dB without. For the same image, the second would have to send %.0f times the power." % (
+        lost[0], lost[1], 10 ** ((lost[1] - lost[0]) / 10))
+    out = []
+
+    def show(pos, text):
+        k, f = int(pos), pos - int(pos)
+        for ax, e_line, n_line, gap, gap_text, data in panels:
+            xs = list(range(k + 1)) + ([k + f] if f > 0 else [])
+            es = [d[0] for d in data[:k + 1]] + ([data[k][0] + f * (data[k + 1][0] - data[k][0])] if f > 0 else [])
+            ns = [d[1] for d in data[:k + 1]] + ([data[k][1] + f * (data[k + 1][1] - data[k][1])] if f > 0 else [])
+            e_line.set_data(xs, es), n_line.set_data(xs, ns)
+            gap.xy = (xs[-1] + 0.16, ns[-1])
+            gap.set_position((xs[-1] + 0.16, es[-1]))
+            gap_text.set_position((xs[-1] + 0.22, (es[-1] + ns[-1]) / 2))
+            gap_text.set_text("%.1f dB" % (es[-1] - ns[-1]))
+        state.set_text(text)
+        out.append(D.shot(fig))
+
+    per = (frames - 30) // 5
+    for _ in range(per):
+        show(0.0, words[0])
+    for k in range(4):
+        for m in np.linspace(0, 1, 10)[1:]:
+            show(k + 0.5 - 0.5 * math.cos(math.pi * m), words[k + 1])
+        for _ in range(per - 9):
+            show(k + 1.0, words[k + 1])
+    for _ in range(30):
+        show(4.0, final)
+    plt.close(fig)
+    D.gif("first", out, fps=12, colours=64, dither="none", hold=36, folder=OUT)
+    return out
+
+
+ALL = dict(air=air, first=first, mixer=mixer, delay=delay, arrow=arrow, lock=lock, bits=bits, chord=chord)
 
 if __name__ == "__main__":
     for n in sys.argv[1:] or ALL:

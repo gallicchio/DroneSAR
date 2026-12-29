@@ -40,7 +40,7 @@ a number and a place to go. Every picture and film in them is made by a script f
 | | asks | answers |
 |---|---|---|
 | **1. [How a flight becomes an image](#how-a-flight-becomes-an-image)** | the method: how can an antenna 9 cm wide make a picture as sharp as one of 80 m? | waves, echoes, tones, phases, and the sum that focuses them |
-| **2. [How the circuit does it](#how-the-circuit-does-it)** | what must electronics do for that method to work? | first [seven ideas, a film each](#seven-ideas-before-any-detail): a delay line of air, a mixer, a pitch for each distance, an arrow from two mixers, a loop, numbers, a chord taken apart. Then the design: a sweep held to a clock, a receiver that hears a tenth of a picowatt beside its own transmitter, one clock for everything |
+| **2. [How the circuit does it](#how-the-circuit-does-it)** | what must electronics do for that method to work? | first [eight ideas, a film each](#the-ideas-before-any-detail): a delay line of air, an amplifier before all else, a mixer, a pitch for each distance, an arrow from two mixers, a loop, numbers, a chord taken apart. Then the design: a sweep held to a clock, a receiver that hears a tenth of a picowatt beside its own transmitter, one clock for everything |
 | **3. [How the board is made for it](#how-the-board-is-made-for-it)** | why does each part stand where it stands? | the same circuit as copper: lines, ground, shields, heat, and the field solver's word on each |
 
 If you build receivers for a telescope or read out qubits, [a short section after the third](#for-radio-astronomers-and-for-quantum-physicists) says what this radar is in your words.
@@ -282,14 +282,14 @@ numpy and numba and leaves the raw I/Q samples in a file: take the phase away, b
 
 ## How the circuit does it
 
-*The second tutorial: the same radar as electronics. **It begins with seven ideas, a film for each, for a reader who has met none of them.** After those come seven sections for a
+*The second tutorial: the same radar as electronics. **It begins with eight ideas, a film for each, for a reader who has met none of them.** After those come seven sections for a
 reader who designs: every stage with its numbers and the choice behind it. The colours go on from the first tutorial: blue is the sweep, orange its echoes, green their
 difference, which is the tone; violet is the clock. The numbers are this board's, worked out from data sheets by the scripts named beside them;
 [`tutorial/anim_circuit.py`](tutorial/anim_circuit.py) makes the films and [`tutorial/fig_circuit.py`](tutorial/fig_circuit.py) the stills from the same scripts. Nothing is measured.*
 
-### Seven ideas, before any detail
+### The ideas, before any detail
 
-The radar does seven things, one after the other: six on the board and the seventh in a computer. Each is an idea that is far older than the board and is used far outside radar. The radar is here to give each of them a
+The radar does eight things, one after the other: seven on the board and the eighth in a computer. Each is an idea that is far older than the board and is used far outside radar. The radar is here to give each of them a
 number and a place to go. (Click a film for the same at full size, as it would go on a slide.)
 
 #### Idea 1. The air is a delay line
@@ -304,7 +304,23 @@ frequency says how long the piece was away**: 265 Hz for every nanosecond, 530 k
 The film shows a second thing: how little comes back. The wave spreads on the way out, and what the reflector returns of it spreads again. Of 100 mW sent, 0.13 pW arrives: less
 than a millionth of a millionth. The rest of the circuit is built round these two facts, a small difference of frequency to be taken and a very weak signal to take it from.
 
-#### Idea 2. A mixer multiplies, and multiplying subtracts frequencies
+*A word on units, since the rest of the page uses them.* Ratios like that are awkward to write, so engineers count them in decibels: 10 dB is ten times the power, 20 dB a
+hundred times, 3 dB twice, and where ratios multiply, decibels add. From what is sent down to what comes back is 119 dB. A power written in dBm is counted from one milliwatt:
+the 100 mW sent are +20 dBm, the echo is −99 dBm.
+
+#### Idea 2. Amplify first
+
+[![The echo and the noise followed through the receiver as built and through the same parts without the amplifier: the gap between them ends at 42 dB and at 27.5 dB](docs/images/circuit/first.gif)](docs/slides/first.mp4)
+
+A tenth of a picowatt is small, but small is not the trouble: an amplifier makes anything larger. The trouble is noise. Every warm thing sends a faint hiss at every frequency,
+the ground that the antenna looks at among them, and every part of a receiver adds some of its own. What counts is the gap between the echo and the noise, and no later stage can
+widen it again. So the order of the parts decides. An amplifier lifts the echo and the noise before it together, by 21.6 dB here, and adds very little itself. After it the gap is
+safe: whatever the next stages add is small beside noise that has already been made over a hundred times larger. The mixer is a noisy part, 15.5 dB. Behind the amplifier it and the
+small transformer before it cost 0.9 dB; without the amplifier the receiver would lose 17.5 dB of the gap where it now loses 2.9, and the same image would need 29 times the
+transmitter. **Whatever stands before the first amplifier costs its whole loss**: a filter, a line, a connector. That is why those are kept short on this board, and why a radio
+telescope puts its first amplifier at the feed and cools it.
+
+#### Idea 3. A mixer multiplies, and multiplying subtracts frequencies
 
 [![The oscillator's wave, the echo's wave, their product, and what a low-pass filter leaves of the product: a slow tone at the difference of the two frequencies](docs/images/circuit/mixer.gif)](docs/slides/mixer.mp4)
 
@@ -315,7 +331,7 @@ them for each period of the slow one. **This is the step that brings a signal fr
 can.** Radio astronomers call it heterodyning and every receiver of theirs does it; a lock-in amplifier does it at audio frequencies; the readout of a superconducting qubit does it
 with the same kind of part as this board's.
 
-#### Idea 3. One distance, one pitch
+#### Idea 4. One distance, one pitch
 
 [![A reflector moves away: its echo comes later and its tone climbs, while the transmitter's own tone stays at 1.3 kHz, under the filter](docs/images/circuit/delay.gif)](docs/slides/delay.mp4)
 
@@ -324,7 +340,7 @@ Fourier transform of the first tutorial takes the chord apart into distances. Th
 panel, and a little of what it sends goes straight across, a million times stronger than any echo. But that is only 5 ns late, so its tone is the lowest of all, 1.3 kHz, and a
 filter that passes high pitches and stops low ones removes it. **To sort by pitch is to sort by distance**, and two capacitors can do it.
 
-#### Idea 4. Two mixers make an arrow
+#### Idea 5. Two mixers make an arrow
 
 [![An arrow turns in the plane of I and Q while the two outputs are drawn out in time: for a reflector at 300 m, for one twice as far, and for the first one moved by half a wavelength](docs/images/circuit/arrow.gif)](docs/slides/arrow.mp4)
 
@@ -334,7 +350,7 @@ voltage at a single instant does not say whether the wave is strong and near its
 quarter of a period late. Their outputs are called I and Q. Take them as the two coordinates of a point, and the echo is an arrow: **its length is the echo's strength, its angle the
 echo's phase, and how fast it turns is the distance.** These are the arrows of the first tutorial. Here is where they are made.
 
-#### Idea 5. A loop makes the sweep exact
+#### Idea 6. A loop makes the sweep exact
 
 [![A phase-locked loop in three scenes: the oscillator alone drifts; the loop closed holds it at N times the clock; N stepped at every tick is the sweep](docs/images/circuit/lock.gif)](docs/slides/lock.mp4)
 
@@ -345,7 +361,7 @@ Then the oscillator's frequency is N times the clock's, whatever the weather. (N
 in a pattern whose average is the number wanted.) **To sweep, the chip changes N**, a little at every tick: 100,000 steps of 2.65 kHz in a millisecond, and the oscillator
 follows. This is a phase-locked loop. The same loop stands behind every local oscillator of a radio telescope and every microwave source in a quantum laboratory.
 
-#### Idea 6. From volts to numbers, and only the numbers worth keeping
+#### Idea 7. From volts to numbers, and only the numbers worth keeping
 
 [![A converter samples the tone 50 million times a second; the FPGA's filter removes what no echo can have made; then one sample in fifteen is kept](docs/images/circuit/bits.gif)](docs/slides/bits.mp4)
 
@@ -355,7 +371,7 @@ and 1.76 km away can only make tones from 0.22 to 3.12 MHz. So a chip of program
 wave that changes slowly is fully described by few points. **25.7 megabytes a second go to the recorder, and nothing that an echo could have made is lost.** From there on the radar
 is arithmetic.
 
-#### Idea 7. A chord taken apart
+#### Idea 8. A chord taken apart
 
 [![One reflector gives one tone and one peak; three give a sum that looks like nothing, and three peaks; two brought together become one below 0.57 m](docs/images/circuit/chord.gif)](docs/slides/chord.mp4)
 
@@ -367,14 +383,15 @@ there. Along the track there is no sweep to do this work, and that is where [the
 | the idea | the part that does it on this board | its number here |
 |---|---|---|
 | 1. the air as a delay line | two panels of four patches each, one to send and one to listen | 265 Hz of tone for each nanosecond of delay |
-| 2. multiplying | a mixer chip in each receiver (ADL5380) | 5.8 GHz comes down to 0.2 to 3 MHz |
-| 3. one distance, one pitch | two high-pass filters of one capacitor each | the leakage's tone 73 dB down, the echoes' untouched |
-| 4. an arrow from two mixers | the same chip: it holds both, and makes the quarter period itself | half a wavelength, 2.6 cm, is one turn |
-| 5. a loop | a synthesizer chip (LMX2491), an oscillator (HMC431), an op amp, a 50 MHz clock | 100,000 steps of 2.65 kHz in each sweep |
-| 6. volts to numbers | four converters (two AD9251) and an FPGA (ECP5) on the second board | 350 megabytes a second in, 25.7 out |
-| 7. a chord taken apart | the computer that reads the recording | cells of 0.57 m, from a sweep 265 MHz wide |
+| 2. amplify first | a low-noise amplifier at each receive jack (QPL9503), behind one small filter | 2.9 dB lost in all, where 17.5 would be without it |
+| 3. multiplying | a mixer chip in each receiver (ADL5380) | 5.8 GHz comes down to 0.2 to 3 MHz |
+| 4. one distance, one pitch | two high-pass filters of one capacitor each | the leakage's tone 73 dB down, the echoes' untouched |
+| 5. an arrow from two mixers | the same chip: it holds both, and makes the quarter period itself | half a wavelength, 2.6 cm, is one turn |
+| 6. a loop | a synthesizer chip (LMX2491), an oscillator (HMC431), an op amp, a 50 MHz clock | 100,000 steps of 2.65 kHz in each sweep |
+| 7. volts to numbers | four converters (two AD9251) and an FPGA (ECP5) on the second board | 350 megabytes a second in, 25.7 out |
+| 8. a chord taken apart | the computer that reads the recording | cells of 0.57 m, from a sweep 265 MHz wide |
 
-[The third tutorial](#how-the-board-is-made-for-it) follows the first six round the real copper, in a film of its own.
+[The third tutorial](#how-the-board-is-made-for-it) follows the first seven round the real copper, in a film of its own.
 
 ### The same, as a design
 
@@ -456,7 +473,7 @@ The receive panel stands 22 cm from the transmit panel, with a metal fence betwe
 ([`antenna/PANEL_NUMBERS.md`](antenna/PANEL_NUMBERS.md)), and that is still 62 dB more than comes back from the reflector. Without a remedy the leakage alone would take 61 % of the
 converter's range at 100 mW and nearly all of it at 250.
 
-The remedy is the method itself ([idea 3](#idea-3-one-distance-one-pitch), with its film). A mixer turns delay into pitch, 265 Hz for each nanosecond. The leakage is about 5 ns late and comes out at 1.3 kHz; the reflector's echo is 2 µs late
+The remedy is the method itself ([idea 4](#idea-4-one-distance-one-pitch), with its film). A mixer turns delay into pitch, 265 Hz for each nanosecond. The leakage is about 5 ns late and comes out at 1.3 kHz; the reflector's echo is 2 µs late
 and comes out at 530 kHz. **Two high-pass poles near 90 kHz take 73 dB off the one and 0.1 dB off the other.** A filter that works on pitch has sorted by distance: this is the
 same trick as the FFT of the first tutorial, done with two capacitors before the signal is ever a number.
 

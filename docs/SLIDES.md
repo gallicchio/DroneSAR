@@ -44,19 +44,20 @@ headline, and the small print in a corner says what kind of number it shows. **N
 |---|---|---|
 | <a href="images/board/five.png"><img src="images/board/five.png" width="300"></a> | Five things the method asks, the block that answers each, and where that block stands on the board. The hinge of the talk. | [PNG](images/board/five.png) 2560 × 1440<br>[SVG](slides/five.svg) |
 
-## 2a. The circuit's seven ideas, a film each, for a first meeting
+## 2a. The circuit's eight ideas, a film each, for a first meeting
 
-*The words for these are in [the page](../README.md#seven-ideas-before-any-detail).*
+*The words for these are in [the page](../README.md#the-ideas-before-any-detail).*
 
 | | says | files |
 |---|---|---|
 | <a href="images/circuit/air.gif"><img src="images/circuit/air.gif" width="300"></a> | Idea 1. The air is a delay line: a piece of the sweep keeps its frequency while the oscillator climbs on, and it spreads twice on the way. | [MP4](slides/air.mp4)<br>[GIF](images/circuit/air.gif) 1280 × 720 |
-| <a href="images/circuit/mixer.gif"><img src="images/circuit/mixer.gif" width="300"></a> | Idea 2. A mixer multiplies, and the product of two tones holds their difference: 5.8 GHz comes down to half a megahertz. | [MP4](slides/mixer.mp4)<br>[GIF](images/circuit/mixer.gif) 1280 × 720 |
-| <a href="images/circuit/delay.gif"><img src="images/circuit/delay.gif" width="300"></a> | Idea 3. One distance, one pitch: move the reflector away and its tone climbs, while the transmitter's own tone stays where it is, under the filter. | [MP4](slides/delay.mp4)<br>[GIF](images/circuit/delay.gif) 1280 × 660 |
-| <a href="images/circuit/arrow.gif"><img src="images/circuit/arrow.gif" width="300"></a> | Idea 4. Two mixers make an arrow: its length is the echo's strength, its angle the phase, its rate of turning the distance. | [MP4](slides/arrow.mp4)<br>[GIF](images/circuit/arrow.gif) 1280 × 720 |
-| <a href="images/circuit/lock.gif"><img src="images/circuit/lock.gif" width="300"></a> | Idea 5. A phase-locked loop: count the oscillator's waves against a clock and correct; step the count, and that is the sweep. | [MP4](slides/lock.mp4)<br>[GIF](images/circuit/lock.gif) 1280 × 720 |
-| <a href="images/circuit/bits.gif"><img src="images/circuit/bits.gif" width="300"></a> | Idea 6. From volts to numbers: sample, filter, and keep the one measurement in fifteen that says it all. | [MP4](slides/bits.mp4)<br>[GIF](images/circuit/bits.gif) 1280 × 720 |
-| <a href="images/circuit/chord.gif"><img src="images/circuit/chord.gif" width="300"></a> | Idea 7. A chord taken apart: a Fourier transform turns the sum of many tones into a list of distances, in cells of 0.57 m that the sweep's width sets. | [MP4](slides/chord.mp4)<br>[GIF](images/circuit/chord.gif) 1280 × 720 |
+| <a href="images/circuit/first.gif"><img src="images/circuit/first.gif" width="300"></a> | Idea 2. Amplify first: every stage adds noise, and behind gain it hardly shows. With the amplifier first the receiver loses 2.9 dB of the gap between echo and noise; without it, 17.5. | [MP4](slides/first.mp4)<br>[GIF](images/circuit/first.gif) 1280 × 720 |
+| <a href="images/circuit/mixer.gif"><img src="images/circuit/mixer.gif" width="300"></a> | Idea 3. A mixer multiplies, and the product of two tones holds their difference: 5.8 GHz comes down to half a megahertz. | [MP4](slides/mixer.mp4)<br>[GIF](images/circuit/mixer.gif) 1280 × 720 |
+| <a href="images/circuit/delay.gif"><img src="images/circuit/delay.gif" width="300"></a> | Idea 4. One distance, one pitch: move the reflector away and its tone climbs, while the transmitter's own tone stays where it is, under the filter. | [MP4](slides/delay.mp4)<br>[GIF](images/circuit/delay.gif) 1280 × 660 |
+| <a href="images/circuit/arrow.gif"><img src="images/circuit/arrow.gif" width="300"></a> | Idea 5. Two mixers make an arrow: its length is the echo's strength, its angle the phase, its rate of turning the distance. | [MP4](slides/arrow.mp4)<br>[GIF](images/circuit/arrow.gif) 1280 × 720 |
+| <a href="images/circuit/lock.gif"><img src="images/circuit/lock.gif" width="300"></a> | Idea 6. A phase-locked loop: count the oscillator's waves against a clock and correct; step the count, and that is the sweep. | [MP4](slides/lock.mp4)<br>[GIF](images/circuit/lock.gif) 1280 × 720 |
+| <a href="images/circuit/bits.gif"><img src="images/circuit/bits.gif" width="300"></a> | Idea 7. From volts to numbers: sample, filter, and keep the one measurement in fifteen that says it all. | [MP4](slides/bits.mp4)<br>[GIF](images/circuit/bits.gif) 1280 × 720 |
+| <a href="images/circuit/chord.gif"><img src="images/circuit/chord.gif" width="300"></a> | Idea 8. A chord taken apart: a Fourier transform turns the sum of many tones into a list of distances, in cells of 0.57 m that the sweep's width sets. | [MP4](slides/chord.mp4)<br>[GIF](images/circuit/chord.gif) 1280 × 720 |
 
 ## 2b. The circuit as a design: how the method becomes electronics
 
