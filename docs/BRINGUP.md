@@ -173,7 +173,7 @@ lands with only solder mask over them, so measure to ground **before the frames 
 | the synthesizer's reference | across R103 | 300 ohm or somewhat less: as before | 0 |
 
 **Does the power amplifier hear itself under its cover?** The transmitter's cover first, before the other two. Under it is a box that rings at about 7.0 GHz by the field solver, where the amplifier still has 16 dB of
-gain; without absorber its own output comes back to it somewhere between 13 dB short of what makes an oscillator and 4 dB more than it takes ([the report](reviews/2026-12-28-field.md), section 3.5). So stick a piece of the absorber sheet, 36 by 23 mm, to
+gain; without absorber its own output comes back to it somewhere between 13 dB short of what makes an oscillator and 6 dB more than it takes ([the report](reviews/2026-12-28-field.md), section 3.5). So stick a piece of the absorber sheet, 36 by 23 mm, to
 the inside of that cover, and one to the inside of the receivers'. Then, with loads on both jacks, the 30 dB attenuator before the analyzer, the oscillator standing still at 5787.5 MHz, TX_SEL 01 and the attenuator at 31.75 dB (`h.tune(5787.5e6)`, `h.carrier("H", 30)`):
 
 | | look for |

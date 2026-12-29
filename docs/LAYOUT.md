@@ -94,7 +94,7 @@ after the first tests; the covers snap on and off.
   [`sim/can_modes.py`](../sim/can_modes.py), with the parts in it: 7.0 GHz for the larger, 7.9 for the smaller. The next size up would ring at the sweep's upper edge. (Until 2026-12-29 this said 6.7 and 7.6: the parts under the
   cover were a guess. Two shields solved in 3D have set it right.)
 - **The transmitter's cover gets a sheet of absorber inside.** A ring outside the sweep is only half of the question; the other half is whether the amplifier under the cover still has gain there. The power
-  amplifier has 16 dB at 7.0 GHz, where the whole shield rings when it is solved in 3D, and without a sheet it stands between 13 dB short of oscillating and 4 dB over. A tenth of a millimetre of iron-filled rubber stuck to the cover
+  amplifier has 16 dB at 7.0 GHz, where the whole shield rings when it is solved in 3D, and without a sheet it stands between 13 dB short of oscillating and 6 dB over. A tenth of a millimetre of iron-filled rubber stuck to the cover
   ends the ring: 21 dB short at worst. No copper changes for it. The receivers' cover gets a piece of the same sheet, for good measure; the buffer's needs none ([the report](reviews/2026-12-28-field.md), section 3.5; solved, not measured).
 - **The lines go under the wall.** The frame's foot is cut away every 6 mm; each notch is 3 mm wide and 0.5 mm high. RF lines cross there on the top. Slow lines cross on
   inner layers, so none needs a filter at the wall.

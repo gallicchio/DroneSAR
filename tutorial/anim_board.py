@@ -810,15 +810,16 @@ def threshold():
     g_wet = sheet["loop"][1] - sheet["back"]          # the amplifier's gain at the frequency that is the worst one now, lower than the box's own ring
     db = lambda v: "\u2212%.1f dB" % -v if v < 0 else "+%.1f dB" % v                        # noqa: E731
     scenes = [
-        (left[0], "1  A little of the amplifier's output comes back to its input by way of the box, and goes round again. Less than half is left each time: it dies.", g_typ, best["back"], "of the power is left after a trip"),
-        (left[1], "2  At \u221240 \u00b0C the amplifier gives more. Now all of it can be left, trip after trip. This is the threshold.", g_cold, best["back"], "of the power is left after a trip"),
-        (left[2], "3  The filter behind it sends a part back too. Now each trip can add, until the amplifier has no more to give. With light: a laser.", g_typ, real["back"], "of the power after a trip"),
+        (left[0], "1  A little of the amplifier's output comes back to its input by way of the box, and goes round again. Two thirds are left each time: it dies.", g_typ, best["back"], "of the power is left after a trip"),
+        (left[1], "2  In the cold the amplifier gives more. At 100 % a wave would never die: the threshold. This is past it, and grows until there is no more to give.", g_cold, best["back"], "of the power is left after a trip"),
+        (left[2], "3  The filter behind it sends a part back too. Now even a warm amplifier can pass the threshold. With light this is a laser.", g_typ, real["back"], "of the power after a trip"),
         (left[3], "4  A thin sheet full of magnetic powder under the lid eats the ringing. Of a wave next to nothing is left after one trip, even in the cold.", g_wet, sheet["back"], "of the power is left after a trip")]
     for no, (x, words, g, back, tail) in enumerate(scenes):
         for b in bars:
             b.set_height(0)
-        most.set_visible(no == 2), most_name.set_visible(no == 2), rubber.set_visible(no == 3), rubber_name.set_visible(no == 3)
-        c.set_ylim(0, 4.35 if no == 2 else 1.09), c.set_yticks([0, 1, 2, 3, 4] if no == 2 else [0, 0.25, 0.5, 0.75, 1])
+        grows = x > 1
+        most.set_visible(grows), most_name.set_visible(grows), rubber.set_visible(no == 3), rubber_name.set_visible(no == 3)
+        c.set_ylim(0, 4.35 if grows else 1.09), c.set_yticks([0, 1, 2, 3, 4] if grows else [0, 0.25, 0.5, 0.75, 1])
         gain.set_text("\u00d7 %s" % ("%.0f" % 10 ** (g / 10) if g < 30 else "{:,.0f}".format(round(10 ** (g / 10), -2))))
         sums.set_text("the amplifier: %s\nthe way back through the box: %s" % (db(g), db(back)) + ("\n(the worst is at %.1f GHz now)" % sheet["ring"] if no == 3 else ""))
         keep.set_text(("%.0f %% " % (100 * x) if x > 0.02 else "%.1f %% " % (100 * x)) + tail)
@@ -840,7 +841,7 @@ def threshold():
             if no == 3 and k >= 3:
                 break
         for _ in range(max(6, want - n)):
-            show(size, words, trips, 0 if no != 2 else (n % each) / each)
+            show(size, words, trips, 0 if not grows else (n % each) / each)
             n += 1
     plt.close(fig)
     D.gif("threshold", out, fps=12, colours=64, dither="none", hold=30, folder=FB.OUT)

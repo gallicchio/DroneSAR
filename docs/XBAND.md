@@ -338,6 +338,64 @@ of them needs the head: the lines and launches of its stack-up, its divider and 
 first, as two boards: a coupon on the head's own six layers, and the X-band panel on RO4350B. A board ordered at JLCPCB is on the
 bench in two to three weeks (my estimate, not a quote), so both can be measured in February or March, with time for a second try. The head itself should be on the bench in April to have the analyzer on its ports. [TO_FETCH.md](TO_FETCH.md) has the rest.
 
+## The coupon
+
+*Drawn on 2026-12-29: [`xband/`](../xband/). Computed; nothing is made or measured.*
+
+A bare board of the head's own six layers (JLC06161H-7628), 80 x 56 mm with two steps, that carries nothing but the head's 50 ohm line in four lengths and seven jacks. It answers the two numbers that nobody has published for this stack-up at 10 GHz and
+that every length and every decibel of the head's layout hangs on: **how slow a wave runs on this line, and what it loses.** The plan goes by computed ones: an effective permittivity of 3.18, and 0.043 dB/mm (the 2D solver, with a loss tangent of 0.02 that is a
+guess; the earlier closed-form estimate said 0.050, good to 30 %).
+
+[![The coupon's four lines, and how two lengths of the same line between the same jacks give the line alone](images/xband/coupon.png)](images/xband/coupon.png)
+
+**Why four lines and not one.** Whatever is plugged into the board has a jack at each end, and a jack at 10 GHz reflects and loses about as much as the line between. Nobody knows it to a tenth of a decibel. So the same jacks are measured with
+two lengths of line between them. The difference is line alone, and the sum that takes it out (thru, reflect, line: Engen and Hoer, 1979) needs no knowledge of the jacks at all, only that they are alike.
+
+| rung | edge to edge | what it is for |
+|---|---|---|
+| THRU | 20 mm | the two jacks with nothing between them: the planes meet in the middle |
+| OPEN | 10 mm, one jack | the "reflect": any reflection will do if it is the same one, so one end serves both ports |
+| THRU + 4.1 | 24.1 mm | a quarter wave more at 10.2 GHz. Counts the turns without doubt from 2.3 to 18 GHz |
+| THRU + 60 | 80 mm | 2.6 dB more: a jack that repeats to 0.1 dB then costs 4 % of the loss |
+
+**The jack is Amphenol's 901-10510-2**, with a pin of 0.25 mm on a line of 0.32 (the C-band head's has 0.76). Solved in 3D from its coax to the line ([`xband/sim/launch.py`](../xband/sim/launch.py)), from the maker's drawing:
+
+| | return loss at 5.8, 10, 10.5, 15 GHz |
+|---|---|
+| as drawn: the line straight to 0.2 mm from the edge, solid ground under it | 27, 27, 26, 22 dB |
+| finest mesh | 26, 25, 24, 21 |
+| the pin at the ends of its tolerance (0.51 and 1.01 mm long) | 27, 26 to 27, 25 to 26, 21 |
+| an opening in the plane under the pin, 0.9 x 0.8 mm | 25, 23, 23, 19 |
+| the line narrowed to 0.22 mm under the pin | 24, 23, 22, 19 |
+
+The plain one is the best, so the plain one is drawn. The jack's own inside comes on top: its maker allows 19 dB at 10.5 GHz (VSWR 1.26). *The head takes the same launch.*
+
+**Rehearsed before it is built** ([`xband/sim/rungs.py`](../xband/sim/rungs.py)). The rungs were solved whole, jack to jack, and what the analyzer would read of them was put through the same sum as the real files will be. The first
+rehearsal went wrong at 9 to 10 GHz: from the two short rungs the sum read anything from 0.003 to 0.087 dB/mm where 0.030 had been put in. The strip of board beside the line's fence was a duct for waves of its own, from 8 GHz up. In part that was
+the model's fault (it had lost the vias at the board's edge between two mesh lines), but the drawing itself had room for the same from 14 GHz. So the board got a second row of ground vias, at 3.5 mm from each line as well as 6, 3 mm apart. **The head
+needs the same: at 10 GHz no strip of ground wider than some 3 mm without a via.** With them:
+
+| put in, and found again | 5 GHz | 8 | 10 | 10.5 | 12.4 |
+|---|---|---|---|---|---|
+| from the 4.1 mm longer rung, dB/mm (put in: 0.0296) | 0.0297 | 0.0296 | 0.0299 | 0.0290 | not to be read: the jack rings here |
+| effective permittivity (in this mesh 3.157 at 5 GHz) | 3.157 | 3.162 | 3.164 | 3.164 | |
+| from the 60 mm longer rung, dB/mm (put in: 0.0296) | 0.0297 | 0.0298 | 0.0299 | 0.0299 | 0.0310 |
+| effective permittivity | 3.157 | 3.162 | 3.167 | 3.168 | 3.171 |
+
+(Put in is the dielectrics' loss alone; the solver's copper has none.) The ring at 12.4 GHz is each jack's own, 0.3 dB of it, the same in every rung.
+So in the band the sum finds the loss to 1 % and the permittivity to 0.01, before the bench adds its own errors: a jack that repeats to 0.1 dB costs 4 % of the loss.
+
+**A fault that the script's own test had passed.** Where the 60 mm are a whole number of half waves (every 1.4 GHz) the line's two eigenvalues differ only in that one shrinks and the other grows. The script told them apart by phase, took the wrong one there, and
+gave a loss below nothing; its test looked at the middle value of a band and saw none of it. The picture showed it at once. It goes by size as well now, and the test asks every frequency by itself.
+
+**What it will not say.** The divider and the filters' lands are not on it: their shapes hang on the permittivity that this board measures. They come on a second coupon, while the analyzer is still here.
+
+    PY=~/.local/micromamba/envs/em/bin/python
+    $PY xband/gen/board.py               the board from xband/gen/coupon.py's numbers, KiCad's rules, the plotted copper against the solver's (prove: seven planted faults)
+    $PY xband/mfg/make_release.py        the order's zip and notes (prove: seven more; --stale)
+    $PY xband/measure/trl.py FOLDER      what the measurement says; test: on made-up jacks, with noise and planted faults
+
+**To do with it**: seven jacks to a board ($6.22 each, on the lab list), then an hour at the 8720ES with the 3.5 mm kit.
 ## What others built
 
 From the survey's second half ([reference/XBAND_PRIOR_ART.md](reference/XBAND_PRIOR_ART.md)). **No hobby-built X-band drone SAR on a
@@ -362,14 +420,14 @@ triangular sweep, an octocopter at 50 to 150 m: this plan with a quarter of the 
 
 Changed on 2026-12-24 by two things Jason said (Prompt 8): no evaluation board, and the 8720ES only until May.
 
-1. **The X-band panel and a coupon of the head's stack-up, for the 8720ES while it is here.** The trial panel is solved and its order's files are
-   made ([`antenna/mfg/release/`](../antenna/mfg/release/), 2026-12-29); order it with the C-band panels. The coupon is not begun. The coupon carries what the field solves design:
-   a line, a pair of launches, the divider, the lands of both filters. Both are passive, and need no part whose data sheet is missing.
+1. **The X-band panel and a coupon of the head's stack-up, for the 8720ES while it is here.** Both are drawn, solved and have their order's
+   files (2026-12-29): [`antenna/mfg/release/`](../antenna/mfg/release/), [`xband/mfg/release/`](../xband/mfg/release/); order them with the C-band panels. The coupon carries the line and the jack alone ([below](#the-coupon)).
+   **The divider and the lands of both filters are not on it**: their shapes hang on the permittivity that it measures, so they are drawn after it, on a second one, while the analyzer is still here.
 2. ~~Jason opens the QPA0813's data sheet~~ Done 2026-12-24, and read: the transmitter section above. It adds a -5 V rail, a drain
    switch and an inverted enable to the schematic.
 3. `sim/pll_sweep.py` and `sim/level_plan.py` given X-band tables properly (today's figures come from the C-band scripts with numbers
    swapped in a session), then the loop's values, the retrace and the levels.
-4. The field solves: line, launch, divider, filter lands. They are what the coupon is made from.
+4. The field solves: the divider and the filters' lands (the line and the launch are done, [below](#the-coupon)).
 5. Stock and price by script for every part named here, on the day the schematic begins.
 6. `xhead/gen/circuit.py`, begun from the C-band head's: the header, power, clock, housekeeping and baseband blocks carry over nearly
    whole. The receiver's pads and rails take either chip (above), and its noise is the first thing the first board measures.

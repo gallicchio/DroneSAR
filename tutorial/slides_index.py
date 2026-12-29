@@ -88,12 +88,15 @@ PARTS = [
         ("board/line", "A 50 \u03a9 line is a strip 0.32 mm wide over a ground 0.2 mm below; the wave travels in the glass between."),
         ("board/load", "Where a line ends: at 5.8 GHz two resistors that make 50 ohms send half of the power back, and a ladder of five does not."),
         ("board/ring", "Why three small shields and not one lid: a lid makes a box, a box rings, and one over everything would carry the transmitter's leak to the receivers."),
-        ("board/threshold", "For quantum physicists above all: an amplifier in a box that rings is a laser's recipe. What is left of a wave after each trip round, for this board's amplifier under its lid: less than half between matched ends, all of it in the cold, more once the filter behind the amplifier sends its part back, and then it grows; nearly nothing once there is absorber."),
+        ("board/threshold", "For quantum physicists above all: an amplifier in a box that rings is a laser's recipe. What is left of a wave after each trip round, for this board's amplifier under its lid: two thirds between matched ends, one and a half times as much in the cold, and more still once the filter behind the amplifier sends its part back: past the threshold it grows. Nearly nothing is left once there is absorber."),
         ("board/walk_in", "An echo walks in: its wave on the board's own copper, solved in 3D, through the filter, the first amplifier and the balun to the mixer. For a first meeting with what each part does, and with a signal that is a wave."),
         ("board/opening", "Where a part sits in a line, the ground under it is cut away: 0.3 dB of every echo won back, found by a 3D field solve."),
         ("board/cans", "A shield is a cavity: three small ones, each too small to resonate in the band, and not one large one."),
         ("board/heat", "8.4 W on a board the size of a playing card: an aluminium plate on the back keeps the amplifier 26 \u00b0C cooler."),
         ("board/gates", "Nobody drew the board: Python writes it, checks stand under every step, and the main ones have first caught planted faults."),
+    ]),
+    ("For an audience that builds instruments", "docs/XBAND.md#the-coupon", [
+        ("xband/coupon", "What you cannot know, arrange to cancel: the same jacks on two lengths of one line, and a matrix undone with another leaves the line alone. The same sum takes the wiring out of a cryostat."),
     ]),
     ("For an audience of radio astronomers or quantum physicists", "README.md#for-radio-astronomers-and-for-quantum-physicists", [
         ("circuit/three", "One circuit, three instruments: this radar, a radio telescope of many dishes and the readout of a superconducting qubit are the same blocks in the same order. To open with, or to end on."),

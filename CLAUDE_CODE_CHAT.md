@@ -2267,3 +2267,7 @@ At about 21:37:
 At about 07:28 on 2026-12-29:
 
 > Make sure that the schematics are laid out nicely, and that they are annotated with helpful boxes about what each section does and why this is the correct way to do. They are laid out nicely in GPSDO-PYNQ-Z2 and ECP5-2ADC-2DAC, so look there to see what I'm talking about.
+
+At about 11:55 on 2026-12-29:
+
+> Go through all of the comments in the schematics. Fix any problems with the schematic or PCB and fix any inconsistencies between the schematic, PCB, and comments and README.md.

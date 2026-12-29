@@ -26,7 +26,7 @@ what was asked, what it changed, and where the reports are. **Everything is comp
 - A gate that asks every pad on an RF line for its capacitance (number 36), so that the next one is found in seconds.
 
 **The transmitter's shield**: a piece of absorber sheet inside its cover, and a step in the bring-up. The box under the cover rings at 7.0 GHz, where the power amplifier still has 16 dB of gain, and its own output came back
-to it somewhere between 13 dB short of making an oscillator and 4 dB over. With the sheet it is 21 dB short at worst. No copper changes ([field](2026-12-28-field.md), section 3.5). The receivers' cover gets a piece too; the synthesizer's needs none.
+to it somewhere between 13 dB short of making an oscillator and 6 dB over. With the sheet it is 21 dB short at worst. No copper changes ([field](2026-12-28-field.md), section 3.5). The receivers' cover gets a piece too; the synthesizer's needs none.
 
 **The controller**: the least attenuation that a host may ask for is a number of each board's own, behind a key, and 14 dB after every reset. The amplifier's gain differs by 6.5 dB from part to part.
 

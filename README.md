@@ -796,11 +796,11 @@ of this board would resonate at 4.2, 5.0 and 6.1 GHz, with the sweep between the
 
 So there are three. For the transmitter and for the two receivers it is the largest that still resonates clear of the band, 38 by 25 mm at 7.0 GHz; the synthesizer needs less, 26 by 26 mm at 7.9 GHz ([`sim/can_modes.py`](sim/can_modes.py), with the parts inside). The lines pass under the walls through notches 3 mm wide.
 
-[![What is left of a wave after each trip through the amplifier and back through the box: less than half, all of it in the cold, more once the filter's echo is added, which is an oscillator; and nearly nothing with absorber under the lid](docs/images/board/threshold.gif)](docs/slides/threshold.mp4)
+[![What is left of a wave after each trip through the amplifier and back through the box: two thirds, one and a half times as much in the cold, more once the filter's echo is added, which is an oscillator; and nearly nothing with absorber under the lid](docs/images/board/threshold.gif)](docs/slides/threshold.mp4)
 
 Ringing above the sweep is only half of what a box must do. The other half was asked last: does the amplifier under it still have gain at that pitch? An amplifier in a box that rings is a laser's recipe. If the
 gain, times the share that the box brings back, is more than one, and the wave comes back in step, every trip round adds, and the amplifier oscillates, here at 7 GHz, where nobody looks. Solved in 3D with everything in it, the transmitter's box brings back
-1.2 parts in 100 of the power at most, and the amplifier makes them 36 times as strong, or 81 times at −40 °C. So 44 % of a wave's power is left after a trip, or in the cold 100 %, the threshold itself. And the filter behind the amplifier, which at 7 GHz sends part of the wave back, can lift even a warm one to 117 %. The cure is a tenth of
+1.9 parts in 100 of the power at most, and the amplifier makes them 35 times as strong, or 79 times at −40 °C. So 66 % of a wave's power is left after a trip, and it dies; in the cold it is 148 %, past the threshold, and it grows. The filter behind the amplifier, which at 7 GHz sends part of the wave back, can lift even a warm one to 170 %. The cure is a tenth of
 a millimetre of plastic filled with magnetic powder, stuck under the lid. It eats the ringing, 0.9 % is left at worst, and the board stays as it is ([the solve](docs/reviews/2026-12-28-field.md), section 3.5).
 
 **What is not known here is what the shields are worth.** By the usual rule for a slot, the two walls between transmitter and receivers give some 38 dB; only the bench can say.
@@ -880,6 +880,12 @@ The numbers below are worked out with the rest ([`tutorial/circuit_numbers.py`](
 
 **For building instruments of your own**, three habits of this project carry over whatever the instrument is: the board is the output of a program, so a change is made in one place and everything after it is made again;
 the main checks have been shown to catch planted faults; and copper that matters is solved as fields in the shape it has on the board, not as a symbol.
+A fourth is older than all of them: **what you cannot know, arrange to cancel.** To learn what 10 GHz loses on this board's laminate, you must plug something in, and the plugs lose about as much as the line. So the same plugs are
+measured on two lengths of the same line, and one matrix is undone with the other: what is left is line alone. Low-temperature laboratories do the same at the cold end of a dilution refrigerator, to take the wiring out of what they
+measure of a qubit chip or an amplifier. Here it is a small bare board of its own ([docs/XBAND.md](docs/XBAND.md#the-coupon)).
+
+[![Four lines on one board, and how two of them give the line without its jacks](docs/images/xband/coupon.png)](docs/images/xband/coupon.png)
+
 The lessons that carry from board to board are kept in [ai-pcb-design](https://github.com/gallicchio/ai-pcb-design).
 
 ## The radar as a thing
@@ -970,7 +976,7 @@ The second page of each explains the board in nine steps. [The head's whole sche
 | **Its FPGA's design** | written; its core has streamed 25.7 MB/s from a real FPGA over real Ethernet, the rest is simulated ([gateware/](gateware/README.md#the-digitizers-gateware)) |
 | **The recorder** | a Raspberry Pi 5 wrote ten minutes of the full stream to its memory card without losing a packet, the digitizer played by a program ([firmware/](firmware/README.md#a-raspberry-pi-needs-no-drive)) |
 | **Antennas** | a panel of four patches, solved alone and as a pair in the pod; its order files made, the first two panels to be a trial ([docs/ANTENNA.md](docs/ANTENNA.md)) |
-| **DroneSAR-X**, a head for 10 GHz | a plan and candidate parts ([docs/XBAND.md](docs/XBAND.md)); a trial antenna for it solved, with order files |
+| **DroneSAR-X**, a head for 10 GHz | a plan and candidate parts ([docs/XBAND.md](docs/XBAND.md)); a trial antenna and a coupon that measures its board material, both solved, with order files |
 | **The pod** that carries it all | drawn, checked for clashes, not printed ([docs/MECHANICS.md](docs/MECHANICS.md)) |
 | **Flight** | first on a Tarot X6, once it works on the bench and on the ground: [six outings, from listening only to a picture on a map](docs/FIRST_FLIGHT.md) |
 

@@ -114,12 +114,20 @@ The page of the tutorials weighs about 100 MB, most of it films: for a talk take
 | <a href="images/board/line.png"><img src="images/board/line.png" width="300"></a> | A 50 Ω line is a strip 0.32 mm wide over a ground 0.2 mm below; the wave travels in the glass between. | [PNG](images/board/line.png) 2560 × 1320<br>[SVG](slides/line.svg) |
 | <a href="images/board/load.gif"><img src="images/board/load.gif" width="300"></a> | Where a line ends: at 5.8 GHz two resistors that make 50 ohms send half of the power back, and a ladder of five does not. | [MP4](slides/load.mp4) 36 s<br>[GIF](images/board/load.gif) 1280 × 720 |
 | <a href="images/board/ring.gif"><img src="images/board/ring.gif" width="300"></a> | Why three small shields and not one lid: a lid makes a box, a box rings, and one over everything would carry the transmitter's leak to the receivers. | [MP4](slides/ring.mp4) 56 s<br>[GIF](images/board/ring.gif) 1280 × 720 |
-| <a href="images/board/threshold.gif"><img src="images/board/threshold.gif" width="300"></a> | For quantum physicists above all: an amplifier in a box that rings is a laser's recipe. What is left of a wave after each trip round, for this board's amplifier under its lid: less than half between matched ends, all of it in the cold, more once the filter behind the amplifier sends its part back, and then it grows; nearly nothing once there is absorber. | [MP4](slides/threshold.mp4) 44 s<br>[GIF](images/board/threshold.gif) 1280 × 720 |
+| <a href="images/board/threshold.gif"><img src="images/board/threshold.gif" width="300"></a> | For quantum physicists above all: an amplifier in a box that rings is a laser's recipe. What is left of a wave after each trip round, for this board's amplifier under its lid: two thirds between matched ends, one and a half times as much in the cold, and more still once the filter behind the amplifier sends its part back: past the threshold it grows. Nearly nothing is left once there is absorber. | [MP4](slides/threshold.mp4) 44 s<br>[GIF](images/board/threshold.gif) 1280 × 720 |
 | <a href="images/board/walk_in.gif"><img src="images/board/walk_in.gif" width="300"></a> | An echo walks in: its wave on the board's own copper, solved in 3D, through the filter, the first amplifier and the balun to the mixer. For a first meeting with what each part does, and with a signal that is a wave. | [MP4](slides/walk_in.mp4) 42 s<br>[GIF](images/board/walk_in.gif) 1280 × 720 |
 | <a href="images/board/opening.png"><img src="images/board/opening.png" width="300"></a> | Where a part sits in a line, the ground under it is cut away: 0.3 dB of every echo won back, found by a 3D field solve. | [PNG](images/board/opening.png) 2560 × 1320<br>[SVG](slides/opening.svg) |
 | <a href="images/board/cans.png"><img src="images/board/cans.png" width="300"></a> | A shield is a cavity: three small ones, each too small to resonate in the band, and not one large one. | [PNG](images/board/cans.png) 2560 × 1320<br>[SVG](slides/cans.svg) |
 | <a href="images/board/heat.png"><img src="images/board/heat.png" width="300"></a> | 8.4 W on a board the size of a playing card: an aluminium plate on the back keeps the amplifier 26 °C cooler. | [PNG](images/board/heat.png) 2560 × 1320 |
 | <a href="images/board/gates.png"><img src="images/board/gates.png" width="300"></a> | Nobody drew the board: Python writes it, checks stand under every step, and the main ones have first caught planted faults. | [PNG](images/board/gates.png) 2560 × 1440<br>[SVG](slides/gates.svg) |
+
+## For an audience that builds instruments
+
+*The words for these are in [the page](../docs/XBAND.md#the-coupon).*
+
+| | says | files |
+|---|---|---|
+| <a href="images/xband/coupon.png"><img src="images/xband/coupon.png" width="300"></a> | What you cannot know, arrange to cancel: the same jacks on two lengths of one line, and a matrix undone with another leaves the line alone. The same sum takes the wiring out of a cryostat. | [PNG](images/xband/coupon.png) 2560 × 1440<br>[SVG](slides/coupon.svg) |
 
 ## For an audience of radio astronomers or quantum physicists
 
