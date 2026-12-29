@@ -25,6 +25,18 @@
     "zero": 21.7
    }
   },
+  "wide": {
+   "what": "the suburb with channels of 80 MHz and not 20",
+   "hit": 11.7,
+   "kept": 92.9,
+   "tones": 0,
+   "noise": {
+    "raw": 5.2,
+    "weigh": 0.6,
+    "neighbours": 4.0,
+    "zero": 26.2
+   }
+  },
   "campus": {
    "what": "a campus: 60 transmitters, each on for 3.5 % of the time",
    "hit": 20.3,

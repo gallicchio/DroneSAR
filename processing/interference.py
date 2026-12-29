@@ -310,6 +310,7 @@ def clean(rec, how="weigh", tell=None, only=None):
 
 # ---------------------------------------------------------------- strangers to plant
 CHANNELS = [5660 + 20 * i for i in range(4)] + [5745 + 20 * i for i in range(5)] + [5845, 5865, 5885]      # MHz: the 20 MHz Wi-Fi channels that the sweep crosses, 132 to 144, 149 to 165, 169 to 177
+WIDE = [5690, 5775, 5855]                                # and the 80 MHz ones: 138, 155, 171
 FULL = 10 * math.log10(CH.KT * 10 ** (CH.NF_RX / 10) * (CH.PLAN.slope * CH.PLAN.linear) / 1e-3)             # dBm: the noise of the whole swept band
 
 
@@ -345,21 +346,22 @@ class Guests:
         return x
 
 
-def suburb(seconds, rise_db=5.4, points=45, duty=0.02, seed=3):
+def suburb(seconds, rise_db=5.4, points=45, duty=0.02, seed=3, width=20.0):
     """Wi-Fi as over a suburb: `points` transmitters, their powers spread by some 8 dB, each on for `duty` of the time in bursts of 0.2 to 2 ms, all scaled together so that the image's noise
-    rises by rise_db (5.4: what the review of 2026-12-24 computed for 800 homes to a square kilometre at 2 %)."""
+    rises by rise_db (5.4: what the review of 2026-12-24 computed for 800 homes to a square kilometre at 2 %). width: MHz of a channel, 20 or 80: the same power, thinner and four times as long in
+    each sweep that it meets."""
     rng = np.random.default_rng(seed)
     p = rng.normal(0, 8, points)
-    f = rng.choice(CHANNELS, points)
-    u = (f * 1e6 - CH.PLAN.at(CH.PLAN.lead)) / (CH.PLAN.slope * CH.PLAN.linear)
-    w = np.sin(np.pi * np.clip(u, 0, 1)) ** 4 / 0.375
+    f = rng.choice(CHANNELS if width < 40 else WIDE, points)
+    u = ((f[:, None] + (width * np.linspace(-0.45, 0.45, 9) if width >= 40 else np.zeros(1))) * 1e6 - CH.PLAN.at(CH.PLAN.lead)) / (CH.PLAN.slope * CH.PLAN.linear)
+    w = (np.sin(np.pi * np.clip(u, 0, 1)) ** 4 / 0.375).mean(1)
     p += 10 * math.log10((10 ** (rise_db / 10) - 1) / (duty * (w * 10 ** (p / 10)).sum())) + FULL
     out = []
     for dbm, mhz in zip(p, f):
         t = rng.exponential(0.0011 / duty)
         while t < seconds:
             dur = rng.uniform(0.2e-3, 2e-3)
-            out.append((t, dur, mhz, 20.0, dbm))
+            out.append((t, dur, mhz, width, dbm))
             t += dur + rng.exponential(0.0011 / duty)
     return out, p
 
@@ -374,6 +376,7 @@ def clocks(dbm, seconds):
 SECONDS = 8.2                                           # a little over the 8 s of the model's flight
 CASES = {                                               # name: (what it is, the strangers)
     "suburb": ("a suburb's Wi-Fi: 45 transmitters, each on for 2 % of the time", lambda: suburb(SECONDS)[0]),
+    "wide": ("the suburb with channels of 80 MHz and not 20", lambda: suburb(SECONDS, width=80.0)[0]),
     "campus": ("a campus: 60 transmitters, each on for 3.5 % of the time", lambda: suburb(SECONDS, 13.4, 60, 0.035, seed=5)[0]),
     "clocks": ("the pod's own computers: 15 steady tones of -95 dBm at the jack", lambda: clocks(-95.0, SECONDS)),
     "both": ("the suburb and the tones together", lambda: suburb(SECONDS)[0] + clocks(-95.0, SECONDS)),

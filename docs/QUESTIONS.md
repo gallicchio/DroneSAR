@@ -22,7 +22,7 @@ stops at 40 m and 19 cm. In distance only the sweep's width counts: 0.57 m, beca
 
 **Does Wi-Fi not drown it?** Wi-Fi shares the band, and no filter can help. But a Wi-Fi channel stands still in frequency while the sweep runs past it: one of 20 MHz is heard for a tenth of the sweep, as a short streak. The ground looks nearly the
 same from one sweep to the next, a stranger does not, so the streak can be found, and what the ground would have said there is worked out from everything else that was measured. In the simulation a suburb's Wi-Fi adds 5.2 dB of noise to
-the picture, and 0.2 are left after that; a campus's adds 12.5, and 2.9 are left. How much there really is above a field nobody has measured: the first flight will only listen.
+the picture, and 0.2 are left after that (0.6 if its channels are 80 MHz wide, as many now are); a campus's adds 12.5, and 2.9 are left. How much there really is above a field nobody has measured: the first flight will only listen.
 
 **Does its own computer not disturb it?** It may, and that is one of the first things to measure. A clock's harmonic is a steady tone, and fifteen of them, each a third of a picowatt (-95 dBm) at the antenna's plug, would add 4.7 dB of noise. They are found by the
 one thing that they all do, running through the receiver's band at the sweep's own pace, and 0.4 dB are left.

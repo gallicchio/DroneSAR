@@ -50,6 +50,7 @@ def say():
         ("the air's delay over 300 m, cm of path", refractivity(288) * 1e-6 * 300e2, "10 cm", 0.5),
         ("noise that a suburb's Wi-Fi adds, dB", strangers("suburb", "raw"), "5.2 dB of noise to"),
         ("what the cleaner leaves of it, dB", strangers("suburb", "weigh"), "0.2 are left after"),
+        ("the same with channels of 80 MHz, dB", strangers("wide", "weigh"), "0.6 if its channels"),
         ("a campus's, dB", strangers("campus", "raw"), "12.5, and"),
         ("what is left of that, dB", strangers("campus", "weigh"), "2.9 are left. How"),
         ("fifteen steady tones of -95 dBm, dB", strangers("clocks", "raw"), "4.7 dB of noise. They"),

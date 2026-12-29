@@ -280,11 +280,13 @@ The farm at 300 m, 100 mW, HH; how much noise the image has over what the receiv
 |---|---|---|---|---|---|
 | nobody | 0.3 % | +0.0 dB | **+0.0 dB** | +0.0 dB | +0.7 dB |
 | a suburb's Wi-Fi: 45 transmitters, each on for 2 % of the time | 6.3 % | +5.2 dB | **+0.2 dB** | +1.2 dB | +21.7 dB |
+| the suburb with channels of 80 MHz and not 20 | 11.7 % | +5.2 dB | **+0.6 dB** | +4.0 dB | +26.2 dB |
 | a campus: 60 transmitters, each on for 3.5 % of the time | 20.3 % | +12.5 dB | **+2.9 dB** | +15.1 dB | +29.4 dB |
 | the pod's own computers: 15 steady tones of -95 dBm at the jack | 1.2 % | +4.7 dB | **+0.4 dB** | +0.4 dB | +0.8 dB |
 | the suburb and the tones together | 7.2 % | +7.1 dB | **+0.7 dB** | +1.5 dB | +21.8 dB |
 
 - **Of a suburb next to nothing is left; a campus still costs 3 dB.** The grass stands 35 dB over the noise at 300 m, so there even a campus as recorded would leave a picture. At 1 km, where it stands 19 dB over, the cleaning is what decides.
+- **Wide channels cost a little more** (2026-12-29). Access points now often use 80 MHz, close to a third of the sweep, where the other cases have 20. The same power then lies four times as thin and is there four times as long: harder to find and more to fill. Of 5.2 dB 0.6 are left and not 0.2, and filling from six neighbours, which was nearly as good before, is not any more.
 - **Filling the holes matters more than finding the strangers.** The same bursts cut out and left empty are far worse than the bursts were.
 - **Where nobody is, nothing changes**: 0.3 % of the samples are suspected, and the noise changes by 0.0 dB.
 - **Steady tones are found by their direction, not by their strength**: a tone comes with a phase of its own in every sweep but always runs the same way through the receiver's band. Tones 10 dB weaker than a single sweep would show are found in a thousand.

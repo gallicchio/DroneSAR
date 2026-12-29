@@ -463,15 +463,15 @@ there. Along the track there is no sweep to do this work, and that is where [the
 
 ### The same, as a design
 
-**What the method asks of a circuit** is five things, and they are the sections below:
+**What the method asks of a circuit** is five things, and they are the sections below. The last column is the circuit itself: every sheet of the schematic says in its boxes what each part does and why it is done this way.
 
-| the method needs | so the circuit must | what does it here |
-|---|---|---|
-| a sweep that is a straight line in time | steer an oscillator along a ramp and hold it to a clock | a phase-locked loop (section 2) |
-| echoes that stand over the noise | send a tenth to a quarter of a watt, and add little noise of its own | a power amplifier; a low-noise amplifier first in each receiver (3) |
-| a tone for each distance | multiply each echo with the sweep that is being sent | two I/Q mixers fed by the oscillator itself (1) |
-| to listen while it sends | live with its own transmitter, a million times stronger than such a reflector's echo | two antennas, a filter that sorts by pitch, one oscillator for both arms (4, 5) |
-| a phase that can be compared from sweep to sweep | start every sweep and take every sample on one clock | a single 50 MHz oscillator (6) |
+| the method needs | so the circuit must | what does it here | drawn on |
+|---|---|---|---|
+| a sweep that is a straight line in time | steer an oscillator along a ramp and hold it to a clock | a phase-locked loop (section 2) | [the synthesizer's sheet](docs/images/sheets/c_synthesizer.png) |
+| echoes that stand over the noise | send a tenth to a quarter of a watt, and add little noise of its own | a power amplifier; a low-noise amplifier first in each receiver (3) | [transmitter](docs/images/sheets/c_transmitter.png), [receiver](docs/images/sheets/c_receiver_1.png) |
+| a tone for each distance | multiply each echo with the sweep that is being sent | two I/Q mixers fed by the oscillator itself (1) | [oscillator and splitters](docs/images/sheets/c_oscillator.png), [receiver](docs/images/sheets/c_receiver_1.png) |
+| to listen while it sends | live with its own transmitter, a million times stronger than such a reflector's echo | two antennas, a filter that sorts by pitch, one oscillator for both arms (4, 5) | [baseband](docs/images/sheets/c_baseband_1.png) |
+| a phase that can be compared from sweep to sweep | start every sweep and take every sample on one clock | a single 50 MHz oscillator (6) | [the clock's way](docs/images/sheets/d_clock.png) |
 
 ### 1. The whole circuit on one page
 
@@ -598,7 +598,7 @@ slip in a script is a week lost.
 
 [![The filter in the FPGA, which keeps 0.22 to 3.12 MHz on one side of zero, and the bytes before and after](docs/images/circuit/thin.png)](docs/images/circuit/thin.png)
 
-On the second board four converters take the two receivers' I and Q 50 million times a second, with 14 bits: 350 million bytes a second, three times what its network line carries.
+On the second board ([its converters](docs/images/sheets/d_receiver_1.png), [its FPGA](docs/images/sheets/d_fpga.png)) four converters take the two receivers' I and Q 50 million times a second, with 14 bits: 350 million bytes a second, three times what its network line carries.
 Nearly all of that is empty. Echoes from 123 m to 1.76 km lie between 0.22 and 3.12 MHz on one side of zero, and the FPGA keeps just that: it turns the middle of the band to zero,
 filters, and passes on one sample in fifteen. What would fold on to the echoes at the new rate is 76 dB down (55 at the very edges); the band is flat to 0.03 dB. 25.7 million bytes a second leave for the
 recorder, each packet stamped with its sweep, the time, the antenna and the attenuator's setting, so that a packet that arrives alone still says where it belongs.
