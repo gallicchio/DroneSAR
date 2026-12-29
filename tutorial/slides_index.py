@@ -56,6 +56,10 @@ PARTS = [
         ("circuit/timing", "One 50 MHz clock steps the sweep, takes the samples and stamps the time, so phase can be compared from sweep to sweep."),
         ("circuit/thin", "The FPGA keeps the one band that can hold an echo: 350 MB/s become 25.7."),
     ]),
+    ("2c. The whole chain, tried on a model before it is built", "README.md#8-the-whole-chain-tried-before-it-is-built", [
+        ("twin", "The first tutorial's farm through a model of the circuit as designed, read back from the recorder's own file: the same image. And why: one sweep at the converter on one axis, with the leakage, the filters, the echoes and the noise each in its place."),
+        ("twin_cases", "The same farm eight ways: at 300 m and at 1 km, with 100 and 250 mW, with the panels 57 dB apart as computed and only 45."),
+    ]),
     ("3. The board: how the circuit becomes copper", "README.md#how-the-board-is-made-for-it", [
         ("board/tour", "The board is the block diagram bent once round, with seven reasons for where things stand."),
         ("board/journey", "Follow one sweep round the board's own copper: the clock, the sweep out and across, a sample along the back, the echoes in, the tones away to the digitizer."),

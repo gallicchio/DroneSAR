@@ -94,6 +94,10 @@ each step himself.
     nice -n 19 $EM antenna/sim/solve_panel.py whole NAME [drive=2]     the panel solved whole (20 min on two threads; its top lists the smaller pieces); couple.py: from panel to panel;
                                      join.py: what tolerances do; anchor.py: the solver against a measured antenna. **After a change of the panel run mech/build.py too**
     python sim/image.py              raw data and the image it makes (numpy, matplotlib; 15 s)
+    python3 processing/test_roundtrip.py    stage 4b: the tutorial's farm through a model of the whole chain as designed, written as the recorder writes, read back and focused; seven planted faults (1 min)
+    python3 processing/checks.py     its assumptions one by one: stop-and-go, the high-passes' phase, the filter's droop, I/Q error, lost packets, jitter, the slope (4 min); chain.py: the chain's numbers, each from its own script
+    python3 processing/compare.py    the farm eight ways (300 m and 1 km, 100 and 250 mW, panels 57 and 45 dB apart; 25 min, kept in processing/build); table: the table again; fig_twin.py [cases]: docs/images/twin.png, twin_cases.png.
+                                     **Run compare.py and fig_twin.py after a change of a level, a filter, the sweep or the leakage's delay (sim/level_plan.py TAU_LEAK)**; focus.py RECORDING TRACK: a real recording into an image
     python sim/torchbp_check.py      the same data through torchbp and its autofocus (its top says how to install it; 20 s)
     gateware/run_tests.sh            the head's controller, the host's drivers and the digitizer's gateware, simulated (7 min, numpy, scipy and Verilator for the digitizer's; all: the driver against the chips' models, 2 to 15 min more)
     $EM firmware/test/test_digi.py   the whole digitizer among models of its chips (2 min; prove: planted faults); test_core.py, test_net.py fast, gateware/test/test_ddc.py: its pieces, each with prove

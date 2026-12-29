@@ -82,6 +82,16 @@ def at_pair(dbm_jack, to_pair):
     return math.sqrt(2 * 50 * 1e-3 * 10 ** (dbm_jack / 10)) * 10 ** (to_pair / 20)
 
 
+def twin_numbers():
+    """What the model of the whole chain gave (processing/compare.py's results, a file that is kept): V sent and V received, the farm at 300 m and at 1 km."""
+    import json
+    cases = {(c["case"]["distance"], c["case"]["dbm"], c["case"]["isolation"]): c for c in json.load(open(os.path.join(os.path.dirname(R.HERE), "processing", "results", "cases.json")))}
+    near, far, close = cases[(300.0, 20.0, 57.0)], cases[(1000.0, 20.0, 57.0)], cases[(300.0, 20.0, 45.0)]
+    vv = near["channels"]["VV"]
+    return dict(corner=vv["twin"]["corner"] - vv["ideal"]["corner"], grass=vv["twin"]["grass"] - vv["twin"]["floor"], far_rms=far["converter"]["echo_rms_steps"][0],
+                worse=close["channels"]["VV"]["noise_figure_all"] - vv["noise_figure_all"], sweeps=near["sweeps"] // 2)
+
+
 def loop_numbers():
     """The sweeping loop, as sim/pll_sweep.py's own report works it out."""
     import pll_sweep as P
@@ -139,6 +149,10 @@ def say():
         ("tone of 300 m, kHz", SLOPE * R.R0 / 1e3, "530 kHz for 300 m", None),
         ("the echo at the receive jack, pW", 10 ** (corner_dbm() / 10) * 1e9, "0.13 pW arrives", None),
         ("fast waves for each slow one at 300 m", R.FC / (SLOPE * R.R0), "11,000 of", 100),
+        ("the whole chain's model: the reflector against the ideal image, dB", -twin_numbers()["corner"], "0.5 dB weaker", None),
+        ("the whole chain's model: the grass over the image's noise, dB", twin_numbers()["grass"], "36 dB under the grass", None),
+        ("the whole chain's model: the farm's echoes at 1 km, in the converter's steps", twin_numbers()["far_rms"], "0.7 of one step", None),
+        ("the whole chain's model: the receiver with the panels 45 dB apart, dB worse", twin_numbers()["worse"], "3 dB worse", None),
         ("the echo under what is sent, dB", PT_DBM - corner_dbm(), "119 dB", None),
         ("what is sent, dBm", PT_DBM, "20 dBm", None),
         ("the echo, dBm", corner_dbm(), "\u221299 dBm", None),

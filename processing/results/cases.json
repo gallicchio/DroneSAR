@@ -1,0 +1,1626 @@
+[
+ {
+  "case": {
+   "distance": 300.0,
+   "dbm": 20.0,
+   "isolation": 57.0,
+   "name": "farm300_20dBm_57dB"
+  },
+  "zero_dbm": -164.40559137310578,
+  "channels": {
+   "HH": {
+    "ideal": {
+     "corner": 36.99635652489817,
+     "grass": 0.0,
+     "shadow": -65.91834366623387,
+     "corner_dbm": -99.6092351246981
+    },
+    "tutorial": {
+     "corner": 36.996309943371216,
+     "grass": -0.00832989466712652,
+     "shadow": -34.804183599331736,
+     "corner_dbm": -99.6092816561436,
+     "floor": -34.85400938550798
+    },
+    "twin": {
+     "corner": 36.5056144390764,
+     "grass": -0.37188994076620413,
+     "shadow": -35.92435052618439,
+     "corner_dbm": -100.09997709244354,
+     "corner_phase_deg": -0.03901152312755585,
+     "corner_moved_mm": [
+      0.0,
+      0.0
+     ],
+     "correlation": 0.9995261003539162,
+     "floor": -35.96230045153725,
+     "floor_predicted": -35.96975826886813,
+     "shadow_of_noise": -35.825372621383536,
+     "floor_peak_over_mean": 10.345048679535507
+    },
+    "floor_parts_db": {
+     "the receiver's own noise": -0.26623036505771325,
+     "the demodulator beside the leakage": -3000.0,
+     "the synthesizer's noise on the leakage": -29.888717932037395,
+     "the digitizer's driver": -20.278054641379484,
+     "the converter": -13.093177028730436
+    },
+    "noise_figure_all": 3.355548793238822,
+    "leak_dbm": -55.5
+   },
+   "VV": {
+    "ideal": {
+     "corner": 37.07111514804431,
+     "grass": 1.8176034374527896,
+     "shadow": -65.50398563929608,
+     "corner_dbm": -100.53447621850779
+    },
+    "tutorial": {
+     "corner": 37.07206615019178,
+     "grass": 1.8210037191704749,
+     "shadow": -34.16683983223645,
+     "corner_dbm": -100.53352542781096,
+     "floor": -33.854009385507986
+    },
+    "twin": {
+     "corner": 36.58096957067365,
+     "grass": 1.438768019528383,
+     "shadow": -34.345845116473015,
+     "corner_dbm": -101.02462182732043,
+     "corner_phase_deg": -0.046527620404958725,
+     "corner_moved_mm": [
+      0.0,
+      0.0
+     ],
+     "correlation": 0.999369735748488,
+     "floor": -34.69718463534999,
+     "floor_predicted": -34.69538452538189,
+     "shadow_of_noise": -34.39158832759237,
+     "floor_peak_over_mean": 9.722923224754057
+    },
+    "floor_parts_db": {
+     "the receiver's own noise": -0.5406041085439574,
+     "the demodulator beside the leakage": -3000.0,
+     "the synthesizer's noise on the leakage": -12.063091675523639,
+     "the digitizer's driver": -20.552428384865728,
+     "the converter": -13.367550772216681
+    },
+    "noise_figure_all": 3.6299225367250654,
+    "leak_dbm": -37.4
+   },
+   "HV": {
+    "ideal": {
+     "corner": -0.9028031403675184,
+     "grass": -8.063967445131343,
+     "shadow": -75.12696076611017,
+     "corner_dbm": -138.00839449356928
+    },
+    "tutorial": {
+     "corner": -0.7481117246839851,
+     "grass": -8.053223765097288,
+     "shadow": -34.116342716051065,
+     "corner_dbm": -137.853702907702,
+     "floor": -34.354009385507986
+    },
+    "twin": {
+     "corner": -1.5428831199266104,
+     "grass": -8.433629224668612,
+     "shadow": -35.45838761280191,
+     "corner_dbm": -138.64847437914233,
+     "corner_phase_deg": 1.7367055416107178,
+     "corner_moved_mm": [
+      0.0,
+      0.0
+     ],
+     "correlation": 0.9994309128250521,
+     "floor": -35.38770446100485,
+     "floor_predicted": -35.46013455493753,
+     "shadow_of_noise": -35.60681157959521,
+     "floor_peak_over_mean": 11.297270746183948
+    },
+    "floor_parts_db": {
+     "the receiver's own noise": -0.2758540789883116,
+     "the demodulator beside the leakage": -3000.0,
+     "the synthesizer's noise on the leakage": -24.898341645967996,
+     "the digitizer's driver": -20.28767835531008,
+     "the converter": -13.102800742661035
+    },
+    "noise_figure_all": 3.36517250716942,
+    "leak_dbm": -50.5
+   }
+  },
+  "sweeps": 7272,
+  "converter": {
+   "leak_dbm_v_sends": [
+    -50.5,
+    -37.4
+   ],
+   "leak_steady_steps": [
+    0.23556644508832825,
+    1.0644209850842987
+   ],
+   "largest": [
+    540.0,
+    2389.0
+   ],
+   "under_full_db": [
+    23.61992367617574,
+    10.703475877637555
+   ],
+   "over_range_samples": 0,
+   "over_range_by_packet": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "sweeps_over": [
+    0,
+    0
+   ],
+   "cut_to_16_bits": 0,
+   "echo_peak_steps": [
+    43.79911778783053,
+    29.10342631414644
+   ],
+   "echo_rms_steps": [
+    8.681046644126168,
+    5.799530599366575
+   ],
+   "echo_bits": [
+    6.452829905902396,
+    5.863117104908955
+   ],
+   "leak_peak_steps_in_sweep": [
+    1.401341162094182,
+    6.325702470931686
+   ],
+   "leak_peak_steps_anywhere": [
+    505.5103658209561,
+    2376.0448838455995
+   ],
+   "noise_rms_steps": [
+    3.483103690737011,
+    3.4762539517005537
+   ]
+  }
+ },
+ {
+  "case": {
+   "distance": 300.0,
+   "dbm": 20.0,
+   "isolation": 45.0,
+   "name": "farm300_20dBm_45dB"
+  },
+  "zero_dbm": -164.40559137310578,
+  "channels": {
+   "HH": {
+    "ideal": {
+     "corner": 36.99635652489817,
+     "grass": 0.0,
+     "shadow": -65.91834366623387,
+     "corner_dbm": -99.6092351246981
+    },
+    "tutorial": {
+     "corner": 36.996309943371216,
+     "grass": -0.00832989466712652,
+     "shadow": -34.804183599331736,
+     "corner_dbm": -99.6092816561436,
+     "floor": -34.85400938550798
+    },
+    "twin": {
+     "corner": 36.505391594578754,
+     "grass": -0.3597196147578336,
+     "shadow": -32.44744687768907,
+     "corner_dbm": -100.10019994374429,
+     "corner_phase_deg": -0.04711071401834488,
+     "corner_moved_mm": [
+      0.0,
+      0.0
+     ],
+     "correlation": 0.9994968714454473,
+     "floor": -32.53836724866254,
+     "floor_predicted": -32.55378005202751,
+     "shadow_of_noise": -32.33407477624141,
+     "floor_peak_over_mean": 10.075795715669429
+    },
+    "floor_parts_db": {
+     "the receiver's own noise": -3.6822085818983297,
+     "the demodulator beside the leakage": -11.088641670960538,
+     "the synthesizer's noise on the leakage": -3.3046961488780124,
+     "the digitizer's driver": -23.6940328582201,
+     "the converter": -16.50915524557105
+    },
+    "noise_figure_all": 6.771527010079438,
+    "leak_dbm": -25.5
+   },
+   "VV": {
+    "ideal": {
+     "corner": 37.07111514804431,
+     "grass": 1.8176034374527896,
+     "shadow": -65.50398563929608,
+     "corner_dbm": -100.53447621850779
+    },
+    "tutorial": {
+     "corner": 37.07206615019178,
+     "grass": 1.8210037191704749,
+     "shadow": -34.16683983223645,
+     "corner_dbm": -100.53352542781096,
+     "floor": -33.854009385507986
+    },
+    "twin": {
+     "corner": 36.579606862365125,
+     "grass": 1.4315871688142658,
+     "shadow": -31.173742087018628,
+     "corner_dbm": -101.02598462028467,
+     "corner_phase_deg": -0.058931488543748856,
+     "corner_moved_mm": [
+      0.0,
+      0.0
+     ],
+     "correlation": 0.9993186936393816,
+     "floor": -31.545622497946646,
+     "floor_predicted": -31.55378005202752,
+     "shadow_of_noise": -31.240364752757756,
+     "floor_peak_over_mean": 10.497458838346926
+    },
+    "floor_parts_db": {
+     "the receiver's own noise": -3.6822085818983297,
+     "the demodulator beside the leakage": -11.088641670960538,
+     "the synthesizer's noise on the leakage": -3.3046961488780124,
+     "the digitizer's driver": -23.6940328582201,
+     "the converter": -16.50915524557105
+    },
+    "noise_figure_all": 6.771527010079438,
+    "leak_dbm": -25.5
+   },
+   "HV": {
+    "ideal": {
+     "corner": -0.9028031403675184,
+     "grass": -8.063967445131343,
+     "shadow": -75.12696076611017,
+     "corner_dbm": -138.00839449356928
+    },
+    "tutorial": {
+     "corner": -0.7481117246839851,
+     "grass": -8.053223765097288,
+     "shadow": -34.116342716051065,
+     "corner_dbm": -137.853702907702,
+     "floor": -34.354009385507986
+    },
+    "twin": {
+     "corner": -1.4000320094895733,
+     "grass": -8.421080718172957,
+     "shadow": -31.754757495477012,
+     "corner_dbm": -138.50562342436098,
+     "corner_phase_deg": 0.8736470341682434,
+     "corner_moved_mm": [
+      -20.000000000000018,
+      0.0
+     ],
+     "correlation": 0.9992413201286144,
+     "floor": -32.03515753428966,
+     "floor_predicted": -32.05378005202752,
+     "shadow_of_noise": -31.925134001511474,
+     "floor_peak_over_mean": 11.445761010344684
+    },
+    "floor_parts_db": {
+     "the receiver's own noise": -3.6822085818983297,
+     "the demodulator beside the leakage": -11.088641670960538,
+     "the synthesizer's noise on the leakage": -3.3046961488780124,
+     "the digitizer's driver": -23.6940328582201,
+     "the converter": -16.50915524557105
+    },
+    "noise_figure_all": 6.771527010079438,
+    "leak_dbm": -25.5
+   }
+  },
+  "sweeps": 7272,
+  "converter": {
+   "leak_dbm_v_sends": [
+    -25.5,
+    -25.5
+   ],
+   "leak_steady_steps": [
+    4.1890295899663865,
+    4.1890295899663865
+   ],
+   "largest": [
+    9019.0,
+    8916.0
+   ],
+   "under_full_db": [
+    -0.8353688658807613,
+    -0.7356023235288918
+   ],
+   "over_range_samples": 172892,
+   "over_range_by_packet": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    172892
+   ],
+   "sweeps_over": [
+    7272,
+    0
+   ],
+   "cut_to_16_bits": 0,
+   "echo_peak_steps": [
+    43.79911778783053,
+    29.10342631414644
+   ],
+   "echo_rms_steps": [
+    8.681046644126168,
+    5.799530599366575
+   ],
+   "echo_bits": [
+    6.452829905902396,
+    5.863117104908955
+   ],
+   "leak_peak_steps_in_sweep": [
+    24.919775186140157,
+    24.894777169869197
+   ],
+   "leak_peak_steps_anywhere": [
+    8982.72931049426,
+    8922.514006537138
+   ],
+   "noise_rms_steps": [
+    3.752583324643271,
+    3.7450572474165438
+   ]
+  }
+ },
+ {
+  "case": {
+   "distance": 300.0,
+   "dbm": 24.0,
+   "isolation": 57.0,
+   "name": "farm300_24dBm_57dB"
+  },
+  "zero_dbm": -164.40559137310578,
+  "channels": {
+   "HH": {
+    "ideal": {
+     "corner": 36.99635652489817,
+     "grass": 0.0,
+     "shadow": -65.91834366623387,
+     "corner_dbm": -99.6092351246981
+    },
+    "tutorial": {
+     "corner": 36.996309943371216,
+     "grass": -0.00832989466712652,
+     "shadow": -34.804183599331736,
+     "corner_dbm": -99.6092816561436,
+     "floor": -34.85400938550798
+    },
+    "twin": {
+     "corner": 40.50504593751256,
+     "grass": 3.6268139739977814,
+     "shadow": -35.88810375936732,
+     "corner_dbm": -96.10054548902689,
+     "corner_phase_deg": -0.04576427489519119,
+     "corner_moved_mm": [
+      0.0,
+      0.0
+     ],
+     "correlation": 0.9995398208985845,
+     "floor": -35.9473378049627,
+     "floor_predicted": -35.96302702876538,
+     "shadow_of_noise": -35.767723892841296,
+     "floor_peak_over_mean": 10.40059106500983
+    },
+    "floor_parts_db": {
+     "the receiver's own noise": -0.27296160516045964,
+     "the demodulator beside the leakage": -3000.0,
+     "the synthesizer's noise on the leakage": -25.895449172140147,
+     "the digitizer's driver": -20.28478588148223,
+     "the converter": -13.099908268833182
+    },
+    "noise_figure_all": 3.3622800333415674,
+    "leak_dbm": -51.5
+   },
+   "VV": {
+    "ideal": {
+     "corner": 37.07111514804431,
+     "grass": 1.8176034374527896,
+     "shadow": -65.50398563929608,
+     "corner_dbm": -100.53447621850779
+    },
+    "tutorial": {
+     "corner": 37.07206615019178,
+     "grass": 1.8210037191704749,
+     "shadow": -34.16683983223645,
+     "corner_dbm": -100.53352542781096,
+     "floor": -33.854009385507986
+    },
+    "twin": {
+     "corner": 40.58088231774355,
+     "grass": 5.4388999078034095,
+     "shadow": -33.78190083354684,
+     "corner_dbm": -97.0247088406953,
+     "corner_phase_deg": -0.0487525574862957,
+     "corner_moved_mm": [
+      0.0,
+      0.0
+     ],
+     "correlation": 0.9993965361915745,
+     "floor": -34.232667258362284,
+     "floor_predicted": -34.24120915924765,
+     "shadow_of_noise": -33.909253861132854,
+     "floor_peak_over_mean": 10.001415954210344
+    },
+    "floor_parts_db": {
+     "the receiver's own noise": -0.9947794746781964,
+     "the demodulator beside the leakage": -18.352616958764365,
+     "the synthesizer's noise on the leakage": -8.51726704165788,
+     "the digitizer's driver": -21.006603750999968,
+     "the converter": -13.82172613835092
+    },
+    "noise_figure_all": 4.0840979028593045,
+    "leak_dbm": -33.4
+   },
+   "HV": {
+    "ideal": {
+     "corner": -0.9028031403675184,
+     "grass": -8.063967445131343,
+     "shadow": -75.12696076611017,
+     "corner_dbm": -138.00839449356928
+    },
+    "tutorial": {
+     "corner": -0.7481117246839851,
+     "grass": -8.053223765097288,
+     "shadow": -34.116342716051065,
+     "corner_dbm": -137.853702907702,
+     "floor": -34.354009385507986
+    },
+    "twin": {
+     "corner": 2.4661579988435953,
+     "grass": -4.4335069149186985,
+     "shadow": -35.37370294848475,
+     "corner_dbm": -134.63943323152813,
+     "corner_phase_deg": 1.3536527156829834,
+     "corner_moved_mm": [
+      0.0,
+      0.0
+     ],
+     "correlation": 0.999527404929591,
+     "floor": -35.36804861735987,
+     "floor_predicted": -35.43893099867228,
+     "shadow_of_noise": -35.56792586270222,
+     "floor_peak_over_mean": 10.984245845911524
+    },
+    "floor_parts_db": {
+     "the receiver's own noise": -0.29705763525356405,
+     "the demodulator beside the leakage": -3000.0,
+     "the synthesizer's noise on the leakage": -20.91954520223325,
+     "the digitizer's driver": -20.308881911575334,
+     "the converter": -13.124004298926288
+    },
+    "noise_figure_all": 3.386376063434672,
+    "leak_dbm": -46.5
+   }
+  },
+  "sweeps": 7272,
+  "converter": {
+   "leak_dbm_v_sends": [
+    -46.5,
+    -33.4
+   ],
+   "leak_steady_steps": [
+    0.3733476551927559,
+    1.686993573172857
+   ],
+   "largest": [
+    859.0,
+    3881.0
+   ],
+   "under_full_db": [
+    19.587935596010265,
+    6.488926017834813
+   ],
+   "over_range_samples": 0,
+   "over_range_by_packet": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "sweeps_over": [
+    0,
+    0
+   ],
+   "cut_to_16_bits": 0,
+   "echo_peak_steps": [
+    69.41692361773508,
+    46.125822242584334
+   ],
+   "echo_rms_steps": [
+    13.758531729712956,
+    9.191636566406006
+   ],
+   "echo_bits": [
+    7.117215524879869,
+    6.527502723886427
+   ],
+   "leak_peak_steps_in_sweep": [
+    2.2209760365235884,
+    10.02556293609574
+   ],
+   "leak_peak_steps_anywhere": [
+    821.0581596234723,
+    3854.4594883128298
+   ],
+   "noise_rms_steps": [
+    3.483103690737011,
+    3.4868078306122046
+   ]
+  }
+ },
+ {
+  "case": {
+   "distance": 300.0,
+   "dbm": 24.0,
+   "isolation": 45.0,
+   "name": "farm300_24dBm_45dB"
+  },
+  "zero_dbm": -164.40559137310578,
+  "channels": {
+   "HH": {
+    "ideal": {
+     "corner": 36.99635652489817,
+     "grass": 0.0,
+     "shadow": -65.91834366623387,
+     "corner_dbm": -99.6092351246981
+    },
+    "tutorial": {
+     "corner": 36.996309943371216,
+     "grass": -0.00832989466712652,
+     "shadow": -34.804183599331736,
+     "corner_dbm": -99.6092816561436,
+     "floor": -34.85400938550798
+    },
+    "twin": {
+     "corner": 40.50472424908341,
+     "grass": 3.6389735942387524,
+     "shadow": -29.906595554507028,
+     "corner_dbm": -96.10086731993718,
+     "corner_phase_deg": -0.05210879445075989,
+     "corner_moved_mm": [
+      0.0,
+      0.0
+     ],
+     "correlation": 0.9995117095703177,
+     "floor": -30.022186388566805,
+     "floor_predicted": -30.036613007886928,
+     "shadow_of_noise": -29.844195611140222,
+     "floor_peak_over_mean": 9.907958171910472
+    },
+    "floor_parts_db": {
+     "the receiver's own noise": -6.199375626038917,
+     "the demodulator beside the leakage": -10.565023716831579,
+     "the synthesizer's noise on the leakage": -1.8218631930186,
+     "the digitizer's driver": -26.211199902360683,
+     "the converter": -19.02632228971164
+    },
+    "noise_figure_all": 9.288694054220025,
+    "leak_dbm": -21.5
+   },
+   "VV": {
+    "ideal": {
+     "corner": 37.07111514804431,
+     "grass": 1.8176034374527896,
+     "shadow": -65.50398563929608,
+     "corner_dbm": -100.53447621850779
+    },
+    "tutorial": {
+     "corner": 37.07206615019178,
+     "grass": 1.8210037191704749,
+     "shadow": -34.16683983223645,
+     "corner_dbm": -100.53352542781096,
+     "floor": -33.854009385507986
+    },
+    "twin": {
+     "corner": 40.57991533464677,
+     "grass": 5.431795717684364,
+     "shadow": -28.71703467859238,
+     "corner_dbm": -97.0256760967201,
+     "corner_phase_deg": -0.05975393205881119,
+     "corner_moved_mm": [
+      0.0,
+      0.0
+     ],
+     "correlation": 0.9993472160537022,
+     "floor": -29.026518446582937,
+     "floor_predicted": -29.03661300788693,
+     "shadow_of_noise": -28.770584249157988,
+     "floor_peak_over_mean": 10.32133925762654
+    },
+    "floor_parts_db": {
+     "the receiver's own noise": -6.199375626038917,
+     "the demodulator beside the leakage": -10.565023716831579,
+     "the synthesizer's noise on the leakage": -1.8218631930186,
+     "the digitizer's driver": -26.211199902360683,
+     "the converter": -19.02632228971164
+    },
+    "noise_figure_all": 9.288694054220025,
+    "leak_dbm": -21.5
+   },
+   "HV": {
+    "ideal": {
+     "corner": -0.9028031403675184,
+     "grass": -8.063967445131343,
+     "shadow": -75.12696076611017,
+     "corner_dbm": -138.00839449356928
+    },
+    "tutorial": {
+     "corner": -0.7481117246839851,
+     "grass": -8.053223765097288,
+     "shadow": -34.116342716051065,
+     "corner_dbm": -137.853702907702,
+     "floor": -34.354009385507986
+    },
+    "twin": {
+     "corner": 2.6544460664324516,
+     "grass": -4.423060204600043,
+     "shadow": -29.233851473767956,
+     "corner_dbm": -134.45114550524156,
+     "corner_phase_deg": 0.536092221736908,
+     "corner_moved_mm": [
+      -20.000000000000018,
+      0.0
+     ],
+     "correlation": 0.9993420151551844,
+     "floor": -29.516967433773015,
+     "floor_predicted": -29.536613007886928,
+     "shadow_of_noise": -29.424707014360063,
+     "floor_peak_over_mean": 11.849879944739477
+    },
+    "floor_parts_db": {
+     "the receiver's own noise": -6.199375626038917,
+     "the demodulator beside the leakage": -10.565023716831579,
+     "the synthesizer's noise on the leakage": -1.8218631930186,
+     "the digitizer's driver": -26.211199902360683,
+     "the converter": -19.02632228971164
+    },
+    "noise_figure_all": 9.288694054220025,
+    "leak_dbm": -21.5
+   }
+  },
+  "sweeps": 7272,
+  "converter": {
+   "leak_dbm_v_sends": [
+    -21.5,
+    -21.5
+   ],
+   "leak_steady_steps": [
+    6.6391644801558956,
+    6.6391644801558956
+   ],
+   "largest": [
+    11817.0,
+    11059.0
+   ],
+   "under_full_db": [
+    -3.182345837940974,
+    -2.606518288589016
+   ],
+   "over_range_samples": 467847,
+   "over_range_by_packet": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    467847
+   ],
+   "sweeps_over": [
+    7272,
+    0
+   ],
+   "cut_to_16_bits": 0,
+   "echo_peak_steps": [
+    69.41692361773508,
+    46.125822242584334
+   ],
+   "echo_rms_steps": [
+    13.758531729712956,
+    9.191636566406006
+   ],
+   "echo_bits": [
+    7.117215524879869,
+    6.527502723886427
+   ],
+   "leak_peak_steps_in_sweep": [
+    39.49509921871742,
+    39.45555881326726
+   ],
+   "leak_peak_steps_anywhere": [
+    11792.087310915951,
+    11037.797983178898
+   ],
+   "noise_rms_steps": [
+    4.007395795663789,
+    3.9992401223942693
+   ]
+  }
+ },
+ {
+  "case": {
+   "distance": 1000.0,
+   "dbm": 20.0,
+   "isolation": 57.0,
+   "name": "farm1000_20dBm_57dB"
+  },
+  "zero_dbm": -164.40559137310578,
+  "channels": {
+   "HH": {
+    "ideal": {
+     "corner": 16.299461633938392,
+     "grass": -16.280366221568084,
+     "shadow": -78.18550563619566,
+     "corner_dbm": -120.30613006610031
+    },
+    "tutorial": {
+     "corner": 16.28727622737367,
+     "grass": -16.208456466185556,
+     "shadow": -34.744204438799635,
+     "corner_dbm": -120.31831561404542,
+     "floor": -34.85400938550798
+    },
+    "twin": {
+     "corner": 15.836170216856774,
+     "grass": -16.631010589059848,
+     "shadow": -35.74772709127011,
+     "corner_dbm": -120.76942131931321,
+     "corner_phase_deg": 0.1423182636499405,
+     "corner_moved_mm": [
+      0.0,
+      0.0
+     ],
+     "correlation": 0.998184831509317,
+     "floor": -35.96353487350204,
+     "floor_predicted": -35.976971282027336,
+     "shadow_of_noise": -35.78136287039879,
+     "floor_peak_over_mean": 10.631334009381874
+    },
+    "floor_parts_db": {
+     "the receiver's own noise": -0.25901735189851055,
+     "the demodulator beside the leakage": -3000.0,
+     "the synthesizer's noise on the leakage": -30.342625025458094,
+     "the digitizer's driver": -20.38806312593,
+     "the converter": -13.203185513280953
+    },
+    "noise_figure_all": 3.3483357800796183,
+    "leak_dbm": -55.5
+   },
+   "VV": {
+    "ideal": {
+     "corner": 16.268814466459393,
+     "grass": -14.239632860159706,
+     "shadow": -76.42064274316465,
+     "corner_dbm": -121.33677673532756
+    },
+    "tutorial": {
+     "corner": 16.302548451799883,
+     "grass": -14.1250145023036,
+     "shadow": -33.90786561947421,
+     "corner_dbm": -121.30304282652952,
+     "floor": -33.854009385507986
+    },
+    "twin": {
+     "corner": 15.780015631451567,
+     "grass": -14.549963593695898,
+     "shadow": -34.81252062665208,
+     "corner_dbm": -121.82557552462094,
+     "corner_phase_deg": -0.29900771379470825,
+     "corner_moved_mm": [
+      0.0,
+      0.0
+     ],
+     "correlation": 0.9970426030148739,
+     "floor": -34.76422454179646,
+     "floor_predicted": -34.72906447739397,
+     "shadow_of_noise": -34.88191004355445,
+     "floor_peak_over_mean": 10.040204783086491
+    },
+    "floor_parts_db": {
+     "the receiver's own noise": -0.5069241565318792,
+     "the demodulator beside the leakage": -3000.0,
+     "the synthesizer's noise on the leakage": -12.490531830091463,
+     "the digitizer's driver": -20.635969930563366,
+     "the converter": -13.451092317914322
+    },
+    "noise_figure_all": 3.596242584712987,
+    "leak_dbm": -37.4
+   },
+   "HV": {
+    "ideal": {
+     "corner": -15.737848846057771,
+     "grass": -23.645232939173756,
+     "shadow": -85.52915909217505,
+     "corner_dbm": -152.8434402396565
+    },
+    "tutorial": {
+     "corner": -15.300042182042066,
+     "grass": -23.39290673545539,
+     "shadow": -34.62483012018238,
+     "corner_dbm": -152.40563362014032,
+     "floor": -34.354009385507986
+    },
+    "twin": {
+     "corner": -15.17026314712359,
+     "grass": -23.684109920691128,
+     "shadow": -35.3687728951609,
+     "corner_dbm": -152.27585434945286,
+     "corner_phase_deg": 2.4143221378326416,
+     "corner_moved_mm": [
+      40.000000000000036,
+      0.0
+     ],
+     "correlation": 0.9921697113614336,
+     "floor": -35.4768933910712,
+     "floor_predicted": -35.46830166891195,
+     "shadow_of_noise": -35.218710486423575,
+     "floor_peak_over_mean": 11.051416183181997
+    },
+    "floor_parts_db": {
+     "the receiver's own noise": -0.2676869650138993,
+     "the demodulator beside the leakage": -3000.0,
+     "the synthesizer's noise on the leakage": -25.35129463857348,
+     "the digitizer's driver": -20.396732739045387,
+     "the converter": -13.21185512639634
+    },
+    "noise_figure_all": 3.3570053931950072,
+    "leak_dbm": -50.5
+   }
+  },
+  "sweeps": 7272,
+  "converter": {
+   "leak_dbm_v_sends": [
+    -50.5,
+    -37.4
+   ],
+   "leak_steady_steps": [
+    0.23556644508832825,
+    1.0644209850842987
+   ],
+   "largest": [
+    538.0,
+    2372.0
+   ],
+   "under_full_db": [
+    23.652153359307327,
+    10.765505178790612
+   ],
+   "over_range_samples": 0,
+   "over_range_by_packet": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "sweeps_over": [
+    0,
+    0
+   ],
+   "cut_to_16_bits": 0,
+   "echo_peak_steps": [
+    3.3707653604654517,
+    3.143716520043688
+   ],
+   "echo_rms_steps": [
+    0.7332640810776996,
+    0.4994880054646155
+   ],
+   "echo_bits": [
+    2.7530762045767663,
+    2.652471130584442
+   ],
+   "leak_peak_steps_in_sweep": [
+    1.401341162094182,
+    6.325702470931686
+   ],
+   "leak_peak_steps_anywhere": [
+    505.5103658209561,
+    2376.0448838455995
+   ],
+   "noise_rms_steps": [
+    3.483103690737011,
+    3.4762539517005537
+   ]
+  }
+ },
+ {
+  "case": {
+   "distance": 1000.0,
+   "dbm": 20.0,
+   "isolation": 45.0,
+   "name": "farm1000_20dBm_45dB"
+  },
+  "zero_dbm": -164.40559137310578,
+  "channels": {
+   "HH": {
+    "ideal": {
+     "corner": 16.299461633938392,
+     "grass": -16.280366221568084,
+     "shadow": -78.18550563619566,
+     "corner_dbm": -120.30613006610031
+    },
+    "tutorial": {
+     "corner": 16.28727622737367,
+     "grass": -16.208456466185556,
+     "shadow": -34.744204438799635,
+     "corner_dbm": -120.31831561404542,
+     "floor": -34.85400938550798
+    },
+    "twin": {
+     "corner": 15.851900218132485,
+     "grass": -16.63007007329352,
+     "shadow": -32.29274676422703,
+     "corner_dbm": -120.75369126346496,
+     "corner_phase_deg": 0.06274529546499252,
+     "corner_moved_mm": [
+      0.0,
+      0.0
+     ],
+     "correlation": 0.9968131805116764,
+     "floor": -32.85377334397582,
+     "floor_predicted": -32.76638318853892,
+     "shadow_of_noise": -32.30663188282883,
+     "floor_peak_over_mean": 9.759475683175744
+    },
+    "floor_parts_db": {
+     "the receiver's own noise": -3.4696054453869234,
+     "the demodulator beside the leakage": -10.87603853444913,
+     "the synthesizer's noise on the leakage": -3.5532131189465073,
+     "the digitizer's driver": -23.59865121941841,
+     "the converter": -16.413773606769364
+    },
+    "noise_figure_all": 6.558923873568032,
+    "leak_dbm": -25.5
+   },
+   "VV": {
+    "ideal": {
+     "corner": 16.268814466459393,
+     "grass": -14.239632860159706,
+     "shadow": -76.42064274316465,
+     "corner_dbm": -121.33677673532756
+    },
+    "tutorial": {
+     "corner": 16.302548451799883,
+     "grass": -14.1250145023036,
+     "shadow": -33.90786561947421,
+     "corner_dbm": -121.30304282652952,
+     "floor": -33.854009385507986
+    },
+    "twin": {
+     "corner": 15.78521537589036,
+     "grass": -14.479506011473228,
+     "shadow": -31.852606643662178,
+     "corner_dbm": -121.82037593991981,
+     "corner_phase_deg": -0.3439984619617462,
+     "corner_moved_mm": [
+      0.0,
+      0.0
+     ],
+     "correlation": 0.9948181069358377,
+     "floor": -31.794156116173127,
+     "floor_predicted": -31.766383188538924,
+     "shadow_of_noise": -31.907638044307287,
+     "floor_peak_over_mean": 10.123851871436418
+    },
+    "floor_parts_db": {
+     "the receiver's own noise": -3.4696054453869234,
+     "the demodulator beside the leakage": -10.87603853444913,
+     "the synthesizer's noise on the leakage": -3.5532131189465073,
+     "the digitizer's driver": -23.59865121941841,
+     "the converter": -16.413773606769364
+    },
+    "noise_figure_all": 6.558923873568032,
+    "leak_dbm": -25.5
+   },
+   "HV": {
+    "ideal": {
+     "corner": -15.737848846057771,
+     "grass": -23.645232939173756,
+     "shadow": -85.52915909217505,
+     "corner_dbm": -152.8434402396565
+    },
+    "tutorial": {
+     "corner": -15.300042182042066,
+     "grass": -23.39290673545539,
+     "shadow": -34.62483012018238,
+     "corner_dbm": -152.40563362014032,
+     "floor": -34.354009385507986
+    },
+    "twin": {
+     "corner": -14.711173535892382,
+     "grass": -23.42918079907747,
+     "shadow": -32.68549314739782,
+     "corner_dbm": -151.81676494333425,
+     "corner_phase_deg": -1.2444980144500732,
+     "corner_moved_mm": [
+      0.0,
+      0.0
+     ],
+     "correlation": 0.9848822305319592,
+     "floor": -32.323115256488876,
+     "floor_predicted": -32.266383188538924,
+     "shadow_of_noise": -32.67870909335793,
+     "floor_peak_over_mean": 10.299811212936108
+    },
+    "floor_parts_db": {
+     "the receiver's own noise": -3.4696054453869234,
+     "the demodulator beside the leakage": -10.87603853444913,
+     "the synthesizer's noise on the leakage": -3.5532131189465073,
+     "the digitizer's driver": -23.59865121941841,
+     "the converter": -16.413773606769364
+    },
+    "noise_figure_all": 6.558923873568032,
+    "leak_dbm": -25.5
+   }
+  },
+  "sweeps": 7272,
+  "converter": {
+   "leak_dbm_v_sends": [
+    -25.5,
+    -25.5
+   ],
+   "leak_steady_steps": [
+    4.1890295899663865,
+    4.1890295899663865
+   ],
+   "largest": [
+    9016.0,
+    8914.0
+   ],
+   "under_full_db": [
+    -0.8324791881258914,
+    -0.7336537223680404
+   ],
+   "over_range_samples": 173385,
+   "over_range_by_packet": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    173385
+   ],
+   "sweeps_over": [
+    7272,
+    0
+   ],
+   "cut_to_16_bits": 0,
+   "echo_peak_steps": [
+    3.3707653604654526,
+    3.143716520043688
+   ],
+   "echo_rms_steps": [
+    0.7332640810776996,
+    0.4994880054646155
+   ],
+   "echo_bits": [
+    2.7530762045767663,
+    2.652471130584442
+   ],
+   "leak_peak_steps_in_sweep": [
+    24.919775186140157,
+    24.894777169869197
+   ],
+   "leak_peak_steps_anywhere": [
+    8982.72931049426,
+    8922.514006537138
+   ],
+   "noise_rms_steps": [
+    3.752583324643271,
+    3.7450572474165438
+   ]
+  }
+ },
+ {
+  "case": {
+   "distance": 1000.0,
+   "dbm": 24.0,
+   "isolation": 57.0,
+   "name": "farm1000_24dBm_57dB"
+  },
+  "zero_dbm": -164.40559137310578,
+  "channels": {
+   "HH": {
+    "ideal": {
+     "corner": 16.299461633938392,
+     "grass": -16.280366221568084,
+     "shadow": -78.18550563619566,
+     "corner_dbm": -120.30613006610031
+    },
+    "tutorial": {
+     "corner": 16.28727622737367,
+     "grass": -16.208456466185556,
+     "shadow": -34.744204438799635,
+     "corner_dbm": -120.31831561404542,
+     "floor": -34.85400938550798
+    },
+    "twin": {
+     "corner": 19.828145329147013,
+     "grass": -12.658459498667971,
+     "shadow": -35.82234227984281,
+     "corner_dbm": -116.7774460437912,
+     "corner_phase_deg": 0.05147197097539902,
+     "corner_moved_mm": [
+      0.0,
+      0.0
+     ],
+     "correlation": 0.9989658276801814,
+     "floor": -35.96941680670955,
+     "floor_predicted": -35.97090758131033,
+     "shadow_of_noise": -35.76324655038968,
+     "floor_peak_over_mean": 10.860466230823464
+    },
+    "floor_parts_db": {
+     "the receiver's own noise": -0.2650810526155151,
+     "the demodulator beside the leakage": -3000.0,
+     "the synthesizer's noise on the leakage": -26.3486887261751,
+     "the digitizer's driver": -20.394126826647003,
+     "the converter": -13.209249213997955
+    },
+    "noise_figure_all": 3.3543994807966233,
+    "leak_dbm": -51.5
+   },
+   "VV": {
+    "ideal": {
+     "corner": 16.268814466459393,
+     "grass": -14.239632860159706,
+     "shadow": -76.42064274316465,
+     "corner_dbm": -121.33677673532756
+    },
+    "tutorial": {
+     "corner": 16.302548451799883,
+     "grass": -14.1250145023036,
+     "shadow": -33.90786561947421,
+     "corner_dbm": -121.30304282652952,
+     "floor": -33.854009385507986
+    },
+    "twin": {
+     "corner": 19.779987050578942,
+     "grass": -10.589583383279084,
+     "shadow": -34.46118314489122,
+     "corner_dbm": -117.82560407502427,
+     "corner_phase_deg": -0.22705604135990143,
+     "corner_moved_mm": [
+      0.0,
+      0.0
+     ],
+     "correlation": 0.9983363028024813,
+     "floor": -34.32721838361436,
+     "floor_predicted": -34.30900101359309,
+     "shadow_of_noise": -34.50739293706758,
+     "floor_peak_over_mean": 10.03749531652377
+    },
+    "floor_parts_db": {
+     "the receiver's own noise": -0.9269876203327545,
+     "the demodulator beside the leakage": -18.28482510441892,
+     "the synthesizer's noise on the leakage": -8.910595293892339,
+     "the digitizer's driver": -21.056033394364242,
+     "the converter": -13.871155781715196
+    },
+    "noise_figure_all": 4.016306048513863,
+    "leak_dbm": -33.4
+   },
+   "HV": {
+    "ideal": {
+     "corner": -15.737848846057771,
+     "grass": -23.645232939173756,
+     "shadow": -85.52915909217505,
+     "corner_dbm": -152.8434402396565
+    },
+    "tutorial": {
+     "corner": -15.300042182042066,
+     "grass": -23.39290673545539,
+     "shadow": -34.62483012018238,
+     "corner_dbm": -152.40563362014032,
+     "floor": -34.354009385507986
+    },
+    "twin": {
+     "corner": -11.427055439460784,
+     "grass": -19.884444046360535,
+     "shadow": -35.408378469111156,
+     "corner_dbm": -148.5326466990362,
+     "corner_phase_deg": 0.8956164121627808,
+     "corner_moved_mm": [
+      40.000000000000036,
+      0.0
+     ],
+     "correlation": 0.9965219101368415,
+     "floor": -35.467155516197295,
+     "floor_predicted": -35.44919353571566,
+     "shadow_of_noise": -35.27469053398104,
+     "floor_peak_over_mean": 11.151230436180427
+    },
+    "floor_parts_db": {
+     "the receiver's own noise": -0.2867950982101909,
+     "the demodulator beside the leakage": -3000.0,
+     "the synthesizer's noise on the leakage": -21.370402771769783,
+     "the digitizer's driver": -20.415840872241677,
+     "the converter": -13.230963259592631
+    },
+    "noise_figure_all": 3.3761135263912987,
+    "leak_dbm": -46.5
+   }
+  },
+  "sweeps": 7272,
+  "converter": {
+   "leak_dbm_v_sends": [
+    -46.5,
+    -33.4
+   ],
+   "leak_steady_steps": [
+    0.3733476551927559,
+    1.686993573172857
+   ],
+   "largest": [
+    853.0,
+    3852.0
+   ],
+   "under_full_db": [
+    19.64881824928465,
+    6.554073303585173
+   ],
+   "over_range_samples": 0,
+   "over_range_by_packet": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "sweeps_over": [
+    0,
+    0
+   ],
+   "cut_to_16_bits": 0,
+   "echo_peak_steps": [
+    5.342303073185426,
+    4.9824549116447825
+   ],
+   "echo_rms_steps": [
+    1.1621452503763001,
+    0.7916351395768484
+   ],
+   "echo_bits": [
+    3.4174618235542384,
+    3.316856749561915
+   ],
+   "leak_peak_steps_in_sweep": [
+    2.2209760365235884,
+    10.02556293609574
+   ],
+   "leak_peak_steps_anywhere": [
+    821.0581596234723,
+    3854.4594883128298
+   ],
+   "noise_rms_steps": [
+    3.483103690737011,
+    3.4868078306122046
+   ]
+  }
+ },
+ {
+  "case": {
+   "distance": 1000.0,
+   "dbm": 24.0,
+   "isolation": 45.0,
+   "name": "farm1000_24dBm_45dB"
+  },
+  "zero_dbm": -164.40559137310578,
+  "channels": {
+   "HH": {
+    "ideal": {
+     "corner": 16.299461633938392,
+     "grass": -16.280366221568084,
+     "shadow": -78.18550563619566,
+     "corner_dbm": -120.30613006610031
+    },
+    "tutorial": {
+     "corner": 16.28727622737367,
+     "grass": -16.208456466185556,
+     "shadow": -34.744204438799635,
+     "corner_dbm": -120.31831561404542,
+     "floor": -34.85400938550798
+    },
+    "twin": {
+     "corner": 19.845611327822578,
+     "grass": -12.662016798397747,
+     "shadow": -29.674218382393192,
+     "corner_dbm": -116.75997989408759,
+     "corner_phase_deg": -0.010251235216856003,
+     "corner_moved_mm": [
+      0.0,
+      0.0
+     ],
+     "correlation": 0.9976015567301391,
+     "floor": -30.424255352197598,
+     "floor_predicted": -30.336015471323957,
+     "shadow_of_noise": -29.659770964912518,
+     "floor_peak_over_mean": 9.515125629146107
+    },
+    "floor_parts_db": {
+     "the receiver's own noise": -5.899973162601883,
+     "the demodulator beside the leakage": -10.265621253394547,
+     "the synthesizer's noise on the leakage": -1.9835808361614682,
+     "the digitizer's driver": -26.02901893663337,
+     "the converter": -18.844141323984324
+    },
+    "noise_figure_all": 8.989291590782994,
+    "leak_dbm": -21.5
+   },
+   "VV": {
+    "ideal": {
+     "corner": 16.268814466459393,
+     "grass": -14.239632860159706,
+     "shadow": -76.42064274316465,
+     "corner_dbm": -121.33677673532756
+    },
+    "tutorial": {
+     "corner": 16.302548451799883,
+     "grass": -14.1250145023036,
+     "shadow": -33.90786561947421,
+     "corner_dbm": -121.30304282652952,
+     "floor": -33.854009385507986
+    },
+    "twin": {
+     "corner": 19.78865714861298,
+     "grass": -10.515812514505111,
+     "shadow": -29.50956165345634,
+     "corner_dbm": -117.81693421303129,
+     "corner_phase_deg": -0.27339109778404236,
+     "corner_moved_mm": [
+      0.0,
+      0.0
+     ],
+     "correlation": 0.9961762363347022,
+     "floor": -29.363658200038422,
+     "floor_predicted": -29.336015471323968,
+     "shadow_of_noise": -29.506156936934758,
+     "floor_peak_over_mean": 9.864731122666328
+    },
+    "floor_parts_db": {
+     "the receiver's own noise": -5.899973162601883,
+     "the demodulator beside the leakage": -10.265621253394547,
+     "the synthesizer's noise on the leakage": -1.9835808361614682,
+     "the digitizer's driver": -26.02901893663337,
+     "the converter": -18.844141323984324
+    },
+    "noise_figure_all": 8.989291590782994,
+    "leak_dbm": -21.5
+   },
+   "HV": {
+    "ideal": {
+     "corner": -15.737848846057771,
+     "grass": -23.645232939173756,
+     "shadow": -85.52915909217505,
+     "corner_dbm": -152.8434402396565
+    },
+    "tutorial": {
+     "corner": -15.300042182042066,
+     "grass": -23.39290673545539,
+     "shadow": -34.62483012018238,
+     "corner_dbm": -152.40563362014032,
+     "floor": -34.354009385507986
+    },
+    "twin": {
+     "corner": -10.978319748542356,
+     "grass": -19.626209006270116,
+     "shadow": -30.391544526957883,
+     "corner_dbm": -148.08391118247852,
+     "corner_phase_deg": -2.266618490219116,
+     "corner_moved_mm": [
+      -20.000000000000018,
+      0.0
+     ],
+     "correlation": 0.9889908055701325,
+     "floor": -29.888818092932368,
+     "floor_predicted": -29.836015471323964,
+     "shadow_of_noise": -30.35293413710702,
+     "floor_peak_over_mean": 9.47422987932842
+    },
+    "floor_parts_db": {
+     "the receiver's own noise": -5.899973162601883,
+     "the demodulator beside the leakage": -10.265621253394547,
+     "the synthesizer's noise on the leakage": -1.9835808361614682,
+     "the digitizer's driver": -26.02901893663337,
+     "the converter": -18.844141323984324
+    },
+    "noise_figure_all": 8.989291590782994,
+    "leak_dbm": -21.5
+   }
+  },
+  "sweeps": 7272,
+  "converter": {
+   "leak_dbm_v_sends": [
+    -21.5,
+    -21.5
+   ],
+   "leak_steady_steps": [
+    6.6391644801558956,
+    6.6391644801558956
+   ],
+   "largest": [
+    11816.0,
+    11033.0
+   ],
+   "under_full_db": [
+    -3.1816107734427512,
+    -2.5860734909377525
+   ],
+   "over_range_samples": 466661,
+   "over_range_by_packet": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    466661
+   ],
+   "sweeps_over": [
+    7272,
+    0
+   ],
+   "cut_to_16_bits": 0,
+   "echo_peak_steps": [
+    5.342303073185428,
+    4.9824549116447825
+   ],
+   "echo_rms_steps": [
+    1.1621452503763001,
+    0.7916351395768484
+   ],
+   "echo_bits": [
+    3.417461823554239,
+    3.316856749561915
+   ],
+   "leak_peak_steps_in_sweep": [
+    39.49509921871742,
+    39.45555881326726
+   ],
+   "leak_peak_steps_anywhere": [
+    11792.087310915951,
+    11037.797983178898
+   ],
+   "noise_rms_steps": [
+    4.007395795663789,
+    3.9992401223942693
+   ]
+  }
+ }
+]

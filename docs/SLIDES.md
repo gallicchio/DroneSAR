@@ -75,6 +75,15 @@ headline, and the small print in a corner says what kind of number it shows. **N
 | <a href="images/circuit/timing.png"><img src="images/circuit/timing.png" width="300"></a> | One 50 MHz clock steps the sweep, takes the samples and stamps the time, so phase can be compared from sweep to sweep. | [PNG](images/circuit/timing.png) 2560 × 1320<br>[SVG](slides/timing.svg) |
 | <a href="images/circuit/thin.png"><img src="images/circuit/thin.png" width="300"></a> | The FPGA keeps the one band that can hold an echo: 350 MB/s become 25.7. | [PNG](images/circuit/thin.png) 2560 × 1320<br>[SVG](slides/thin.svg) |
 
+## 2c. The whole chain, tried on a model before it is built
+
+*The words for these are in [the page](../README.md#8-the-whole-chain-tried-before-it-is-built).*
+
+| | says | files |
+|---|---|---|
+| <a href="images/twin.png"><img src="images/twin.png" width="300"></a> | The first tutorial's farm through a model of the circuit as designed, read back from the recorder's own file: the same image. And why: one sweep at the converter on one axis, with the leakage, the filters, the echoes and the noise each in its place. | [PNG](images/twin.png) 3200 × 1800 |
+| <a href="images/twin_cases.png"><img src="images/twin_cases.png" width="300"></a> | The same farm eight ways: at 300 m and at 1 km, with 100 and 250 mW, with the panels 57 dB apart as computed and only 45. | [PNG](images/twin_cases.png) 3200 × 1800 |
+
 ## 3. The board: how the circuit becomes copper
 
 *The words for these are in [the page](../README.md#how-the-board-is-made-for-it).*

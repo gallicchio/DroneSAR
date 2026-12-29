@@ -545,6 +545,31 @@ recorder, each packet stamped with its sweep, the time, the antenna and the atte
   echoes, and the analog filter that would stop them has no room.
 - **The other side of zero is not thrown away unseen**: its power is one number in every packet. Nothing but noise and other people's transmitters can be there.
 
+### 8. The whole chain, tried before it is built
+
+[![The farm focused from ideal samples and from what the modelled circuit records; and one sweep at the converter on one axis of frequency: the leakage, the baseband's gain, the farm's echoes at 300 m and at 1 km, the noise](docs/images/twin.png)](docs/images/twin.png)
+
+Do the seven sections together make the first tutorial's image? That can be asked before anything is soldered. [`processing/twin.py`](processing/twin.py) takes the first
+tutorial's farm and sends its echoes through a model of this circuit as designed: the transmitter's leakage and the synthesizer's noise on it, the receiver's noise, both
+high-passes, the second board's filter, the converter and its 14 bits, the FPGA's arithmetic bit for bit, and the recorder's own packets in the recorder's own file.
+[`processing/reader.py`](processing/reader.py) then reads that file as it will read a flight's, and the first tutorial's sum makes the image. On the left, the image from
+ideal samples and the one from the modelled recording. They agree: the brightest echo is 0.5 dB weaker, which is the two leads to the panels, and the image's noise
+lies 36 dB under the grass.
+
+On the right is why, and it is the second tutorial on one axis. Frequency after the mixer is distance (idea 4), so everything the receiver hears has its place along the bottom.
+The leakage arrives as the largest thing by far, 5 dB under the converter's full scale had nothing been done; but it stands at 1.3 kHz, where two high-passes have taken 73 dB
+off. The farm stands at 530 kHz, where the gain is level, and the FPGA keeps the shaded band. The same farm at 1 km gives echoes that are together 0.7 of one step of the
+converter, under the noise in every single sample, and still makes an image: the noise is larger than a step, so the rounding loses nothing, and twelve million samples are
+added in step.
+
+- **What the model says to measure first** is the isolation between the two panels. Here it is the computed 57 dB. Were it 45 dB, the synthesizer's noise on the leakage would
+  be half of all noise and the receiver 3 dB worse at 100 mW; more power would then buy little
+  ([the eight cases](docs/images/twin_cases.png), [`processing/README.md`](processing/README.md)).
+- **A test keeps it true**: `python3 processing/test_roundtrip.py` writes the recording, reads it back and compares, in a minute, and seven planted faults (I and Q exchanged, the
+  sweep read backwards, H taken for V, the track mirrored and others) must each be found.
+
+*A model of a design, from data sheets' typical values: it shows that the parts of the plan fit each other, not what a built board will do.*
+
 [**How the board is made for it**](#how-the-board-is-made-for-it) goes on from here: where each of these blocks stands, and why.
 
 ## How the board is made for it
