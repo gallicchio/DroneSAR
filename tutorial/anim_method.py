@@ -11,7 +11,7 @@ import diagram as G
 import draw as D
 import radar as R
 
-A_, B_ = D.ORANGE, D.VIOLET                               # the two reflectors
+A_, B_ = D.ORANGE, "#8c3a06"                             # the two reflectors: both are echoes, so both are of the echo's colour, light and dark
 INK, SOFT, LINE_ = D.INK, D.SOFT, D.LINE
 APART = 5.0                                               # m between them, along the track
 XA, XB = -APART / 2, APART / 2
@@ -259,7 +259,7 @@ def slits():
     close = 0.040
     xs = np.arange(-R.AP / 2, R.AP / 2 + 1e-9, close)
     apart.set_text("%.0f cm apart" % (close * 100))
-    w = "6  Closer than %.0f mm, and the last copy has left the beam. One place is left: that is why the radar sends so many sweeps." % (num["close"] * 1000)
+    w = "6  Closer than %.0f mm, and wherever the thing stands no copy is left in the beam. That is why the radar sends so many sweeps." % (num["close"] * 1000)
     for _ in range(D.reading(w)):
         look(xs, words=w, told="no copy left")
     w = "7  Look closer: the spot is %.1f m wide, as from an antenna %.0f m long. The slits were open one after another; the phases were kept." % (num["spot"], num["dish"])
@@ -323,11 +323,11 @@ def selfcal():
     state = fig.text(0.03, 0.853, "", fontsize=12.5, weight="semibold", color=D.ORANGE, va="center")
     # the error
     a = fig.add_axes((0.065, 0.50, 0.41, 0.27))
-    a.set_xlim(-20, 20), a.set_ylim(min(err.min(), -12) - 5, err.max() + 9)
+    a.set_xlim(-20, 20), a.set_ylim(min(err.min(), -12) - 5, err.max() + 15)
     a.set_ylabel("distance believed\ntoo long by, mm", fontsize=11), a.set_xlabel("along the track, m", labelpad=1)
     a.axhspan(-3.2, 3.2, color="#eef1f4", zorder=0), a.text(-19.6, -3.9, "what the picture can bear", fontsize=10, color=SOFT, ha="left", va="top")
     true, = a.plot([], [], color=INK, lw=2.0, zorder=3)
-    lab = a.text(0, 0, "", fontsize=11, color=INK, va="center", ha="left")
+    lab = a.text(0.985, 0.955, "", fontsize=11, color=INK, va="top", ha="right", transform=a.transAxes)
     dots, = a.plot([], [], "o", ms=4.2, color=A_, alpha=0.75, ls="", zorder=4)
     found, = a.plot([], [], color=A_, lw=3.4, zorder=5, alpha=0.9)
     # one reflector's arrows
@@ -380,15 +380,14 @@ def selfcal():
     def error(m):
         true.set_data(xs[:m], err[:m])
         j = max(0, min(m, n) - 1)
-        lab.set_position((min(xs[j] + 0.6, 8.0), err[j] + 5) if m < n else (-11.5, np.interp(-11.5, xs, err) + 6))
-        lab.set_text("the path's error" if m > 5 else "")
-    w1 = "1  A satellite receiver alone is a little wrong, and a moment later wrong by another amount: millimetres, while the drone flies 40 m."
+        lab.set_text("the path's error, less a steady drift" if j > 5 else "")
+    w1 = "1  A satellite receiver alone is metres off, which only shifts the picture. What blurs it is that the error changes: by %.0f cm in these 8 seconds." % ((err.max() - err.min()) / 10)
     arrows(0, 0)
     for m in np.linspace(1, n, D.reading(w1) - 4).astype(int):
         error(m)
         shot(w1)
     out += [out[-1]] * 6
-    lab.set_text("the path's error, which nobody knows in a real flight")
+    lab.set_text("the path's error, less a steady drift: in a real flight nobody knows it")
     w2 = "2  So every echo is turned back by a slightly wrong distance: the ringed reflector's arrows bend, their sum is short, its spot is smeared."
     for m in np.linspace(1, n, D.reading(w2) - 10).astype(int):
         arrows(0, m)
@@ -409,7 +408,7 @@ def selfcal():
         shown.set_data(look(ims[u])), near.set_data(look(ims[u]))
         for _ in range(each):
             shot(w4)
-    w5 = "5  Again, until nothing changes. The path is now right to %.1f mm, and no instrument measured it: it was in the echoes all along." % d["left"][-1]
+    w5 = "5  Again, until nothing changes. But for a steady drift, which moves the picture only, the path is right to %.1f mm: it was in the echoes." % d["left"][-1]
     for _ in range(D.reading(w5)):
         shot(w5)
     plt.close(fig)

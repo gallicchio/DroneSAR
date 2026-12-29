@@ -15,10 +15,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = os.path.join(ROOT, "docs")
 # (file under docs/images without its ending, what it says)
 TALK = [
-    "**A path through them for a first talk of half an hour**, by the names in the tables below: `three` (what this has to do with your own instruments), `hero` (what it makes), `whole` (one sweep through the whole radar),",
-    "`air`, `first`, `mixer`, `delay`, `chord`, `arrow` (the ideas in the order the signal meets them), `slits`, `pair`, `walk` and `voxels` (the sum that makes the picture), `selfcal` (the path, found in the echoes),",
+    "**A path through them for a first talk of half an hour**, by the names in the tables below: `three` (what this has to do with your own instruments: shown quickly here, and once more at the end, when its words have been explained), `hero` (what it makes), `whole` (one sweep through the whole radar),",
+    "`air`, `first`, `mixer`, `delay`, `chord`, `arrow` (the ideas in the order the signal meets them), `phase`, `walk`, `pair`, `slits` (the sum that makes the picture) and `voxels` (sixteen flights, one above the other, give height), `selfcal` (the path, found in the echoes),",
     "`five` (what the method asks, and which part of the board answers), `lock`, `bits`, `packet`, `fold`, `twin` (the whole chain on a model: it works on paper), `journey`, `line_wave` and `walk_in` (the same as copper), `pod_front` (the thing itself).",
-    "For a short one: `hero`, `delay`, `slits`, `walk`, `selfcal`, `five`, `journey`, `pod_front`. The rest are for the questions afterwards."]
+    "For a short one: `hero`, `delay`, `phase`, `walk`, `slits`, `selfcal`, `five`, `journey`, `pod_front`. The rest are for the questions afterwards."]
 PARTS = [
     ("1. The method: how a flight becomes an image", "README.md#how-a-flight-becomes-an-image", [
         ("sar/hero", "The whole idea in ten seconds: fly 40 m past a farm, and the picture sharpens as the echoes are added with their phases."),
@@ -72,7 +72,7 @@ PARTS = [
     ("2c. The whole chain, tried on a model before it is built", "README.md#8-the-whole-chain-tried-before-it-is-built", [
         ("twin", "The first tutorial's farm through a model of the circuit as designed, read back from the recorder's own file: the same image. And why: one sweep at the converter on one axis, with the leakage, the filters, the echoes and the noise each in its place."),
         ("circuit/sum", "Why an echo under the noise in every sample is still seen: added in step, echoes grow as N and noise as the square root of N. 12 million samples, 71 dB; the same data averaged as powers, as a radiometer would, shows a bump of 0.9 %, lost in the scatter of 1.7 %."),
-        ("twin_cases", "The same farm eight ways: at 300 m and at 1 km, with 100 and 250 mW, with the panels 57 dB apart as computed and only 45."),
+        ("twin_cases", "The same farm eight ways: at 300 m and at 1 km, with 100 and 250 mW, with 57 dB between the panels as computed and with only 45: if they leak, more power buys little."),
     ]),
     ("3. The board: how the circuit becomes copper", "README.md#how-the-board-is-made-for-it", [
         ("board/tour", "The board is the block diagram bent once round, with seven reasons for where things stand."),
@@ -81,7 +81,7 @@ PARTS = [
         ("board/back", "For a first meeting with a ground plane: the current comes back through the plane, spread wide at 100 Hz and as a stripe under the line from a few MHz up. A slot under the line makes it go round: 0.23 nH for 2.8 mm, 1.1 nH for a notch from the edge."),
         ("board/path", "Every block of the diagram, where it stands: to put beside the circuit's page."),
         ("board/line", "A 50 \u03a9 line is a strip 0.32 mm wide over a ground 0.2 mm below; the wave travels in the glass between."),
-        ("board/load", "Where a line ends: at 5.8 GHz two resistors that make 50 ohms send half of the wave back, and a ladder of five does not."),
+        ("board/load", "Where a line ends: at 5.8 GHz two resistors that make 50 ohms send half of the power back, and a ladder of five does not."),
         ("board/ring", "Why three small shields and not one lid: a lid makes a box, a box rings, and one over everything would carry the transmitter's leak to the receivers."),
         ("board/walk_in", "An echo walks in: its wave on the board's own copper, solved in 3D, through the filter, the first amplifier and the balun to the mixer. For a first meeting with what each part does, and with a signal that is a wave."),
         ("board/opening", "Where a part sits in a line, the ground under it is cut away: 0.3 dB of every echo won back, found by a 3D field solve."),
@@ -127,7 +127,7 @@ def main():
            "| PNG, 2560 pixels wide (films' stills smaller) | `docs/images/` | any slide; click a picture below for the full size |",
            "| SVG, letters as outlines | `docs/slides/` | diagrams and charts on a large screen or in print, sharp at any size |",
            "| MP4 | `docs/slides/` | the animations, at twice the page's size, the last frame held for two seconds; each caption stands long enough to be read |",
-           "| GIF | `docs/images/sar/` | the same animations as the page shows them, where a film cannot be played |", "",
+           "| GIF | `docs/images/sar/`, `circuit/` and `board/` | the same animations as the page shows them, where a film cannot be played |", "",
            "`python3 tutorial/make.py` makes all of them again from the design (5 to 15 minutes); `python3 tutorial/slides_index.py` writes this page.", "",]
     long, short = (re.findall(r"`(\w+)`", t) for t in (" ".join(TALK[:3]), TALK[3]))
     path = long + short

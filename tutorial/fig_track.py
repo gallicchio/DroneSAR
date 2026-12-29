@@ -25,8 +25,8 @@ def tracks():
     fig = plt.figure(figsize=(12.8, 7.2), dpi=D.DPI)
     fig.text(0.03, 0.955, "How well must the drone know its path? And what if it does not?", fontsize=15, weight="semibold", va="center")
     fig.text(0.03, 0.912, "The same echoes, focused with three beliefs about where the drone was; below, after the echoes themselves have corrected the belief (self-calibration).", fontsize=11, color=D.SOFT, va="center")
-    fig.text(0.985, 0.018, "simulated: one flight in wind, 300 m from the farm", fontsize=8.5, color="#9a9a9a", ha="right", va="bottom")
-    fig.text(0.125, 0.018, "in step to: how far the echoes of one thing are from adding up in step, rms; whole turns and a steady drift do no harm and are left out", fontsize=8.5, color="#9a9a9a", va="bottom")
+    fig.text(0.985, 0.957, "simulated: one flight in wind, 300 m from the farm", fontsize=9.5, color=D.SOFT, ha="right", va="center")
+    fig.text(0.125, 0.018, "in step to: how far the echoes of one thing are from adding up in step, rms. 3.2 mm is needed, 7.5 mm is pure chance. A steady drift is left out.", fontsize=9.5, color=D.SOFT, va="bottom")
     x0, w, h, gap = 0.125, 0.278, 0.355, 0.012
     for j, (name, words) in enumerate(COLUMNS):
         d = np.load(os.path.join(S.BUILD, "selfcal_%s.npz" % name))

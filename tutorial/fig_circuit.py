@@ -45,7 +45,7 @@ def three():
              ("I/Q mixer", "echo \u00d7 sweep", "distance becomes pitch"), ("Sum over places", "3636 on 40 m of flight", "one after another")),
             (41.9, "A radio telescope of many dishes", "#f2f4fa", "#c3cbe6",
              ("Oscillator", "one for all the dishes", "steady"), ("The sky", "sends by itself", "from light years away"), ("Low-noise amplifier", "at 15 K", "because the sky is cold"),
-             ("Mixer", "sky \u00d7 oscillator", "one at every dish"), ("Sum over pairs", "of dishes, km apart", "all at the same time")),
+             ("Mixer", "sky \u00d7 oscillator", "one at every dish"), ("Multiply pairs, add", "dishes km apart", "all at the same time")),
             (15.2, "Reading out a superconducting qubit", "#f8f4fa", "#d9c8e6",
              ("Oscillator", "a few GHz", "steady, sent as a pulse"), ("A resonator", "at 10 mK, by the qubit", "whose state shifts its pitch"), ("Parametric amplifier", "at 10 mK", "then a transistor at 3 K"),
              ("I/Q mixer", "echo \u00d7 tone", "both quadratures"), ("Sum over time", "of one pulse", "before the qubit decays"))]
@@ -90,7 +90,7 @@ def three():
     a.text(0.0, -0.84, "one star, seen by twelve dishes", fontsize=8.8, color="white", ha="center", va="center")
     # bottom: many pulses, each one arrow's tip: two clouds
     a = inset(rows[2][0], 0.185)
-    for m, c, t in ((-0.55, D.VIOLET, "0"), (0.55, D.MAGENTA, "1")):
+    for m, c, t in ((-0.55, "#9aa2aa", "0"), (0.55, "#343a40", "1")):
         q = rng.normal(0, 0.17, (260, 2)) + (m, 0.28)
         a.plot(q[:, 0], q[:, 1], ".", ms=2.6, color=c, alpha=0.55, mec="none")
         a.annotate("", (m, 0.28), (0, -0.72), arrowprops=dict(arrowstyle="-|>,head_width=0.22,head_length=0.4", color=INK, lw=1.5, shrinkA=0, shrinkB=0))

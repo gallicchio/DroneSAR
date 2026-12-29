@@ -9,6 +9,7 @@ import sys
 import numpy as np
 from matplotlib.patches import FancyBboxPatch, Rectangle
 
+import board_numbers as BN
 import diagram as G
 import draw as D
 import fig_board as FB
@@ -206,9 +207,9 @@ def cans():
     fig = plt.figure(figsize=(12.8, 6.6), dpi=D.DPI)
     a = fig.add_axes((0.215, 0.14, 0.47, 0.60))
     names = sorted(CM.FRAMES, key=lambda n: CM.first_mode(*CM.FRAMES[n])[1])
-    one = CM.first_mode(92.7, 33.0, 6.0)[1]             # one cover over all three frames' ground: the head's RF area, head/gen/place.py's SH1 to SH3
-    more = [one / CM.first_mode(92.7, 33.0, 6.0)[0] * CM.C / 2 * math.sqrt((m / 92.7) ** 2 + (1 / 33.0) ** 2) for m in (2, 3)]   # two and three half waves along it
-    rows = [("one cover over all of it", (92.7, 33.0), one, None)] + [(n[:-2], CM.FRAMES[n][:2], CM.first_mode(*CM.FRAMES[n])[1], [k for k, v in CM.CHOSEN.items() if v == n]) for n in names]
+    one = CM.first_mode(*BN.COVER)[1]             # one cover over all three frames' ground: the head's RF area, head/gen/place.py's SH1 to SH3
+    more = BN.cover_modes()[1:]   # two and three half waves along it
+    rows = [("one cover over all of it", BN.COVER[:2], one, None)] + [(n[:-2], CM.FRAMES[n][:2], CM.first_mode(*CM.FRAMES[n])[1], [k for k, v in CM.CHOSEN.items() if v == n]) for n in names]
     a.axvspan(*BAND, color="#e8f1fc", lw=0)
     a.axvline(CM.TOP * 1.1, color=SOFT, lw=1.0, ls=(0, (4, 3)))
     for i, (n, size, f, used) in enumerate(rows):
@@ -221,7 +222,7 @@ def cans():
         if used:
             a.text(f + 0.22, y, "used: " + " and ".join(used), fontsize=9.8, va="center", color=SWEEP, weight="semibold")
         if used is None:
-            a.text(more[1] + 0.22, y, "rings at %.1f, %.1f and %.1f GHz: on both sides of the sweep" % (f, more[0], more[1]), fontsize=9.8, va="center", color=LEAK, bbox=dict(fc="white", ec="none", pad=1.5, alpha=0.9), zorder=5)
+            a.text(more[1] + 0.22, y, "rings at %.1f, %.1f and %.1f GHz: the third at the sweep's edge" % (f, more[0], more[1]), fontsize=9.8, va="center", color=LEAK, bbox=dict(fc="white", ec="none", pad=1.5, alpha=0.9), zorder=5)
             a.plot(more, [y, y], "o", ms=8, color=LEAK, mec="white", mew=1.5, zorder=6)
     a.set(xlim=(3.4, 12.5), ylim=(-0.7, len(rows) - 0.3), yticks=[], xlabel="the cover's lowest resonance, GHz (with the board and its parts inside)")
     a.spines["left"].set_visible(False)
@@ -233,7 +234,7 @@ def cans():
     fig.text(0.735, 0.515, r"$f = \dfrac{c}{2}\sqrt{\dfrac{1}{a^2}+\dfrac{1}{b^2}}$", fontsize=13, va="top")
     fig.text(0.735, 0.40, "At that frequency the cover joins\nwhat it was meant to part: the\namplifier's output finds its input.\n\n(The board inside lowers it by 5 to 7 %.)\n\nSo each frame rings only above the\nband, and the walls between them are\nsoldered to ground all the way round.", fontsize=9.6, color=SOFT, va="top", linespacing=1.4)
     G.head(fig, "Three small shields and not one large one: a cover is a cavity, and it must not ring in the band",
-           "The frames part the transmitter (half a watt) from the receivers (a tenth of a picowatt). One of 37 by 34 mm would ring in the middle of the sweep.", x=0.03)
+           "The frames part the transmitter (half a watt) from the receivers (a tenth of a picowatt). One of 37 by 34 mm would ring inside the sweep.", x=0.03)
     G.save(fig, "cans", OUT)
     return dict(one=one, tx=CM.first_mode(*CM.FRAMES[CM.CHOSEN["transmitter"]])[1], syn=CM.first_mode(*CM.FRAMES[CM.CHOSEN["synthesizer"]])[1])
 

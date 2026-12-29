@@ -139,13 +139,13 @@ def main_figure(name="twin", ch="VV"):
     c.text(math.sqrt(band[0] * band[1]), -27, "the FPGA keeps\n%.2f to %.1f MHz" % (band[0] / 1e6, band[1] / 1e6), ha="center", va="center", fontsize=mid, color="#8a7a5c", linespacing=1.2)
     # the baseband's gain, drawn from the full-scale line down
     c.plot(ln["f"], ln["gain"], color=INK, lw=2.8)
-    c.text(1.25e4, -50, "gain of the baseband:\nhigh-pass twice, at 90 kHz", fontsize=mid, color=INK, ha="left", va="center", linespacing=1.2)
+    c.text(1.25e4, -50, "gain after the mixer:\nhigh-pass twice, at 90 kHz", fontsize=mid, color=INK, ha="left", va="center", linespacing=1.2)
     # noise
     fn, pn = thin(f, 10 * np.log10(sp["noise"] + sp["leak"]))
     keep = fn > 3.5e3
     c.plot(fn[keep], pn[keep], color="#8f8f8f", lw=1.8)
     c.plot(ln["f"], ln["converter"], color=SOFT, lw=2.0, ls=(0, (1, 2.2)))
-    c.text(3.4e2, ln["converter"][0] + 2.5, "the converter's own noise", fontsize=mid, color=SOFT, va="bottom")
+    c.text(3.4e2, ln["converter"][0] - 2.5, "the converter's own noise", fontsize=mid, color=SOFT, va="top")
     c.text(4.1e5, -99.5, "the receiver's noise", fontsize=mid, color=SOFT, ha="right", va="center")
     # echoes
     for ff, s, label, r, kw in ((f, sp, "the farm\nat 300 m", 300.0, dict(x=4.35e5, y=-70, ha="right")), (f2, sp2, "the same farm\nat 1 km", 1000.0, dict(x=2.0e6, y=-87, ha="left"))):
@@ -162,8 +162,8 @@ def main_figure(name="twin", ch="VV"):
     c.plot([fl], [ln["leak_out"]], "o", ms=16, color=LEAK_, zorder=5)
     c.plot([fl], [hard["leak_in"]], "o", ms=12, mfc="white", mec=LEAK_, mew=2.2, alpha=0.8, zorder=5)
     c.text(fl * 1.42, ln["leak_in"] - 4.0, "the leakage\nas it arrives", color=LEAK_, fontsize=mid, va="top", fontweight="medium", linespacing=1.2)
-    c.text(fl * 1.42, hard["leak_in"], "at 250 mW, with panels only 45 dB apart", color=LEAK_, fontsize=small, va="center")
-    c.text(fl / 1.32, 0.5 * (ln["leak_in"] + ln["leak_out"]), "high-passes: %s%.0f dB" % (MINUS, ln["leak_in"] - ln["leak_out"]), color=LEAK_, fontsize=mid, va="center", ha="center", rotation=90)
+    c.text(fl * 1.42, hard["leak_in"], "at 250 mW, with only 45 dB between the panels", color=LEAK_, fontsize=small, va="center")
+    c.text(fl / 1.32, 0.5 * (ln["leak_in"] + ln["leak_out"]) + 3, "high-passes: %s%.0f dB" % (MINUS, ln["leak_in"] - ln["leak_out"]), color=LEAK_, fontsize=mid, va="center", ha="center", rotation=90)
     c.text(fl * 1.42, ln["leak_out"] - 0.5, "what the\nconverter gets", color=LEAK_, fontsize=mid, va="center", fontweight="medium", linespacing=1.2)
     c.plot(ln["f"][ln["f"] > 2e4], ln["skirt"][ln["f"] > 2e4], color=LEAK_, lw=2.0, alpha=0.9)
     c.text(5.2e4, -136, "the synthesizer's noise,\ncarried in on the leakage", color=LEAK_, fontsize=small, ha="right", va="center", linespacing=1.2)
@@ -200,9 +200,9 @@ def cases_figure(name="twin_cases", ch="VV"):
         across = TW.scene_y(r0)
         far = np.sqrt((across + y) ** 2 + R.H ** 2) / r0
         ref = level(CP.ideal_images(r0)["clean"][i] * far[:, None] ** 2, x, y)
-        farm_panel(a, tw["img"][i], x, y, across, r0, ref, "%s, %s, panels %s apart" % ("300 m" if r0 < 500 else "1 km", CP.MW[p], "57 dB" if iso == 57 else "45 dB"), 17,
+        farm_panel(a, tw["img"][i], x, y, across, r0, ref, "%s, %s, %s between panels" % ("300 m" if r0 < 500 else "1 km", CP.MW[p], "57 dB" if iso == 57 else "45 dB"), 17,
                    "grass %.0f dB over the noise" % (d["twin"]["grass"] - d["twin"]["floor"]), 15, lo=-30)
-    fig.text(0.012, 0.955, "The same farm through the modelled circuit, eight ways", fontsize=21, fontweight="medium", va="center")
+    fig.text(0.012, 0.955, "If the panels leak, more power buys little: the farm, eight ways", fontsize=21, fontweight="medium", va="center")
     fig.text(0.012, 0.022, "V sent, V received, 40 m of flight. Each picture's grey is set by its own grass; 30 dB under the grass is black. At 1 km a cell is 3.3 times as long along the track.",
              fontsize=13.5, color=SOFT, va="bottom", ha="left")
     fig.text(0.988, 0.955, "Simulated from the design. Nothing here is built or measured.", ha="right", va="center", fontsize=13.5, color=SOFT)

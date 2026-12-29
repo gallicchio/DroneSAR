@@ -136,3 +136,29 @@ Critical reading of the three tutorials: README.md lines 35 to about 795, every 
 - **Tutorial 3:** why a change of shape turns a wave back. The words at L648 explain it (the ratio of voltage to current no longer fits); `line_wave` only asserts it.
 - **The one film to add (for tutorial 1):** two reflectors at the same distance, 5 m apart along the track. One sweep: one peak, no telling. Fly past: their two arrows turn at different moments. Undo the turning for place A: A's arrows line up end to end and B's curl up; then for place B, the reverse. No numbers are needed, and it carries `walk`, `rings` and `sum` after it.
 - **If only three things are mended before a talk:** the caption times (55), the 3 dB bump (22), and `fold`'s scene 4 (23).
+
+## A second reading, 2026-12-29
+
+After those changes, and with a dozen new films and pictures, another fresh agent (Claude Opus) read the page and the slides' index whole and looked at frames of the new films. It made 31 points. Five of its sums were done again here before
+anything was changed (the lid's three rings, where the slits' copies leave the beam, the scale of `tracks`, the stone against the grass, the far field) and came out as it said; the wording of the rest was held against the page and the pictures,
+not derived again. Two rest on judgement, its own and ours: the w-term, now called a cousin, and the attenuators in a cryostat. The ones that this audience would have found first:
+
+| point | what was wrong | now |
+|---|---|---|
+| **the one lid over the RF part** (`ring`, `cans`, the board tutorial's section 4) | it was reckoned as 93 by 33 mm, and the receivers' frame alone is 38 mm tall: such a lid would not have covered them | 93 by 38 mm: it rings at 4.0, 4.8 and 5.9 GHz, the third at the sweep's upper edge. The case for three small shields is stronger than it was |
+| `ring`: what the walls are worth | the empty boxes looked like a result; perfect walls were put in | the caption says so, and that the real ones have notches and only the bench can say |
+| **`three`: a telescope of many dishes** | "sum over pairs of dishes": the multiplying of the pairs, which is the correlator, was missing | "multiply pairs, add" |
+| "homodyne" | to quantum opticians that is one quadrature, and this receiver takes both | said, with their name for it, double homodyne |
+| the far field of 40 m of track | 62 km is the figure for one way, two lines after the text says that the phase counts there and back | 124 km |
+| `sum`: a stone of 4 cm | the grass in the same cell sends back as much: over the noise, but not over a meadow | "alone", and the page says what it leaves out |
+| `selfcal` | a receiver alone "a little wrong, millimetres"; it is metres off, and what blurs is the change, 5 cm in 8 seconds. And the path found is right only but for a steady drift | both said in the captions |
+| `chord` | two reflectors became one at 1.1 m where the caption said 0.57 | the film fades each sweep in and out, which makes the peaks twice as wide: caption and foot say so |
+| `slits` | "closer than 43 mm the last copy has left the beam" is true for a thing anywhere in the beam; for the one drawn it is 82 mm | "wherever the thing stands" |
+| `tracks` | "in step to 4.6 mm" beside a need of 3.2 looks nearly good enough | the foot gives the scale: 3.2 needed, 7.5 pure chance |
+| the attenuators in a cryostat | likened to the dummy load's ladder; they are spread over the cold stages for another reason | taken out |
+| the paths in `docs/SLIDES.md` | `slits` and `pair` used the turning back of phases before `walk` explains it | `phase`, `walk`, `pair`, `slits`, `voxels` |
+| colours and labels in `walk_in`, `load`, `pair`, `three`, `twin`, `twin_cases` | the leak's magenta and the clock's violet used for other things; labels across curves; a headline that said nothing | mended |
+
+Left as it is: in `twin` the curve of the gain stands on an axis of power against full scale. Two axes in one picture would be worse, and its own label says what it is.
+
+What this reader did not look at: the films `air`, `patch`, `leaving`, `bounce`, `phase`, `pol_kinds` and `voxels`, every SVG, and most of the older stills. It saw frames and no film running, so it could not judge how fast they go.

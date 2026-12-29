@@ -475,8 +475,9 @@ def walk_in(turns=30, each=60):
         b.axvspan(max(q[0], xl), q[2], color="#eef0f2", lw=0, zorder=0)
     fig.text(0.03, top - 0.058, "The same wave as a curve: the voltage along the line", fontsize=11.5, color=INK, weight="semibold", va="bottom")
     scale = 1.0
-    curves = [b.plot([], [], color=c, lw=2.8, zorder=4, solid_capstyle="round")[0] for c in (ECHO, ECHO, DOWN)]
-    tags = [b.text(77.0, 0, s, fontsize=11, weight="semibold", color=c, ha="right", va="center", zorder=6, alpha=0) for s, c in (("one line of the pair", ECHO), ("the other", DOWN))]
+    curves = [b.plot([], [], color=c, lw=2.8, zorder=4, solid_capstyle="round")[0] for c in (ECHO, ECHO, ECHO)]
+    curves[2].set_linestyle((0, (2.2, 1.4)))
+    tags = [b.text(77.0, 0, s, fontsize=11, weight="semibold", color=c, ha="right", va="center", zorder=6, alpha=0) for s, c in (("one line of the pair", ECHO), ("the other line, dashed", ECHO))]
     shrunk = b.text(85.2, -1.08, "after the amplifier drawn %.0f times smaller than it is" % n["gain"], fontsize=10.2, color=SOFT, ha="right", va="center", alpha=0, zorder=6)
 
     def smooth(v):
@@ -525,7 +526,6 @@ def load():
     import math
 
     import echo_field as EF
-    PINK = "#d6336c"
     import board_numbers as BN
     S = BN.load_solves()
     fig = plt.figure(figsize=(12.8, 7.2), dpi=D.DPI)
@@ -565,11 +565,11 @@ def load():
     c.set_xlabel("frequency, GHz", labelpad=1), c.set_ylabel("power that\nturns back", fontsize=10)
     c.axvspan(5.655, 5.920, color="#dbe9fb", lw=0), c.text(5.98, 8.5, "the sweep", fontsize=10.5, color=SOFT, va="center")
     curves = {}
-    for name, col in (("pair", PINK), ("ladder", "#0ca678")):
+    for name, col in (("pair", INK), ("ladder", "#868e96")):
         f, g, _ = S[name]
         curves[name] = (c.plot([], [], color=col, lw=2.8)[0], c.plot([], [], "o", ms=9, color=col)[0], f, 100 * abs(g) ** 2)
-    c.text(4.35, 46, "two side by side", fontsize=11.5, color=INK, ha="right", va="center")
-    c.text(4.35, 8.5, "the ladder", fontsize=11.5, color=INK, ha="right", va="center")
+    named = [c.text(4.35, 46, "two side by side", fontsize=11.5, weight="semibold", color=INK, ha="right", va="center", visible=False),
+             c.text(4.35, 8.5, "the ladder", fontsize=11.5, weight="semibold", color="#868e96", ha="right", va="center", visible=False)]
     xs = np.linspace(-60, 0, 700)
     lam58 = EF.numbers()["wave"]                          # mm on this line at 5.8 GHz
     out = []
@@ -588,6 +588,8 @@ def load():
             share.set_text("%.0f %% of the power turns back" % back if back >= 1.5 else "%.1f %% of the power turns back" % back)
             line, dot, fq, p = curves[name]
             line.set_data(fq[fq <= ghz], p[fq <= ghz]), dot.set_data([ghz], [np.interp(ghz, fq, p)])
+        for t in named:
+            t.set_visible(ghz > 4.3)
         state.set_text(words)
         out.append(D.shot(fig))
 
@@ -599,7 +601,7 @@ def load():
         show(i, ghz, "2  Faster. A pad is also a capacitor to the ground below it, and a resistor's body with its via is also a coil.")
         i += 1
     for _ in range(86):
-        show(i, 5.7875, "3  At 5.8 GHz the pair is about 10 ohms, not 50: half of the power turns round. No ohmmeter would have told.")
+        show(i, 5.7875, "3  At 5.8 GHz the pair is about 11 ohms, not 50: half of the power turns round. No ohmmeter would have told.")
         i += 1
     for _ in range(86):
         show(i, 5.7875, "4  In the ladder each rung takes its share. A fifth reaches the last one, and what turns back there is weakened again.")
@@ -615,7 +617,7 @@ def ring():
     its parts inside as sim/can_modes.py counts them. The loss is a guess (each ring fades in 40 cycles or so), and the walls are drawn perfect: the real ones have notches for the lines."""
     import math
 
-    import board_numbers                                   # noqa: F401  (puts sim/ on the path)
+    import board_numbers
     import can_modes as CM
     from matplotlib.colors import LinearSegmentedColormap
     LEAK, Q = "#d6336c", 40.0
@@ -629,7 +631,7 @@ def ring():
         a, b, h = can[k]
         a, b = (b, a) if yb - ya > xb - xa else (a, b)
         boxes[k] = (cx - a / 2, cy - b / 2, a, b, h)
-    one = (0.3, 4.6, 92.7, 33.0, 6.0)                                                    # one cover over all three
+    one = (0.4, 1.45) + board_numbers.COVER                                              # one cover over all three
 
     def field(box, src, x, y, ghz):
         """The upward field in a box at the points x by y (a grid) for a thin source at src; complex."""
@@ -643,7 +645,7 @@ def ring():
         c = 4 / (a * b) * s * fade / ((m[:, None] * math.pi / a) ** 2 + (n[None] * math.pi / b) ** 2 - k2)
         return Y @ c.T @ X.T
 
-    f = np.linspace(3.6, 8.0, 881)
+    f = np.linspace(3.3, 8.0, 941)
     at = lambda box, p: np.array([abs(field(box, pa, np.array([p[0]]), np.array([p[1]]), v)[0, 0]) for v in f])          # noqa: E731
     big = at(one, rx)
     db = lambda v: 20 * np.log10(np.maximum(v, 1e-9) / big.max())                       # noqa: E731
@@ -672,8 +674,8 @@ def ring():
         a.plot([p[0], x], [p[1], p[1]], color=INK, lw=0.9, zorder=4)
         a.text(x + (-0.8 if side == "left" else 0.8), p[1], words, fontsize=11, weight="semibold", color=col, ha="right" if side == "left" else "left", va="center", linespacing=1.25)
     c = fig.add_axes((0.075, 0.105, 0.70, 0.235))
-    c.set_xlim(f[0], f[-1]), c.set_ylim(-62, 6), c.set_yticks([-60, -40, -20, 0]), c.set_xlabel("frequency, GHz", labelpad=1), c.set_ylabel("field at the\nreceiver, dB", fontsize=10)
-    c.axvspan(5.655, 5.920, color="#dbe9fb", lw=0), c.text(5.787, -59.5, "the sweep", fontsize=10, color=SOFT, ha="center", va="bottom")
+    c.set_xlim(f[0], f[-1]), c.set_ylim(-62, 6), c.set_yticks([-60, -40, -20, 0]), c.set_xlabel("frequency, GHz", labelpad=1), c.set_ylabel("field at the receiver,\ndB under its highest", fontsize=10)
+    c.axvspan(5.655, 5.920, color="#dbe9fb", lw=0), c.text(5.62, -59.5, "the sweep", fontsize=10, color=SOFT, ha="right", va="bottom")
     line, = c.plot([], [], color=LEAK, lw=2.4)
     dot, = c.plot([], [], "o", ms=9, color=LEAK, zorder=5)
     here, = c.plot([], [], color=INK, lw=1.4, zorder=4)
@@ -705,13 +707,13 @@ def ring():
     mode.update(boxes=[one], at=True, upto=True)
     w = "1  A lid over a circuit makes a box with metal walls. What leaks into it cannot get out: it runs to and fro."
     for _ in range(D.reading(w)):
-        show(i, 3.8, w, "one cover over everything:\nthe pink curve is the field\nat the receiver")
+        show(i, 3.5, w, "one cover over everything:\nthe pink curve is the field\nat the receiver")
         i += 1
     w = "2  Where half a wave fits along each side, the echoes from the walls fall in step. The box rings from end to end."
-    for v in np.concatenate([np.linspace(3.8, peaks[0], 40), np.full(D.reading(w) - 40 + 10, peaks[0])]):
+    for v in np.concatenate([np.linspace(3.5, peaks[0], 40), np.full(D.reading(w) - 40 + 10, peaks[0])]):
         show(i, v, w, "at %.1f GHz: one half wave\nalong the box" % peaks[0] if v == peaks[0] else "climbing")
         i += 1
-    w = "3  Higher, two half waves fit along it, then three. Each time the leak reaches the receiver almost undiminished."
+    w = "3  Higher, two half waves fit along it, then three. Each time the field fills the whole box, and the receiver stands in it."
     n = D.reading(w) // 2 + 8
     for p, q, t in ((peaks[0], peaks[1], "two"), (peaks[1], peaks[2], "three")):
         for v in np.concatenate([np.linspace(p, q, n // 2), np.full(n - n // 2 + 6, q)]):
@@ -719,14 +721,14 @@ def ring():
             i += 1
     line.set_data(f, db(big))
     mode["upto"] = False
-    w = "4  The radar's sweep lies between two of the rings, on the slope of both. Such a lid would join what it was meant to part."
+    w = "4  The third ring stands at the sweep's upper edge. Such a lid would join what it was meant to part."
     for u in np.linspace(0, 1, D.reading(w) + 6):
         show(i, 5.655 + 0.265 * u, w, "through the sweep,\n5.66 to 5.92 GHz")
         i += 1
     lay([boxes[k] for k in ("SH1", "SH2", "SH3")])
     mode.update(boxes=[boxes[k] for k in ("SH1", "SH2", "SH3")], at=False)
     line.set_alpha(0.28), dot.set_data([], [])
-    w = "5  So the board has three small ones. The leak stays near where it began, and the receivers stand behind two walls."
+    w = "5  So the board has three small ones, and two walls between. Drawn perfect here: the real ones have notches, and only the bench can say."
     for u in np.linspace(0, 1, D.reading(w) + 6):
         show(i, 5.655 + 0.265 * u, w, "through the sweep: no box\nrings here. Pale: the one\nlarge lid, to compare")
         i += 1

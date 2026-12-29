@@ -273,7 +273,7 @@ def other_rooms(v=None):
         ("what a noiseless receiver would win, dB", v["nf"], "2.9 dB", None),
         ("thermal photons in a mode at 290 K", k * 290 / quantum, "1000 thermal photons", 60),
         ("photons of the reflector's echo in one sweep, millions", echo / 1e6, "33 million photons", 1.5),
-        ("where the far field of a 40 m aperture begins, km", 2 * track ** 2 / lam / 1e3, "62 km", 1),
+        ("where the far field of a 40 m aperture begins, there and back, km", 4 * track ** 2 / lam / 1e3, "124 km", 1),
         ("sweeps of one polarization in the pass", sweeps, "3636 sweeps", None),
         ("what adding them wins, dB", 10 * math.log10(sweeps), "36 dB", None),
     ]

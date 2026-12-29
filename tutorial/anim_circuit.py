@@ -820,7 +820,8 @@ def chord(frames=190):
 
     fig = plt.figure(figsize=(12.8, 7.2), dpi=D.DPI)
     G.head(fig, "A chord taken apart: the first thing the computer does with the numbers",
-           "Every reflector adds a tone of its own pitch. A Fourier transform asks of each pitch how much of it is in the sum, and a pitch is a distance: %.2f kHz for each metre." % (SLOPE / 1e3), x=0.03)
+           "Every reflector adds a tone of its own pitch. A Fourier transform asks of each pitch how much of it is in the sum, and a pitch is a distance: %.2f kHz for each metre." % (SLOPE / 1e3), x=0.03,
+           foot="computed; each sweep is faded in and out, which takes the ripples from the peaks and makes them twice as wide")
     state = fig.text(0.03, 0.853, "", fontsize=12.5, weight="semibold", color=ECHO, va="center")
     rows = []
     for j, name in enumerate(names):
@@ -892,7 +893,7 @@ def chord(frames=190):
     out += [out[-1]] * 6
     for m in np.linspace(0, 1, n5):
         gap = 3.0 - 2.7 * ease(m)
-        show((150.0, 300.0, 300.0 + gap), (1.0, 0.62, 0.62), (294, 306), "4  %.1f m apart. One cell is %.2f m: the speed of light over twice the sweep's width, %.0f MHz. Nearer than a cell or so, two are one." % (gap, cell, R.BW / 1e6))
+        show((150.0, 300.0, 300.0 + gap), (1.0, 0.62, 0.62), (294, 306), "4  %.1f m apart. One cell is %.2f m: the speed of light over twice the sweep's width. Within two cells, two are one." % (gap, cell))
     plt.close(fig)
     D.gif("chord", out, fps=12, colours=64, dither="none", hold=36, folder=OUT)
     return out
@@ -1331,7 +1332,7 @@ def add_up(frames=186):
         straight.set_data([0, n * amp], [0, 0])
         ring.set_data(math.sqrt(n) * np.cos(th), math.sqrt(n) * np.sin(th))
         count.set_text("%d %s added" % (n, unit if n > 1 else unit[:-1]))
-        f = lambda v: "%.1f" % v if v < 9.95 else "%.0f" % v                # noqa: E731
+        f = lambda v: "%.4f" % v if v < 0.05 else "%.1f" % v if v < 9.95 else "%.0f" % v                # noqa: E731
         sizes.set_text("the echo's part: %s long  \u00b7  the noise's: about %s" % (f(n * amp), f(math.sqrt(n))))
 
     def profile(n):
@@ -1344,7 +1345,7 @@ def add_up(frames=186):
         co = 10 * np.log10(np.abs(coh[n - 1] / n) ** 2 + 1e-9)
         grey.set_data(dist, 10 * np.log10(pw[n - 1] / n))
         orange.set_data(dist, co)
-        title_c.set_text("Echoes by distance: %d %s" % (n, "sweep" if n == 1 else "sweeps added"))
+        title_c.set_text("Echoes by distance: %d %s" % (n, "sweep" if n == 1 else "sweeps added, and divided by their number"))
         lab_o.set_text("added in step" if n > 1 else "")
         lab_g.set_text("powers averaged, the phase thrown away" if n > 1 else "")
         marks[0].set_text("corner, 30 cm"), marks[0].set_y(per + 10 * math.log10(ns) + 3)
@@ -1361,7 +1362,7 @@ def add_up(frames=186):
     profile(0)
     for _ in range(n1):
         walk(walk1, 1, a1, "samples")
-        shot("1  A stone of 4 cm, 1 km away. In each sample of a sweep its echo is %.0f dB under the noise: an arrow 600 times shorter." % -small)
+        shot("1  A stone of 4 cm, alone, 1 km away. In each sample of a sweep its echo is %.0f dB under the noise: an arrow 600 times shorter." % -small)
     for k in range(n2):
         n = max(1, int(round(ns ** ((k + 1) / n2))))
         walk(walk1, n, a1, "samples")

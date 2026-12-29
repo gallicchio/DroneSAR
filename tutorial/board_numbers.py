@@ -12,7 +12,7 @@ import radar as R
 ROOT = os.path.dirname(R.HERE)
 for p in ("sim", "tools"):
     sys.path.insert(0, os.path.join(ROOT, p))
-COVER = (92.7, 33.0, 6.0)                                # mm: one cover over all three frames' ground, head/gen/place.py's SH1 to SH3
+COVER = (92.7, 38.1, 6.0)                                # mm: one cover over all three frames' ground, head/gen/place.py's SH1 to SH3
 
 
 def load_solves():
@@ -77,7 +77,7 @@ def say():
         ("a wavelength on the board's line at mid-sweep, mm", ef["wave"], "29 mm, the length", None),
         ("the first amplifier's gain, in voltage", ef["gain"], "12 times larger", None),
         ("two of 100 ohm side by side: of the power turns back, %", loads["pair"][0], "51 %\nof the power turns back", None),
-        ("what the two are at 5.8 GHz, ohm, in size", loads["pair"][1], "10 ohms, and", 1.0),
+        ("what the two are at 5.8 GHz, ohm, in size", loads["pair"][1], "11 ohms, and", 1.0),
         ("1 nH at 5.8 GHz, ohm", 2 * math.pi * 5.7875e9 * 1.05e-9, "38 ohms by itself", None),
         ("an echo of 0.13 pW on 50 ohm, millionths of a volt", ef["volt"], "2.5 millionths", None),
         ("return loss with layer 2 whole, dB", whole[0], "11.9 dB", None),
@@ -87,9 +87,9 @@ def say():
         ("what the cut wins, dB", whole[1] - cut[1], "0.3 dB", None),
         ("the larger frame's first resonance, GHz", CM.first_mode(*CM.FRAMES[CM.CHOSEN["transmitter"]])[1], "6.7 GHz", None),
         ("the smaller frame's, GHz", CM.first_mode(*CM.FRAMES[CM.CHOSEN["synthesizer"]])[1], "7.6 GHz", None),
-        ("one cover over all: first, GHz", modes[0], "4.6, 5.3 and 6.3 GHz", None),
-        ("second", modes[1], "5.3 and 6.3 GHz", None),
-        ("third", modes[2], "6.3 GHz", None),
+        ("one cover over all: first, GHz", modes[0], "4.0, 4.8 and 5.9 GHz", None),
+        ("second", modes[1], "4.8 and 5.9 GHz", None),
+        ("third", modes[2], "5.9 GHz", None),
         ("a frame of 37 by 34 mm, GHz", CM.first_mode(*CM.FRAMES["BMI-S-206-F"])[1], "5.7 GHz", None),
         ("heat at 250 mW, W", with_plate[4], "8.4 W", None),
         ("of it in the amplifier, W", PT.TH.PA[250][1], "2.8 W", None),
