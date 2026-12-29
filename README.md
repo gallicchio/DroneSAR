@@ -558,6 +558,16 @@ edge; the receivers stand east of it, with their jacks on the east edge. The col
 
 ### 2. A line is a strip over a ground
 
+[![A wave runs along a strip over a ground; a wider pad turns 6 % of its power back; with the ground cut away under the pad, 0.2 %](docs/images/board/line_wave.gif)](docs/slides/line_wave.mp4)
+
+**For a first meeting with a line.** At low frequencies a track is a wire: what goes in at one end is at the other end at once, and its shape does not matter. At 5.8 GHz the
+signal is a wave that takes its time along the track, and one wavelength is 30 mm, the length of a few parts side by side. The wave travels in the glass between the strip and
+the ground under it, as a voltage between the two and a current along them, and the ratio of that voltage to that current is fixed by the shape of the cross-section alone: how
+wide the strip is and how far the ground. That ratio is the line's impedance. Nothing is special about 50 ohms except that every chip and every cable here is made for it.
+While the cross-section stays the same, the wave runs on and nothing comes back. Where it changes, at a wider pad, a corner cut wrongly, a gap in the ground, the ratio that the
+wave brings no longer fits, and part of the wave turns back. **So the whole craft of a board at these frequencies is to keep one shape from end to end**, and to know what to do
+where a part makes that impossible. The film shows the case that section 3 solves.
+
 [![The six layers of the board, and the electric field of a 50 ohm line in a cut across it](docs/images/board/line.png)](docs/images/board/line.png)
 
 At these frequencies a track is a transmission line: the wave travels in the glass between the strip and the ground under it, and one wavelength there is 30 mm. What every chip

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""The third tutorial's film: python3 tutorial/anim_board.py [journey]  -> docs/images/board/journey.gif and docs/slides/journey.mp4 (two minutes).
+"""The third tutorial's films: python3 tutorial/anim_board.py [journey line]  -> docs/images/board/journey.gif, line_wave.gif and docs/slides/NAME.mp4 (two minutes and one).
+line: what a 50 ohm line is and what a pad on it does, for a first meeting with transmission lines. journey:
 One sweep's way round the head's own copper: the clock, the sweep out to the jacks and across to the mixers, the echo in, the tone away to the digitizer.
 The copper is the board's (tutorial/board_shapes.py); the order in which it lights is the distance along the copper from where each signal begins, found here.
 It shows where things go, not how fast: on the board the sweep is everywhere within a nanosecond."""
@@ -156,7 +157,118 @@ def journey():
     return small
 
 
-ALL = dict(journey=journey)
+def line(frames=150):
+    """What a 50 ohm line is and what a wider pad on it does, for someone who has not met a transmission line: a wave runs along the strip; where the strip's shape changes,
+    part of it turns back. Three scenes: the plain line; a part's pad on it over whole ground; the ground cut away under the pad. The sizes of what turns back are the 3D solve's
+    (tutorial/board_numbers.py: cases rx_none and rx_c); the waves are drawn, the reflected one three times too large to be seen at all in the last scene."""
+    import board_numbers as BN
+    import math
+    whole, cut = BN.at_58("rx_none"), BN.at_58("rx_c")
+    g_whole, g_cut = 10 ** (-whole[0] / 20), 10 ** (-cut[0] / 20)
+    lam = 29.7                                            # mm on this line at 5.8 GHz (fig_layout.py's own solve of the cross-section)
+    PINK = "#d6336c"
+    fig = plt.figure(figsize=(12.8, 7.2), dpi=D.DPI)
+    G.head(fig, "A track is a line: the wave runs along it, and where its shape changes, part turns back",
+           "At 5.8 GHz one wavelength on this board is 30 mm. A strip 0.32 mm wide, 0.21 mm above a ground, is a line of 50 ohms: a wave on it meets nothing to turn it back.", x=0.03)
+    state = fig.text(0.03, 0.853, "", fontsize=12.5, weight="semibold", color=ECHO, va="center")
+    # ---- the line from the side
+    s = fig.add_axes((0.125, 0.565, 0.845, 0.215))
+    s.set_xlim(0, 60), s.set_ylim(-1.05, 0.72), s.axis("off")
+    COPPER, GLASS = "#c98a3c", "#e9efe6"
+    s.add_patch(plt.Rectangle((0, -0.92), 60, 0.92, fc=GLASS, ec="none"))
+    s.add_patch(plt.Rectangle((0, 0.0), 60, 0.10, fc=COPPER, ec="none"))                       # the strip, seen from the side
+    pad = plt.Rectangle((27, 0.0), 6, 0.10, fc=COPPER, ec="none")
+    s.add_patch(pad)
+    left = plt.Rectangle((0, -0.30), 27, 0.07, fc=COPPER, ec="none")
+    right = plt.Rectangle((33, -0.30), 27, 0.07, fc=COPPER, ec="none")
+    mid = plt.Rectangle((27, -0.30), 6, 0.07, fc=COPPER, ec="none")
+    for r in (left, right, mid):
+        s.add_patch(r)
+    s.add_patch(plt.Rectangle((0, -0.92), 60, 0.07, fc=COPPER, ec="none"))
+    fig.text(0.117, 0.727, "the strip", fontsize=10, color=INK, ha="right", va="center")
+    fig.text(0.117, 0.674, "ground,\n0.21 mm below", fontsize=10, color=INK, ha="right", va="center", linespacing=1.1)
+    fig.text(0.117, 0.588, "the next\ncopper down", fontsize=10, color=SOFT, ha="right", va="center", linespacing=1.1)
+    pad_text = s.text(30, 0.30, "", fontsize=10.5, weight="semibold", color=INK, ha="center", va="bottom")
+    hole_text = s.text(34.2, -0.62, "", fontsize=10, color=PINK, ha="left", va="center")
+    field = [s.plot([], [], color=SWEEP, lw=1.0, alpha=0.55)[0] for _ in range(60)]
+    s.text(59.6, 0.60, "seen from the side; heights drawn four times too large", fontsize=8.6, color="#9a9a9a", ha="right", va="center")
+    # ---- the waves
+    w = fig.add_axes((0.125, 0.215, 0.845, 0.29))
+    w.set_xlim(0, 60), w.set_ylim(-1.35, 1.35), w.axis("off")
+    w.axhline(0, color="#e7e7e7", lw=0.8, zorder=0)
+    w.axvline(30, color=SOFT, lw=0.8, ls=(0, (2, 2)))
+    inc, = w.plot([], [], color=SWEEP, lw=2.4)
+    ref, = w.plot([], [], color=PINK, lw=2.4)
+    tra, = w.plot([], [], color=SWEEP, lw=2.4)
+    w.text(1.0, 1.24, "the wave going in", fontsize=10.5, color=SWEEP, ha="left", va="center")
+    ref_text = w.text(1.0, -1.24, "", fontsize=10.5, color=PINK, ha="left", va="center")
+    w.text(59, 1.24, "what goes on, to the amplifier", fontsize=10.5, color=SWEEP, ha="right", va="center")
+    for x in range(0, 61, 10):
+        w.text(x, -1.52, "%d mm" % x, fontsize=9.2, color=SOFT, ha="center", va="center", clip_on=False)
+    # ---- the account
+    c = fig.add_axes((0.125, 0.055, 0.845, 0.05))
+    c.set_xlim(0, 100), c.set_ylim(0, 1), c.axis("off")
+    on = plt.Rectangle((0, 0.1), 100, 0.8, fc=SWEEP, ec="none")
+    back = plt.Rectangle((0, 0.1), 0, 0.8, fc=PINK, ec="none")
+    heat = plt.Rectangle((0, 0.1), 0, 0.8, fc="#9aa0a6", ec="none")
+    for r in (on, back, heat):
+        c.add_patch(r)
+    acct = fig.text(0.125, 0.128, "", fontsize=10.5, color=INK, va="center")
+    xs_l, xs_r = np.linspace(0, 30, 500), np.linspace(30, 60, 500)
+    out = []
+
+    def show(i, gamma, loss_db, has_pad, opening, words):
+        ph = 2 * math.pi * i / 22.0
+        through = math.sqrt(max(10 ** (-loss_db / 10) - gamma ** 2 * 0, 0)) * math.sqrt(1 - gamma ** 2)
+        inc.set_data(xs_l, np.cos(2 * math.pi * xs_l / lam - ph))
+        tra.set_data(xs_r, through * np.cos(2 * math.pi * xs_r / lam - ph))
+        shown = gamma * (1.0 if gamma > 0.1 else 3.0)
+        ref.set_data(xs_l, -shown * np.cos(2 * math.pi * (60 - xs_l) / lam - ph))
+        ref.set_alpha(1.0 if gamma > 1e-3 else 0.0)
+        ref_text.set_text("" if gamma <= 1e-3 else "what turns back" + ("" if gamma > 0.1 else " (drawn three times too large)"))
+        pad.set_height(0.10), pad.set_y(0.0)
+        pad.set_alpha(1.0)
+        pad.set_height(0.10 + 0.13 * has_pad)
+        pad_text.set_text("a part's pad: wider than the strip" if has_pad > 0.5 else "")
+        mid.set_alpha(1.0 - opening)
+        hole_text.set_text("the ground cut away under the pad" if opening > 0.5 else "")
+        for k, ln in enumerate(field):                    # the field between strip and ground: a few lines, as strong as the wave is there
+            x = 0.5 + k
+            under_pad = 27 <= x <= 33
+            deep = -0.85 if (under_pad and opening > 0.5) else -0.23
+            a = math.cos(2 * math.pi * x / lam - ph) * (1.0 if x < 30 else through)
+            ln.set_data([x, x], [0.0, deep])
+            ln.set_alpha(0.12 + 0.6 * abs(a))
+            ln.set_color(SWEEP)
+        p_back, p_on = 100 * gamma ** 2, 100 * 10 ** (-loss_db / 10)
+        back.set_width(p_back), heat.set_x(p_back), heat.set_width(max(100 - p_back - p_on, 0)), on.set_x(100 - p_on), on.set_width(p_on)
+        acct.set_text("of the power that comes in:  %.1f %% turns back  \u00b7  %.1f %% becomes heat in copper and glass  \u00b7  %.1f %% goes on%s" % (
+            p_back, max(100 - p_back - p_on, 0), p_on, "   (%.1f dB of every echo won)" % (whole[1] - cut[1]) if opening > 0.99 else ""))
+        state.set_text(words)
+        out.append(D.shot(fig))
+
+    n1, n2, n3 = 36, 54, frames - 90
+    plain = cut[1] + 10 * math.log10(1 - g_cut ** 2)           # dB: what the solved piece loses as heat with the cut, taken as the plain strip's own loss over that length
+    i = 0
+    for _ in range(n1):
+        show(i, 0.0, plain, 0.0, 0.0, "1  The plain line. Every piece of it looks like the last, so the wave has no reason to turn: all of it arrives.")
+        i += 1
+    for k in range(n2):
+        e = min(k / 14.0, 1.0)
+        show(i, g_whole * e, plain + (whole[1] - plain) * e, e, 0.0,
+             "2  A part stands in the line. Its pad is wider, and over a ground so near a wider strip is a line of lower impedance: %.0f %% of the power turns back." % (100 * g_whole ** 2))
+        i += 1
+    for k in range(n3):
+        e = min(k / 14.0, 1.0)
+        show(i, g_whole + (g_cut - g_whole) * e, whole[1] + (cut[1] - whole[1]) * e, 1.0, e,
+             "3  Cut the ground away under the pad: it sees the next copper, three times as far, and is 50 ohms again. %.1f %% turns back." % (100 * g_cut ** 2))
+        i += 1
+    plt.close(fig)
+    D.gif("line_wave", out, fps=12, colours=64, dither="none", hold=36, folder=FB.OUT)
+    return out
+
+
+ALL = dict(journey=journey, line=line)
 
 if __name__ == "__main__":
     for n in sys.argv[1:] or ALL:
