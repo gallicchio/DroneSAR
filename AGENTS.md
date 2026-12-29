@@ -93,6 +93,11 @@ each step himself.
     $EM antenna/gen/boards.py        the panel's two boards from panel.py's numbers, KiCad's rules, the plotted copper held against them (15 s); prove: five planted faults
     nice -n 19 $EM antenna/sim/solve_panel.py whole NAME [drive=2]     the panel solved whole (20 min on two threads; its top lists the smaller pieces); couple.py: from panel to panel;
                                      join.py: what tolerances do; anchor.py: the solver against a measured antenna. **After a change of the panel run mech/build.py too**
+    $EM sim/field/stretches.py list  the head's RF copper as laid, in windows, each pad a port (show NAME: what is solved; EM_THREADS=4 ... run NAME PORT: one drive, ten minutes and more; a port that falls between mesh lines stops it);
+                                     results.py: the tables from what is stored in sim/em_lib/data/em3d; ref_land.py: a land against the maker's own test board; cascade.py: the harmonic filter joined to its copper.
+                                     **After a change of a pad on an RF net solve its window again**; the report is docs/reviews/2026-12-28-field.md
+    nice -n 19 $EM antenna/sim/tol_solve.py pair|whole|patch|feed NAME key=value ...    the panel with what stands by it: the pod's plastic, boards and leads, the aircraft, a tolerance (its top lists the keys; a pair an
+                                     hour and more). talk_data.py pairs|added CASE ...: panel to panel, and what a case adds to the bare pair. The report is docs/reviews/2026-12-28-antenna.md
     python sim/image.py              raw data and the image it makes (numpy, matplotlib; 15 s)
     python3 processing/test_roundtrip.py    stage 4b: the tutorial's farm through a model of the whole chain as designed, written as the recorder writes, read back and focused; seven planted faults (1 min)
     python3 processing/checks.py     its assumptions one by one: stop-and-go, the high-passes' phase, the filter's droop, I/Q error, lost packets, jitter, the slope (4 min); chain.py: the chain's numbers, each from its own script
