@@ -142,13 +142,7 @@ def line():
     return dict(z0=z0, eeff=eeff, lam=lam)
 
 
-def s_params(name):
-    """(GHz, S11, S21) of a stored 3D solve of sim/field/groups.py."""
-    d = np.load(os.path.join(ROOT, "sim", "em_lib", "data", "em3d", name + "_p1.npz"), allow_pickle=True)
-    z = np.real(-d["v2"] / d["i2"])
-    a1, b1, b2 = (d["v1"] + z * d["i1"]) / 2, (d["v1"] - z * d["i1"]) / 2, (d["v2"] - z * d["i2"]) / 2
-    return d["f"] / 1e9, b1 / a1, b2 / a1
-
+from board_numbers import s_params                     # noqa: E402
 
 OPEN_C = (93.55, 10.85, 95.50, 12.27)                    # the opening in layer 2 as built: sim/field/groups.py's case c
 
@@ -202,7 +196,7 @@ def opening():
     b.set_title("2  Solved in 3D, with and without the cut", loc="left", pad=8)
     won = out["rx_none"][1] - out["rx_c"][1]
     G.head(fig, "Cutting the ground away under two small parts wins back %.1f dB of every echo" % won,
-           "Before the first amplifier a loss is a loss of sensitivity, decibel for decibel. Four shapes of the cut were solved in 3D; this is the one the board has.", x=0.03)
+           "Before the first amplifier a loss is a loss of sensitivity, decibel for decibel. Three shapes of the cut were solved in 3D; this is the one the board has.", x=0.03)
     G.save(fig, "opening", OUT)
     return dict(rl_whole=out["rx_none"][0], rl_cut=out["rx_c"][0], won=won)
 
@@ -288,7 +282,54 @@ def heat():
     return out
 
 
-ALL = dict(line=line, opening=opening, cans=cans, heat=heat)
+def gates():
+    """How the board is made and what stands between each step and the order. The counts are read from the scripts themselves."""
+    sys.path.insert(0, os.path.join(ROOT, "tools"))
+    import gates as GT
+    n_head = sum(1 for g in GT.GATES if g[0] in ("head", "both"))
+    gen = [f for f in os.listdir(os.path.join(ROOT, "head", "gen")) if f.endswith(".py")]
+    lines = sum(len(open(os.path.join(ROOT, "head", "gen", f), encoding="utf-8").readlines()) for f in gen)
+    sheets = len([f for f in os.listdir(os.path.join(ROOT, "head", "hardware")) if f.endswith(".kicad_sch")])
+    MAKE, CHECK, PROOF = SWEEP, "#2f7d4f", LEAK
+    fig, ax = G.canvas()
+    ax.text(5.0, 85.6, "No part of the board is drawn by hand: Python writes it, and each check has first caught a planted fault", fontsize=14.2, weight="semibold", va="center")
+    ax.text(5.0, 80.9, "The head: %s lines of Python in %d files make %d schematic sheets, a six-layer board and the files a factory is sent. A change is made in the script, and everything after it is made again."
+            % (format(lines, ","), len(gen), sheets), fontsize=9.9, color=SOFT, va="center")
+    xs, w = [18.5, 49.0, 80.0, 111.0, 141.5], 26.0
+    made = [("The circuit", "circuit.py", "every part, pin and net"), ("The sheets", "draw.py", "%d pages, for people" % sheets), ("Three plans", "place, rfplan, copper", "places, 50 \u03a9 lines, the rest"),
+            ("The board", "a KiCad file", "six layers, routed"), ("The order", "make_release.py", "what the factory gets")]
+    top = [G.Box(ax, x, 66.5, w, 13.0, *m, colour=MAKE) for x, m in zip(xs, made)]
+    for l, r in zip(top, top[1:]):
+        G.wire(ax, [l.at("r"), r.at("l")], MAKE)
+    asks = [("Its own check", "pins against the data sheets;\nsupplies, levels, what is\nleft open"), ("The same circuit?", "KiCad's list of nets against\nthe model's; its rule check;\ntexts that overlap"),
+            ("Each line as planned", "every 50 \u03a9 line against its\nplan: width, ground beside\nand below, the launches"),
+            ("%d gates" % n_head, "KiCad's rules; etching and\nmask as a factory makes them;\nsupply drop; heat; RF copper"), ("Read back", "the order's own Gerbers and\ndrill file against the circuit,\nas a tester would see them")]
+    low = []
+    for x, (h, s) in zip(xs, asks):
+        ax.add_patch(FancyBboxPatch((x - w / 2, 34.5), w, 19.0, boxstyle="round,pad=0,rounding_size=1.3", fc="#eef6f0", ec=CHECK, lw=1.6, zorder=3))
+        ax.text(x, 50.0, h, fontsize=10.8, weight="semibold", ha="center", va="center", zorder=4)
+        ax.text(x, 42.6, s, fontsize=8.7, color=SOFT, ha="center", va="center", linespacing=1.32, zorder=4)
+        low.append(x)
+    for x in xs:
+        G.wire(ax, [(x, 60.0), (x, 53.5)], CHECK, lw=2.0)
+    ax.text(5.5, 57.0, "is it right?", fontsize=9.6, color=CHECK, ha="left", va="center", weight="semibold")
+    # ---- the proofs
+    ax.add_patch(FancyBboxPatch((5.5, 7.0), 118.5, 18.0, boxstyle="round,pad=0,rounding_size=1.3", fc="#fdf0f4", ec=PROOF, lw=1.6, zorder=3))
+    ax.text(8.0, 21.4, "Does the check itself work? Plant a fault and see.", fontsize=11, weight="semibold", va="center", zorder=4)
+    ax.text(8.0, 13.2, "For each check a fault is put into a copy of the board, the circuit or the order: a track cut, two pins exchanged,\na part a quarter turn round. The check must find it, or the check is mended.\nThe first time this was run on the circuit's own check, eight of ten faults passed unseen.",
+            fontsize=8.9, color=SOFT, va="center", linespacing=1.45, zorder=4)
+    for x in xs[:4]:
+        G.wire(ax, [(x, 25.0), (x, 34.5)], PROOF, lw=2.0, dashed=True)
+    ax.add_patch(FancyBboxPatch((128.5, 7.0), 26.0, 18.0, boxstyle="round,pad=0,rounding_size=1.3", fc="#f4f6f8", ec="#8a939c", lw=1.6, zorder=3))
+    ax.text(141.5, 21.4, "And a fresh reader", fontsize=11, weight="semibold", va="center", ha="center", zorder=4)
+    ax.text(141.5, 13.2, "Other AI models get the order's\nfiles and nothing else. Two found\na regulator a quarter turn off its\npads: every gate had passed it.", fontsize=8.5, color=SOFT, va="center", ha="center", linespacing=1.4, zorder=4)
+    G.wire(ax, [(141.5, 25.0), (141.5, 34.5)], "#8a939c", lw=2.0, dashed=True)
+    ax.text(154.5, 3.6, "DroneSAR \u00b7 %d gates for both boards run side by side in half a minute (tools/gates.py)" % len(GT.GATES), fontsize=8.5, color="#9a9a9a", ha="right", va="center")
+    G.save(fig, "gates", OUT)
+    return dict(gates_head=n_head, gates=len(GT.GATES), lines=lines, files=len(gen), sheets=sheets)
+
+
+ALL = dict(line=line, opening=opening, cans=cans, heat=heat, gates=gates)
 
 if __name__ == "__main__":
     for n in sys.argv[1:] or ALL:

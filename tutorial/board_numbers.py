@@ -1,0 +1,85 @@
+#!/usr/bin/env python3
+"""The sums behind the third tutorial's words: python3 tutorial/board_numbers.py prints them. Each comes from the script or the stored solve the design rests on.
+COMPUTED, NOT MEASURED. tutorial/check_numbers.py holds README.md against say()."""
+import math
+import os
+import sys
+
+import numpy as np
+
+import radar as R
+
+ROOT = os.path.dirname(R.HERE)
+for p in ("sim", "tools"):
+    sys.path.insert(0, os.path.join(ROOT, p))
+COVER = (92.7, 33.0, 6.0)                                # mm: one cover over all three frames' ground, head/gen/place.py's SH1 to SH3
+
+
+def s_params(name):
+    """(GHz, S11, S21) of a stored 3D solve of sim/field/groups.py."""
+    d = np.load(os.path.join(ROOT, "sim", "em_lib", "data", "em3d", name + "_p1.npz"), allow_pickle=True)
+    z = np.real(-d["v2"] / d["i2"])
+    a1, b1, b2 = (d["v1"] + z * d["i1"]) / 2, (d["v1"] - z * d["i1"]) / 2, (d["v2"] - z * d["i2"]) / 2
+    return d["f"] / 1e9, b1 / a1, b2 / a1
+
+
+def at_58(name):
+    """(return loss, loss) in dB at 5.8 GHz."""
+    f, s11, s21 = s_params(name)
+    i = int(np.argmin(abs(f - 5.8)))
+    return -20 * math.log10(abs(s11[i])), -20 * math.log10(abs(s21[i]))
+
+
+def cover_modes():
+    """One, two and three half waves along a cover over the whole RF part, GHz, with the board and its parts inside (sim/can_modes.py's filling)."""
+    import can_modes as CM
+    empty, full = CM.first_mode(*COVER)
+    return [full / empty * CM.C / 2 * math.sqrt((m / COVER[0]) ** 2 + (1 / COVER[1]) ** 2) for m in (1, 2, 3)]
+
+
+def counts():
+    import gates as GT
+    gen = [f for f in os.listdir(os.path.join(ROOT, "head", "gen")) if f.endswith(".py")]
+    return dict(gates=len(GT.GATES), head=sum(1 for g in GT.GATES if g[0] in ("head", "both")), files=len(gen),
+                lines=sum(len(open(os.path.join(ROOT, "head", "gen", f), encoding="utf-8").readlines()) for f in gen),
+                sheets=len([f for f in os.listdir(os.path.join(ROOT, "head", "hardware")) if f.endswith(".kicad_sch")]))
+
+
+def say():
+    """(what, its value, the words README.md must hold, how far the value may be from the words)."""
+    import can_modes as CM
+    import plate as PT
+    whole, cut = at_58("rx_none"), at_58("rx_c")
+    modes = cover_modes()
+    bare = PT.solve(25, 5, 25, 250, False, False, False)
+    with_plate = PT.solve(25, 8, 25, 250, False, True, True)
+    n = counts()
+    return [
+        ("return loss with layer 2 whole, dB", whole[0], "11.9 dB", None),
+        ("with the cut, dB", cut[0], "27.9 dB", None),
+        ("loss with layer 2 whole, dB", whole[1], "0.49 dB", None),
+        ("with the cut, dB", cut[1], "0.20 dB", None),
+        ("what the cut wins, dB", whole[1] - cut[1], "0.3 dB", None),
+        ("the larger frame's first resonance, GHz", CM.first_mode(*CM.FRAMES[CM.CHOSEN["transmitter"]])[1], "6.7 GHz", None),
+        ("the smaller frame's, GHz", CM.first_mode(*CM.FRAMES[CM.CHOSEN["synthesizer"]])[1], "7.6 GHz", None),
+        ("one cover over all: first, GHz", modes[0], "4.6, 5.3 and 6.3 GHz", None),
+        ("second", modes[1], "5.3 and 6.3 GHz", None),
+        ("third", modes[2], "6.3 GHz", None),
+        ("a frame of 37 by 34 mm, GHz", CM.first_mode(*CM.FRAMES["BMI-S-206-F"])[1], "5.7 GHz", None),
+        ("heat at 250 mW, W", with_plate[4], "8.4 W", None),
+        ("of it in the amplifier, W", PT.TH.PA[250][1], "2.8 W", None),
+        ("the amplifier's junction, stacked without a plate, C", bare[2]["U12"], "174 \u00b0C", None),
+        ("with the plate, C", with_plate[2]["U12"], "148 \u00b0C", None),
+        ("its limit, C", PT.TH.PARTS["U12"][4], "170 \u00b0C", None),
+        ("heat that leaves by the wing, W", with_plate[3], "1.7 W", None),
+        ("gates of both boards", n["gates"], "37 gates", None),
+        ("of them the head's", n["head"], "21 of them", None),
+        ("files of Python that make the head", n["files"], "30 files", None),
+        ("their lines", n["lines"], "8,500 lines", 150),
+        ("sheets of the head's schematic", n["sheets"], "11 sheets", None),
+    ]
+
+
+if __name__ == "__main__":
+    for name, val, words, _ in say():
+        print("%-58s %10.4g   %s" % (name, val, words))

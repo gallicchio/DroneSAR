@@ -420,7 +420,121 @@ recorder, each packet stamped with its sweep, the time, the antenna and the atte
 
 [**How the board is made for it**](#how-the-board-is-made-for-it) goes on from here: where each of these blocks stands, and why.
 
-## How the hardware works
+## How the board is made for it
+
+*The third tutorial: the same circuit as copper. At 5.8 GHz a board is not a neutral carrier of a circuit. A centimetre of track is a third of a wavelength, a metal cover is a
+resonator, and the ground is a conductor like any other. Each section takes one thing the circuit needs and shows what the board does about it, with what that costs. The copper
+in the pictures is read from the board's own file ([`tutorial/board_shapes.py`](tutorial/board_shapes.py)); [`fig_board.py`](tutorial/fig_board.py) and
+[`fig_layout.py`](tutorial/fig_layout.py) draw them. No board is built yet: every number here is computed, and [docs/LAYOUT.md](docs/LAYOUT.md) has the layout choice by choice.*
+
+| the circuit needs | so the board | section |
+|---|---|---|
+| half a watt and a tenth of a picowatt on one board of 100 by 58 mm | keeps them on different edges, 70 mm apart, each under a shield of its own | 1, 4 |
+| two receivers that differ in nothing but what they hear | is one drawing, laid twice | 1 |
+| lines that carry 5.8 GHz and turn none of it back | has one width of strip over a ground that is never cut, but where section 3 says | 2, 3 |
+| tones of millivolts beside logic of volts | carries them as balanced pairs between grounds, and keeps logic on the south side | 1 |
+| 8 W to go somewhere | has a bare back for a plate | 5 |
+| to be right the first time, since a second try costs weeks | is written by scripts, and checked by scripts that have been checked themselves | 6 |
+
+### 1. The block diagram, bent once round
+
+[![The head's top copper coloured by what it carries, with seven numbered reasons for where things stand](docs/images/board/tour.png)](docs/images/board/tour.png)
+
+Lay the circuit's diagram on the board and bend it once. The oscillator stands in the middle. The transmitter runs west from it and then north, to its two jacks on the north
+edge; the receivers stand east of it, with their jacks on the east edge. The colours are the circuit's: blue the sweep, orange the echoes, green the tones.
+
+- **Strong and weak are on different edges.** The transmit jacks carry 24 dBm at 250 mW, the receive jacks an echo of -100 dBm, and they are 70 mm apart with the synthesizer between.
+  The price is a longer way from the oscillator to the mixers (17.5 mm to their splitter, half a decibel): cheap, since the buffer has power to spare.
+- **The two receivers are one drawing, laid twice, 18 mm apart.** Their difference is what the first tutorial's section on height measures, so nothing about them may differ but
+  the place. The two lines that bring them the sweep are 8.5 and 10.5 mm long: a phase of some 25 degrees between them, the same in every sweep, which calibration takes out.
+- **The tones leave as balanced pairs, inside the board.** Receiver 1's are on layer 3 and receiver 2's on layer 4, each between two grounds, round the outside of the receivers' shield.
+  They carry less than 6 MHz, so their impedance does not matter; what matters is that both legs of a pair pass the same things, so that what they pick up is common to both and drops out.
+- **A sample of the transmitter goes to both receivers**, 83 mm along the back, to a switch between the receive jacks. Its path is 2 ns long, which would be a tone of 530 Hz, far under
+  the filters: so the switch chops it at 500 kHz, and it arrives in the middle of the echoes' band, where it is a known signal to compare the two receivers by.
+- **Supplies and logic stay south**, where the connector to the digitizer is, on the back.
+
+[![The same board, larger, with every block of the circuit's diagram named where it stands](docs/images/board/path.png)](docs/images/board/path.png)
+
+### 2. A line is a strip over a ground
+
+[![The six layers of the board, and the electric field of a 50 ohm line in a cut across it](docs/images/board/line.png)](docs/images/board/line.png)
+
+At these frequencies a track is a transmission line: the wave travels in the glass between the strip and the ground under it, and one wavelength there is 30 mm. What every chip
+expects to see is a line of 50 ohms, and that is a matter of shape alone. With the ground 0.21 mm below, a strip 0.32 mm wide makes 50.6 ohms and loses 0.027 dB in each millimetre
+([`sim/em_lib/xsec.py`](sim/em_lib/xsec.py), a finite-element solve of this cross-section).
+
+- **Six layers, for the sake of the second one.** A ground 0.21 mm under the top makes a 50 ohm strip narrow enough to run between the pins of these chips. On a common two-layer
+  board, 1.6 mm thick, the same line would be 3 mm wide. Four layers would have done and saved some $40 on five boards, but then supplies and logic share the planes under the lines.
+- **Layer 2 is ground and nothing else.** The current that goes out along the strip comes back in the ground right under it. Cut a slot across its way and it must go round: the line
+  has grown a loop, which radiates and receives. So no track is ever laid in layer 2.
+- **Vias every 2.4 mm along both sides**, a tenth of a wave, tie the ground beside the strip to the ground below, so that the two stay one conductor at 5.8 GHz.
+- **Ordinary board material, and its price.** A decibel is lost in every 37 mm. On the way out that is paid by the amplifier; on the way in, each millimetre before the
+  first amplifier is sensitivity lost, so the receivers' amplifiers stand as near their jacks as the filter between allows. The antenna panels, where the lines are longer and come before any amplifier, are of a low-loss laminate instead.
+
+### 3. Where a part sits in a line
+
+[![The receive jack's line with a diode and a tap on it, and the reflection solved in 3D with the ground whole and cut away](docs/images/board/opening.png)](docs/images/board/opening.png)
+
+Rules have exceptions, and a field solver says how large they should be. Between each receive jack and its filter two small parts hang on the line: a diode that takes static discharges, and the
+resistor that lets the calibration signal in. A part's pad is wider than the strip, and over a ground 0.21 mm below, a wider strip is a line of lower impedance: a dip, from which
+part of the wave turns back. Solved in 3D with openEMS ([`sim/field/groups.py`](sim/field/groups.py)), 6 % of the echo's power turned back there (a return loss of 11.9 dB),
+and 0.49 dB was lost in all.
+
+The cure breaks the rule of section 2 on purpose: layer 2 is cut away under those two pads, 1.95 by 1.42 mm, a fifteenth of a wavelength. The pads then see the next copper down,
+three times as far, and are a 50 ohm line again. Return loss 27.9 dB, loss 0.20 dB: **0.3 dB of every echo won back, before the first amplifier, where a decibel lost is a decibel of
+sensitivity lost.** Three shapes of the cut were solved beside the whole ground: one under each pad alone gave 17.6 dB, one under both
+pads 22.6, and this one, a little longer, 27.9. A smaller opening of the same kind lies under every other part that stands in a line.
+
+### 4. Three shields, each too small to ring
+
+[![The lowest resonance of each shield frame that Laird makes, beside the sweep's band](docs/images/board/cans.png)](docs/images/board/cans.png)
+
+The transmitter and the receivers each stand under a soldered metal frame with a lid, and so does the synthesizer between them. A lid over a circuit is a cavity, and a cavity
+resonates: at its lowest resonance half a wave fits along each side, and at that frequency the cover couples together everything under it. One cover over the whole RF part
+of this board would resonate at 4.6, 5.3 and 6.3 GHz, on both sides of the sweep. A frame of 37 by 34 mm would do it at 5.7 GHz, inside the sweep.
+
+So there are three, and each is the largest that still resonates clear of the band: 38 by 25 mm at 6.7 GHz for the transmitter and for the two receivers, 26 by 26 mm at 7.6 GHz
+for the synthesizer ([`sim/can_modes.py`](sim/can_modes.py), with the board and its parts inside). The lines pass under the walls through notches 3 mm wide.
+
+**What is not known here is what the shields are worth.** By the usual rule for a slot, the two walls between transmitter and receivers give some 38 dB; only the bench can say.
+It is one of the first things the first board will be asked ([docs/BRINGUP.md](docs/BRINGUP.md), step 8).
+
+### 5. Eight watts on a playing card
+
+[![The board's temperature, stacked on the digitizer, without and with the aluminium plate behind it](docs/images/board/heat.png)](docs/images/board/heat.png)
+
+At 250 mW sent the head turns 8.4 W into heat, and 2.8 W of that in the power amplifier, one small chip. It is a linear amplifier, which draws nearly the same current whatever
+it sends, so sending less hardly helps. Its maker gives 170 °C inside as the limit for a long life.
+
+Alone on a bench with a fan, both faces of the board give heat to the air. In the pod the digitizer stands 11 mm behind the head, and the back has little air: the amplifier
+comes to 174 °C ([`sim/plate.py`](sim/plate.py), the board as a sheet that conducts, each chip a source). So the back under the amplifier and the regulators is flat ground with no
+parts, and a plate of aluminium 2 mm thick lies against it on a thermal pad. The plate runs out past the board's west edge into a wing in the air, by which 1.7 W leave: 148 °C.
+
+- **The amplifier is the part most open to question.** It was taken over from the radar this one follows, and a first-principles review found no reason of our own for a linear one:
+  a sweep has one size and could use an amplifier that saturates and wastes less. It stays for the first build and is marked for the next revision.
+- **The largest unknown is the air.** With the propellers' wash through the gap between the boards the model gives 135 °C; in still air nothing saves it, plate or no plate. Hence a rule
+  for the bench: never without a fan.
+
+### 6. Written by scripts, checked by scripts
+
+[![The board's making, from circuit to order, with the check under each step and the proof of each check](docs/images/board/gates.png)](docs/images/board/gates.png)
+
+Nobody drew this board. The circuit is a Python file that names every part, pin and net, with the pins taken from the data sheets. Other scripts draw the 11 sheets of the
+schematic from it, place the parts, lay every 50 ohm line by a plan, hand the rest to a router, and write the files a factory is sent: some 8,500 lines in 30 files for the head.
+A change is made in a script, and everything after it is made again, in one to two minutes.
+
+That makes checking cheap, and the checks are where the work went. Both boards pass 37 gates, 21 of them the head's: the design rules, the ground under every line, what etching and
+solder mask do at the factory's tolerances, the voltage lost in each supply, the heat, and at the end the order's own files read back against the circuit, as a tester would
+see the finished board.
+
+**A check that has never failed has shown nothing.** So each one is proved: a fault is planted in a copy (a track cut, two pins exchanged, a part a quarter turn round) and the
+check must find it. The first time that was tried on the circuit's own check, eight of ten faults passed unseen. And reviewers that had seen none of the design, other AI
+models with the order's files and nothing else, found one fault that every gate had passed: a regulator a quarter turn off its pads in the placement file. Finds of that kind became new gates.
+
+For anyone who builds instruments, this may be the part that carries furthest: the board is the output of a program, the program can be read, and what was not checked is written down
+([head/docs/GATES.md](head/docs/GATES.md), [docs/reviews/](docs/reviews/)).
+
+## The radar as a thing
 
 Two boards, stacked on one connector with no cable between them. **The head** holds everything that belongs to the band, so another band is
 another head. **The digitizer** holds everything that does not. One clock, the head's, makes the sweep, samples the echoes and counts the
