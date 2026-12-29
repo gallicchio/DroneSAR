@@ -69,8 +69,8 @@ parts only.
 | **the dummy load**, two resistors of 100 ohm in 0805 | 3 dB: 9 ohm, not 50 | a ladder of five in 0402 along one line over opened ground: 21 dB |
 
 - *The filter.* A part's figures hold on the land they were measured on. So the opening is sized to give the **same** capacitance as the maker's board (its drawing is on the data sheet: 0.508 mm of
-  RO4350B over ground), not the least. Three ground vias in a row between the two openings close the way under the filter from one to the other. The model's ladder of the filter on this copper loses 0.9 to
-  1.1 dB from the amplifier to the switch, where on the old copper it lost 2.3 to 4.0 and the plan has 0.75.
+  RO4350B over ground), not the least. Three ground vias in a row between the two openings close the way under the filter from one to the other. The model's ladder of the filter on this copper loses 0.7 to
+  1.4 dB from the amplifier to the switch, where on the old copper it lost 2.3 to 4.0 and the plan has 0.75.
 - *The load.* Every resistor to ground has about a nanohenry in its body and its via, 38 ohm at 5.8 GHz, and its lands are capacitors. Put side by side they do not add up to 50 ohm: four of 200 ohm in 0402
   gave 8 dB. A ladder takes the power out step by step, so what is wrong with the last resistor is hidden behind the ones before it. *The trade*: five parts for two, all but one of values that cost no feeder.
 
