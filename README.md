@@ -185,7 +185,15 @@ only:**
 Red and blue are the crests and troughs of the sum, and the picture is 3 m wide but only 20 cm high, so the slants are exaggerated. Along the track the sum gathers to a spot. Across the track it goes on as stripes,
 and only its size fades, over the 0.57 m of step 4: that direction is the sweep's work, not the flight's.
 
-It is the interference of waves from 3636 places, done by a computer after landing. The longer the track, the more the slants differ, the sharper the spot:
+It is the interference of waves from 3636 places, done by a computer after landing. If you know Young's two slits, you know it already:
+
+[![One place gives a broad patch, two places a metre apart give stripes, forty give a grating's sharp stripes, and with the gaps between the places filled one stripe is left](docs/images/sar/slits.gif)](docs/slides/slits.mp4)
+
+One place on the track is one slit, and what it lights is the panel's whole beam. Two places a metre apart are two slits, and the ground is striped, one stripe every 7.8 m: here, or here, or here. Forty places a metre
+apart are a grating: the stripes are sharp now, but there are as many as before. Fill the gaps, and the false ones move outward, twice as far for every halving, until with an echo every 43 mm the last has left the beam. One
+is left, as narrow as 40 m of track can make it. The difference from the optical bench is that these slits are open one after another. That is allowed because the phase of each echo was written down, against the same clock.
+
+The longer the track, the sharper the spot:
 
 ```math
 \Delta x = \frac{\lambda R}{2L} = \frac{51.8\ \mathrm{mm} \times 300\ \mathrm{m}}{2 \times 40\ \mathrm{m}} = 0.19\ \mathrm{m}
@@ -521,7 +529,7 @@ and nothing in it may bend under the largest while the smallest is still wanted.
 
 [![Everything that comes out of a mixer, by pitch: the leakage near 1 kHz, the echoes from 0.2 MHz up, the noise, and what the filters let through](docs/images/circuit/band.png)](docs/images/circuit/band.png)
 
-The receive panel stands 22 cm from the transmit panel, with a metal fence between. As solved, 57 dB are lost on the way from one jack to the other
+The receive panel stands 22 cm from the transmit panel, with a metal fence between. As solved, with the pod round them, 57 dB are lost on the way from one jack to the other
 ([`antenna/PANEL_NUMBERS.md`](antenna/PANEL_NUMBERS.md)), and that is still 62 dB more than comes back from the reflector. Without a remedy the leakage alone would take 61 % of the
 converter's range at 100 mW and nearly all of it at 250.
 
@@ -756,6 +764,8 @@ No check of this board had asked for it, since at low frequency both are 50 ohms
 
 ### 4. Three shields, each too small to ring
 
+[![One lid over the whole RF part, seen from above: at 4.6, 5.3 and 6.3 GHz the amplifier's leak fills it from end to end; under three small frames it stays where it began](docs/images/board/ring.gif)](docs/slides/ring.mp4)
+
 [![The lowest resonance of each shield frame that Laird makes, beside the sweep's band](docs/images/board/cans.png)](docs/images/board/cans.png)
 
 The transmitter and the receivers each stand under a soldered metal frame with a lid, and so does the synthesizer between them. A lid over a circuit is a cavity, and a cavity
@@ -804,7 +814,16 @@ For anyone who builds instruments, this may be the part that carries furthest: t
 
 ## For radio astronomers and for quantum physicists
 
-Most of this radar is something you already own under another name. The numbers below are worked out with the rest ([`tutorial/circuit_numbers.py`](tutorial/circuit_numbers.py)).
+Most of this radar is something you already own under another name.
+
+[![Three rows of the same blocks: this radar, a radio telescope of many dishes, and the readout of a superconducting qubit, each with an oscillator, what the wave meets, a first amplifier, mixers, a sum, and what the phase says](docs/images/circuit/three.png)](docs/images/circuit/three.png)
+
+*The two lower rows are outlines, after [Hunter and Napier's review of receivers in radio interferometry](https://arxiv.org/abs/1609.09376) and [Krantz and others' guide to superconducting qubits](https://arxiv.org/abs/1904.06560).*
+
+In all three a weak wave is amplified before anything else is done to it, multiplied by an oscillator that both arms share, turned back in phase and added. They differ in what is added: a flight's places one after another,
+pairs of dishes all at once, or the length of one pulse. And in how cold the first amplifier has to be: as cold as what it looks at. The ground is at 290 K, so this one stays warm.
+
+The numbers below are worked out with the rest ([`tutorial/circuit_numbers.py`](tutorial/circuit_numbers.py)).
 
 **From radio astronomy**
 
@@ -887,7 +906,7 @@ heat and the weight.
 | Data to the recorder | | 25.7 MB/s, as the FPGA packs it | 25.7 MB/s from a development board over Ethernet, nothing dropped; no head yet | [gateware/](gateware/README.md#the-digitizers-gateware) |
 | Power from the battery, 4S to 6S | | 14 W, 20 at most, without the recorder | TBD | [`digitizer_power.py`](sim/digitizer_power.py) |
 | Size of the head | | 100 by 58 mm, six layers, 333 parts | | [docs/LAYOUT.md](docs/LAYOUT.md), [`circuit.py`](head/gen/circuit.py) |
-| Leakage from the sending antennas into the receiving ones | 56 dB down at 250 mW | 57 dB from V to V with the fence between them, 70 or more the other ways | TBD | [`antenna/PANEL_NUMBERS.md`](antenna/PANEL_NUMBERS.md) |
+| Leakage from the sending antennas into the receiving ones | 56 dB down at 250 mW | 57 dB from V to V with the fence between them and the pod round them, 55.5 with the aircraft too, 63 or more the other ways | TBD | [`antenna/PANEL_NUMBERS.md`](antenna/PANEL_NUMBERS.md) |
 | Size of the digitizer | | 100 by 66 mm, six layers, 436 parts | | [docs/DIGITIZER.md](docs/DIGITIZER.md) |
 | Mass in the air, all of it | 350 g for a 7-inch aircraft; no limit that matters on a large one | 508 g, half of it from estimates | TBD | [docs/MECHANICS.md](docs/MECHANICS.md) |
 | Cost of a first system | a few thousand dollars | $2,700 to $3,200 (estimate), of which five of each board, two of them assembled: heads $1,050, digitizers $965 | | [PLAN.md](PLAN.md), section 12 |

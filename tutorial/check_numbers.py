@@ -49,6 +49,7 @@ SAY = [
     ("one panel's own beam at 300 m, m", 2 * r * math.tan(math.radians(17.5)), "190 m"),
     ("what adding them wins over noise, dB", 10 * math.log10(n40), "36 dB"),
     ("quarter wave, mm", lam / 4 * 1e3, "13 mm"),
+    ("stripes of two places 1 m apart, on the ground at 300 m, m", lam * r / 2, "7.8 m"),
     ("enough for an echo from the beam's edge, mm", lam / 4 / math.sin(math.radians(17.5)) * 1e3, "43 mm"),
     ("cell of distance with the ends faded, m", 1.44 * R.C / (2 * R.BW), "0.81 m"),
     ("sharpness along the track with the ends faded, m", 1.44 * lam * r / (2 * L), "0.28 m"),

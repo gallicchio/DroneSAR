@@ -5,6 +5,8 @@
 
 A picture's row is written here, by hand; its sizes and which forms of it exist (PNG, SVG, MP4) are read from the folders."""
 import os
+import re
+import subprocess
 import sys
 
 from PIL import Image
@@ -12,6 +14,11 @@ from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = os.path.join(ROOT, "docs")
 # (file under docs/images without its ending, what it says)
+TALK = [
+    "**A path through them for a first talk of half an hour**, by the names in the tables below: `three` (what this has to do with your own instruments), `hero` (what it makes), `whole` (one sweep through the whole radar),",
+    "`air`, `first`, `mixer`, `delay`, `chord`, `arrow` (the ideas in the order the signal meets them), `slits`, `pair`, `walk` and `voxels` (the sum that makes the picture), `selfcal` (the path, found in the echoes),",
+    "`five` (what the method asks, and which part of the board answers), `lock`, `bits`, `packet`, `fold`, `twin` (the whole chain on a model: it works on paper), `journey`, `line_wave` and `walk_in` (the same as copper), `pod_front` (the thing itself).",
+    "For a short one: `hero`, `delay`, `slits`, `walk`, `selfcal`, `five`, `journey`, `pod_front`. The rest are for the questions afterwards."]
 PARTS = [
     ("1. The method: how a flight becomes an image", "README.md#how-a-flight-becomes-an-image", [
         ("sar/hero", "The whole idea in ten seconds: fly 40 m past a farm, and the picture sharpens as the echoes are added with their phases."),
@@ -24,6 +31,7 @@ PARTS = [
         ("sar/matrix", "What the recorder holds after a flight: stripes by distance, and in their phase the place along the track."),
         ("sar/walk", "Feynman's arrows: undo the phase that a guessed spot would have made, and lay the echoes head to tail. For the right spot they run straight; for a wrong one they curl up."),
         ("sar/pair", "Two reflectors at the same distance, 5 m apart along the track: one peak in every sweep, and two in the sum. Turned back for the place of one, its arrows line up and the other's curl up."),
+        ("sar/slits", "For everyone who knows Young's two slits: one place on the track lights a broad patch, two give stripes, forty a grating, and with the gaps filled one stripe is left. Why the flight must be long, and why echoes must be taken close together."),
         ("sar/selfcal", "The drone's path, found in the echoes. A satellite receiver's error bends one reflector's row of arrows and smears its spot; read off the brightest echoes and taken away, the row straightens. For radio astronomers: self-calibration."),
         ("sar/tracks", "The same echoes focused with three beliefs about the path, before and after self-calibration: the line the drone was told to fly, a satellite receiver alone, a receiver with its base station and the motion sensor."),
         ("sar/rings", "The same as a picture: each sweep paints rings on the ground, and the rings agree only where something stands."),
@@ -74,11 +82,15 @@ PARTS = [
         ("board/path", "Every block of the diagram, where it stands: to put beside the circuit's page."),
         ("board/line", "A 50 \u03a9 line is a strip 0.32 mm wide over a ground 0.2 mm below; the wave travels in the glass between."),
         ("board/load", "Where a line ends: at 5.8 GHz two resistors that make 50 ohms send half of the wave back, and a ladder of five does not."),
+        ("board/ring", "Why three small shields and not one lid: a lid makes a box, a box rings, and one over everything would carry the transmitter's leak to the receivers."),
         ("board/walk_in", "An echo walks in: its wave on the board's own copper, solved in 3D, through the filter, the first amplifier and the balun to the mixer. For a first meeting with what each part does, and with a signal that is a wave."),
         ("board/opening", "Where a part sits in a line, the ground under it is cut away: 0.3 dB of every echo won back, found by a 3D field solve."),
         ("board/cans", "A shield is a cavity: three small ones, each too small to resonate in the band, and not one large one."),
         ("board/heat", "8.4 W on a board the size of a playing card: an aluminium plate on the back keeps the amplifier 26 \u00b0C cooler."),
         ("board/gates", "Nobody drew the board: Python writes it, checks stand under every step, and every check has first caught a planted fault."),
+    ]),
+    ("For an audience of radio astronomers or quantum physicists", "README.md#for-radio-astronomers-and-for-quantum-physicists", [
+        ("circuit/three", "One circuit, three instruments: this radar, a radio telescope of many dishes and the readout of a superconducting qubit are the same blocks in the same order. To open with, or to end on."),
     ]),
     ("The thing itself, rendered from its own files", "README.md#the-radar-as-a-thing", [
         ("head_3d", "The RF head, DroneSAR-C: 100 by 58 mm, six layers, 333 parts."),
@@ -96,6 +108,12 @@ PARTS = [
 ]
 
 
+def seconds(name):
+    """How long a film runs."""
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", os.path.join(DOCS, "slides", name + ".mp4")], capture_output=True, text=True, check=True)
+    return float(r.stdout)
+
+
 def size(path):
     with Image.open(path) as im:
         return "%d \u00d7 %d" % im.size
@@ -110,12 +128,13 @@ def main():
            "| SVG, letters as outlines | `docs/slides/` | diagrams and charts on a large screen or in print, sharp at any size |",
            "| MP4 | `docs/slides/` | the animations, at twice the page's size, the last frame held for two seconds; each caption stands long enough to be read |",
            "| GIF | `docs/images/sar/` | the same animations as the page shows them, where a film cannot be played |", "",
-           "`python3 tutorial/make.py` makes all of them again from the design (5 to 15 minutes); `python3 tutorial/slides_index.py` writes this page.", "",
-           "**A path through them for a first talk of twenty minutes**, by the names in the tables below: `hero` (what it makes), `whole` (one sweep through the whole radar),",
-           "`air`, `first`, `mixer`, `delay`, `chord`, `arrow` (the ideas in the order the signal meets them), `pair`, `walk` and `voxels` (the sum that makes the picture), `selfcal` (the path, found in the echoes), `lock`, `bits`, `packet`, `fold`,",
-           "`twin` (the whole chain on a model: it works on paper), `journey`, `line_wave` and `walk_in` (the same as copper), `pod_front` (the thing itself). The stills between them",
-           "are for the questions afterwards.", ""]
-    missing = []
+           "`python3 tutorial/make.py` makes all of them again from the design (5 to 15 minutes); `python3 tutorial/slides_index.py` writes this page.", "",]
+    long, short = (re.findall(r"`(\w+)`", t) for t in (" ".join(TALK[:3]), TALK[3]))
+    path = long + short
+    known = {os.path.basename(n) for _, _, rows in PARTS for n, _ in rows}
+    minutes = lambda q: sum(seconds(n) for n in q if os.path.exists(os.path.join(DOCS, "slides", n + ".mp4"))) / 60       # noqa: E731
+    out += [" ".join(TALK) + " The films of the long path run %.0f minutes together, those of the short one %.0f." % (minutes(long), minutes(short)), ""]
+    missing = [n + " (in the path for a talk)" for n in path if n not in known]
     for title, link, rows in PARTS:
         out += ["## %s" % title, "", "*The words for these are in [the page](../%s).*" % link, "", "| | says | files |", "|---|---|---|"]
         for name, says in rows:
@@ -132,7 +151,7 @@ def main():
             if os.path.exists(os.path.join(DOCS, "slides", base + ".svg")):
                 files.append("[SVG](slides/%s.svg)" % base)
             if os.path.exists(os.path.join(DOCS, "slides", base + ".mp4")):
-                files.append("[MP4](slides/%s.mp4)" % base)
+                files.append("[MP4](slides/%s.mp4) %.0f s" % (base, seconds(base)))
             if gif:
                 files.append("[GIF](%s) %s" % (gif, size(os.path.join(DOCS, gif))))
             out.append('| <a href="%s"><img src="%s" width="300"></a> | %s | %s |' % (still or show, show, says, "<br>".join(files)))

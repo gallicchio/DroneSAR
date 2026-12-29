@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Films for the first tutorial that explain an idea on made-up, small examples: python3 tutorial/anim_method.py [pair selfcal]
+"""Films for the first tutorial that explain an idea on made-up, small examples: python3 tutorial/anim_method.py [pair slits selfcal]
 docs/images/sar/NAME.gif, docs/slides/NAME.mp4. Everything drawn is computed; the numbers are the radar's own (tutorial/radar.py)."""
 import math
 import sys
@@ -165,6 +165,113 @@ def pair():
     return out
 
 
+def slits_numbers():
+    """What the film and the README say: stripes of two places APART_1 m apart, the spacing at which the last false stripe leaves the beam, the spot."""
+    beam = 2 * R.R0 * math.tan(math.radians(17.5))
+    return dict(beam=beam, stripes=R.LAM * R.R0 / 2, close=R.LAM / (4 * math.sin(math.radians(17.5))), spot=R.LAM * R.R0 / (2 * R.AP), dish=2 * R.AP)
+
+
+def slits():
+    """One place on the track, two, forty, and then the gaps between them filled: one broad beam, two slits' stripes, a grating's, and a lens. Along the ground at 300 m: how well the echoes that a thing at the
+    middle gave agree with a thing at each other place. All computed, near field and all."""
+    num, k = slits_numbers(), 4 * math.pi / R.LAM
+    fig = plt.figure(figsize=(12.8, 7.2), dpi=D.DPI)
+    G.head(fig, "From two slits to a lens: how a flight sharpens a broad beam", "One thing stands on the ground, 300 m from the track. Ask of every other place: could these echoes have come from here?", x=0.03,
+           foot="computed: the sum of one reflector's echoes, turned back for each place; its size as a share of the longest it could be, times the panel's own beam")
+    state = fig.text(0.03, 0.853, "", fontsize=12.5, weight="semibold", color=D.ORANGE, va="center")
+    a = fig.add_axes((0.06, 0.685, 0.72, 0.125))                  # the track
+    a.set_xlim(-22, 22), a.set_ylim(-1, 1), a.set_yticks([]), a.spines["left"].set_visible(False)
+    a.set_xlabel("places on the track where an echo was taken, m", labelpad=1)
+    a.plot([-20, 20], [0, 0], color=SOFT, lw=1.0, ls=(0, (4, 3)), zorder=1)
+    dots, = a.plot([], [], "|", ms=22, mew=2.0, color=D.BLUE, zorder=3)
+    many = fig.text(0.80, 0.775, "", fontsize=19, weight="semibold", color=D.BLUE, va="center")
+    apart = fig.text(0.80, 0.72, "", fontsize=12, color=INK, va="center")
+    g = fig.add_axes((0.06, 0.525, 0.72, 0.075))                    # the ground, as bright as the sum
+    g.set_yticks([]), g.set_xticks([])
+    for q in g.spines.values():
+        q.set_visible(True), q.set_color(LINE_)
+    from matplotlib.colors import LinearSegmentedColormap
+    glow = LinearSegmentedColormap.from_list("ground", ["#ffffff", "#fbd3bf", D.ORANGE, "#a83b08"])
+    strip = g.imshow(np.zeros((1, 10)), aspect="auto", cmap=glow, vmin=0, vmax=1, extent=(-110, 110, 0, 1), interpolation="nearest")
+    fig.text(0.80, 0.5625, "the ground, 300 m away:\nthe darker, the more likely", fontsize=12, color=INK, va="center", linespacing=1.4)
+    e = fig.add_axes((0.06, 0.115, 0.72, 0.385))
+    e.set_ylim(0, 1.12), e.set_yticks([]), e.spines["left"].set_visible(False)
+    e.set_xlabel("place along the ground, m", labelpad=1)
+    env, = e.plot([], [], color=SOFT, lw=1.2, ls=(0, (4, 3)))
+    line, = e.plot([], [], color=INK, lw=1.8)
+    beam = e.text(0, 0, "", fontsize=11, color=SOFT, va="bottom", ha="left")
+    says = fig.text(0.80, 0.31, "", fontsize=13.5, color=INK, va="center", linespacing=1.5)
+    out = []
+    here = {}
+
+    def look(xs, wide=110.0, words=None, told=None):
+        if told is not None:
+            says.set_text(told)
+        key = (len(xs), float(xs[0]), float(xs[-1]), float(np.sum(xs[::2])), wide)
+        if here.get("key") != key:
+            here["key"] = key
+            p = np.linspace(-wide, wide, 2601)
+            tot = np.zeros(p.size, complex)
+            for part in np.array_split(xs, max(1, len(xs) // 100)):
+                tot += np.exp(1j * k * (np.hypot(R.R0, part)[:, None] - np.hypot(R.R0, part[:, None] - p))).sum(0)
+            one = 10 ** (-0.30103 * (np.degrees(np.arctan(p / R.R0)) / 17.5) ** 2)
+            v = np.abs(tot) / len(xs) * one
+            line.set_data(p, v), env.set_data(p, one)
+            strip.set_data(v[None]), strip.set_extent((-wide, wide, 0, 1))
+            e.set_xlim(-wide, wide), g.set_xlim(-wide, wide)
+            dots.set_data(xs, np.zeros(len(xs)))
+            dots.set_markeredgewidth(2.0 if len(xs) < 90 else 1.0)
+            many.set_text("1 place" if len(xs) == 1 else "%d places" % len(xs))
+        state.set_text(words)
+        out.append(D.shot(fig))
+
+    beam.set_position((46, 0.90)), beam.set_text("the panel's own beam")
+    w = "1  One echo tells the distance and nothing else. The thing may stand anywhere in the panel's beam: %.0f m of ground." % (round(num["beam"], -1))
+    for _ in range(D.reading(w)):
+        look(np.array([0.0]), words=w, told="one slit:\na broad patch of light")
+    w = "2  Take a second echo a metre further on, and add the two with their phases. Two slits: stripes, one every %.1f m." % num["stripes"]
+    apart.set_text("1 m apart")
+    for _ in range(D.reading(w) + 6):
+        look(np.array([-0.5, 0.5]), words=w, told="two slits:\nthe thing is here,\nor here, or here")
+    w = "3  Move the two places apart, and the stripes draw together: their spacing is the wavelength times 300 m, over twice the gap."
+    for gap in [1.0, 1.2, 1.4, 1.7, 2.0, 2.4, 2.8, 3.3, 4.0, 4.0, 4.0, 3.3, 2.8, 2.4, 2.0, 1.7, 1.4, 1.2]:        # in steps: a picture that is new in every frame makes the page's GIF three times as large
+        apart.set_text("%.1f m apart" % gap)
+        for _ in range(int(math.ceil(D.reading(w) / 18))):
+            look(np.array([-gap / 2, gap / 2]), words=w, told="finer stripes,\nand more of them")
+    w = "4  More places, a metre apart. The stripes sharpen and stay where they were: a grating. One is true, the others are copies."
+    apart.set_text("1 m apart")
+    counts = np.unique(np.round(np.geomspace(2, 40, 30)).astype(int))
+    for m in counts:
+        for _ in range(max(2, int(math.ceil((D.reading(w) + 8) / len(counts))))):
+            look(np.arange(m) - (m - 1) / 2, words=w, told="a grating:\nsharp stripes,\nall but one false")
+    w = "5  Fill the gaps. Whenever the places are twice as close, the nearest copies stand twice as far off."
+    gap, xs = 1.0, np.arange(40) - 19.5
+    for turn in range(4):
+        between = xs + gap / 2
+        steps = 14 if turn < 2 else 10
+        for q in np.linspace(0, 1, steps):
+            m = int(round(q * len(between)))
+            apart.set_text(("1 m apart, gaps filling" if turn == 0 else "%.0f cm apart, gaps filling" % (gap * 100)) if q < 1 else "%.*f cm apart" % (0 if gap > 0.2 else 1, gap * 50))
+            look(np.sort(np.concatenate([xs, between[:m]])), words=w, told="copies %.0f m off" % (num["stripes"] / gap) if q < 1 else "copies %.0f m off" % (2 * num["stripes"] / gap))
+        for _ in range(8):
+            look(np.sort(np.concatenate([xs, between])), words=w)
+        xs, gap = np.sort(np.concatenate([xs, between])), gap / 2
+    close = 0.040
+    xs = np.arange(-R.AP / 2, R.AP / 2 + 1e-9, close)
+    apart.set_text("%.0f cm apart" % (close * 100))
+    w = "6  Closer than %.0f mm, and the last copy has left the beam. One place is left: that is why the radar sends so many sweeps." % (num["close"] * 1000)
+    for _ in range(D.reading(w)):
+        look(xs, words=w, told="no copy left")
+    w = "7  Look closer: the spot is %.1f m wide, as from an antenna %.0f m long. The slits were open one after another; the phases were kept." % (num["spot"], num["dish"])
+    frames = D.reading(w)
+    beam.set_text("")
+    for i in range(frames):
+        look(xs, 110.0 * (1.6 / 110.0) ** min(1.0, i // 3 * 3 / (0.45 * frames)), w, "a lens, %.0f m long,\nmade after the flight" % R.AP)
+    plt.close(fig)
+    D.gif("slits", out, fps=12, colours=96, dither="none", hold=36)
+    return out
+
+
 def selfcal_data(pictures=14):
     """One flight in wind and a receiver without a base station, from processing/selfcal.py (kept in processing/build; made there in a minute if it is missing): the track's error,
     what the echoes find round by round, one reflector's answers, and the picture on the way from the first round to the last."""
@@ -310,7 +417,7 @@ def selfcal():
     return out
 
 
-ALL = dict(pair=pair, selfcal=selfcal)
+ALL = dict(pair=pair, slits=slits, selfcal=selfcal)
 
 if __name__ == "__main__":
     for name in sys.argv[1:] or ALL:

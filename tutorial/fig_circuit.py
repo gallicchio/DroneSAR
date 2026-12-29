@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The circuit, picture by picture: python3 tutorial/fig_circuit.py [chain levels band arms loop timing]  -> docs/images/circuit/, and the same as SVG in docs/slides/.
+"""The circuit, picture by picture: python3 tutorial/fig_circuit.py [three chain levels band arms loop timing]  -> docs/images/circuit/, and the same as SVG in docs/slides/.
 COMPUTED, NOT MEASURED. Every number drawn is taken from the scripts that the design itself rests on (sim/level_plan.py, sim/system_budget.py, sim/pll_sweep.py), so a picture
 cannot say something else than the board's own sums."""
 import math
@@ -27,6 +27,77 @@ def antenna(ax, x, y, colour, label, k=1.0):
     ax.plot([x, x], [y - 3.2 * k, y + 0.4 * k], color=colour, lw=2.4, solid_capstyle="butt", zorder=2)
     ax.plot([x - 2.4 * k, x, x + 2.4 * k, x - 2.4 * k], [y + 3.6 * k, y + 0.2 * k, y + 3.6 * k, y + 3.6 * k], color=colour, lw=2.0, solid_joinstyle="round", zorder=2)
     ax.text(x - 3.6, y + 1.2 * k, label, fontsize=11.5, weight="semibold", ha="right", va="center")
+
+
+def three():
+    """One circuit, three instruments: this radar, a radio telescope of many dishes, the readout of a superconducting qubit, block under block.
+    The other two in outline. Their figures: T. R. Hunter and P. J. Napier, "Antennas and Receivers in Radio Interferometry" (arXiv:1609.09376), amplifiers at 15 K on the VLA;
+    P. Krantz et al., "A Quantum Engineer's Guide to Superconducting Qubits" (arXiv:1904.06560), figure 21 and section V: 10 mK, 3 K, qubits near 5 GHz."""
+    fig, ax = G.canvas(w=174.2, h=98.0, inches=12.8 * 174.2 / 160)
+    ax.text(4.0, 94.6, "One circuit, three instruments", fontsize=17, weight="semibold", va="center", color=INK)
+    ax.text(4.0, 90.4, "A wave has met something and arrives weak. Amplify it first, multiply it by a reference, turn the phases back, add. What is wanted is in the phase.", fontsize=11.3, va="center", color=SOFT)
+    ax.text(172.6, 1.3, "top row: DroneSAR as designed; the others in outline, figures from Hunter and Napier 2016 and Krantz et al. 2019", fontsize=8.5, color="#9a9a9a", ha="right", va="center")
+    cx, W, H = [15.5, 43.5, 71.5, 99.5, 129.0], 20.0, 11.5
+    for x, t in zip(cx + [157.6], ("the reference", "what the wave meets", "the first amplifier", "the mixers", "phases turned back, added", "what the phase says")):
+        ax.text(x, 85.6, t, fontsize=10.8, weight="semibold", color=SOFT, ha="center", va="center")
+    rows = [(68.6, "This radar", "#f3f8f4", "#bcd9c4",
+             ("Oscillator", "5.66 to 5.92 GHz", "sweeps, 909 times a second"), ("The ground", "300 m off", "there and back, 2 \u00b5s"), ("Low-noise amplifier", "at 290 K", "as warm as the ground"),
+             ("I/Q mixer", "echo \u00d7 sweep", "distance becomes pitch"), ("Sum over places", "3636 on 40 m of flight", "one after another")),
+            (41.9, "A radio telescope of many dishes", "#f2f4fa", "#c3cbe6",
+             ("Oscillator", "one for all the dishes", "steady"), ("The sky", "sends by itself", "from light years away"), ("Low-noise amplifier", "at 15 K", "because the sky is cold"),
+             ("Mixer", "sky \u00d7 oscillator", "one at every dish"), ("Sum over pairs", "of dishes, km apart", "all at the same time")),
+            (15.2, "Reading out a superconducting qubit", "#f8f4fa", "#d9c8e6",
+             ("Oscillator", "a few GHz", "steady, sent as a pulse"), ("A resonator", "at 10 mK, by the qubit", "whose state shifts its pitch"), ("Parametric amplifier", "at 10 mK", "then a transistor at 3 K"),
+             ("I/Q mixer", "echo \u00d7 tone", "both quadratures"), ("Sum over time", "of one pulse", "before the qubit decays"))]
+    for r, (y, title, fc, ec, *boxes) in enumerate(rows):
+        G.region(ax, 3.2, y - 12.6, 171.0, y + 12.6, title, colour=fc, edge=ec)
+        yb = y - 0.6
+        b = [G.Box(ax, x, yb, W, H, *t, colour=c) for x, t, c in zip(cx, boxes, (SWEEP, ECHO, ECHO, TONE, BITS))]
+        if r == 1:
+            G.note(ax, (b[0].r + b[1].l) / 2, yb, "nothing\nis sent", size=8.8)
+        else:
+            G.wire(ax, [b[0].at("r"), b[1].at("l")], SWEEP)
+        G.wire(ax, [b[1].at("r"), b[2].at("l")], ECHO), G.wire(ax, [b[2].at("r"), b[3].at("l")], ECHO)
+        G.wire(ax, [b[3].at("r"), b[4].at("l")], TONE, double=True)
+        yl = yb - H / 2 - 2.9
+        G.wire(ax, [b[0].at("b"), (cx[0], yl), (cx[3], yl), b[3].at("b")], SWEEP)
+        G.note(ax, (cx[1] + cx[2]) / 2, yl - 1.7, "the same oscillator, as the reference" if r != 1 else "the same oscillator, sent to every dish", colour=SWEEP, size=8.8)
+        G.wire(ax, [b[4].at("r"), (143.6, yb)], BITS)
+    # the answers. Top: arrows laid head to tail for the right place and for a wrong one
+    inset = lambda y, h=0.165: fig.add_axes((144.6 / 174.2, (y - 0.6) / 98 - h / 2, 25.4 / 174.2, h))       # noqa: E731
+    a = inset(rows[0][0], 0.19)
+    n = 13
+    for turns, c, z0 in ((0, ECHO, 0.0 + 0.50j), (1, BITS, 0.20 - 0.80j)):             # the same thirteen arrows: turned back rightly, and with one turn left over
+        z = z0 + np.concatenate([[0], np.cumsum(np.exp(2j * math.pi * turns * np.arange(n) / n))]) / n * np.array([1.0, 1.0])[turns]
+        if turns:
+            z = z0 + (z - z0).real + 1j * (z - z0).imag * 2.22                          # a unit along is 2.22 times as long as a unit up: a circle to the eye
+        for p, q in zip(z[:-1], z[1:]):
+            a.annotate("", (q.real, q.imag), (p.real, p.imag), arrowprops=dict(arrowstyle="-|>,head_width=0.16,head_length=0.28", color=c, lw=1.5, shrinkA=0, shrinkB=0))
+    a.text(0.5, 0.80, "something stands here", fontsize=9.6, color=ECHO, ha="center", va="center", weight="semibold"), a.text(0.52, -0.45, "nothing here", fontsize=9.6, color=BITS, ha="left", va="center")
+    a.set(xlim=(-0.12, 1.14), ylim=(-1.05, 1.0)), a.axis("off")
+    # middle: the pairs of nine dishes on a Y, turned back for each direction: the picture of one star
+    a = inset(rows[1][0], 0.19)
+    rng = np.random.default_rng(4)
+    arm = np.array([0.35, 0.8, 1.5, 2.6])
+    d = np.concatenate([np.stack([arm * math.cos(t), arm * math.sin(t)], 1) for t in (math.pi / 2, math.pi * 7 / 6, math.pi * 11 / 6)]) + rng.normal(0, 0.03, (12, 2))
+    g = np.linspace(-1, 1, 161)
+    X, Y = np.meshgrid(g * 1.35, g)
+    uv = (d[:, None] - d[None]).reshape(-1, 2)
+    uv = uv[np.hypot(*uv.T) > 0]
+    im = np.mean([np.cos(2 * math.pi * (u * (X - 0.12) + v * (Y - 0.10))) for u, v in uv], 0)
+    a.imshow(im, extent=(-1.35, 1.35, -1, 1), origin="lower", cmap="magma", vmin=-0.12, vmax=1.0)
+    a.set(xticks=[], yticks=[]), [q.set_visible(False) for q in a.spines.values()]
+    a.text(0.0, -0.84, "one star, seen by twelve dishes", fontsize=8.8, color="white", ha="center", va="center")
+    # bottom: many pulses, each one arrow's tip: two clouds
+    a = inset(rows[2][0], 0.185)
+    for m, c, t in ((-0.55, D.VIOLET, "0"), (0.55, D.MAGENTA, "1")):
+        q = rng.normal(0, 0.17, (260, 2)) + (m, 0.28)
+        a.plot(q[:, 0], q[:, 1], ".", ms=2.6, color=c, alpha=0.55, mec="none")
+        a.annotate("", (m, 0.28), (0, -0.72), arrowprops=dict(arrowstyle="-|>,head_width=0.22,head_length=0.4", color=INK, lw=1.5, shrinkA=0, shrinkB=0))
+        a.text(m * 1.98, 0.28, t, fontsize=14, weight="semibold", color=c, ha="center", va="center")
+    a.text(0, -0.93, "the angle of the arrow: 0 or 1", fontsize=9.6, color=INK, ha="center", va="center")
+    a.set(xlim=(-1.35, 1.35), ylim=(-1.05, 0.95)), a.axis("off")
+    G.save(fig, "three", OUT)
 
 
 def chain():
@@ -473,7 +544,7 @@ def thin():
 
 
 TINT_SW = "#cfe2f9"
-ALL = dict(chain=chain, band=band, levels=levels, arms=arms, loop=loop, timing=timing, thin=thin)
+ALL = dict(three=three, chain=chain, band=band, levels=levels, arms=arms, loop=loop, timing=timing, thin=thin)
 
 if __name__ == "__main__":
     for n in sys.argv[1:] or ALL:

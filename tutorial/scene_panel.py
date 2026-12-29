@@ -16,7 +16,7 @@ folder, samples, out, dims = sys.argv[sys.argv.index("--") + 1:]
 W, H = map(int, dims.split("x"))
 bpy.ops.wm.read_factory_settings(use_empty=True)
 s = bpy.context.scene
-LOOK = {"patch": ((0.93, 0.60, 0.33), 0.32, 1.0), "thin board": ((0.03, 0.22, 0.10), 0.4, 0), "laminate": ((0.62, 0.58, 0.42), 0.5, 0), "gold plate": ((0.95, 0.7, 0.3), 0.25, 1), "white": ((0.75, 0.75, 0.73), 0.45, 0)}
+LOOK = {"patch": ((0.93, 0.60, 0.33), 0.32, 1.0), "thin board": ((0.03, 0.22, 0.10), 0.4, 0), "bare board": ((0.50, 0.44, 0.24), 0.5, 0), "laminate": ((0.62, 0.58, 0.42), 0.5, 0), "gold plate": ((0.95, 0.7, 0.3), 0.25, 1), "white": ((0.75, 0.75, 0.73), 0.45, 0)}
 for f, name, colour in json.load(open(os.path.join(folder, "scene.json")))["parts"]:
     raw = np.fromfile(os.path.join(folder, f), dtype=np.dtype([("n", "<3f4"), ("v", "<9f4"), ("a", "<u2")]), offset=84)
     v = raw["v"].reshape(-1, 3) @ np.array([[1.0, 0, 0], [0, 0, -1.0], [0, 1.0, 0]])     # its front looks along -y there: here x to the right, y to the top edge, z ahead

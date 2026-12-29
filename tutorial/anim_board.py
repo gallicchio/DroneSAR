@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""The third tutorial's films: python3 tutorial/anim_board.py [journey line back walk_in load]  -> docs/images/board/journey.gif, line_wave.gif, back.gif, walk_in.gif, load.gif and docs/slides/NAME.mp4 (two minutes and one).
+"""The third tutorial's films: python3 tutorial/anim_board.py [journey line back walk_in load ring]  -> docs/images/board/journey.gif, line_wave.gif, back.gif, walk_in.gif, load.gif, ring.gif and docs/slides/NAME.mp4 (two minutes and one).
 line: what a 50 ohm line is and what a pad on it does, for a first meeting with transmission lines. back: where the current comes back in the plane, and what a slot costs. load: the end of a line, and why
-two resistors that make 50 ohms do not make a load at 5.8 GHz. walk_in: an echo's wave on receiver 1's own copper. journey:
+two resistors that make 50 ohms do not make a load at 5.8 GHz. ring: a lid over a circuit is a box and rings, so the board has three small ones. walk_in: an echo's wave on receiver 1's own copper. journey:
 One sweep's way round the head's own copper: the clock, the sweep out to the jacks and across to the mixers, the echo in, the tone away to the digitizer.
 The copper is the board's (tutorial/board_shapes.py); the order in which it lights is the distance along the copper from where each signal begins, found here.
 It shows where things go, not how fast: on the board the sweep is everywhere within a nanosecond."""
@@ -609,7 +609,139 @@ def load():
     return out
 
 
-ALL = dict(journey=journey, line=line, back=back, walk_in=walk_in, load=load)
+def ring():
+    """A lid over a circuit is a box, and a box rings. The field that a small leak at the power amplifier makes under one cover over the whole RF part, while the frequency climbs, and what of it stands at a
+    receiver's first amplifier; then the same leak under the three frames the board has. The sum over the box's own modes (flat box, metal walls, the field pointing up), with the board and
+    its parts inside as sim/can_modes.py counts them. The loss is a guess (each ring fades in 40 cycles or so), and the walls are drawn perfect: the real ones have notches for the lines."""
+    import math
+
+    import board_numbers                                   # noqa: F401  (puts sim/ on the path)
+    import can_modes as CM
+    from matplotlib.colors import LinearSegmentedColormap
+    LEAK, Q = "#d6336c", 40.0
+    parts = FB.shapes()["parts"]
+    mid = lambda r: ((parts[r]["box"][0] + parts[r]["box"][2]) / 2, (parts[r]["box"][1] + parts[r]["box"][3]) / 2)       # noqa: E731
+    pa, rx = mid("U12"), mid("U21")
+    can = {k: CM.FRAMES[CM.CHOSEN[v]] for k, v in (("SH1", "transmitter"), ("SH2", "synthesizer"), ("SH3", "receivers"))}
+    boxes = {}
+    for k in can:                                                                        # where the board has them, and which way round
+        (cx, cy), (xa, ya, xb, yb) = mid(k), parts[k]["box"]
+        a, b, h = can[k]
+        a, b = (b, a) if yb - ya > xb - xa else (a, b)
+        boxes[k] = (cx - a / 2, cy - b / 2, a, b, h)
+    one = (0.3, 4.6, 92.7, 33.0, 6.0)                                                    # one cover over all three
+
+    def field(box, src, x, y, ghz):
+        """The upward field in a box at the points x by y (a grid) for a thin source at src; complex."""
+        x0, y0, a, b, h = box
+        slow = CM.first_mode(a, b, h)
+        k2 = (2 * math.pi * ghz / CM.C * slow[0] / slow[1]) ** 2 * (1 - 1j / Q)
+        m, n = np.arange(1, 90), np.arange(1, 50)
+        X, Y = np.sin(np.outer(x - x0, m) * math.pi / a), np.sin(np.outer(y - y0, n) * math.pi / b)
+        s = np.sin(m * math.pi * (src[0] - x0) / a)[:, None] * np.sin(n * math.pi * (src[1] - y0) / b)[None]
+        fade = np.exp(-((m[:, None] / 60.0) ** 2 + (n[None] / 33.0) ** 2))                   # the source is as large as the chip, not a line
+        c = 4 / (a * b) * s * fade / ((m[:, None] * math.pi / a) ** 2 + (n[None] * math.pi / b) ** 2 - k2)
+        return Y @ c.T @ X.T
+
+    f = np.linspace(3.6, 8.0, 881)
+    at = lambda box, p: np.array([abs(field(box, pa, np.array([p[0]]), np.array([p[1]]), v)[0, 0]) for v in f])          # noqa: E731
+    big = at(one, rx)
+    db = lambda v: 20 * np.log10(np.maximum(v, 1e-9) / big.max())                       # noqa: E731
+    peaks = [float(f[i]) for i in range(1, len(f) - 1) if big[i] > big[i - 1] and big[i] > big[i + 1]][:3]
+    first, mid_frame = (CM.first_mode(*can[k])[1] for k in ("SH1", "SH2"))
+    fig = plt.figure(figsize=(12.8, 7.2), dpi=D.DPI)
+    G.head(fig, "A lid over a circuit makes a box, and a box rings", "The transmitter's amplifier leaks a little into the space under its cover. Seen from above: the field of that leak, at one frequency after another.", x=0.03,
+           foot="computed for flat boxes with perfect walls, the board and its parts inside; how fast a ring fades is a guess, and the frames' notches are left out")
+    state = fig.text(0.03, 0.853, "", fontsize=12.5, weight="semibold", color=D.ORANGE, va="center")
+    a = fig.add_axes((0.03, 0.385, 0.94, 0.435))
+    a.set_xlim(-14.5, 108.5), a.set_ylim(42.2, -0.4), a.set_aspect("equal"), a.axis("off")
+    flow = LinearSegmentedColormap.from_list("leak", ["#364fc7", "#aab6ea", "#ffffff", "#f2a9c1", LEAK])
+    step = 0.45
+    shown, walls = [], []
+
+    def lay(which):
+        for q in shown + walls:
+            q.remove()
+        shown.clear(), walls.clear()
+        for x0, y0, w, h, _ in which:
+            shown.append(a.imshow(np.zeros((4, 4)), extent=(x0, x0 + w, y0 + h, y0), cmap=flow, vmin=-1, vmax=1, interpolation="bilinear", zorder=1))
+            walls.append(a.add_patch(plt.Rectangle((x0, y0), w, h, fc="none", ec="#495057", lw=4.0, zorder=3, joinstyle="round")))
+    for p, words, side, col in ((pa, "the amplifier\nthat leaks", "left", LEAK), (rx, "a receiver's\nfirst amplifier", "right", D.ORANGE)):
+        a.add_patch(plt.Rectangle((p[0] - 1.4, p[1] - 1.4), 2.8, 2.8, fc="white", ec=INK, lw=1.8, zorder=5))
+        x = -1.6 if side == "left" else 95.0
+        a.plot([p[0], x], [p[1], p[1]], color=INK, lw=0.9, zorder=4)
+        a.text(x + (-0.8 if side == "left" else 0.8), p[1], words, fontsize=11, weight="semibold", color=col, ha="right" if side == "left" else "left", va="center", linespacing=1.25)
+    c = fig.add_axes((0.075, 0.105, 0.70, 0.235))
+    c.set_xlim(f[0], f[-1]), c.set_ylim(-62, 6), c.set_yticks([-60, -40, -20, 0]), c.set_xlabel("frequency, GHz", labelpad=1), c.set_ylabel("field at the\nreceiver, dB", fontsize=10)
+    c.axvspan(5.655, 5.920, color="#dbe9fb", lw=0), c.text(5.787, -59.5, "the sweep", fontsize=10, color=SOFT, ha="center", va="bottom")
+    line, = c.plot([], [], color=LEAK, lw=2.4)
+    dot, = c.plot([], [], "o", ms=9, color=LEAK, zorder=5)
+    here, = c.plot([], [], color=INK, lw=1.4, zorder=4)
+    marks = [c.plot([v, v], [-62, -8], color=SWEEP, lw=2.2, ls=(0, (4, 2)), visible=False)[0] for v in (first, mid_frame)]
+    marks += [c.text(v, -5, "%.0f \u00d7 %.0f mm" % can[k][:2], fontsize=10, weight="semibold", color=SWEEP, ha="center", va="bottom", visible=False) for v, k in ((first, "SH1"), (mid_frame, "SH2"))]
+    says = fig.text(0.795, 0.255, "", fontsize=12, color=INK, va="center", linespacing=1.5)
+    clock = fig.text(0.795, 0.13, "", fontsize=19, weight="semibold", color=INK, va="center")
+    out, mode = [], {}
+
+    def show(i, ghz, words, told):
+        for im, box in zip(shown, mode["boxes"] if i % 2 == 0 or len(out) < 2 else []):      # the field moves in every second picture: half the size on the page
+            x0, y0, w, h, _ = box
+            if not (x0 < pa[0] < x0 + w and y0 < pa[1] < y0 + h):
+                continue
+            x, y = np.arange(x0 + step / 2, x0 + w, step), np.arange(y0 + step / 2, y0 + h, step)
+            e = field(box, pa, x, y, ghz) / big.max() * 0.9
+            im.set_data(np.round(np.tanh((e * np.exp(1j * (2 * math.pi * i / 24.0))).real * 1.25) * 14) / 14)
+        if mode["upto"]:
+            line.set_data(f[f <= ghz], db(big)[f <= ghz])
+        if mode["at"]:
+            dot.set_data([ghz], [np.interp(ghz, f, db(big))])
+        else:
+            here.set_data([ghz, ghz], [-62, -8])
+        clock.set_text("%.2f GHz" % ghz), says.set_text(told), state.set_text(words)
+        out.append(D.shot(fig))
+
+    i = 0
+    lay([one])
+    mode.update(boxes=[one], at=True, upto=True)
+    w = "1  A lid over a circuit makes a box with metal walls. What leaks into it cannot get out: it runs to and fro."
+    for _ in range(D.reading(w)):
+        show(i, 3.8, w, "one cover over everything:\nthe pink curve is the field\nat the receiver")
+        i += 1
+    w = "2  Where half a wave fits along each side, the echoes from the walls fall in step. The box rings from end to end."
+    for v in np.concatenate([np.linspace(3.8, peaks[0], 40), np.full(D.reading(w) - 40 + 10, peaks[0])]):
+        show(i, v, w, "at %.1f GHz: one half wave\nalong the box" % peaks[0] if v == peaks[0] else "climbing")
+        i += 1
+    w = "3  Higher, two half waves fit along it, then three. Each time the leak reaches the receiver almost undiminished."
+    n = D.reading(w) // 2 + 8
+    for p, q, t in ((peaks[0], peaks[1], "two"), (peaks[1], peaks[2], "three")):
+        for v in np.concatenate([np.linspace(p, q, n // 2), np.full(n - n // 2 + 6, q)]):
+            show(i, v, w, "at %.1f GHz: %s half waves\nalong the box" % (q, t) if v == q else "climbing")
+            i += 1
+    line.set_data(f, db(big))
+    mode["upto"] = False
+    w = "4  The radar's sweep lies between two of the rings, on the slope of both. Such a lid would join what it was meant to part."
+    for u in np.linspace(0, 1, D.reading(w) + 6):
+        show(i, 5.655 + 0.265 * u, w, "through the sweep,\n5.66 to 5.92 GHz")
+        i += 1
+    lay([boxes[k] for k in ("SH1", "SH2", "SH3")])
+    mode.update(boxes=[boxes[k] for k in ("SH1", "SH2", "SH3")], at=False)
+    line.set_alpha(0.28), dot.set_data([], [])
+    w = "5  So the board has three small ones. The leak stays near where it began, and the receivers stand behind two walls."
+    for u in np.linspace(0, 1, D.reading(w) + 6):
+        show(i, 5.655 + 0.265 * u, w, "through the sweep: no box\nrings here. Pale: the one\nlarge lid, to compare")
+        i += 1
+    w = "6  They ring too, but higher: the first at %.1f GHz, clear of the sweep. The smaller the box, the higher its lowest note." % first
+    for q in marks:
+        q.set_visible(True)
+    for v in np.concatenate([np.linspace(5.92, first, 34), np.full(D.reading(w) - 34 + 8, first)]):
+        show(i, v, w, "the amplifier's frame rings\nat %.1f GHz, where the radar\nsends nothing" % first if v == first else "climbing")
+        i += 1
+    plt.close(fig)
+    D.gif("ring", out, fps=12, colours=56, dither="none", hold=36, folder=FB.OUT)
+    return dict(peaks=peaks, first=first)
+
+
+ALL = dict(journey=journey, line=line, back=back, walk_in=walk_in, load=load, ring=ring)
 
 if __name__ == "__main__":
     for n in sys.argv[1:] or ALL:
