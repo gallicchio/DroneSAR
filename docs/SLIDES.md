@@ -44,16 +44,28 @@ headline, and the small print in a corner says what kind of number it shows. **N
 |---|---|---|
 | <a href="images/board/five.png"><img src="images/board/five.png" width="300"></a> | Five things the method asks, the block that answers each, and where that block stands on the board. The hinge of the talk. | [PNG](images/board/five.png) 2560 × 1440<br>[SVG](slides/five.svg) |
 
-## 2. The circuit: how the method becomes electronics
+## 2a. The circuit's six ideas, a film each, for a first meeting
 
-*The words for these are in [the page](../README.md#how-the-circuit-does-it).*
+*The words for these are in [the page](../README.md#six-ideas-before-any-detail).*
+
+| | says | files |
+|---|---|---|
+| <a href="images/circuit/air.gif"><img src="images/circuit/air.gif" width="300"></a> | Idea 1. The air is a delay line: a piece of the sweep keeps its frequency while the oscillator climbs on, and it spreads twice on the way. | [MP4](slides/air.mp4)<br>[GIF](images/circuit/air.gif) 1280 × 720 |
+| <a href="images/circuit/mixer.gif"><img src="images/circuit/mixer.gif" width="300"></a> | Idea 2. A mixer multiplies, and the product of two tones holds their difference: 5.8 GHz comes down to half a megahertz. | [MP4](slides/mixer.mp4)<br>[GIF](images/circuit/mixer.gif) 1280 × 720 |
+| <a href="images/circuit/delay.gif"><img src="images/circuit/delay.gif" width="300"></a> | Idea 3. One distance, one pitch: move the reflector away and its tone climbs, while the transmitter's own tone stays where it is, under the filter. | [MP4](slides/delay.mp4)<br>[GIF](images/circuit/delay.gif) 1280 × 660 |
+| <a href="images/circuit/arrow.gif"><img src="images/circuit/arrow.gif" width="300"></a> | Idea 4. Two mixers make an arrow: its length is the echo's strength, its angle the phase, its rate of turning the distance. | [MP4](slides/arrow.mp4)<br>[GIF](images/circuit/arrow.gif) 1280 × 720 |
+| <a href="images/circuit/lock.gif"><img src="images/circuit/lock.gif" width="300"></a> | Idea 5. A phase-locked loop: count the oscillator's waves against a clock and correct; step the count, and that is the sweep. | [MP4](slides/lock.mp4)<br>[GIF](images/circuit/lock.gif) 1280 × 720 |
+| <a href="images/circuit/bits.gif"><img src="images/circuit/bits.gif" width="300"></a> | Idea 6. From volts to numbers: sample, filter, and keep the one measurement in fifteen that says it all. | [MP4](slides/bits.mp4)<br>[GIF](images/circuit/bits.gif) 1280 × 720 |
+
+## 2b. The circuit as a design: how the method becomes electronics
+
+*The words for these are in [the page](../README.md#the-same-as-a-design).*
 
 | | says | files |
 |---|---|---|
 | <a href="images/circuit/chain.png"><img src="images/circuit/chain.png" width="300"></a> | The whole radar on one page: one oscillator feeds the transmitter and both mixers; two receivers, each I and Q; one clock. | [PNG](images/circuit/chain.png) 2560 × 1440<br>[SVG](slides/chain.svg) |
 | <a href="images/circuit/loop.png"><img src="images/circuit/loop.png" width="300"></a> | The sweep is a straight line because a loop holds it to the clock, not because the oscillator is straight. | [PNG](images/circuit/loop.png) 2560 × 1320<br>[SVG](slides/loop.svg) |
 | <a href="images/circuit/levels.png"><img src="images/circuit/levels.png" width="300"></a> | A ladder of powers: 1.6 mW becomes 100 mW on the way out, and 0.13 pW becomes 2 mV on the way back, with the leakage 62 dB over the echo in the same chain. | [PNG](images/circuit/levels.png) 2560 × 1320<br>[SVG](slides/levels.svg) |
-| <a href="images/circuit/delay.gif"><img src="images/circuit/delay.gif" width="300"></a> | Delay becomes pitch: move the reflector away and its tone climbs, while the transmitter's own tone stays where it is, under the filter. | [MP4](slides/delay.mp4)<br>[GIF](images/circuit/delay.gif) 1280 × 660 |
 | <a href="images/circuit/band.png"><img src="images/circuit/band.png" width="300"></a> | The radar hears its own transmitter 62 dB louder than the echo, but at a pitch 400 times lower: a filter that sorts by pitch has sorted by distance. | [PNG](images/circuit/band.png) 2560 × 1320<br>[SVG](slides/band.svg) |
 | <a href="images/circuit/arms.png"><img src="images/circuit/arms.png" width="300"></a> | The radar is an interferometer with unequal arms and one oscillator: its phase noise cancels on the short arm, and that sets how good the antennas' isolation must be. | [PNG](images/circuit/arms.png) 2560 × 1320<br>[SVG](slides/arms.svg) |
 | <a href="images/circuit/timing.png"><img src="images/circuit/timing.png" width="300"></a> | One 50 MHz clock steps the sweep, takes the samples and stamps the time, so phase can be compared from sweep to sweep. | [PNG](images/circuit/timing.png) 2560 × 1320<br>[SVG](slides/timing.svg) |

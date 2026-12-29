@@ -134,6 +134,17 @@ def say():
     quiet_nf = L.cascade(L.RX)[0]
     return [
         ("the oscillator's power, mW", 10 ** (v["src"][0][1] / 10), "1.6 mW", None),
+        # the six ideas at the head of the second tutorial
+        ("the round trip to 300 m, microseconds", 2 * R.R0 / R.C * 1e6, "2 \u00b5s for ground 300 m away", None),
+        ("tone of 300 m, kHz", SLOPE * R.R0 / 1e3, "530 kHz for 300 m", None),
+        ("the echo at the receive jack, pW", 10 ** (corner_dbm() / 10) * 1e9, "0.13 pW arrives", None),
+        ("fast waves for each slow one at 300 m", R.FC / (SLOPE * R.R0), "11,000 of", 100),
+        ("the sum of the two frequencies, GHz", 2 * R.FC / 1e9, "11.6 GHz", None),
+        ("tone for each metre, kHz", SLOPE / 1e3, "1.77 kHz for each metre", None),
+        ("half a wavelength, cm", R.LAM / 2 * 100, "2.6 cm, and the first", None),
+        ("N where the sweep starts", R.F0 / (lp["pd"] * 1e6), "56.55: the counter", None),
+        ("steps of N in one sweep", R.T * lp["pd"] * 1e6, "100,000 steps of 2.65 kHz in a millisecond", None),
+        ("levels of a 14-bit converter", 2 ** 14, "16,384.", None),
         ("after buffer and filter, mW", 10 ** (v["src"][3][1] / 10), "49 mW", None),
         ("the oscillator between a cold and a hot day, MHz at 4 V", lp["drift"], "75 MHz", None),
         ("phase comparisons, millions a second", lp["pd"], "hundred million", 0),

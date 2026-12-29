@@ -35,11 +35,18 @@ PARTS = [
     ("From the method to the board, on one page", "README.md#three-tutorials", [
         ("board/five", "Five things the method asks, the block that answers each, and where that block stands on the board. The hinge of the talk."),
     ]),
-    ("2. The circuit: how the method becomes electronics", "README.md#how-the-circuit-does-it", [
+    ("2a. The circuit's six ideas, a film each, for a first meeting", "README.md#six-ideas-before-any-detail", [
+        ("circuit/air", "Idea 1. The air is a delay line: a piece of the sweep keeps its frequency while the oscillator climbs on, and it spreads twice on the way."),
+        ("circuit/mixer", "Idea 2. A mixer multiplies, and the product of two tones holds their difference: 5.8 GHz comes down to half a megahertz."),
+        ("circuit/delay", "Idea 3. One distance, one pitch: move the reflector away and its tone climbs, while the transmitter's own tone stays where it is, under the filter."),
+        ("circuit/arrow", "Idea 4. Two mixers make an arrow: its length is the echo's strength, its angle the phase, its rate of turning the distance."),
+        ("circuit/lock", "Idea 5. A phase-locked loop: count the oscillator's waves against a clock and correct; step the count, and that is the sweep."),
+        ("circuit/bits", "Idea 6. From volts to numbers: sample, filter, and keep the one measurement in fifteen that says it all."),
+    ]),
+    ("2b. The circuit as a design: how the method becomes electronics", "README.md#the-same-as-a-design", [
         ("circuit/chain", "The whole radar on one page: one oscillator feeds the transmitter and both mixers; two receivers, each I and Q; one clock."),
         ("circuit/loop", "The sweep is a straight line because a loop holds it to the clock, not because the oscillator is straight."),
         ("circuit/levels", "A ladder of powers: 1.6 mW becomes 100 mW on the way out, and 0.13 pW becomes 2 mV on the way back, with the leakage 62 dB over the echo in the same chain."),
-        ("circuit/delay", "Delay becomes pitch: move the reflector away and its tone climbs, while the transmitter's own tone stays where it is, under the filter."),
         ("circuit/band", "The radar hears its own transmitter 62 dB louder than the echo, but at a pitch 400 times lower: a filter that sorts by pitch has sorted by distance."),
         ("circuit/arms", "The radar is an interferometer with unequal arms and one oscillator: its phase noise cancels on the short arm, and that sets how good the antennas' isolation must be."),
         ("circuit/timing", "One 50 MHz clock steps the sweep, takes the samples and stamps the time, so phase can be compared from sweep to sweep."),
