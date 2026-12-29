@@ -14,7 +14,7 @@ what was asked, what it changed, and where the reports are. **Everything is comp
 | the head's copper | the 5.8 GHz lines as laid, with their pads, in windows, solved in 3D; then each shield whole, with its cover on | [field](2026-12-28-field.md) |
 | the antennas | the panels with the pod, the leads and the aircraft round them; what the boards' makers do not promise | [antenna](2026-12-28-antenna.md) |
 | the promises | every sentence of the plan and the interface that says "the firmware does", held against the code | below, "Promised and not there" |
-| the words | the three tutorials, read by somebody new to them | [tutorials](2026-12-28-tutorials.md) |
+| the words | the three tutorials, read by somebody new to them; then every sentence of them, and every box on both schematics, held against its source by readers who had not written it | [tutorials](2026-12-28-tutorials.md); below, "What the words had wrong" |
 
 ## What changed because of it
 
@@ -33,7 +33,7 @@ to it somewhere between 13 dB short of making an oscillator and 4 dB over. With 
 **The digitizer's gateware**: the motion sensor's "data ready" line is taken by its level too. It stays up until it is read, and a recording that began with it up would have held no motion record.
 
 **The processing**: a cleaner for other people's transmitters, and a report on a recording in which nothing was sent (`processing/interference.py`). Wi-Fi was the plan's largest known risk to the image near houses; in the simulation a suburb's 5.2 dB of extra
-noise become 0.2 and a campus's 12.5 become 2.9. The digitizer's bring-up has a step for our own computers' clocks, which nobody had asked about: ten tones of 0.2 pW at the jack would cost 3 dB.
+noise become 0.2 (0.6 with channels of 80 MHz) and a campus's 12.5 become 2.9. The digitizer's bring-up has a step for our own computers' clocks, which nobody had asked about: ten tones of 0.2 pW at the jack would cost 3 dB.
 
 **The pod**: the printed arm stands 2 mm off the panel's feed lines and clear of a jack that it had overlapped; the fence between the panels reaches 35 mm in front of them, not 20.
 
@@ -68,6 +68,17 @@ Writing [the way from the bench to the first image](../FIRST_FLIGHT.md) step by 
    within 4 cm of their places, 3 % of the width that the band and the track allow, and 0.2 dB of the equation.
 
 The plan also spoke of the autopilot's log over MAVLink and of a mission that starts the recording. Neither is written, neither is needed for a picture, and the plan says so now.
+
+## What the words had wrong
+
+Jason asked for schematics that say in boxes what each section does and why. A box states a fact, and no check of a netlist reads it. So two fresh readers held some 245 boxes against the data sheets, the scripts and the
+code, and two more did the same with the three tutorials, their pictures and films. About 40 boxes and 47 sentences were wrong or said more than their source does; all are mended. No part, value or track was wrong. The ones worth knowing:
+
+- **The sweep climbs in 50,000 steps of 5.3 kHz every 20 ns.** The tutorial, its film and the simulation had 100,000 of 2.65 every 10, one step for each phase comparison, and the script that checks the tutorial's numbers agreed, because it assumed the same. The synthesizer's registers, as our own driver writes them, say 20 ns. The
+  sweep's error with the true steps is the same to every digit that the report gives (`sim/pll_sweep.py`).
+- **Echoes do not add up because the sweeps start alike**, but because each is compared with the very wave that was sent; a start that differs cancels.
+- **The two waves behind a balun are nearly opposite, not exactly** (2.5 dB and 10 degrees by its data sheet), and the picture that shows them alike says now that it is drawn ideal.
+- **Not every check of the boards has caught a planted fault**: the ten main ones have.
 
 ## What is still open, in the order of what it could cost
 
