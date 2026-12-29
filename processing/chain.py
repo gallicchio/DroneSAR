@@ -84,7 +84,7 @@ ADC_NOISE = math.sqrt((2 ** (ADC_BITS - 1) / math.sqrt(2) / 10 ** (ADC_SNR / 20)
 E_DRIVER = float(DF.noise(DF.VAL)[2])                   # V/rtHz at the converter: the digitizer's own amplifier and resistors
 ADC_OFFSET = 0.001 * 2 ** ADC_BITS                      # steps: the converter's offset error, 0.1 % of its span typical, 0.7 % at most (data sheet)
 # ---------------------------------------------------------------- the leakage (antenna/PANEL_NUMBERS.md, docs/MECHANICS.md)
-ISOLATION = {("H", "H"): 75.0, ("V", "H"): 70.0, ("H", "V"): 74.0, ("V", "V"): 56.9}       # dB (who sends, who hears), the pod solved whole with its fence
+ISOLATION = {("H", "H"): 63.4, ("V", "H"): 67.0, ("H", "V"): 70.2, ("V", "V"): 56.8}       # dB (who sends, who hears), the pod solved whole with its fence, 2026-12-28
 TAU_LEAK = L.TAU_LEAK                                   # s: the leak's delay against the mixers' own oscillator. AN ESTIMATE, 3 to 5 ns, kept in sim/level_plan.py with its sum (4 ns here until 2026-12-28)
 LEAD_LOSS = 0.25                                        # dB in each antenna lead with its two plugs (docs/MECHANICS.md: 0.05 to 0.09 in the cable, a tenth a plug: an estimate)
 LOOP = PLL.Loop()                                       # the loop as drawn

@@ -65,18 +65,25 @@ def ideal_images(r0, seed=1):
     return out
 
 
+def stamp(case):
+    """What a kept image depends on that its file's name does not say: a change of the panels' isolation or of the leak's delay makes it old."""
+    return json.dumps(dict(isolation={"%s%s" % k: v for k, v in sorted(case.isolation.items())}, leak=CH.TAU_LEAK, lead=CH.LEAD_LOSS, offset=CH.ADC_OFFSET), sort_keys=True)
+
+
 def twin_images(r0, p, iso, keep=False, tell=print, **kw):
     """Both recordings of a case, focused. -> dict with img (as NAMES), cut (about the corner), quiet (HH, VV on a coarse grid), and what the converters saw."""
     case = case_of(r0, p, iso, **kw)
     path = os.path.join(CH.BUILD, case.name + ".img.npz")
     if os.path.exists(path):
         d = np.load(path, allow_pickle=True)
-        return {k: d[k] for k in d}
+        if "stamp" in d and str(d["stamp"]) == stamp(case):
+            return {k: d[k] for k in d}
+        tell("   %s was made with other numbers: made again" % case.name)
     t = time.time()
     x, y, Q = R.grid()
     u, F = fine()
     xq, yq, QQ = R.grid(QUIET_STEP, QUIET_STEP)
-    out = dict(x=x, y=y, u=u, xq=xq, yq=yq)
+    out = dict(x=x, y=y, u=u, xq=xq, yq=yq, stamp=stamp(case))
     for part, echoes in (("farm", True), ("quiet", False)):
         c = case_of(r0, p, iso, echoes=echoes, **kw)
         rec_path, res = TW.make(c)
@@ -234,7 +241,7 @@ def short(rows):
         h, v = r["channels"]["HH"], r["channels"]["VV"]
         share = sum(10 ** (v["floor_parts_db"][k] / 10) for k in ("the demodulator beside the leakage", "the synthesizer's noise on the leakage"))
         o.append("| %d m | %s | %s | %+.1f dB | %.1f, %.1f dB | %.1f, %.1f dB | %.0f %% | %s |" % (
-            c["distance"], MW[c["dbm"]], "as computed: 75 dB (HH), 57 dB (VV)" if c["isolation"] == 57 else "45 dB", h["twin"]["corner"] - h["ideal"]["corner"],
+            c["distance"], MW[c["dbm"]], "as computed: %.0f dB (HH), %.0f dB (VV)" % (CH.ISOLATION[("H", "H")], CH.ISOLATION[("V", "V")]) if c["isolation"] == 57 else "45 dB", h["twin"]["corner"] - h["ideal"]["corner"],
             h["twin"]["grass"] - h["twin"]["floor"], v["twin"]["grass"] - v["twin"]["floor"], h["noise_figure_all"], v["noise_figure_all"], 100 * share,
             "after every sweep, not within one" if cv["over_range_samples"] else "never"))
     return "\n".join(o)

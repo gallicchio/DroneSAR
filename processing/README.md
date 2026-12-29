@@ -84,7 +84,7 @@ A sweep is worked out as 55,000 samples at 50 MS/s, one whole period from trigge
 |---|---|---|---|
 | echoes | the tutorial's farm, 142,415 scatterers, by its own arithmetic; carried on 50 us beyond each end of the sweep | 100 mW, 13.9 and 13.4 dBi | `tutorial/radar.py` (`farm`, `_tones`) |
 | the leads | both antenna leads with their plugs | 0.25 dB each | `docs/MECHANICS.md`, an estimate |
-| leakage | the sending panel heard by the receiving one: a tone at the sweep's slope times its delay | 75 dB (H to H), 56.9 dB (V to V), 70 and 74 dB crossed; 5 ns late, so 1.3 kHz | `antenna/PANEL_NUMBERS.md` (the pod solved whole); the delay is an estimate |
+| leakage | the sending panel heard by the receiving one: a tone at the sweep's slope times its delay | 63 dB (H to H), 56.8 dB (V to V), 67 and 70 dB crossed; 5 ns late, so 1.3 kHz | `antenna/PANEL_NUMBERS.md` (the pod solved whole); the delay is an estimate |
 | its switching | the amplifier comes on 12 us before the trigger with the attenuator at 31.75 dB, the attenuator goes to its setting at -8 us, back at +1003 us, off at +1006 us | edges of 1 and 1.6 us, estimates | `gateware/README.md` |
 | phase noise | the synthesizer's, on the leakage and on the echoes, less what cancels because the mixer's own input carries it too: 4 sin^2(pi f tau) | -109 dBc/Hz at 530 kHz, -120 at 1.77 MHz | `sim/pll_sweep.py`, the loop as drawn |
 | I/Q error | a mirror image of everything at minus its frequency | 0.07 dB, 1.25 degrees: 38.7 dB down | ADL5380's data sheet, typical |
@@ -107,19 +107,19 @@ takes a noise figure of 4.6 dB and the chain computes 3.4.
 
 | farm at | at the jack | between the panels | grass over the image's noise, HH and VV | noise figure, all in | the leakage's share of the noise | a converter over its range |
 |---|---|---|---|---|---|---|
-| 300 m | 100 mW | as computed: 75 dB (HH), 57 dB (VV) | 35.6, 36.1 dB | 3.4, 3.6 dB | under 1 %, 6 % | never |
-| 300 m | 250 mW | as computed | 39.6, 39.7 dB | 3.4, 4.1 dB | under 1 %, 16 % | never |
+| 300 m | 100 mW | as computed: 63 dB (HH), 57 dB (VV) | 35.5, 36.1 dB | 3.4, 3.6 dB | 1 %, 6 % | never |
+| 300 m | 250 mW | as computed | 39.4, 39.7 dB | 3.5, 4.1 dB | 4 %, 16 % | never |
 | 300 m | 100 mW | 45 dB | 32.2, 33.0 dB | 6.8 dB | 55 % | after every sweep, not within one |
 | 300 m | 250 mW | 45 dB | 33.7, 34.5 dB | 9.3 dB | 75 % | after every sweep, not within one |
-| 1 km | 100 mW | as computed | 19.3, 20.2 dB | 3.3, 3.6 dB | under 1 %, 6 % | never |
-| 1 km | 250 mW | as computed | 23.3, 23.7 dB | 3.4, 4.0 dB | under 1 %, 14 % | never |
+| 1 km | 100 mW | as computed | 19.3, 20.2 dB | 3.4, 3.6 dB | 1 %, 6 % | never |
+| 1 km | 250 mW | as computed | 23.2, 23.7 dB | 3.5, 4.0 dB | 3 %, 15 % | never |
 | 1 km | 100 mW | 45 dB | 16.2, 17.3 dB | 6.6 dB | 52 % | after every sweep, not within one |
 | 1 km | 250 mW | 45 dB | 17.8, 18.8 dB | 9.0 dB | 73 % | after every sweep, not within one |
 
 - **The converter is not what limits anything.** During a sweep it sees noise of 3.5 steps rms and, at 300 m, echoes of 44 steps at most: 6.5 of its 14 bits.
   At 1 km the echoes reach 3.4 steps and are 0.7 steps rms, under the noise in every sample, and the image still has the grass 19 dB over its noise. Rounding
   to whole steps adds 0.007 dB to the noise (`checks.py quantize`), because the receiver's noise is larger than a step and makes the rounding's error random.
-- **The largest thing a converter sees is the leakage being switched**, not an echo: 2389 steps of 8192 at 100 mW (V to V, 57 dB), 3881 at 250 mW, at the
+- **The largest thing a converter sees is the leakage being switched**, not an echo: 2417 steps of 8192 at 100 mW (V to V, 57 dB), 3926 at 250 mW, at the
   moments the attenuator and the amplifier change, before and after the sweep. Steady, the same leakage is 1.1 steps.
 - **The panels' isolation decides more than the power does.** With the panels 45 dB apart the synthesizer's noise comes in on the leakage and is a half to
   two thirds of all noise; 250 mW in place of 100 then buys 1.5 dB, not 4. And the leakage's switching drives the baseband amplifier to its rails and the converter
