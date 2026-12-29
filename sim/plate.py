@@ -30,7 +30,8 @@ SET = json.load(open(os.path.join(HERE, "..", "mech", "settings.json"), encoding
 AIR = 40.0
 
 
-def solve(h_top, h_gap, h_out, mw, hot=False, wing=True, plate=True, pad=K_PAD):
+def solve(h_top, h_gap, h_out, mw, hot=False, wing=True, plate=True, pad=K_PAD, field=False):
+    """field=True: the head's temperature as a map (a row for each mm from north to south) comes back as a sixth value, for a picture."""
     out = int(round((SET["wing"] + SET["rise"]) / S)) if wing else 0
     nx, ny = int(PL.W / S), int(PL.H / S)
     X, Y = np.meshgrid((np.arange(nx + out) - out + 0.5) * S, (np.arange(ny) + 0.5) * S)
@@ -77,7 +78,8 @@ def solve(h_top, h_gap, h_out, mw, hot=False, wing=True, plate=True, pad=K_PAD):
     T = AIR + sl.spsolve(M, q)
     tj = {r: T[where[r]].max() + heat[r] * (TH.PARTS[r][1] + (TH.VIA / TH.PARTS[r][2] if TH.PARTS[r][2] else 0)) for r in where}
     out_w = 2 * h_out * area * (T[w[w >= 0]] - AIR).sum() if out else 0.0
-    return T[:nx * ny].mean(), (T[under[ok]].mean() if ok.any() else float("nan")), tj, out_w, sum(heat.values())
+    res = T[:nx * ny].mean(), (T[under[ok]].mean() if ok.any() else float("nan")), tj, out_w, sum(heat.values())
+    return res + (T[:nx * ny].reshape(ny, nx),) if field else res
 
 
 CASES = (                                                               # top of the head, between the boards, the wing: W/m2K; mW; a hot part; wing; plate; must hold
