@@ -11,7 +11,7 @@
     share is allowed, and the farthest is bounded.
 32  the ground vias along each RF line, counted. The guide asks 1.5 a millimetre; this board's lines were drawn for one every 2.4 mm on each side, and FENCE is the least that gives.
 33  the baseband and the tuning voltage have ground, whole, on the next copper layer above or below.
-35  (this board's own, from the field solve of 2026-12-28) no pad on an RF line is a much larger plate over the ground below it than a line of its length would be: PAD_C,
+36  (from the field solve of 2026-12-28) no pad on an RF line is a much larger plate over the ground below it than a line of its length would be: PAD_C,
     or it is in PAD_OK with its reason. The harmonic filter's lands were 0.35 pF over In1 where its data sheet's board gives 0.12; In1 is open under them since.
 Its sisters: tools/ground_check.py (22, 27, 32's gaps and planes), sim/as_laid.py (25), sim/level_plan.py (31), sim/can_modes.py (29's cavities), tools/plotted.py (34).
 """
@@ -164,7 +164,7 @@ def check(I, c, say=print):
             if f < COVER and u.area * (1 - f) > 0.05:
                 faults.append("33: %s on %s has ground beside it on %s for %.0f %% only" % (n, L, by, 100 * f))
     say("33 baseband and tuning lines, %d runs; least ground next to one: %s" % (len(worst), ", ".join(t for _, t in sorted(worst)[:4])))
-    # 35
+    # 36
     import stack
     h = next(t_ for _, k_, t_ in stack.STACKUP if k_ == "prepreg")
     plate = 8.854e-3 * stack.ER["prepreg"] / h          # pF for a mm2, pad to plane
@@ -179,7 +179,7 @@ def check(I, c, say=print):
                     more = plate * p[4].intersection(g).area - line_c * min(x1 - x0, y1 - y0)
                     wide.append((more, "%s.%s" % (p[0], p[1])))
                     if more > PAD_C and wide[-1][1] not in PAD_OK:
-                        faults.append("35: %s on %s is %.2f pF more over the ground below than a line of its length: open the plane under it, or say in PAD_OK why not" % (
+                        faults.append("36: %s on %s is %.2f pF more over the ground below than a line of its length: open the plane under it, or say in PAD_OK why not" % (
                             wide[-1][1], p[2], more))
     import rfplan
     from shapely.geometry import box
@@ -188,9 +188,9 @@ def check(I, c, say=print):
         q = box(*b)
         beneath.append((q.intersection(G["In2.Cu"]).area / q.area, name))
         if beneath[-1][0] < BENEATH:
-            faults.append("35: under the opening at %s In2 is ground for %.0f %% only" % (name, 100 * beneath[-1][0]))
-    say("35 openings in In1 made on purpose: %d; ground on In2 under them, least: %s" % (len(beneath), ", ".join("%s %.0f %%" % (n, 100 * f) for f, n in sorted(beneath)[:3])))
-    say("35 pads on RF lines as plates over the ground below, pF more than a line: %s; allowed with a reason: %s" % (
+            faults.append("36: under the opening at %s In2 is ground for %.0f %% only" % (name, 100 * beneath[-1][0]))
+    say("36 openings in In1 made on purpose: %d; ground on In2 under them, least: %s" % (len(beneath), ", ".join("%s %.0f %%" % (n, 100 * f) for f, n in sorted(beneath)[:3])))
+    say("36 pads on RF lines as plates over the ground below, pF more than a line: %s; allowed with a reason: %s" % (
         ", ".join("%s %+.2f" % (r, m) for m, r in sorted(wide, reverse=True)[:4]), ", ".join(sorted(PAD_OK)) or "none"))
     return faults
 
@@ -220,9 +220,9 @@ def planted(I, c):
     beside = {LAYERS[j] for j in (k - 1, k + 1) if 0 <= j < len(LAYERS)}
     with_("33", fills=[(f[0], f[1], f[2].difference(hole)) if f[0] in beside else f for f in I["fills"]])
     land = next(p[4] for p in I["pads"] if p[0] == "FL2" and p[2] == "PA_F")
-    with_("35", fills=I["fills"] + [("In1.Cu", "GND", land.buffer(0.1))])
+    with_("36", fills=I["fills"] + [("In1.Cu", "GND", land.buffer(0.1))])
     strip = land.buffer(0.3).intersection(LineString([(land.centroid.x - 2, land.centroid.y - 2), (land.centroid.x + 2, land.centroid.y + 2)]).buffer(0.15))
-    with_("35", fills=[(f[0], f[1], f[2].difference(strip)) if f[0] == "In2.Cu" else f for f in I["fills"]])
+    with_("36", fills=[(f[0], f[1], f[2].difference(strip)) if f[0] == "In2.Cu" else f for f in I["fills"]])
     return out
 
 
