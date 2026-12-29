@@ -35,7 +35,9 @@ import sch_sym                                                          # noqa: 
 import sch_text_check                                                   # noqa: E402
 from model import PWR                                                   # noqa: E402
 
+import sch_words                                                        # noqa: E402
 import sch_root                                                         # noqa: E402
+import sheet_guide                                                      # noqa: E402
 import sheet_synth                                                      # noqa: E402
 import sheet_lo                                                         # noqa: E402
 import sheet_tx                                                         # noqa: E402
@@ -53,13 +55,15 @@ CREDIT = "Jason Gallicchio with Claude"
 # name -> what draws it: paper, title, one line for the root's box, the function
 Sheet = collections.namedtuple("Sheet", "paper title says module draw")
 SHEETS = collections.OrderedDict()
-for _n, _m in (("synthesizer", sheet_synth), ("oscillator", sheet_lo), ("transmitter", sheet_tx), ("calibration", sheet_cal)):
+for _n, _m in (("guide", sheet_guide), ("synthesizer", sheet_synth), ("oscillator", sheet_lo), ("transmitter", sheet_tx), ("calibration", sheet_cal)):
     SHEETS[_n] = Sheet(_m.PAPER, _m.TITLE, _m.SAYS, _m.__name__, _m.draw)
 for _k in (1, 2):
     for _n, _m in (("receiver_%d", sheet_rx), ("baseband_%d", sheet_if)):
         SHEETS[_n % _k] = Sheet(_m.PAPER, _m.TITLE % _k, _m.SAYS % _k, _m.__name__, lambda c, _k=_k, _m=_m: _m.draw(c, _k))
 for _n, _m in (("connector", sheet_connector), ("power", sheet_power)):
     SHEETS[_n] = Sheet(_m.PAPER, _m.TITLE, _m.SAYS, _m.__name__, _m.draw)
+# the order they are drawn in: power first, because ERC's flags stand there; the guide last, because it lists the signals of the others
+ORDER = ["power"] + [n for n in SHEETS if n not in ("power", "guide")] + ["guide"]
 LOOSE = Sheet(sheet_loose.PAPER, sheet_loose.TITLE, sheet_loose.SAYS, "sheet_loose", sheet_loose.draw)
 # ERC warnings that may stand, and why. Any other warning is listed in the report as "not explained"
 EXPLAINED = {}
@@ -235,7 +239,7 @@ def main():
     os.makedirs(BI.CHECKS, exist_ok=True)
     share = prepare(c)
     problems, pages = [], collections.OrderedDict((n, None) for n in SHEETS)
-    for name in ["power"] + [n for n in SHEETS if n != "power"]:      # power first: ERC's flags stand there
+    for name in ORDER:
         pages[name], p = draw_sheet(c, name, SHEETS[name])
         problems += p
     sheets = dict(SHEETS)
@@ -248,6 +252,7 @@ def main():
         problems += p
     elif os.path.exists(stale):
         os.remove(stale)
+    problems += sch_words.intros(pages, sheets)
     root, p = draw_root(c, sheets)
     problems += p
     for s in pages.values():
@@ -285,17 +290,20 @@ def preview(names):
     prepare(c)
     out = os.path.join(ROOT, "build", "sch_preview")
     os.makedirs(out, exist_ok=True)
-    bad = 0
+    bad, pages, found = 0, collections.OrderedDict(), {}
+    for name in ORDER + [n for n in names if n not in SHEETS and n != "root"]:    # all of them: what comes and goes is read off the labels
+        pages[name], found[name] = draw_sheet(c, name, SHEETS[name] if name in SHEETS else LOOSE, root=False)
+    words = sch_words.intros(pages, dict(SHEETS, loose=LOOSE))
     for name in names:
         if name == "root":
             s, problems = draw_root(c, SHEETS)
         else:
-            s, problems = draw_sheet(c, name, SHEETS[name] if name in SHEETS else LOOSE, root=False)
+            s, problems = pages[name], found[name] + [w for w in words if w.startswith(name + ":")]
             s.filename = name + ".kicad_sch"
         path = s.save(out, is_root=True)
         pdf = os.path.join(out, name + ".pdf")
         kienv.run_cli(["sch", "export", "pdf", "-o", pdf, path])
-        subprocess.check_call(["pdftoppm", "-r", "110", "-png", "-singlefile", pdf, os.path.join(out, name)])
+        subprocess.check_call(["pdftoppm", "-r", os.environ.get("DPI", "110"), "-png", "-singlefile", pdf, os.path.join(out, name)])
         for p in problems:
             print("  " + p)
         bad += len(problems)

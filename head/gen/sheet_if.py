@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """One receiver's two baseband amplifiers, I and Q."""
 import sch
+import sch_numbers as N
 from sch import *      # noqa: F401,F403
 from sch_blocks import bench_jack
 
 G = 2.54
 PAPER = "A3"
 TITLE = "receiver %d: baseband amplifiers"
-SAYS = "I and Q of receiver %d: high-pass at 90 kHz twice, 29 dB of gain, low-pass at 5.6 MHz, 50 ohm out."
+SAYS = "I and Q of receiver %d, each: a high-pass at 91 kHz, 29 dB of gain with a low-pass at 5.6 MHz, a high-pass at 82 kHz, 50 ohm out."
 
 
 def amp(ref, name, y):
@@ -49,7 +50,7 @@ def amp(ref, name, y):
     for k, leg, pin in ((1, "P", "OUT+"), (2, "N", "OUT-")):
         q = xy(u, pin)
         tag(q[0] + 0.5 * G, q[1], "%s_O%s" % (a, leg), size=0.8)
-        e = ser("R%s3%d" % (n, k), *q, lead=5 * G, text="inline")
+        e = ser("R%s3%d" % (n, k), *q, lead=11 * G, text="inline")
         tag(e[0] + 0.5 * G, q[1], "%s_H%s" % (a, leg), size=0.8)
         e = ser("C%s3%d" % (n, k), *e, lead=6 * G, text="inline")
         d = (e[0] + 3 * G, q[1])
@@ -68,15 +69,33 @@ def amp(ref, name, y):
 
 
 def draw(c, k):
-    title(20.32, 20.32, "Receiver %d, baseband: near ground is loud and far ground is faint, and the high-pass filters even them out" % k)
+    title(20.32, 20.32, "Receiver %d, baseband: take the transmitter's own leakage away, then make the echoes %.0f times larger" % (k, 10 ** (N.L.IF_GAIN_DB / 20)))
+    sch.SIZE = 1.5
+    y1, y2 = 88.9, 195.58
+    section(15.24, 43.18, 111.76, 241.3, "HIGH-PASS", "a wall at 91 kHz")
+    section(114.3, 43.18, 240.03, 241.3, "GAIN, AND A LOW-PASS")
+    section(242.57, 43.18, 403.86, 241.3, "THE SECOND WALL, AND OUT")
     n = 10 * (k + 1)
-    u = amp("U%d" % (n + 3), "I%d" % k, 81.28)
-    amp("U%d" % (n + 4), "Q%d" % k, 187.96)
-    note(20.32, 125.0, "THS4541, differential amplifier.\n"
-         "- 10 nF and the 150 ohm with the mixer's own 25: a high-pass at 90 kHz, 50 m of range. 3.3 nF into 536 ohm: another. An echo's strength falls with range, "
-         "and these two make the converter see it nearly level.\n"
-         "- 5.1 k over 175 ohm: 29 dB. 5.6 pF over the 5.1 k: a low-pass at 5.6 MHz, 3 km.\n"
-         "- 10 pF between the inputs, right at the pins: without it the 5.6 pF would make this an oscillator near 800 MHz (sim/if_stability.py).\n"
-         "- The capacitors that carry the signal are C0G. X7R turns a drone's vibration into voltage.", cols=50)
-    note(300.0, 135.0, "Out: 0 V in the middle, 1 V each way between the legs at full scale. The 536 ohm to ground set the level, so the far end must not load it: at the "
-         "bench set the instrument to high impedance.", cols=50)
+    u = amp("U%d" % (n + 3), "I%d" % k, y1)
+    v = amp("U%d" % (n + 4), "Q%d" % k, y2)
+    for name, ym in (("I", y1), ("Q", y2)):
+        text(20.32, ym + 7.62, name, size=6.0, bold=True)
+    sig(17.78, 60.96, "FROM THE MIXER\nEchoes from 90 kHz up. The transmitter's leakage at 1.3 kHz, 30 to 40 dB over the loudest of them", cols=44)
+    why(17.78, 111.76, "WHY A WALL BEFORE THE GAIN\n"
+        "The loudest thing in this receiver is its own transmitter, heard across the gap between the antennas. It is also the nearest, so it hums lowest. Made %.0f times larger it would fill the "
+        "amplifier; so it goes first. 10 nF, 150 ohm and the mixer's own 25 stop what lies under 91 kHz, which is ground nearer than %.0f m: there is none." % (10 ** (N.L.IF_GAIN_DB / 20), 91e3 / N.PER_M), cols=54)
+    note(17.78, 210.82, "C0G here and at the output, never X7R: such a capacitor is a microphone, and it hangs under four propellers.", cols=54)
+    xm = xy(u, "Vocm")[0]
+    why(116.84, 134.62, "WHY TWO WIRES FOR EACH SIGNAL\n"
+        "What a supply or a neighbour does to both alike drops out of the difference: here, across the connector, and up to the converter's own two pins.", cols=62)
+    note(116.84, 53.34, "U%d, U%d, THS4541.\n5.1 k over 175 ohm: 29 dB.\n5.6 pF over 5.1 k: a low-pass at 5.6 MHz, 3 km. The digitizer adds three poles more." % (n + 3, n + 4), cols=36)
+    warn(116.84, 218.44, "10 pF BETWEEN THE INPUTS,\nAT THE PINS\nWithout them the 5.6 pF make this an oscillator near 765 MHz (sim/if_stability.py).", cols=36)
+    why(245.11, 124.46, "WHY A SECOND ONE BEHIND THE GAIN\n"
+        "One wall takes %.0f dB off a hum of 1.3 kHz, two take %.0f, and an echo from 300 m loses %.1f. This one also takes out what the amplifier adds of its own that stands still: the pair rests at 0 V." % (
+            N.high_pass(1.3e3) / 2, N.high_pass(1.3e3), N.high_pass(300 * N.PER_M)), cols=62)
+    sig(330.2, 71.12, "TO THE CONNECTOR\n1 V each way between the two wires is full scale. The receiver's own noise over the 5.6 MHz: about 1.2 mV", cols=44)
+    warn(330.2, 177.8, "THE FAR END MUST NOT LOAD IT\n50 ohm on a leg would move this wall to 500 kHz and halve the rest. On the bench: the instrument at high impedance.", cols=42)
+    note(330.2, 95.25, "The jacks carry one wire of the pair, so half its voltage.", cols=42)
+    why(17.78, 246.38, "WHY %.0f dB FROM ANTENNA TO CONNECTOR, AND NOT MORE\n"
+        "The receiver's own noise has to arrive larger than what the next stage adds, or the first amplifier was good for nothing; the loudest ground must still fit. With this gain the digitizer "
+        "adds 0.2 dB to the noise, and a large building 150 m away stays 26 dB under the converter's full scale: room for what strangers send (docs/SYSTEM.md)." % N.TO_PAIR, cols=80, size=1.8)

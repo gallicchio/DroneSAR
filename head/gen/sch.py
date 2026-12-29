@@ -30,8 +30,15 @@ from model import PWR, GND, IN, OUT, IO, OD, PAS, ANA, NC, LVDS_IN, LVDS_OUT   #
 
 NAME = BI.NAME
 G = 2.54
-NOTE = (255, 255, 194)          # yellow: explanation
-SIG = (214, 236, 255)           # blue: what is on the wire
+# The boxes' colours say what kind of thing they say (GPSDO-PYNQ-Z2's language, taken over on 2026-12-29); KINDS is the legend on each board's guide page
+NOTE = (255, 255, 194)
+WHY = (219, 234, 254)
+WARN = (255, 218, 218)
+SIG = (222, 245, 222)
+KINDS = ((WHY, "WHY", "why it is done this way, and what else was thought of"),
+         (NOTE, "WHAT AND HOW MUCH", "what a part is, and what its values were chosen for"),
+         (SIG, "ON THE WIRE", "what a probe should find there: level, frequency, impedance (computed: nothing is measured yet)"),
+         (WARN, "CARE", "what breaks something, or makes the radar lie, if it is ignored"))
 ETYPE = {PWR: "power_in", GND: "power_in", IN: "input", LVDS_IN: "input", OUT: "output", LVDS_OUT: "output",
          IO: "bidirectional", OD: "open_collector", PAS: "passive", ANA: "passive", NC: "no_connect"}
 SHAPE = {IN: "input", LVDS_IN: "input", OUT: "output", LVDS_OUT: "output", IO: "bidirectional", OD: "output"}
@@ -53,6 +60,12 @@ M = None                        # the model
 SHEET = None                    # this sheet's short name
 DRAWN = {}                      # reference -> the sheet it is drawn on, over every sheet
 PENDING = []                    # notes wait until the sheet is drawn; flush() then places each clear of everything
+FRAMES = []                     # (x0, y0, x1, y1, name, mm its name needs) of this sheet's sections
+SIZE = 1.27                     # the letters in the boxes; a sheet with room asks for larger ones (sch.SIZE = 1.5, after begin())
+EXTRA = []                      # what a sheet itself found wrong with its words: done() reports it
+ARROWS = []                     # (x0, y0, x1, y1) of the arrows from a box to its wire
+LABELS = {}                     # sheet -> {net: {the shapes its labels have there}}, over every sheet: who sends a signal and who takes it
+TOP = 40.64                     # under the title stand what the sheet is and what comes and goes (words()): the circuit begins below this
 WIRE_ORIGIN = {}                # (x0, y0, x1, y1) -> "file:line" of the call that drew the wire
 GLABELS = []                    # (x, y, name) of this sheet's global labels
 PLACED = {}                     # reference -> its handle, this sheet
@@ -386,9 +399,13 @@ def flag_sym():
 
 # ---- a sheet ----------------------------------------------------------------------------------------------------------
 def begin(sch, model, name):
-    global S, M, SHEET
-    S, M, SHEET = sch, model, name
+    global S, M, SHEET, SIZE
+    S, M, SHEET, SIZE = sch, model, name, 1.27
     PENDING.clear()
+    FRAMES.clear()
+    ARROWS.clear()
+    EXTRA.clear()
+    LABELS[name] = collections.defaultdict(set)
     GLABELS.clear()
     PLACED.clear()
     WIRE_ORIGIN.clear()
@@ -638,6 +655,7 @@ def port(x, y, net, face="right", shape="passive", size=1.27):
     assert not is_supply(net), "%s is a supply: use flag()" % net
     rot = {"right": 0, "left": 180, "up": 90, "down": 270}[face]
     S.glabel(x, y, net, shape=shape, rot=rot, size=size)
+    LABELS[SHEET][net].add(shape)
     GLABELS.append((snap(x), snap(y), net))
 
 
@@ -648,6 +666,7 @@ def tag(x, y, net, up=True, right=True, size=1.0, lead=1.27, shape="passive"):
     y2 = y - lead if up else y + lead
     W((x, y), (x, y2))
     S.glabel(x, y2, net, shape=shape, rot=0 if right else 180, size=size)
+    LABELS[SHEET][net].add(shape)
     GLABELS.append((snap(x), snap(y2), net))
 
 
@@ -657,6 +676,7 @@ def side_tag(x, y, net, right=True, size=0.8, lead=1.27):
     x2 = x + lead if right else x - lead
     W((x, y), (x2, y))
     S.glabel(x2, y, net, shape="passive", rot=0 if right else 180, size=size)
+    LABELS[SHEET][net].add("passive")
     GLABELS.append((snap(x2), snap(y), net))
 
 
@@ -849,19 +869,34 @@ def grounds(pl, pins, drop=G):
 
 
 # ---- notes ------------------------------------------------------------------------------------------------------------
-def note(x, y, text, cols=60, size=1.27):
-    """A yellow note asked for at (x, y) (its top-left corner); placed at the nearest clear spot when the sheet is done.
-    Lines are wrapped at `cols` characters (never more than 80); a line starting with "- " is a list item."""
+def _box(kind, x, y, text, cols, size, at=None):
     assert cols <= 80
-    PENDING.append((x, y, text, cols, size, NOTE))
+    PENDING.append((x, y, text, cols, size or SIZE, kind, at))
 
 
-def sig(x, y, text, cols=28, size=1.27):
-    """A blue note: what is on the wire beside it (frequency, level, impedance, logic family)."""
-    PENDING.append((x, y, text, cols, size, SIG))
+def note(x, y, text, cols=60, size=None):
+    """A yellow box asked for at (x, y) (its top-left corner): what a part is and how its values were chosen. Placed at the nearest clear spot
+    when the sheet is done. Lines are wrapped at `cols` characters (never more than 80); a line starting with "- " is a list item."""
+    _box(NOTE, x, y, text, cols, size)
 
 
-def about(pl, text, cols=60, dx=0.0, dy=0.0, size=1.27):
+def why(x, y, text, cols=60, size=None):
+    """A blue box: why this is the right way to do it, against what else could have been done. Its first line is a heading in capitals."""
+    _box(WHY, x, y, text, cols, size)
+
+
+def warn(x, y, text, cols=50, size=None):
+    """A red box: what breaks something, or makes the radar lie."""
+    _box(WARN, x, y, text, cols, size)
+
+
+def sig(x, y, text, cols=28, size=1.27, at=None):
+    """A green box: what is on the wire (frequency, level, impedance, logic family). With `at` an arrow runs from the box straight up or
+    down to that point, which should be a wire."""
+    _box(SIG, x, y, text, cols, size, at)
+
+
+def about(pl, text, cols=60, dx=0.0, dy=0.0, size=None):
     """The note under a chip: what the part is, what it is for here, what a reader should know. Asked for just below
     the symbol's body, at its left edge."""
     x0, y0, x1, y1 = box_of(pl)
@@ -904,8 +939,37 @@ def arrow(x0, y, x1, width=0.4):
     S.line(x1 - d, y + 1.27, x1, y, width=width)
 
 
-def frame(x, y, w, h):
-    S.rect(x, y, w, h, style="dash", width=0.2)
+def section(x0, y0, x1, y1, name, chain="", low=False):
+    """A dashed frame round the parts that do one job together, and its name at the top left: what it is, then the way the signal takes
+    through it ("BUFFER      pad -> amplifier -> filter"). done() asks that a frame cuts through no part and no word, and crosses no other frame.
+    low=True: the name stands at the bottom, where the parts leave no room at the top."""
+    S.rect(x0, y0, x1 - x0, y1 - y0, style="dash", width=0.25)
+    words = name + ("      " + chain if chain else "")
+    S.text(x0 + G, y1 - 0.8 * G if low else y0 + 2.4 * G, words, size=2.0, bold=True)
+    FRAMES.append((x0, y0, x1, y1, name, kisch.text_w(words, 2.0) * 1.12 + 2 * G))
+
+
+def _edges(f):
+    x0, y0, x1, y1 = f[:4]
+    return ((x0, y0, x1, y0), (x0, y1, x1, y1), (x0, y0, x0, y1), (x1, y0, x1, y1))
+
+
+def cut_by_frames():
+    """Where a section's frame runs through a word, a box, a part or another frame."""
+    out = []
+    for f in FRAMES:
+        if f[5] > f[2] - f[0]:
+            out.append("%s: the name of the section %r is wider than its frame (%.0f mm of %.0f)" % (SHEET, f[4], f[5], f[2] - f[0]))
+        for (a, b, c, d) in _edges(f):
+            for t in S.texts + [it for it in S.items if not it[4].startswith("sheet:")]:
+                if a < t[2] - 0.2 and t[0] + 0.2 < c + 0.001 * (a == c) and b < t[3] - 0.2 and t[1] + 0.2 < d + 0.001 * (b == d):
+                    out.append("%s: the frame %r cuts through %r at (%.0f, %.0f)" % (SHEET, f[4], t[4][:24], t[0], t[1]))
+            for g in FRAMES:
+                if g is not f:
+                    for (p, q, r, s_) in _edges(g):
+                        if (a == c) != (p == r) and a <= max(p, r) and min(p, r) <= c and b <= max(q, s_) and min(q, s_) <= d:
+                            out.append("%s: the frames %r and %r cross at (%.0f, %.0f)" % (SHEET, f[4], g[4], max(a, p), max(b, q)))
+    return sorted(set(out))
 
 
 def _wrap(text, cols):
@@ -941,30 +1005,46 @@ def _area(a, b):
 
 def _cost(box, texts, items, segs, Wp, Hp):
     c = 0.0
+    wide = (box[0] - 0.9, box[1] - 0.6, box[2] + 0.9, box[3] + 0.6)
     for t in texts:
-        c += _area(box, t)
+        c += _area(wide, t)
     for it in items:
-        c += _area(box, it)
+        c += _area(wide, it)
     x0, y0, x1, y1 = box[0] - 0.6, box[1] - 0.6, box[2] + 0.6, box[3] + 0.6
     for (a, b, cc, d) in segs:
         if min(a, cc) < x1 and x0 < max(a, cc) and min(b, d) < y1 and y0 < max(b, d):
             c += 30.0
-    if x0 < 12 or y0 < 12 or x1 > Wp - 12 or y1 > Hp - 12:
+    for f in FRAMES:                                       # a frame's line, an arrow
+        for (a, b, cc, d) in _edges(f):
+            if min(a, cc) < x1 and x0 < max(a, cc) and min(b, d) < y1 and y0 < max(b, d):
+                c += 30.0
+    for (a, b, cc, d) in ARROWS:
+        if min(a, cc) - 0.8 < x1 and x0 < max(a, cc) + 0.8 and min(b, d) < y1 and y0 < max(b, d):
+            c += 30.0
+    if x0 < 12 or y0 < TOP or x1 > Wp - 12 or y1 > Hp - 12:
         c += 1000.0
     if x1 > Wp - 125 and y1 > Hp - 50:                     # the title block
         c += 1000.0
     return c
 
 
+def _way(box, at):
+    """The arrow from a box to a point above or below it: (x, y at the box, y at the wire), or None if the box is not over or under it."""
+    x, y = at
+    if not box[0] + 1.5 <= x <= box[2] - 1.5 or box[1] - 1.5 <= y <= box[3] + 1.5:
+        return None
+    return (x, box[3], y - 0.6) if y > box[3] else (x, box[1], y + 0.6)
+
+
 def flush(radius_x=60.0, radius_y=45.0):
-    """Place every pending note at the nearest clear spot (texts, symbols, wires, the page) within the radius of
+    """Place every pending box at the nearest clear spot (texts, symbols, wires, frames, the page) within the radius of
     where it was asked for; returns the report's lines."""
     report = []
     Wp, Hp = S.W, S.H
-    sx = [0.0] + [s * d for s in [G * k for k in range(1, 40)] if s <= radius_x for d in (1, -1)]
-    sy = [0.0] + [s * d for s in [G * k for k in range(1, 40)] if s <= radius_y for d in (1, -1)]
+    sx = [0.0] + [s * d for s in [G / 2 * k for k in range(1, 80)] if s <= radius_x for d in (1, -1)]
+    sy = [0.0] + [s * d for s in [G / 2 * k for k in range(1, 80)] if s <= radius_y for d in (1, -1)]
     cands = sorted(((dx, dy) for dx in sx for dy in sy), key=lambda d: (abs(d[0]) + 1.5 * abs(d[1]), abs(d[1]), abs(d[0])))
-    for x, y, text, cols, size, color in list(PENDING):
+    for x, y, text, cols, size, color, at in list(PENDING):
         s = _wrap(text, cols)
         box0 = _note_box(snap(x), snap(y), s, size)
         win = (box0[0] - radius_x - 5, box0[1] - radius_y - 5, box0[2] + radius_x + 5, box0[3] + radius_y + 5)
@@ -973,17 +1053,40 @@ def flush(radius_x=60.0, radius_y=45.0):
         items = [it for it in S.items if not it[4].startswith("sheet:") and near(it)]
         segs = [sg for sg in S._segs if near((min(sg[0], sg[2]), min(sg[1], sg[3]), max(sg[0], sg[2]), max(sg[1], sg[3])))]
         best = None
+        home = [f for f in FRAMES if f[0] <= x <= f[2] and f[1] <= y <= f[3]][:1]      # a box asked for in a section stays in it
         for dx, dy in cands:
             box = (box0[0] + dx, box0[1] + dy, box0[2] + dx, box0[3] + dy)
+            if home and not (home[0][0] < box[0] and box[2] < home[0][2] and home[0][1] < box[1] and box[3] < home[0][3]):
+                continue
             c = _cost(box, texts, items, segs, Wp, Hp)
+            if at and c == 0:
+                w = _way(box, at)
+                if w is None:
+                    c += 50.0
+                else:
+                    a = (w[0] - 0.9, min(w[1], w[2]) + 0.1, w[0] + 0.9, max(w[1], w[2]) - 0.1)
+                    c += 20.0 * sum(_area(a, t) > 0 for t in texts + items)
+                    c += 20.0 * sum(min(p, r) < a[2] and a[0] < max(p, r) + 1e-6 and min(q, v) < a[3] and a[1] < max(q, v) + 1e-6 for p, q, r, v in segs)
             if best is None or c < best[0]:
                 best = (c, dx, dy)
             if c == 0:
                 break
+        if best is None:
+            report.append("%s: the section %r is too small for the box %r" % (SHEET, home[0][4], text[:40]))
+            best = (0, 0, 0)
         c, dx, dy = best
         S.note(box0[0] + dx, box0[1] + dy, s, size=size, cols=200, color=color)
+        w = at and _way((box0[0] + dx, box0[1] + dy, box0[2] + dx, box0[3] + dy), at)
+        if w:
+            xa, y0, y1 = w
+            d = 1 if y1 > y0 else -1
+            S.line(xa, y0, xa, y1, width=0.25)
+            S.line(xa - 0.8, y1 - 1.6 * d, xa, y1, width=0.25)
+            S.line(xa + 0.8, y1 - 1.6 * d, xa, y1, width=0.25)
+            ARROWS.append((xa, min(y0, y1), xa, max(y0, y1)))
         if c > 0:
-            report.append("%s: a note found no clear place (cost %.0f): %r at (%.0f, %.0f)" % (SHEET, c, text[:40], x + dx, y + dy))
+            up_ = at and [t[4][:20] for t in texts + items if len(t) > 4 and abs((t[0] + t[2]) / 2 - at[0]) < (t[2] - t[0]) / 2 + 0.9]
+            report.append("%s: a box found no clear place (cost %.1f): %r at (%.0f, %.0f)%s" % (SHEET, c, text[:40], x + dx, y + dy, at and "; over and under its arrow: %s" % up_ or ""))
     PENDING.clear()
     return report
 
@@ -1235,6 +1338,7 @@ def done():
     widen()
     out = flush()
     out += check()
+    out += cut_by_frames() + EXTRA
     for m in S.overlaps():
         out.append("%s: %s" % (SHEET, m))
     for m in S.nets():

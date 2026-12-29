@@ -2,13 +2,16 @@
 """The root sheet: the board's block diagram, and the way to every other sheet. Global labels join the sheets: the lines here are
 drawings, not wires."""
 import sch
+import sch_guide as GD
+import sch_numbers as N
 from sch import *      # noqa: F401,F403
 
 G = 2.54
 PAPER = "A3"
 RF, DC, CT = (170, 40, 30), (20, 95, 190), (110, 110, 110)
 #        name            x      y      w      h     heading
-BOXES = (("synthesizer", 25.4, 60.96, 71.12, 50.8, "Clock and synthesizer"),
+BOXES = (("guide", 325.12, 119.38, 71.12, 33.02, "Read this first"),
+         ("synthesizer", 25.4, 60.96, 71.12, 50.8, "Clock and synthesizer"),
          ("oscillator", 121.92, 60.96, 71.12, 50.8, "Buffer and splitters"),
          ("transmitter", 218.44, 60.96, 81.28, 50.8, "Transmitter"),
          ("calibration", 218.44, 127.0, 81.28, 30.48, "Calibration path"),
@@ -48,10 +51,11 @@ def draw(root, c, sheets, pages):
         root.sheet(x, y, w, h, name, name + ".kicad_sch", pages[name])
         at[name] = (x, y, w, h)
         root.text(x + G, y + 5.08, head, size=2.0, bold=True)
-        lines = kisch.wrap(sheets[name].says, int((w - 5) / 1.32)).split("\n")
+        size = 1.9
+        lines = GD.fit(sheets[name].says, w - 2 * G, size)
         for k, line in enumerate(lines):
-            root.text(x + G, y + 10.2 + 2.6 * k, line, size=1.5)
-        if 10.2 + 2.6 * (len(lines) - 1) > h - 1.0:
+            root.text(x + G, y + 10.16 + GD.pitch(size) * k, line, size=size)
+        if 10.16 + GD.pitch(size) * (len(lines) - 1) > h - 1.0:
             out.append("root: the words in the box %s run out of it" % name)
     for name in sheets:                                    # a sheet with no box of its own (the loose parts)
         if name not in at:
@@ -63,6 +67,12 @@ def draw(root, c, sheets, pages):
     f = 0.62
     path(root, [mid("synthesizer", "r", f), mid("oscillator", "l", f)])
     path(root, [mid("oscillator", "r", f), mid("transmitter", "l", f)])
+    for name, level in (("synthesizer", N.VCO), ("oscillator", N.SPLIT)):         # what is on the way, in the boxes' green
+        p = mid(name, "r", f)
+        root.note(p[0] + 4.0, p[1] - 7.62, "%+.0f dBm" % level, size=1.5, color=sch.SIG)
+    for name, words in (("receiver_1", "I and Q: %s for 300 m" % N.tone(300)),):
+        p = mid(name, "l", 0.62)
+        root.text(p[0] - 22.0, p[1] + 3.81, "tones", size=1.5, color=DC)
     a, b = mid("oscillator", "b", 0.3), mid("synthesizer", "b", 0.7)
     path(root, [a, (a[0], a[1] + 7.62), (b[0], a[1] + 7.62), b])
     root.text(b[0] + 3, a[1] + 6.4, "a sample back, to lock it", size=1.5, color=RF)

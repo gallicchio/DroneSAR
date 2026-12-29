@@ -1,27 +1,33 @@
 #!/usr/bin/env python3
 """The clock, the synthesizer that sweeps, its loop filter around an op amp, and the oscillator."""
 import sch
+import sch_numbers as N
 from sch import *      # noqa: F401,F403
 from sch_blocks import bench_jack
 
 G = 2.54
 PAPER = "A3"
 TITLE = "the clock and the sweeping synthesizer"
-SAYS = "A 50 MHz clock; a synthesizer that ramps a 5.5 to 6.1 GHz oscillator through 265 MHz in 1 ms."
+SAYS = "A 50 MHz clock; a synthesizer that ramps a 5.5 to 6.1 GHz oscillator through 265 MHz in 1 ms; the clock's copies for the digitizer and the bench."
 
 
 def draw(c):
     title(20.32, 20.32, "A 50 MHz crystal, multiplied by 116 and swept: 5655 to 5920 MHz in one millisecond, nine hundred times a second")
     y = 104.14
+    section(13.97, 43.18, 106.68, 187.96, "CLOCK", "crystal  ->  2.2 V  ->  synthesizer")
+    section(109.22, 43.18, 198.12, 187.96, "SYNTHESIZER", "compares, and pushes")
+    section(200.66, 43.18, 336.55, 128.27, "LOOP FILTER", "pulses of current  ->  integrator  ->  tuning voltage")
+    section(200.66, 130.81, 336.55, 187.96, "FEEDBACK", "what the oscillator really makes, back to be compared", low=True)
+    section(339.09, 43.18, 403.86, 187.96, "OSCILLATOR", "volts  ->  GHz")
+    section(15.24, 190.5, 152.4, 284.48, "THE DIGITIZER'S CLOCK", "one wire  ->  a pair")
+    section(154.94, 190.5, 294.64, 284.48, "THE BENCH'S CLOCK", "for an instrument")
     # the clock
     y1 = chip("Y1", 43.18, y, pin="OUT")
     decouple(y1, ["VDD", "OE"], ["C101"], side=+1, rise=5 * G)
-    about(y1, "YXC 50 MHz oscillator, 3.3 V. Its drift only moves the scale of the range axis, by parts in 100,000; what matters is that it is quiet.",
-          cols=30, dx=-2 * G, dy=G)
     p = xy(y1, "OUT")
     tag(p[0] + 0.5 * G, y, "XO", size=0.8)
     e = ser("R101", *p, lead=3 * G, text="inline")
-    r = (e[0] + 2 * G, y)
+    r = xo = (e[0] + 2 * G, y)
     W(e, r)
     W(r, (r[0], y + 8 * G))
     port(r[0], y + 8 * G, "XO_R", face="down", shape="output", size=1.0)
@@ -32,9 +38,9 @@ def draw(c):
     down("R103", *d, text="right")
     tag(d[0] + 0.5 * G, y, "REF_D", size=0.8)
     e = ser("C102", *d, lead=5 * G, text="inline")
-    u = chip("U1", e[0] + 6 * G, y, pin="OSCin")
+    u = chip("U1", e[0] + 17 * G, y, pin="OSCin")
     W(e, xy(u, "OSCin"))
-    tag(e[0] + 2 * G, y, "OSCIN", size=0.8)
+    tag(e[0] + 8 * G, y, "OSCIN", size=0.8)
     q = xy(u, "OSCin*")
     e = ser("C103", *q, dx=-1, lead=3 * G, text="inline")
     tag(q[0] - 2.5 * G, q[1], "OSCIN_N", size=0.8, up=False)
@@ -47,7 +53,7 @@ def draw(c):
     flag("3V3_PLL", e[0], e[1], rot=270)
     tag(q[0] - 3.5 * G, q[1], "PLL_CE", size=0.8)
     # its supplies
-    decouple(u, ["6", "7", "8", "18", "19"], ["C111", "C112", "C113", "C114", "C115", "C116"], side=+1, rise=5 * G, pitch=3.5 * G)
+    decouple(u, ["6", "7", "8", "18", "19"], ["C111", "C112", "C113", "C114", "C115", "C116"], side=-1, first=4 * G, rise=13 * G, pitch=3.5 * G)
     yb = decouple(u, ["22"], ["C118", "C117"], side=-1, rise=5 * G)
     v = xy(u, "22")
     f = (v[0] - 12 * G, yb)
@@ -57,9 +63,9 @@ def draw(c):
     grounds(u, ["1", "2", "3", "11", "25"])
     # the pump, the filter, the op amp
     a = xy(u, "CPout")
-    c1 = (a[0] + 3 * G, y)
+    c1 = (a[0] + 6 * G, y)
     W(a, c1)
-    tag(a[0] + 0.5 * G, y, "CP", size=0.8)
+    tag(a[0] + 3 * G, y, "CP", size=0.8)
     down("C301", *c1, text="right")
     e = ser("R301", *c1, lead=10 * G, text="inline")
     m = (e[0] + 2 * G, y)
@@ -82,7 +88,7 @@ def draw(c):
     q = xy(o, "IN+")
     n = (q[0] - 2 * G, q[1])
     W(q, n)
-    low = (n[0], n[1] + 5 * G)
+    low = (n[0], n[1] + 2 * G)
     W(n, low)
     down("C305", *low, text="right")
     div = (low[0] - 6 * G, low[1])
@@ -98,49 +104,67 @@ def draw(c):
     t = (e[0] + 3 * G, z[1])
     W(e, t)
     down("C304", *t, text="right")
-    vco = chip("U2", t[0] + 6 * G, z[1], pin="VTUNE")
+    vco = chip("U2", t[0] + 13 * G, z[1], pin="VTUNE")
     W(t, xy(vco, "VTUNE"))
-    tag(t[0] + G, z[1], "VTUNE", size=0.8)
-    decouple(vco, ["VCC"], ["C201", "C202"], side=+1, rise=5 * G)
+    tag(t[0] + 5 * G, z[1], "VTUNE", size=0.8)
+    decouple(vco, ["VCC"], ["C201", "C202"], side=+1, first=3 * G, pitch=4 * G, rise=5 * G)
     grounds(vco, ["1", "15", "25"])
     finish(vco)
     # the synthesizer's look at what it makes
     q = xy(u, "Fin")
-    e = ser("C501", *q, lead=3 * G, text="inline")
+    e = ser("C501", *q, lead=6 * G, text="inline")
     n = (e[0] + 3 * G, q[1])
     W(e, n)
-    tag(q[0] + 0.5 * G, q[1], "FIN", size=0.8)
+    tag(q[0] + 3 * G, q[1], "FIN", size=0.8)
     tag(e[0] + 0.5 * G, q[1], "FIN_T", size=0.8, up=False)
     down("R502", *n, text="right")
     e = ser("R501", *n, lead=3 * G, text="inline")
     W(e, (e[0] + 2 * G, q[1]))
     port(e[0] + 2 * G, q[1], "SYN", shape="input")
     q = xy(u, "Fin*")
-    e = ser("C502", *q, lead=3 * G, text="inline")
+    e = ser("C502", *q, lead=6 * G, text="inline")
     r = ser("R504", *e, lead=8 * G, text="inline")
     tag(e[0] + 0.5 * G, q[1], "FIN_R", size=0.8, up=False)
     gnd(r[0], r[1], rot=90)
-    tag(q[0] + 0.5 * G, q[1], "FIN_N", size=0.8, up=False)
+    tag(q[0] + 3 * G, q[1], "FIN_N", size=0.8, up=False)
     finish(u)
-    about(u, "LMX2491, fractional-N synthesizer with a ramp generator of its own: it plays the sweep from its registers, started by RAMP_TRIG, and "
-             "RAMP_FLAG marks the linear part.\n"
-             "- The clock is doubled inside to 100 MHz at the phase detector.\n"
-             "- LOCK is its lock detector on TRIG2; MISO reads its registers back.", cols=66, dy=2 * G)
-    note(m[0] - 4 * G, y - 29 * G, "The loop filter is an integrator around the op amp. The oscillator needs up to 5.5 V when hot, more than the charge pump can give, "
-         "and this way the pump works into a node that stays at half its own supply. The op amp inverts, so the pump's polarity bit is set to negative "
-         "(CPPOL = 1). The loop is 250 to 330 kHz wide with 68 degrees of margin (sim/pll_sweep.py). C302 is C0G: X7R is a microphone.", cols=74)
-    about(vco, "HMC431LP4E, oscillator, 5.5 to 6.1 GHz, +2 dBm.\n- 2.3 to 5.5 V tunes it over our sweep, cold to hot.\n- Its not-connected pins are grounded, all in one.", cols=40, dy=G)
+    vt = (t[0] + 9 * G, z[1])
+    sig(54.61, 81.28, "BEHIND 33 OHM\n50 MHz, 3.3 V", cols=18, at=(xo[0], y))
+    sig(81.28, 73.66, "AT THE CHIP\n2.1 V from top to bottom: 2.8 is allowed, and faster edges are quieter", cols=22, at=(d[0] + 3 * G, y))
+    note(17.78, 137.16, "Y1, YXC, 50 MHz, 3.3 V. If it runs 10 parts in a million fast, every distance is 1 cm in 1 km short. What it may not be is noisy: "
+         "a quieter one fits the same pads.", cols=42)
+    why(17.78, 157.48, "WHY THE CLOCK LIVES ON THIS BOARD\n"
+        "The synthesizer multiplies it by 116, and its noise with it: 41 dB. The digitizer's converters multiply it by nothing. So the crystal stands "
+        "beside the part that is particular, and the other board gets a copy.", cols=44, size=1.5)
+    note(111.76, 173.99, "U1, LMX2491. The clock is doubled inside: it compares every 10 ns. LOCK says that the loop holds; "
+         "RAMP_FLAG marks the straight part of the sweep; MISO reads its registers back.", cols=46)
+    warn(111.76, 53.34, "IT WAKES ASLEEP AND THE WRONG WAY ROUND\nWrite every register; CPPOL = 1, because the op amp inverts.", cols=48)
+    why(203.2, 53.34, "WHY AN OP AMP\n"
+        "Hot, the oscillator wants 5.5 V to reach the top of the sweep. A charge pump on 5 V stops short of that; an op amp on 9 V does not. And the pump then works "
+        "into a node that never moves, half its supply, so its pushes up and down stay alike.", cols=36)
+    sig(341.63, 81.28, "TUNING VOLTAGE, VTUNE\nA sawtooth of 2.5 V, 909 times a second; somewhere between 2.3 and 5.5 V, by the temperature", cols=30, at=(t[0] + 8 * G, vt[1]))
+    note(203.2, 80.01, "250 to 330 kHz wide, 68 degrees of margin: it has settled 7 us after the sweep turns (sim/pll_sweep.py). C302 is C0G: X7R is a microphone on a drone.", cols=30)
+    sig(269.24, 134.62, "FROM THE BUFFER\n%+.0f dBm" % N.LINE, cols=20)
+    why(203.2, 160.02, "HOW A CRYSTAL OF 50 MHz STEERS 5.8 GHz\n"
+        "The chip divides what comes back here by N, compares it with the doubled clock, and pushes until both edges fall together: the output is N times 100 MHz. To sweep, it changes N "
+        "from 56.55 to 59.20 in 50,000 steps of 20 ns.", cols=54)
+    note(276.86, 160.02, "91 ohm and 49.9 bring the line down to %+.1f dBm, the middle of the -5 to +5 the input asks. The other input sees the same through C502 and R504." % N.FIN, cols=38)
+    why(341.63, 53.34, "WHY NOT A CHIP WITH ITS\nOSCILLATOR INSIDE\n"
+        "Those (LMX2594 and its kind) hop between dozens of narrow bands. A sweep of 265 MHz would cross several, with a jump of phase at each.", cols=34)
+    note(341.63, 137.16, "U2, HMC431LP4E: 5.5 to 6.1 GHz in one stretch, 94 to 121 MHz for each volt. A microvolt on its supply or its tuning pin is a wobble in the sweep, so it has a 3.0 V "
+         "of its own. Its not-connected pins are grounded.", cols=44)
+    sig(386.08, 118.11, "+2 dBm", cols=12, at=(xy(vco, "RFOUT")[0] + G, z[1]))
     # the clock's two copies
-    yy = 228.6
-    port(60.96, yy, "XO_R", face="left", shape="input", size=1.0)
-    b = chip("U6", 71.12, yy, pin="D")
-    W((60.96, yy), xy(b, "D"))
+    yy = 226.06
+    port(38.1, yy, "XO_R", face="left", shape="input", size=1.0)
+    b = chip("U6", 48.26, yy, pin="D")
+    W((38.1, yy), xy(b, "D"))
     decouple(b, ["VCC"], ["C601"], side=+1, rise=5 * G)
     finish(b, shapes={"Y": "output", "Z": "output"})
-    word(xy(b, "Y")[0] + 9 * G, yy + 1.5 * G, "50 MHz to the digitizer, 100 ohm pair")
-    port(177.8, yy, "XO_R", face="left", shape="input", size=1.0)
-    b2 = chip("U7", 187.96, yy, pin="A")
-    W((177.8, yy), xy(b2, "A"))
+    sig(xy(b, "Y")[0] + 9 * G, yy - 3 * G, "TO THE CONNECTOR\n50 MHz, LVDS: 0.35 V between two wires that swing opposite ways", cols=28)
+    port(180.34, yy, "XO_R", face="left", shape="input", size=1.0)
+    b2 = chip("U7", 190.5, yy, pin="A")
+    W((180.34, yy), xy(b2, "A"))
     decouple(b2, ["VCC"], ["C701"], side=+1, rise=5 * G)
     q = xy(b2, "Y")
     e = ser("R701", *q, lead=4 * G, text="inline")
@@ -149,5 +173,12 @@ def draw(c):
     tag(e[0] + G, yy, "CLK_J", size=0.8)
     bench_jack("J6", e[0] + 5 * G, yy, "CLK", "50 MHz, 3.3 V behind 50 ohm")
     finish(b2)
-    about(b, "SN65LVDS1: the digitizer's converters and FPGA run from this copy, so that every sample has a fixed place in the sweep.", cols=44, dy=0)
-    about(b2, "A buffer for the bench: ECP5-2ADC-2DAC's clock input, or a counter.", cols=44, dy=0)
+    why(17.78, 251.46, "WHY THE DIGITIZER COUNTS BY THIS CLOCK\n"
+        "Every sample then has a fixed place in the sweep, every sweep starts on the same edge, and no beat between two clocks can appear in an image. "
+        "A pair, because what the ground between two boards does to both wires cancels at the far end.", cols=66, size=1.5)
+    note(157.48, 251.46, "U7: a counter reads the true frequency here, or ECP5-2ADC-2DAC takes its clock from it (that board can record two of the four channels "
+         "before the digitizer exists). With nothing plugged in, U7 and 39 ohm drive a jack and nothing else.", cols=66, size=1.5)
+    why(299.72, 195.58, "WHY 265 MHz IN ONE MILLISECOND\n"
+        "Width is resolution: c/2B = %.2f m. It is the amateur band less 5 MHz at each end.\n"
+        "Slowness is ease: %.2f kHz of tone for a metre, so ground at 1.5 km is %s, for converters of megahertz and not gigahertz. And a longer sweep puts more energy into an echo.\n"
+        "Often enough: at 5 m/s the drone has moved %.1f mm by the next one." % (N.C / 2 / N.B, N.PER_M / 1e3, N.tone(1500), 5 / 909.0 * 1e3), cols=54, size=1.5)
