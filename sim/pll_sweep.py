@@ -25,6 +25,7 @@ import numpy as np
 # --- the sweep (PLAN.md section 4) ------------------------------------------------------------
 F_LO, F_HI = 5655e6, 5920e6
 T_SWEEP, T_GAP = 1000e-6, 100e-6
+TICK = 2                                                # the synthesizer moves N once in two comparisons, every 20 ns (RAMPx_DLY, docs/HEAD_INTERFACE.md)
 
 # --- HMC431LP4E, data sheet v04.1106 page 11-85, "Frequency vs. Tuning Voltage, Vcc = +3V" ------
 VT = np.array([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10.0])
@@ -102,12 +103,13 @@ def target(t, retrace):
 
 
 def run(loop, temp="+25 C", retrace=30e-6, sweeps=2, sub=4):
-    """Step the loop. Returns time, frequency error, pump duty, op-amp output (one per PD cycle)."""
+    """Step the loop. Returns time, frequency error against the straight line, pump duty, op-amp output (one per PD cycle)."""
     v, f, _ = tuning(temp)
     dv = v[1] - v[0]
     dt = 1 / F_PD / sub
     nstep = int(round(sweeps * (T_SWEEP + T_GAP) * F_PD))
-    ft = target(np.arange(nstep) / F_PD, retrace).tolist()
+    line = target(np.arange(nstep) / F_PD, retrace).tolist()
+    ft = target(np.arange(nstep) // TICK * TICK / F_PD, retrace).tolist()        # what it is told: a staircase
     f = f.tolist()
     icp, r2, c2, c1 = loop.icp, loop.r2, loop.c2, loop.c1
     a3 = 1 - math.exp(-dt / (loop.r3 * loop.c3))
@@ -139,7 +141,7 @@ def run(loop, temp="+25 C", retrace=30e-6, sweeps=2, sub=4):
         fv = f[j] + (f[j + 1] - f[j]) * (x - j)
         n = ft[k] / F_PD
         th += 2 * math.pi * (ft[k] - fv) / n / F_PD
-        ferr[k], duty[k], vop[k] = fv - ft[k], d, vo
+        ferr[k], duty[k], vop[k] = fv - line[k], d, vo
     return np.arange(nstep) / F_PD, ferr, duty, vop
 
 

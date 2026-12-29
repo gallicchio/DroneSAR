@@ -411,7 +411,7 @@ All of this leans on the sweep being a straight line in time. If the frequency c
 5.8 GHz is tuned by a voltage, but not exactly: its curve is bent, and it moves 75 MHz between −40 and +85 °C. What is exact is a quartz clock. So a counter gives one
 tick for every N waves of the oscillator, and a comparison with the clock's tick, a hundred million times a second, nudges the tuning voltage until the two ticks come together.
 Then the oscillator's frequency is N times the clock's, whatever the weather. (The clock here is a quartz of 50 MHz, doubled inside the chip to 100. N need not be whole. Here it starts at 56.55: the counter counts 56 some of the time and 57 the rest,
-in a pattern whose average is the number wanted.) **To sweep, the chip changes N**, a little at every tick: 100,000 steps of 2.65 kHz in a millisecond, and the oscillator
+in a pattern whose average is the number wanted.) **To sweep, the chip changes N**, a little at every tick of that quartz: 50,000 steps of 5.3 kHz in a millisecond, and the oscillator
 follows. This is a phase-locked loop. The same loop stands behind every local oscillator of a radio telescope and every microwave source in a quantum laboratory.
 
 #### Idea 7. From volts to numbers, and only the numbers worth keeping
@@ -455,7 +455,7 @@ there. Along the track there is no sweep to do this work, and that is where [the
 | 3. multiplying | a mixer chip in each receiver (ADL5380) | 5.8 GHz comes down to 0.2 to 3 MHz |
 | 4. one distance, one pitch | two high-pass filters of one capacitor each | the leakage's tone 73 dB down, the echoes' untouched |
 | 5. an arrow from two mixers | the same chip: it holds both, and makes the quarter period itself | half a wavelength, 2.6 cm, is one turn |
-| 6. a loop | a synthesizer chip (LMX2491), an oscillator (HMC431), an op amp, a 50 MHz clock | 100,000 steps of 2.65 kHz in each sweep |
+| 6. a loop | a synthesizer chip (LMX2491), an oscillator (HMC431), an op amp, a 50 MHz clock | 50,000 steps of 5.3 kHz in each sweep |
 | 7. volts to numbers | four converters (two AD9251) and an FPGA (ECP5) on the second board | 350 megabytes a second in, 25.7 out |
 | 8. a chord taken apart | the computer that reads the recording | cells of 0.57 m, from a sweep 265 MHz wide |
 
@@ -501,7 +501,7 @@ Three choices shape everything else:
 The oscillator (HMC431) goes where its tuning voltage sends it, along a curve that is bent and that moves 75 MHz between −40 and +85 °C. A sweep that is not a
 straight line gives an echo a tone that wanders, and the FFT then smears one reflector over several cells of distance. So the oscillator sits in a loop. A chip (LMX2491) divides
 its frequency by a number N, compares what comes out with the clock a hundred million times a second, and pumps a little charge into or out of a filter whose voltage tunes the
-oscillator. **To sweep, the chip never touches the oscillator: it lets N climb, a step of 2.65 kHz every 10 ns, and the loop pulls the oscillator after it.**
+oscillator. **To sweep, the chip never touches the oscillator: it lets N climb, a step of 5.3 kHz every 20 ns, and the loop pulls the oscillator after it.**
 
 Simulated cycle by cycle ([`sim/pll_sweep.py`](sim/pll_sweep.py)): from the corner where the climb begins, the loop is within 10 kHz after 7 µs, and over the part of the sweep that is used (it begins 20 µs after the corner)
 the error is 0.03 kHz rms of 265,000. What that leaves beside a reflector at 300 m is 77 dB under it.

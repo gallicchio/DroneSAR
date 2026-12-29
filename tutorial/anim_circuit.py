@@ -715,12 +715,12 @@ def lock(frames=174):
     say = b.text(0.02, 0.84, "", transform=b.transAxes, fontsize=10.5, color=INK, ha="left", va="center")
     # the steps, large
     z = fig.add_axes((0.535, 0.305, 0.075, 0.09))
-    z.set_xlim(0, 50), z.set_ylim(-1.5, 15), z.set_xticks([0, 50]), z.set_yticks([])
-    z.set_xticklabels(["0", "50 ns"], fontsize=8.6)
-    zt = np.linspace(0, 50, 300)
-    z.step(np.arange(0, 60, 10), lp["step"] * np.arange(6), where="post", color=INK, lw=1.0)
-    z.plot(zt, lp["step"] * zt / 10 - 1.0, color=SWEEP, lw=2.2)
-    z.set_title("N's steps: %.2f kHz" % lp["step"], fontsize=8.8, color=INK, pad=3, loc="left")
+    z.set_xlim(0, 5 * lp["every"]), z.set_ylim(-0.5 * lp["step"], 5.6 * lp["step"]), z.set_xticks([0, 5 * lp["every"]]), z.set_yticks([])
+    z.set_xticklabels(["0", "%.0f ns" % (5 * lp["every"])], fontsize=8.6)
+    zt = np.linspace(0, 5 * lp["every"], 300)
+    z.step(np.arange(6) * lp["every"], lp["step"] * np.arange(6), where="post", color=INK, lw=1.0)
+    z.plot(zt, lp["step"] * (zt / lp["every"] - 0.35), color=SWEEP, lw=2.2)
+    z.set_title("N's steps: %.1f kHz" % lp["step"], fontsize=8.8, color=INK, pad=3, loc="left")
     z.set_visible(False)
 
     def tick_row(phase, drift=0.0):
@@ -791,7 +791,7 @@ def lock(frames=174):
         verdict.set_text("together, at every one of them")
         n_text.set_text("N = %.3f" % (saw[j] / pd))
         say.set_text("%.3f \u00d7 %.0f MHz = %s MHz" % (saw[j] / pd, pd, "{:,.1f}".format(saw[j])))
-        state.set_text("3  Now N is made a little larger at every tick of the clock. The oscillator follows: %.0f MHz in a millisecond, in %s steps." % (f_hi - f_lo, "{:,}".format(int(round(R.T * pd * 1e6)))))
+        state.set_text("3  Now N is made a little larger every %.0f ns. The oscillator follows: %.0f MHz in a millisecond, in %s steps." % (lp["every"], f_hi - f_lo, "{:,}".format(lp["steps"])))
         out.append(D.shot(fig))
     plt.close(fig)
     D.gif("lock", out, fps=12, colours=96, dither="none", hold=36, folder=OUT)

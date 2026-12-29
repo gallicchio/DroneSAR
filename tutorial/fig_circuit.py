@@ -381,7 +381,7 @@ def loop():
     lp = P.Loop()
     v25, f25, _ = P.tuning("+25 C")
     vco = G.Box(a, 86.5, 43, 20, 15, "Oscillator", "HMC431", "%.0f MHz per volt" % (P.linear(lp, 5.7875)[0] / 1e6), SWEEP, size=11)
-    div = G.Box(a, 48, 43, 28, 15, "Divide by N", "N climbs 56.55 \u2192 59.20", "a step every 10 ns", SWEEP, size=11)
+    div = G.Box(a, 48, 43, 28, 15, "Divide by N", "N climbs 56.55 \u2192 59.20", "a step every 20 ns", SWEEP, size=11)
     G.note(a, 50, 60.5, "(the clock is doubled first: 100 MHz)", size=9.2, ha="center")
     G.wire(a, [clk.at("r"), pd.at("l")], CLOCK)
     G.wire(a, [pd.at("r"), cp.at("l")], SWEEP, lw=1.8), G.wire(a, [cp.at("r"), lf.at("l")], SWEEP, lw=1.8)

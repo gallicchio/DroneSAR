@@ -15,6 +15,7 @@ import radar as R
 ROOT = os.path.dirname(R.HERE)
 sys.path.insert(0, os.path.join(ROOT, "sim"))
 sys.path.insert(0, os.path.join(ROOT, "gateware", "dsp"))
+sys.path.insert(0, os.path.join(ROOT, "firmware"))
 import level_plan as L                                  # noqa: E402
 import system_budget as B                               # noqa: E402
 
@@ -115,6 +116,8 @@ def sum_numbers(far=1000.0, less=40.0):
 def loop_numbers():
     """The sweeping loop, as sim/pll_sweep.py's own report works it out."""
     import pll_sweep as P
+    from dronesar_head import lmx2491 as LMX
+    sw = LMX.Sweep()                                    # what the driver writes into the chip: a step for every two comparisons
     lp = P.Loop()
     t, fe, _, _ = P.run(lp, retrace=30e-6)
     n1, ns = int(round((P.T_SWEEP + P.T_GAP) * P.F_PD)), int(round(P.T_SWEEP * P.F_PD))
@@ -130,7 +133,7 @@ def loop_numbers():
     at = lambda temp, volts: float(np.interp(volts, P.tuning(temp)[0], P.tuning(temp)[1]))   # noqa: E731
     hot = float(np.interp(P.F_HI, P.tuning("+85 C")[1], P.tuning("+85 C")[0]))
     return dict(settle=(bad[-1] + 1) / P.F_PD * 1e6, rms=use.std() / 1e3, false=-false, bw=(lin[1][2] / 1e3, lin[0][2] / 1e3), kv=(lin[0][0] / 1e6, lin[1][0] / 1e6), pm=lin[0][3],
-                drift=(at("-40 C", 4.0) - at("+85 C", 4.0)) / 1e6, hot=hot, step=(P.F_HI - P.F_LO) / (P.T_SWEEP * P.F_PD) / 1e3, pd=P.F_PD / 1e6,
+                drift=(at("-40 C", 4.0) - at("+85 C", 4.0)) / 1e6, hot=hot, step=sw.inc / LMX.DEN * sw.f_pd / 1e3, steps=sw.lead + sw.linear, every=(2 if sw.two_cycles else 1) / sw.f_pd * 1e9, pd=P.F_PD / 1e6,
                 noise_1mhz=-float(P.noise(lp, np.array([1e6]))["total"][0]), times=2 * (P.F_LO + P.F_HI) / 2 / P.F_PD)
 
 
@@ -205,13 +208,13 @@ def say():
         ("tone for each metre, kHz", SLOPE / 1e3, "1.77 kHz for each metre", None),
         ("half a wavelength, cm", R.LAM / 2 * 100, "2.6 cm, and the first", None),
         ("N where the sweep starts", R.F0 / (lp["pd"] * 1e6), "56.55: the counter", None),
-        ("steps of N in one sweep", R.T * lp["pd"] * 1e6, "100,000 steps of 2.65 kHz in a millisecond", None),
+        ("steps of N in one sweep", lp["steps"], "50,000 steps of 5.3 kHz in a millisecond", None),
         ("levels of a 14-bit converter", 2 ** 14, "16,384.", None),
         ("the cell of distance, m", R.C / (2 * R.BW), "0.57 m. A wider sweep", None),
         ("after buffer and filter, mW", 10 ** (v["src"][3][1] / 10), "49 mW", None),
         ("the oscillator between a cold and a hot day, MHz at 4 V", lp["drift"], "75 MHz", None),
         ("phase comparisons, millions a second", lp["pd"], "hundred million", 0),
-        ("one step of N, kHz", lp["step"], "2.65 kHz", None),
+        ("one step of N, kHz", lp["step"], "5.3 kHz every 20 ns", None),
         ("settled after the jump back, us", lp["settle"], "7 µs", None),
         ("error over the used sweep, kHz rms", lp["rms"], "0.03 kHz", None),
         ("false echo beside a reflector at 300 m, dB under", lp["false"], "77 dB", None),
