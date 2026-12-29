@@ -62,7 +62,7 @@ def picture(S, colours, caption=""):
     ax.text(14.2, 86.4, "One sweep's way round the board", fontsize=15, weight="semibold", va="center")
     ax.text(144.0, 86.4, "DroneSAR-C, 100 \u00d7 58 mm, its own copper", fontsize=11, color=SOFT, va="center", ha="right")
     ax.text(14.2, 81.9, caption, fontsize=11.2, color=INK, va="center")
-    ax.text(144.0, 1.6, "the order shows where each signal goes, not its speed: on the board all of this takes a nanosecond", fontsize=8.6, color="#9a9a9a", ha="right", va="center")
+    ax.text(144.0, 1.6, "the order shows where each signal goes, not its speed: the sweep crosses the board in a nanosecond", fontsize=8.6, color="#9a9a9a", ha="right", va="center")
     img = D.shot(fig)
     plt.close(fig)
     return img, F
@@ -488,7 +488,7 @@ def walk_in(turns=30, each=60):
     said = ["1  An echo comes in from the antenna. From crest to crest its wave is %.0f mm on this board: longer than all you see here, but not by much." % n["wave"],
             "2  The band filter lets 5.15 to 5.93 GHz through and sends the rest back: phones, television, 2.4 GHz Wi-Fi.",
             "3  The first amplifier makes it %.0f times larger. It stands 12 mm from the jack: what is lost before it is lost for good. (Drawn smaller from here on.)" % n["gain"],
-            "4  The balun makes two waves of one: equally large and always opposite. When one line is up, the other is down.",
+            "4  The balun makes two waves of one: nearly alike and nearly opposite (drawn ideal). When one line is up, the other is down.",
             "5  The mixer takes the difference of the two. The echo counts twice; whatever both lines caught on their way cancels."]
     out, f = [], 0
     for s, text in enumerate(said):
@@ -765,7 +765,7 @@ def threshold():
     a.plot([8, 8, 92, 92], [14, 72, 72, 14], color="#868e96", lw=6, solid_joinstyle="round", zorder=3)
     a.text(50, 76.6, "the lid", fontsize=11.5, color=SOFT, ha="center", va="center")
     rubber = a.add_patch(plt.Rectangle((9.2, 66.8), 81.6, 3.6, fc=IRON, ec="none", zorder=4, visible=False))
-    rubber_name = a.text(50, 68.6, "rubber full of iron powder", fontsize=10, color="white", ha="center", va="center", zorder=5, visible=False)
+    rubber_name = a.text(50, 68.6, "plastic full of magnetic powder", fontsize=10, color="white", ha="center", va="center", zorder=5, visible=False)
     xs = np.linspace(8, 92, 200)
     shape = np.sin(np.pi * (xs - 8) / 84)
     mid = 48.5
@@ -813,7 +813,7 @@ def threshold():
         (left[0], "1  A little of the amplifier's output comes back to its input by way of the box, and goes round again. Less than half is left each time: it dies.", g_typ, best["back"], "of the power is left after a trip"),
         (left[1], "2  At \u221240 \u00b0C the amplifier gives more. Now all of it can be left, trip after trip. This is the threshold.", g_cold, best["back"], "of the power is left after a trip"),
         (left[2], "3  The filter behind it sends a part back too. Now each trip can add, until the amplifier has no more to give. With light: a laser.", g_typ, real["back"], "of the power after a trip"),
-        (left[3], "4  Thin rubber full of iron powder under the lid eats the ringing. Of a wave next to nothing is left after one trip, even in the cold.", g_wet, sheet["back"], "of the power is left after a trip")]
+        (left[3], "4  A thin sheet full of magnetic powder under the lid eats the ringing. Of a wave next to nothing is left after one trip, even in the cold.", g_wet, sheet["back"], "of the power is left after a trip")]
     for no, (x, words, g, back, tail) in enumerate(scenes):
         for b in bars:
             b.set_height(0)

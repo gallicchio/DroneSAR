@@ -140,10 +140,10 @@ def tour(refs=False):
     for n, (x, y) in enumerate(marks, 1):
         badge(ax, *F.xy(x, y), n)
     words = [("Strong and weak on different edges", "100 mW leaves at the north-west corner; a tenth of\na picowatt comes in on the east edge, 70 mm away."),
-             ("The sweep is made in the middle", "and split before the attenuator and the amplifier:\nthe mixers' reference never sees them switch."),
+             ("The sweep is made in the middle", "and split before the attenuator and the amplifier:\nthe mixers' reference hardly sees them switch."),
              ("Two receivers: one drawing, laid twice", "18 mm apart. What differs is the scene, once a\nfixed 25 degrees is calibrated out."),
              ("Three frames, each too small to ring", "Their first resonances are at 7.0 and 7.9 GHz,\nover the sweep's 5.92. Lines pass under notches."),
-             ("The tones leave as balanced pairs", "on two inner layers, between grounds, under the\nreceivers' frame to the one connector."),
+             ("The tones leave as balanced pairs", "on two inner layers, ground beside them, under the\nreceivers' frame to the one connector."),
              ("Supplies and logic stay south", "A quiet regulator for each block; each supply is an\narea, not a track. Heat leaves through the back."),
              ("A sample of the transmitter for both receivers", "83 mm on the back, switched at 500 kHz: it measures\nevery gain and phase between there and the samples.")]
     x0, y = 113.5, 79.6
@@ -214,7 +214,7 @@ def five():
          [("F.Cu loop", SWEEP, box["SH2"]), ("F.Cu sweep", SWEEP, box["SH2"]), ("F.Cu clock", CLOCK, whole)], ["SH2"]),
         ("Echoes that stand\nover the noise", "an amplifier out,\na quieter one in", "0.6 W at most; %.1f dB of noise" % v["nf"], "The amplifier west, a plate behind it;\neach receiver's 12 mm from its jack",
          [("F.Cu sweep", SWEEP, box["SH1"]), ("F.Cu echo", ECHO, whole)], ["SH1"]),
-        ("A tone for\neach distance", "two I/Q mixers, fed by\nthe sweep being sent", "%.0f Hz for each nanosecond" % N.PER_NS, "One drawing, laid twice;\nthe tones leave between grounds",
+        ("A tone for\neach distance", "two I/Q mixers, fed by\nthe sweep being sent", "%.0f Hz for each nanosecond" % N.PER_NS, "One drawing, laid twice;\nthe tones leave on inner layers",
          [("F.Cu sweep", SWEEP, box["SH3"]), ("F.Cu tone", TONE, whole), ("In2.Cu tone", TONE, whole), ("In3.Cu tone", TONE, whole)], ["SH3"]),
         ("To listen\nwhile it sends", "two antennas, and filters\nthat sort by pitch", "%.0f dB off the leakage" % cut, "Strong and weak on different\nedges, 70 mm apart, three shields",
          [("F.Cu sweep", SWEEP, north), ("F.Cu echo", ECHO, east)], ["SH1", "SH2", "SH3"]),

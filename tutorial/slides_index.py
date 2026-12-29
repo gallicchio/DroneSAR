@@ -20,7 +20,7 @@ TALK = [
     "`five` (what the method asks, and which part of the board answers), `lock`, `bits`, `packet`, `fold`, `twin` (the whole chain on a model: it works on paper), `journey`, `line_wave` and `walk_in` (the same as copper), `pod_front` (the thing itself).",
     "For a short one: `hero`, `delay`, `phase`, `walk`, `slits`, `selfcal`, `five`, `journey`, `pod_front`. The rest are for the questions afterwards, and [the likeliest questions have answers](QUESTIONS.md). Some tell one thing twice, once as a film and once as a still: show `journey` or else `tour` and `path`, `ring` or else `cans`, `back` or else `opening`. The levels are all drawn for 100 mW; only `heat` speaks of 250.",
     "**For an audience that builds receivers and qubit readouts rather than radars**, the electronics by itself, each a thing that any such board meets: `three` (the same blocks in three instruments), `first` (amplify first), `arms` and `wander` (one oscillator in both arms: its noise cancels), `lock` (an oscillator held to a clock), "
-    "`fold` (filter, then sample), `sum` (averaging arrows and averaging powers), `streak` and `strangers` (interference, found and taken out), `line_wave`, `back` and `load` (what copper does at 5.8 GHz), `ring` and `threshold` (a shield is a cavity, and an amplifier in a cavity is a laser's recipe), `walk_in` (all of it at once, on the real copper), `gates` (a program draws the board, and every check has first caught a planted fault)."]
+    "`fold` (filter, then sample), `sum` (averaging arrows and averaging powers), `streak` and `strangers` (interference, found and taken out), `line_wave`, `back` and `load` (what copper does at 5.8 GHz), `ring` and `threshold` (a shield is a cavity, and an amplifier in a cavity is a laser's recipe), `walk_in` (all of it at once, on the real copper), `gates` (a program draws the board, and the main checks have first caught planted faults)."]
 PARTS = [
     ("1. The method: how a flight becomes an image", "README.md#how-a-flight-becomes-an-image", [
         ("sar/hero", "The whole idea in ten seconds: fly 40 m past a farm, and the picture sharpens as the echoes are added with their phases."),
@@ -93,13 +93,13 @@ PARTS = [
         ("board/opening", "Where a part sits in a line, the ground under it is cut away: 0.3 dB of every echo won back, found by a 3D field solve."),
         ("board/cans", "A shield is a cavity: three small ones, each too small to resonate in the band, and not one large one."),
         ("board/heat", "8.4 W on a board the size of a playing card: an aluminium plate on the back keeps the amplifier 26 \u00b0C cooler."),
-        ("board/gates", "Nobody drew the board: Python writes it, checks stand under every step, and every check has first caught a planted fault."),
+        ("board/gates", "Nobody drew the board: Python writes it, checks stand under every step, and the main ones have first caught planted faults."),
     ]),
     ("For an audience of radio astronomers or quantum physicists", "README.md#for-radio-astronomers-and-for-quantum-physicists", [
         ("circuit/three", "One circuit, three instruments: this radar, a radio telescope of many dishes and the readout of a superconducting qubit are the same blocks in the same order. To open with, or to end on."),
     ]),
     ("The thing itself, rendered from its own files", "README.md#the-radar-as-a-thing", [
-        ("head_3d", "The RF head, DroneSAR-C: 100 by 58 mm, six layers, 333 parts."),
+        ("head_3d", "The RF head, DroneSAR-C: 100 by 58 mm, six layers, 336 parts."),
         ("head_front", "Its front, the shield frames left off."),
         ("head_back", "Its back: ground, and the connector to the digitizer."),
         ("stack_above", "The head on the digitizer on a Raspberry Pi 5."),

@@ -131,7 +131,7 @@ def line():
     b.set_title("2  The line's electric field, in a cut across it", loc="left", pad=6)
     notes = (("Why 0.32 mm", "With the ground 0.21 mm away, that\nwidth makes 50 \u03a9, which every chip\nhere expects. Wider would be less."),
              ("Why the ground stays whole", "The current comes back in the ground\nright under the strip. A slot there sends\nit round, and the line begins to radiate."),
-             ("Why the vias", "Ground beside and ground below must\nstay one ground at 5.8 GHz: a via every\n2.4 mm, a twelfth of a wave, on both sides."))
+             ("Why the vias", "Ground beside and ground below must\nstay one ground at 5.8 GHz: a via every\n2.4 mm, a twelfth of a wave, where it fits."))
     for i, (h, s) in enumerate(notes):
         fig.text(0.355 + 0.212 * i, 0.235, h, fontsize=10.4, weight="semibold", va="top")
         fig.text(0.355 + 0.212 * i, 0.198, s, fontsize=9.3, color=SOFT, va="top", linespacing=1.4)
@@ -232,7 +232,7 @@ def cans():
     fig.text(0.735, 0.70, "A metal cover over a circuit\nis a cavity.", fontsize=11, weight="semibold", va="top", linespacing=1.3)
     fig.text(0.735, 0.615, "Its lowest resonance has half a wave\nacross each side. For an empty box:", fontsize=9.6, color=SOFT, va="top", linespacing=1.4)
     fig.text(0.735, 0.515, r"$f = \dfrac{c}{2}\sqrt{\dfrac{1}{a^2}+\dfrac{1}{b^2}}$", fontsize=13, va="top")
-    fig.text(0.735, 0.40, "At that frequency the cover joins\nwhat it was meant to part: the\namplifier's output finds its input.\n\n(The parts inside lower it by 2 %.)\n\nSo each frame rings only above the\nband, and the walls between them are\nsoldered to ground all the way round.", fontsize=9.6, color=SOFT, va="top", linespacing=1.4)
+    fig.text(0.735, 0.40, "At that frequency the cover joins\nwhat it was meant to part: the\namplifier's output finds its input.\n\n(The parts inside lower it by 2 %.)\n\nSo each frame rings only above the\nband, and the walls between them are\nsoldered to ground every 6 mm.", fontsize=9.6, color=SOFT, va="top", linespacing=1.4)
     G.head(fig, "Three small shields and not one large one: a cover is a cavity, and it must not ring in the band",
            "The frames part the transmitter (a tenth of a watt) from the receivers (a tenth of a picowatt). One of 37 by 34 mm would ring at the sweep's upper edge.", x=0.03)
     G.save(fig, "cans", OUT)
@@ -293,7 +293,7 @@ def gates():
     sheets = len([f for f in os.listdir(os.path.join(ROOT, "head", "hardware")) if f.endswith(".kicad_sch")])
     MAKE, CHECK, PROOF = SWEEP, "#2f7d4f", LEAK
     fig, ax = G.canvas()
-    ax.text(5.0, 85.6, "No part of the board is drawn by hand: Python writes it, and each check has first caught a planted fault", fontsize=14.2, weight="semibold", va="center")
+    ax.text(5.0, 85.6, "No part of the board is drawn by hand: Python writes it, and its main checks have first caught planted faults", fontsize=14.2, weight="semibold", va="center")
     ax.text(5.0, 80.9, "The head: %s lines of Python in %d files make %d schematic sheets, a six-layer board and the files a factory is sent. A change is made in the script, and everything after it is made again."
             % (format(lines, ","), len(gen), sheets), fontsize=9.9, color=SOFT, va="center")
     xs, w = [18.5, 49.0, 80.0, 111.0, 141.5], 26.0
@@ -317,7 +317,7 @@ def gates():
     # ---- the proofs
     ax.add_patch(FancyBboxPatch((5.5, 7.0), 118.5, 18.0, boxstyle="round,pad=0,rounding_size=1.3", fc="#fdf0f4", ec=PROOF, lw=1.6, zorder=3))
     ax.text(8.0, 21.4, "Does the check itself work? Plant a fault and see.", fontsize=11, weight="semibold", va="center", zorder=4)
-    ax.text(8.0, 13.2, "For each check a fault is put into a copy of the board, the circuit or the order: a track cut, two pins exchanged,\na part a quarter turn round. The check must find it, or the check is mended.\nThe first time this was run on the circuit's own check, eight of ten faults passed unseen.",
+    ax.text(8.0, 13.2, "For the main checks a fault is put into a copy of the board, the circuit or the order: a track cut, two pins exchanged,\na part a quarter turn round. The check must find it, or the check is mended.\nThe first time this was run on the circuit's own check, eight of ten faults passed unseen.",
             fontsize=8.9, color=SOFT, va="center", linespacing=1.45, zorder=4)
     for x in xs[:4]:
         G.wire(ax, [(x, 25.0), (x, 34.5)], PROOF, lw=2.0, dashed=True)

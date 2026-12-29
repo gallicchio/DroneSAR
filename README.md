@@ -54,7 +54,7 @@ If you build receivers for a telescope or read out qubits, [a short section afte
 *The first tutorial, from the antenna to the picture. It asks for fields and waves at the level of Purcell, and for what an FFT and I/Q samples are. Nothing in it has been
 flown or measured: the antenna's field is solved from its own copper, and the farm exists only in [`tutorial/radar.py`](tutorial/radar.py), which works out the I/Q samples this
 radar would record over it and makes the images from those samples alone. The sweep, the antennas, the power and the geometry are this design's. The drone is drawn 24 times
-too large. Blue is what goes out and orange is what comes back; only in pictures of a field do red and blue stand for its two directions.*
+too large, the corner reflectors 4 times. Blue is what goes out and orange is what comes back; only in pictures of a field do red and blue stand for its two directions.*
 
 **The whole idea.** A radar tells distance well and direction badly: this one's antenna is 9 cm wide, and its beam covers 190 m of ground at a distance of 300 m. But an
 echo has a phase as well as a size, and the phase follows the distance to a millimetre. So fly past, record thousands of echoes with their phases, and afterwards ask of every
@@ -91,7 +91,7 @@ of the radar's own wavelength, 51.8 mm:
   differ by a whole wavelength there and back, and add. For gentle roughness it is a diffraction grating, picked out of the grass; for coarser ground, roughly so.
 - **A wall on the ground** is two mirrors at right angles, and those send a wave back the way it came from any height, as long as the drone is square to the wall. Buildings are bright.
 - **The same wall in V** is nearly dark. For soil, Brewster's angle is 19.5° above the horizon, close to where this radar looks: by Fresnel's equations flat ground
-  reflects 58 % of the power in H and 0.2 % in V. The solver knows nothing of either man and finds the same, to a few percent.
+  reflects 58 % of the power in H and 0.2 % in V. The solver knows nothing of either man and finds 57 % and 0.2 %.
 
 Three mirrors at right angles do it from any side they are open to, and such a corner reflector, 30 cm on an edge, is the calibrated target of the trade. It catches only 0.1 µW, but sends it back in a narrow beam, and at the drone that looks like
 27 µW scattered evenly to all sides. The area that would catch 27 µW, 12.6 m², is called its **cross-section**. A mirror ball with the same one is 4 m across.
@@ -225,7 +225,7 @@ was, and every point smears along the track. This decides much of the design:
 
 #### Where the drone really was
 
-No drone flies a ruler's line. In a moderate wind this one strays by some 6 cm (a model's figure, like the others here: the middle of eight flights, of which the picture below shows one), and leans and sways as it corrects itself. For the picture that is twenty times too much. So its path has to be measured, and there are three witnesses:
+No drone flies a ruler's line. In a moderate wind this one strays by some 6 cm (a model's figure, like the others here: the mean of eight flights, of which the picture below shows one), and leans and sways as it corrects itself. For the picture that is twenty times too much. So its path has to be measured, and there are three witnesses:
 
 - **A satellite receiver** gives a place ten times a second. With a second receiver standing still nearby, a *base station*, whose errors are the same and can be taken off, it is right to a centimetre or two. Alone it is metres off.
 - **A motion sensor** on the board feels every push and turn, hundreds of times a second. It has no idea where it is, but between two fixes nothing knows better how the drone moved. Put together, the two give the path to 0.9 mm, where the receiver
@@ -264,7 +264,7 @@ is square to the page and drawn aslant, and the things are shown as the drone se
 - **The same two plates turned by 45°** exchange H and V.
 - **A twig** is a small wire. Only the field along it moves charge, and it radiates only that same direction again, so a slanted twig turns some of H into V. A tree is thousands of twigs.
 
-HV and VH are always the same, since a path works equally well in both directions, so three images are left. Compare phases once more, this time between those images. HH + VV is what comes back alike (blue), HH − VV what comes back reversed (red), and the crossed echo is what was
+HV and VH are the same here, since a path works equally well in both directions and the two panels stand side by side, so three images are left. Compare phases once more, this time between those images. HH + VV is what comes back alike (blue), HH − VV what comes back reversed (red), and the crossed echo is what was
 turned (green):
 
 ![The farm in HH, VV and HV, and the three combined into colours](docs/images/sar/pol_images.png)
@@ -297,8 +297,8 @@ What breaks the tie is to look from another height. **Fly the same line again 2.
 
 ![The phase between two passes shows the mound as rings; the height worked out from it](docs/images/sar/fringes.png)
 
-The mound, which cannot be told from flat grass in the images of step 7 except by its shading, stands out as rings, like the contours on a map. It is 4 m high, more than one turn, so this pair alone leaves a doubt; a pair 1.2 m apart, 6.5 m for a turn, settles it (right). This is how satellites watch the ground swell over
-a volcano. It asks a lot: in the pair on the right, one millimetre between the tracks that nobody knew of is 0.25 m of height.
+The mound, which cannot be told from flat grass in the images of step 7 except by its shading, stands out as rings, like the contours on a map. It is 4 m high, more than one turn, so this pair alone leaves a doubt; a pair 1.2 m apart, 6.5 m for a turn, settles it (right). Satellites map mountains this way, and with passes months apart they see
+a volcano swell. It asks a lot: in the pair on the right, one millimetre between the tracks that nobody knew of is 0.25 m of height.
 
 With many passes, step 6 can be done once more, upward. Sixteen of them, 0.6 m apart, are a synthetic antenna 9 m *high*. For every point in space, turn the sixteen images back by that point's distances and
 add:
@@ -696,7 +696,7 @@ edge; the receivers stand east of it, with their jacks on the east edge. The col
   The price is a longer way from the oscillator to the mixers (17.5 mm to their splitter, half a decibel): cheap, since the buffer has power to spare.
 - **The two receivers are one drawing, laid twice, 18 mm apart.** One hears H and the other V, and the first tutorial's step 7 tells a wall from a tree by comparing the two, so nothing about them may differ but
   the place. The two lines that bring them the sweep are 8.5 and 10.5 mm long: a phase of some 25 degrees between them, the same in every sweep, which calibration takes out.
-- **The tones leave as balanced pairs, inside the board.** Receiver 1's are on layer 3 and receiver 2's on layer 4, each between two grounds, under the receivers' shield and out below its south wall.
+- **The tones leave as balanced pairs, inside the board.** Receiver 1's are on layer 3 and receiver 2's on layer 4, each with ground beside it and a ground plane on its outer side, under the receivers' shield and out below its south wall.
   They carry less than 6 MHz, so their impedance does not matter; what matters is that both legs of a pair pass the same things, so that what they pick up is common to both and drops out.
 - **A sample of the transmitter goes to both receivers**, 83 mm along the back, to a switch between the receive jacks. That much copper is half a nanosecond, which would be a tone of 130 Hz, far under
   the filters: so the switch chops it at 500 kHz, and it arrives in the middle of the echoes' band, where it is a known signal to compare the two receivers by.
@@ -724,8 +724,8 @@ where a part makes that impossible. The film shows the case that section 3 solve
 Which way through the plane? The way that costs least. For a slow signal the cost is the copper's resistance, so the current spreads wide and takes the short way home,
 wherever the track went: the film's first scene, at 100 Hz. For a fast one the cost is the loop's inductance, the magnetic field that the loop must fill, and the smallest
 loop has its return right under the track. For this piece the two costs are level near 400 kHz. From a few MHz up the return is a stripe, half of it within 0.21 mm of the line
-to either side, which is the line's height over the plane. The radar's tones, at 0.2 to 3 MHz, are most of the way there (71 % within 0.6 mm at 1 MHz), and the sweep at
-5.8 GHz is there entirely.
+to either side, which is the line's height over the plane. The radar's tones lie across the change (within 0.6 mm runs 37 % of the return at 0.2 MHz, 71 % within 0.6 mm at 1 MHz, 81 % at 3),
+and for the sweep at 5.8 GHz the stripe is as narrow as it gets.
 
 That stripe is the other conductor of the line in the film before, **so what lies under a line is part of the line**. Cut a slot under it and the current must go round the
 slot's ends. A slot 2.8 mm long adds 0.23 nH, which at 5.8 GHz turns back 0.7 % of the power, a return loss of 22 dB; a notch from the board's edge that reaches 3.1 mm past
@@ -743,9 +743,9 @@ So this is the shape. With the ground 0.21 mm below, a strip 0.32 mm wide makes 
 - **Six layers, for the sake of the second one.** A ground 0.21 mm under the top makes a 50 ohm strip narrow enough to run between the pins of these chips. On a common two-layer
   board, 1.6 mm thick, the same line would be 3 mm wide. Four layers would have done and saved some $40 on five boards, but then supplies and logic share the planes under the lines.
 - **Layer 2 is ground and nothing else**, for the reason the second film shows. No track is ever laid in it, however short, since a line that has to go round a slot also radiates there and receives.
-- **Vias every 2.4 mm along both sides**, a twelfth of a wave, tie the ground beside the strip to the ground below, so that the two stay one conductor at 5.8 GHz.
+- **Vias along both sides, every 2.4 mm where there is room**, a twelfth of a wave, tie the ground beside the strip to the ground below, so that the two stay one conductor at 5.8 GHz.
 - **Ordinary board material, and its price.** A decibel is lost in every 37 mm. On the way out that is paid by the amplifier; on the way in, each millimetre before the
-  first amplifier is sensitivity lost, so the receivers' amplifiers stand as near their jacks as the filter between allows. The antenna panels, where the lines are longer and come before any amplifier, are of a low-loss laminate instead.
+  first amplifier is sensitivity lost, so the receivers' amplifiers stand as near their jacks as the filter between allows. The antennas' feed boards, where the lines are longer and come before any amplifier, are of a low-loss laminate instead.
 
 ### 3. Where a part sits in a line
 
@@ -754,13 +754,13 @@ So this is the shape. With the ground 0.21 mm below, a strip 0.32 mm wide makes 
 **For a first meeting with the parts.** Here is the way of an echo from its jack to the mixer, 24 mm of receiver 1, with the wave drawn on the copper as a field solver finds it there.
 Each part does one thing. The **band filter** lets 5.15 to 5.93 GHz pass and turns everything else round, so that a telephone near by does not reach the amplifier. The **first amplifier**
 makes the wave 12 times larger with little noise of its own; it stands 12 mm from the jack, because what is lost before it is lost for good. The **balun** (from *balanced* and
-*unbalanced*) has one line in and two out: the same wave on both, equally large and always opposite. The **mixer** then works on the difference between the two. The echo, opposite on
+*unbalanced*) has one line in and two out: the same wave on both, nearly as large and nearly opposite (within 2.5 dB and 10 degrees by its data sheet; drawn as an ideal one). The **mixer** then works on the difference between the two. The echo, opposite on
 them, counts twice; whatever both lines caught alike on their way, from a supply or from a neighbour, cancels. That is the same idea by which the tones later leave the board as pairs.
 
 Two things to see in passing. The wave is 29 mm long, about as long as the picture: at one moment the voltage at the jack and the voltage at the filter are different, and to call them
 "the same wire" would be wrong. And its strength hardly changes at the pads, though they are twice as wide as the line. That is no accident, and it is what this section is about.
 
-*Solved from the board's own file with openEMS ([the review](docs/reviews/2026-12-28-field.md)); the chips are joined on with their data sheets' figures. A real echo here is 3.6 millionths of a volt at its peaks.*
+*Solved from the board's own file with openEMS ([the review](docs/reviews/2026-12-28-field.md)); the chips are joined on with their data sheets' figures, the balun is an ideal one. A real echo here is 3.6 millionths of a volt at its peaks.*
 
 [![The receive jack's line with a diode and a tap on it, and the reflection solved in 3D with the ground whole and cut away](docs/images/board/opening.png)](docs/images/board/opening.png)
 
@@ -772,7 +772,7 @@ and 0.49 dB was lost in all.
 The cure breaks the rule of section 2 on purpose: layer 2 is cut away under those two pads, 1.95 by 1.42 mm, a fifteenth of a wavelength. The pads then see the next copper down,
 three times as far, and are a 50 ohm line again. Return loss 27.9 dB, loss 0.20 dB: **0.3 dB of every echo won back, before the first amplifier, where a decibel lost is a decibel of
 sensitivity lost.** Three shapes of the cut were solved beside the whole ground: one under each pad alone gave 17.6 dB, one under both
-pads 22.6, and this one, a little longer, 27.9. A smaller opening of the same kind lies under every other part that stands in a line.
+pads 22.6, and this one, a little longer, 27.9. Openings of the same kind lie under most of the other parts that stand in a line.
 
 [![Two loads of 50 ohms while the frequency climbs from 0.1 to 5.8 GHz: in front of two resistors side by side half of the power turns back, in front of a ladder of five almost nothing](docs/images/board/load.gif)](docs/slides/load.mp4)
 
@@ -801,7 +801,7 @@ So there are three. For the transmitter and for the two receivers it is the larg
 Ringing above the sweep is only half of what a box must do. The other half was asked last: does the amplifier under it still have gain at that pitch? An amplifier in a box that rings is a laser's recipe. If the
 gain, times the share that the box brings back, is more than one, and the wave comes back in step, every trip round adds, and the amplifier oscillates, here at 7 GHz, where nobody looks. Solved in 3D with everything in it, the transmitter's box brings back
 1.2 parts in 100 of the power at most, and the amplifier makes them 36 times as strong, or 81 times at −40 °C. So 44 % of a wave's power is left after a trip, or in the cold 100 %, the threshold itself. And the filter behind the amplifier, which at 7 GHz sends part of the wave back, can lift even a warm one to 117 %. The cure is a tenth of
-a millimetre of rubber filled with iron powder, stuck under the lid. It eats the ringing, 0.9 % is left at worst, and the board stays as it is ([the solve](docs/reviews/2026-12-28-field.md), section 3.5).
+a millimetre of plastic filled with magnetic powder, stuck under the lid. It eats the ringing, 0.9 % is left at worst, and the board stays as it is ([the solve](docs/reviews/2026-12-28-field.md), section 3.5).
 
 **What is not known here is what the shields are worth.** By the usual rule for a slot, the two walls between transmitter and receivers give some 38 dB; only the bench can say.
 It is one of the first things the first board will be asked ([docs/BRINGUP.md](docs/BRINGUP.md), step 8).
@@ -810,8 +810,8 @@ It is one of the first things the first board will be asked ([docs/BRINGUP.md](d
 
 [![The board's temperature, stacked on the digitizer, without and with the aluminium plate behind it](docs/images/board/heat.png)](docs/images/board/heat.png)
 
-At 250 mW sent the head turns 8.4 W into heat, and 2.8 W of that in the power amplifier, one small chip. It is a linear amplifier, which draws nearly the same current whatever
-it sends, so sending less hardly helps. Its maker gives 170 °C inside as the limit for a long life.
+At 250 mW sent the head turns 8.4 W into heat, and 2.8 W of that in the power amplifier, one small chip. It is a linear amplifier, whose heat falls little when it sends less:
+2.3 W at 100 mW. Its maker gives 170 °C inside as the limit for a long life.
 
 Alone on a bench with a fan, both faces of the board give heat to the air. In the pod the digitizer stands 11 mm behind the head, and the back has little air: the amplifier
 comes to 174 °C ([`sim/plate.py`](sim/plate.py), the board as a sheet that conducts, each chip a source). So the back under the amplifier and the regulators is flat ground with no
@@ -834,7 +834,7 @@ That makes checking cheap, and the checks are where the work went. Both boards p
 solder mask do at the factory's tolerances, the voltage lost in each supply, the heat, and at the end the order's own files read back against the circuit, as a tester would
 see the finished board.
 
-**A check that has never failed has shown nothing.** So each one is proved: a fault is planted in a copy (a track cut, two pins exchanged, a part a quarter turn round) and the
+**A check that has never failed has shown nothing.** So the main ones are proved: a fault is planted in a copy (a track cut, two pins exchanged, a part a quarter turn round) and the
 check must find it. The first time that was tried on the circuit's own check, eight of ten faults passed unseen. And reviewers that had seen none of the design, other AI
 models with the order's files and nothing else, found one fault that every gate had passed: a regulator a quarter turn off its pads in the placement file. Finds of that kind became new gates.
 
@@ -879,7 +879,7 @@ The numbers below are worked out with the rest ([`tutorial/circuit_numbers.py`](
   everywhere else they curl up ([the animation in step 6](#6-adding-up-with-the-phase)).
 
 **For building instruments of your own**, three habits of this project carry over whatever the instrument is: the board is the output of a program, so a change is made in one place and everything after it is made again;
-every check has been shown to catch a planted fault before it is trusted; and copper that matters is solved as fields in the shape it has on the board, not as a symbol.
+the main checks have been shown to catch planted faults; and copper that matters is solved as fields in the shape it has on the board, not as a symbol.
 The lessons that carry from board to board are kept in [ai-pcb-design](https://github.com/gallicchio/ai-pcb-design).
 
 ## The radar as a thing
@@ -892,7 +892,7 @@ satellites' second. Nothing the aircraft needs in order to fly passes through ei
 |---|---|
 | [![The three boards on each other](docs/images/stack_above.png)](docs/images/stack_above.png) | [![The three boards drawn apart](docs/images/stack_apart.png)](docs/images/stack_apart.png) |
 
-*Both are drawn from their finished board files. The digitizer hangs with its parts downward, so that its own ground stands between its switching converters
+*The head and the digitizer are drawn from their finished board files, the Raspberry Pi from its maker's dimensions. The digitizer hangs with its parts downward, which also puts its own ground between its switching converters
 and the head. The aluminium plate between the two takes the head's heat out past the edge.*
 
 ### In the air
@@ -925,7 +925,7 @@ heat and the weight.
 | Sweep | inside the 5650 to 5925 MHz amateur band | 5655 to 5920 MHz in 1 ms, 909 a second | TBD | [`system_budget.py`](sim/system_budget.py) |
 | Resolution in range | 0.6 m | 0.57 m | TBD | the same |
 | Resolution along the track, at 300 m | | 0.69 m from 16 m of track | TBD | [`image.py`](sim/image.py) |
-| Weakest ground seen at 1 km, 250 mW | under the ground's own echo, about -25 dB (estimate) | -38 dB with antennas of 14 dBi; the panels as solved give 13.9 (H) and 13.4 (V), so up to 1.2 dB less | TBD | [`system_budget.py`](sim/system_budget.py) |
+| Weakest ground seen at 1 km, 250 mW | under the ground's own echo, about -25 dB (estimate) | -38 dB with antennas of 14 dBi; the panels as solved give 13.9 (H) and 13.4 (V) before the copper's own loss, so up to 1.8 dB less with it | TBD | [`system_budget.py`](sim/system_budget.py) |
 | Power at the antenna jack | 100 to 250 mW at first | 0.4 mW to 0.6 W, in steps of 0.25 dB | TBD | [`level_plan.py`](sim/level_plan.py) |
 | Receiver noise figure | | 2.9 dB; 3.8 beside strong leakage | TBD | the same |
 | Receiver gain, jack to connector | | 54.8 dB | TBD | [docs/SYSTEM.md](docs/SYSTEM.md) |
@@ -934,7 +934,7 @@ heat and the weight.
 | Fastest flight, two polarizations | 5 m/s | 9.3 m/s | TBD | [`system_budget.py`](sim/system_budget.py) |
 | Data to the recorder | | 25.7 MB/s, as the FPGA packs it | 25.7 MB/s from a development board over Ethernet, nothing dropped; no head yet | [gateware/](gateware/README.md#the-digitizers-gateware) |
 | Power from the battery, 4S to 6S | | 14 W, 20 at most, without the recorder | TBD | [`digitizer_power.py`](sim/digitizer_power.py) |
-| Size of the head | | 100 by 58 mm, six layers, 333 parts | | [docs/LAYOUT.md](docs/LAYOUT.md), [`circuit.py`](head/gen/circuit.py) |
+| Size of the head | | 100 by 58 mm, six layers, 336 parts | | [docs/LAYOUT.md](docs/LAYOUT.md), [`circuit.py`](head/gen/circuit.py) |
 | Leakage from the sending antennas into the receiving ones | 56 dB down at 250 mW | 57 dB from V to V with the fence between them and the pod round them, 55.5 with the aircraft too, 63 or more the other ways | TBD | [`antenna/PANEL_NUMBERS.md`](antenna/PANEL_NUMBERS.md) |
 | Size of the digitizer | | 100 by 66 mm, six layers, 436 parts | | [docs/DIGITIZER.md](docs/DIGITIZER.md) |
 | Mass in the air, all of it | 350 g for a 7-inch aircraft; no limit that matters on a large one | 508 g, half of it from estimates | TBD | [docs/MECHANICS.md](docs/MECHANICS.md) |
