@@ -403,12 +403,18 @@ def iso(kind="", res=(0.12, 0.5, 0.8), name="iso"):
     ports = {1: ("pad", "U13", "14"), 2: ("line", "ANT_H", "y0"), 3: ("line", "ANT_R1", "x1"), 4: ("pad", "FL20", "1"), 5: ("pad", "FL20", "3"), 6: ("pad", "U21", "2")}
     w = FM.Window(N, name + kind, rect, ports, floor="In2.Cu", res=res, parts=V, lens={("ANT_H", "y0"): 1.8, ("ANT_R1", "x1"): 1.3}, air=9.0, only=ISO_NETS)
     w.zair = 0.6
+    w.tied = True                                           # coarse on purpose: 162 of its 281 ground vias meet no mesh line (the run of 2026-12-28 went without them)
     if kind:
         w.sheets = walls(B, ["SH1", "SH2", "SH3"], rect, lid=(kind == "l"))
     w.drive, w.board = [1], h
     w.names = {1: "switch's H pin", 2: "line to the H jack", 3: "line to receive jack 1", 4: "band filter, jack side",
                5: "band filter, amplifier side", 6: "low-noise amplifier's input pin"}
     w.dump = DUMP
+    return w
+
+
+def coarse(w):
+    w.tied = True
     return w
 
 
@@ -433,15 +439,15 @@ WINDOWS = {"wall": wall, "ldn": ldn, "wallw": lambda: wall("w"), "iso": iso, "is
            "flgb": lambda: fl("b", name="flg", ports=FLG_PORTS), "flgaf": lambda: fl("af", name="flg", ports=FLG_PORTS),
            "flgafd": lambda: fl("afd", name="flg", ports=FLG_PORTS), "flgbf": lambda: fl("bf", name="flg", ports=FLG_PORTS),
            "ld": ld, "lda": lambda: ld("a"), "ldb": lambda: ld("b"), "ldc": lambda: ld("c"),
-           "sw": sw, "swa": lambda: sw(variant="a"), "txc": lambda: tx(res=(0.15, 0.3, 0.5), name="txc"),
-           "txcad": lambda: tx("ad", res=(0.15, 0.3, 0.5), name="txc"),
+           "sw": sw, "swa": lambda: sw(variant="a"), "txc": lambda: coarse(tx(res=(0.15, 0.3, 0.5), name="txc")),
+           "txcad": lambda: coarse(tx("ad", res=(0.15, 0.3, 0.5), name="txc")),
            "flt": lambda: fl("t"), "flad": lambda: fl("ad"), "flgad": lambda: fl("ad", name="flg", ports=FLG_PORTS),
            "flae": lambda: fl("ae"), "flafd": lambda: fl("afd"), "flaf": lambda: fl("af"),
            "fl": fl, "fla": lambda: fl("a"), "flb": lambda: fl("b"), "flc": lambda: fl("c"),
            "flf": lambda: fl(res=(0.06, 0.10, 0.4), name="flf"), "flfa": lambda: fl("a", res=(0.06, 0.10, 0.4), name="flf"),
            "flfad": lambda: fl("ad", res=(0.06, 0.10, 0.4), name="flf"),
            "flhd": lambda: fl("hd"), "flfhd": lambda: fl("hd", res=(0.06, 0.10, 0.4), name="flf"), "flghd": lambda: fl("hd", name="flg", ports=FLG_PORTS),
-           "swh": lambda: sw(variant="h"), "txchd": lambda: tx("hd", res=(0.15, 0.3, 0.5), name="txc"),
+           "swh": lambda: sw(variant="h"), "txchd": lambda: coarse(tx("hd", res=(0.15, 0.3, 0.5), name="txc")),
            "rxa": rxa, "rxb": rxb, "lo": lo}
 
 

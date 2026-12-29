@@ -12,7 +12,7 @@ architecture sound and four things taken from Forstén without a reason of our o
 antenna figures and the synthesizer's boundary spurs.** Jason's answers (Prompt 7, the same day): the amplifier stays unless a better
 one is in stock at the build, and is marked for a rev B; power comes in on one XT60 from a 4S to 6S battery, so the head's V12 pin now
 takes 10.5 to 26 V. **Begun that day: our own antennas (`docs/ANTENNA.md`)
-and an X-band head (`docs/XBAND.md`: a plan and candidate parts, no schematic).** Jason in Prompt 8: the panel is 2 by 2 on RO4350B; the
+and an X-band head (`docs/XBAND.md`: a plan and candidate parts, no schematic; since 2026-12-29 a trial panel and a coupon of its board material, both with order files).** Jason in Prompt 8: the panel is 2 by 2 on RO4350B; the
 X-band receiver chip is taken without an evaluation board; **the 8720ES network analyzer (to 20 GHz) is Jason's until May 2027**, so the
 X-band panel and a coupon of that head's stack-up come before its schematic. Its amplifier's data sheet is read (it needs -5 V and an order of supplies); a shared FieldFox to 26.5 GHz may be used for bring-up. **A controller for the head and its host software are written and simulated against models of the head's chips (2026-12-24,
 [`gateware/`](gateware/README.md)); on 2026-12-25 the controller ran in a real FPGA without a head and passed (`firmware/test/try_board.py`); it has never met a head.** **How much power a board may send is a number of its own in that controller (2026-12-28): a register with a key, 14 dB down after every reset (`gateware/README.md`).** **An outside review of the head by Kimi K3.1 Pro (2026-12-24,
@@ -90,6 +90,9 @@ each step himself.
     $EM sim/field/groups.py show     small pieces of the RF copper solved in 3D (run NAME: ten minutes and more each)
     python sim/pll_sweep.py --plot   the sweeping loop (numpy, scipy, matplotlib)
     python3 sim/system_budget.py x   the same numbers for the X-band head
+    $EM xband/gen/board.py           the 10 GHz coupon: four lines and seven jacks on the head's six layers, from xband/gen/coupon.py's numbers; KiCad's rules, the plotted copper against the solver's (10 s); prove: seven planted faults
+    $EM xband/mfg/make_release.py    its order files, read back (15 s); prove; --stale. xband/sim/launch.py: its jack solved in 3D (a few minutes a case); xband/sim/rungs.py: the four lines solved whole, a rehearsal of the measurement (an hour); then tutorial/fig_coupon.py
+    $EM xband/measure/trl.py FOLDER  what the coupon's measurement says: the line's permittivity and loss, the jacks taken out; test: on made-up jacks (2 s)
     python3 sim/antenna_plan.py      how many patches, what beam and gain, what the feed lines lose, where to point; x: for X-band (15 s)
     nice -n 19 $EM antenna/sim/element.py run NAME [key=value ...]   one dual-polarized patch solved in 3D (15 min on two threads; drive=2: its other port); show: the cases solved; draw F.png: its copper
     $EM antenna/gen/panel.py [draw FILE.png] [band=x]    the panel's copper checked against itself; band=x: the 10 GHz trial panel's (62 mm square), which solve_panel.py takes too

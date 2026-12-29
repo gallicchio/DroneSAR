@@ -1,0 +1,72 @@
+DroneSAR-X_coupon rev A: ORDER NOTES (design date 2026-12-29)
+
+Four lines on the X-band head's own six layers, with a jack at each end, for the 8720ES network analyzer (here until May 2027). It answers what nobody has
+published: what a 50 ohm line on this stack-up loses at 10 GHz, and how slow a wave runs on it. docs/XBAND.md, "The coupon". Computed, never built.
+
+THE ORDER FORM, line by line
+
+1. Upload DroneSAR-X_coupon_gerbers.zip.
+2. Set the form from top to bottom. A line marked >> is not the form's default.
+
+  PCB
+     Base Material ................................. FR-4
+  >> Layers ........................................ 6                               NOT 2. in the row High Precision PCB
+     Dimensions .................................... 80 x 56 mm                      the form reads it from the zip: check it
+     PCB Qty ....................................... 5                               one is measured; a second one says how far two boards differ
+     Product Type .................................. Industrial/Consumer electronics
+
+  PCB Specifications
+     Different Design .............................. 1
+     Delivery Format ............................... Single PCB
+     PCB Thickness ................................. 1.6mm                           as the head
+     PCB Color ..................................... Green                           as the head: the mask over the line is part of the line
+     Silkscreen .................................... White
+     Material Type ................................. FR4 TG135                       as the head; if the form changes it to TG155 by itself, leave that
+  >> Surface Finish ................................ ENIG                            NOT OSP.
+     Gold Thickness ................................ 1 U"
+
+  High-spec Options
+     Outer Copper Weight ........................... 1 oz
+     Inner Copper Weight ........................... 0.5 oz
+     Specify Layer Sequence ........................ No
+  >> Specify Stackup ............................... Yes                             NOT No.
+  >> Layer Stackup ................................. JLC06161H-7628                  NOT No requirement. its reminder "actual thickness is 1.5544 mm, not 1.6": answer Yes. THIS STACK-UP IS WHAT THE COUPON MEASURES
+  >> Impedance Control ............................. +-10%                           NOT No requirement. as the head; the table it asks for is IMPEDANCE_TABLE.txt, in the zip
+     Impedance Test Report ......................... No
+     Via Covering .................................. Epoxy Filled & Capped           check it: vias stand in the jacks' lands. Free on six layers
+     Via Plating Method (only if the form shows it)  Not Specified                   a row of the four-layer form
+  >> Min via hole size/diameter .................... 0.25mm/(0.35/0.4mm)             NOT 0.3mm/(0.4/0.45mm). ours are 0.25 mm in 0.45 mm
+     Board Outline Tolerance ....................... +-0.2mm (Regular)
+  >> Confirm Production file ....................... Yes                             NOT No. look there at the line's width: 0.32 mm, or what they made of it
+     Mark on PCB ................................... Remove Mark
+     Electrical Test ............................... Flying Probe Fully Test
+     Gold Fingers .................................. No
+     Castellated Holes ............................. No
+     Press-Fit Hole ................................ No
+     Edge Plating .................................. No
+     Blind Slots ................................... No
+     UL Marking .................................... No
+     Backdrill ..................................... No
+     Humidity Indicator Card ....................... No
+  >> PCB Remark .................................... "Bare test coupon, 7 SMA edge jacks fitted by us. The outline has two steps: rout it as drawn. Do not add tabs or marks at the lines' ends, and do not change any line's width or gap without asking."
+                                                       NOT empty. 196 of 200 characters: paste what stands between the quotes
+
+  PCB Assembly
+     PCB Assembly .................................. Off                             the jacks are soldered by hand
+
+  Stencil
+     Stencil ....................................... Off
+
+3. The production file, when it comes: four straight lines on the top, none touching the ground beside it; no opening in any inner layer under a line.
+
+  Holes by tool, mm: plated 0.25 x 403, plated 1.14 x 28.
+
+WHEN IT COMES
+  1. Seven jacks a board: Amphenol RF 901-10510-2 (LCSC C3172623, $6.22 and 1709 on the shelf when last asked, 2026-12-24), pushed against the edge, the shelves flat on the gold,
+     the pin in the middle of its line. Solder the shelves' edges and the pin from above and the four legs from below. A warm plate under the board helps: it is six layers of copper.
+  2. Look at each pin through a lens: it reaches 0.5 to 1.0 mm on to its line (its maker's tolerance; computed, that changes nothing).
+  3. Calibrate the analyzer at the cables' ends (3.5 mm kit, torque wrench), then measure THRU, THRU + 4.1, THRU + 60 with both ports, OPEN with port 1 and then with port 2.
+  4. xband/measure/trl.py FOLDER takes the jacks out and prints permittivity and loss.
+
+Checked in the zip itself, against the shapes the field solver had: copper of all six layers to 0.05 mm, the mask on lines and lands, every hole. KiCad's rules: 0 findings.
+Files: DroneSAR-X_coupon-B_Cu.gbr, DroneSAR-X_coupon-B_Mask.gbr, DroneSAR-X_coupon-B_Silkscreen.gbr, DroneSAR-X_coupon-Edge_Cuts.gbr, DroneSAR-X_coupon-F_Cu.gbr, DroneSAR-X_coupon-F_Mask.gbr, DroneSAR-X_coupon-F_Silkscreen.gbr, DroneSAR-X_coupon-In1_Cu.gbr, DroneSAR-X_coupon-In2_Cu.gbr, DroneSAR-X_coupon-In3_Cu.gbr, DroneSAR-X_coupon-In4_Cu.gbr, DroneSAR-X_coupon-NPTH.drl, DroneSAR-X_coupon-PTH.drl, IMPEDANCE_TABLE.txt

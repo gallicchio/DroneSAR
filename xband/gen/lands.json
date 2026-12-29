@@ -1,0 +1,6 @@
+{
+"SMA_EndLaunch_Amphenol_901-10510-2": {"source": "Amphenol RF 901-10510-2, customer outline drawing rev A: legs 0.81 round at 1.75 and 3.96 from the flange, 2.44 apart; pin 0.25 round, 0.76 long; two shelves 4.55 long, 1.27 apart, taken 5.4 mm wide together",
+ "min": 0.6, "why": "the line begins 0.2 mm from the board's edge, so 0.56 of the pin's 0.76 mm lies on copper",
+ "terminals": [["1", 0.38, 0, 0.76, 0.25], ["2", 2.6, -1.85, 3.9, 2.0], ["2", 2.6, 1.85, 3.9, 2.0],
+  ["2", 1.75, -1.22, 0.57, 0.57, "pin"], ["2", 1.75, 1.22, 0.57, 0.57, "pin"], ["2", 3.96, -1.22, 0.57, 0.57, "pin"], ["2", 3.96, 1.22, 0.57, 0.57, "pin"]]}
+}

@@ -65,3 +65,4 @@ __pycache__/
 
 # fields for animations, made again by sim/field/results.py anim; the tutorial keeps a small one (tutorial/echo_field.npz)
 sim/em_lib/data/em3d/anim_*.npz
+/xband/build/

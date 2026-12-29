@@ -88,6 +88,7 @@ class Window:
         self.focus, self.floor, self.res, self.air = focus, floor, res, air
         self.values, self.skip, self.line_len, self.lens = parts or {}, set(skip), line_len, lens or {}      # lens: {(net, edge): mm from the edge to the port's plane}
         self.fat = 0.0                                                  # a trial: ground barrels as wide as this, on mesh lines at a jack
+        self.tied = False                                               # ground vias that no mesh line meets stand on the nearest one; without it they stop the run
         self.more = ([], [])                                            # more mesh lines wanted, x and y
         self.er = {}                                                    # a trial: other dielectric constants, as {"prepreg": 4.4}
         self.only, self.cut = only, cut                                 # only: these nets and GND; cut: boxes with no copper of a signal
@@ -227,7 +228,7 @@ class Window:
         q = lambda v: round(v, 3)                                       # noqa: E731
         s = sorted((l, net == "GND", tuple((q(x - x0), q(y - y0)) for x, y in g.exterior.coords)) for l, g, net in self.shapes())
         rel = [(k, kd, v, q(a[0] - x0), q(a[1] - y0), q(b[0] - x0), q(b[1] - y0)) for k, (_, kd, v, a, b) in enumerate(self.bodies)]
-        w = [("sh%s" % json.dumps(self.sheets) if self.sheets else "") + ("ed%s" % json.dumps(self.edges) if self.edges[0] or self.edges[1] else "") + ("fat%g" % self.fat if self.fat else "") + ("za%g" % self.zair if self.zair != 0.25 else "") + ("er%s" % sorted(self.er.items()) if self.er else "") + CODE + ("j" + JACK_CODE if self.jack else ""), q(self.rect[2] - x0), q(self.rect[3] - y0), self.floor, self.res, self.air, self.focus and [[q(c) for c in f] for f in self.foci()],
+        w = [("sh%s" % json.dumps(self.sheets) if self.sheets else "") + ("ed%s" % json.dumps(self.edges) if self.edges[0] or self.edges[1] else "") + ("tied" if self.tied else "") + ("fat%g" % self.fat if self.fat else "") + ("za%g" % self.zair if self.zair != 0.25 else "") + ("er%s" % sorted(self.er.items()) if self.er else "") + CODE + ("j" + JACK_CODE if self.jack else ""), q(self.rect[2] - x0), q(self.rect[3] - y0), self.floor, self.res, self.air, self.focus and [[q(c) for c in f] for f in self.foci()],
              s, rel, [[q(v - o) for v in ls] for ls, o in zip(self.lines(), (x0, y0))], [(q(x - x0), q(y - y0), r) for x, y, r in self.barrels()], sorted((n, p["kind"]) for n, p in self.P.items())]
         return hashlib.sha1(json.dumps(w).encode()).hexdigest()[:10]
 
@@ -379,6 +380,14 @@ class Window:
         mesh.SetDeltaUnit(UNIT)
         for a, v in (("x", xs), ("y", ys), ("z", zs)):
             mesh.SetLines(a, v)
+        # a barrel through which no mesh line runs is not there at all, and nothing says so (2026-12-29: the shields' windows had lost 137 of 722 that way, the finer ones none)
+        xa, ya = np.array(xs), np.array(ys)
+        lost = [(x, y) for x, y, r in self.barrels() if not self.fat and not any(
+            math.hypot(a - x, b - y) <= r + 1e-6 for a in xa[abs(xa - x) <= r + 1e-6] for b in ya[abs(ya - y) <= r + 1e-6])]
+        assert self.tied or not lost, "%d ground vias of %s fall between the mesh lines: set tied, and each stands on the nearest crossing as a wire" % (len(lost), self.name)
+        for x, y in lost:
+            u, v = xa[np.argmin(abs(xa - x))], ya[np.argmin(abs(ya - y))]
+            pec.AddBox([u, v, max(zb, ZB0) if not self.floor else zb], [u, v, ZF1], priority=40)
         # ---- the ports
         for n, p in self.P.items():                                     # a resistor between two mesh lines is not there at all, and nothing says so (2026-12-28: a port that read open)
             for k, v in ((0, xs), (1, ys)):

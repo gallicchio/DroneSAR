@@ -502,8 +502,8 @@ Tasks 1 to 5 (stage 0's models, the survey, the interface, the schematic) were d
    solved whole, and so has the pair as the pod holds it (2026-12-25).** All computed. **The order's files are made and read back (2026-12-29, `antenna/mfg/release/`).** Next: the price in the cart; two panels ordered **as a trial**, on stacks
    of shim rings chosen by the patch board's measured thickness; both jacks on the network analyzer, trimmed as ANTENNA.md says; then TX V into RX 2 on the pod, with the fence and without.
 3c. The X-band head ([docs/XBAND.md](docs/XBAND.md)). Begun: the plan and the candidate parts. **First its passive hardware, for the
-   8720ES while Jason has it (until May 2027): the X-band panel (a trial of 2 x 2, solved, its order's files made on 2026-12-29), and a coupon of the head's six layers with a line, two launches, the
-   divider and the filters' lands.** The head's schematic waits on one data sheet nobody could open; its receiver chip is taken at
+   8720ES while Jason has it (until May 2027): the X-band panel (a trial of 2 x 2, solved) and a coupon of the head's six layers with its line in four lengths and seven jacks: the order's files of both were made on 2026-12-29
+   (`antenna/mfg/release/`, `xband/mfg/release/`). The divider and the filters' lands go on a second coupon, drawn from what the first one says.** The head's schematic waits on one data sheet nobody could open; its receiver chip is taken at
    Jason's risk, with pads and rails that take the HMC908A too. The C-band head is still built first.
 3d. The head's controller ([gateware/README.md](gateware/README.md)), written and simulated on 2026-12-24: the logic that keeps
    the amplifier's and the synthesizer's rules, a bench design for ECP5-2ADC-2DAC, and the host's driver, tested against models

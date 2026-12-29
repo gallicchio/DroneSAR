@@ -63,4 +63,5 @@ if __name__ == "__main__":
         bad |= bool(o)
         print("%-10s %s" % (b, "no release" if o is None else "MAKE IT AGAIN before it is ordered: " + o if o else "as new as its board and its scripts"))
     bad |= subprocess.run([sys.executable, os.path.join(ROOT, "antenna", "mfg", "make_release.py"), "--stale"]).returncode      # the antenna's two panels
+    bad |= subprocess.run([sys.executable, os.path.join(ROOT, "xband", "mfg", "make_release.py"), "--stale"]).returncode        # the 10 GHz coupon
     raise SystemExit(1 if bad else 0)

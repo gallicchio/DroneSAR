@@ -16,6 +16,7 @@ Q0 = w e0 / kappa. The run is stopped after some nanoseconds; what is left is a 
 another (show prints three: as run, 300, and 2200, which is about the most the metal and the parts allow: best_quality).
 The solve ends every line in 50 ohm. with_filter() puts the harmonic filter's own reflection there, which matters: at the ring it adds up to 5 dB to the way back.
     $PY sim/field/can.py table                                     the report's tables from the stored runs, and can_loop.json, which the tutorials read
+    $PY sim/field/can.py compare tx [sheet=0.1,efg3] [drive=2]        what the ground vias did that the mesh had lost in the runs before 2026-12-29
     $PY sim/field/can.py test                                      that fit on made-up signals whose tones are known (a second)
 """
 import json
@@ -103,13 +104,20 @@ class Can(FM.Window):
         return super().build(CSX, FDTD, excite)
 
 
-def window(name, opened=False, bare=False, drive=None, sheet=None):
+def window(name, opened=False, bare=False, drive=None, sheet=None, tied=None):
+    """tied: every ground via in the model, those that no mesh line meets as wires on the nearest one. Until 2026-12-29 the shields were solved without them (38 of the transmitter's 259 were not there,
+    56 of the receivers' 283, 43 of the synthesizer's 180) and nobody knew. None: the run with all of them if it is stored, else the older one. New runs have them all."""
+    if tied is None:
+        w = window(name, opened, bare, drive, sheet, True)
+        old = window(name, opened, bare, drive, sheet, False)
+        return old if os.path.exists(old.file(old.drive)) and not (os.path.exists(w.file(w.drive)) and load(w)[1][-1] > 2.5e-9) else w      # shorter than that and the dying tones cannot be fitted
     c = CANS[name]
     B, V, h = ST.board()
     x0, y0, x1, y1, hf = ST.FRAMES[c["frame"]]
     rect = (x0 - 1.0, y0 - 1.0, x1 + 1.0, y1 + 1.0)
     w = Can(B, "can_" + name, rect, c["ports"], focus=c["focus"], floor="In2.Cu", res=c["res"], parts=V, air=hf + 2.4, only=c["only"])
     w.zair = 0.5
+    w.tied = tied
     w.name += ("_open" if opened else "") + ("_bare" if bare else "")
     w.sheets = ST.walls(B, [c["frame"]], rect, lid=not opened)
     if not opened:
@@ -221,6 +229,24 @@ def load(w):
     u = np.array([np.interp(t, d["t%d" % m], d["u%d" % m]) for m in n])
     i = np.array([np.interp(t, d["ti%d" % m], d["i%d" % m]) for m in n])
     return n, t, (u - 50 * i) / 2, (u + 50 * i)[n.index(w.drive)] / 2, json.loads(str(d["info"]))
+
+
+def compare(name, sheet=None, drive=None):
+    """The same shield with every ground via and without those that the mesh had lost: plain spectra of both, over the time that both have."""
+    A, B = [load(window(name, sheet=sheet, drive=drive, tied=t)) for t in (False, True)]
+    end, f = min(A[1][-1], B[1][-1]), np.arange(4e9, 8.0001e9, 0.01e9)
+    names = window(name, tied=False).names
+
+    def spec(D, j):
+        t = D[1][D[1] <= end]
+        w = np.where(t > 0.8 * end, 0.5 + 0.5 * np.cos(np.pi * (t - 0.8 * end) / (0.2 * end)), 1.0)
+        E = np.exp(-2j * np.pi * np.outer(f, t))
+        return 20 * np.log10(np.abs(E @ (D[2][j][:len(t)] * w)) / np.abs(E @ D[3][:len(t)]))
+    print("%s, the first %.2f ns: largest in the sweep and from 6.8 to 7.15 GHz, dB, without them -> with every via" % (window(name, sheet=sheet, tied=True).name, end * 1e9))
+    for j, m in enumerate(A[0]):
+        a, b = spec(A, j), spec(B, j)
+        s, r = (f > 5.65e9) & (f < 5.925e9), (f > 6.8e9) & (f < 7.15e9)
+        print("  %d %-26s %6.1f -> %6.1f    %6.1f -> %6.1f" % (m, names[m], a[s].max(), b[s].max(), a[r].max(), b[r].max()))
 
 
 def best_quality(a=38.1, b=25.4, h=6.0, f=6.97e9):
@@ -374,9 +400,11 @@ if __name__ == "__main__":
     if len(a) < 2 or a[1] not in CANS:
         sys.exit(__doc__)
     opt = dict(q.split("=") for q in a if "=" in q)
-    W = window(a[1], "open" in a, "bare" in a, int(opt["drive"]) if "drive" in opt else None, (float(opt["sheet"].split(",")[0]), opt["sheet"].split(",")[1]) if "sheet" in opt else None)
+    W = window(a[1], "open" in a, "bare" in a, int(opt["drive"]) if "drive" in opt else None, (float(opt["sheet"].split(",")[0]), opt["sheet"].split(",")[1]) if "sheet" in opt else None, tied=True if a[0] == "run" else None)
     if a[0] == "run":
         ns = [float(q[3:]) for q in a if q.startswith("ns=")]
         print(json.dumps(run(W, ns=(ns or [12.0])[0], threads=ST.THREADS, dry="dry" in a)))
+    elif a[0] == "compare":
+        compare(a[1], (float(opt["sheet"].split(",")[0]), opt["sheet"].split(",")[1]) if "sheet" in opt else None, int(opt["drive"]) if "drive" in opt else None)
     elif a[0] == "show":
         show(a[1], W)

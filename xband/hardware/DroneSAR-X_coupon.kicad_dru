@@ -1,0 +1,5 @@
+(version 1)
+# Written by xband/gen/board.py. Edit that, not this.
+(rule "the line begins 0.2 mm from the edge, under the jack's pin: 0.2 is the least JLCPCB takes at a routed edge"
+    (constraint edge_clearance (min 0.19mm))
+    (condition "A.NetName != 'GND'"))
