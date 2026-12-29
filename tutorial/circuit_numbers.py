@@ -141,6 +141,13 @@ def ddc_numbers():
                 one_in=DD.R1 * DD.R2, rate=out / 1e6, resp=resp, mid=mid, out=out, lo=lo, hi=hi)
 
 
+def before_converter(f):
+    """How far a voltage at f is down when it reaches the converter, against one at 1 MHz, in dB: the head's own pole and the second board's three, from sim/digitizer_frontend.py."""
+    import digitizer_frontend as DF
+    at = DF.db(DF.leg(np.array([1e6, f]), DF.VAL)[0])
+    return float(at[0] - at[1])
+
+
 def say():
     """(what, its value, the words README.md must hold, how far the value may be from the words)."""
     import digitizer_frontend as DF
@@ -158,6 +165,8 @@ def say():
         ("the oscillator's power, mW", 10 ** (v["src"][0][1] / 10), "1.6 mW", None),
         # the six ideas at the head of the second tutorial
         ("the round trip to 300 m, microseconds", 2 * R.R0 / R.C * 1e6, "2 \u00b5s for ground 300 m away", None),
+        ("ground whose tone is 3 MHz, km", 3e6 / SLOPE / 1e3, "1.7 km away", None),
+        ("what the filters before the converter leave of 47 MHz, dB down", before_converter(47e6), "62 dB down", None),
         ("tone of 300 m, kHz", SLOPE * R.R0 / 1e3, "530 kHz for 300 m", None),
         ("the echo at the receive jack, pW", 10 ** (corner_dbm() / 10) * 1e9, "0.13 pW arrives", None),
         ("fast waves for each slow one at 300 m", R.FC / (SLOPE * R.R0), "11,000 of", 100),

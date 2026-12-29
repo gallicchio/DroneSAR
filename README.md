@@ -376,6 +376,14 @@ and 1.76 km away can only make tones from 0.22 to 3.12 MHz. So a chip of program
 wave that changes slowly is fully described by few points. **25.7 megabytes a second go to the recorder, and nothing that an echo could have made is lost.** From there on the radar
 is arithmetic.
 
+[![A wave of 3 MHz speeds up to 47 MHz while it is measured 50 million times a second; at the end every measurement is where it was at the start; a filter in front of the converter takes the fast wave away](docs/images/circuit/fold.gif)](docs/slides/fold.mp4)
+
+**Why must the filter come first?** You have seen the reason in films, when the wheels of a coach turn slowly backwards: a camera sees a wheel only at its own instants, and a wheel that
+has gone almost once round looks as if it had gone a little back. A converter is such a camera. Of a wave of 47 MHz, measured 50 million times a second, it writes down exactly the numbers
+that a wave of 3 MHz would have given, and 3 MHz is ground 1.7 km away. Once they are numbers, nothing can tell the two apart. So the thinning is done twice in the same order, first the filter and then
+the measuring: coils and capacitors in front of the converter leave a thousandth of the 47 MHz (62 dB down), and the FPGA's filter goes before its one in fifteen. Radio astronomers know the
+effect as aliasing.
+
 #### Idea 8. A chord taken apart
 
 [![One reflector gives one tone and one peak; three give a sum that looks like nothing, and three peaks; two brought together become one below 0.57 m](docs/images/circuit/chord.gif)](docs/slides/chord.mp4)

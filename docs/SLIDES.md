@@ -13,7 +13,7 @@ headline, and the small print in a corner says what kind of number it shows. **N
 `python3 tutorial/make.py` makes all of them again from the design (5 to 15 minutes); `python3 tutorial/slides_index.py` writes this page.
 
 **A path through them for a first talk of twenty minutes**, by the names in the tables below: `hero` (what it makes), `whole` (one sweep through the whole radar),
-`air`, `first`, `mixer`, `delay`, `arrow` (the ideas in the order the signal meets them), `walk` and `voxels` (the sum that focuses), `lock`, `bits`, `chord`,
+`air`, `first`, `mixer`, `delay`, `arrow` (the ideas in the order the signal meets them), `walk` and `voxels` (the sum that focuses), `lock`, `bits`, `fold`, `chord`,
 `twin` (the whole chain on a model: it works on paper), `journey`, `line_wave` and `walk_in` (the same as copper), `pod_front` (the thing itself). The stills between them
 are for the questions afterwards.
 
@@ -63,6 +63,7 @@ are for the questions afterwards.
 | <a href="images/circuit/arrow.gif"><img src="images/circuit/arrow.gif" width="300"></a> | Idea 5. Two mixers make an arrow: its length is the echo's strength, its angle the phase, its rate of turning the distance. | [MP4](slides/arrow.mp4)<br>[GIF](images/circuit/arrow.gif) 1280 × 720 |
 | <a href="images/circuit/lock.gif"><img src="images/circuit/lock.gif" width="300"></a> | Idea 6. A phase-locked loop: count the oscillator's waves against a clock and correct; step the count, and that is the sweep. | [MP4](slides/lock.mp4)<br>[GIF](images/circuit/lock.gif) 1280 × 720 |
 | <a href="images/circuit/bits.gif"><img src="images/circuit/bits.gif" width="300"></a> | Idea 7. From volts to numbers: sample, filter, and keep the one measurement in fifteen that says it all. | [MP4](slides/bits.mp4)<br>[GIF](images/circuit/bits.gif) 1280 × 720 |
+| <a href="images/circuit/fold.gif"><img src="images/circuit/fold.gif" width="300"></a> | Idea 7, why the filter comes first: 47 MHz and 3 MHz give the same measurements, like a coach wheel in a film. | [MP4](slides/fold.mp4)<br>[GIF](images/circuit/fold.gif) 1280 × 720 |
 | <a href="images/circuit/chord.gif"><img src="images/circuit/chord.gif" width="300"></a> | Idea 8. A chord taken apart: a Fourier transform turns the sum of many tones into a list of distances, in cells of 0.57 m that the sweep's width sets. | [MP4](slides/chord.mp4)<br>[GIF](images/circuit/chord.gif) 1280 × 720 |
 
 ## 2b. The circuit as a design: how the method becomes electronics

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""The second tutorial's films: python3 tutorial/anim_circuit.py [whole air first mixer delay arrow wander lock bits chord sum]  -> docs/images/circuit/<name>.gif and docs/slides/<name>.mp4 (a minute each).
+"""The second tutorial's films: python3 tutorial/anim_circuit.py [whole air first mixer delay arrow wander lock bits fold chord sum]  -> docs/images/circuit/<name>.gif and docs/slides/<name>.mp4 (a minute each).
 One film for each idea that a reader needs who meets these techniques for the first time: the air as a delay line; amplify first; a mixer multiplies; one distance, one pitch; two mixers
-make an arrow; a loop makes the sweep exact; from volts to numbers; a chord taken apart. Where a wave is drawn slower than it is, or made up for the picture, the film says so.
+make an arrow; a loop makes the sweep exact; from volts to numbers; why a filter comes before the converter; a chord taken apart. Where a wave is drawn slower than it is, or made up for the picture, the film says so.
 The numbers are tutorial/circuit_numbers.py's, as in the stills of fig_circuit.py. COMPUTED, NOT MEASURED."""
 import math
 import os
@@ -461,6 +461,74 @@ def bits(frames=150):
         show(1.0, n, e, dd["raw"] + (dd["kept"] - dd["raw"]) * e, "3  What is left is slow, so one measurement in %d describes it. %.1f megabytes a second go to the recorder." % (one_in, dd["kept"]))
     plt.close(fig)
     D.gif("bits", out, fps=12, colours=64, dither="none", hold=36, folder=OUT)
+    return out
+
+
+def fold(frames=230):
+    """Why a filter comes before the converter: a wave of 47 MHz, measured 50 million times a second, gives the very numbers that one of 3 MHz gives. The upper picture has
+    the wave, the measurements, and the slowest wave that fits them; the lower one the ruler of frequencies, folded in the middle. All three are computed as drawn; nothing is made up."""
+    fs, f0, f1 = 50.0, 3.0, 47.0                          # MHz
+    down = N.before_converter(f1 * 1e6)                   # dB, both boards' filters
+    n = 25
+    ts = np.arange(n) / fs                                # microseconds
+    tf = np.linspace(0, ts[-1], 2600)
+    fig = plt.figure(figsize=(12.8, 7.2), dpi=D.DPI)
+    G.head(fig, "Two waves, one row of measurements: why the filter comes first",
+           "A converter sees the voltage only at its own instants, here every 20 ns. What the voltage did in between, nobody will ever know.", x=0.03,
+           foot="computed: both waves and every dot are drawn as they are")
+    state = fig.text(0.03, 0.845, "", fontsize=13, weight="semibold", color=ECHO, va="center")
+    a = fig.add_axes((0.065, 0.405, 0.91, 0.385))
+    a.set_xlim(-0.004, ts[-1] + 0.004), a.set_ylim(-1.25, 1.25), a.set_yticks([])
+    a.set_xlabel("time, \u00b5s", labelpad=1), a.set_ylabel("voltage")
+    a.axhline(0, color=LINE_, lw=0.8, zorder=0)
+    wave, = a.plot([], [], color=TONE, lw=1.7, zorder=2)
+    guess, = a.plot([], [], color=ECHO, lw=3.2, alpha=0.75, zorder=3)
+    dots = a.scatter(ts, np.zeros(n), s=62, color=BITS, zorder=5, linewidths=0)
+    # the ruler
+    b = fig.add_axes((0.065, 0.10, 0.91, 0.205))
+    b.set_xlim(0, fs), b.set_ylim(0, 1), b.set_yticks([])
+    for s in ("left", "right", "top"):
+        b.spines[s].set_visible(False)
+    b.set_xlabel("frequency, MHz", labelpad=1)
+    lo, hi = 0.22, 3.12                                   # what echoes make
+    b.axvspan(lo, hi, 0, 0.92, color="#fde3d0", lw=0), b.text(hi + 0.4, 0.80, "where echoes are", fontsize=11, color=SOFT, va="center")
+    b.axvline(fs / 2, 0, 0.92, color=LINE_, lw=1.4, ls=(0, (4, 3)))
+    b.text(fs / 2, 0.80, "half the converter's rate ", fontsize=11, color=SOFT, ha="right", va="center")
+    true_, = b.plot([], [], "o", ms=15, color=TONE, zorder=4)
+    seems, = b.plot([], [], "o", ms=15, color=ECHO, zorder=5)
+    t_true = b.text(0, 0.50, "", fontsize=12.5, weight="semibold", color=INK, va="center")
+    t_seem = b.text(0, 0.18, "", fontsize=12.5, weight="semibold", color=INK, va="center")
+    out = []
+
+    def show(f, words, amp=1.0, echo=0.0):
+        """f: the wave's true frequency; amp: how much of it reaches the converter; echo: a real echo of 3 MHz beside it, scene 4."""
+        app = abs(f - fs * round(f / fs))
+        real = lambda x: echo * np.cos(2 * math.pi * f0 * x + 0.9)      # noqa: E731
+        wave.set_data(tf, amp * np.cos(2 * math.pi * f * tf) + real(tf))
+        guess.set_data(tf, amp * np.cos(2 * math.pi * app * tf) + real(tf))
+        dots.set_offsets(np.c_[ts, amp * np.cos(2 * math.pi * f * ts) + real(ts)])
+        true_.set_data([f], [0.50]), seems.set_data([app], [0.18])
+        true_.set_alpha(max(amp, 0.12))
+        side = f > fs * 0.62
+        t_true.set_position((f - 0.8 if side else f + 0.8, 0.50)), t_true.set_ha("right" if side else "left")
+        t_true.set_text("the wave: %.0f MHz" % f if amp > 0.5 else "%.0f MHz: %.0f dB down, a thousandth is left" % (f, down))
+        t_seem.set_position((app + 0.8, 0.18)), t_seem.set_text("the dots say: %.0f MHz" % app if amp > 0.5 else "the echo alone")
+        state.set_text(words)
+        out.append(D.shot(fig))
+
+    k1, k2, k3 = 26, 120, 44
+    for _ in range(k1):
+        show(f0, "1  A slow wave, 3 MHz: some seventeen measurements in every turn. The dots leave no doubt what it was.")
+    for f in np.linspace(f0, f1, k2):
+        show(f, "2  Now it speeds up. Below 25 MHz the dots keep up with it." if f <= fs / 2 else
+             "2  Above 25 MHz it turns more than halfway from dot to dot, and the slowest wave that fits them slows down again.")
+    for _ in range(40):
+        show(f1, "3  At 47 MHz every dot is where 3 MHz put it. No arithmetic can tell them apart now: this would be an echo that is not there.")
+    for m in np.linspace(0, 1, k3):
+        e = 0.5 - 0.5 * math.cos(math.pi * m)
+        show(f1, "4  So a filter stands in front of the converter: it takes away what is fast before it is measured, and leaves the echoes.", amp=1 - e * (1 - 10 ** (-down / 20)), echo=0.8 * e)
+    plt.close(fig)
+    D.gif("fold", out, fps=12, colours=64, dither="none", hold=36, folder=OUT)
     return out
 
 
@@ -1171,7 +1239,7 @@ def add_up(frames=186):
     return out
 
 
-ALL = dict(whole=whole, air=air, first=first, mixer=mixer, delay=delay, arrow=arrow, wander=wander, lock=lock, bits=bits, chord=chord, sum=add_up)
+ALL = dict(whole=whole, air=air, first=first, mixer=mixer, delay=delay, arrow=arrow, wander=wander, lock=lock, bits=bits, fold=fold, chord=chord, sum=add_up)
 
 if __name__ == "__main__":
     for n in sys.argv[1:] or ALL:

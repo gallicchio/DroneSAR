@@ -45,8 +45,8 @@ whether each is still needed; `~/pcbs/CONSIGNMENT.md` gathers them with those of
 
 | part | a board | buy | why not from JLCPCB | from |
 |---|---|---|---|---|
-| HMC431LP4ETR | 1 | 3 | 2 in stock | DigiKey, $29.99; Newark had 37 |
-| ADL5380ACPZ-R7 | 2 | 5 | none free (2026-12-28; 3 on 2026-12-26) | DigiKey, $17.96; from 10 $14.27, so ten cost less than eight. CostasLink-FMC's rev C takes 3 of the same: one purchase could serve both |
+| HMC431LP4ETR | 1 | 3 | 2 in stock until 2026-12-28; 26 that evening, at $66.39 each: the way out if the parcel is late | DigiKey, $29.99; Newark had 37 |
+| ADL5380ACPZ-R7 | 2 | 5 | 1 free (2026-12-28 in the evening; none that morning, 3 on 2026-12-26) | DigiKey, $17.96; from 10 $14.27, so ten cost less than eight. CostasLink-FMC's rev C takes 3 of the same: one purchase could serve both |
 | HHM1907B1 | 4 | 12 | 7 in stock, 6 free | DigiKey, $0.22 from 10 |
 | Amphenol 132322 | 4 | 10 | soldered by hand (2026-12-24): they stand past two adjacent edges, where JLCPCB rails two opposite ones, and they had 1 | Digi-Key ACX1652-ND: $10.49, from 10 $8.92, from 50 $7.96 (2026-12-26, asked by BenchRF, which takes 76: buy together) |
 | Laird BMI-S-205-F and its cover -C | 2 | 6 | soldered by hand after the first tests | DigiKey, about $1.90 the pair |
