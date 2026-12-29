@@ -95,8 +95,11 @@ Worse by the same amount everywhere inside 300 kHz: the clock. A hump near 300 k
 oscillator: the monitor converter shows a third of the tuning voltage, which must stay between 2.2 and 5.6 V. It is
 filtered; the live voltage is on the inner pad of R5311, with the cover off.
 **If lock depends on how the board was powered up**, and the tuning voltage sits at its upper rail when it fails (the converter reads 2.8 V and more), the
-synthesizer's RF input is starved: it asks -5 to +5 dBm and gets -0.1 typical, but -7 with the oscillator, the buffer and the filter all at their minimums,
-and less at the rail, where the buffer has less gain. R501 (115 ohm, beside the synthesizer) to 68 ohm gives 2.5 dB more there for 0.4 dB less elsewhere.
+synthesizer's RF input is starved: it asks -5 to +5 dBm and gets +0.6 typical at the top of the sweep, but -6 with the oscillator, the buffer and the filter all at their minimums
+and hot, and -8 at the rail, where the buffer has 2.75 dB less gain (`sim/tolerance.py`). R501 (91 ohm since 2026-12-28, beside the synthesizer) to 68 ohm gives 1.6 dB more there for 0.4 dB less elsewhere.
+**Why it would start at a rail:** until the synthesizer is written its pump is off, and the op amp's own input current (60 nA typical, of either sign) moves the loop filter's 4.7 nF by 13 V and more a second;
+nothing else holds that node. The lower rail is safe (a starved divider there pushes upward, into the band), the upper is not. Not tried, and it needs no part: write the pump's polarity inverted with a
+frequency above the band for a millisecond before each lock, so that the loop always comes from below.
 
 **4b. The spur beside a boundary.** No data sheet gives this number and one check of the design waits for it. Set 5800 MHz plus 50 kHz, then plus 100, 200 and 500 kHz, 1 and 2 MHz,
 and at each read the line that stands that far from the carrier, in dBc. Then the same beside 5700 and 5900 MHz, and beside 5750 MHz (a harmonic of the 50 MHz clock that is not a
@@ -104,7 +107,7 @@ multiple of the doubled one). Inside 300 kHz the lines should be equal and, by o
 `sim/boundary_spurs.py`, which says what it does to an image: at -40 dBc, nothing in one sweep, and lines some 20 dB over the noise in the Doppler spectrum of a whole pass unless the
 start frequency is one of the quiet ones. Stronger than -30 dBc: halve the loop's width (three values: R302 300 ohm, C302 18 nF, C303 330 pF), which costs 9 us of settling.
 
-**5. The sweep.** 5655 to 5920 MHz in 1 ms. On the analyzer a flat top 265 MHz wide, 0.6 dB or less from end to end.
+**5. The sweep.** 5655 to 5920 MHz in 1 ms. On the analyzer a flat top 265 MHz wide, falling by 0.9 dB from the bottom to the top (the buffer's own curve: 0.8 to 1.0; more than 1.2 dB is worth a look).
 **The first sweep is made with the synthesizer's two ramp limits wide open** (`Sweep(low_hz=None)` in `firmware/dronesar_head/lmx2491.py`),
 at the SYN jack with the amplifier off, and its ends are read on the analyzer. Then the limits (5652 and 5922 MHz) are written and
 the same picture must stay. The data sheet does not say from where a limit is counted. Read one way the registers are right; read the

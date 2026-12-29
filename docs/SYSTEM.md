@@ -74,10 +74,10 @@ target, cured with a loop of 60 kHz. Ours is 290 kHz, and until the review of 20
 |---|---|
 | oscillator | +2 dBm |
 | after the 6 dB pad and the buffer | +17.5 dBm, where the buffer begins to compress at the top of the sweep. That only steadies the level |
-| into the synthesizer's own input | +0.5 dBm; it takes -5 to +5 |
-| to the transmitter, after the first splitter | +9.5 dBm |
+| into the synthesizer's own input | +1.9 dBm by this plan, +0.6 at the top of the sweep with the buffer's own curve (`sim/tolerance.py`); it takes -5 to +5. R501 is 91 ohm since 2026-12-28 (115 before, 1.3 dB less): it centres the parts' spread in that window |
+| to the transmitter, after the first splitter | +9.2 dBm |
 | at each mixer's oscillator input | +2 dBm (specified at 0) |
-| at the antenna jack, attenuator at 0, 4, 8 and 31.75 dB | 0.6 W, 250 mW, 100 mW, 0.4 mW |
+| at the antenna jack, attenuator at 0, 4, 8 and 31.75 dB | 0.57 W, 236 mW, 94 mW, 0.4 mW. **A typical board at the bottom of the sweep**: the buffer's gain falls 0.9 dB to the top, and boards differ by more (`sim/tolerance.py`: 18 to 26 dBm at 4 dB for 90 of 100), so each board's setting comes from its own measurement |
 
 | receiver, jack to mixer output | |
 |---|---|

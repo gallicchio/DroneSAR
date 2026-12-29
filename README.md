@@ -428,7 +428,7 @@ the error is 0.03 kHz rms of 265,000. What that leaves beside a reflector at 300
 **Out.** The oscillator gives 1.6 mW. A 6 dB pad comes first, so that whatever is reflected further on cannot pull the oscillator's frequency. The buffer is driven up to where it
 starts to flatten, on purpose: a sweep has one size, so nothing is lost, and its output then hardly moves when the oscillator's does. Splitters and pads follow, of plain resistors: each
 loses 6 dB, but they are flat over the whole band, they are three small parts, and they keep every stage from seeing the next one's reflections. The attenuator sets the power in
-steps of 0.25 dB, and the amplifier adds 32 dB: 0.6 W at most, 250 mW with 4 dB set, 100 mW with 8.
+steps of 0.25 dB, and the amplifier adds 32 dB: 0.6 W at most, 240 mW with 4 dB set, 95 mW with 8.
 
 **Back.** The echo of a 30 cm corner reflector at 300 m is 0.13 pW. The first amplifier decides how well it is heard: 21.6 dB of gain with 0.9 dB of noise of its own, so that the
 mixer behind it, which adds thirty times as much noise of its own, hardly counts. The filter before that amplifier costs 0.6 dB and is worth it: without it every Wi-Fi network at 5.2 GHz would be amplified too.
@@ -474,7 +474,7 @@ The echo's own arm is 600 m longer and nothing cancels there, but the echo is so
 
 Anyone who has built a homodyne detector, or a correlator fed from one local oscillator, knows this arrangement: noise common to both arms drops out, and what remains grows with the
 square of the difference in delay. Here it says how good the antennas must be. With the mixer's own dislike of a strong signal beside a weak one counted in
-([`sim/level_plan.py`](sim/level_plan.py)), the receiver's 2.9 dB becomes 3.3 at 100 mW, 3.8 at 250 mW and 4.9 at 0.6 W: **the isolation between the panels has to be the power in dBm
+([`sim/level_plan.py`](sim/level_plan.py)), the receiver's 2.9 dB becomes 3.3 at 100 mW, 3.8 at 250 mW and 4.8 at 0.6 W: **the isolation between the panels has to be the power in dBm
 and 32 dB more**, and even then the transmitter costs 1.1 dB of sensitivity. That one line is why the pod has a fence, and why the first flights use a quarter of a watt and not all the amplifier has.
 
 ### 6. One clock for everything

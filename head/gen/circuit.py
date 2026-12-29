@@ -189,7 +189,9 @@ def synthesizer(c):
     pad(c, 20, "VCO", "BUF_IN", "150R", "37R4")
     amplifier(c, "U4", "BUF_IN", "BUF_OUT")
     c.add("FL1", lib.bpf(), IN="BUF_OUT", GND="GND", OUT="SYN")
-    c.two("R501", R("115R"), "SYN", "FIN_T")                # about 0 dBm into the synthesizer, which takes -5 to +5 (sim/level_plan.py)
+    # +0.6 dBm into the synthesizer, which takes -5 to +5. 115 ohm until 2026-12-28 gave -0.7: the parts' spread (11 dB wide, sim/tolerance.py) then sat 2 dB low in the window,
+    # and lower still at the upper rail, where an unlocked loop ends and the buffer has 2.75 dB less gain. 91 ohm centres it and costs the mixers and the transmitter 0.27 dB.
+    c.two("R501", R("91R"), "SYN", "FIN_T")
     c.two("R502", R("49R9"), "FIN_T", "GND")
     c.two("C501", C("100p"), "FIN_T", "FIN")
     c.two("C502", C("100p"), "FIN_N", "FIN_R")              # the other half of its input sees about what the first does (data sheet, pins 4 and 5)

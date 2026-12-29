@@ -5,7 +5,7 @@
 		(date "2026-12-26")
 		(tool "Eeschema 10.0.7")
 		(textvar
-			(name "DATE") "2026-12-24")
+			(name "DATE") "2026-12-26")
 		(textvar
 			(name "REV") "A")
 		(sheet
@@ -2640,11 +2640,9 @@
 		)
 		(comp
 			(ref "R501")
-			(value "115R")
+			(value "91R")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
-				(field
-					(name "LCSC") "C7467414")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
 				(field
@@ -2658,10 +2656,6 @@
 				(lib "DroneSAR-C")
 				(part "R")
 				(description "Resistor")
-			)
-			(property
-				(name "LCSC")
-				(value "C7467414")
 			)
 			(property
 				(name "Sheetname")

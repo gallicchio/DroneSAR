@@ -28,7 +28,7 @@ def par(*r):
 
 
 LNA_P1 = 17.5                       # QPL9503, dBm at 5.9 GHz, off its curve: 20 at 5 GHz, 18 at 5.8, 17.1 at 6
-FIN_TAP, FIN_SHUNT, JACK_TAP = 115.0, 49.9, 270.0
+FIN_TAP, FIN_SHUNT, JACK_TAP = 91.0, 49.9, 270.0
 
 
 def tap(jack):
@@ -45,7 +45,7 @@ SYNTH = [
     ("6 dB pad", -6.0, None, None, "three 0402 resistors; isolates the VCO from its load (pulling 9 MHz pp)"),
     ("buffer, QPL9503", 21.6, LNA_P1, 30.0, "data sheet: gain at 5.5 GHz, P1dB at 5.9 read off its curve (18 at 5.8)"),
     ("band-pass, DEA165538BT-2263A1", -0.6, None, 31.0, "data sheet: 0.63 typ, 5150-5925 MHz"),
-    ("taps to the synthesizer and the bench jack", TAPS_DB, None, None, "computed: 115 ohm into 49.9 beside a 50 ohm pin; jack open"),
+    ("taps to the synthesizer and the bench jack", TAPS_DB, None, None, "computed: 91 ohm into 49.9 beside a 50 ohm pin; jack open"),
     ("resistive splitter", -6.0, None, None, "three 16.5 ohm; loses 6 dB, needs no quarter waves"),
 ]
 LO = [
