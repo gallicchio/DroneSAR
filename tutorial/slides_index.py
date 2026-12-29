@@ -58,6 +58,7 @@ PARTS = [
     ]),
     ("2c. The whole chain, tried on a model before it is built", "README.md#8-the-whole-chain-tried-before-it-is-built", [
         ("twin", "The first tutorial's farm through a model of the circuit as designed, read back from the recorder's own file: the same image. And why: one sweep at the converter on one axis, with the leakage, the filters, the echoes and the noise each in its place."),
+        ("circuit/sum", "Why an echo under the noise in every sample is still seen: added in step, echoes grow as N and noise as the square root of N. 12 million samples, 71 dB; the same data averaged as powers, as a radiometer would, shows a bump of 3 dB."),
         ("twin_cases", "The same farm eight ways: at 300 m and at 1 km, with 100 and 250 mW, with the panels 57 dB apart as computed and only 45."),
     ]),
     ("3. The board: how the circuit becomes copper", "README.md#how-the-board-is-made-for-it", [

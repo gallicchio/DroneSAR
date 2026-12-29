@@ -562,6 +562,21 @@ off. The farm stands at 530 kHz, where the gain is level, and the FPGA keeps the
 converter, under the noise in every single sample, and still makes an image: the noise is larger than a step, so the rounding loses nothing, and twelve million samples are
 added in step.
 
+[![The sum for one distance, arrow by arrow: the echo's arrows in a row, the noise's at random; and the echoes by distance as sweeps are added, in step and as averaged powers](docs/images/circuit/sum.gif)](docs/slides/sum.mp4)
+
+**For a first meeting with adding in step.** An echo that is weaker than the noise is not lost, as long as its phase is known. Take the far flight, and beside the 30 cm
+reflector put one of 9.5 cm, which sends back a hundredth as much. In each sample that small echo is 36 dB under the receiver's noise: drawn as arrows, its arrow is
+61 times shorter than the noise's. A sweep is 3333 samples. Add them, each turned back by the phase the tone would have for one distance, which is all a Fourier
+transform does. The echo's arrows now point one way and lie end to end. The noise's arrows point anywhere, and 3333 steps at random end only about 58 away. In power
+that is 35 dB: after one sweep the small echo is level with the noise, still lost. Then the same again along the track, 3636 sweeps, each turned back by the phase its
+place gives, which is the first tutorial's sum: 36 dB more. That makes 12 million samples and 71 dB, and the echo that began 36 dB under the noise stands 35 dB over it.
+
+The grey curve is the same data with the phase thrown away and the powers averaged, as a radiometer must do with a signal that is noise itself. Averaging makes the
+noise smoother but no lower, and the same echo is then 3 dB on a level floor. Keeping the phase is what the second tutorial's circuit is for: one oscillator, one
+clock, two mixers.
+
+*Simulated samples and a plain sum. The windows that keep a strong echo from spilling over its neighbours, and the edges of the beam, give a few dB of it back.*
+
 - **What the model says to measure first** is the isolation between the two panels. Here it is the computed 57 dB. Were it 45 dB, the synthesizer's noise on the leakage would
   be half of all noise and the receiver 3 dB worse at 100 mW; more power would then buy little
   ([the eight cases](docs/images/twin_cases.png), [`processing/README.md`](processing/README.md)).
@@ -711,7 +726,8 @@ Most of this radar is something you already own under another name. The numbers 
 - **The scene is deep in the near field of the aperture.** For 40 m of track the far field begins at 62 km, and the farm is 300 m away. So there is no single Fourier transform from
   what was recorded to the image: the sum is done spot by spot, each with its own curved phase ([step 6](#6-adding-up-with-the-phase)). It is the w-term, taken to its limit.
 - **Autofocus is self-calibration.** Both find one unknown phase for each element from the scene itself: there for each antenna, here for each sweep, since the drone was not quite where it was thought to be.
-- **The integration is coherent.** A radiometer gains as the square root of the number of samples. Here the signal has a known phase, so 3636 sweeps give 36 dB, the whole factor.
+- **The integration is coherent.** A radiometer gains as the square root of the number of samples. Here the signal has a known phase, so 3636 sweeps give 36 dB, the whole factor
+  ([a film of both, on the same samples](#8-the-whole-chain-tried-before-it-is-built)).
 - **The receiver in your units**: a noise figure of 2.9 dB is a receiver temperature of 280 K. The antenna looks at ground at 290 K, so the system is at 570 K, and a receiver with no noise at all
   would win 2.9 dB at most. Cooling is not where the decibels are: at 250 mW the transmitter's leakage alone adds 0.9 dB ([section 5 of the second tutorial](#5-an-interferometer-with-unequal-arms)), as much as the first amplifier.
 - **Polarimetry** is the 2 by 2 scattering matrix, with phases, where yours is usually the Stokes parameters of what arrives. And the radar is its own interference: it shares its band with wireless networks, and

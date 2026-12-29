@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The second tutorial's films: python3 tutorial/anim_circuit.py [whole air first mixer delay arrow wander lock bits chord]  -> docs/images/circuit/<name>.gif and docs/slides/<name>.mp4 (a minute each).
+"""The second tutorial's films: python3 tutorial/anim_circuit.py [whole air first mixer delay arrow wander lock bits chord sum]  -> docs/images/circuit/<name>.gif and docs/slides/<name>.mp4 (a minute each).
 One film for each idea that a reader needs who meets these techniques for the first time: the air as a delay line; amplify first; a mixer multiplies; one distance, one pitch; two mixers
 make an arrow; a loop makes the sweep exact; from volts to numbers; a chord taken apart. Where a wave is drawn slower than it is, or made up for the picture, the film says so.
 The numbers are tutorial/circuit_numbers.py's, as in the stills of fig_circuit.py. COMPUTED, NOT MEASURED."""
@@ -1034,7 +1034,144 @@ def wander(frames=168):
     return out
 
 
-ALL = dict(whole=whole, air=air, first=first, mixer=mixer, delay=delay, arrow=arrow, wander=wander, lock=lock, bits=bits, chord=chord)
+def add_up(frames=186):
+    """Why an echo that is under the noise in every sample still makes an image: what is added in step grows as the number added, noise as its square root.
+    Simulated samples of this radar's far flight (1 km, 100 mW): the tutorial's 30 cm corner and one of a hundredth of its echo, in noise of the receiver's size.
+    Left: the sum for the small one's distance, arrow by arrow: first the samples of one sweep, then sweep on sweep. Right: one sweep's samples, and the echoes by
+    distance, added in step and (grey) averaged as powers, the phase thrown away. Each echo sits exactly on one cell of distance, so a plain sum gains N exactly."""
+    sn = N.sum_numbers()
+    fs, ns, m, per, small, far = sn["fs"], sn["ns"], sn["sweeps"], sn["per"], sn["small"], 1000.0
+    cell = R.C / (2 * R.K * ns / fs)                       # m of distance for one cell of the sum over a sweep
+    nb, b_big, b_small = 212, 70, 141                      # cells shown; where the two stand
+    r0 = far - b_big * cell
+    k0 = int(round(SLOPE * r0 / (fs / ns)))
+    rng = np.random.default_rng(11)
+    n_ = np.arange(ns)
+    E = np.exp(-2j * math.pi * np.outer(n_, k0 + np.arange(nb)) / ns).astype(np.complex64)
+    tone = sum(10 ** (lv / 20) * np.exp(2j * math.pi * (k0 + b) * n_ / ns) for lv, b in ((per, b_big), (small, b_small))).astype(np.complex64)
+    prof = np.empty((m, nb), np.complex64)
+    first_sweep = None
+    for i in range(0, m, 404):
+        k = min(404, m - i)
+        s = ((rng.standard_normal((k, ns)) + 1j * rng.standard_normal((k, ns))) / math.sqrt(2)).astype(np.complex64) + tone
+        if first_sweep is None:
+            first_sweep = s[0].copy()
+        prof[i:i + k] = s @ E / math.sqrt(ns)              # noise: 1 in every cell; an echo: its size in a sample times sqrt(ns)
+    coh = np.cumsum(prof.astype(np.complex128), 0)
+    pw = np.cumsum(np.abs(prof.astype(np.complex128)) ** 2, 0)
+    a1 = 10 ** (small / 20)                                # the small echo's arrow in one sample, against noise of 1
+    A = a1 * math.sqrt(ns)                                 # and in one sweep
+    walk1 = np.concatenate([[0], np.cumsum(first_sweep * E[:, b_small])])
+    walk2 = np.concatenate([[0], coh[:, b_small]])
+    dist = r0 + cell * np.arange(nb)
+
+    fig = plt.figure(figsize=(12.8, 7.2), dpi=D.DPI)
+    G.head(fig, "Under the noise in every sample, and still seen: adding in step",
+           "An echo keeps its phase from one sample to the next, and noise does not. N echoes added are N times one. N noises added are only \u221aN times one.", x=0.03)
+    state = fig.text(0.03, 0.853, "", fontsize=12.5, weight="semibold", color=ECHO, va="center")
+    a = fig.add_axes((0.04, 0.085, 0.385, 0.685))
+    a.set_aspect("equal", adjustable="box")
+    a.set_xticks([]), a.set_yticks([])
+    for sp in a.spines.values():
+        sp.set_visible(False)
+    path, = a.plot([], [], color=INK, lw=1.1, alpha=0.85, zorder=3)
+    end, = a.plot([], [], "o", color=INK, ms=6, zorder=5)
+    straight, = a.plot([], [], color=ECHO, lw=3.2, solid_capstyle="round", zorder=4)
+    th = np.linspace(0, 2 * math.pi, 181)
+    ring, = a.plot([], [], color=SOFT, lw=1.3, ls=(0, (4, 3)), zorder=2)
+    a.plot([0], [0], "+", color=SOFT, ms=9, zorder=1)
+    count = a.text(0.03, 0.965, "", fontsize=13, weight="semibold", color=INK, transform=a.transAxes, va="top")
+    sizes = a.text(0.03, 0.905, "", fontsize=11, color=SOFT, transform=a.transAxes, va="top")
+    a.text(0.03, 0.115, "the echo alone: every arrow the same way", fontsize=10.3, color=ECHO, transform=a.transAxes, weight="semibold")
+    a.text(0.03, 0.072, "noise alone would end near this circle", fontsize=10.3, color=SOFT, transform=a.transAxes)
+    a.text(0.03, 0.029, "what is measured: both", fontsize=10.3, color=INK, transform=a.transAxes)
+    fig.text(0.04, 0.79, "The sum for the small reflector's distance, arrow by arrow", fontsize=11.5, color=INK, weight="semibold", va="bottom")
+
+    b = fig.add_axes((0.485, 0.60, 0.495, 0.16))
+    show_n = 150
+    b.plot(np.arange(show_n), first_sweep.real[:show_n], color=BITS, lw=1.0, marker="o", ms=2.6)
+    b.plot(np.arange(show_n), (a1 * np.exp(2j * math.pi * 0.031 * np.arange(show_n))).real, color=ECHO, lw=2.2)
+    b.set_xlim(0, show_n - 1), b.set_ylim(-2.6, 2.6), b.set_yticks([]), b.set_xticks([])
+    b.axhline(0, color=LINE_, lw=0.8, zorder=0)
+    fig.text(0.485, 0.79, "One sweep's first %d samples of %d" % (show_n, ns), fontsize=11.5, color=INK, weight="semibold", va="bottom")
+    fig.text(0.98, 0.79, "the small echo, to the same scale", fontsize=10.5, color=ECHO, weight="semibold", va="bottom", ha="right")
+
+    c = fig.add_axes((0.485, 0.105, 0.495, 0.385))
+    c.set_xlim(dist[0], dist[-1]), c.set_ylim(-47, 50)
+    c.set_yticks([-40, -20, 0, 20, 40])
+    c.set_xlabel("distance, m"), c.set_ylabel("dB over one sweep's noise")
+    c.axhline(0, color=LINE_, lw=0.9, zorder=0)
+    title_c = fig.text(0.485, 0.508, "", fontsize=11.5, color=INK, weight="semibold", va="bottom")
+    grey, = c.step([], [], where="mid", color=BITS, lw=1.5, zorder=3)
+    orange, = c.step([], [], where="mid", color=ECHO, lw=1.9, zorder=4)
+    lab_o = c.text(0.985, 0.955, "", fontsize=10.5, color=ECHO, weight="semibold", transform=c.transAxes, ha="right", va="top")
+    lab_g = c.text(0.985, 0.875, "", fontsize=10.5, color=BITS, weight="semibold", transform=c.transAxes, ha="right", va="top")
+    marks = [c.text(dist[b_big], 0, "", fontsize=10, color=INK, ha="center", va="bottom"), c.text(dist[b_small], 0, "", fontsize=10, color=INK, ha="center", va="bottom", linespacing=1.15)]
+    readout = c.text(0.015, 0.955, "", fontsize=12.5, weight="semibold", color=INK, transform=c.transAxes, va="top", linespacing=1.3)
+    out = []
+
+    def walk(w, n, amp, unit):
+        lim = 1.22 * max(n * amp, 1.9 * math.sqrt(max(n, 1)), np.abs(w[:n + 1]).max(), 2.5)
+        a.set_xlim(-0.52 * lim, 1.08 * lim), a.set_ylim(-0.8 * lim, 0.8 * lim)
+        path.set_data(w[:n + 1].real, w[:n + 1].imag)
+        end.set_data([w[n].real], [w[n].imag])
+        straight.set_data([0, n * amp], [0, 0])
+        ring.set_data(math.sqrt(n) * np.cos(th), math.sqrt(n) * np.sin(th))
+        count.set_text("%d %s added" % (n, unit if n > 1 else unit[:-1]))
+        f = lambda v: "%.1f" % v if v < 9.95 else "%.0f" % v                # noqa: E731
+        sizes.set_text("the echo's part: %s long  \u00b7  the noise's: about %s" % (f(n * amp), f(math.sqrt(n))))
+
+    def profile(n):
+        if not n:
+            grey.set_data([], []), orange.set_data([], [])
+            for t_ in (lab_o, lab_g, readout, *marks):
+                t_.set_text("")
+            title_c.set_text("Echoes by distance: when the first sweep is added up")
+            return
+        co = 10 * np.log10(np.abs(coh[n - 1] / n) ** 2 + 1e-9)
+        grey.set_data(dist, 10 * np.log10(pw[n - 1] / n))
+        orange.set_data(dist, co)
+        title_c.set_text("Echoes by distance: %d %s" % (n, "sweep" if n == 1 else "sweeps added"))
+        lab_o.set_text("added in step" if n > 1 else "")
+        lab_g.set_text("powers averaged, the phase thrown away" if n > 1 else "")
+        marks[0].set_text("corner, 30 cm"), marks[0].set_y(per + 10 * math.log10(ns) + 3)
+        marks[1].set_text("a hundredth\nof its echo"), marks[1].set_y(11)
+        over = small + 10 * math.log10(ns) + 10 * math.log10(n)
+        readout.set_text("the small echo:\nlevel with the noise" if n == 1 else "the small echo, in step:\n%+.0f dB over the noise" % over)
+
+    def shot(text):
+        state.set_text(text)
+        out.append(D.shot(fig))
+
+    n1, n2, n3, n4 = 18, 44, 14, 78
+    n5 = frames - n1 - n2 - n3 - n4
+    profile(0)
+    for _ in range(n1):
+        walk(walk1, 1, a1, "samples")
+        shot("1  One sweep is %d samples. In each, the small echo is %.0f dB under the noise: an arrow a sixtieth as long as the noise's." % (ns, -small))
+    for k in range(n2):
+        n = max(1, int(round(ns ** ((k + 1) / n2))))
+        walk(walk1, n, a1, "samples")
+        shot("2  Add them, each turned back by the tone's phase for that distance. Echo: %d arrows in a row. Noise: %d arrows at random, %d long." % (
+            ns, ns, round(math.sqrt(ns))))
+    profile(1)
+    for _ in range(n3):
+        walk(walk1, ns, a1, "samples")
+        shot("3  After one whole sweep the two are level (%+.1f dB). The 30 cm corner stands out already; the small one is lost among the noise." % (small + 10 * math.log10(ns)))
+    for k in range(n4):
+        n = max(1, int(round(m ** (k / (n4 - 1)))))
+        walk(walk2, n, A, "sweeps")
+        profile(n)
+        shot("4  Now sweep on sweep, each turned back by the phase its place on the track gives. The straight part grows as N, the wander as \u221aN.")
+    for _ in range(n5):
+        shot("5  %d sweeps, %.0f million samples: %.0f dB. From %.0f dB under the noise to %.0f dB over it. Averaged as powers it is a bump of %.0f dB." % (
+            m, m * ns / 1e6, 10 * math.log10(m * ns), -small, small + 10 * math.log10(m * ns), 10 * math.log10(1 + A * A)))
+    plt.close(fig)
+    D.gif("sum", out, fps=12, colours=64, dither="none", hold=36, folder=OUT)
+    return out
+
+
+ALL = dict(whole=whole, air=air, first=first, mixer=mixer, delay=delay, arrow=arrow, wander=wander, lock=lock, bits=bits, chord=chord, sum=add_up)
 
 if __name__ == "__main__":
     for n in sys.argv[1:] or ALL:

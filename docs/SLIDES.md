@@ -87,6 +87,7 @@ are for the questions afterwards.
 | | says | files |
 |---|---|---|
 | <a href="images/twin.png"><img src="images/twin.png" width="300"></a> | The first tutorial's farm through a model of the circuit as designed, read back from the recorder's own file: the same image. And why: one sweep at the converter on one axis, with the leakage, the filters, the echoes and the noise each in its place. | [PNG](images/twin.png) 3200 × 1800 |
+| <a href="images/circuit/sum.gif"><img src="images/circuit/sum.gif" width="300"></a> | Why an echo under the noise in every sample is still seen: added in step, echoes grow as N and noise as the square root of N. 12 million samples, 71 dB; the same data averaged as powers, as a radiometer would, shows a bump of 3 dB. | [MP4](slides/sum.mp4)<br>[GIF](images/circuit/sum.gif) 1280 × 720 |
 | <a href="images/twin_cases.png"><img src="images/twin_cases.png" width="300"></a> | The same farm eight ways: at 300 m and at 1 km, with 100 and 250 mW, with the panels 57 dB apart as computed and only 45. | [PNG](images/twin_cases.png) 3200 × 1800 |
 
 ## 3. The board: how the circuit becomes copper
