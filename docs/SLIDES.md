@@ -14,7 +14,7 @@ headline, and the small print in a corner says what kind of number it shows. **N
 
 **A path through them for a first talk of twenty minutes**, by the names in the tables below: `hero` (what it makes), `whole` (one sweep through the whole radar),
 `air`, `first`, `mixer`, `delay`, `arrow` (the ideas in the order the signal meets them), `walk` and `voxels` (the sum that focuses), `lock`, `bits`, `chord`,
-`twin` (the whole chain on a model: it works on paper), `journey` and `line_wave` (the same as copper), `pod_front` (the thing itself). The stills between them
+`twin` (the whole chain on a model: it works on paper), `journey`, `line_wave` and `walk_in` (the same as copper), `pod_front` (the thing itself). The stills between them
 are for the questions afterwards.
 
 ## 1. The method: how a flight becomes an image
@@ -102,6 +102,7 @@ are for the questions afterwards.
 | <a href="images/board/back.gif"><img src="images/board/back.gif" width="300"></a> | For a first meeting with a ground plane: the current comes back through the plane, spread wide at 100 Hz and as a stripe under the line from a few MHz up. A slot under the line makes it go round: 0.23 nH for 2.8 mm, 1.1 nH for a notch from the edge. | [MP4](slides/back.mp4)<br>[GIF](images/board/back.gif) 1280 × 720 |
 | <a href="images/board/path.png"><img src="images/board/path.png" width="300"></a> | Every block of the diagram, where it stands: to put beside the circuit's page. | [PNG](images/board/path.png) 2560 × 1440<br>[SVG](slides/path.svg) |
 | <a href="images/board/line.png"><img src="images/board/line.png" width="300"></a> | A 50 Ω line is a strip 0.32 mm wide over a ground 0.2 mm below; the wave travels in the glass between. | [PNG](images/board/line.png) 2560 × 1320<br>[SVG](slides/line.svg) |
+| <a href="images/board/walk_in.gif"><img src="images/board/walk_in.gif" width="300"></a> | An echo walks in: its wave on the board's own copper, solved in 3D, through the filter, the first amplifier and the balun to the mixer. For a first meeting with what each part does, and with a signal that is a wave. | [MP4](slides/walk_in.mp4)<br>[GIF](images/board/walk_in.gif) 1280 × 720 |
 | <a href="images/board/opening.png"><img src="images/board/opening.png" width="300"></a> | Where a part sits in a line, the ground under it is cut away: 0.3 dB of every echo won back, found by a 3D field solve. | [PNG](images/board/opening.png) 2560 × 1320<br>[SVG](slides/opening.svg) |
 | <a href="images/board/cans.png"><img src="images/board/cans.png" width="300"></a> | A shield is a cavity: three small ones, each too small to resonate in the band, and not one large one. | [PNG](images/board/cans.png) 2560 × 1320<br>[SVG](slides/cans.svg) |
 | <a href="images/board/heat.png"><img src="images/board/heat.png" width="300"></a> | 8.4 W on a board the size of a playing card: an aluminium plate on the back keeps the amplifier 26 °C cooler. | [PNG](images/board/heat.png) 2560 × 1320 |
@@ -118,8 +119,8 @@ are for the questions afterwards.
 | <a href="slides/head_back.png"><img src="slides/head_back.png" width="300"></a> | Its back: ground, and the connector to the digitizer. | [PNG](slides/head_back.png) 2400 × 1480 |
 | <a href="slides/stack_above.png"><img src="slides/stack_above.png" width="300"></a> | The head on the digitizer on a Raspberry Pi 5. | [PNG](slides/stack_above.png) 2400 × 1631 |
 | <a href="slides/stack_apart.png"><img src="slides/stack_apart.png" width="300"></a> | The same drawn apart, seen from underneath, with the heat plate between. | [PNG](slides/stack_apart.png) 2400 × 3863 |
-| <a href="slides/pod_front.png"><img src="slides/pod_front.png" width="300"></a> | The pod: the boards between two antenna panels, one to send and one to receive. | [PNG](slides/pod_front.png) 2400 × 1448 |
-| <a href="slides/pod_back.png"><img src="slides/pod_back.png" width="300"></a> | The pod from behind. | [PNG](slides/pod_back.png) 2400 × 1404 |
+| <a href="slides/pod_front.png"><img src="slides/pod_front.png" width="300"></a> | The pod: the boards between two antenna panels, one to send and one to receive. | [PNG](slides/pod_front.png) 2400 × 1447 |
+| <a href="slides/pod_back.png"><img src="slides/pod_back.png" width="300"></a> | The pod from behind. | [PNG](slides/pod_back.png) 2400 × 1402 |
 | <a href="slides/panel_front.png"><img src="slides/panel_front.png" width="300"></a> | One antenna panel drawn apart: four patches, and the slots that feed them. | [PNG](slides/panel_front.png) 2400 × 2048 |
 | <a href="slides/panel_back.png"><img src="slides/panel_back.png" width="300"></a> | The panel from behind: one network of lines for each polarization. | [PNG](slides/panel_back.png) 2400 × 2050 |
 | <a href="slides/pod_flying.png"><img src="slides/pod_flying.png" width="300"></a> | Under a hexacopter that flies sideways, the beams in blue (a sketch). | [PNG](slides/pod_flying.png) 2400 × 1142 |

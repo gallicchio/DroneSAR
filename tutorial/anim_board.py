@@ -169,7 +169,7 @@ def line(frames=150):
     PINK = "#d6336c"
     fig = plt.figure(figsize=(12.8, 7.2), dpi=D.DPI)
     G.head(fig, "A track is a line: the wave runs along it, and where its shape changes, part turns back",
-           "At 5.8 GHz one wavelength on this board is 30 mm. A strip 0.32 mm wide, 0.21 mm above a ground, is a line of 50 ohms: a wave on it meets nothing to turn it back.", x=0.03)
+           "At 5.8 GHz one wavelength on this board is 29 mm. A strip 0.32 mm wide, 0.21 mm above a ground, is a line of 50 ohms: a wave on it meets nothing to turn it back.", x=0.03)
     state = fig.text(0.03, 0.853, "", fontsize=12.5, weight="semibold", color=ECHO, va="center")
     # ---- the line from the side
     s = fig.add_axes((0.125, 0.565, 0.845, 0.215))
@@ -405,7 +405,120 @@ def back(frames=180):
     return out
 
 
-ALL = dict(journey=journey, line=line, back=back)
+def walk_in(turns=30, each=60):
+    """An echo on its way in, on the board's own copper: the voltage between the line and its ground, from the field solved in 3D (tutorial/echo_field.py), one part after another. For a first
+    meeting with a wave on a circuit board, and with what a filter, an amplifier, a balun and a mixer each do to it."""
+    from matplotlib.colors import LinearSegmentedColormap
+    from matplotlib.patches import Rectangle
+    from matplotlib.patheffects import withStroke
+    import echo_field as EF
+    k, n = EF.load(), EF.numbers()
+    x, y, E, along = k["x"], k["y"], k["E"], k["along"]
+    S = FB.shapes()
+    halo = [withStroke(linewidth=3.0, foreground="white")]
+    DOWN = "#27466b"                                         # the other sign: dark, and not one of the diagrams' colours
+    cmap = LinearSegmentedColormap.from_list("ud", [DOWN, "#8fa3ba", "#ffffff", "#f7b98f", ECHO])
+    xl, xr, yt, yb = 73.2, 97.55, 8.95, 14.35
+
+    fig = plt.figure(figsize=(12.8, 7.2), dpi=D.DPI)
+    G.head(fig, "An echo walks in: on this board a signal is a wave, and every part does one thing to it",
+           "The first 24 mm of receiver 1, from above. Colour: the voltage between the copper and the ground plane under it. Slowed down %.0f billion times." % (
+               turns / 12 / n["period"] * 1e12 / 1e9), x=0.03,
+           foot="DroneSAR \u00b7 the copper solved in 3D from the board's own file, the chips from their data sheets; not measured")
+    state = fig.text(0.03, 0.853, "", fontsize=12.5, weight="semibold", color=ECHO, va="center")
+    w = 0.94
+    h = w * 12.8 * (yb - yt) / (xr - xl) / 7.2
+    a = fig.add_axes((0.03, 0.795 - h, w, h))
+    a.set_xlim(xl, xr), a.set_ylim(yb, yt)
+    a.set_xticks([]), a.set_yticks([])
+    a.set_facecolor(FB.BASE)
+    for sp_ in a.spines.values():
+        sp_.set_visible(True), sp_.set_color(FB.EDGE), sp_.set_linewidth(1.4)
+
+    def path(polys):
+        verts, codes = [], []
+        for rings in polys:
+            for r in rings:
+                verts += [tuple(p) for p in r]
+                codes += [FB.Path.MOVETO] + [FB.Path.LINETO] * (len(r) - 2) + [FB.Path.CLOSEPOLY]
+        return FB.Path(verts, codes)
+    cu = S["copper"]
+    for key in cu:
+        if key.startswith("F.Cu") and cu[key]:
+            a.add_patch(FB.PathPatch(path(cu[key]), fc=FB.COPPER if key not in ("F.Cu echo",) else "white", ec="none", zorder=2))
+    rgba = np.zeros((y.size, x.size, 4))
+    im = a.imshow(rgba, extent=(x[0], x[-1], y[-1], y[0]), origin="upper", interpolation="bilinear", zorder=3)
+    a.add_patch(FB.PathPatch(path(cu["F.Cu echo"]), fc="none", ec=INK, lw=1.1, zorder=4))
+    parts = [("FL20", "band filter", None), ("U21", "low-noise\namplifier", None), ("T20", "balun", None), ("U22", "mixer", None)]
+    boxes = {}
+    for ref, name, _ in parts:
+        b = S["parts"][ref]["box"]
+        boxes[ref] = b
+        a.add_patch(Rectangle((b[0], b[1]), b[2] - b[0], b[3] - b[1], fc="white", ec=INK, lw=1.8, zorder=6))
+    names = {}
+    for ref, name, tx, ty in (("FL20", "band filter", 90.75, 10.45), ("U21", "first amplifier", 85.9, 9.75), ("T20", "balun", 80.45, 10.6), ("U22", "mixer", 74.6, 11.77)):
+        names[ref] = a.text(tx, ty, name, fontsize=12.5, weight="semibold", color=INK, ha="center", va="center", zorder=9, path_effects=halo)
+    a.text(97.35, 10.2, "from the antenna", fontsize=12.5, weight="semibold", color=ECHO, ha="right", va="center", zorder=9, path_effects=halo)
+    a.annotate("", xy=(95.55, 9.65), xytext=(97.3, 9.65), arrowprops=dict(arrowstyle="-|>", color=ECHO, lw=2.6), zorder=9)
+    a.plot([87.9, 92.9], [14.0, 14.0], color=INK, lw=2.4, zorder=9), a.text(90.4, 13.78, "5 mm", fontsize=10.5, ha="center", va="bottom", zorder=9, path_effects=halo)
+
+    top = 0.795 - h
+    b = fig.add_axes((0.03, 0.10, w, top - 0.10 - 0.075), sharex=a)
+    b.set_ylim(-1.18, 1.18)
+    b.set_yticks([]), b.set_xticks([])
+    for s in ("left", "right", "top", "bottom"):
+        b.spines[s].set_visible(False)
+    b.axhline(0, color="#c9cdd2", lw=1.0, zorder=1)
+    for ref in boxes:
+        q = boxes[ref]
+        b.axvspan(max(q[0], xl), q[2], color="#eef0f2", lw=0, zorder=0)
+    fig.text(0.03, top - 0.058, "The same wave as a curve: the voltage along the line", fontsize=11.5, color=INK, weight="semibold", va="bottom")
+    scale = 1.0
+    curves = [b.plot([], [], color=c, lw=2.8, zorder=4, solid_capstyle="round")[0] for c in (ECHO, ECHO, DOWN)]
+    tags = [b.text(77.0, 0, s, fontsize=11, weight="semibold", color=c, ha="right", va="center", zorder=6, alpha=0) for s, c in (("one line of the pair", ECHO), ("the other", DOWN))]
+    shrunk = b.text(85.2, -1.08, "after the amplifier drawn %.0f times smaller than it is" % n["gain"], fontsize=10.2, color=SOFT, ha="right", va="center", alpha=0, zorder=6)
+
+    def smooth(v):
+        v = np.clip(v, 0, 1)
+        return v * v * (3 - 2 * v)
+    stops = [97.6, boxes["FL20"][2], boxes["U21"][2], boxes["T20"][2] - 0.4, boxes["U22"][2] - 0.2, 72.0]
+    said = ["1  An echo comes in from the antenna. From crest to crest its wave is %.0f mm on this board: longer than all you see here, but not by much." % n["wave"],
+            "2  The band filter lets 5.15 to 5.93 GHz through and sends the rest back: phones, television, 2.4 GHz Wi-Fi.",
+            "3  The first amplifier makes it %.0f times larger. It stands 12 mm from the jack: whatever is lost before it is lost for good." % n["gain"],
+            "4  The balun makes two waves of one: equally large and always opposite. When one line is up, the other is down.",
+            "5  The mixer takes the difference of the two. The echo counts twice; whatever both lines caught on their way cancels."]
+    out, f = [], 0
+    for s, text in enumerate(said):
+        state.set_text(text)
+        for ref, r in (("FL20", 1), ("U21", 2), ("T20", 3), ("U22", 4)):
+            names[ref].set_color(ECHO if r == s else INK)
+        for i in range(each):
+            # each stage lets the wave past one more part; the first arrives from the right
+            a0, a1 = (97.9, stops[1]) if s == 0 else (stops[s], stops[s + 1])
+            front = a0 + (a1 - 1.0 - a0) * smooth(i / (0.45 * each)) if s < 4 else 72.0
+            gate = smooth((x - front) / 0.9)
+            v = np.real(E * np.exp(1j * 2 * np.pi * f / turns)) * gate
+            c = cmap(0.5 + 0.5 * np.clip(v / (0.62 * scale), -1, 1))
+            c[..., 3] = np.clip(np.abs(E) * gate / (0.05 * scale), 0, 1)
+            im.set_data(c)
+            for j, l in enumerate(curves):
+                u = np.real(along[j] * np.exp(1j * 2 * np.pi * f / turns)) / scale
+                l.set_data(x, np.where(gate > 0.02, u * gate, np.nan))
+            al = smooth((i - 14) / 12) if s == 3 else float(s > 3)
+            for j, t_ in enumerate(tags):
+                t_.set_alpha(al)
+                e = np.nonzero(~np.isnan(along[j + 1]))[0][0]
+                up = np.real((along[1] - along[2])[e] * np.exp(1j * 2 * np.pi * f / turns)) >= 0
+                t_.set_position((76.8, (0.52 if up else -0.52) * (1 if j == 0 else -1)))
+            shrunk.set_alpha(smooth((i - 14) / 12) if s == 2 else float(s > 2))
+            out.append(D.shot(fig))
+            f += 1
+    plt.close(fig)
+    D.gif("walk_in", out, fps=12, colours=96, dither="none", hold=20, folder=FB.OUT)
+    return out
+
+
+ALL = dict(journey=journey, line=line, back=back, walk_in=walk_in)
 
 if __name__ == "__main__":
     for n in sys.argv[1:] or ALL:

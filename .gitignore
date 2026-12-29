@@ -62,3 +62,6 @@ __pycache__/
 
 # The tutorial's solved fields, simulated samples and single frames.
 /tutorial/build/
+
+# fields for animations, made again by sim/field/results.py anim; the tutorial keeps a small one (tutorial/echo_field.npz)
+sim/em_lib/data/em3d/anim_*.npz

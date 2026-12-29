@@ -29,7 +29,7 @@ P = dict(
     # and 5 ns (sim/level_plan.py, "Which noise wins"). 10 dBi was TAKEN FROM Forsten's horn; 14 dBi is what the review of
     # 2026-12-24 asks of an antenna 2 to 3 wavelengths long. The panel designed since, solved whole, gives 13.9 dBi on H and 13.4 on V at its
     # jacks (antenna/PANEL_NUMBERS.md): the 14 dBi column, less 0.2 to 1.2 dB for the two ways.
-    # The panels of sim/antenna_plan.py on a low-loss feed board (planned, not solved whole): four patches, 2 x 2, come to 13.5 dBi,
+    # The panels of sim/antenna_plan.py on a low-loss feed board (this script's planning numbers; the solved ones are above): four patches, 2 x 2, come to 13.5 dBi,
     # which is the 14 dBi column near enough; eight, 4 x 2, to 16 dBi.
     cases=((20.0, 10.0, 4.6), (24.0, 10.0, 6.3), (28.0, 10.0, 8.8), (24.0, 14.0, 6.3), (24.0, 16.0, 6.3)),
     gamma_db=-15.0,             # ESTIMATE, +-5 dB: ground reflectivity over the sine of the grazing angle, co-polarized, farmland

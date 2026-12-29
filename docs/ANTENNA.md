@@ -40,7 +40,9 @@ panel solved whole has 13.4 to 14.3, below.)
 
 **Two rows, because of the ground below.** One row is 70 degrees high and only 16 dB down straight below; two rows are 36 degrees
 high, 21 dB down, and put their first null 44 degrees under the beam, which is the near edge of the swath when the panel leans 12
-degrees. Three rows (24 degrees) light less than the swath.
+degrees. Three rows (24 degrees) light less than the swath. *(That is the textbook's sum of two equal rows. The panel solved whole has the null for H only, at
+45 to 48 degrees; V has none and falls smoothly, 17 to 18 dB down at 45 degrees. Straight below, which is what the two rows are for, H is 18 dB down and V
+28 or more at a lean of 12 degrees: [the review](reviews/2026-12-28-antenna.md), 2.2.)*
 
 **Taken: 2 x 2 as the panel, and 4 x 2 as two of them on one board.** Four patches come to the 14 dBi that was asked, in a board
 under 90 mm square that a 7 inch frame can carry twice, and 37 degrees forgive a heading 16 degrees off the track. Eight are 2.5 dB
@@ -399,6 +401,9 @@ one power of R back). For the two-row panel from 110 m, relative to its peak gai
 | 600 m | 10.6 degrees | +7 dB | +7 dB | +6 dB | +5 dB |
 | 1000 m | 6.3 degrees | 0 dB | -1 dB | -1 dB | -4 dB |
 | 1500 m | 4.2 degrees | -6 dB | -6 dB | -8 dB | -10 dB |
+
+*(From the solved panel instead of the textbook's pattern the near edge is better lit: at 150 m and a lean of 12 degrees 0 dB for both polarizations where the table has -5, and at 1000 m
+the same to 1 dB. [The whole table](reviews/2026-12-28-antenna.md), 2.4.)*
 
 **Lean it 12 to 15 degrees.** Less starves the near swath for nothing gained far out; more gives up the far swath, which is the part
 that needs the gain. The mount should allow 10 to 20 degrees, because the first flights will tell.

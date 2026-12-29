@@ -66,7 +66,7 @@ there, they line up. If not, they cancel. The rest of this section is that parag
 ![The electric field in a slice through two antenna patches over one period](docs/images/sar/patch.gif)
 
 One panel has four copper patches, 17.9 by 18.3 mm, 3 mm in front of a ground plane. A slot in the ground plane behind each patch drives it. Charge sloshes from one edge of
-the patch to the other and back 5.8 billion times a second, and the patch is as long as makes it ring: half a wave, less what the slot and the field bulging past its ends add to the 17.8 mm of copper. Under the patch the field points up at one end and down at the other. At
+the patch to the other and back 5.8 billion times a second, and the patch is as long as makes it ring: half a wave, less what the slot and the field bulging past its ends add to the 17.9 mm of copper. Under the patch the field points up at one end and down at the other. At
 the two edges it bulges out, and there **the parts along the patch point the same way**. Those two edges are what radiates: two sources in step, as in a two-slit experiment. The arrows' lengths and the colours are squeezed, or
 the field further out would not show: at the edges it is hundreds of volts per metre with 100 mW going in.
 
@@ -631,7 +631,7 @@ edge; the receivers stand east of it, with their jacks on the east edge. The col
 [![A wave runs along a strip over a ground; a wider pad turns 6 % of its power back; with the ground cut away under the pad, 0.2 %](docs/images/board/line_wave.gif)](docs/slides/line_wave.mp4)
 
 **For a first meeting with a line.** At low frequencies a track is a wire: what goes in at one end is at the other end at once, and its shape does not matter. At 5.8 GHz the
-signal is a wave that takes its time along the track, and one wavelength is 30 mm, the length of a few parts side by side. The wave travels in the glass between the strip and
+signal is a wave that takes its time along the track, and one wavelength is 29 mm, the length of a few parts side by side. The wave travels in the glass between the strip and
 the ground under it, as a voltage between the two and a current along them, and the ratio of that voltage to that current is fixed by the shape of the cross-section alone: how
 wide the strip is and how far the ground. That ratio is the line's impedance. Nothing is special about 50 ohms except that every chip and every cable here is made for it.
 While the cross-section stays the same, the wave runs on and nothing comes back. Where it changes, at a wider pad, a corner cut wrongly, a gap in the ground, the ratio that the
@@ -657,7 +657,7 @@ the current and against the 50 ohm line's own inductance. What a slot costs at 5
 
 [![The six layers of the board, and the electric field of a 50 ohm line in a cut across it](docs/images/board/line.png)](docs/images/board/line.png)
 
-At these frequencies a track is a transmission line: the wave travels in the glass between the strip and the ground under it, and one wavelength there is 30 mm. What every chip
+At these frequencies a track is a transmission line: the wave travels in the glass between the strip and the ground under it, and one wavelength there is 29 mm. What every chip
 expects to see is a line of 50 ohms, and that is a matter of shape alone. With the ground 0.21 mm below, a strip 0.32 mm wide makes 50.6 ohms and loses 0.027 dB in each millimetre
 ([`sim/em_lib/xsec.py`](sim/em_lib/xsec.py), a finite-element solve of this cross-section).
 
@@ -670,6 +670,19 @@ expects to see is a line of 50 ohms, and that is a matter of shape alone. With t
   first amplifier is sensitivity lost, so the receivers' amplifiers stand as near their jacks as the filter between allows. The antenna panels, where the lines are longer and come before any amplifier, are of a low-loss laminate instead.
 
 ### 3. Where a part sits in a line
+
+[![The echo's wave on the board's own copper, solved in 3D: in from the antenna, through the filter and the first amplifier, split by the balun into two opposite waves, into the mixer](docs/images/board/walk_in.gif)](docs/slides/walk_in.mp4)
+
+**For a first meeting with the parts.** Here is the way of an echo from its jack to the mixer, 24 mm of receiver 1, with the wave drawn on the copper as a field solver finds it there.
+Each part does one thing. The **band filter** lets 5.15 to 5.93 GHz pass and turns everything else round, so that a telephone near by does not reach the amplifier. The **first amplifier**
+makes the wave 12 times larger with little noise of its own; it stands 12 mm from the jack, because what is lost before it is lost for good. The **balun** (from *balanced* and
+*unbalanced*) has one line in and two out: the same wave on both, equally large and always opposite. The **mixer** then works on the difference between the two. The echo, opposite on
+them, counts twice; whatever both lines caught alike on their way, from a supply or from a neighbour, cancels. That is the same idea by which the tones later leave the board as pairs.
+
+Two things to see in passing. The wave is 29 mm long, about as long as the picture: at one moment the voltage at the jack and the voltage at the filter are different, and to call them
+"the same wire" would be wrong. And its strength hardly changes at the pads, though they are twice as wide as the line. That is no accident, and it is what this section is about.
+
+*Solved from the board's own file with openEMS ([the review](docs/reviews/2026-12-28-field.md)); the chips are joined on with their data sheets' figures. A real echo here is 2.5 millionths of a volt.*
 
 [![The receive jack's line with a diode and a tap on it, and the reflection solved in 3D with the ground whole and cut away](docs/images/board/opening.png)](docs/images/board/opening.png)
 

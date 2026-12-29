@@ -68,6 +68,7 @@ PARTS = [
         ("board/back", "For a first meeting with a ground plane: the current comes back through the plane, spread wide at 100 Hz and as a stripe under the line from a few MHz up. A slot under the line makes it go round: 0.23 nH for 2.8 mm, 1.1 nH for a notch from the edge."),
         ("board/path", "Every block of the diagram, where it stands: to put beside the circuit's page."),
         ("board/line", "A 50 \u03a9 line is a strip 0.32 mm wide over a ground 0.2 mm below; the wave travels in the glass between."),
+        ("board/walk_in", "An echo walks in: its wave on the board's own copper, solved in 3D, through the filter, the first amplifier and the balun to the mixer. For a first meeting with what each part does, and with a signal that is a wave."),
         ("board/opening", "Where a part sits in a line, the ground under it is cut away: 0.3 dB of every echo won back, found by a 3D field solve."),
         ("board/cans", "A shield is a cavity: three small ones, each too small to resonate in the band, and not one large one."),
         ("board/heat", "8.4 W on a board the size of a playing card: an aluminium plate on the back keeps the amplifier 26 \u00b0C cooler."),
@@ -106,7 +107,7 @@ def main():
            "`python3 tutorial/make.py` makes all of them again from the design (5 to 15 minutes); `python3 tutorial/slides_index.py` writes this page.", "",
            "**A path through them for a first talk of twenty minutes**, by the names in the tables below: `hero` (what it makes), `whole` (one sweep through the whole radar),",
            "`air`, `first`, `mixer`, `delay`, `arrow` (the ideas in the order the signal meets them), `walk` and `voxels` (the sum that focuses), `lock`, `bits`, `chord`,",
-           "`twin` (the whole chain on a model: it works on paper), `journey` and `line_wave` (the same as copper), `pod_front` (the thing itself). The stills between them",
+           "`twin` (the whole chain on a model: it works on paper), `journey`, `line_wave` and `walk_in` (the same as copper), `pod_front` (the thing itself). The stills between them",
            "are for the questions afterwards.", ""]
     missing = []
     for title, link, rows in PARTS:
@@ -134,7 +135,11 @@ def main():
     print("docs/SLIDES.md: %d pictures" % sum(len(r) for _, _, r in PARTS))
     if missing:
         print("MISSING: " + ", ".join(missing))
-    return 1 if missing else 0
+    bases = [os.path.basename(n) for _, _, rows in PARTS for n, _ in rows]
+    twice = sorted({b for b in bases if bases.count(b) > 1})              # docs/slides is one folder: the second of two would have written over the first one's film
+    if twice:
+        print("ONE NAME FOR TWO PICTURES: " + ", ".join(twice))
+    return 1 if missing or twice else 0
 
 
 if __name__ == "__main__":

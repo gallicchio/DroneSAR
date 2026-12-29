@@ -144,9 +144,12 @@ each step himself.
                                      **Jason, 2026-12-28: explanations for people who meet these techniques for the first time come before detailed simulated results; the board gives them numbers and a destination**
     $EM tutorial/board_shapes.py     the head's copper read from its KiCad file, by what each net carries. **Run it after the head's board changes**, then:
     python3 tutorial/fig_board.py [tour path five]; python3 tutorial/fig_layout.py [line opening cans heat gates]    the third tutorial's pictures (docs/images/board)
-    python3 tutorial/anim_board.py [journey line back]    its films: one sweep's way round the board's own copper, lit in the order of its distance along the copper (docs/images/board/journey.gif, docs/slides/journey.mp4; two minutes);
+    python3 tutorial/anim_board.py [journey line back walk_in]    its films: one sweep's way round the board's own copper, lit in the order of its distance along the copper (docs/images/board/journey.gif, docs/slides/journey.mp4; two minutes);
                                      what a 50 ohm line is and what a pad on it does (line_wave.gif; a minute); where the current comes back in the plane and what a slot costs (back.gif, from
-                                     python3 tutorial/return_current.py: a line over a piece of In1 solved from 100 Hz to 10 MHz, 2 min; test: its checks)
+                                     python3 tutorial/return_current.py: a line over a piece of In1 solved from 100 Hz to 10 MHz, 2 min; test: its checks);
+                                     an echo's wave on receiver 1's copper from the jack to the mixer (walk_in.gif, three minutes; its field from $EM tutorial/echo_field.py, which needs
+                                     sim/em_lib/data/em3d/anim_rx1.npz, 6 MB and not in git: `$EM sim/field/results.py anim rx` makes it from the stored solves). **Films share one folder,
+                                     docs/slides: two may not have one name** (slides_index.py asks)
     python3 tutorial/slides_index.py docs/SLIDES.md: every picture and film with what it is there to say. **A new picture needs its row there**
     python3 tutorial/radar.py test   the simulated radar against a direct sum and the radar equation (5 s). Without test: the farm's samples and image; passes: sixteen heights
     python3 tutorial/check_numbers.py    every number the three tutorials give, computed, and whether README.md still says so (10 s). **Run it after a change of the sweep, the antennas, the flight, a level

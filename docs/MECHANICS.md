@@ -137,7 +137,7 @@ air's part is a guess), with 40 C around it:
 - **0.141 in hand-formable coax** (sold as RG-402 with a tinned braid), jacketed, with SMA plugs: some 1.0 dB a metre at 5.8 GHz (0.91 at 5 GHz by Multicomp's sheet,
   scaled by the root of the frequency), bent once to 12.5 mm or more. RG-316 would lose 2.6 dB a metre (from Fairview's 54.5 dB per 100 ft at 3 GHz, scaled the same way), is rated to 3 GHz by Pasternack, and moves. **A lead that
   keeps its shape also keeps its phase**, and a phase that shakes with the motors is what a radar image cannot stand.
-- **All four stay under half a nanosecond**; the way from the transmitter through both leads and the air between the panels is then about 1.5 ns, where the head's numbers allow 5.
+- **All four stay under half a nanosecond**; the way from the transmitter to the receiver is then about 3.2 ns, where the head's numbers allow 5: 0.6 ns in both leads, some 0.2 in four plugs, and 2.4 from the sending panel's V jack to the receiving panel's, solved (each panel's own network of lines is half of a nanosecond long for H and a whole one for V; [the review](reviews/2026-12-28-antenna.md), 1.2 and 2.5).
 - The two transmit leads begin with right-angle plugs, because the jacks point at the ground between the panels; the receive leads need none.
 - **They pass through nothing and rub on nothing** in the model at any lean from 8 to 20 degrees. Changing the lean by more than 5 degrees moves a panel's jack by up to 6 mm: loosen the plugs first.
 - Torque: 0.56 N m (5 in lb) for brass SMA nuts, with a wrench, a second one holding the jack's body (the nut alone bends the board at the solder), and a dab of removable thread lock for flight.

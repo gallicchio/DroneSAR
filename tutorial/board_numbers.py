@@ -56,7 +56,13 @@ def say():
     n = counts()
     import return_current as RC
     rc = RC.said()
+    import echo_field as EF
+    ef = EF.numbers()
+    assert ef["unlike"] < 0.5 and ef["off"] < 2, "the page calls the pair after the balun equally large and always opposite"        # dB, degrees
     return [
+        ("a wavelength on the board's line at mid-sweep, mm", ef["wave"], "29 mm, the length", None),
+        ("the first amplifier's gain, in voltage", ef["gain"], "12 times larger", None),
+        ("an echo of 0.13 pW on 50 ohm, millionths of a volt", ef["volt"], "2.5 millionths", None),
         ("return loss with layer 2 whole, dB", whole[0], "11.9 dB", None),
         ("with the cut, dB", cut[0], "27.9 dB", None),
         ("loss with layer 2 whole, dB", whole[1], "0.49 dB", None),
