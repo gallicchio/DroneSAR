@@ -599,7 +599,7 @@ def levels_block(n_mc, rng, loop):
         pr = LP.db(LP.undb(ptx) * gain * lam ** 2 * sigma / ((4 * math.pi) ** 3 * r ** 4))
         fb = 1.77e3 * r
         hp = 2 * LP.db((fb / 90e3) ** 2 / (1 + (fb / 90e3) ** 2))
-        return 20 * math.log10(math.sqrt(LP.undb(pr + o["to_header"] + hp) * 1e-3 * 50 * 2) / LP.ADC_FS_PK)
+        return 20 * math.log10(math.sqrt(LP.undb(pr + o["to_header"] + hp) * 1e-3 * 50 * 2) * LP.DIGI_GAIN / LP.ADC_FS_PK)   # the header's voltage, a quarter of it at the converter
 
     row(blk, "a building of 10,000 m2 at 150 m, 250 mW: of the converter's full scale", "%.0f dB" % echo(t_lo), "%.0f dB (jack to header %.1f dB where %.1f is typical)" % (
         echo(c_hi), c_hi["to_header"], t_lo["to_header"]), "<= -6 dB", echo(t_lo) <= -6, echo(c_hi) <= -6, "sim/level_plan.py main(), its last table, with the receiver at its most gain")
@@ -922,7 +922,7 @@ def supplies_block():
     # has turned half round. Between the two stands the resonance of the bead (FB1) with the capacitors on its two sides, where the gain comes up
     # again: with that script's own numbers it passes unity twice more, and the last crossing is the one to judge. Its loop() is called here with
     # the circuit's capacitors: six 22 uF on V6 (four at the converter, one at each small converter's input: digitizer/gen/circuit.py lines 70 and
-    # 96) where the script has four. The bead's inductance at 100 kHz is in no data sheet (the script takes 0.15 uH, an estimate): 0.1 to 1 uH
+    # 96) where the script had four (it has the six since 2026-12-28, and its margin() takes the least phase of all crossings). The bead's inductance at 100 kHz is in no data sheet (the script takes 0.15 uH, an estimate): 0.1 to 1 uH
     # tried. The converter's two gains are typical only (TPS54560 SLVSBN0A 7.5: 350 uS, 17 A/V): +-25 % ASSUMED. No head, which is the least damped.
     keep = DP.C1, DP.C1_ESR, DP.C2, DP.L2, DP.L2_DCR, DP.GMEA
     fs = np.geomspace(3e3, 6e5, 900)
@@ -944,7 +944,8 @@ def supplies_block():
                 worst = (pm, len(x), gm, l2, dcr, iout)
         DP.C1, DP.C1_ESR, DP.C2, DP.L2, DP.L2_DCR, DP.GMEA = keep
         return worst
-    own = crossings(0.5)                                # that script as it stands
+    DP.C1, DP.C1_ESR = 4 * 13e-6, 0.002 / 4             # that script as it stood until 2026-12-28, when it was given the six and a margin at every crossing
+    own = crossings(0.5)
     DP.C1, DP.C1_ESR = 6 * 13e-6, 0.002 / 6
     six = crossings(0.5)
     DP.C1, DP.C1_ESR = keep[0], keep[1]
@@ -954,7 +955,7 @@ def supplies_block():
         "%.0f degrees at %.0f kHz (its gain x%.2f, the bead %.2f uH and %.0f mohm, %.1f A); %.0f degrees if the capacitors keep 8.5 uF each and not the 13 estimated" % (
             w13[0][1], w13[0][0] / 1e3, w13[2], w13[3] * 1e6, w13[4] * 1e3, w13[5], w8[0][1]),
         ">= 45 degrees at every crossing (ours)", min(q[1] for q in six) >= 45, w13[0][1] >= 45,
-        "sim/digitizer_power.py loop() with other numbers; with its own four capacitors it has %d crossings, the last at %.0f kHz with %.0f degrees, where its margin() prints %.0f" % (
+        "sim/digitizer_power.py loop() with other numbers; with the four capacitors it had until 2026-12-28: %d crossings, the last at %.0f kHz with %.0f degrees, where its margin() printed %.0f" % (
             len(own), own[-1][0] / 1e3, own[-1][1], own[0][1]))
     return dict(v6=(v6_lo, v6_typ, v6_hi), i_rx=(i_rx, i_rx_most))
 

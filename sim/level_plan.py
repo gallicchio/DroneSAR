@@ -72,6 +72,10 @@ IF_GAIN_DB = 28.5                   # from the demodulator's open-circuit voltag
 MIX_OPEN = 20 * math.log10(500.0 / 450.0)   # its 5.8 dB is measured into 450 ohm behind its own 50 (data sheet page 4, conditions): open circuit is 0.9 dB more
 # its noise figure beside a strong signal: data sheet figure 40 (5800 MHz), read off the curve; the -5 dBm point is also in the table
 MIX_NF = ((-30.0, 15.5), (-17.0, 15.5), (-13.0, 16.0), (-10.0, 16.7), (-7.0, 17.8), (-5.0, 18.9), (-3.0, 19.7))
+# s by which the leakage arrives later than the mixers' own oscillator. AN ESTIMATE, 3 to 5 ns: about 0.4 ns of board to the transmit jack, 0.4 in the transmitter's filters,
+# 0.2 in each lead, 0.3 in each panel's feed, 0.7 across the 216 mm of air, 0.8 in the receiver's band-pass, 0.3 on to the mixers, less the oscillator's own 0.3. The
+# longer end is taken: it is the worse for the synthesizer's noise. One number for the tutorials (tutorial/circuit_numbers.py) and the chain's model (processing/chain.py).
+TAU_LEAK = 5e-9
 PLL_1MHZ = -115.0                   # dBc/Hz, sim/pll_sweep.py with the clock at its data sheet's limit (-117 with the clock first assumed)
 
 
@@ -85,7 +89,13 @@ def mix_nf(p):
             return y0 + (y1 - y0) * (p - x0) / (x1 - x0)
     return pts[-1][1] + (p - pts[-1][0]) * 0.4
 AMP_EN = 3.6e-9                     # V/rtHz at the IF amplifier's input: THS4541 2.2, its 150 ohm resistors 2.2, current
-ADC_FS_PK, ADC_SNR, ADC_FS = 1.0, 70.0, 50e6      # +-1 V, 12-bit class, 50 MS/s
+# The converter stands on the second board, behind a driver with a gain of a quarter (docs/DIGITIZER.md says why a quarter). sim/digitizer_frontend.py is the model of
+# that input and the script to ask; three of its results for the middle of the band are kept here as numbers, so that this script still needs only the standard library.
+# Until 2026-12-28 the header's voltage was held against the converter's range as if nothing stood between them: strong echoes came out 12 dB nearer to full scale than
+# they are, and the second board's noise as 0.04 dB where it is 0.2 (found by the review of the whole chain, docs/reviews/2026-12-28-chain.md).
+DIGI_GAIN = 0.248                   # header pair to converter pins at 0.7 MHz (digitizer_frontend.leg: 0.2242 of the voltage behind the head's 50 ohm, and 0.9026 of that is at the header)
+DRIVER_EN = 12e-9                   # V/rtHz at the converter's pins from its driver and the resistors round it (digitizer_frontend.noise)
+ADC_FS_PK, ADC_SNR, ADC_FS = 1.0, 75.4, 50e6      # +-1 V at its pins; 0.98 LSB rms of 14 bits, the AD9251's input-referred noise; 50 MS/s
 
 
 def chain(title, start, stages, first=None):
@@ -151,10 +161,13 @@ def main():
     print("| **to the demodulator's outputs** | **%+.1f** (%+.1f unloaded) | **%.1f** (%.1f with -5 dBm of leakage at the demodulator) | noise on I or on Q, "
           "unloaded: %.1f nV/rtHz |" % (g, g + MIX_OPEN, nf, nfb, vn))
     nf_amp = db(1 + (AMP_EN * 1e9 / vn) ** 2)
+    at_header = math.hypot(vn, AMP_EN * 1e9) * 10 ** (IF_GAIN_DB / 20)
+    second = math.hypot(adc_noise(), DRIVER_EN * 1e9)
     print("\nThe IF amplifier adds %.2f dB. After %.1f dB of IF gain the noise is **%.0f nV/rtHz across a pair at the header** (half on a bench "
-          "jack, which has one leg); the converter's own is %.0f nV/rtHz, so it adds %.2f dB.\nJack to header: **%.1f dB**." % (
-              nf_amp, IF_GAIN_DB, math.hypot(vn, AMP_EN * 1e9) * 10 ** (IF_GAIN_DB / 20), adc_noise(),
-              db(1 + (adc_noise() / (math.hypot(vn, AMP_EN * 1e9) * 10 ** (IF_GAIN_DB / 20))) ** 2), g + MIX_OPEN + IF_GAIN_DB))
+          "jack, which has one leg). The second board takes a quarter of that voltage to its converter: %.0f nV/rtHz there, beside %.0f of its own "
+          "(the converter's %.0f and its driver's %.0f), so it adds %.2f dB.\nJack to header: **%.1f dB**." % (
+              nf_amp, IF_GAIN_DB, at_header, at_header * DIGI_GAIN, second, adc_noise(), DRIVER_EN * 1e9,
+              db(1 + (second / (at_header * DIGI_GAIN)) ** 2), g + MIX_OPEN + IF_GAIN_DB))
 
     print("\n**Leakage**: the transmitter heard directly by a receive antenna, 50 dB down.\n\n"
           "| at the transmit jack | at the receive jack | LNA output (P1dB %.1f) | demodulator input (P1dB 8.2) | its output, peak (limit about 1 V) |\n|---|---|---|---|---|" % LNA_P1)
@@ -197,8 +210,9 @@ def main():
         lp = -db(1 + (fb / 5.57e6) ** 2)
         print("| %s | %.1f kHz | %.1f dB | %.1f dB |" % (nme, fb / 1e3, hp, lp))
 
-    print("\n**Strong echoes at the converter** (28 dBm, 10 dBi antennas, %.1f dB from jack to converter):\n" % (g + MIX_OPEN + IF_GAIN_DB))
-    print("| target | at the receive jack | at the converter, peak | of full scale |\n|---|---|---|---|")
+    print("\n**Strong echoes at the converter** (28 dBm, 10 dBi antennas, %.1f dB from jack to header, and %.2f of the header's voltage at the converter):\n" % (
+        g + MIX_OPEN + IF_GAIN_DB, DIGI_GAIN))
+    print("| target | at the receive jack | at the header, peak | at the converter, peak | of its full scale |\n|---|---|---|---|---|")
     lam = 299792458.0 / 5.7875e9
     for nme, r, sig in (("ground, -10 dB, 130 m by 100 m of it", 150, 1300.0), ("30 cm corner, 12.6 m2", 300, 12.6),
                         ("large building, 10,000 m2", 150, 1e4), ("large building, 10,000 m2", 500, 1e4)):
@@ -206,7 +220,7 @@ def main():
         f = 1.77e3 * r
         h = 2 * db((f / 90e3) ** 2 / (1 + (f / 90e3) ** 2))
         v = math.sqrt(undb(pr + g + MIX_OPEN + IF_GAIN_DB + h) * 1e-3 * 50 * 2)
-        print("| %s at %d m | %.0f dBm | %.0f mV | %.0f dB |" % (nme, r, pr, v * 1e3, 20 * math.log10(v / ADC_FS_PK)))
+        print("| %s at %d m | %.0f dBm | %.0f mV | %.1f mV | %.0f dB |" % (nme, r, pr, v * 1e3, v * DIGI_GAIN * 1e3, 20 * math.log10(v * DIGI_GAIN / ADC_FS_PK)))
 
 
 def leaky(ptx, isolation, tau):

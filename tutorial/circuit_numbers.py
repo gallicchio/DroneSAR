@@ -44,7 +44,7 @@ def levels_of():
 # ---------------------------------------------------------------- what the figures below share
 SLOPE = R.K * 2 / R.C                                   # Hz of tone for a metre of distance
 PER_NS = R.K * 1e-9                                     # Hz of tone for a nanosecond of delay
-ISOLATION, TAU = 57.0, 5e-9                             # dB from the transmit panel's jack to the receive panel's, as solved (antenna/PANEL_NUMBERS.md); s by which that way is longer than the mixers' own (estimate, 3 to 5 ns)
+ISOLATION, TAU = 57.0, L.TAU_LEAK                             # dB from the transmit panel's jack to the receive panel's, as solved (antenna/PANEL_NUMBERS.md); s by which that way is longer than the mixers' own (estimate, 3 to 5 ns)
 PT_DBM = 10 * math.log10(R.PT * 1000)
 
 

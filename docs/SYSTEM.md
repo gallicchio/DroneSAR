@@ -28,7 +28,7 @@ The part is LMX2491 with an HMC431LP4E oscillator and an active loop filter ([im
 | error left in the used sweep | 0.03 kHz rms |
 | highest false echo that error makes | -77 dBc at 300 m, -63 dBc at 1500 m |
 | phase noise at 100 kHz, 1 MHz, 3 MHz | -103, -115, -125 dBc/Hz with the clock at its data sheet's limit (-105, -117, -125 with the clock first assumed). At 3 MHz the fractional modulator's own noise, -128, is the largest part; it joined the model on 2026-12-24 |
-| lowest frequency in the retrace, start at 5655 MHz | 5651.4 MHz if it takes 30 us; 5647.7, out of the band, if 15 us |
+| lowest frequency in the retrace, start at 5655 MHz | 5651.5 MHz in the 31.25 us that the driver sets (5651.4 in 30); 5647.7, out of the band, if 15 us |
 | tuning voltage, -40 to +85 C | 2.27 to 5.49 V |
 
 **Why an op amp.** The last line is the reason: the oscillator needs 5.5 V hot, and the charge pump, on 5 V, stops short of that. The op amp
@@ -83,10 +83,10 @@ target, cured with a loop of 60 kHz. Ours is 290 kHz, and until the review of 20
 |---|---|
 | gain | 25.4 dB, then 28.5 dB at baseband |
 | noise figure | 2.9 dB; 3.8 beside strong leakage |
-| what the converter's own noise adds | under 0.1 dB |
+| what the second board adds, its driver and its converter | 0.2 dB |
 
-**Leakage rules the design**, not echoes. The strongest echo listed, a large building at 150 m, reaches 15 dB under the converter's full
-scale. The transmitter heard directly, 50 dB down across the gap between antennas, is 30 to 40 dB stronger than that:
+**Leakage rules the design**, not echoes. The strongest echo listed, a large building at 150 m, reaches 26 dB under the converter's full
+scale (until 2026-12-28 this page said 15: the sum had left out the second board's gain of a quarter). The transmitter heard directly, 50 dB down across the gap between antennas, is 30 to 40 dB stronger than that:
 
 - It must not overload the mixer. With 28 dBm sent it is 11 dB under, and the isolation could fall to 42 dB before it came within 3 dB.
 - It must not reach the baseband gain. It beats at about 1 kHz, and two high-pass filters at 90 kHz take 74 dB off it.

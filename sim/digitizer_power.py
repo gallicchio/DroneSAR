@@ -24,7 +24,8 @@ DIV6, DIV3 = 100, 50                                    # the 6 V converter at 5
 
 # the 6 V converter
 L1, L1_DCR, L1_SAT = 10e-6, 0.068, 5.5                  # FXL0630-100-M: H, ohm, A
-C1, C1_ESR = 4 * 13e-6, 0.002 / 4                       # four 22 uF 25 V 1210 X7R; 13 uF each left at 6.2 V, cold and old: est.
+C1, C1_ESR = 6 * 13e-6, 0.002 / 6                       # six 22 uF 25 V 1210 X7R on V6: four at the converter, one at each small converter's input
+                                                        # (digitizer/gen/circuit.py; this script had four until 2026-12-28); 13 uF each left at 6.2 V, cold and old: est.
 L2, L2_DCR = 0.15e-6, 0.009                             # BLM31KN121SH1L, a bead of 120 ohm at 100 MHz: its inductance well below that, est.
 C2, C2_ESR = 2 * 13e-6, 0.002 / 2                       # two more after it, at the head's switch
 GMEA, GMPS, VREF = 350e-6, 17.0, 0.8                    # S, A/V, V
@@ -112,15 +113,27 @@ def loop(f, iout):
     return RBOT / (RTOP + RBOT) * GMEA * comp * GMPS * out * delay
 
 
-def margin(iout):
-    f = 1e3
-    while abs(loop(f, iout)) > 1:
+def crossings(iout):
+    """Every frequency from 1 kHz to 1 MHz at which the loop's gain passes 1, each with the phase left there. The bead and the capacitors behind it resonate, and the gain
+    may come back over 1 there: a margin read at the first crossing alone does not see that (docs/reviews/2026-12-28-circuit.md)."""
+    out, f, was = [], 1e3, abs(loop(1e3, iout)) > 1
+    while f < 1e6:
         f *= 1.005
-    ph = 180 + math.degrees(cmath.phase(loop(f, iout)))
+        now = abs(loop(f, iout)) > 1
+        if now != was:
+            out.append((f, 180 + math.degrees(cmath.phase(loop(f, iout)))))
+        was = now
+    return out
+
+
+def margin(iout):
+    """(the first crossing, Hz; the least phase left at any crossing, degrees; the gain left where the phase passes -180, dB)."""
+    x = crossings(iout)
+    f = x[0][0]
     g = f
     while cmath.phase(loop(g, iout)) < 0 and g < 1e6:                   # to where the phase passes -180
         g *= 1.005
-    return f, ph, -20 * math.log10(abs(loop(g, iout)))
+    return f, min(p for _, p in x), -20 * math.log10(abs(loop(g, iout)))
 
 
 def sync(re1, re2, cs, v6, vh, duty):
@@ -188,7 +201,9 @@ def main():
     line(v2 < 10e-3 / 3, "largest line of V6 between 50 kHz and 5.6 MHz, at the head (10 mV asked), were it not locked", "%.2f mV; before the bead %.2f mV" % (v2 * 1e3, v1 * 1e3))
     for i in (0.5, usual, total):
         fc, pm, gm = margin(i)
-        line(pm > 50 and gm > 9, "its loop at %.2f A: phase left (50 degrees), gain left (9 dB)" % i, "%.0f degrees at %.0f kHz, %.0f dB" % (pm, fc / 1e3, gm))
+        n = len(crossings(i))
+        line(pm > 50 and gm > 9 and n == 1, "its loop at %.2f A: phase left (50 degrees), gain left (9 dB), one crossing" % i,
+             "%.0f degrees at %.0f kHz, %.0f dB%s" % (pm, fc / 1e3, gm, "" if n == 1 else "; THE GAIN PASSES 1 %d TIMES, the least phase is given" % n))
     fc = margin(usual)[0]
     dip = max(0.7 * abs(par(1 / (2j * math.pi * f * C1), 1 / (2j * math.pi * f * C2)) / (1 + loop(f, usual))) for f in [fc * k / 20 for k in range(4, 60)])
     line(dip < 0.1, "the head's step of 0.7 A, 909 times a second, moves V6 by (0.1 V)", "%.0f mV, the same in every sweep" % (dip * 1e3))
@@ -205,9 +220,12 @@ def main():
     print("\nThe small converters' own ripple, on the V6 that the head shares")
     f = CLK / DIV3
     i1 = sum(i * v / V6 for i, v in ((i33 / 1, 3.3), (i11, 1.1)))       # the switched current's mean; its first harmonic is under twice that
-    zc, zb = 1 / (2 * math.pi * f * 2 * 2 * 8e-6), 2 * math.pi * f * L2 # two 10 uF at each, 8 uF left; a bead before both
-    back = 2 * i1 * zc * abs(par(1 / (2j * math.pi * f * (C1 + C2)), 1)) / zb
-    line(back < 3.3e-3, "their 1 MHz at the head's V6, through their own capacitors and a bead", "%.2f mV" % (back * 1e3))
+    # They draw from V6 itself, where the six capacitors stand (one of them at each small converter's input); the bead and the two capacitors at the head's switch
+    # come after. Until 2026-12-28 this line had two 10 uF at each and a bead before both, which the circuit does not have.
+    zc, z2 = abs(1 / (2j * math.pi * f * C1) + C1_ESR + 2j * math.pi * f * 1.0e-9 / 6), abs(1 / (2j * math.pi * f * C2) + C2_ESR)
+    on_v6 = 2 * i1 * zc
+    back = on_v6 * z2 / abs(2j * math.pi * f * L2 + L2_DCR + z2)
+    line(back < 3.3e-3, "their 1 MHz at the head's V6: across the six capacitors, then through the bead to the two at the switch", "%.2f mV (%.1f mV before the bead)" % (back * 1e3, on_v6 * 1e3))
 
     print("\nThe 6 V converter's clock from the FPGA: a pulse of 60 to 100 ns, through 18 pF; it switches on at the pulse's end")
     ends = lambda highs: [rtclk(CRT * a, cp, RRT * b, v, h) for a in (0.95, 1.05) for b in (0.99, 1.01) for cp in CPIN for v in (3.15, 3.4) for h in highs]

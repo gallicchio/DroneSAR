@@ -173,6 +173,7 @@ register table, read from the data sheet and not yet tried on a part. None of th
   | a jump (clearing the ramp) | 5639.3 MHz, out of the band |
   | 15 us | 5647.7 MHz, out of the band |
   | 30 us | 5651.4 MHz |
+  | 31.25 us, **what the driver sets** (`back=3125` steps of 10 ns) | 5651.5 MHz |
   | 60 us | 5653.2 MHz |
 
   PA_EN is low through all of it (below), so what leaves the antenna there is what leaks through a sleeping amplifier at 31.75 dB of

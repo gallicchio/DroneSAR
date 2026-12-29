@@ -36,6 +36,7 @@ PARTS = [
         ("board/five", "Five things the method asks, the block that answers each, and where that block stands on the board. The hinge of the talk."),
     ]),
     ("2a. The circuit's eight ideas, a film each, for a first meeting", "README.md#the-ideas-before-any-detail", [
+        ("circuit/whole", "The one to show first: one sweep followed through the whole radar in thirteen steps, from the clock's tick to the picture of the ground, with what the signal is and how large at each."),
         ("circuit/air", "Idea 1. The air is a delay line: a piece of the sweep keeps its frequency while the oscillator climbs on, and it spreads twice on the way."),
         ("circuit/first", "Idea 2. Amplify first: every stage adds noise, and behind gain it hardly shows. With the amplifier first the receiver loses 2.9 dB of the gap between echo and noise; without it, 17.5."),
         ("circuit/mixer", "Idea 3. A mixer multiplies, and the product of two tones holds their difference: 5.8 GHz comes down to half a megahertz."),

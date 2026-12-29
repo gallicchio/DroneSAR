@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The second tutorial's films: python3 tutorial/anim_circuit.py [air first mixer delay arrow lock bits chord]  -> docs/images/circuit/<name>.gif and docs/slides/<name>.mp4 (a minute each).
+"""The second tutorial's films: python3 tutorial/anim_circuit.py [whole air first mixer delay arrow lock bits chord]  -> docs/images/circuit/<name>.gif and docs/slides/<name>.mp4 (a minute each).
 One film for each idea that a reader needs who meets these techniques for the first time: the air as a delay line; amplify first; a mixer multiplies; one distance, one pitch; two mixers
 make an arrow; a loop makes the sweep exact; from volts to numbers; a chord taken apart. Where a wave is drawn slower than it is, or made up for the picture, the film says so.
 The numbers are tutorial/circuit_numbers.py's, as in the stills of fig_circuit.py. COMPUTED, NOT MEASURED."""
@@ -768,7 +768,178 @@ def first(frames=150):
     return out
 
 
-ALL = dict(air=air, first=first, mixer=mixer, delay=delay, arrow=arrow, lock=lock, bits=bits, chord=chord)
+def whole(frames=480):
+    """The whole radar as one path, lit step by step: from the clock to the image, with what the signal is at each place and how large. A table of contents for the other
+    films, and the one to show first. The small pictures under the blocks are sketches of the kind of signal there, not to scale; the numbers are circuit_numbers.py's."""
+    from matplotlib.patches import FancyBboxPatch
+    v, dd = N.levels_of(), N.ddc_numbers()
+    echo_w = 10 ** (corner_dbm() / 10) / 1000
+    mv = 1e3 * N.at_pair(corner_dbm(), v["to_pair"])     # the reflector's echo on the connector's pair, at its peak
+    import json
+    import level_plan as L
+    apart = json.load(open(os.path.join(os.path.dirname(R.HERE), "mech", "settings.json")))["antenna"]["spacing"] / 10    # cm between the two panels' middles
+    band = "%.0f to %.0f MHz" % (R.F0 / 1e6, R.F1 / 1e6)
+    fs_ = dd["out"] * dd["one_in"]                       # the clock and the converters' rate
+    us = 2 * R.R0 / R.C * 1e6
+    lna, leak_over = L.RX[2][1], N.PT_DBM - N.ISOLATION - corner_dbm()
+    assert leak_over > 60, leak_over                     # "over a million times louder", below
+    fig, ax = G.canvas()
+    G.head(fig, "One sweep through the whole radar: from a clock's tick to a picture of the ground",
+           "Follow the signal. Blue is the sweep, orange its echo, green the tone that the two make together, grey the numbers. Each step has a film of its own.", x=0.03)
+    state = fig.text(0.03, 0.853, "", fontsize=12.5, weight="semibold", color=ECHO, va="center")
+    GREY = "#c9ced4"
+    W, H = 23.0, 8.6
+    rows = (66.0, 42.5, 19.0)
+    xs4 = (15.0, 43.0, 71.0, 99.0)
+    # name, where, colour, the words under the title, the state line
+    steps = [
+        ("clock", (xs4[0], rows[0]), G.CLOCK, "%.0f MHz" % (fs_ / 1e6), "1  A quartz clock ticks %.0f million times a second. Everything on both boards is counted in its ticks." % (fs_ / 1e6)),
+        ("loop and oscillator", (xs4[1], rows[0]), SWEEP, band, "2  A loop holds an oscillator to the clock and steps it upward: the sweep, %.0f MHz in %.0f millisecond." % (R.BW / 1e6, R.T * 1e3)),
+        ("power amplifier", (xs4[2], rows[0]), SWEEP, si(R.PT), "3  An amplifier makes it %s, and a switch gives one sweep to the panel's H port and the next to its V port." % si(R.PT)),
+        ("transmit panel", (xs4[3], rows[0]), SWEEP, "four patches", "4  Four copper patches turn the current into a wave: a beam 35 degrees wide, toward the ground beside the track."),
+        ("the air", None, SWEEP, "", "5  The air is the delay line: %.0f \u00b5s to a reflector %.0f m away and back. Of %s sent, %s comes home." % (us, R.R0, si(R.PT), si(echo_w))),
+        ("receive panel", (xs4[3], rows[1]), ECHO, si(echo_w), "6  A second panel listens all the while, %.0f cm from the first. It also hears the transmitter, over a million times louder." % apart),
+        ("amplifier", (xs4[2], rows[1]), ECHO, "%.0f times the power" % 10 ** (lna / 10), "7  Amplify first: %.1f dB with little noise of its own, so that nothing after it can spoil the echo." % lna),
+        ("two mixers", (xs4[1], rows[1]), TONE, "%s, as I and Q" % kHz(SLOPE * R.R0), "8  Two mixers multiply the echo by the sweep now being made. Out comes their difference: a tone whose pitch is the distance."),
+        ("filters and gain", (xs4[0], rows[1]), TONE, "%.0f mV" % mv, "9  Filters take off the transmitter's own tone, far below the echoes', and all that lies above them. %.0f mV go on to the second board." % mv),
+        ("converter", (xs4[0], rows[2]), BITS, "%.0f million a second" % (fs_ / 1e6), "10  A converter measures the tone %.0f million times a second and writes each measurement as 14 bits." % (fs_ / 1e6)),
+        ("FPGA", (xs4[1], rows[2]), BITS, "keeps one in %d" % dd["one_in"], "11  Logic filters the numbers down to the band that can hold an echo and keeps one in %d: %.1f megabytes a second." % (dd["one_in"], dd["kept"])),
+        ("recorder", (xs4[2], rows[2]), BITS, "a Raspberry Pi 5", "12  A small computer writes them to its card, each packet stamped with its sweep and the time."),
+        ("computer, later", (xs4[3], rows[2]), TONE, "the image", "13  Afterwards: a Fourier transform sorts each sweep by distance, and a sum along the flight by direction. That is the image."),
+    ]
+    boxes, wires = {}, []
+
+    def wire(pts, after):
+        """A grey wire that takes its colour when step number `after` is reached."""
+        ln, = ax.plot([p[0] for p in pts], [p[1] for p in pts], color=GREY, lw=2.6, solid_capstyle="round", zorder=2)
+        head_ = ax.annotate("", xy=pts[-1], xytext=pts[-2], arrowprops=dict(arrowstyle="-|>", color=GREY, lw=0, mutation_scale=17, shrinkA=0, shrinkB=0), zorder=2)
+        wires.append((after, ln, head_))
+
+    for k, (name, at, colour, sub, _) in enumerate(steps):
+        if at is None:
+            continue
+        box = FancyBboxPatch((at[0] - W / 2, at[1] - H / 2), W, H, boxstyle="round,pad=0,rounding_size=1.3", fc="white", ec=GREY, lw=1.8, zorder=3)
+        ax.add_patch(box)
+        a1 = ax.text(at[0], at[1] + 1.5, name, fontsize=11.5, weight="semibold", color=INK, ha="center", va="center", zorder=4)
+        a2 = ax.text(at[0], at[1] - 2.0, sub, fontsize=9.6, color=SOFT, ha="center", va="center", zorder=4)
+        boxes[k] = (box, a1, a2, colour)
+    half = W / 2
+    for k in (0, 1, 2):                                   # along the top row
+        wire([(xs4[k] + half, rows[0]), (xs4[k + 1] - half, rows[0])], k + 1)
+    wire([(xs4[3] - half, rows[1]), (xs4[2] + half, rows[1])], 6)
+    wire([(xs4[2] - half, rows[1]), (xs4[1] + half, rows[1])], 7)
+    wire([(xs4[1] - half, rows[1]), (xs4[0] + half, rows[1])], 8)
+    wire([(xs4[1] + 7, rows[0] - H / 2), (xs4[1] + 7, rows[1] + H / 2)], 7)  # the sweep itself, down to the mixers
+    wire([(xs4[0] - 7, rows[1] - H / 2), (xs4[0] - 7, rows[2] + H / 2)], 9)
+    for k in (0, 1, 2):
+        wire([(xs4[k] + half, rows[2]), (xs4[k + 1] - half, rows[2])], 10 + k)
+    ax.text(xs4[1] + 8.2, (rows[0] + rows[1]) / 2 - 1.5, "the sweep itself,\nfor the mixers", fontsize=9.2, color=SOFT, ha="left", va="center", linespacing=1.15)
+    ax.text(xs4[0] - 5.8, rows[2] + H / 2 + 2.6, "to the second board", fontsize=9.2, color=SOFT, ha="left", va="center")
+    # the air and the ground
+    gx = 152.0
+    ax.add_patch(plt.Rectangle((gx, rows[1] - 9), 2.2, rows[0] - rows[1] + 18, fc="#8a7b62", ec="none", zorder=2))
+    ax.text(gx + 3.6, (rows[0] + rows[1]) / 2, "the ground, %.0f m away" % R.R0, fontsize=9.6, color=INK, ha="center", va="center", rotation=90)
+    xa = np.linspace(xs4[3] + half + 1.0, gx - 0.6, 400)
+    out_wave, = ax.plot(xa, np.full_like(xa, rows[0]), color=GREY, lw=1.8, zorder=2)
+    back_wave, = ax.plot(xa, np.full_like(xa, rows[1]), color=GREY, lw=1.8, zorder=2)
+    air_text = ax.text((xa[0] + xa[-1]) / 2, (rows[0] + rows[1]) / 2, "", fontsize=10.5, color=INK, ha="center", va="center", linespacing=1.2)
+    # what kind of signal: a small sketch under each block
+    sketches = {}
+
+    def sketch(k, fn, n=120, kind="line", dy=-8.6, dx=0.0, half=W / 2 - 2.5):
+        at = steps[k][1]
+        u = np.linspace(-1, 1, n)
+        y = fn(u)
+        if kind == "dots":
+            art, = ax.plot(at[0] + dx + u * half, at[1] + dy + y, "o", ms=3.2, color=GREY, zorder=2)
+        else:
+            art, = ax.plot(at[0] + dx + u * half, at[1] + dy + y, color=GREY, lw=1.6, zorder=2)
+        sketches.setdefault(k, []).append(art)
+
+    sketch(0, lambda u: 1.3 * np.sign(np.sin(2 * math.pi * 3.0 * u + 0.01)), n=400)
+    sketch(1, lambda u: 1.6 * u, dx=-3.5, half=6.5)                                      # frequency against time, beside the wire that goes down
+    sketch(2, lambda u: 2.0 * np.sin(2 * math.pi * 3 * u))
+    sketch(3, lambda u: 1.6 * np.sin(2 * math.pi * 3 * u) * (1.2 - 0.5 * (u + 1) / 2))
+    sketch(5, lambda u: 0.25 * np.sin(2 * math.pi * 3 * u))
+    sketch(6, lambda u: 1.6 * np.sin(2 * math.pi * 3 * u))
+    sketch(7, lambda u: 1.6 * np.cos(2 * math.pi * 1.2 * u))
+    sketch(7, lambda u: 1.6 * np.sin(2 * math.pi * 1.2 * u))
+    sketch(8, lambda u: 1.8 * np.cos(2 * math.pi * 1.2 * u), dx=3.5, half=6.5)
+    sketch(9, lambda u: 1.8 * np.cos(2 * math.pi * 1.2 * u), n=46, kind="dots")
+    sketch(10, lambda u: 1.8 * np.cos(2 * math.pi * 1.2 * u), n=9, kind="dots")
+    for j in range(5):                                    # packets
+        at = steps[11][1]
+        r = plt.Rectangle((at[0] - 9.5 + j * 4.0, at[1] - 10.0), 3.0, 2.6, fc=GREY, ec="none", zorder=2)
+        ax.add_patch(r)
+        sketches.setdefault(11, []).append(r)
+    sketch(12, lambda u: 3.4 * (np.exp(-((u + 0.45) / 0.035) ** 2) + 0.6 * np.exp(-((u - 0.1) / 0.035) ** 2) + 0.35 * np.exp(-((u - 0.6) / 0.035) ** 2)) - 1.6, n=400)
+
+    # the destination: the farm's own image, from the first tutorial's samples, shown when the last step is reached
+    ix0, iy0, iw = 122.0, 5.5, 30.0
+    pic = None
+    try:
+        import fig_phase as FP
+        z = np.load(os.path.join(R.BUILD, "image.npz"))
+        far = np.sqrt((R.Y0 + z["y"]) ** 2 + R.H ** 2) / R.R0
+        hh = z["img"][0] * far[:, None] ** 2
+        pic = FP.db(hh, FP.level(hh, z["x"], z["y"]), -24, 17)[0]
+        ih = iw * (z["y"][-1] - z["y"][0]) / (z["x"][-1] - z["x"][0])
+    except (OSError, ImportError, KeyError):
+        ih = iw * 35.0 / 45.0
+    frame_ = plt.Rectangle((ix0, iy0), iw, ih, fc="#f1f3f5", ec=GREY, lw=1.8, zorder=2)
+    ax.add_patch(frame_)
+    shown = ax.imshow(pic, extent=(ix0, ix0 + iw, iy0, iy0 + ih), origin="lower", cmap="gray", vmin=0, vmax=1, aspect="auto", zorder=3, interpolation="lanczos") if pic is not None else None
+    ax.set(xlim=(0, 160), ylim=(0, 90))
+    wait = ax.text(ix0 + iw / 2, iy0 + ih / 2, "the image", fontsize=10.5, color="#9aa0a6", ha="center", va="center", zorder=4)
+    cap = ax.text(ix0 + iw / 2, iy0 + ih + 1.6, "", fontsize=9.6, color=INK, ha="center", va="bottom")
+    wire([(xs4[3] + half, rows[2]), (ix0, rows[2])], 12)
+    out = []
+    per = (frames - 12) // len(steps)
+
+    def show(k, phase):
+        done = k >= len(steps) - 1
+        if shown is not None:
+            shown.set_visible(done)
+        wait.set_visible(not (done and shown is not None))
+        frame_.set_edgecolor(TONE if done else GREY)
+        cap.set_text("the farm of the first tutorial (simulated)" if done else "")
+        for j, (box, a1, a2, colour) in boxes.items():
+            reached = j <= k
+            box.set_edgecolor(colour if reached else GREY)
+            box.set_linewidth(3.4 if j == k else 1.8)
+            a1.set_color(INK if reached else "#9aa0a6"), a2.set_color(SOFT if reached else "#b5bac0")
+            for art in sketches.get(j, []):
+                art.set_color(colour if reached else GREY) if hasattr(art, "set_color") else None
+                if isinstance(art, plt.Rectangle):
+                    art.set_facecolor(colour if reached else GREY)
+        for after, ln, head_ in wires:
+            down = ln.get_xdata()[0] == ln.get_xdata()[1]
+            c = (SWEEP if after <= 4 or (after == 7 and down) else ECHO if after <= 7 else TONE if after <= 9 or (after == 12 and ln.get_xdata()[1] > xs4[3] + half) else BITS) if after <= k else GREY
+            ln.set_color(c), head_.arrow_patch.set_color(c)
+        going, coming = k >= 4, k >= 4
+        out_wave.set_color(SWEEP if going else GREY), back_wave.set_color(ECHO if coming else GREY)
+        out_wave.set_ydata(rows[0] + (1.9 / (1 + (xa - xa[0]) / 25.0) * np.sin(2 * math.pi * (xa - xa[0]) / 9.0 - phase) if going else 0 * xa))
+        back_wave.set_ydata(rows[1] + (0.9 / (1 + (xa[-1] - xa) / 14.0) * np.sin(2 * math.pi * (xa[-1] - xa) / 9.0 - phase) if coming else 0 * xa))
+        out_wave.set_linewidth(3.0 if k == 4 else 1.8), back_wave.set_linewidth(3.0 if k == 4 else 1.8)
+        air_text.set_text("the air:\n%.0f \u00b5s out and back,\n%.0f dB lost" % (us, N.PT_DBM - corner_dbm()) if k >= 4 else "")
+        air_text.set_color(INK if k >= 4 else GREY)
+        state.set_text(steps[k][4])
+        out.append(D.shot(fig))
+
+    i = 0
+    for k in range(len(steps)):
+        for _ in range(per):
+            show(k, 2 * math.pi * i / 16.0)
+            i += 1
+    for _ in range(12):
+        show(len(steps) - 1, 2 * math.pi * i / 16.0)
+        i += 1
+    plt.close(fig)
+    D.gif("whole", out, fps=10, colours=96, dither="none", hold=40, folder=OUT)
+    return out
+
+
+ALL = dict(whole=whole, air=air, first=first, mixer=mixer, delay=delay, arrow=arrow, lock=lock, bits=bits, chord=chord)
 
 if __name__ == "__main__":
     for n in sys.argv[1:] or ALL:

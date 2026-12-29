@@ -65,7 +65,7 @@ there, they line up. If not, they cancel. The rest of this section is that parag
 
 ![The electric field in a slice through two antenna patches over one period](docs/images/sar/patch.gif)
 
-One panel has four copper patches, 17.8 by 18.4 mm, 3 mm in front of a ground plane. A slot in the ground plane behind each patch drives it. Charge sloshes from one edge of
+One panel has four copper patches, 17.9 by 18.3 mm, 3 mm in front of a ground plane. A slot in the ground plane behind each patch drives it. Charge sloshes from one edge of
 the patch to the other and back 5.8 billion times a second, and the patch is as long as makes it ring: half a wave, less what the slot and the field bulging past its ends add to the 17.8 mm of copper. Under the patch the field points up at one end and down at the other. At
 the two edges it bulges out, and there **the parts along the patch point the same way**. Those two edges are what radiates: two sources in step, as in a two-slit experiment. The arrows' lengths and the colours are squeezed, or
 the field further out would not show: at the edges it is hundreds of volts per metre with 100 mW going in.
@@ -292,6 +292,11 @@ difference, which is the tone; violet is the clock. The numbers are this board's
 The radar does eight things, one after the other: seven on the board and the eighth in a computer. Each is an idea that is far older than the board and is used far outside radar. The radar is here to give each of them a
 number and a place to go. (Click a film for the same at full size, as it would go on a slide.)
 
+[![One sweep followed through the whole radar in thirteen steps: clock, loop and oscillator, power amplifier, transmit panel, the air, receive panel, amplifier, two mixers, filters, converter, FPGA, recorder, and the computer that makes the image](docs/images/circuit/whole.gif)](docs/slides/whole.mp4)
+
+**First the whole of it, in one film to come back to.** One sweep is followed from the clock's tick to the picture of the ground, in thirteen steps, and at each step the film
+says what the signal is there and how large. The upper row sends, the middle row listens, the lower row counts. The eight ideas below are the steps that need explaining.
+
 #### Idea 1. The air is a delay line
 
 [![One piece of the sweep is followed out to a reflector 300 m away and back: it keeps its frequency while the oscillator climbs on, and it spreads twice](docs/images/circuit/air.gif)](docs/slides/air.mp4)
@@ -515,7 +520,7 @@ compared between sweeps, which is all the first tutorial rests on, and between f
 The clock stands beside the synthesizer and not on the digitizer, because the synthesizer multiplies its clock's noise by 116 and the converters by nothing.
 
 Between two sweeps there are 100 µs, and an order to keep. The power amplifier's maker wants no signal at its input while it is switched on or off, and the H/V switch must not move
-under power. So the attenuator goes to its full 31.75 dB first, then the amplifier off, then the switch; the oscillator flies back in 30 µs and settles; then the amplifier on, and last
+under power. So the attenuator goes to its full 31.75 dB first, then the amplifier off, then the switch; the oscillator flies back in 31 µs and settles; then the amplifier on, and last
 the attenuator back to its setting. **That order is kept in logic that the host computer cannot overrule**, with a handful of other rules of the same kind: an amplifier burnt by a
 slip in a script is a week lost.
 
@@ -736,7 +741,7 @@ heat and the weight.
 | Sweep | inside the 5650 to 5925 MHz amateur band | 5655 to 5920 MHz in 1 ms, 909 a second | TBD | [`system_budget.py`](sim/system_budget.py) |
 | Resolution in range | 0.6 m | 0.57 m | TBD | the same |
 | Resolution along the track, at 300 m | | 0.69 m from 16 m of track | TBD | [`image.py`](sim/image.py) |
-| Weakest ground seen at 1 km, 250 mW | under the ground's own echo, about -25 dB (estimate) | -30 dB with 10 dBi antennas, -38 with 14 | TBD | [`system_budget.py`](sim/system_budget.py) |
+| Weakest ground seen at 1 km, 250 mW | under the ground's own echo, about -25 dB (estimate) | -38 dB with antennas of 14 dBi; the panels as solved give 13.9 (H) and 13.4 (V), so up to 1.2 dB less | TBD | [`system_budget.py`](sim/system_budget.py) |
 | Power at the antenna jack | 100 to 250 mW at first | 0.4 mW to 0.6 W, in steps of 0.25 dB | TBD | [`level_plan.py`](sim/level_plan.py) |
 | Receiver noise figure | | 2.9 dB; 3.8 beside strong leakage | TBD | the same |
 | Receiver gain, jack to connector | | 54.8 dB | TBD | [docs/SYSTEM.md](docs/SYSTEM.md) |
