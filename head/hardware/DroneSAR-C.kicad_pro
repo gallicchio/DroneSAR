@@ -295,6 +295,14 @@
       },
       {
         "netclass": "RF50",
+        "pattern": "LOAD_A"
+      },
+      {
+        "netclass": "RF50",
+        "pattern": "LOAD_B"
+      },
+      {
+        "netclass": "RF50",
         "pattern": "LO_1"
       },
       {

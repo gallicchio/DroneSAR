@@ -219,9 +219,12 @@ def transmitter():
     shunt("R1302", "TX_NC", (19.4, 11.75), "R")
     for ref, jack in (("C1303", "J1"), ("C1304", "J2")):
         shunt(ref, _C.parts[jack].net["1"], (P[jack][0], 5.6), "D")
-    shunt("R1401", "TX_LOAD", (22.3, 13.1), "R")
-    shunt("R1402", "TX_LOAD", (22.3, 14.75), "R")
-    shunt("R1403", "TX_LOAD", (21.6, 16.1), "D")
+    y = pin("U13", net_pad("U13", "TX_LOAD"))[1]        # the load: a ladder along one straight line, and the calibration's tap at its first rung
+    shunts((21.6, y), up=("R1401", "TX_LOAD"), down=("R1403", "TX_LOAD"))
+    put("R1402", 21.6 + 1.31, y, 0)
+    shunts((21.6 + 2.62, y), up=("R1405", "LOAD_A"))
+    put("R1406", 21.6 + 3.93, y, 0)
+    shunts((21.6 + 5.24, y), up=("R1407", "LOAD_B"))
     shunt("C1401", "CAL_A", (21.6, 17.9), "D")
     put("U52", 14.5, 28.6, 0)                           # 6 mm from the amplifier's edge, west of the line to the filter
     shunt("C5201", "3V3_D", (16.61, 26.4), "U")

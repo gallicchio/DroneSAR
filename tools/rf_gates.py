@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The RF gates of the shared list that no script of the head asked until 2026-12-26 (ai-pcb-design, guide/verification/gates.md, by its numbers), measured on the filled board.
 
-    ~/.local/micromamba/envs/em/bin/python tools/rf_gates.py [--planted]        5 s; --planted: six faults in copies in memory, each must be found. Exit 1 on a fault
+    ~/.local/micromamba/envs/em/bin/python tools/rf_gates.py [--planted]        5 s; --planted: eight faults in copies in memory, each must be found. Exit 1 on a fault
 
 21  every exposed pad has its ground holes: as many as HOLES says, its footprint's own ones counted.
 24  no RF net is much longer than the shortest tree through its pads: 1.5 times, or 10 mm.
@@ -11,6 +11,8 @@
     share is allowed, and the farthest is bounded.
 32  the ground vias along each RF line, counted. The guide asks 1.5 a millimetre; this board's lines were drawn for one every 2.4 mm on each side, and FENCE is the least that gives.
 33  the baseband and the tuning voltage have ground, whole, on the next copper layer above or below.
+35  (this board's own, from the field solve of 2026-12-28) no pad on an RF line is a much larger plate over the ground below it than a line of its length would be: PAD_C,
+    or it is in PAD_OK with its reason. The harmonic filter's lands were 0.35 pF over In1 where its data sheet's board gives 0.12; In1 is open under them since.
 Its sisters: tools/ground_check.py (22, 27, 32's gaps and planes), sim/as_laid.py (25), sim/level_plan.py (31), sim/can_modes.py (29's cavities), tools/plotted.py (34).
 """
 import collections
@@ -43,6 +45,9 @@ ROOM, ROOM_FAR, WORST = 0.075, 0.03, 6.5                # the share of a layer's
 CORNER = 8.0                                            # mm: in the board's four corners stand the screws, and no via under their heads
 FENCE, FENCE_WIDE, RUN = 0.5, 1.6, 5.5                  # vias a millimetre, within so many mm, on lines longer than this
 QUIET = r"A[23][34]_.*|[IQ][12](P|N|_HI|_LO)|VTUNE|LF_.*|CP|MON_TUNE"
+PAD_C = 0.05                                            # pF more than a line: alone it returns 27 dB at 5.8 GHz
+BENEATH = 0.97                                          # of an opening's area that must be ground on the layer below it
+PAD_OK = {}                                             # "REF.PIN": why it may
 COVER, OWN = 0.95, 0.35                                 # of a line's area; mm of opening round its own via's or pin's copper
 
 
@@ -159,6 +164,34 @@ def check(I, c, say=print):
             if f < COVER and u.area * (1 - f) > 0.05:
                 faults.append("33: %s on %s has ground beside it on %s for %.0f %% only" % (n, L, by, 100 * f))
     say("33 baseband and tuning lines, %d runs; least ground next to one: %s" % (len(worst), ", ".join(t for _, t in sorted(worst)[:4])))
+    # 35
+    import stack
+    h = next(t_ for _, k_, t_ in stack.STACKUP if k_ == "prepreg")
+    plate = 8.854e-3 * stack.ER["prepreg"] / h          # pF for a mm2, pad to plane
+    line_c = 1e9 * math.sqrt(stack.LINE_EEFF_AT[6e9]) / (stack.LINE_Z0 * 299792458.0)      # pF for a mm of the 50 ohm line
+    under = {"F.Cu": G["In1.Cu"], "B.Cu": G["In4.Cu"]}
+    wide = []
+    for p in I["pads"]:
+        if p[2] in RF and not p[5]:
+            for L, g in under.items():
+                if L in p[3]:
+                    x0, y0, x1, y1 = p[4].bounds
+                    more = plate * p[4].intersection(g).area - line_c * min(x1 - x0, y1 - y0)
+                    wide.append((more, "%s.%s" % (p[0], p[1])))
+                    if more > PAD_C and wide[-1][1] not in PAD_OK:
+                        faults.append("35: %s on %s is %.2f pF more over the ground below than a line of its length: open the plane under it, or say in PAD_OK why not" % (
+                            wide[-1][1], p[2], more))
+    import rfplan
+    from shapely.geometry import box
+    beneath = []
+    for name, b in rfplan.openings():                   # where In1 is open on purpose, In2 is what the copper above sees
+        q = box(*b)
+        beneath.append((q.intersection(G["In2.Cu"]).area / q.area, name))
+        if beneath[-1][0] < BENEATH:
+            faults.append("35: under the opening at %s In2 is ground for %.0f %% only" % (name, 100 * beneath[-1][0]))
+    say("35 openings in In1 made on purpose: %d; ground on In2 under them, least: %s" % (len(beneath), ", ".join("%s %.0f %%" % (n, 100 * f) for f, n in sorted(beneath)[:3])))
+    say("35 pads on RF lines as plates over the ground below, pF more than a line: %s; allowed with a reason: %s" % (
+        ", ".join("%s %+.2f" % (r, m) for m, r in sorted(wide, reverse=True)[:4]), ", ".join(sorted(PAD_OK)) or "none"))
     return faults
 
 
@@ -186,6 +219,10 @@ def planted(I, c):
     k = LAYERS.index(a[0])
     beside = {LAYERS[j] for j in (k - 1, k + 1) if 0 <= j < len(LAYERS)}
     with_("33", fills=[(f[0], f[1], f[2].difference(hole)) if f[0] in beside else f for f in I["fills"]])
+    land = next(p[4] for p in I["pads"] if p[0] == "FL2" and p[2] == "PA_F")
+    with_("35", fills=I["fills"] + [("In1.Cu", "GND", land.buffer(0.1))])
+    strip = land.buffer(0.3).intersection(LineString([(land.centroid.x - 2, land.centroid.y - 2), (land.centroid.x + 2, land.centroid.y + 2)]).buffer(0.15))
+    with_("35", fills=[(f[0], f[1], f[2].difference(strip)) if f[0] == "In2.Cu" else f for f in I["fills"]])
     return out
 
 

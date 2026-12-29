@@ -750,6 +750,7 @@ def pictures(tilt):
     frame += x6_hanger()
     places = [tilted(sx * A["spacing"] / 2, tilt, sx > 0 and A["rx_turned"]) for sx in (-1, 1)]
     cones = [("beam", "beam", aircraft.beam(m, SET["beam"][0] / 2, SET["beam"][1] / 2, 420.0)) for m in places]
+    cones[1] = P.moved(cones[1:], Placement(V(0.7, 0.7, 1.5), Rotation()))[0]      # off the first one's planes: two clear faces in one plane are drawn as stripes
     write_scene(os.path.join(BUILD, "flying"), hang + frame + l + craft + cones)
     from FreeCAD import Vector
     s = x6_hanger()[0][2]

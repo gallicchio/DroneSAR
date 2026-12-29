@@ -224,10 +224,10 @@ def main():
         nets = ["ANT_R%d" % tap, "CAL_%d" % tap]
         r = run("Receive jack %s to its filter" % jack[:2], nets, [d, "R143%d" % tap, "R142%d" % tap], jack, [fl])
         bad += ["%s: %.1f dB before the filter" % (jack, r[fl][1])] * int(r[fl][1] < -0.6)
-    cal = ["TX_LOAD", "CAL_A", "CAL_B", "CAL_C", "CAL_D", "STAR_141", "CAL_1", "CAL_2", "ANT_R1", "ANT_R2"]
+    cal = ["TX_LOAD", "LOAD_A", "LOAD_B", "CAL_A", "CAL_B", "CAL_C", "CAL_D", "STAR_141", "CAL_1", "CAL_2", "ANT_R1", "ANT_R2"]
     # the switch U14 between its pins 5 and 1 is a short piece with 0.5 dB, added below
-    r1 = run("Calibration, the PA's load to the switch", cal[:3], ["R1401", "R1402", "R1403", "C1401"], "U13.5", ["U14.5"])
-    r2 = run("Calibration, the switch to the receive filters", cal[3:], ["C1403", "R1411", "R1412", "R1413", "R1421", "R1422", "R1431", "R1432", "D20", "D30"],
+    r1 = run("Calibration, the PA's load to the switch", cal[:5], ["R1401", "R1402", "R1403", "R1405", "R1406", "R1407", "C1401"], "U13.5", ["U14.5"])
+    r2 = run("Calibration, the switch to the receive filters", cal[5:], ["C1403", "R1411", "R1412", "R1413", "R1421", "R1422", "R1431", "R1432", "D20", "D30"],
              "U14.1", ["FL20.1", "FL30.1"])
     for s in ("FL20.1", "FL30.1"):
         print("\nFrom the transmit switch to %s: %.1f dB in the middle." % (s, r1["U14.5"][1] - 0.5 + r2[s][1]))

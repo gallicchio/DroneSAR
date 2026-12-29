@@ -124,8 +124,8 @@ for a low and 2.64 V or more for a high (0.2 and 0.8 of its supply, data sheet p
   one more part and a new layout of that corner, is the other answer: Jason took the rule alone on 2026-12-24, and the buffer is marked for a rev B.)
   **SDA and SCL are open drain and have no pull-up on the controller's side**: the head's own 4.7 k to its 3.3 V are their only source, so they are low when
   the head has no power. The memory on them may be 1 V over its supply at most; a bus held high from outside would pass that.
-- **On the dummy load: 8 dB of attenuation or more for as long as wanted, less only for single sweeps.** The load is two resistors of an eighth of a watt; at 8 dB it takes 0.10 W, at
-  4 dB all 0.25. **Those are a typical amplifier's figures.** Its gain is 29.5 to 36 dB by its data sheet and its drive varies by some 8 dB more, so one
+- **On the dummy load: 8 dB of attenuation or more for as long as wanted, less only for single sweeps.** The load is a ladder of five resistors of a
+  sixteenth of a watt, none of which takes more than a quarter of the power; at 8 dB it takes 0.10 W, at 4 dB all of its 0.25. **Those are a typical amplifier's figures.** Its gain is 29.5 to 36 dB by its data sheet and its drive varies by some 8 dB more, so one
   setting gives 15 to 30 dBm from board to board (the walk of every path, 2026-12-24): "4 dB is 250 mW" and "8 dB is safe on the load" hold only once step 7 of
   the bring-up has measured this board. Until then: 14 dB or more on the load for anything longer than a sweep, and the attenuator is set from the analyzer
   or the amplifier's detector, not from the table. (The first version said 31.75 dB only. But a calibration then sees the amplifier 24 dB under its working level and the attenuator in another state: calibrate at the

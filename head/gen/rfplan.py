@@ -116,11 +116,11 @@ def transmitter():
     rx, ry = pad("R1302", "TX_NC")
     line("TX_NC", (x, y), (x, ry + 0.25), (rx, ry))
     x, y = pad("U13", "TX_LOAD")
-    lx = pad("R1403", "TX_LOAD")[0]
-    line("TX_LOAD", (x, y), (lx, y))
-    line("TX_LOAD", (lx, y), "R1403")
-    line("TX_LOAD", (lx, y), "R1401")
-    line("TX_LOAD", (lx, y), "R1402")
+    line("TX_LOAD", (x, y), "R1402")
+    line("LOAD_A", "R1402", "R1406")
+    line("LOAD_B", "R1406", (pad("R1407", "LOAD_B")[0], y))
+    for net, r in (("TX_LOAD", "R1401"), ("TX_LOAD", "R1403"), ("LOAD_A", "R1405"), ("LOAD_B", "R1407")):
+        line(net, (pad(r, net)[0], y), r)
 
 
 def calibration():
@@ -236,7 +236,33 @@ IN_LINE = ("R202", "C402", "C406", "R411", "R412", "R413", "R1102", "C1201", "C1
 WINDOW = (0.70, 1.60)                                   # across the line, along it
 # the parts that hang on a receive jack's line, diode and calibration tap: (name, box on the board). Sized in sim/field/groups.py
 # (none: 11.9 dB of return loss at 5.8 GHz for the two parts together; 1.55 by 1.42 mm: 22.6; this, 1.95 by 1.42: 27.9). Receiver 2's is the mirror image
-GROUPS = (("D20 and R1431", (93.55, 10.85, 95.50, 12.27)), ("D30 and R1432", (93.55, 28.73, 95.50, 30.15)))
+GROUPS = (("D20 and R1431", (93.55, 10.85, 95.50, 12.27)), ("D30 and R1432", (93.55, 28.73, 95.50, 30.15)),
+          ("R1401 and R1402 and R1403 and R1405 and R1406 and R1407", (21.05, 13.10, 27.40, 14.60)))     # the dummy load's ladder (sim/field/stretches.py, ldn)
+
+
+# In1 is opened under each end land of the harmonic filter too. The filter's figures were taken on its maker's board (TB-270 with the land PL-137, drawn on the data sheet:
+# 0.508 mm of RO4350B over solid ground). Solved alike (sim/field/ref_land.py), that land is 0.105 pF beside its line; ours 0.21 mm over In1 is 0.48, and with In1 open to
+# LAND_ROUND beyond the land, down to In2, 0.098: the data sheet's land again. docs/reviews/2026-12-28-field.md
+LAND, LAND_ROUND = (1.80, 1.04), 0.10                   # mm: across the filter and along it (lib.py's PL-137), and the opening's margin
+UNDER_FL2 = ((-1.9, 0.0), (0.0, 0.0), (1.9, 0.0))       # from the filter's middle: ground vias in a row between the two openings, which close the way from one to the other below In1
+# the tongue of top ground between the amplifier's output line and the filter had no via of its own and rang at 11.07 GHz in the solve, 2 % under the second harmonic
+TONGUE = ((20.4, 23.8), (19.95, 22.95), (22.0, 22.6))
+
+
+def lands():
+    """[(name, box)]: the openings under the harmonic filter's end lands."""
+    out = []
+    for net in ("PA_F", "TX_SW"):
+        x, y = pad("FL2", net)
+        w, h = LAND[0] / 2 + LAND_ROUND, LAND[1] / 2 + LAND_ROUND
+        out.append(("FL2 " + net, (x - w, y - h, x + w, y + h)))
+    return out
+
+
+def by_filter():
+    """Places of the ground vias under the harmonic filter and in the tongue beside it."""
+    (x0, y0), (x1, y1) = pad("FL2", "PA_F"), pad("FL2", "TX_SW")
+    return [((x0 + x1) / 2 + dx, (y0 + y1) / 2 + dy) for dx, dy in UNDER_FL2] + list(TONGUE)
 
 
 def openings():
@@ -247,7 +273,7 @@ def openings():
         x, y = (x0 + x1) / 2, (y0 + y1) / 2
         w, h = (WINDOW[1], WINDOW[0]) if abs(x1 - x0) > abs(y1 - y0) else WINDOW
         out.append((ref, (x - w / 2, y - h / 2, x + w / 2, y + h / 2)))
-    return out + list(GROUPS)
+    return out + list(GROUPS) + lands()
 
 
 if __name__ == "__main__":

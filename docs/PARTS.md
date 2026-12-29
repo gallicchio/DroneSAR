@@ -15,6 +15,7 @@ $46 is the two mixers, $30 the oscillator and $25 the four baseband amplifiers. 
 | Power amplifier | QPA9501 | 32 dB, 33 dBm, 5 V, its own detector, $7, 473 in stock | SE5004L (Forstén). **Both are linear Wi-Fi amplifiers of 1 W, and that class was taken over from him without asking what a steady 0.1 to 0.25 W needs**: this one idles at 0.35 A and turns 2.3 to 2.8 W into heat to send them (review of 2026-12-24). "More current" was no reason: his draws 0.30 A idle. A saturating 0.3 to 0.5 W stage would make about 0.5 W of heat; none is in stock at JLCPCB, so it is a second version's part. Meanwhile its supply can be set to 3.4 V |
 | Harmonic filter | LFCN-6000 | 9 W; about 33 dB at the second harmonic and 22 dB at the third (its typical table: 30.8 dB at 12 GHz, 27.4 at 15, 21.3 at 18) | only 18 in stock |
 | Transmit switch | PE42442 | 33 dBm at 6 GHz, four throws: H, V, dummy load, spare | |
+| Dummy load | 200, 16.5, 100, 22 and 49.9 ohm, 0402 | a ladder: 21 dB of return loss at 5.8 GHz, solved on this board's copper; 0.25 W | two of 100 ohm in 0805: 3 dB; four of 200 ohm in 0402: 8 dB. A termination made for microwaves (Vishay FC0402): not looked for at JLCPCB, since the ladder is good enough |
 | Chopper | SKY13351 | 0.1 us | SKY13330 and BGS12P2: over 1 us |
 | Mixers | ADL5380 | I and Q to 6 GHz; on CostasLink, whose lessons apply | LTC5586: more to set up |
 | Baluns | HHM1907B1 | 4.9 to 5.95 GHz, 1 to 1; on CostasLink | TCM1-63AX: larger |

@@ -60,6 +60,20 @@ lost for good. The first layout had no opening under them. The circuit calculati
 
 The last 0.2 dB are the tap itself: 1 k beside a 50 ohm line.
 
+**Two places had been left out, and on 2026-12-28 a field solve of the whole transmit output found both** ([the review](reviews/2026-12-28-field.md)). The rule above was asked of 0402
+parts only.
+
+| | as laid until then | now |
+|---|---|---|
+| **the harmonic filter's two end lands**, 1.80 by 1.04 mm, over whole In1: 0.48 pF each, where the board its data sheet was measured on has 0.11 | the amplifier's pin sees 8 dB of return loss | In1 open under both and 0.10 mm round them, over whole In2: 0.10 pF, 17 dB |
+| **the dummy load**, two resistors of 100 ohm in 0805 | 3 dB: 9 ohm, not 50 | a ladder of five in 0402 along one line over opened ground: 21 dB |
+
+- *The filter.* A part's figures hold on the land they were measured on. So the opening is sized to give the **same** capacitance as the maker's board (its drawing is on the data sheet: 0.508 mm of
+  RO4350B over ground), not the least. Three ground vias in a row between the two openings close the way under the filter from one to the other. The model's ladder of the filter on this copper loses 0.9 to
+  1.1 dB from the amplifier to the switch, where on the old copper it lost 2.3 to 4.0 and the plan has 0.75.
+- *The load.* Every resistor to ground has about a nanohenry in its body and its via, 38 ohm at 5.8 GHz, and its lands are capacitors. Put side by side they do not add up to 50 ohm: four of 200 ohm in 0402
+  gave 8 dB. A ladder takes the power out step by step, so what is wrong with the last resistor is hidden behind the ones before it. *The trade*: five parts for two, all but one of values that cost no feeder.
+
 [`sim/as_laid.py`](../sim/as_laid.py) solves each RF path with these lengths and with the chips' reflections at their data sheets' size and any phase:
 
 | at | computed | window |
@@ -126,7 +140,7 @@ ground, a divider's value changed, the clock's pair or the chopper's lines excha
 |---|---|
 | `pcb_check.py` | KiCad's rules, anything not joined, the board against the schematic |
 | `ground_check.py` | loose ground; a via at every part that shunts RF; ground beside and under each line; the launches; each line against its plan |
-| `rf_gates.py` | holes under each chip, detours, bypass parts' distances, the pours' farthest place from a via, ground beside the quiet lines; six planted faults |
+| `rf_gates.py` | holes under each chip, detours, bypass parts' distances, the pours' farthest place from a via, ground beside the quiet lines, no pad on an RF line that is more than 0.05 pF over the line itself; eight planted faults |
 | `etch_check.py` | does a net fall apart when 0.04 mm is etched off every edge? do two nets touch? |
 | `mask_check.py` | is a strip of mask kept between neighbouring pads of different nets (0.10 mm at JLCPCB)? is there paste where no part is placed? |
 | `supply_drop.py` | is every load reached, and what is lost on the way? |

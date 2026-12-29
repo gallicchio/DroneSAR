@@ -799,6 +799,9 @@ def lay(board, fps, c, args):
     print("planned: %d tracks, %d vias, %.0f s" % (R.n_tracks, R.n_vias, time.time() - t0))
     with lifted(R):
         via_rings(R)
+        for x, y in RP.by_filter():
+            if not try_via(R, x, y, what="by FL2", printed=True):
+                print("no room for the ground via by FL2 at (%.2f, %.2f)" % (x, y))
         sides(R, 4.0)                                   # before the tracks take the room
     walls(R)
     for b in TRUNKS:

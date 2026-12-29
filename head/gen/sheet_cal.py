@@ -15,12 +15,22 @@ def draw(c):
     y = 88.9
     x = 40.64
     port(x, y, "TX_LOAD", face="left", shape="input")
-    n1, n2 = (x + 5 * G, y), (x + 11 * G, y)
+    n1 = (x + 5 * G, y)                             # the tap goes on to the right, the ladder below it
     W((x, y), n1)
-    W(n1, n2)
-    down("R1401", *n1)
-    down("R1402", *n2)
-    e = ser("R1403", *n2, lead=5 * G, text="inline")
+    e = ser("R1403", *n1, lead=16 * G, text="inline")
+    yl = y + 12 * G
+    W(n1, (n1[0], yl))
+    down("R1401", n1[0], yl)
+    a = ser("R1402", n1[0], yl, lead=3 * G, text="inline")
+    a2 = (a[0] + 3 * G, yl)
+    W(a, a2)
+    tag(a[0] + 0.3 * G, yl, "LOAD_A", size=0.8)
+    down("R1405", *a2)
+    b = ser("R1406", *a2, lead=3 * G, text="inline")
+    b2 = (b[0] + 3 * G, yl)
+    W(b, b2)
+    tag(b[0] + 0.3 * G, yl, "LOAD_B", size=0.8)
+    down("R1407", *b2)
     e2 = ser("C1401", *e, lead=5 * G, text="inline")
     tag(e[0] + G, y, "CAL_A", size=0.8)
     s = chip("U14", e2[0] + 4 * G, y, pin="IN")
@@ -74,5 +84,5 @@ def draw(c):
     note(200.0, 190.0, "Why it is chopped. The path from the transmitter to the receivers is 2 ns long here, and a sweep of 265 MHz in 1 ms turns 2 ns into a beat "
          "of 530 Hz: the baseband's high-pass filters, there to hold back the leakage, take it down by 89 dB. Switching the sample at some 500 kHz puts it at "
          "500 kHz, in the middle of the echoes' band, where its amplitude and phase across the sweep are the whole chain's.\n"
-         "- The dummy load is two resistors of an eighth of a watt: attenuator at 14 dB or more until this board's power is measured, then 8 dB or more (docs/HEAD_INTERFACE.md).\n"
+         "- The dummy load is a ladder of five resistors of a sixteenth of a watt, none of which takes more than a quarter of the power: attenuator at 14 dB or more until this board's power is measured, then 8 dB or more (docs/HEAD_INTERFACE.md).\n"
          "- The last 1 k in each tap keeps it 26 dB off the receivers' lines, and costs them 0.2 dB.", cols=78)

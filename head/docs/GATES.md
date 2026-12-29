@@ -35,6 +35,7 @@ the one RF board here.** Each row says which script asks, or why the gate does n
 | **32** | **ground vias beside each line** | **0.75 to 1.7 a millimetre, where the guide asks 1.5.** Kept: these lines were drawn for one every 2.4 mm on each side, a tenth of a wave, and the ground beside them is nowhere over 3.3 mm from a via of its own. Gaps and planes: `tools/ground_check.py` |
 | **33** | **ground beside every quiet line** | **`tools/rf_gates.py`: 72 runs of the baseband and the tuning voltage, none with less than 95 % (its own pins' openings left out)** |
 | 34 | the plotted copper | `tools/plotted.py head`, in the release |
+| **35** (this board's own) | **no pad on an RF line is a capacitor: at most 0.05 pF over the line it stands in, as a plate over the ground below; and whole ground on In2 under every opening in In1** | **`tools/rf_gates.py`, since 2026-12-28.** The rule was kept for the 0402 parts and asked of nothing else: a field solve found the harmonic filter's lands at 0.48 pF and the dummy load at 3 dB of return loss. Now 0.01 pF at most. The plates' figure is 1.3 to 1.5 times too low (edges), so this gate finds a wrong pad; it does not say how a pad behaves |
 | under metal | nothing but ground, or copper under ink, below a jack's body | `tools/under_metal.py`, in the release |
 
 What the list cannot settle: no RF number of this board is measured.

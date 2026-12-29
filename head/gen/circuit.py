@@ -244,8 +244,14 @@ def calibration(c):
     beats at 500 Hz and the IF's high-pass would remove it: the sample is therefore chopped at some 500 kHz, and comes out of the
     receivers as a line there, with the amplitude and phase of the whole chain across the sweep. A switch that takes 0.1 us does it."""
     c.block = "calibration"
-    c.two("R1401", R("100R", "0805"), "TX_LOAD", "GND")     # two 1/8 W parts: 24 dBm at most into this throw
-    c.two("R1402", R("100R", "0805"), "TX_LOAD", "GND")
+    # The dummy load: a ladder that uses the power up step by step, 43 ohm at DC with the tap. A resistor to ground is a load at 5.8 GHz only as far as its own nanohenry and its lands
+    # let it be one: two of 100 ohm in 0805 returned 3 dB, four of 200 ohm in 0402 8 dB, both solved (docs/reviews/2026-12-28-field.md). No part of the
+    # ladder takes more than a quarter of the power: 1/16 W parts, so 24 dBm at most into this throw
+    c.two("R1401", R("200R"), "TX_LOAD", "GND")
+    c.two("R1402", R("16R5"), "TX_LOAD", "LOAD_A")
+    c.two("R1405", R("100R"), "LOAD_A", "GND")
+    c.two("R1406", R("22R"), "LOAD_A", "LOAD_B")
+    c.two("R1407", R("49R9"), "LOAD_B", "GND")
     c.two("R1403", R("1k"), "TX_LOAD", "CAL_A")             # about 25 dB down
     c.two("C1401", C("10p RF"), "CAL_A", "CAL_B")
     c.add("U14", lib.sky13351(), IN="CAL_B", OUT1="CAL_C", OUT2="CAL_P", GND="GND", VCTL1="CHOP_N", VCTL2="CHOP")     # VCTL2 high: OUT1. At rest OUT2, the load
@@ -369,7 +375,7 @@ def connector(c):
 
 
 # the 50 ohm lines (and their halves behind a balun): drawn wide, routed as solved lines
-RF_PATTERNS = (r"VCO|BUF_IN|BUF_OUT|SYN|SYN_J|FIN_T|FIN|LO|LO_[12]|STAR_\d+|LNA\d+_[IO]|TX_(A|B|C|SW|H|V|LOAD)|PA_(IN|OUT|F)|CAL_[A-DPQ12]"
+RF_PATTERNS = (r"VCO|BUF_IN|BUF_OUT|SYN|SYN_J|FIN_T|FIN|LO|LO_[12]|STAR_\d+|LNA\d+_[IO]|TX_(A|B|C|SW|H|V|LOAD)|PA_(IN|OUT|F)|LOAD_[AB]|CAL_[A-DPQ12]"
                r"|ANT_(H|V|R1|R2)|RX\d_\w+|LO\d_\w+")
 
 
