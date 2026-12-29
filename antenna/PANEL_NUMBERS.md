@@ -13,8 +13,9 @@ One design, used four times or fewer: every panel has an H jack and a V jack and
 | 14 dB or better | 5.41 to 6.01 GHz | 5.51 to 6.00 GHz | 5.65 to 5.925 |
 | both again, on a finer mesh | 16.7 dB; 5.42 to 6.00 GHz | 17.0 dB; 5.51 to 6.01 GHz | |
 | H jack to V jack of one panel | -35 dB | -35 dB | -30 |
-| **two panels as the pod holds them, 216 mm apart, the fence between: into the other's same jack** | **-75 dB** (copper before the last trim) | **-56.9 dB** (final copper) | -56 dB at 250 mW, -52 at 100 |
-| the same, into the other's crossed jack | -74 dB (before the last trim) | -70 dB (final) | the same |
+| **two panels as the pod holds them, 216 mm apart, the fence between, the pod's plastic, boards and leads round them: into the other's same jack** | **-63 dB** | **-56.8 dB** | -56 dB at 250 mW, -52 at 100 |
+| the same with the Tarot's legs, rails and battery | not solved | **-55.5 dB** | the same |
+| into the other's crossed jack, with the pod | -70 dB | -67 dB (-64 with the Tarot) | the same |
 
 ## Mechanics (settled)
 
@@ -100,8 +101,17 @@ so the trim and the mesh together are worth about 1 dB here. H's have 18 dB to s
 | beam along the track; its middle | the same within 1 deg; it leans up to 1 deg toward the free side | 1 to 2 deg narrower; 0.4 deg at most |
 | return loss, worst, against the same panel alone | 1 dB better | the same (16.6 dB) |
 
-**V to V has 1 dB over at 250 mW, which is the method's own error, so count it as none; and 5 dB at 100 mW.** And the tubes themselves, the pod's plastic, the cables and the aircraft are not in the model. A fence that
-reaches farther in front, or panels farther apart (300 mm: 4 dB more), would buy some; neither was solved. If the bench shows less than 56, lower the power first: the radar does not break, its noise rises.
+Those tables are of two panels and a sheet in empty space. **On 2026-12-28 the pod and the aircraft were put round them** (`antenna/sim/tol_solve.py`, on a mesh that gives the bare pair 0.8 dB less;
+[the report](../docs/reviews/2026-12-28-antenna.md)):
+
+| V sending, into the other panel's V jack | the fence 20 mm in front, as it was | **35 mm in front, as it is** |
+|---|---|---|
+| two panels and the fence | -57.7 dB | -62.7 |
+| and the pod: tubes, plastic, three boards, heat plate, leads | -51.6 | **-56.8** |
+| and the Tarot's legs, rails and battery | -50.6 | **-55.5** |
+
+**So V to V is where 250 mW asks it to be, within half a decibel and with no margin, and 3.5 dB better than 100 mW asks.** The taller sheet costs 0.2 dB of gain and lets V's side lobe along the track rise from -19 to -16 dB.
+Panels farther apart (300 mm: 4 dB more) would buy some; not solved with the pod. If the bench shows less than 56, lower the power first: the radar does not break, its noise rises.
 
 ## What it radiates
 

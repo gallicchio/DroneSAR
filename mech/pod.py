@@ -252,6 +252,7 @@ def lead(points, start, end, d, stretch=1.0):
 
 # --- the pod ---------------------------------------------------------------------------------------------------------------------------------------------
 A = SET["antenna"]
+BARE = float(re.search(r"^BARE = ([\d.]+)", open(os.path.join(HERE, "..", "antenna", "gen", "boards.py"), encoding="utf-8").read(), re.M).group(1))    # no solder mask so near a patch
 PANEL = json.load(open(os.path.join(BUILD, "panel.json"), encoding="utf-8"))    # antenna/gen/panel.py's own numbers, asked for by mech/build.py
 GLASS, WEB = SET["tube"], SET["web"]
 
@@ -298,6 +299,13 @@ def panel_parts():
             out.append(("panel screw", "white", P.rod(5.5, (x, y, gap + tp), (x, y, gap + tp + 2.0))))
     for x, y in PANEL["posts"]:
         out.append(("panel post", "white", P.rod(PANEL["post_od"], (x, y, 0), (x, y, gap))))
+    for x in (-PANEL["dx"] / 2, PANEL["dx"] / 2):                          # the windows in the patch board's solder mask: the same board, another colour
+        for y in (-PANEL["dy"] / 2, PANEL["dy"] / 2):
+            a, b = PANEL["L"] / 2 + BARE, PANEL["Ly"] / 2 + BARE
+            w = P.box(x - a, y - b, gap, x + a, y + b, gap + tp)
+            over = P.box(x - PANEL["L"] / 2, y - PANEL["Ly"] / 2, gap, x + PANEL["L"] / 2, y + PANEL["Ly"] / 2, gap + tp)
+            out += [("panel patch board, bare", "bare board", front.common(w).cut(over)), ("panel patch board, on copper", "board on copper", front.common(over))]
+            front = front.cut(w)
     out += [("panel feed board", "laminate", feed), ("panel ground", "patch", P.box(-s + 0.5, -s + 0.5, 0, s - 0.5, s - 0.5, 0.03)), ("panel patch board", "thin board", front)]
     for x in (-PANEL["dx"] / 2, PANEL["dx"] / 2):
         for y in (-PANEL["dy"] / 2, PANEL["dy"] / 2):
@@ -691,9 +699,9 @@ def weigh(things):
     """What the pod weighs, from the solids' volumes and a list of what is bought whole."""
     g = {}
     for n, c, s in things:
-        what = ("panels" if " panel " in " " + n and c in ("laminate", "thin board", "white") else "printed parts" if c == "print" else "heat plate and pad" if n.startswith("heat")
+        what = ("panels" if " panel " in " " + n and c in ("laminate", "thin board", "bare board", "board on copper", "white") else "printed parts" if c == "print" else "heat plate and pad" if n.startswith("heat")
                 else "tubes" if c == "tube" else "coaxial cable" if c == "coax" else "spacers, screws, nuts" if c in ("brass", "aluminium", "steel") and not n.startswith(("pi ", "J", "gnss")) else None)
-        rho = {"thin board": 1.85, "coax": 0}.get(c, DENSITY.get(c, 0))
+        rho = {"thin board": 1.85, "bare board": 1.85, "board on copper": 1.85, "coax": 0}.get(c, DENSITY.get(c, 0))
         if what == "coaxial cable":
             g[what] = g.get(what, 0) + s.Volume / (math.pi * SET["coax"]["d"] ** 2 / 4) * 1e-3 * SET["coax"]["grams"]
         elif what:

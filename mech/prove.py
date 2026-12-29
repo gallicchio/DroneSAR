@@ -43,6 +43,9 @@ def main():
     for (c, want, what), p in zip(CASES, runs):
         said = p.stdout
         faults = [line.strip() for line in said.split("\n") if re.search("OVERLAP|TOO TIGHT|METAL BEHIND|METAL BEFORE|ON A LINE|Error", line)]
+        if "Exception while processing" in p.stdout:                             # FreeCAD says 0 when the script it ran has crashed
+            faults = []
+            p.returncode = -1
         ok = (p.returncode == 0 and not faults) if want is None else p.returncode != 0 and any(all(w in f for w in want) for f in faults)
         bad += not ok
         print("%-6s %s%s" % ("ok" if ok else "MISSED", what, "" if want is None and ok else ": " + (faults[0] if faults else "no fault reported")))

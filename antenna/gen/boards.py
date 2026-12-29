@@ -7,7 +7,9 @@
     $PY antenna/gen/boards.py prove      plants faults in the plotted copper and sees that the comparison finds them
 
     DroneSAR-A_feed     RO4350B 0.508 mm, two layers. F.Cu: the ground plane with the slots, towards the patches. B.Cu: lines and jacks
-    DroneSAR-A_patch    FR-4 0.6 mm. B.Cu: four patches, towards the feed board. F.Cu: nothing; its silkscreen is what the world sees
+    DroneSAR-A_patch    FR-4 0.6 mm. B.Cu: four patches, towards the feed board. F.Cu: nothing; its silkscreen is what the world sees.
+                        No solder mask within BARE mm of a patch, on either face: 0.03 mm of it on both would move the patches 45 to 50 MHz down
+                        (antenna/sim/tol_join.py), its thickness is nobody's promise, and the solves that the sizes come from have none
 
 It runs the drawing part inside KiCad's own Python (tools/kienv.py).
 """
@@ -22,7 +24,8 @@ ROOT = os.path.dirname(ANT)
 HW, BUILD = os.path.join(ANT, "hardware"), os.path.join(ANT, "build")
 LIB = os.path.join(HW, "DroneSAR-A.pretty")
 FEED, PATCH = os.path.join(HW, "DroneSAR-A_feed.kicad_pcb"), os.path.join(HW, "DroneSAR-A_patch.kicad_pcb")
-REV, DATE = "A", "2026-12-24"
+REV, DATE = "A", "2026-12-29"
+BARE = 5.0                                              # mm round each patch without solder mask
 ORIGIN = (150.0, 100.0)                                 # the panel's centre on KiCad's page; KiCad's y is ours upside down
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 sys.path.insert(0, HERE)
@@ -211,23 +214,16 @@ def inside():
     b.outline()
     for i, q in enumerate(g["patches"]):
         b.poly(q, B, "PATCH%d" % (i + 1))
-        n = len(q)
-        for j in range(n):                                                          # where the patch is, seen from outside: its corners
-            (x0, y0), (x1, y1) = q[j], q[(j + 1) % n]
-            for (xa, ya), (xb, yb) in (((x0, y0), (x1, y1)), ((x1, y1), (x0, y0))):
-                ln = math.hypot(xb - xa, yb - ya)
-                s = pcbnew.PCB_SHAPE(b.b, pcbnew.SHAPE_T_SEGMENT)
-                s.SetStart(at(xa, ya)), s.SetEnd(at(xa + (xb - xa) * 2.5 / ln, ya + (yb - ya) * 2.5 / ln))
-                s.SetLayer(f), s.SetWidth(mm(0.2))
-                b.b.Add(s)
+        for layer in (pcbnew.F_Mask, pcbnew.B_Mask):                                # a window in the mask on both faces, which also shows where the patch is
+            b.poly(g["windows"][i], layer)
     for i, (x, y, d) in enumerate(g["holes"]):
         b.footprint("M3_plain", "H%d" % (i + 1), x, y, {})
     for i, (x, y, d) in enumerate(g["posts"]):
         b.footprint("M2.5_post", "H%d" % (i + 5), x, y, {})
     b.arrow(f, 0.0, 38.6, 4.0)
     b.text("TOP", 6.6, 40.4, f, 2.2, bold=True)
-    b.text("DroneSAR", 0.0, 3.4, f, 2.4, bold=True)
-    b.text("A  %.2f-%.3f GHz  H + V" % (5.65, 5.925), 0.0, -3.2, f, 1.0)
+    b.text("DroneSAR", 0.0, 1.5, f, 2.4, bold=True)                                 # between the rows: ink on bare laminate does not hold
+    b.text("A  %.2f-%.3f GHz  H + V" % (5.65, 5.925), 0.0, -2.6, f, 1.0)
     b.text("this side out;  patch board rev %s, FR-4 0.6 mm" % REV, 0.0, -40.6, f, 1.0)
     b.arrow(S, 0.0, 40.2, 2.6)
     b.text("TOP", 5.4, 41.3, S, 1.6, bold=True)
@@ -302,11 +298,13 @@ def numbers():
     ring = lambda q: [(round(x, 5), round(y, 5)) for x, y in list(q.exterior.coords)[:-1]]      # noqa: E731
     many = lambda s: [ring(q) for q in getattr(s, "geoms", [s])]                                # noqa: E731
     h = p["size"] / 2 - 0.3
-    c = p["corner"]
-    k = 0.3 * (c - 0.3)
+    r = p["corner"]
+    k = 0.3 * (r - 0.3)
     front = {n: [ring(q) for q in getattr(g["front_sig"], "geoms", [g["front_sig"]]) if q.distance(Point(g["jacks"][n])) < 0.1] for n in "HV"}
+    x = [q.bounds for q in g["patches"]]
+    windows = [[(a - BARE, b - BARE), (c + BARE, b - BARE), (c + BARE, d + BARE), (a - BARE, d + BARE)] for a, b, c, d in x]
     return p, g, dict(
-        p=p, ground=[(-h + k, h), (h - k, h), (h, h - k), (h, -h + k), (h - k, -h), (-h + k, -h), (-h, -h + k), (-h, h - k)],
+        windows=windows, p=p, ground=[(-h + k, h), (h - k, h), (h, h - k), (h, -h + k), (h - k, -h), (-h + k, -h), (-h, -h + k), (-h, h - k)],
         slots=[ring(q) for q in g["slots"]], cpw=[q for s in g["cpw"] for q in many(s)], back={n: many(g["back"][n]) for n in "HV"}, front_sig=front,
         back_gnd={n: ring(q.convex_hull) for n, q in zip("HV", g["back_gnd"])},
         anti_b={n: ring(Point(g["jacks"][n]).buffer(p["anti_b"] / 2, 32)) for n in "HV"},
@@ -385,15 +383,22 @@ def compare(g, plots, tol=0.025):
         "F": unary_union([g["front_gnd"], g["front_sig"]] + disc(legs, p["leg_pad"]) + vias + m3 + pins + sig).intersection(frame).difference(posts),
         "B": unary_union(list(g["back"].values()) + g["back_gnd"] + disc(legs, p["leg_pad"]) + vias + m3 + pins + sig).intersection(frame).difference(posts),
         "P": unary_union(g["patches"]).intersection(frame)}
+    import shapely
+    windows = unary_union([box(*q.bounds).buffer(BARE, join_style=2) for q in g["patches"]])
+    inner = shapely.difference(windows.buffer(6.0), unary_union(disc([q[:2] for q in g["holes"] + g["posts"]], 8.0)))       # the windows and 6 mm round them, not the holes
+    want["MF"] = want["MB"] = windows
     bad = []
     for k, s in plots.items():
         got = s.intersection(frame).difference(posts)
-        for what, d in (("copper missing", want[k].difference(got)), ("copper too much", got.difference(want[k]))):
+        pairs = (("copper missing", want[k].difference(got)), ("copper too much", got.difference(want[k])))
+        if k[0] == "M":
+            pairs = (("mask where none may be", inner.intersection(windows).difference(got)), ("no mask where it should be", inner.intersection(got).difference(windows)))
+        for what, d in pairs:
             d = d.buffer(-tol)
             for q in getattr(d, "geoms", [d]):
                 if not q.is_empty:
                     c = q.representative_point()
-                    bad.append("%s: %s at x %+.2f, y %+.2f, %.3f mm2" % ({"F": "feed board, front", "B": "feed board, back", "P": "patch board, back"}[k], what, c.x, c.y, q.area))
+                    bad.append("%s: %s at x %+.2f, y %+.2f, %.3f mm2" % ({"F": "feed board, front", "B": "feed board, back", "P": "patch board, back", "MF": "patch board, front mask", "MB": "patch board, back mask"}[k], what, c.x, c.y, q.area))
     return bad
 
 
@@ -404,7 +409,7 @@ def plots():
     for b in (FEED, PATCH):
         kienv.run_cli(["pcb", "export", "gerbers", "-o", out, "--layers", "F.Cu,B.Cu,F.Mask,B.Mask,F.Silkscreen,B.Silkscreen,Edge.Cuts", "--no-protel-ext", "--no-netlist", "--no-x2", b])
     n = lambda b, s: gerber(os.path.join(out, os.path.basename(b)[:-10] + "-%s.gbr" % s))        # noqa: E731
-    return {"F": n(FEED, "F_Cu"), "B": n(FEED, "B_Cu"), "P": n(PATCH, "B_Cu")}
+    return {"F": n(FEED, "F_Cu"), "B": n(FEED, "B_Cu"), "P": n(PATCH, "B_Cu"), "MF": n(PATCH, "F_Mask"), "MB": n(PATCH, "B_Mask")}
 
 
 def rules():
@@ -439,6 +444,7 @@ def main(argv):
         s = g["slots"][0].centroid
         faults = {"a slot filled": ("F", q["F"].union(Point(s.x, s.y).buffer(0.6))), "a line cut": ("B", q["B"].difference(box(5, 15, 5.3, 16))),
                   "a line 0.1 mm wider": ("B", q["B"].union(box(-5, 15.4, 5, 16.16))), "a patch 0.1 mm longer": ("P", q["P"].union(box(20, 9, 20.1 + 6.6, 20))),
+                  "a window in the mask forgotten": ("MF", q["MF"].difference(box(0, 0, 45, 45))), "the back's windows 1 mm smaller": ("MB", q["MB"].buffer(-1.0, join_style=2)),
                   "the pin's opening closed": ("F", q["F"].union(Point(g["jacks"]["H"]).buffer(1.6)))}
         ok = True
         for k, (l, v) in faults.items():
@@ -463,7 +469,7 @@ def main(argv):
     n = rules()
     n += subprocess.run([sys.executable, os.path.join(os.path.dirname(kienv.__file__), "check_lands.py"), FEED, os.path.join(os.path.dirname(os.path.abspath(__file__)), "lands.json")]).returncode
     d = compare(g, plots())
-    print("\n".join(d) if d else "the plotted copper is panel.py's to 0.05 mm, on all three layers")
+    print("\n".join(d) if d else "the plotted copper is panel.py's to 0.05 mm, on all three layers, and the patch board has no mask within %g mm of a patch" % BARE)
     return 1 if n or d else 0
 
 

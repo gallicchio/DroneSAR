@@ -181,7 +181,7 @@ Three more came up on the way:
   the clock doubler on and off.
 - The switches' losses at 5.8 GHz are read off curves, and so are the gain and phase in the stability check (about 1 dB, 3 degrees).
 - The 5 V receive supply carries 0.82 A typical of the 1 A its regulator guarantees, perhaps 0.9 at worst: measure it on the first board.
-- 50 dB between transmit and receive antennas is what these sums assume. Our two panels on the pod, solved whole with the fence between them, have 57 dB from V to V and 70 or more the other ways
-  ([MECHANICS.md](MECHANICS.md)): computed, without the cables and the aircraft.
+- 50 dB between transmit and receive antennas is what these sums assume. Our two panels, solved whole with the pod and its fence round them, have 57 dB from V to V, 55.5 with the aircraft above them, and 63 or more the other ways
+  ([MECHANICS.md](MECHANICS.md)): computed.
 - **Harmonics of 50 MHz fall in the band** (5700, 5750, 5800, 5850, 5900 MHz). The sweep crosses each in microseconds: a short blip at five
   known times in every sweep. How large is not known; what they do and how the firmware disarms them is the section above on spurs.

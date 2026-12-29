@@ -170,7 +170,7 @@ What they say:
   2026-12-24: the first version of this line said a tenth of a watt was enough everywhere.) With 10 dBi antennas the ground at 1 km is
   some 3 to 5 dB over the noise co-polarized and under it cross-polarized, so the quad-pol picture ends near 600 to 700 m. Four times
   the power buys only 4 dB, because the leakage's noise rises with it. **Antennas of 14 dBi buy 8 dB**, and better isolation buys
-  back what the leakage took. (Our own panel, as solved on 2026-12-25: 13.4 to 14.2 dBi, and 57 dB between two of them on the pod from V to V, 70 and more the other ways.)
+  back what the leakage took. (Our own panel, as solved on 2026-12-25: 13.4 to 14.2 dBi, and, with the pod and its taller fence of 2026-12-28 in the model, 57 dB between two of them from V to V, 55.5 with the aircraft too, 63 and more the other ways.)
 - **The amplifier's heat hardly follows its power**: 1.75 W idle, 2.3 W at 100 mW, 2.8 W at 250 mW (its data sheet's efficiency
   curve). Backing it off helps the neighbours and the leakage, not the heat.
 - **The data rate is small** once the FPGA decimates: 24 MB/s, against Forstén's 75 MB/s of

@@ -88,7 +88,7 @@ def main():
     said, bad = [], 0
     for p in runs:
         t = p.communicate()[0]
-        bad |= p.returncode
+        bad |= p.returncode or int("Exception while processing" in t)         # FreeCAD says 0 when the script it ran has crashed
         said.append("\n".join(line for line in t.split("\n") if not re.match(r"FreeCAD|\(C\)|\x1b|\*{6}|$", line)))
     print("\n".join(said))
     return bad

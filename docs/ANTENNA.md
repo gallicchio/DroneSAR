@@ -350,11 +350,18 @@ is not what its table says, or slots with cross-bars over foam are where this so
 | air 0.1 mm more | -29; 16.5 | -41; 17.1 |
 | air 0.2 mm less, more | +58, -58; 15.8, 15.3 | +69, -72; **12.7**, 14.6 |
 | the patch board's FR-4 4.7, where 4.4 is assumed | -46; 14.8 | -46; 17.7 |
+| the patch board's FR-4 4.2 | +31; 19.2 | +32; 14.8 |
+| the patch board 0.7 mm thick, where 0.6 is ordered | **-86; 13.4** | **-80**; 15.6 |
+| the patch board 0.5 mm thick | **+84**; 15.6 | **+86; 12.4** |
+| solder mask of 0.03 mm on both faces of the patch board, and on the ground plane | -61; 14.5 | -54; 17.1 |
+| the ground plane's mask alone | -11; 17.0 | -10; 16.6 |
 | RO4350B's permittivity 0.05 less, more | 0, -3; 16.7, 17.8 | -3, -3; 17.8, 15.3 |
-| patch board 0.2 mm to one side, along x or y | 0; 17.3 | 0 to +3; 16.4 |
+| patch board 0.4 mm to one side, along x and y | +2; 17.6 | -3; 16.3 |
 | the patch's mesh twice as fine | 16.1 | 17.4 |
 
-The spacers and the FR-4 are what matters; the expensive laminate's tolerance hardly shows, and nor does a crooked patch board. **Set the corners' air to 3.0 mm by measuring, and sooner 3.1 than 2.9**: for the two trial panels with spacers of 2.5 mm and shims to 0.5 (why: the trimming table below), later with spacers of 3.00 +-0.10 mm. The FR-4's
+The spacers and the FR-4 are what matters, its thickness first; the expensive laminate's tolerance hardly shows, and nor does a crooked patch board. **Solder mask had been forgotten**: no solve had it, the board had it on
+both faces, and it always pulls down, where there is the least room. So the patch board has none within 5 mm of a patch (2026-12-29), and of the 55 to 60 MHz 10 are left. **Measure the patch board's thickness with a
+micrometer when it comes**: a tenth of the ordered 0.6 mm, the usual tolerance for a board (to be confirmed for one so thin), is 50 MHz, and both boards of an order are likely to be alike. **Set the corners' air to 3.0 mm by measuring, and sooner 3.1 than 2.9**: for the two trial panels with spacers of 2.5 mm and shims to 0.5 (why: the trimming table below), later with spacers of 3.00 +-0.10 mm. The FR-4's
 +-0.3 is an assumption: nobody states it for a 0.6 mm board.
 
 **The sum: a trial.** The match at 14 dB may move up by 240 MHz (H) and 140 (V) before the band's lower end falls out of it, and down by 85 and 75 before the upper end does. It was drawn so, low, because the solver
@@ -383,10 +390,11 @@ stubs' lengths, and that board is made again.
 - **A panel throws its field sideways where that field lies in the panel's own plane**: H above and below it, V along the track. Side by side at 150 mm V to V is -46 dB; one above the other
   H to H is -43. Corner to corner, 150 mm along and 150 up, all four ways are -59 or better.
 - **A fence cures it side by side.** A metal sheet half way between the panels, reaching 20 mm in front of them, took V to V at 150 mm from -47 to -57 dB (solved whole, an earlier copper).
-- **As the pod holds them, 216 mm apart with a sheet between (solves of 12 million cells): V to V -56.9 dB, H to H -75, crossed -70 and -74.** The sheet is worth 7 dB for V to V there, less than the
-  10 at 150 mm: what comes round its front edge does not shrink as the direct way does. It costs the sending panel nothing: gain within 0.1 dB, beam within 2 degrees, its middle within 1.
-  **So 56 dB is met by 1 dB at 250 mW, no more than the method's own error, and by 5 dB at 100 mW.** The tubes, the plastic, the cables and the aircraft are not in the model, and
-  H sending was solved with the copper before the last trim (V sending with both: -56.0 before, -56.9 after); the bench has the last word.
+- **As the pod holds them, 216 mm apart with a sheet between: V to V -56.8 dB, H to H -63, crossed -67 and -70**, solved with the pod's plastic, boards, plate and leads round them (10 million cells); **V to V -55.5 with
+  the Tarot's legs, rails and battery too**. Two panels and a sheet alone had -56.9 with a sheet that reached 20 mm in front of them, and that figure stood here until the pod was put into the model on
+  2026-12-28: it took 6 dB away and the aircraft 1 more. The sheet now reaches 35 mm in front, which gives back 5.
+  **So the 56 dB that 250 mW ask are met with no margin, and the 52 of 100 mW by 3.5 dB.** What it costs: 0.2 dB of gain, and V's side lobe along the track 3 dB higher (-16 dB). The report, and what was tried
+  that did not help: [reviews/2026-12-28-antenna.md](reviews/2026-12-28-antenna.md). The bench has the last word.
   (A network analyzer on a panel sends its milliwatt into the air: section 9 of [PLAN.md](../PLAN.md) comes before that too.)
 
 ## Where to point it
@@ -411,7 +419,9 @@ that needs the gain. The mount should allow 10 to 20 degrees, because the first 
 ## The two boards
 
 `antenna/gen/boards.py` writes both from the numbers that were solved (`antenna/gen/panel.py`), runs KiCad's rules, plots the gerbers and holds the plotted copper against the solved copper.
-On the final sizes (2026-12-25): **0 errors, 0 warnings, 0 unconnected on both boards; the copper is the solved one to 0.05 mm on its three layers; five planted faults of five found.**
+On the final sizes: **0 errors, 0 warnings, 0 unconnected on both boards; the copper is the solved one to 0.05 mm on its three layers; no solder mask within 5 mm of a patch; seven planted faults of seven found.**
+
+**When the patch board is ordered, say that the four windows in its solder mask are meant**, on both faces, bare laminate included: a factory may ask, or "mend" them.
 
     PY=~/.local/micromamba/envs/em/bin/python
     $PY antenna/gen/boards.py            both boards, KiCad's rules, gerbers, the comparison (10 s)
@@ -434,7 +444,7 @@ Also switched off, with nothing found when on: isolated copper, dangling vias, h
    head itself and a corner reflector. A first panel and a corrected second one is the usual way with patches: the FR-4's permittivity (4.4 assumed) is not known better than a few percent.
 2. **The second reference antenna** (METU, 2012) that the solver does not reproduce: until somebody knows why, the slots' coupling is the least certain number here.
 3. **The plate behind** (13 mm), if the back lobe turns out to matter on the aircraft.
-4. **The aircraft, the cables and the pod's plastic** are in no solve.
+4. **The aircraft, the cables and the pod's plastic** are in the solves of the leak from panel to panel since 2026-12-28, as estimates of what they are made of. The aircraft's effect on the beam is not solved.
 5. **A price for the feed board.** RO4350B at JLCPCB: [TO_FETCH.md](TO_FETCH.md).
 
 ## The X-band panel
