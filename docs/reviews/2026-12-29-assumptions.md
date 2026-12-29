@@ -1,0 +1,53 @@
+# Every assumption tried once more, from the concept to the copper: 2026-12-28 and 29
+
+Jason, Prompt 40: "Do simulations and optimizations and checks of all assumptions, from the conceptual level, through the circuit and component choices, down to the layout and 3D electromagnetic simulation." This page says
+what was asked, what it changed, and where the reports are. **Everything is computed. No board exists, and nothing here has been measured.**
+
+## The reports
+
+| level | what was tried | report |
+|---|---|---|
+| the whole chain | a recording written as the recorder writes it, from a farm, through every stage as designed, read back and made into an image; eight cases of distance, power and isolation | [chain](2026-12-28-chain.md), [`processing/`](../../processing/README.md) |
+| the drone's path | a flight in wind; the path from the satellite receiver and the motion sensor; the path found in the echoes; then all of it again from nothing but the recording's own records | [`processing/README.md`](../../processing/README.md#from-a-recordings-own-records) |
+| the circuit | every part at its data sheet's limits, -40 to +85 C, both ends of the sweep; 400 to 1000 boards drawn at random | [circuit](2026-12-28-circuit.md) |
+| the head's copper | the 5.8 GHz lines as laid, with their pads, in windows, solved in 3D | [field](2026-12-28-field.md) |
+| the antennas | the panels with the pod, the leads and the aircraft round them; what the boards' makers do not promise | [antenna](2026-12-28-antenna.md) |
+| the words | the three tutorials, read by somebody new to them | [tutorials](2026-12-28-tutorials.md) |
+
+## What changed because of it
+
+**The head** (made again, with its order files):
+- R501, 115 to 91 ohm. The loop often starts with the oscillator at the top of its range, and there 13 boards of 100 would have given the synthesizer too little of it to count: whether such a board
+  locks would have hung on how it was switched on.
+- The harmonic filter's two end lands: the ground under them is open, and three vias stand between. They sent back so much at 5.8 GHz that the amplifier saw 8 dB of return loss; it sees 17.
+- The dummy load: a ladder of five resistors for two. Two of 0402 that make 50 ohms at DC send half of a 5.8 GHz wave back.
+- A gate that asks every pad on an RF line for its capacitance (number 36), so that the next one is found in seconds.
+
+**The controller**: the least attenuation that a host may ask for is a number of each board's own, behind a key, and 14 dB after every reset. The amplifier's gain differs by 6.5 dB from part to part.
+
+**The digitizer's gateware**: the motion sensor's "data ready" line is taken by its level too. It stays up until it is read, and a recording that began with it up would have held no motion record.
+
+**The pod**: the printed arm stands 2 mm off the panel's feed lines and clear of a jack that it had overlapped; the fence between the panels reaches 35 mm in front of them, not 20.
+
+**The antenna's patch board**: no solder mask within 5 mm of a patch.
+
+## What would have spoiled the first flight
+
+None of these is a wrong part or a wrong track, and none would have shown on the bench before somebody looked for it. They were found by writing the first flight's own script and by carrying one
+recording from end to end:
+
+1. The motion sensor's records would have been missing altogether (above).
+2. The reader would have thrown every real sweep away: it expected the "sent" mark in all 21 packets of a sweep, and the hardware clears it in the last.
+3. The satellite receiver's raw data, which the path to centimetres rests on, are off in its default settings, and its default serial rate cannot carry them. `firmware/dronesar_rec/gnss.py` sets both.
+4. A receiver's record with every second message lost was called complete.
+5. The motion sensor's axes had been taken as if the board lay face up. It hangs face down.
+
+## What is still open, in the order of what it could cost
+
+| | why it is open | what settles it |
+|---|---|---|
+| how well the two panels are parted | 55.5 dB as solved with the aircraft, 56 asked at 250 mW; materials are estimates | the network analyzer on the first pod. If it says less: copper foil over the side plates (up to 4 dB in the solver), or 100 mW, which asks 52 dB |
+| the antenna's frequency | the solver was 0.8 % low against one measured antenna and did not reproduce another | two trial panels, a micrometer, shims |
+| how bright real ground is | the grass was the plan's own estimate until this night, -15 dB over the sine of the grazing angle. Published averages for farmland agree with it to 1 to 3 dB (`sim/system_budget.py` says which), and one field differs from another by 5. Flat bare land is 5 dB darker: at 300 m the picture has 35 dB of room for that, at 1 km 19 | the first image |
+| the path | good to 1 mm in the simulated flight with a base station, 6 without; propellers' shaking of the motion sensor is a guess | a flight with two or three corner reflectors in the scene, everything recorded raw |
+| four parts of which few are left in stock | [`tools/consign.py`](../../tools/consign.py) counts them | buying them ahead of the order |

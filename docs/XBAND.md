@@ -28,7 +28,7 @@ ours at C-band is 275, and its antennas are 1.8 times smaller for the same beam.
 
 And what it costs: **10 dB of sensitivity at the same power and the same beam.** The echo's power goes as the wavelength cubed (7.4 dB),
 the receiver is noisier by a guessed 0.2 dB, and the finer resolution cell reflects less (2.7 dB), of which rougher-looking ground
-gives 2 dB back (an estimate). At 1000 m the ground itself is at about -23 dB, so there are still 9 dB over the noise for
+gives 2 dB back (an estimate; the published averages for farmland give nothing back). At 1000 m the ground itself is at about -23 dB, so there are still 9 dB over the noise for
 co-polarized echoes, and none to spare for cross-polarized ones (-32 dB). X-band is the head for 300 to 800 m near buildings; C-band
 stays the head for range and for polarimetry over open land. Three further costs: twice the navigation accuracy, a flight at 5 m/s that
 is already near the sweep rate's limit, and a bench that cannot yet see 10 GHz (below).

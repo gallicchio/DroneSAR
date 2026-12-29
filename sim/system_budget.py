@@ -32,7 +32,11 @@ P = dict(
     # The panels of sim/antenna_plan.py on a low-loss feed board (this script's planning numbers; the solved ones are above): four patches, 2 x 2, come to 13.5 dBi,
     # which is the 14 dBi column near enough; eight, 4 x 2, to 16 dBi.
     cases=((20.0, 10.0, 4.6), (24.0, 10.0, 6.3), (28.0, 10.0, 8.8), (24.0, 14.0, 6.3), (24.0, 16.0, 6.3)),
-    gamma_db=-15.0,             # ESTIMATE, +-5 dB: ground reflectivity over the sine of the grazing angle, co-polarized, farmland
+    # Ground reflectivity over the sine of the grazing angle, co-polarized, farmland; +-5 dB from field to field. An estimate until 2026-12-29, when it was held against published figures:
+    # the constant-gamma model's own value for farmland is -15 dB (-20 for flat land); Nathanson's averages for farmland at C-band, -29, -25, -15 and -14 dB at 3, 10, 30 and 60 degrees, are -16, -17,
+    # -12 and -13 in the same measure. So near the edge of the swath, under 10 degrees, real farmland is 1 to 2 dB darker than this, and from 30 degrees up 2 to 3 dB brighter.
+    # Both tables as reprinted by S. Salie, "Site specific radar coverage and land clutter modelling", University of Cape Town 2016, tables 3.1 and 3.4.
+    gamma_db=-15.0,
     cross_db=-9.0,              # ESTIMATE: cross-polarized against co-polarized
     loss_db=4.0,                # GUESS: window, pattern taper along the aperture, cables
     oversample=1.25,            # complex sample rate over the highest beat frequency
@@ -49,7 +53,7 @@ RANGES = (150.0, 300.0, 600.0, 1000.0, 1500.0, 2000.0)
 # (docs/XBAND.md, "The rules"); both directions make image.
 X = dict(P, f_lo=10005e6, f_hi=10495e6, t_gap=0.0,
          cases=((20.0, 16.0, 5.0), (24.0, 16.0, 6.5), (24.0, 18.5, 6.5)),
-         gamma_db=-13.0,        # ESTIMATE: rough ground reflects a little more at 3 cm than at 5 cm (+2 dB taken)
+         gamma_db=-13.0,        # ESTIMATE: +2 dB taken for 3 cm against 5 cm. Nathanson's averages have farmland alike at both (within 2 dB): without the 2 dB the X-band margins shrink by as much
          corners=(0.3e6, 1e6, 3e6, 10e6))   # receiver noise corners to try: its chip's noise below 5 MHz is in no data sheet
 
 
