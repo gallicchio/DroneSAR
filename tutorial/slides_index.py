@@ -35,13 +35,14 @@ PARTS = [
     ("From the method to the board, on one page", "README.md#three-tutorials", [
         ("board/five", "Five things the method asks, the block that answers each, and where that block stands on the board. The hinge of the talk."),
     ]),
-    ("2a. The circuit's six ideas, a film each, for a first meeting", "README.md#six-ideas-before-any-detail", [
+    ("2a. The circuit's seven ideas, a film each, for a first meeting", "README.md#seven-ideas-before-any-detail", [
         ("circuit/air", "Idea 1. The air is a delay line: a piece of the sweep keeps its frequency while the oscillator climbs on, and it spreads twice on the way."),
         ("circuit/mixer", "Idea 2. A mixer multiplies, and the product of two tones holds their difference: 5.8 GHz comes down to half a megahertz."),
         ("circuit/delay", "Idea 3. One distance, one pitch: move the reflector away and its tone climbs, while the transmitter's own tone stays where it is, under the filter."),
         ("circuit/arrow", "Idea 4. Two mixers make an arrow: its length is the echo's strength, its angle the phase, its rate of turning the distance."),
         ("circuit/lock", "Idea 5. A phase-locked loop: count the oscillator's waves against a clock and correct; step the count, and that is the sweep."),
         ("circuit/bits", "Idea 6. From volts to numbers: sample, filter, and keep the one measurement in fifteen that says it all."),
+        ("circuit/chord", "Idea 7. A chord taken apart: a Fourier transform turns the sum of many tones into a list of distances, in cells of 0.57 m that the sweep's width sets."),
     ]),
     ("2b. The circuit as a design: how the method becomes electronics", "README.md#the-same-as-a-design", [
         ("circuit/chain", "The whole radar on one page: one oscillator feeds the transmitter and both mixers; two receivers, each I and Q; one clock."),

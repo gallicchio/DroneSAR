@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""The second tutorial's films: python3 tutorial/anim_circuit.py [air mixer delay arrow lock bits]  -> docs/images/circuit/<name>.gif and docs/slides/<name>.mp4 (a minute each).
+"""The second tutorial's films: python3 tutorial/anim_circuit.py [air mixer delay arrow lock bits chord]  -> docs/images/circuit/<name>.gif and docs/slides/<name>.mp4 (a minute each).
 One film for each idea that a reader needs who meets these techniques for the first time: the air as a delay line; a mixer multiplies; one distance, one pitch; two mixers
-make an arrow; a loop makes the sweep exact; from volts to numbers. Where a wave is drawn slower than it is, or made up for the picture, the film says so.
+make an arrow; a loop makes the sweep exact; from volts to numbers; a chord taken apart. Where a wave is drawn slower than it is, or made up for the picture, the film says so.
 The numbers are tutorial/circuit_numbers.py's, as in the stills of fig_circuit.py. COMPUTED, NOT MEASURED."""
 import math
 import os
@@ -590,7 +590,102 @@ def lock(frames=174):
     return out
 
 
-ALL = dict(air=air, mixer=mixer, delay=delay, arrow=arrow, lock=lock, bits=bits)
+def chord(frames=190):
+    """Many reflectors give a chord; a Fourier transform takes it apart, and the sweep's width says how finely. Scenes: one reflector, one tone, one peak; three; then two of
+    them brought together until they are one. The spectrum is a real transform of one whole sweep of the tones drawn (1 ms, a Hann window), not a sketch."""
+    fs, T = 4e6, R.T
+    n = int(fs * T)
+    ts = np.arange(n) / fs
+    win = np.hanning(n)
+    cell = R.C / (2 * R.BW)
+    tf = np.linspace(0, 20e-6, 1500)                      # the first 20 microseconds, for the eye
+    names = ("A", "B", "C")
+
+    def spectrum(places, amps, dist):
+        x = sum(a * np.cos(2 * math.pi * SLOPE * r * ts) for r, a in zip(places, amps))
+        f = SLOPE * np.asarray(dist)
+        s = np.abs(np.exp(-2j * math.pi * np.outer(f, ts)) @ (x * win)) / (win.sum() / 2)
+        return s
+
+    fig = plt.figure(figsize=(12.8, 7.2), dpi=D.DPI)
+    G.head(fig, "A chord taken apart: the first thing the computer does with the numbers",
+           "Every reflector adds a tone of its own pitch. A Fourier transform asks of each pitch how much of it is in the sum, and a pitch is a distance: %.2f kHz for each metre." % (SLOPE / 1e3), x=0.03)
+    state = fig.text(0.03, 0.853, "", fontsize=12.5, weight="semibold", color=ECHO, va="center")
+    rows = []
+    for j, name in enumerate(names):
+        ax = fig.add_axes((0.105, 0.635 - j * 0.105, 0.33, 0.085))
+        ax.set_xlim(0, 20), ax.set_ylim(-1.15, 1.15), ax.axis("off")
+        ax.axhline(0, color=LINE_, lw=0.8, zorder=0)
+        line, = ax.plot([], [], color=TONE, lw=1.6)
+        label = fig.text(0.095, 0.635 - j * 0.105 + 0.0425, "", fontsize=10.5, color=INK, ha="right", va="center", linespacing=1.15)
+        rows.append((line, label))
+    sm = fig.add_axes((0.105, 0.105, 0.33, 0.25))
+    sm.set_xlim(0, 20), sm.set_ylim(-2.45, 2.45), sm.set_yticks([]), sm.set_xlabel("time, \u00b5s: the first 20 of the sweep's 1000")
+    sm.axhline(0, color=LINE_, lw=0.8, zorder=0)
+    total, = sm.plot([], [], color=BITS, lw=1.8)
+    fig.text(0.095, 0.23, "their sum:\nwhat is\nrecorded", fontsize=10.5, weight="semibold", color=INK, ha="right", va="center", linespacing=1.15)
+    fig.text(0.105, 0.745, "one tone from each reflector", fontsize=11.5, weight="semibold", va="center")
+    b = fig.add_axes((0.53, 0.105, 0.44, 0.60))
+    b.set_ylim(0, 1.22), b.set_yticks([]), b.set_ylabel("how much of each pitch is in the sum")
+    b.set_xlabel("distance, m")
+    b.set_title("after the Fourier transform of one whole sweep", loc="left", fontsize=11.5, weight="semibold", pad=33)
+    top = b.secondary_xaxis("top", functions=(lambda x: SLOPE * x / 1e3, lambda f: f * 1e3 / SLOPE))
+    top.set_xlabel("pitch, kHz", fontsize=9.6, color=SOFT)
+    top.tick_params(labelsize=9, colors=SOFT)
+    spec, = b.plot([], [], color=TONE, lw=2.4)
+    fill = [None]
+    tags = [b.text(0, 0, "", fontsize=11, weight="semibold", color=INK, ha="center", va="bottom") for _ in names]
+
+    out = []
+
+    def show(places, amps, lim, words):
+        s = 0
+        for (line, label), r, a, name in zip(rows, places, amps, names):
+            y = a * np.cos(2 * math.pi * SLOPE * r * tf)
+            line.set_data(tf * 1e6, y), line.set_alpha(1.0 if a > 0.01 else 0.0)
+            label.set_text("%s, %s m\n%s" % (name, ("%.1f" % r) if lim[1] - lim[0] < 50 else "%.0f" % r, kHz(SLOPE * r)) if a > 0.01 else "")
+            s = s + y
+        total.set_data(tf * 1e6, s)
+        dist = np.linspace(lim[0], lim[1], 700)
+        sp = spectrum(places, amps, dist)
+        spec.set_data(dist, sp)
+        if fill[0] is not None:
+            fill[0].remove()
+        fill[0] = b.fill_between(dist, 0, sp, color=TONE, alpha=0.16, lw=0)
+        b.set_xlim(*lim)
+        close = abs(places[1] - places[2]) < 1.6 * cell and amps[2] > 0.01
+        for tag, r, a, name in zip(tags, places, amps, names):
+            inside = lim[0] < r < lim[1] and a > 0.01
+            tag.set_position((r, min(float(spectrum(places, amps, [r])[0]), 1.1) + 0.03))
+            tag.set_text(name if inside and not (close and name == "C") else "")
+        if close:
+            tags[1].set_text("B and C")
+        state.set_text(words)
+        out.append(D.shot(fig))
+
+    ease = lambda m: 0.5 - 0.5 * math.cos(math.pi * m)     # noqa: E731
+    n1, n2, n3, n4, n5 = 20, 34, 34, 26, frames - 114 - 22
+    for m in np.linspace(0, 1, n1):
+        show((150.0, 300.0, 380.0), (0.0, 0.62 * ease(m), 0.0), (0, 450), "1  One reflector, 300 m away: one tone, %s. The transform shows one peak, at its distance." % kHz(SLOPE * 300))
+    out += [out[-1]] * 8
+    for m in np.linspace(0, 1, n2):
+        show((150.0, 300.0, 380.0), (1.0 * ease(m), 0.62, 0.38 * ease(m)), (0, 450), "2  Three reflectors: the sum looks like nothing. The transform finds each one, at its distance and with its strength.")
+    out += [out[-1]] * 8
+    for m in np.linspace(0, 1, n3):
+        show((150.0, 300.0, 380.0 - 77.0 * ease(m)), (1.0, 0.62, 0.38 + 0.24 * ease(m)), (0, 450), "3  Bring C toward B. Each peak follows its reflector.")
+    for m in np.linspace(0, 1, n4):
+        e = ease(m)
+        show((150.0, 300.0, 303.0), (1.0, 0.62, 0.62), (0 + 294.0 * e, 450 - 144.0 * e), "3  Look closer: they are 3 m apart, and still two.")
+    out += [out[-1]] * 6
+    for m in np.linspace(0, 1, n5):
+        gap = 3.0 - 2.7 * ease(m)
+        show((150.0, 300.0, 300.0 + gap), (1.0, 0.62, 0.62), (294, 306), "4  %.1f m apart. Nearer than about %.2f m they are one: that cell is the speed of light over twice the sweep's width, %.0f MHz." % (gap, cell, R.BW / 1e6))
+    plt.close(fig)
+    D.gif("chord", out, fps=12, colours=64, dither="none", hold=36, folder=OUT)
+    return out
+
+
+ALL = dict(air=air, mixer=mixer, delay=delay, arrow=arrow, lock=lock, bits=bits, chord=chord)
 
 if __name__ == "__main__":
     for n in sys.argv[1:] or ALL:

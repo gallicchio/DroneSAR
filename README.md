@@ -40,7 +40,7 @@ a number and a place to go. Every picture and film in them is made by a script f
 | | asks | answers |
 |---|---|---|
 | **1. [How a flight becomes an image](#how-a-flight-becomes-an-image)** | the method: how can an antenna 9 cm wide make a picture as sharp as one of 80 m? | waves, echoes, tones, phases, and the sum that focuses them |
-| **2. [How the circuit does it](#how-the-circuit-does-it)** | what must electronics do for that method to work? | first [six ideas, a film each](#six-ideas-before-any-detail): a delay line of air, a mixer, a pitch for each distance, an arrow from two mixers, a loop, numbers. Then the design: a sweep held to a clock, a receiver that hears a tenth of a picowatt beside its own transmitter, one clock for everything |
+| **2. [How the circuit does it](#how-the-circuit-does-it)** | what must electronics do for that method to work? | first [seven ideas, a film each](#seven-ideas-before-any-detail): a delay line of air, a mixer, a pitch for each distance, an arrow from two mixers, a loop, numbers, a chord taken apart. Then the design: a sweep held to a clock, a receiver that hears a tenth of a picowatt beside its own transmitter, one clock for everything |
 | **3. [How the board is made for it](#how-the-board-is-made-for-it)** | why does each part stand where it stands? | the same circuit as copper: lines, ground, shields, heat, and the field solver's word on each |
 
 If you build receivers for a telescope or read out qubits, [a short section after the third](#for-radio-astronomers-and-for-quantum-physicists) says what this radar is in your words.
@@ -282,14 +282,14 @@ numpy and numba and leaves the raw I/Q samples in a file: take the phase away, b
 
 ## How the circuit does it
 
-*The second tutorial: the same radar as electronics. **It begins with six ideas, a film for each, for a reader who has met none of them.** After those come seven sections for a
+*The second tutorial: the same radar as electronics. **It begins with seven ideas, a film for each, for a reader who has met none of them.** After those come seven sections for a
 reader who designs: every stage with its numbers and the choice behind it. The colours go on from the first tutorial: blue is the sweep, orange its echoes, green their
 difference, which is the tone; violet is the clock. The numbers are this board's, worked out from data sheets by the scripts named beside them;
 [`tutorial/anim_circuit.py`](tutorial/anim_circuit.py) makes the films and [`tutorial/fig_circuit.py`](tutorial/fig_circuit.py) the stills from the same scripts. Nothing is measured.*
 
-### Six ideas, before any detail
+### Seven ideas, before any detail
 
-The board does six things, one after the other, and each is an idea that is far older than the board and is used far outside radar. The radar is here to give each of them a
+The radar does seven things, one after the other: six on the board and the seventh in a computer. Each is an idea that is far older than the board and is used far outside radar. The radar is here to give each of them a
 number and a place to go. (Click a film for the same at full size, as it would go on a slide.)
 
 #### Idea 1. The air is a delay line
@@ -353,7 +353,16 @@ The tones are still voltages. A converter measures each of them 50 million times
 With I and Q of two receivers that makes 350 megabytes every second, more than the line to the recorder can carry. And nearly all of it describes nothing: the ground between 123 m
 and 1.76 km away can only make tones from 0.22 to 3.12 MHz. So a chip of programmable logic, an FPGA, filters the numbers down to that band and then keeps one in fifteen, because a
 wave that changes slowly is fully described by few points. **25.7 megabytes a second go to the recorder, and nothing that an echo could have made is lost.** From there on the radar
-is arithmetic, which is the first tutorial.
+is arithmetic.
+
+#### Idea 7. A chord taken apart
+
+[![One reflector gives one tone and one peak; three give a sum that looks like nothing, and three peaks; two brought together become one below 0.57 m](docs/images/circuit/chord.gif)](docs/slides/chord.mp4)
+
+The first piece of that arithmetic is one more old idea. Three reflectors give three tones at once, and their sum looks like nothing at all. A Fourier transform asks of every
+pitch how much of it the sum holds. Since a pitch is a distance, its answer is a list of what stands at each distance. How finely it tells two distances apart is set by one number
+of the circuit, the width of the sweep: the speed of light over twice 265 MHz is 0.57 m. A wider sweep would give a finer picture; the band this radar may use is what ends it
+there. Along the track there is no sweep to do this work, and that is where [the first tutorial](#how-a-flight-becomes-an-image) begins: it plays the same trick with the flight itself.
 
 | the idea | the part that does it on this board | its number here |
 |---|---|---|
@@ -363,8 +372,9 @@ is arithmetic, which is the first tutorial.
 | 4. an arrow from two mixers | the same chip: it holds both, and makes the quarter period itself | half a wavelength, 2.6 cm, is one turn |
 | 5. a loop | a synthesizer chip (LMX2491), an oscillator (HMC431), an op amp, a 50 MHz clock | 100,000 steps of 2.65 kHz in each sweep |
 | 6. volts to numbers | four converters (two AD9251) and an FPGA (ECP5) on the second board | 350 megabytes a second in, 25.7 out |
+| 7. a chord taken apart | the computer that reads the recording | cells of 0.57 m, from a sweep 265 MHz wide |
 
-[The third tutorial](#how-the-board-is-made-for-it) follows the same six steps round the real copper, in a film of its own.
+[The third tutorial](#how-the-board-is-made-for-it) follows the first six round the real copper, in a film of its own.
 
 ### The same, as a design
 

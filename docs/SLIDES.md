@@ -44,9 +44,9 @@ headline, and the small print in a corner says what kind of number it shows. **N
 |---|---|---|
 | <a href="images/board/five.png"><img src="images/board/five.png" width="300"></a> | Five things the method asks, the block that answers each, and where that block stands on the board. The hinge of the talk. | [PNG](images/board/five.png) 2560 × 1440<br>[SVG](slides/five.svg) |
 
-## 2a. The circuit's six ideas, a film each, for a first meeting
+## 2a. The circuit's seven ideas, a film each, for a first meeting
 
-*The words for these are in [the page](../README.md#six-ideas-before-any-detail).*
+*The words for these are in [the page](../README.md#seven-ideas-before-any-detail).*
 
 | | says | files |
 |---|---|---|
@@ -56,6 +56,7 @@ headline, and the small print in a corner says what kind of number it shows. **N
 | <a href="images/circuit/arrow.gif"><img src="images/circuit/arrow.gif" width="300"></a> | Idea 4. Two mixers make an arrow: its length is the echo's strength, its angle the phase, its rate of turning the distance. | [MP4](slides/arrow.mp4)<br>[GIF](images/circuit/arrow.gif) 1280 × 720 |
 | <a href="images/circuit/lock.gif"><img src="images/circuit/lock.gif" width="300"></a> | Idea 5. A phase-locked loop: count the oscillator's waves against a clock and correct; step the count, and that is the sweep. | [MP4](slides/lock.mp4)<br>[GIF](images/circuit/lock.gif) 1280 × 720 |
 | <a href="images/circuit/bits.gif"><img src="images/circuit/bits.gif" width="300"></a> | Idea 6. From volts to numbers: sample, filter, and keep the one measurement in fifteen that says it all. | [MP4](slides/bits.mp4)<br>[GIF](images/circuit/bits.gif) 1280 × 720 |
+| <a href="images/circuit/chord.gif"><img src="images/circuit/chord.gif" width="300"></a> | Idea 7. A chord taken apart: a Fourier transform turns the sum of many tones into a list of distances, in cells of 0.57 m that the sweep's width sets. | [MP4](slides/chord.mp4)<br>[GIF](images/circuit/chord.gif) 1280 × 720 |
 
 ## 2b. The circuit as a design: how the method becomes electronics
 

@@ -145,6 +145,7 @@ def say():
         ("N where the sweep starts", R.F0 / (lp["pd"] * 1e6), "56.55: the counter", None),
         ("steps of N in one sweep", R.T * lp["pd"] * 1e6, "100,000 steps of 2.65 kHz in a millisecond", None),
         ("levels of a 14-bit converter", 2 ** 14, "16,384.", None),
+        ("the cell of distance, m", R.C / (2 * R.BW), "0.57 m. A wider sweep", None),
         ("after buffer and filter, mW", 10 ** (v["src"][3][1] / 10), "49 mW", None),
         ("the oscillator between a cold and a hot day, MHz at 4 V", lp["drift"], "75 MHz", None),
         ("phase comparisons, millions a second", lp["pd"], "hundred million", 0),
