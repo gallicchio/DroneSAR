@@ -12,6 +12,11 @@ headline, and the small print in a corner says what kind of number it shows. **N
 
 `python3 tutorial/make.py` makes all of them again from the design (5 to 15 minutes); `python3 tutorial/slides_index.py` writes this page.
 
+**A path through them for a first talk of twenty minutes**, by the names in the tables below: `hero` (what it makes), `whole` (one sweep through the whole radar),
+`air`, `first`, `mixer`, `delay`, `arrow` (the ideas in the order the signal meets them), `walk` and `voxels` (the sum that focuses), `lock`, `bits`, `chord`,
+`twin` (the whole chain on a model: it works on paper), `journey` and `line_wave` (the same as copper), `pod_front` (the thing itself). The stills between them
+are for the questions afterwards.
+
 ## 1. The method: how a flight becomes an image
 
 *The words for these are in [the page](../README.md#how-a-flight-becomes-an-image).*

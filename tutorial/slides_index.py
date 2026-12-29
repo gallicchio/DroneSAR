@@ -101,7 +101,11 @@ def main():
            "| SVG, letters as outlines | `docs/slides/` | diagrams and charts on a large screen or in print, sharp at any size |",
            "| MP4 | `docs/slides/` | the animations, at twice the page's size, the last frame held for two seconds |",
            "| GIF | `docs/images/sar/` | the same animations as the page shows them, where a film cannot be played |", "",
-           "`python3 tutorial/make.py` makes all of them again from the design (5 to 15 minutes); `python3 tutorial/slides_index.py` writes this page.", ""]
+           "`python3 tutorial/make.py` makes all of them again from the design (5 to 15 minutes); `python3 tutorial/slides_index.py` writes this page.", "",
+           "**A path through them for a first talk of twenty minutes**, by the names in the tables below: `hero` (what it makes), `whole` (one sweep through the whole radar),",
+           "`air`, `first`, `mixer`, `delay`, `arrow` (the ideas in the order the signal meets them), `walk` and `voxels` (the sum that focuses), `lock`, `bits`, `chord`,",
+           "`twin` (the whole chain on a model: it works on paper), `journey` and `line_wave` (the same as copper), `pod_front` (the thing itself). The stills between them",
+           "are for the questions afterwards.", ""]
     missing = []
     for title, link, rows in PARTS:
         out += ["## %s" % title, "", "*The words for these are in [the page](../%s).*" % link, "", "| | says | files |", "|---|---|---|"]
