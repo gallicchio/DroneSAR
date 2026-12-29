@@ -138,6 +138,7 @@ def draw(c):
         "the board and the ground of the part that is particular, and the other board gets a copy.", cols=44, size=1.5)
     note(111.76, 173.99, "U1, LMX2491. The clock is doubled inside: it compares every 10 ns. LOCK says that the loop holds; "
          "RAMP_FLAG marks the straight part of the sweep; MISO reads its registers back.", cols=46)
+    note(111.76, 157.48, "10 ohm with 1 uF smooth the pump's 5 V. C103, R104: the unused clock input sees about what the used one sees.", cols=30)
     warn(111.76, 53.34, "IT WAKES ASLEEP AND THE WRONG WAY ROUND\nWrite every register; CPPOL = 1, because the op amp inverts.", cols=48)
     why(203.2, 53.34, "WHY AN OP AMP\n"
         "Hot, the oscillator wants 5.5 V to reach the top of the sweep. A charge pump on 5 V stops short of that; an op amp on 9 V does not. And the pump then works "

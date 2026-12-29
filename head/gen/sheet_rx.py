@@ -87,6 +87,7 @@ def draw(c, k):
     why(212.09, 53.34, "WHY THE SWEEP ITSELF IS THE OSCILLATOR\n"
         "An echo is the same sweep, late by twice the way there: 2 us for 300 m. In that time the sweep has gone on by 530 kHz. Multiply the two and the difference comes out, a steady "
         "tone. A signal 265 MHz wide has become one of a few MHz, and its pitch is the distance.", cols=62)
+    note(212.09, 71.12, "T%d, T%d, HHM1907B1. The mixer's inputs are pairs, two wires that swing opposite ways; a balun makes such a pair of one line, for 0.8 dB." % (n, n + 1), cols=52)
     why(351.79, 124.46, "WHY TWO OUTPUTS, I AND Q\n"
         "One mixer cannot tell a tone above the oscillator from one below. Two, a quarter turn apart, can. Echoes are all on one side, so the noise of the other is thrown away: half of it.", cols=36)
     note(212.09, 172.72, "U%d, ADL5380. ENBL low is on; ADJ open is right for 5 to 6 GHz. 1.5 pF toward it and not 100: with the half nanohenry of an 0402 that is nearly nothing at 5.8 GHz (an estimate)." % (n + 2), cols=50)

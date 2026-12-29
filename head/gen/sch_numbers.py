@@ -68,6 +68,11 @@ def more_power(a=24.0, b=28.0):
     return (b - a) - (L.leaky(b, ISOLATION, L.TAU_LEAK) - L.leaky(a, ISOLATION, L.TAU_LEAK))
 
 
+def first_high_pass(f):
+    """What the high-pass before the gain takes off a tone, dB."""
+    return 10 * math.log10(1 + (L.HIGH_PASS[0] / f) ** 2)
+
+
 def high_pass(f):
     """dB that the two high-pass poles near 90 kHz take off a tone (sim/level_plan.py's "The IF band")."""
     return L.high_pass(f)

@@ -91,7 +91,7 @@ def draw(c):
         "At 5.8 GHz a resistor to ground is also its own length of wire. Two of 100 ohm in 0805 sent half the power back, four of 200 ohm in 0402 a sixth, "
         "this ladder less than a hundredth: each solved in 3D on this board's copper. What reaches the last one is weak, so its faults are too.", cols=56)
     warn(17.78, 160.02, "A SIXTEENTH OF A WATT EACH\n14 dB of attenuation or more here until this board is measured; then what keeps the load at 0.1 W.", cols=66, size=1.27)
-    note(118.11, 140.97, "U14, SKY13351: changes over in 0.1 us, where others take more than 1. At rest it sends the sample into R1404 and not to the receivers.", cols=52)
+    note(118.11, 140.97, "U14, SKY13351: changes over in 0.1 us, where others take more than 1. At rest it sends the sample into R1404 and not to the receivers. 100 pF at each control pin hold it still at 5.8 GHz.", cols=52)
     why(313.69, 57.15, "WHY IT ENTERS AT THE ANTENNA'S LINE\n"
         "Everything a real echo passes is then in the measurement: filter, amplifier, mixer, baseband, converter. And both receivers get the same signal at the same moment, "
         "so what differs between them is theirs, to 0.2 dB, and can be taken out of every image.", cols=54)

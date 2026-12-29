@@ -90,9 +90,10 @@ def draw(c, k):
         "What a supply or a neighbour does to both alike drops out of the difference: here, across the connector, and up to the converter's own two pins.", cols=62)
     note(116.84, 53.34, "U%d, U%d, THS4541.\n5.1 k over 175 ohm: 29 dB.\n5.6 pF over 5.1 k: a low-pass at 5.6 MHz, 3 km. The digitizer adds three poles more." % (n + 3, n + 4), cols=36)
     warn(116.84, 218.44, "10 pF BETWEEN THE INPUTS,\nAT THE PINS\nWithout them the 5.6 pF make this an oscillator near 765 MHz (sim/if_stability.py).", cols=36)
+    note(116.84, 153.67, "Vocm is left open, which puts both outputs at half the supply; C%d21 and C%d21 keep that half quiet." % (n + 3, n + 4), cols=48)
     why(245.11, 124.46, "WHY A SECOND ONE BEHIND THE GAIN\n"
-        "One high-pass takes %.0f dB off a hum of 1.3 kHz, two take %.0f, and an echo from 300 m loses %.1f. This one also takes out what the amplifier adds of its own that stands still: the pair rests at 0 V." % (
-            N.high_pass(1.3e3) / 2, N.high_pass(1.3e3), N.high_pass(300 * N.PER_M)), cols=62)
+        "The first takes %.0f dB off a hum of 1.3 kHz, both take %.0f, and an echo from 300 m loses %.1f. This one also takes out what the amplifier adds of its own that stands still: the pair rests at 0 V." % (
+            N.first_high_pass(1.3e3), N.high_pass(1.3e3), N.high_pass(300 * N.PER_M)), cols=62)
     sig(330.2, 71.12, "TO THE CONNECTOR\n4 V each way between the two wires fill the digitizer's converter. The receiver's own noise over the 5.6 MHz: about 1.2 mV", cols=44)
     warn(330.2, 177.8, "THE FAR END MUST NOT LOAD IT\n50 ohm on a leg would move this corner to 500 kHz and halve the rest. On the bench: the instrument at high impedance.", cols=42)
     note(330.2, 95.25, "The jacks carry one wire of the pair, so half its voltage.", cols=42)
