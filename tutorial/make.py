@@ -17,7 +17,7 @@ have = lambda *p: os.path.exists(os.path.join(ROOT, *p))    # noqa: E731
 field = have("tutorial", "build", "panel_H.npz") and have("antenna", "sim", "out", "p_q_H_box.npz")
 STEPS = [("test", "radar.py test"), ("farm", "radar.py"), ("passes", "radar.py passes"), ("waves", "bounce.py smooth_H rough_H wall_H wall_V"), ("stills", "stills.py"), ("phase", "fig_phase.py"),
          ("figures", "fig_waves.py"), ("pol", "fig_pol.py"), ("height", "fig_height.py"), ("field", "fig_field.py" if field else ""),
-         ("circuit", "fig_circuit.py"), ("film", "anim_circuit.py"), ("copper", "$EM board_shapes.py"), ("board", "fig_board.py"), ("journey", "anim_board.py"), ("layout", "fig_layout.py"), ("numbers", "check_numbers.py"), ("slides", "slides_index.py")]
+         ("circuit", "fig_circuit.py"), ("film", "anim_circuit.py"), ("copper", "$EM board_shapes.py"), ("board", "fig_board.py"), ("return", "return_current.py"), ("journey", "anim_board.py"), ("layout", "fig_layout.py"), ("numbers", "check_numbers.py"), ("slides", "slides_index.py")]
 EM = os.path.expanduser(os.environ.get("EM_PYTHON") or "~/.local/micromamba/envs/em/bin/python")      # numpy and shapely, for the step that reads the board's copper
 
 

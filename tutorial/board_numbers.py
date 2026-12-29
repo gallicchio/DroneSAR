@@ -54,6 +54,8 @@ def say():
     bare = PT.solve(25, 5, 25, 250, False, False, False)
     with_plate = PT.solve(25, 8, 25, 250, False, True, True)
     n = counts()
+    import return_current as RC
+    rc = RC.said()
     return [
         ("return loss with layer 2 whole, dB", whole[0], "11.9 dB", None),
         ("with the cut, dB", cut[0], "27.9 dB", None),
@@ -72,6 +74,15 @@ def say():
         ("with the plate, C", with_plate[2]["U12"], "148 \u00b0C", None),
         ("its limit, C", PT.TH.PARTS["U12"][4], "170 \u00b0C", None),
         ("heat that leaves by the wing, W", with_plate[3], "1.7 W", None),
+        ("return current: half way from spread to under the line, kHz", rc["cross"] / 1e3, "400 kHz", None),
+        ("return current: the line's height over the plane, mm", rc["h"], "0.21 mm of the line", None),
+        ("return current: within 0.6 mm to either side at 1 MHz, %", 100 * rc["wide_1mhz"], "71 % within", None),
+        ("return current: a slot of 2.8 mm adds, nH", rc["slot_nh"], "0.23 nH", None),
+        ("return current: it turns back at 5.8 GHz, % of the power", rc["slot_back"], "0.7 % of the power", None),
+        ("return current: as a return loss, dB", rc["slot_rl"], "22 dB; a notch", None),
+        ("return current: a notch from the edge reaches past the line, mm", rc["notch_past"], "3.1 mm past", None),
+        ("return current: it adds, nH", rc["notch_nh"], "1.1 nH", None),
+        ("return current: and turns back, %", rc["notch_back"], "13 %", None),
         ("gates of both boards", n["gates"], "37 gates", None),
         ("of them the head's", n["head"], "21 of them", None),
         ("files of Python that make the head", n["files"], "30 files", None),

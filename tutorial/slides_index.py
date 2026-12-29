@@ -65,6 +65,7 @@ PARTS = [
         ("board/tour", "The board is the block diagram bent once round, with seven reasons for where things stand."),
         ("board/journey", "Follow one sweep round the board's own copper: the clock, the sweep out and across, a sample along the back, the echoes in, the tones away to the digitizer."),
         ("board/line_wave", "What a 50 ohm line is, for a first meeting: a wave runs along a strip over a ground, and where the shape changes part of it turns back. A pad turns back 6 %; with the ground cut away under it, 0.2 %."),
+        ("board/back", "For a first meeting with a ground plane: the current comes back through the plane, spread wide at 100 Hz and as a stripe under the line from a few MHz up. A slot under the line makes it go round: 0.23 nH for 2.8 mm, 1.1 nH for a notch from the edge."),
         ("board/path", "Every block of the diagram, where it stands: to put beside the circuit's page."),
         ("board/line", "A 50 \u03a9 line is a strip 0.32 mm wide over a ground 0.2 mm below; the wave travels in the glass between."),
         ("board/opening", "Where a part sits in a line, the ground under it is cut away: 0.3 dB of every echo won back, found by a 3D field solve."),

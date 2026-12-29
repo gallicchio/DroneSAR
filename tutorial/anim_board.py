@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""The third tutorial's films: python3 tutorial/anim_board.py [journey line]  -> docs/images/board/journey.gif, line_wave.gif and docs/slides/NAME.mp4 (two minutes and one).
-line: what a 50 ohm line is and what a pad on it does, for a first meeting with transmission lines. journey:
+"""The third tutorial's films: python3 tutorial/anim_board.py [journey line back]  -> docs/images/board/journey.gif, line_wave.gif, back.gif and docs/slides/NAME.mp4 (two minutes and one).
+line: what a 50 ohm line is and what a pad on it does, for a first meeting with transmission lines. back: where the current comes back in the plane, and what a slot costs. journey:
 One sweep's way round the head's own copper: the clock, the sweep out to the jacks and across to the mixers, the echo in, the tone away to the digitizer.
 The copper is the board's (tutorial/board_shapes.py); the order in which it lights is the distance along the copper from where each signal begins, found here.
 It shows where things go, not how fast: on the board the sweep is everywhere within a nanosecond."""
@@ -268,7 +268,144 @@ def line(frames=150):
     return out
 
 
-ALL = dict(journey=journey, line=line)
+def back(frames=180):
+    """Where a line's current comes back, for a first meeting with a ground plane: at 100 Hz it spreads through the plane and takes the short way; from about 1 MHz it
+    runs under the line, where the loop is smallest. Then a slot is cut under the line and made longer, and the current must go round. The currents are solved for a
+    piece of this board's first ground plane under a line of the board's width (tutorial/return_current.py, which checks itself against the textbook's profile and the
+    50 ohm line's own inductance). What the slot costs at 5.8 GHz is an estimate from the inductance it adds."""
+    import math
+    from matplotlib.colors import LinearSegmentedColormap, PowerNorm
+    from matplotlib.patches import Rectangle
+    from matplotlib.patheffects import withStroke
+    import return_current as RC
+    halo = [withStroke(linewidth=3.2, foreground="white")]
+    k, n = RC.load(), RC.numbers()
+    f, d, h = k["f"], RC.D * 1e3, RC.H * 1e3
+    nx, ny = RC.NX, RC.NY
+    top = 1 / (math.pi * h)                                # A/mm under the middle of the line, far up, for 1 A
+    cmap = LinearSegmentedColormap.from_list("back", ["#ffffff", "#ffd9bf", ECHO, "#9a3d08", "#4a1c02"])
+    xs, ys = np.arange(nx) * d, np.arange(ny) * d
+    row, col = RC.SRC[1], n["col"]
+    yy = (np.arange(ny) - row) * d
+
+    fig = plt.figure(figsize=(12.8, 7.2), dpi=D.DPI)
+    G.head(fig, "The current comes back under the line: what lies below a line is part of it",
+           "Current runs in loops. Out, it has the line. Back, it has the whole plane, and takes the way that costs least: slowly the least resistance, fast the smallest loop.", x=0.03)
+    state = fig.text(0.03, 0.853, "", fontsize=12.5, weight="semibold", color=ECHO, va="center")
+    a = fig.add_axes((0.035, 0.115, 0.535, 0.62))
+    a.set_aspect("equal")
+    a.set_xlim(-d / 2, xs[-1] + d / 2), a.set_ylim(-d / 2, ys[-1] + d / 2)
+    a.set_xlabel("a piece of the ground plane, mm"), a.set_yticks([0, 1, 2, 3, 4, 5])
+    for sp_ in a.spines.values():
+        sp_.set_visible(True), sp_.set_color(SOFT)
+    im = a.imshow(np.zeros((ny, nx)), origin="lower", extent=(-d / 2, xs[-1] + d / 2, -d / 2, ys[-1] + d / 2), cmap=cmap, norm=PowerNorm(0.5, 0, top), interpolation="bilinear", zorder=1)
+    q = 3
+    QX, QY = np.meshgrid(xs[1::q], ys[1::q])
+    quiv = a.quiver(QX, QY, np.zeros_like(QX), np.zeros_like(QY), color=INK, scale=34, width=0.0028, headwidth=4.2, headlength=4.6, pivot="mid", zorder=3)
+    w = RC.W * 1e3
+    (sx, sy), (bx_, by_), (lx, ly) = [(p[0] * d, p[1] * d) for p in (RC.SRC, RC.BEND, RC.LOAD)]
+    for xy, ww, hh in (((sx, sy - w / 2), bx_ - sx + w / 2, w), ((bx_ - w / 2, by_ - w / 2), w, ly - by_ + w / 2)):
+        a.add_patch(Rectangle(xy, ww, hh, facecolor=SWEEP, alpha=0.16, edgecolor="none", zorder=4))
+        a.add_patch(Rectangle(xy, ww, hh, facecolor="none", edgecolor=SWEEP, lw=1.6, zorder=5))
+    a.plot([sx, lx], [sy, ly], "o", color=SWEEP, ms=9, mec="white", mew=1.4, zorder=6)
+    a.text(sx + 0.1, sy - 0.75, "from the source", color=SWEEP, fontsize=10.5, weight="semibold", ha="center", va="top", zorder=9, path_effects=halo)
+    a.text(lx + 0.62, ly + 0.36, "down into the plane", color=SWEEP, fontsize=10.5, weight="semibold", ha="right", va="bottom", zorder=9, path_effects=halo)
+    a.annotate("", xy=(sx + 0.75, sy + 0.95), xytext=(sx + 0.05, sy + 0.95), arrowprops=dict(arrowstyle="-|>", color=SWEEP, lw=2.2), zorder=9)
+    a.text(sx + 0.88, sy + 0.95, "out, in the line above", color=SWEEP, fontsize=10.5, weight="semibold", va="center", zorder=9, path_effects=halo)
+    slot_patch = Rectangle((0, 0), 0, 0, facecolor=INK, edgecolor="white", lw=0.8, zorder=8)
+    a.add_patch(slot_patch)
+    slot_text = a.text(0, 0, "", color=INK, fontsize=10.5, weight="semibold", ha="left", va="bottom", zorder=9, path_effects=halo)
+    fig.text(0.035, 0.775, "From above: the current coming back in the plane (darker: more), and which way it goes", fontsize=11.5, color=INK, weight="semibold", va="bottom")
+
+    b = fig.add_axes((0.655, 0.50, 0.325, 0.235))
+    b.set_xlim(yy[0], yy[-1]), b.set_ylim(0, top * 1.12)
+    b.set_xlabel("mm to the side of the line"), b.set_ylabel("A per mm")
+    b.plot(yy, top / (1 + (yy / h) ** 2), color=SOFT, lw=1.3, ls=(0, (4, 3)))
+    b.text(0.985, 0.93, "dashed: the limit,\nfar up in frequency", fontsize=9.6, color=SOFT, transform=b.transAxes, ha="right", va="top", linespacing=1.2)
+    prof, = b.plot([], [], color=ECHO, lw=2.4)
+    b.axvspan(-w / 2, w / 2, color=SWEEP, alpha=0.16, lw=0)
+    fig.text(0.655, 0.775, "Across the line: the current under it", fontsize=11.5, color=INK, weight="semibold", va="bottom")
+    share = b.text(0.985, 0.50, "", fontsize=10.8, weight="semibold", color=INK, transform=b.transAxes, ha="right", va="top", linespacing=1.25)
+
+    c = fig.add_axes((0.655, 0.115, 0.325, 0.235))
+    c.set_xscale("log")
+    c.set_xlim(f[0], f[-1]), c.set_ylim(0, 9.6)
+    c.set_xticks([1e2, 1e3, 1e4, 1e5, 1e6, 1e7], ["100 Hz", "1 kHz", "10 kHz", "100 kHz", "1 MHz", "10 MHz"])
+    c.set_ylabel("nH"), c.set_yticks([0, 2, 4, 6, 8])
+    c.plot(f, n["ind"], color=ECHO, lw=2.4)
+    own = n["line_per_mm"] * n["length"]
+    c.axhline(own, color=SOFT, lw=1.2, ls=(0, (4, 3)))
+    c.text(1.25e2, own - 0.28, "this length of 50 ohm line by itself", fontsize=9.6, color=SOFT, va="top")
+    dot, = c.plot([], [], "o", color=INK, ms=7.5, zorder=5, clip_on=False)
+    extra, = c.plot([], [], "o", color=INK, ms=7.5, mfc="white", mew=1.8, zorder=6, clip_on=False)
+    stem, = c.plot([], [], color=INK, lw=1.6, zorder=4)
+    fig.text(0.655, 0.39, "The loop's inductance, as the source sees it", fontsize=11.5, color=INK, weight="semibold", va="bottom")
+    loop = c.text(0.03, 0.94, "", fontsize=10.8, weight="semibold", color=INK, transform=c.transAxes, va="top", linespacing=1.25)
+    out = []
+
+    def within(jx):
+        v = -jx[:, col].real
+        return v[np.abs(yy) <= 3 * h + 1e-9].sum() / v.sum()
+
+    def show(jx, jy, freq, ind, text, slot=None):
+        m = np.hypot(np.abs(jx), np.abs(jy)) / 1e3
+        im.set_data(m)
+        u, v = jx.real[1::q, 1::q] / 1e3, jy.real[1::q, 1::q] / 1e3
+        s = np.hypot(u, v) + 1e-12
+        quiv.set_UVC(u / s, v / s)
+        col_ = np.zeros((s.size, 4))
+        col_[:, 3] = np.clip((s.ravel() / top) ** 0.45 * 1.5, 0, 0.85) * (s.ravel() > 0.012 * top)
+        quiv.set_facecolor(col_), quiv.set_edgecolor(col_)
+        prof.set_data(yy, -jx[:, col].real / 1e3)
+        share.set_text("within %.1f mm to either side:\n%.0f %% of it" % (3 * h, 100 * within(jx)))
+        dot.set_data([freq], [ind])
+        if slot is None:
+            slot_patch.set_width(0), slot_patch.set_height(0), slot_text.set_text("")
+            extra.set_data([], []), stem.set_data([], [])
+            loop.set_text("%s: %.1f nH" % ("%.0f Hz" % freq if freq < 999.5 else "%.0f kHz" % (freq / 1e3) if freq < 999.5e3 else "%.0f MHz" % (freq / 1e6), ind))
+        else:
+            j0, j1 = RC.SLOTS[slot]
+            slot_patch.set_xy(((RC.COL + 0.5) * d - 0.07, (j0 - 0.5) * d)), slot_patch.set_width(0.14), slot_patch.set_height((j1 - j0 + 1) * d)
+            slot_text.set_position(((RC.COL + 0.5) * d + 0.2, (j1 + 0.5) * d + 0.12)), slot_text.set_text("a slot in the plane")
+            more = n["more"][slot]
+            extra.set_data([freq], [ind + more]), stem.set_data([freq, freq], [ind, ind + more])
+            loop.set_text("with the slot: %.2f nH more\nat 5.8 GHz %.0f ohm in the line:\n%s of the power turns back" % (
+                more, n["ohm"][slot], "%.1f %%" % n["back"][slot] if n["back"][slot] < 9.95 else "%.0f %%" % n["back"][slot]))
+        state.set_text(text)
+        out.append(D.shot(fig))
+
+    jx, jy, ind = k["jx"], k["jy"], n["ind"]
+    n1, n2, n3, n4, n5 = 22, 62, 24, 30, 28
+    n6 = frames - n1 - n2 - n3 - n4 - n5
+    for _ in range(n1):
+        show(jx[0], jy[0], f[0], ind[0], "1  At 100 Hz the plane is only a resistor. The current spreads out and takes the short way home, far from the line.")
+    for i in range(n2):
+        e = (len(f) - 1) * (i + 1) / n2
+        i0 = min(int(e), len(f) - 2)
+        t_ = e - i0
+        show((1 - t_) * jx[i0] + t_ * jx[i0 + 1], (1 - t_) * jy[i0] + t_ * jy[i0 + 1], f[i0] * (f[i0 + 1] / f[i0]) ** t_, (1 - t_) * ind[i0] + t_ * ind[i0 + 1],
+             "2  Faster, and the loop's inductance costs more than the copper's resistance. The current moves in under the line, where the loop is smallest.")
+    for _ in range(n3):
+        show(jx[-1], jy[-1], f[-1], ind[-1], "3  From a few MHz up it is a stripe under the line: half of it within %.2f mm to either side, the line's height. So it is at 5.8 GHz." % h)
+    mid = [i for i, s in enumerate(RC.SLOTS) if s[0] > 0]
+    edge = [i for i, s in enumerate(RC.SLOTS) if s[0] == 0]
+    for i in range(n4):
+        s = mid[min(i * len(mid) // (n4 - 8), len(mid) - 1)]
+        show(k["sx"][s], k["sy"][s], f[-1], ind[-1], "4  Cut a slot in the plane under the line, and the current must go round its ends. Longer costs more: %.1f mm, %.2f nH." % (
+            (RC.SLOTS[s][1] - RC.SLOTS[s][0]) * d, n["more"][s]), slot=s)
+    for i in range(n5):
+        s = edge[min(i * len(edge) // (n5 - 8), len(edge) - 1)]
+        show(k["sx"][s], k["sy"][s], f[-1], ind[-1], "5  A notch from the board's edge leaves one way round, %.1f mm past the line: %.1f nH. Cut right through, and there is no way back." % (
+            n["past"][s], n["more"][s]), slot=s)
+    for _ in range(n6):
+        show(k["sx"][edge[-1]], k["sy"][edge[-1]], f[-1], ind[-1],
+             "6  So the plane under every fast line of this board is whole. A script measures it on the finished copper: 90 % or no build.", slot=edge[-1])
+    plt.close(fig)
+    D.gif("back", out, fps=12, colours=96, dither="none", hold=36, folder=FB.OUT)
+    return out
+
+
+ALL = dict(journey=journey, line=line, back=back)
 
 if __name__ == "__main__":
     for n in sys.argv[1:] or ALL:

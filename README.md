@@ -638,6 +638,23 @@ While the cross-section stays the same, the wave runs on and nothing comes back.
 wave brings no longer fits, and part of the wave turns back. **So the whole craft of a board at these frequencies is to keep one shape from end to end**, and to know what to do
 where a part makes that impossible. The film shows the case that section 3 solves.
 
+[![The current in a ground plane under a line that turns a corner: spread wide at 100 Hz, a stripe under the line from a few MHz; then a slot under the line, and the current going round it](docs/images/board/back.gif)](docs/slides/back.mp4)
+
+**For a first meeting with a ground plane.** Current runs in loops: what goes out along a track must come back, and on a board it comes back through the plane below.
+Which way through the plane? The way that costs least. For a slow signal the cost is the copper's resistance, so the current spreads wide and takes the short way home,
+wherever the track went: the film's first scene, at 100 Hz. For a fast one the cost is the loop's inductance, the magnetic field that the loop must fill, and the smallest
+loop has its return right under the track. For this piece the two costs are level near 400 kHz. From a few MHz up the return is a stripe, half of it within 0.21 mm of the line
+to either side, which is the line's height over the plane. The radar's echoes, at 0.2 to 3 MHz, are most of the way there (71 % within 0.6 mm at 1 MHz), and the sweep at
+5.8 GHz is there entirely.
+
+That stripe is the other conductor of the line in the film before, **so what lies under a line is part of the line**. Cut a slot under it and the current must go round the
+slot's ends. A slot 2.8 mm long adds 0.23 nH, which at 5.8 GHz turns back 0.7 % of the power, a return loss of 22 dB; a notch from the board's edge that reaches 3.1 mm past
+the line adds 1.1 nH and turns back 13 %. Cut the plane right through and there is no way back at all. This is why layer 2 below is ground and nothing else, and why the one
+place where it is opened on purpose (section 3) is sized by a field solver.
+
+*Solved for a piece of this board's own plane and line by [`tutorial/return_current.py`](tutorial/return_current.py), which checks itself against the textbook's profile of
+the current and against the 50 ohm line's own inductance. What a slot costs at 5.8 GHz is an estimate from the inductance it adds, and a low one for the longest.*
+
 [![The six layers of the board, and the electric field of a 50 ohm line in a cut across it](docs/images/board/line.png)](docs/images/board/line.png)
 
 At these frequencies a track is a transmission line: the wave travels in the glass between the strip and the ground under it, and one wavelength there is 30 mm. What every chip
