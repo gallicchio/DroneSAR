@@ -24,6 +24,7 @@ million samples are added in step.
 |---|---|
 | `chain.py` | The chain's numbers from the antenna jack to the recording, every one taken from the script that owns it (`sim/level_plan.py`, `sim/digitizer_frontend.py`, `sim/pll_sweep.py`, `gateware/dsp/ddc_design.py`, `firmware/dronesar_head/lmx2491.py`) or from a page (`antenna/PANEL_NUMBERS.md`, `docs/MECHANICS.md`), and the chain's response at any frequency. Run it for a table |
 | `reader.py` | A recording into sweeps with their polarization, time and place, and each sweep into echoes by distance. The packets are taken apart by `firmware/dronesar_rec/stream.py` and by nothing else |
+| `quicklook.py` | A picture of a recording before anything is added up, and four lines about it: did the sweeps go out, is the noise the computed one, from where to where is there ground, how far off square did the antennas look. It reads 300 short pieces of a flight and not all of it |
 | `focus.py` | The command: a recording and a track into an image file. The adding up is `tutorial/radar.py`'s `focus` |
 | `twin.py` | The farm through the modelled chain, at the converter's 50 MS/s, into a recording. The FPGA's arithmetic is `gateware/dsp/ddc_design.py`'s `ddc`, which `gateware/test/test_ddc.py` holds against the Verilog; the file is written by the recorder's own `Disk` (`firmware/dronesar_rec/record.py`) |
 | `test_roundtrip.py` | Stage 4b's test, with seven planted faults that it must find (a minute) |
@@ -32,6 +33,7 @@ million samples are added in step.
 | `flight.py`, `selfcal.py` | A flight in wind, its sensors' records and the track made from them; and the track mended by the echoes. [Below](#the-drones-path) |
 | `track.py` | The command: a recording's motion records and the receiver's fixes into the track that `focus.py` asks for |
 | `flown.py`, `test_motion.py` | A flight in wind from the air to the picture, with nothing handed over but the recording and the fixes; and the motion sensor alone, from its place on the board to the track, with four planted faults |
+| `reflectors.py` | The one measurement that tries the whole radar: is a corner reflector's image a point, where the rover says it stands, and as bright as the radar equation makes it? |
 | `interference.py` | Other people's transmitters and our own clocks: put into the model, found in a recording, weighed out of it. [Below](#somebody-elses-radio) |
 | `fig_twin.py` | The two pictures, with `tutorial/draw.py`'s colours and letters |
 | `results/` | What the last runs gave: `cases.md`, `cases.json`, `checks.json`, `flight.json`, `selfcal.json`, `selfcal_bare_*.json`, `flown.json`, `interference.json` |
@@ -43,6 +45,7 @@ million samples are added in step.
     python3 processing/twin.py [300 20 57] [quiet]       a recording of the farm: distance of its middle in m, dBm at the jack, dB between the panels (57: as computed for
                                                          each pair of jacks); quiet: nothing in front of the radar. -> processing/build/farm300_20dBm_57dB.rec and .rec.track (1 min, 205 MB)
     python3 processing/reader.py RECORDING               what is in a recording: sweeps, polarizations, losses, pulses, sentences
+    python3 processing/quicklook.py RECORDING [OUT.png]  is the ground in it? Echoes by distance and time, for the field: no track needed (seconds); test: ten checks, spoiled recordings among them (10 s)
     python3 processing/focus.py RECORDING TRACK IMAGE.npz [across=279.106] [sweep=plan|registers] [fill=1] [profiles=FILE.npz] [clean] [png]
                                                          the image (20 s for the farm). Its top says the rest
     python3 processing/compare.py                        the eight cases -> results/cases.md (25 min the first time; then it only measures)
@@ -54,6 +57,7 @@ million samples are added in step.
     python3 processing/fixes.py SOLUTION.pos RECORDING look=350 [pass=1 OUT.fixes]        the straight passes in a flight; one of them as the FIXES that track.py takes. map IMAGE.npz FIXES OUT.kml: the picture on a map; test_fixes.py: made flights and a person's mistakes (5 s)
     python3 processing/track.py RECORDING FIXES OUT.track [heading=0] [base=no]       where the antennas were, from the recording's motion sensor and the fixes
     python3 processing/focus.py RECORDING OUT.track IMAGE.npz selfcal between=SEC,SEC png       one pass out of a long flight, with autofocus
+    python3 processing/reflectors.py PROFILES.npz FIXES LAT,LON,HEIGHT ...            corner reflectors in a focused pass: place, width, sidelobes, strength against the radar equation (focus.py profiles= first); test_reflectors.py: with planted faults (half a minute)
     python3 processing/flown.py [again]                  a whole flight in wind, from the air to the picture (2.5 min); test_motion.py: the motion sensor's way alone (7 s)
     python3 processing/interference.py [table]           the farm among other people's transmitters, as recorded and cleaned (half an hour the first time); test: half a minute, planted faults
     python3 processing/interference.py look RECORDING    a recording made with nothing sent: who is in the band, how strong, what it would cost an image

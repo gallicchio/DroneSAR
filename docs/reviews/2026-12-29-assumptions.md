@@ -52,13 +52,22 @@ recording from end to end:
 
 ## Promised and not there
 
-Writing [the way from the bench to the first image](../FIRST_FLIGHT.md) step by step, with the command for each step, showed three things that the documents spoke of as done and no code did. A gate cannot see these: every test passed, because nobody had written the test either.
+Writing [the way from the bench to the first image](../FIRST_FLIGHT.md) step by step, with the command for each step, showed five things that the documents spoke of as done and no code did. A gate cannot see these: every test passed, because nobody had written the test either.
 
 1. **The call sign.** The plan and the rules page both said that the firmware sends it in Morse, as 47 CFR 97.119 asks. Nothing did, and the controller could not have: it lets the amplifier on only inside a sweep. It has a register for a standing carrier now, which the
    bring-up's steps 7 and 8 also needed without anybody having noticed ([the controller's page](../../gateware/README.md#a-carrier-that-stands-still-the-call-sign-and-the-bench)). Tried on a real FPGA the same morning, without a head.
 2. **The head's thermometer, power detector and memory.** All three are on the board and were read by nobody. Now the board's own power limits stand in its memory, and the sweeps stop at 85 C beside the amplifier ([the firmware's page](../../firmware/README.md#what-the-head-says-of-itself)).
 3. **From RTKLIB to the track.** "Its answer, brought to the picture's axes": by whom? RTKLIB counts GPS time and the recording UTC, 18 s and 90 m of track apart, and nothing afterwards would have complained. `processing/fixes.py` does it, and holds the answer against what the receiver itself
    wrote into the recording.
+
+4. **The quick look.** The plan gives the recorder one; there was none, and the first look at a flight would have been at home, after RTKLIB. `processing/quicklook.py` says in the field whether the ground is there, how the noise compares with the computed noise, and by how many degrees the
+   nose was off. Writing it taught two things: noise must not be read from "quiet distances", since real ground leaves none (it is read from the edge of the Doppler band, where no echo can be); and the planted noise of its first test was white, which no receiver of ours makes: the program
+   was right to call it strange.
+
+5. **"The reflectors are points, where they were put."** That was the condition for going on to the next outing, and nothing measured it. `processing/reflectors.py` does: place, width, sidelobes, and the strength against the radar equation. On the made flight, from latitude and longitude to the last number, the three lie
+   within 4 cm of their places, 3 % of the width that the band and the track allow, and 0.2 dB of the equation.
+
+The plan also spoke of the autopilot's log over MAVLink and of a mission that starts the recording. Neither is written, neither is needed for a picture, and the plan says so now.
 
 ## What is still open, in the order of what it could cost
 

@@ -87,8 +87,8 @@ digitizer, **DroneSAR-X** a later X-band head, **DroneSAR-A** antennas.
   receivers) of a few MHz.
 - **The digitizer** holds everything that does not: FPGA, converters, navigation, power.
   One clock, the head's, makes the sweep, samples the IF and counts the GNSS second.
-- **The recorder** is a bought computer. It writes the UDP stream to disk, logs the
-  autopilot, shows a quick look, and is where students work.
+- **The recorder** is a bought computer. It writes the UDP stream to disk, the autopilot's
+  serial line with it, shows a quick look, and is where students work.
 - **The payload is self-contained**: its own GNSS receiver, antenna and IMU, one power lead
   to the battery, and a listen-only serial line from the autopilot. Nothing the aircraft
   needs to fly passes through it. The same pod works on a cart, a car roof or a rail.
@@ -269,8 +269,10 @@ still not ordered: it found two that wanted an answer in writing and none that c
   25.7 MB/s (45 for the X-band head), on its own 5 V converter: a laptop on the bench and the
   cart, a Raspberry Pi 5 on the small airframe, which records to its memory card and needs no
   drive (measured, ten minutes at the full pace: [firmware/README.md](firmware/README.md#a-raspberry-pi-needs-no-drive)), Jason's Jetson Orin on the large ones when an image in the field is wanted (the
-  Swedish group formed theirs on a Jetson Nano in flight). Software: capture, autopilot log
-  over MAVLink, start and stop from the mission, a range-compressed quick look. A compute
+  Swedish group formed theirs on a Jetson Nano in flight). Software: capture (`firmware/dronesar_rec/fly.py`) and a range-compressed quick look
+  (`processing/quicklook.py`). **Not written, 2026-12-29**: what the autopilot says is recorded byte for byte
+  and stamped, and nothing takes its MAVLink apart, because the payload has a receiver and a motion sensor of
+  its own; and no mission starts or stops a recording: it runs from the ground to the ground. A compute
   module on the digitizer itself, with no Ethernet lead, is the lighter form to weigh when
   the digitizer is designed.
 - **Antennas.** Two dual-polarized antennas give quad-pol (H and V transmitted in turn, both

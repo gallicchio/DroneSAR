@@ -41,6 +41,13 @@ minutes are 14 GB. The log says every ten seconds how many sweeps went out and h
 
 If the program stops, the amplifier stays off after 2.3 s without its sign of life, whatever the reason. The call sign at the end is then not sent: say it by voice, or key it again from the bench.
 
+## In the field, before anybody packs up
+
+    python3 processing/quicklook.py /data/f4.rec                                         is the ground in it? Four lines and f4.rec.png, in seconds to a minute
+
+It needs no base station, no RTKLIB and no track (but numpy, scipy, numba and matplotlib, and 0.6 GB of memory: tried on a large computer, not on a Raspberry Pi; a laptop that sees its disk over the cable will do), and looks at 300 moments of the recording instead of all of it. It says how many sweeps went out, how far the noise is from the computed one, from where to where there are echoes, and by their Doppler shift
+**how many degrees ahead or behind of square the antennas look**: the nose's error, while it can still be flown again. Of a good pass over real ground it should show grey from somewhere beyond the height flown outwards; the simulated farm is only a strip, 266 to 338 m.
+
 ## At the desk
 
     cd firmware
@@ -55,20 +62,25 @@ If the program stops, the amplifier stays off after 2.3 s without its sign of li
     python3 processing/fixes.py f4.pos f4.rec look=350                                   the passes it finds, numbered. look: where the nose pointed
     python3 processing/fixes.py f4.pos f4.rec look=350 pass=1 f4.fixes                   one of them. It prints the next two lines with the right seconds in them
     python3 processing/track.py f4.rec f4.fixes f4.track
-    python3 processing/focus.py f4.rec f4.track f4.npz channels=HH selfcal clean between=SEC,SEC png
+    python3 processing/focus.py f4.rec f4.track f4.npz channels=HH selfcal clean between=SEC,SEC png profiles=f4.prof.npz
+    python3 processing/reflectors.py f4.prof.npz f4.fixes LAT,LON,HEIGHT ... mw=100      each reflector's inner corner as the rover measured it: are they points, in place, and as bright as they should be?
     python3 processing/fixes.py map f4.npz f4.fixes f4.kml                               the picture on the map, for Google Earth
 
 `fixes.py` is where a mistake would be quiet: RTKLIB writes GPS time, the recording counts UTC, and the two are 18 s apart, 90 m at this speed. So it holds the solution against the positions that the receiver wrote into the recording itself, and stops if they
 do not meet. The two RTKLIB lines follow its programs' own help and were **not run here**; it has to be a version that knows the ZED-F9P's raw messages (2.4.3 or one of its descendants, from memory). Without `-l` the base's place is the mean of its plain
 fixes: every pass of the day then lies the same metre or two off, which spoils no picture and shifts it on the map.
 
+**The reflectors are the measurement; the picture is the pleasure.** `reflectors.py` answers what the table above calls "points, where they were put": how far each lies from where the rover says it stands, how wide it is against the theory of this band and this
+track, and how strong against the radar equation with the computed gains and losses. That last number tries every decibel of the design at once, from the amplifier to the arithmetic. On the simulated flight the three lie within 4 cm, 3 % and 0.2 dB. In a real one, by an
+estimate, expect a few decibels, and learn from their pattern: all low by the same is power, gain or a loss that nobody counted; one low is a reflector that looks elsewhere; wide along the track is the path.
+
 ## If there is no picture
 
 | what you see | look at | why |
 |---|---|---|
-| nothing but noise at every distance | `reader.py f4.rec`: sweeps "not sent"? The attenuator? | the log of `fly`: the head too warm? No label, so that 14 dB held? |
+| nothing but noise at every distance | `quicklook.py f4.rec`: did the sweeps go out? The attenuator? | the log of `fly`: the head too warm? No label, so that 14 dB held? |
 | the noise is higher than on the bench | `interference.py look` on outing 2's recording | somebody else's transmitter, or the aircraft's own |
-| the leakage is there and no ground | the profiles by distance: is the ground's near edge at the height flown? | the antennas look elsewhere, or a lead to one is open |
+| sweeps went out and `quicklook.py` finds no echo | the antennas' leads and their aim; then I and Q (step 6 of the bring-up): exchanged, they put the ground where the filter takes it away | a lead is open, the antennas look at the sky, or the echoes stand below zero |
 | ground, but smeared along the track | the same with and without `selfcal`; `base=no` in `track.py` | the path: a poor GNSS solution, an axis exchanged |
 | everything doubled, or at the wrong side | the heading `look=`; the sign of I and Q (step 6 of the bring-up) | a mirrored axis |
-| sharp, and beside its place on the map | the reflectors against their measured places | the ground's height: 1 m of height is about 0.4 m across at 300 m |
+| sharp, and beside its place on the map | `reflectors.py`: are all off by the same? | the ground's height: 1 m of height is about 0.4 m across at 300 m |
