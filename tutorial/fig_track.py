@@ -43,6 +43,8 @@ def tracks():
                 s.set_visible(False)
             a.text(0.985, 0.965, "in step to %.1f mm" % res["blur"][i], transform=a.transAxes, fontsize=11, weight="semibold", color="white", ha="right", va="top",
                    bbox=dict(fc=(0, 0, 0, 0.62), ec="none", pad=2.5))
+            if i == 1 and j == 0:
+                D.scale(a)
             if i == 0:
                 a.set_title(words, fontsize=11.5, weight="semibold", color=D.INK, pad=5, linespacing=1.25)
             if j == 0:

@@ -78,13 +78,16 @@ def say():
              for n, (f, g, z) in load_solves().items()}
     assert loads["ladder"][1] < 1, "the page says that under 1 % turns back from the ladder"
     assert ef["unlike"] < 0.5 and ef["off"] < 2, "the page calls the pair after the balun equally large and always opposite"        # dB, degrees
+    pair = (lambda f, g, z: complex(np.interp(5.7875, f, z.real), np.interp(5.7875, f, z.imag)))(*load_solves()["pair"])
     return [
         ("a wavelength on the board's line at mid-sweep, mm", ef["wave"], "29 mm, the length", None),
         ("the first amplifier's gain, in voltage", ef["gain"], "12 times larger", None),
         ("two of 100 ohm side by side: of the power turns back, %", loads["pair"][0], "51 %\nof the power turns back", None),
-        ("what the two are at 5.8 GHz, ohm, in size", loads["pair"][1], "11 ohms, and", 1.0),
+        ("what the two are at 5.8 GHz, ohm", pair.real, "8.6 ohms, with", None),
+        ("and the coil in series, ohm", pair.imag, "6.6 ohms of a coil", None),
+        ("83 mm of line as a tone, Hz", 83.0 / ef["wave"] / 5.7875 * 265.0, "130 Hz, far under", 5.0),
         ("1 nH at 5.8 GHz, ohm", 2 * math.pi * 5.7875e9 * 1.05e-9, "38 ohms by itself", None),
-        ("an echo of 0.13 pW on 50 ohm, millionths of a volt", ef["volt"], "2.5 millionths", None),
+        ("an echo of 0.13 pW on 50 ohm, millionths of a volt", ef["volt"] * math.sqrt(2), "3.6 millionths", None),
         ("return loss with layer 2 whole, dB", whole[0], "11.9 dB", None),
         ("with the cut, dB", cut[0], "27.9 dB", None),
         ("loss with layer 2 whole, dB", whole[1], "0.49 dB", None),

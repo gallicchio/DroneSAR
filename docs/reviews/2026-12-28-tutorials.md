@@ -163,3 +163,18 @@ Left as it is: in `twin` the curve of the gain stands on an axis of power agains
 
 What this reader did not look at: the films `air`, `patch`, `leaving`, `bounce`, `phase`, `pol_kinds` and `voxels`, every SVG, and most of the older stills. (The seven films were looked at once more by their maker the same night: in `bounce` the wall's foot struck
 the words under it, and `air` gave a power to three digits; both mended.) It saw frames and no film running, so it could not judge how fast they go.
+
+## A third reader, 2026-12-29
+
+Claude Opus, new to the project, read the three tutorials as they stood that morning, with all pictures and three frames of every film: 25 points. Checked one by one against the scripts that own the numbers before anything was changed.
+
+**Wrong, and mended.** The film `threshold` printed the amplifier's gain at the box's old ring beside a loss at another frequency, so its sum on the screen was false by 15 dB. The film `load` and the page called the dummy load "11 ohms", which is the size of 8.6 ohms and a coil of 6.6, and does not give the 51 % beside
+it. The page explained the boundary spurs wrongly: their phase steps on by 0.38 of a turn a sweep, and the cure is to make it stand still. The sample of the transmitter was called 2 ns long; 83 mm of this board's line are half a nanosecond, a number that no script had owned. The tones were said to run round the outside of
+the receivers' shield; they run under it. The high-passes' loss was counted from the middle of the band without saying so: 0.24 dB at 300 m and 1.6 straight below. The picture `levels` counted the noise with the plan's 4.6 dB and the film `first`, minutes earlier in a talk, with the circuit's 2.9: both 2.9 now.
+
+**Unclear, and mended.** What a noise figure is; why 2.3 mm can follow "a centimetre or two"; why the stripes stand half as far apart as in a textbook; that 5 ns of leakage delay is mostly not air, and an estimate; that an oscillation needs the phase as well as the gain. A scale and the direction of flight on the farm seen from above.
+Magenta is no longer the oscillator's own past, and the farm's tones are green in `twin` as elsewhere.
+
+**Added at the reader's suggestion**: `twice`, one still that puts the sweep's sum and the flight's side by side.
+
+**Not taken**: 38 ohms for the coil was right (it is 1.05 nH, which the page now says); the film `ring` does say, a scene earlier, that its walls are drawn perfect; and the leakage's sorting by pitch is still told in three places, the last two shorter, since each tutorial may be read alone.

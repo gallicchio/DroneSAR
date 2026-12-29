@@ -102,7 +102,7 @@ Three mirrors at right angles do it from any side they are open to, and such a c
 
 The shell spreads at the speed of light. Everything it touches becomes a source of its own, and the echoes reach the drone in the order of their distances: from 300 m
 after 2.00 µs, there and back. The trace underneath is what one sweep over the simulated farm gives. The panel catches with an area of 52 cm², so the corner reflector's
-echo is 0.13 pW, −99 dBm. The receiver's own noise in one sweep is −139 dBm (counted with the plan's noise figure of 4.6 dB; the circuit in the second tutorial comes out better than that). Even the grass is well above it, at about −114 dBm in each step of distance.
+echo is 0.13 pW, −99 dBm. The receiver's own noise in one sweep is −139 dBm (counted with the plan's noise figure of 4.6 dB: by so much a receiver narrows the gap between an echo and the hiss that any warm thing makes. The circuit in the second tutorial comes out better, 2.9). Even the grass is well above it, at about −114 dBm in each step of distance.
 
 The radar does not really send so thin a shell; that would need all of its energy in 4 ns. It sends for a whole millisecond, a wave 300 km long, and has the next step squeeze it. The picture shows what that amounts to.
 
@@ -125,7 +125,7 @@ fixes the sharpness in distance, whatever the distance:
 \Delta R = \frac{c}{2B} = \frac{3\times10^{8}\ \mathrm{m/s}}{2 \times 265\ \mathrm{MHz}} = 0.57\ \mathrm{m}
 ```
 
-(The images below fade each sweep, and the track, in and out at the ends, to keep a bright thing from throwing ripples over its neighbours. That costs a factor of 1.44: 0.81 m here.)
+(The images below fade each sweep, and the track, in and out at the ends, to keep a bright thing from throwing ripples over its neighbours. That costs a factor of 1.44: 0.81 m here. A real recording also leaves out the first 20 µs of a sweep and a little at its end, which costs 3 % more and is not counted in the round numbers of this page.)
 
 Notice what is missing. The two reflectors in (5) could stand anywhere in the beam at those distances. One echo has no direction in it.
 
@@ -144,7 +144,7 @@ One turn is 25.9 mm of distance, half a wavelength, because the wave goes there 
 Over 16 m of flight the reflector's distance changes by 0.11 m. That is a fifth of the 0.57 m just found, so **the size of the echo hardly notices. The phase turns 4.1 turns**, down and up again.
 With $R \approx R_0 + x^2/2R_0$ the phase is a parabola in $x$, the drone's place along the track. A phase that goes as the square is a frequency that climbs steadily: this is a chirp again,
 drawn this time by flying and not by an oscillator. (It is the Doppler effect. While the drone comes nearer the echo is higher than what was sent, and once it has passed, lower;
-the mixer takes the echo from what is being sent, so on record it runs the other way, from below zero to above.) The arrow is the tone's
+the mixer *subtracts* the echo's frequency from the one being sent, so on record it runs the other way, from below zero to above.) The arrow is the tone's
 own bin of the FFT, which is a complex number; why this radar mixes each echo twice, as I and Q, is in [the second tutorial](#idea-5-two-mixers-make-an-arrow).
 
 ![What the recorder holds: sizes over the whole farm, and the phase of one reflector](docs/images/sar/matrix.png)
@@ -189,7 +189,7 @@ It is the interference of waves from 3636 places, done by a computer after landi
 
 [![One place gives a broad patch, two places a metre apart give stripes, forty give a grating's sharp stripes, and with the gaps between the places filled one stripe is left](docs/images/sar/slits.gif)](docs/slides/slits.mp4)
 
-One place on the track is one slit, and what it lights is the panel's whole beam. Two places a metre apart are two slits, and the ground is striped, one stripe every 7.8 m: here, or here, or here. Forty places a metre
+One place on the track is one slit, and what it lights is the panel's whole beam. Two places a metre apart are two slits, and the ground is striped, one stripe every 7.8 m (half of the textbook's $\lambda R/d$, because here the path changes on the way out and on the way back): here, or here, or here. Forty places a metre
 apart are a grating: the stripes are sharp now, but there are as many as before (the outer ones blur, because the sum is focused for the middle). Fill the gaps, and the false ones move outward, twice as far for every halving, until with an echo every 43 mm none is left in the beam, wherever in it the thing stands. One
 is left, as narrow as 40 m of track can make it. The difference from the optical bench is that these slits are open one after another. That is allowed because the phase of each echo was written down, against the same clock.
 
@@ -201,6 +201,11 @@ The longer the track, the sharper the spot:
 
 A real antenna would have to be 80 m long to do as well: twice the track, because here both the way out and the way back change from place to place. The 40 m take 8 seconds to fly. (With the ends of the track faded, the images have 0.28 m.) The sum also lifts a single reflector 36 dB further over the receiver's
 noise. Grass was above the noise already, but as one number for the whole width of the beam; adding with the phase is what parts it into pieces.
+
+[![Two halves: across a sweep of 265 MHz and across a flight of 40 m the arrows of a thing at the asked spot agree, and those of a thing one cell beside it go once round and cancel](docs/images/sar/twice.png)](docs/images/sar/twice.png)
+
+**It is the same sum as in step 4.** There the frequency was changed step by step, 265 MHz in all, and a thing one cell farther off turned its arrows once round: that is all an FFT looks for. Here the place is changed step by step, 40 m in all,
+and a thing one cell to the side does the same. A band of frequencies makes the picture sharp in distance, a length of track makes it sharp along the track, and the two formulas are one: the step that makes one turn of difference from end to end, with a 2 for the way there and back.
 
 To be convinced that it is the phase, throw it away, or spoil it:
 
@@ -224,7 +229,7 @@ No drone flies a ruler's line. In a moderate wind this one strays by some 6 cm (
 
 - **A satellite receiver** gives a place ten times a second. With a second receiver standing still nearby, a *base station*, whose errors are the same and can be taken off, it is right to a centimetre or two. Alone it is metres off.
 - **A motion sensor** on the board feels every push and turn, hundreds of times a second. It has no idea where it is, but between two fixes nothing knows better how the drone moved. Put together, the two give the path to 0.9 mm, where the receiver
-  alone, with its base, gives 2.3.
+  alone, with its base, gives 2.3. (That is smaller than a centimetre or two because it is another question: a constant error and a steady drift do not blur a picture, and this is what is left after them. On the map the picture may still lie a centimetre or two off.)
 - **The echoes themselves.** This is the one that surprises people:
 
 [![A satellite receiver's error bends one reflector's row of arrows and smears its spot; read off the brightest echoes and taken away, the row straightens and the picture sharpens](docs/images/sar/selfcal.gif)](docs/slides/selfcal.mp4)
@@ -232,6 +237,8 @@ No drone flies a ruler's line. In a moderate wind this one strays by some 6 cm (
 A thing that stands still must give arrows that all point one way, once they are turned back for its place. If they do not, the drone was not where it was thought to be, and the angle says by how much: 26 mm for a whole turn. One bright
 thing would be enough; the brightest spots of the picture are asked together, so that no single one is believed. Take off what they agree on, make the picture again, ask again. Radio astronomers know this as self-calibration, where each antenna of an array has
 an unknown phase; radar people call it autofocus. Here each of the 3636 sweeps has one.
+
+"In step to", in the next picture, is that same number: what is left of the error in distance once a steady drift is taken off, counted within one turn, so that 7.5 mm is pure chance. It is why 7 cm off the line, in the left column, need not look worse than 1 cm of scatter did above.
 
 ![The farm focused with three beliefs about the path: the line the drone was told to fly, a satellite receiver alone, and a receiver with a base station and the motion sensor; and each after self-calibration](docs/images/sar/tracks.png)
 
@@ -358,8 +365,9 @@ In [decibels](#3-the-echo-comes-home), from what is sent down to what comes back
 [![The echo and the noise followed through the receiver as built and through the same parts without the amplifier: the gap between them ends at 42 dB and at 27.5 dB](docs/images/circuit/first.gif)](docs/slides/first.mp4)
 
 A tenth of a picowatt is small, but small is not the trouble: an amplifier makes anything larger. The trouble is noise. Every warm thing sends a faint hiss at every frequency,
-the ground that the antenna looks at among them, and every part of a receiver adds some of its own. What counts is the gap between the echo and the noise, and no later stage can
-widen it again. So the order of the parts decides. An amplifier lifts the echo and the noise before it together, by 21.6 dB here, and adds very little itself. After it the gap is
+the ground that the antenna looks at among them, and every part of a receiver adds some of its own. What counts is the gap between the echo and the noise, and no later part of the circuit can
+widen it again; only listening for longer can ([section 8](#8-the-whole-chain-tried-before-it-is-built)). By how many decibels a part narrows the gap, when what comes in is as noisy as a body at 290 K, is called its **noise figure**: 0.9 dB is
+a part that adds what 70 K would, 15.5 dB one that adds what 10,000 K would. So the order of the parts decides. An amplifier lifts the echo and the noise before it together, by 21.6 dB here, and adds very little itself. After it the gap is
 safe: whatever the next stages add is small beside noise that has already been made over a hundred times larger. The mixer is a noisy part, 15.5 dB. Behind the amplifier it and the
 small transformer before it cost 0.9 dB; without the amplifier the receiver would lose 17.5 dB of the gap where it now loses 2.9, and the same image would need 29 times the
 transmitter. **Whatever stands before the first amplifier costs its whole loss**: a filter, a line, a connector. That is why those are kept short on this board, and why a radio
@@ -382,7 +390,7 @@ with the same kind of part as this board's.
 
 Put the two together. Every reflector gives a tone, and the tone's pitch is the reflector's distance: 1.77 kHz for each metre. A field full of reflectors gives a chord, and the
 Fourier transform of the first tutorial takes the chord apart into distances. The film also shows the one signal that nobody wants. The transmit panel stands 22 cm from the receive
-panel, and a little of what it sends goes straight across, a million times stronger than any echo. But that is only 5 ns late, so its tone is the lowest of all, 1.3 kHz, and a
+panel, and a little of what it sends goes straight across, a million times stronger than any echo. But that is only some 5 ns late (0.7 of them in the air, the rest in filters, leads and the antennas' own feeds: an estimate, 3 to 5), so its tone is the lowest of all, 1.3 kHz, and a
 filter that passes high pitches and stops low ones removes it. **To sort by pitch is to sort by distance**, and two capacitors can do it.
 
 #### Idea 5. Two mixers make an arrow
@@ -433,12 +441,12 @@ computer knows the gap, and it fills that sweep from the ones beside it. The byt
 
 #### Idea 8. A chord taken apart
 
-[![One reflector gives one tone and one peak; three give a sum that looks like nothing, and three peaks; two brought together become one within two cells of 0.57 m](docs/images/circuit/chord.gif)](docs/slides/chord.mp4)
+[![One reflector gives one tone and one peak; three give a sum that looks like nothing, and three peaks; two brought together become one when they are nearer than about a cell of 0.57 m](docs/images/circuit/chord.gif)](docs/slides/chord.mp4)
 
 The first piece of that arithmetic is one more old idea. Three reflectors give three tones at once, and their sum looks like nothing at all. A Fourier transform asks of every
 pitch how much of it the sum holds. Since a pitch is a distance, its answer is a list of what stands at each distance. How finely it tells two distances apart is set by one number
 of the circuit, the width of the sweep: the speed of light over twice 265 MHz is 0.57 m. A wider sweep would give a finer picture; the band this radar may use is what ends it
-there. Along the track there is no sweep to do this work, and that is where [the first tutorial](#how-a-flight-becomes-an-image) begins: it plays the same trick with the flight itself.
+there. Along the track there is no sweep to do this work, and that is where [the first tutorial](#how-a-flight-becomes-an-image) begins: it plays [the same trick](#6-adding-up-with-the-phase) with the flight itself.
 
 | the idea | the part that does it on this board | its number here |
 |---|---|---|
@@ -505,8 +513,8 @@ the error is 0.03 kHz rms of 265,000. What that leaves beside a reflector at 300
   not reach that.
 - **A separate oscillator**, though chips exist with one inside: those switch between dozens of narrow tuning bands, and a 265 MHz sweep would cross several, each with a jump of phase in mid-sweep.
 - **Where the sweep starts is chosen to the kilohertz.** Each time it crosses a whole multiple of 100 MHz (at 5700, 5800, 5900) the chip makes a short burst of spurious modulation.
-  The burst rides on the transmitter's leakage, is the same in every sweep, and so adds up along a pass as an echo does. With the start moved by less than a megahertz, to 5654.216 MHz, its phase is the same in every sweep:
-  so it does not change as the drone flies, like the leakage, and is taken away with it ([`sim/boundary_spurs.py`](sim/boundary_spurs.py); the burst's size is assumed until a board is measured).
+  The burst rides on the transmitter's leakage and has the same shape in every sweep, but its phase steps on by 0.38 of a turn from one sweep to the next. That is what a thing drifting by at a steady speed looks like,
+  so the sum along the track gathers it into lines across the image. With the start moved by less than a megahertz, to 5654.216 MHz, the phase stands still from sweep to sweep, as the leakage's does, and taking away the average sweep removes both ([`sim/boundary_spurs.py`](sim/boundary_spurs.py); the burst's size is assumed until a board is measured).
 
 ### 3. A ladder of powers
 
@@ -519,10 +527,10 @@ steps of 0.25 dB, and the amplifier adds 32 dB: 0.6 W at most, 240 mW with 4 dB 
 
 **Back.** The echo of a 30 cm corner reflector at 300 m is 0.13 pW. The first amplifier decides how well it is heard: 21.6 dB of gain with 0.9 dB of noise of its own, so that the
 mixer behind it, which adds over a hundred times as much noise of its own, hardly counts. The filter before that amplifier costs 0.6 dB and is worth it: without it every telephone near by and all Wi-Fi at 2.4 GHz would be amplified too.
-Together a receiver adds 2.9 dB to the noise that physics puts there. From jack to connector the gain is 55 dB, which turns that 0.13 pW into 2 mV and lifts the receiver's own noise 13 dB
+Together a receiver adds 2.9 dB to the noise that physics puts there. From jack to connector the gain is 55 dB, which turns that 0.13 pW into 2 mV at its peaks and lifts the receiver's own noise 13 dB
 over the converter's: any more gain would only use up the converter's range.
 
-The right half of the picture is the awkward fact of this kind of radar. The same chain carries the echo, the noise 40 dB under it, and the transmitter's leakage 62 dB over it,
+The right half of the picture is the awkward fact of this kind of radar. The same chain carries the echo, the noise 42 dB under it, and the transmitter's leakage 62 dB over it,
 and nothing in it may bend under the largest while the smallest is still wanted.
 
 ### 4. The transmitter is in the room
@@ -530,14 +538,13 @@ and nothing in it may bend under the largest while the smallest is still wanted.
 [![Everything that comes out of a mixer, by pitch: the leakage near 1 kHz, the echoes from 0.2 MHz up, the noise, and what the filters let through](docs/images/circuit/band.png)](docs/images/circuit/band.png)
 
 The receive panel stands 22 cm from the transmit panel, with a metal fence between. As solved, with the pod round them, 57 dB are lost on the way from one jack to the other
-([`antenna/PANEL_NUMBERS.md`](antenna/PANEL_NUMBERS.md)), and that is still 62 dB more than comes back from the reflector. Without a remedy the leakage alone would take 61 % of the
+([`antenna/PANEL_NUMBERS.md`](antenna/PANEL_NUMBERS.md)); that loss is called the isolation, and that is still 62 dB more than comes back from the reflector. Without a remedy the leakage alone would take 61 % of the
 converter's range at 100 mW and nearly all of it at 250.
 
-The remedy is the method itself ([idea 4](#idea-4-one-distance-one-pitch), with its film). A mixer turns delay into pitch, 265 Hz for each nanosecond. The leakage is about 5 ns late and comes out at 1.3 kHz; the reflector's echo is 2 µs late
-and comes out at 530 kHz. **Two high-pass poles near 90 kHz take 73 dB off the one and 0.1 dB off the other.** A filter that works on pitch has sorted by distance: this is the
-same trick as the FFT of the first tutorial, done with two capacitors before the signal is ever a number.
+The remedy is the method itself: to sort by pitch is to sort by distance ([idea 4](#idea-4-one-distance-one-pitch), with its film). **Two high-pass filters of one capacitor each (engineers say: two poles), near 90 kHz, take 73 dB off the leakage at 1.3 kHz and 0.24 dB off the
+reflector's echo at 530 kHz**, before either is ever a number.
 
-- **The corner at 90 kHz is a choice of how near the radar may see.** The ground straight below, at 110 m, is 194 kHz and loses 1.5 dB. A lower corner would let more of the
+- **The corner at 90 kHz is a choice of how near the radar may see.** The ground straight below, at 110 m, is 194 kHz and loses 1.6 dB. A lower corner would let more of the
   leakage through, and more of what the amplifiers add at low frequencies.
 - **One pole stands before the gain and one after it.** The first keeps the leakage from ever being amplified; the second takes off what the amplifier itself adds near zero.
 - **Above the echoes** a pole at 5.6 MHz and three more on the second board keep everything from 46 MHz up, which sampling would fold on to the echoes, 61 dB down.
@@ -620,7 +627,7 @@ added in step.
 [![The sum for one distance, arrow by arrow: the echo's arrows in a row, the noise's at random; and the echoes by distance as sweeps are added, in step and as averaged powers](docs/images/circuit/sum.gif)](docs/slides/sum.mp4)
 
 **For a first meeting with adding in step.** An echo that is weaker than the noise is not lost, as long as its phase is known. Take the far flight, and beside the 30 cm
-reflector put a stone of some 4 cm, which sends back a ten-thousandth as much, and suppose that nothing but the receiver's noise is there. (A meadow round it would send back as much from the same cell: this is about noise, not about grass.) In each sample its echo is 56 dB under the receiver's noise: drawn as arrows, its arrow is
+reflector put a stone of some 4 cm, which sends back a ten-thousandth as much, and suppose that nothing but the receiver's noise is there. (A meadow round it would send back as much from the same cell: this is about noise, not about grass.) In each sample its echo is 56 dB under the receiver's noise (the plan's 4.6 dB again): drawn as arrows, its arrow is
 610 times shorter than the noise's. A sweep is 3333 samples (3360 are sent, and the rest fall outside it). Add them, each turned back by the phase the tone would have for one distance, which is all a Fourier
 transform does. The echo's arrows now point one way and lie end to end. The noise's arrows point anywhere, and 3333 steps at random end only about 58 away. In power
 that is 35 dB: after one sweep the small echo is still 20 dB under the noise. Then the same again along the track, 3636 sweeps, each turned back by the phase its
@@ -666,7 +673,7 @@ in the pictures is read from the board's own file ([`tutorial/board_shapes.py`](
 
 | the circuit needs | so the board | section |
 |---|---|---|
-| half a watt and a tenth of a picowatt on one board of 100 by 58 mm | keeps them on different edges, 70 mm apart, each under a shield of its own | 1, 4 |
+| a tenth of a watt and a tenth of a picowatt on one board of 100 by 58 mm | keeps them on different edges, 70 mm apart, each under a shield of its own | 1, 4 |
 | two receivers that differ in nothing but what they hear | is one drawing, laid twice | 1 |
 | lines that carry 5.8 GHz and turn none of it back | has one width of strip over a ground that is never cut, but where section 3 says | 2, 3 |
 | tones of millivolts beside logic of volts | carries them as balanced pairs between grounds, and keeps logic on the south side | 1 |
@@ -684,13 +691,13 @@ in the pictures is read from the board's own file ([`tutorial/board_shapes.py`](
 Lay the circuit's diagram on the board and bend it once. The oscillator stands in the middle. The transmitter runs west from it and then north, to its two jacks on the north
 edge; the receivers stand east of it, with their jacks on the east edge. The colours are the circuit's: blue the sweep, orange the echoes, green the tones.
 
-- **Strong and weak are on different edges.** The transmit jacks carry 24 dBm at 250 mW, the receive jacks an echo of −95 dBm, and they are 70 mm apart with the synthesizer between.
+- **Strong and weak are on different edges.** The transmit jacks carry 100 mW, the receive jacks an echo of 0.13 pW, 119 dB less, and they are 70 mm apart with the synthesizer between.
   The price is a longer way from the oscillator to the mixers (17.5 mm to their splitter, half a decibel): cheap, since the buffer has power to spare.
 - **The two receivers are one drawing, laid twice, 18 mm apart.** One hears H and the other V, and the first tutorial's step 7 tells a wall from a tree by comparing the two, so nothing about them may differ but
   the place. The two lines that bring them the sweep are 8.5 and 10.5 mm long: a phase of some 25 degrees between them, the same in every sweep, which calibration takes out.
-- **The tones leave as balanced pairs, inside the board.** Receiver 1's are on layer 3 and receiver 2's on layer 4, each between two grounds, round the outside of the receivers' shield.
+- **The tones leave as balanced pairs, inside the board.** Receiver 1's are on layer 3 and receiver 2's on layer 4, each between two grounds, under the receivers' shield and out below its south wall.
   They carry less than 6 MHz, so their impedance does not matter; what matters is that both legs of a pair pass the same things, so that what they pick up is common to both and drops out.
-- **A sample of the transmitter goes to both receivers**, 83 mm along the back, to a switch between the receive jacks. Its path is 2 ns long, which would be a tone of 530 Hz, far under
+- **A sample of the transmitter goes to both receivers**, 83 mm along the back, to a switch between the receive jacks. That much copper is half a nanosecond, which would be a tone of 130 Hz, far under
   the filters: so the switch chops it at 500 kHz, and it arrives in the middle of the echoes' band, where it is a known signal to compare the two receivers by.
 - **Supplies and logic stay south**, where the connector to the digitizer is, on the back.
 
@@ -752,7 +759,7 @@ them, counts twice; whatever both lines caught alike on their way, from a supply
 Two things to see in passing. The wave is 29 mm long, about as long as the picture: at one moment the voltage at the jack and the voltage at the filter are different, and to call them
 "the same wire" would be wrong. And its strength hardly changes at the pads, though they are twice as wide as the line. That is no accident, and it is what this section is about.
 
-*Solved from the board's own file with openEMS ([the review](docs/reviews/2026-12-28-field.md)); the chips are joined on with their data sheets' figures. A real echo here is 2.5 millionths of a volt.*
+*Solved from the board's own file with openEMS ([the review](docs/reviews/2026-12-28-field.md)); the chips are joined on with their data sheets' figures. A real echo here is 3.6 millionths of a volt at its peaks.*
 
 [![The receive jack's line with a diode and a tap on it, and the reflection solved in 3D with the ground whole and cut away](docs/images/board/opening.png)](docs/images/board/opening.png)
 
@@ -769,8 +776,8 @@ pads 22.6, and this one, a little longer, 27.9. A smaller opening of the same ki
 [![Two loads of 50 ohms while the frequency climbs from 0.1 to 5.8 GHz: in front of two resistors side by side half of the power turns back, in front of a ladder of five almost nothing](docs/images/board/load.gif)](docs/slides/load.mp4)
 
 **And where a line ends?** When neither antenna is to send, a switch leads the transmitter's power into resistors, the dummy load, where it becomes heat. A line of 50 ohms ends quietly in a
-resistor of 50 ohms: the wave cannot tell it from more line, and nothing turns back. Two resistors of 100 ohms side by side make 50, so that is what this board had first. At 5.8 GHz they are about 11 ohms, and **51 %
-of the power turns back**. Every pad is also a capacitor to the ground below it: here that is what pulls the 50 ohms down. And every resistor's body, with the via that takes it to ground, is also a coil of about 1 nH, which at this frequency
+resistor of 50 ohms: the wave cannot tell it from more line, and nothing turns back. Two resistors of 100 ohms side by side make 50, so that is what this board had first. At 5.8 GHz they are 8.6 ohms, with 6.6 ohms of a coil in series, and **51 %
+of the power turns back**. Every pad is also a capacitor to the ground below it: here that is what pulls the 50 ohms down. And every resistor's body, with the via that takes it to ground, is also a coil of 1.05 nH, which at this frequency
 is 38 ohms by itself: that is why smaller pads alone do not mend it (four small resistors side by side still sent 15 % back). The cure is not a better resistor but a gentler end: **a ladder of five small ones, in which the wave loses a part of its power at
 every rung**. A fifth of the power reaches the last one, and what turns back there is weakened again on its way out: under 1 % comes back, in the whole band.
 
@@ -791,8 +798,8 @@ So there are three. For the transmitter and for the two receivers it is the larg
 [![What is left of a wave after each trip through the amplifier and back through the box: less than half, all of it in the cold, more once the filter's echo is added, which is an oscillator; and nearly nothing with absorber under the lid](docs/images/board/threshold.gif)](docs/slides/threshold.mp4)
 
 Ringing above the sweep is only half of what a box must do. The other half was asked last: does the amplifier under it still have gain at that pitch? An amplifier in a box that rings is a laser's recipe. If the
-gain, times the share that the box brings back, is more than one, every trip round adds, and the amplifier oscillates, here at 7 GHz, where nobody looks. Solved in 3D with everything in it, the transmitter's box brings back
-1.2 parts in 100 of the power at most, and the amplifier makes them 36 times as strong, or 81 times at −40 °C. So 44 % of a wave is left after a trip, or in the cold 100 %, the threshold itself. And the filter behind the amplifier, which at 7 GHz sends part of the wave back, can lift even a warm one to 117 %. The cure is a tenth of
+gain, times the share that the box brings back, is more than one, and the wave comes back in step, every trip round adds, and the amplifier oscillates, here at 7 GHz, where nobody looks. Solved in 3D with everything in it, the transmitter's box brings back
+1.2 parts in 100 of the power at most, and the amplifier makes them 36 times as strong, or 81 times at −40 °C. So 44 % of a wave's power is left after a trip, or in the cold 100 %, the threshold itself. And the filter behind the amplifier, which at 7 GHz sends part of the wave back, can lift even a warm one to 117 %. The cure is a tenth of
 a millimetre of rubber filled with iron powder, stuck under the lid. It eats the ringing, 0.9 % is left at worst, and the board stays as it is ([the solve](docs/reviews/2026-12-28-field.md), section 3.5).
 
 **What is not known here is what the shields are worth.** By the usual rule for a slot, the two walls between transmitter and receivers give some 38 dB; only the bench can say.
@@ -864,7 +871,7 @@ The numbers below are worked out with the rest ([`tutorial/circuit_numbers.py`](
 
 - **It is homodyne detection with the transmitted wave as local oscillator**, homodyne as radio people say it: the oscillator is at the signal's own frequency. Since both quadratures are taken at once, you would call it double homodyne. And because that wave is swept, it is the microwave twin of swept-source optical coherence tomography:
   delay becomes beat frequency, and a Fourier transform is the depth scan.
-- **Each mixer measures both quadratures**, as a readout chain for a superconducting qubit does, and for the same reason one generator feeds both the outgoing tone and the mixers: phase noise
+- **Each receiver's pair of mixers measures both quadratures**, as a readout chain for a superconducting qubit does, and for the same reason one generator feeds both the outgoing tone and the mixers: phase noise
   that is common to the two arms cancels, by 4 sin²(πfτ), as long as their delays differ little.
 - **It is nowhere near the quantum limit, and need not be.** At 5.8 GHz and 290 K a mode holds about 1000 thermal photons. The echo of a 30 cm reflector at 300 m brings 33 million photons in one sweep.
 - **The image is a sum over paths.** For each spot on the ground the echoes of every sweep are added with the phase that spot would have given. Where something stands, the phase is stationary and the arrows line up;

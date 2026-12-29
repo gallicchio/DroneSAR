@@ -145,7 +145,7 @@ def chain():
         bp = G.Box(ax, c[0], y, W, H, "Band-pass", "ceramic filter", "5.15 to 5.93 GHz", ECHO)
         lna = G.Box(ax, c[1], y, W, H, "Low-noise amp", "QPL9503", "%+.1f dB" % L.RX[2][1], ECHO)
         mix = G.Box(ax, c[2], y, W, H, "I/Q mixer", "ADL5380", "echo \u00d7 sweep", TONE)
-        amp = G.Box(ax, c[3], y, W, H, "Gain, filters", "THS4541", "keeps 0.14 to 5.6 MHz", TONE)
+        amp = G.Box(ax, c[3], y, W, H, "Gain, filters", "THS4541", "holds back leakage", TONE)
         adc = G.Box(ax, 116.6, y, 14.2, H, "Converter", "AD9251", "14 bits, 50 MS/s", BITS, clock=True)
         antenna(ax, ant, y + 2.4, ECHO, name, 0.75)
         G.wire(ax, [(ant + 1.6, y), bp.at("l")], ECHO)
@@ -194,7 +194,7 @@ def band():
     leak0 = fs(PT_DBM - ISOLATION)                  # at the tutorial's 100 mW
     leak1 = leak0 + one(f_leak)
     echo = fs(corner_dbm()) + one(SLOPE * R.R0)
-    noise = fs(dbm(B.K * B.T0 * R.NF / R.T))             # in one sweep: a band of 1/T
+    noise = fs(dbm(B.K * B.T0 / R.T) + L.cascade(L.RX)[0])             # in one sweep: a band of 1/T
     import digitizer_frontend as DF
     adc = 20 * math.log10(DF.noise(DF.VAL)[3] * math.sqrt(1 / R.T) * math.sqrt(2) / 1.0)
     r = np.linspace(R.H * 1.02, 1500, 300)
@@ -285,7 +285,7 @@ def levels():
     resp, full = baseband([PER_NS * TAU * 1e9])
     cut = 20 * math.log10(resp[0])
     full_dbm = 10 * math.log10(full ** 2 / (2 * 50) * 1000)          # the power that the same voltage would be in 50 ohm: a way to keep one scale
-    rows = [("leakage", PT_DBM - ISOLATION, LEAK, cut), ("echo", corner_dbm(), ECHO, 0.0), ("noise", dbm(B.K * B.T0 * R.NF / R.T), BITS, 0.0)]
+    rows = [("leakage", PT_DBM - ISOLATION, LEAK, cut), ("echo", corner_dbm(), ECHO, 0.0), ("noise", dbm(B.K * B.T0 / R.T) + L.cascade(L.RX)[0], BITS, 0.0)]       # this circuit's own 2.9 dB, as in the film `first`
     xb = np.arange(len(names))
     for name, p0, colour, c in rows:
         lvl = [p0 + sum(gains[:k]) for k in range(1, 6)] + [p0 + sum(gains) + amp + c] * 2

@@ -320,7 +320,7 @@ def back(frames=180):
 
     b = fig.add_axes((0.655, 0.50, 0.325, 0.235))
     b.set_xlim(yy[0], yy[-1]), b.set_ylim(0, top * 1.12)
-    b.set_xlabel("mm to the side of the line"), b.set_ylabel("A per mm")
+    b.set_xlabel("mm to the side of the line"), b.set_ylabel("A per mm, for 1 A")
     b.plot(yy, top / (1 + (yy / h) ** 2), color=SOFT, lw=1.3, ls=(0, (4, 3)))
     b.text(0.985, 0.93, "dashed: the limit,\nfar up in frequency", fontsize=9.6, color=SOFT, transform=b.transAxes, ha="right", va="top", linespacing=1.2)
     prof, = b.plot([], [], color=ECHO, lw=2.4)
@@ -332,6 +332,7 @@ def back(frames=180):
     c.set_xscale("log")
     c.set_xlim(f[0], f[-1]), c.set_ylim(0, 9.6)
     c.set_xticks([1e2, 1e3, 1e4, 1e5, 1e6, 1e7], ["100 Hz", "1 kHz", "10 kHz", "100 kHz", "1 MHz", "10 MHz"])
+    c.get_xticklabels()[0].set_ha("left"), c.get_xticklabels()[-1].set_ha("right")
     c.set_ylabel("nH"), c.set_yticks([0, 2, 4, 6, 8])
     c.plot(f, n["ind"], color=ECHO, lw=2.4)
     own = n["line_per_mm"] * n["length"]
@@ -400,7 +401,7 @@ def back(frames=180):
             n["past"][s], n["more"][s]), slot=s)
     for _ in range(n6):
         show(jx[-1], jy[-1], f[-1], ind[-1],
-             "6  So the plane under every fast line of this board is whole. A script looks at the finished copper: under 90 % of it there, no build.")
+             "6  So the plane under every fast line is whole, but for small openings that a field solver has sized. A script looks at the finished copper.")
     plt.close(fig)
     D.gif("back", out, fps=12, colours=96, dither="none", hold=36, folder=FB.OUT)
     return out
@@ -473,7 +474,7 @@ def walk_in(turns=30, each=60):
     for ref in boxes:
         q = boxes[ref]
         b.axvspan(max(q[0], xl), q[2], color="#eef0f2", lw=0, zorder=0)
-    fig.text(0.03, top - 0.058, "The same wave as a curve: the voltage along the line", fontsize=11.5, color=INK, weight="semibold", va="bottom")
+    fig.text(0.03, top - 0.058, "The same wave as a curve: the voltage along the line (above: orange for plus, blue for minus)", fontsize=11.5, color=INK, weight="semibold", va="bottom")
     scale = 1.0
     curves = [b.plot([], [], color=c, lw=2.8, zorder=4, solid_capstyle="round")[0] for c in (ECHO, ECHO, ECHO)]
     curves[2].set_linestyle((0, (2.2, 1.4)))
@@ -601,7 +602,7 @@ def load():
         show(i, ghz, "2  Faster. A pad is also a capacitor to the ground below it, and a resistor's body with its via is also a coil.")
         i += 1
     for _ in range(86):
-        show(i, 5.7875, "3  At 5.8 GHz the pair is about 11 ohms, not 50: half of the power turns round. No ohmmeter would have told.")
+        show(i, 5.7875, "3  At 5.8 GHz the pair is 8.6 ohms and a coil of 6.6, not 50: half of the power turns round. No ohmmeter would have told.")
         i += 1
     for _ in range(86):
         show(i, 5.7875, "4  In the ladder each rung takes its share. A fifth reaches the last one, and what turns back there is weakened again.")
@@ -806,19 +807,20 @@ def threshold():
         out.append(D.shot(fig))
         i += 1
 
+    g_wet = sheet["loop"][1] - sheet["back"]          # the amplifier's gain at the frequency that is the worst one now, lower than the box's own ring
     db = lambda v: "\u2212%.1f dB" % -v if v < 0 else "+%.1f dB" % v                        # noqa: E731
     scenes = [
         (left[0], "1  A little of the amplifier's output comes back to its input by way of the box, and goes round again. Less than half is left each time: it dies.", g_typ, best["back"], "of the power is left after a trip"),
         (left[1], "2  At \u221240 \u00b0C the amplifier gives more. Now all of it can be left, trip after trip. This is the threshold.", g_cold, best["back"], "of the power is left after a trip"),
         (left[2], "3  The filter behind it sends a part back too. Now each trip can add, until the amplifier has no more to give. With light: a laser.", g_typ, real["back"], "of the power after a trip"),
-        (left[3], "4  Thin rubber full of iron powder under the lid eats the ringing. Of a wave next to nothing is left after one trip, even in the cold.", g_cold, sheet["back"], "of the power is left after a trip")]
+        (left[3], "4  Thin rubber full of iron powder under the lid eats the ringing. Of a wave next to nothing is left after one trip, even in the cold.", g_wet, sheet["back"], "of the power is left after a trip")]
     for no, (x, words, g, back, tail) in enumerate(scenes):
         for b in bars:
             b.set_height(0)
         most.set_visible(no == 2), most_name.set_visible(no == 2), rubber.set_visible(no == 3), rubber_name.set_visible(no == 3)
         c.set_ylim(0, 4.35 if no == 2 else 1.09), c.set_yticks([0, 1, 2, 3, 4] if no == 2 else [0, 0.25, 0.5, 0.75, 1])
-        gain.set_text("\u00d7 %.0f" % 10 ** (g / 10))
-        sums.set_text("the amplifier: %s\nthe way back through the box: %s" % (db(g), db(back)))
+        gain.set_text("\u00d7 %s" % ("%.0f" % 10 ** (g / 10) if g < 30 else "{:,.0f}".format(round(10 ** (g / 10), -2))))
+        sums.set_text("the amplifier: %s\nthe way back through the box: %s" % (db(g), db(back)) + ("\n(the worst is at %.1f GHz now)" % sheet["ring"] if no == 3 else ""))
         keep.set_text(("%.0f %% " % (100 * x) if x > 0.02 else "%.1f %% " % (100 * x)) + tail)
         size = 1.0
         each = 9 if no != 3 else 14

@@ -229,7 +229,7 @@ def slits():
     w = "1  One echo tells the distance and nothing else. The thing may stand anywhere in the panel's beam: %.0f m of ground." % (round(num["beam"], -1))
     for _ in range(D.reading(w)):
         look(np.array([0.0]), words=w, told="one slit:\na broad patch of light")
-    w = "2  Take a second echo a metre further on, and add the two with their phases. Two slits: stripes, one every %.1f m." % num["stripes"]
+    w = "2  Take a second echo a metre further on, and add the two with their phases. Two slits, there and back: stripes, one every %.1f m." % num["stripes"]
     apart.set_text("1 m apart")
     for _ in range(D.reading(w) + 6):
         look(np.array([-0.5, 0.5]), words=w, told="two slits:\nthe thing is here,\nor here, or here")
@@ -318,7 +318,7 @@ def selfcal():
     n = len(xs)
     fig = plt.figure(figsize=(12.8, 7.2), dpi=D.DPI)
     G.head(fig, "The drone's path, found in the echoes",
-           "A picture needs the path to 3 mm. A small satellite receiver does not give that; the brightest things on the ground do. Radio astronomers call it self-calibration.", x=0.03,
+           "A picture needs the path to 3 mm. A satellite receiver alone does not give that; the brightest things on the ground do. Radio astronomers call it self-calibration.", x=0.03,
            foot="simulated: the farm 300 m away, a flight in wind, a receiver without a base station")
     state = fig.text(0.03, 0.853, "", fontsize=12.5, weight="semibold", color=D.ORANGE, va="center")
     # the error
@@ -360,6 +360,7 @@ def selfcal():
     c.set_xticks([]), c.set_yticks([])
     for sp in c.spines.values():
         sp.set_visible(False)
+    D.scale(c, at=(0.44, 0.085))
     px, py = d["at"]
     c.add_patch(plt.Circle((px, py), 2.1, fill=False, ec=A_, lw=2.0))
     lens = c.inset_axes((0.012, 0.755, 0.26, 0.235))       # the reflector itself, larger, in the barn's shadow

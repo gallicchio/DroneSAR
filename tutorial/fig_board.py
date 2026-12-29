@@ -141,9 +141,9 @@ def tour(refs=False):
         badge(ax, *F.xy(x, y), n)
     words = [("Strong and weak on different edges", "100 mW leaves at the north-west corner; a tenth of\na picowatt comes in on the east edge, 70 mm away."),
              ("The sweep is made in the middle", "and split before the attenuator and the amplifier:\nthe mixers' reference never sees them switch."),
-             ("Two receivers: one drawing, laid twice", "18 mm apart. Whatever differs between their\nsignals was put there by the scene."),
+             ("Two receivers: one drawing, laid twice", "18 mm apart. What differs is the scene, once a\nfixed 25 degrees is calibrated out."),
              ("Three frames, each too small to ring", "Their first resonances are at 7.0 and 7.9 GHz,\nover the sweep's 5.92. Lines pass under notches."),
-             ("The tones leave as balanced pairs", "on two inner layers, between grounds, round the\nreceivers' frame to the one connector."),
+             ("The tones leave as balanced pairs", "on two inner layers, between grounds, under the\nreceivers' frame to the one connector."),
              ("Supplies and logic stay south", "A quiet regulator for each block; each supply is an\narea, not a track. Heat leaves through the back."),
              ("A sample of the transmitter for both receivers", "83 mm on the back, switched at 500 kHz: it measures\nevery gain and phase between there and the samples.")]
     x0, y = 113.5, 79.6

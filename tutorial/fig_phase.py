@@ -58,7 +58,7 @@ def sweep():
     a = ax["raw"]
     t = (np.arange(R.N)) / R.N * 1000
     a.plot(t, s.real * 1e6, color=AQUA, lw=0.7)
-    a.set(title="4  What one sweep over the whole farm really gives (I shown): %d samples, every echo's tone on top of the others" % R.N, xlabel="time, µs", ylabel="voltage, relative", xlim=(0, 1000))
+    a.set(title="4  What one sweep over the whole farm gives (I shown; thinned to %d samples): every echo's tone on top of the others" % R.N, xlabel="time, µs", ylabel="voltage, relative", xlim=(0, 1000))
     a = ax["p"]
     m = (r > 255) & (r < 340)
     a.plot(r[m], 10 * np.log10(prof[m]), color=AQUA, lw=1.6)
@@ -299,7 +299,45 @@ def compare():
     D.png("compare", fig)
 
 
-ALL = dict(sweep=sweep, phase=phase, rings=rings, walk=walk, matrix=matrix, compare=compare)
+def twice():
+    """The same sum in both directions of the picture: across a sweep it is the frequency that is changed step by step, across a flight the place. In both a thing one cell beside the asked spot
+    turns its arrows once round, and they cancel. The arrows and the curves are the sums themselves, with every step weighed alike."""
+    fig = plt.figure(figsize=(12.8, 7.2), dpi=D.DPI)
+    fig.text(0.03, 0.952, "The same sum, done twice: sharp in distance by the sweep, sharp along the track by the flight", fontsize=16, weight="semibold", va="center")
+    fig.text(0.03, 0.906, "Ask one spot: turn every echo back by the phase that a thing there would have, and add. If it is there, the arrows agree. One cell beside it they go once round, and cancel.", fontsize=11, color=SOFT, va="center")
+    fig.text(0.985, 0.018, "computed for this radar: 265 MHz, 40 m of track, 300 m away; no fading at the ends, which would make both peaks 1.44 times as wide", fontsize=9.5, color=SOFT, ha="right", va="center")
+    cell_r, cell_x = R.C / (2 * R.BW), R.LAM * R.R0 / (2 * R.AP)
+    f, xs = np.linspace(R.F0, R.F1, 1500), np.linspace(-R.AP / 2, R.AP / 2, 3636)
+    by_r = lambda d: np.exp(4j * np.pi * d * (f - R.FC) / R.C)                                   # noqa: E731  what is left of a thing's phase when it stands d beside the spot that is asked
+    by_x = lambda d: np.exp(4j * np.pi * (np.hypot(R.R0, xs) - np.hypot(R.R0, xs - d)) / R.LAM)  # noqa: E731
+    for x0, name, step, unit, u, ph, cell, colour, formula, ask, where in (
+            (0.075, "One sweep: 265 MHz", "the frequency, MHz", 1e6, f, by_r, cell_r, SENT, r"$\Delta R=\frac{c}{2B}$", "nearer or farther", "farther"),
+            (0.560, "One flight: 40 m", "the drone's place along the track, m", 1.0, xs, by_x, cell_x, ECHO, r"$\Delta x=\frac{\lambda R}{2L}$", "to the left or right", "to its left")):
+        w = 0.41
+        fig.text(x0, 0.838, name, fontsize=14.5, weight="semibold", color=colour, va="center")
+        a = fig.add_axes((x0, 0.485, w, 0.315))
+        v = u / unit
+        wide = 1.09 * (v[-1] - v[0])
+        a.set(xlim=(v[0] - 0.045 * (v[-1] - v[0]), v[-1] + 0.045 * (v[-1] - v[0])), ylim=(-0.25, 2.95), yticks=[], xlabel="what is changed step by step: " + step)
+        a.spines["left"].set_visible(False)
+        at = np.linspace(0, len(u) - 1, 11).astype(int)
+        q = 0.32 * wide * (0.315 * 7.2 / 3.2) / (w * 12.8)                                       # as long across as it is up, on the paper
+        for y, d, words in ((2.05, 0.0, "a thing at the spot: every arrow the same way"), (0.55, cell, "a thing %.2f m %s: once round" % (cell, where))):
+            for k, c in zip(at, ph(d)[at] * 1j):
+                a.annotate("", (v[k] + q * c.real, y + 0.32 * c.imag), (v[k] - q * c.real, y - 0.32 * c.imag), arrowprops=dict(arrowstyle="-|>", color=colour if d == 0 else INK, lw=2.2, shrinkA=0, shrinkB=0, mutation_scale=13))
+            a.text(v[0] - q, y + 0.55, words, fontsize=11.5, color=INK, va="center")
+        b = fig.add_axes((x0, 0.095, w, 0.265))
+        d = np.linspace(-3.2, 3.2, 801) * cell
+        b.plot(d, [abs(ph(e).mean()) for e in d], color=colour, lw=2.8)
+        b.axhline(0, color=LINE, lw=0.9, zorder=0)
+        b.plot([0, 0], [0, 1], color=INK, lw=0.9, ls=(0, (3, 3)))
+        b.annotate("", (cell, 0.0), (0, 0.0), arrowprops=dict(arrowstyle="<|-|>", color=INK, lw=1.6, shrinkA=0, shrinkB=0))
+        b.text(3.15 * cell, 0.70, formula[:-1] + r"=%.2f\,\mathrm{m}$" % cell, fontsize=19, color=INK, va="center", ha="right")
+        b.set(xlim=(d[0], d[-1]), ylim=(-0.06, 1.08), yticks=[0, 1], yticklabels=["0", "all"], ylabel="length of the sum", xlabel="how far beside the spot the thing stands (%s), m" % ask)
+    D.png("twice", fig)
+
+
+ALL = dict(sweep=sweep, phase=phase, rings=rings, walk=walk, matrix=matrix, compare=compare, twice=twice)
 
 if __name__ == "__main__":
     for n in sys.argv[1:] or ALL:

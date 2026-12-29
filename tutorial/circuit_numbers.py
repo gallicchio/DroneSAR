@@ -77,6 +77,13 @@ def baseband(f):
     return np.abs(o * hp(f)) / np.abs(om * hp(mid)), 1.0 * abs(pm[0]) / abs(om[0])
 
 
+def highpass_loss(x):
+    """dB that the two high-passes alone take off a tone, against one far above them: the first between mixer and amplifier, the second the head's 3.3 nF behind 50 ohm into 536 beside the digitizer's own resistor."""
+    import digitizer_frontend as DF
+    z = 1 / (1 / 536.0 + 1 / DF.VAL["Rg"])
+    return 10 * math.log10((1 + (91e3 / x) ** 2) * (1 + (1 / (2 * math.pi * 3.3e-9 * (z + 50)) / x) ** 2))
+
+
 def at_pair(dbm_jack, to_pair):
     """Peak volts across a pair at the header for a tone of that power at the receive jack, in the middle of the band."""
     return math.sqrt(2 * 50 * 1e-3 * 10 ** (dbm_jack / 10)) * 10 ** (to_pair / 20)
@@ -154,11 +161,11 @@ def say():
     import digitizer_frontend as DF
     v, lp, dd = levels_of(), loop_numbers(), ddc_numbers()
     f_leak = PER_NS * TAU * 1e9
-    resp, full = baseband([f_leak, SLOPE * R.R0, SLOPE * R.H * 1.0])
-    cut, echo_cut, near_cut = (-20 * math.log10(x) for x in resp)
+    full = baseband([f_leak])[1]
+    cut, echo_cut, near_cut = (highpass_loss(x) for x in (f_leak, SLOPE * R.R0, SLOPE * R.H))
     leak = PT_DBM - ISOLATION
     fs = lambda p: 20 * math.log10(at_pair(p, v["to_pair"]) / full)     # noqa: E731
-    noise1 = dbm(B.K * B.T0 * R.NF / R.T)
+    noise1 = dbm(B.K * B.T0 / R.T) + L.cascade(L.RX)[0]                  # the circuit's own noise figure
     _, sig, amp, adc = DF.noise(DF.VAL)
     top = v["tx"][-1][1]
     quiet_nf = L.cascade(L.RX)[0]
@@ -223,17 +230,17 @@ def say():
         ("the filter before it, dB", -L.RX[1][1], "0.6 dB", None),
         ("a receiver's noise figure, dB", v["nf"], "2.9 dB", None),
         ("gain from jack to connector, dB", v["to_pair"], "55 dB", None),
-        ("the reflector's echo at the connector, mV", at_pair(corner_dbm(), v["to_pair"]) * 1e3, "2 mV", None),
+        ("the reflector's echo at the connector, mV", at_pair(corner_dbm(), v["to_pair"]) * 1e3, "2 mV at its peaks", None),
         ("the receiver's noise over the converter's, dB", float(20 * np.log10(sig[1] / np.hypot(amp, adc))), "13 dB", None),
-        ("one sweep's noise under the echo, dB", corner_dbm() - noise1, "40 dB", None),
+        ("one sweep's noise under the echo, dB", corner_dbm() - noise1, "42 dB under", None),
         ("the leakage over the echo, dB", leak - corner_dbm(), "62 dB", None),
         ("unfiltered, % of the converter's range at 100 mW", 100 * 10 ** (fs(leak) / 20), "61 %", None),
         ("tone for a nanosecond, Hz", PER_NS, "265 Hz", None),
         ("the leakage's tone, kHz", f_leak / 1e3, "1.3 kHz", None),
         ("what the high-pass takes off it, dB", cut, "73 dB", None),
-        ("off the reflector's echo, dB", echo_cut, "0.1 dB", None),
+        ("off the reflector's echo, dB", echo_cut, "0.24 dB", None),
         ("the ground below, kHz", SLOPE * R.H / 1e3, "194 kHz", None),
-        ("what it loses, dB", near_cut, "1.5 dB", None),
+        ("what it loses, dB", near_cut, "1.6 dB", None),
         ("from 46 MHz up, dB down", DF.figures(DF.VAL)["rej"], "61 dB", None),
         ("the oscillator's noise at 1 MHz, dBc/Hz", lp["noise_1mhz"], "115 dB", None),
         ("on the leakage, over the receiver's noise, dB", leak - lp["noise_1mhz"] - (L.K_T + quiet_nf), "19 dB", None),

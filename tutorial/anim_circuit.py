@@ -33,7 +33,7 @@ def delay(frames=96):
     f_leak = PER_NS * TAU * 1e9
     leak0 = float(fs(PT_DBM - ISOLATION))
     leak1 = leak0 + float(one(f_leak)[0])
-    noise = float(fs(N.dbm(N.B.K * N.B.T0 * R.NF / R.T)))
+    noise = float(fs(N.dbm(N.B.K * N.B.T0 / R.T) + N.L.cascade(N.L.RX)[0]))
     rr = np.logspace(math.log10(25.0), math.log10(1500.0), 400)
     curve = np.array([float(fs(corner_dbm(r))) for r in rr])
     after = curve + one(SLOPE * rr)
@@ -396,7 +396,7 @@ def bits(frames=150):
     a = fig.add_axes((0.065, 0.235, 0.64, 0.545))
     a.set_xlim(0, ts[-1] + 0.02), a.set_ylim(-1.0, 1.0)
     a.set_xlabel("time, \u00b5s"), a.set_ylabel("voltage at the converter, of its full range")
-    a.set_yticks([-1, -0.5, 0, 0.5, 1]), a.set_yticklabels(["\u2212full", "", "0", "", "+full"])
+    a.set_yticks([-1, -0.5, 0, 0.5, 1]), a.set_yticklabels(["\u2212full", "", "0", "", "+full"]), a.get_yticklabels()[0].set_va("bottom")
     a.axhline(0, color=LINE_, lw=0.8, zorder=0)
     wave, = a.plot([], [], color=TONE, lw=1.6, alpha=0.9)
     dots = a.scatter(ts, np.zeros(n), s=16, color=BITS, zorder=4, linewidths=0)
@@ -822,7 +822,7 @@ def chord(frames=190):
     fig = plt.figure(figsize=(12.8, 7.2), dpi=D.DPI)
     G.head(fig, "A chord taken apart: the first thing the computer does with the numbers",
            "Every reflector adds a tone of its own pitch. A Fourier transform asks of each pitch how much of it is in the sum, and a pitch is a distance: %.2f kHz for each metre." % (SLOPE / 1e3), x=0.03,
-           foot="computed; each sweep is faded in and out, which takes the ripples from the peaks and makes them twice as wide")
+           foot="computed; each sweep is faded in and out, which takes the ripples from the peaks and widens each from 0.57 to 0.81 m")
     state = fig.text(0.03, 0.853, "", fontsize=12.5, weight="semibold", color=ECHO, va="center")
     rows = []
     for j, name in enumerate(names):
@@ -894,7 +894,7 @@ def chord(frames=190):
     out += [out[-1]] * 6
     for m in np.linspace(0, 1, n5):
         gap = 3.0 - 2.7 * ease(m)
-        show((150.0, 300.0, 300.0 + gap), (1.0, 0.62, 0.62), (294, 306), "4  %.1f m apart. One cell is %.2f m: the speed of light over twice the sweep's width. Within two cells, two are one." % (gap, cell))
+        show((150.0, 300.0, 300.0 + gap), (1.0, 0.62, 0.62), (294, 306), "4  %.1f m apart. One cell is %.2f m: the speed of light over twice the sweep's width. Nearer than about a cell, two are one." % (gap, cell))
     plt.close(fig)
     D.gif("chord", out, fps=12, colours=64, dither="none", hold=36, folder=OUT)
     return out
@@ -1158,7 +1158,7 @@ def wander(frames=168):
     """Why the oscillator's noise does not drown the echoes: the mixer compares the oscillator with itself a little earlier, and noise that is the same in both drops out.
     Left: a wandering phase, the same wander a delay ago, and their difference, on one scale. Right: how much of the noise is left, by how fast it wanders: 4 sin^2(pi f tau).
     The wander is drawn (a sum of slow tones, larger the slower, as an oscillator's is); the difference and the curve on the right are computed from it and from the delay."""
-    LEAK = "#d6336c"
+    LEAK = "#74a9e6"                                    # the oscillator's own past: a paler blue, for magenta is the leakage and the strangers
     rng = np.random.default_rng(7)
     fk = np.exp(rng.uniform(math.log(0.12e6), math.log(3.2e6), 70))
     ak = (0.3e6 / fk) * rng.uniform(0.6, 1.4, fk.size)
@@ -1334,7 +1334,7 @@ def add_up(frames=186):
         ring.set_data(math.sqrt(n) * np.cos(th), math.sqrt(n) * np.sin(th))
         count.set_text("%d %s added" % (n, unit if n > 1 else unit[:-1]))
         f = lambda v: "%.4f" % v if v < 0.05 else "%.1f" % v if v < 9.95 else "%.0f" % v                # noqa: E731
-        sizes.set_text("the echo's part: %s long  \u00b7  the noise's: about %s" % (f(n * amp), f(math.sqrt(n))))
+        sizes.set_text("the echo's part: %s long  \u00b7  the noise's: about %s%s" % (f(n * amp), f(math.sqrt(n)), "" if unit == "samples" else "\n(counted now in one whole sweep's noise)"))
 
     def profile(n):
         if not n:
@@ -1416,7 +1416,7 @@ def streak(frames=300):
 
     fig = plt.figure(figsize=(12.8, 7.2), dpi=D.DPI)
     G.head(fig, "A stranger in the band is a short streak in the sweep", "Wi-Fi shares this band, and no filter can part them. But it stands still while the sweep runs past.", x=0.03,
-           foot="one sweep of this radar, computed; the echoes and the transmitter (\u221268 dBm at the antenna's jack) are made up")
+           foot="one sweep of this radar, computed; the echoes and the transmitter (\u221268 dBm at the antenna's jack) are made up; the tones are drawn 500 kHz lower than they are")
     state = fig.text(0.03, 0.852, "", fontsize=12.5, weight="semibold", color=ECHO, va="center")
     ms = 1e6
     a = fig.add_axes((0.075, 0.565, 0.40, 0.215))

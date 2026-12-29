@@ -234,7 +234,7 @@ def cans():
     fig.text(0.735, 0.515, r"$f = \dfrac{c}{2}\sqrt{\dfrac{1}{a^2}+\dfrac{1}{b^2}}$", fontsize=13, va="top")
     fig.text(0.735, 0.40, "At that frequency the cover joins\nwhat it was meant to part: the\namplifier's output finds its input.\n\n(The parts inside lower it by 2 %.)\n\nSo each frame rings only above the\nband, and the walls between them are\nsoldered to ground all the way round.", fontsize=9.6, color=SOFT, va="top", linespacing=1.4)
     G.head(fig, "Three small shields and not one large one: a cover is a cavity, and it must not ring in the band",
-           "The frames part the transmitter (half a watt) from the receivers (a tenth of a picowatt). One of 37 by 34 mm would ring at the sweep's upper edge.", x=0.03)
+           "The frames part the transmitter (a tenth of a watt) from the receivers (a tenth of a picowatt). One of 37 by 34 mm would ring at the sweep's upper edge.", x=0.03)
     G.save(fig, "cans", OUT)
     return dict(one=one, tx=CM.first_mode(*CM.FRAMES[CM.CHOSEN["transmitter"]])[1], syn=CM.first_mode(*CM.FRAMES[CM.CHOSEN["synthesizer"]])[1])
 
@@ -245,7 +245,7 @@ def heat():
     S = FB.shapes()
     warm = LinearSegmentedColormap.from_list("warm", ["#fff7ec", "#fdd49e", "#fc8d59", "#d7301f", "#7f0000"])
     cases = (("1  Stacked, with no plate: the heat has one face to leave by", (25, 5, 25, 250, False, False, False)),
-             ("2  With the plate as drawn, glued to the back under the amplifier", (25, 8, 25, 250, False, True, True)))
+             ("2  With the plate as drawn, on a thermal pad under the amplifier", (25, 8, 25, 250, False, True, True)))
     fig = plt.figure(figsize=(12.8, 6.6), dpi=D.DPI)
     res = [PT.solve(*c, field=True) for _, c in cases]
     lo, hi = 60.0, max(r[5].max() for r in res)

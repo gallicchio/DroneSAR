@@ -168,8 +168,8 @@ Three more came up on the way:
   and the converters by nothing, so it sits beside the synthesizer and the digitizer gets a copy.
 - **One low-noise amplifier per receiver, not two.** One with 21.6 dB already sets the noise figure. A second would bring the leakage 22 dB
   nearer the mixer's limit.
-- **The calibration path is chopped.** It is 2 ns long on this board, which is a beat of 530 Hz: the same high-pass filters that stop the
-  leakage would take 89 dB off it. A switch that takes 0.1 us chops it at some 500 kHz, which puts it in the middle of the echoes' band.
+- **The calibration path is chopped.** With its chips and filters it is some 2 ns long (an estimate from before the layout; its longest piece of copper as laid, 83 mm, is
+  0.5 ns of that), which is a beat of 530 Hz: the same high-pass filters that stop the leakage would take 89 dB off it, and more if it is shorter. A switch that takes 0.1 us chops it at some 500 kHz, which puts it in the middle of the echoes' band.
 
 ## What is assumed
 

@@ -5,7 +5,7 @@ everything on it. SIMULATED; the picture says so.
     python3 processing/fig_twin.py            -> docs/images/twin.png (16:9, 3200 x 1800). It takes compare.py's images from processing/build, or makes them (5 min)
     python3 processing/fig_twin.py cases      -> docs/images/twin_cases.png: the eight cases side by side (needs all of compare.py's, 25 min)
 
-Colours and letters are the tutorial's (tutorial/draw.py): blue is what is sent, orange what comes back.
+Colours and letters are the tutorials' (tutorial/draw.py): green are the echoes once a mixer has made tones of them, magenta is the leakage.
 """
 import math
 import os
@@ -20,7 +20,7 @@ import twin as TW
 
 import draw as DR                                       # noqa: E402  the tutorial's colours and letters
 import radar as R                                       # noqa: E402
-from draw import ECHO, INK, SOFT, plt                   # noqa: E402
+from draw import AQUA as TONE, GREEN, INK, SOFT, plt    # noqa: E402  after the mixer an echo is a tone: green, as in the second tutorial
 
 LEAK_ = "#d6336c"                                       # the transmitter heard directly: as in the tutorials' pictures
 from fig_phase import db as grey                        # noqa: E402  the tutorial's own grey scale ...
@@ -132,11 +132,11 @@ def main_figure(name="twin", ch="VV"):
     c.set(xlim=(300, CH.FS / 2), ylim=(y0, y1))
     c.axhspan(0, y1, color="#f6dcd8", lw=0)
     band = (CH.F_NCO - 1.45e6, CH.F_NCO + 1.45e6)
-    c.axvspan(*band, ymax=(0 - y0) / (y1 - y0), color="#f3eee4", lw=0)
+    c.axvspan(*band, ymax=(0 - y0) / (y1 - y0), color="#eef6f1", lw=0)
     c.axhline(0, color=INK, lw=1.6)
     c.text(2.25e7, 16.5, "over the converter's range", ha="right", va="center", fontsize=mid, color="#a23b33")
     c.text(2.25e7, 6.0, "full scale, 14 bits", ha="right", va="center", fontsize=mid, color=INK)
-    c.text(math.sqrt(band[0] * band[1]), -27, "the FPGA keeps\n%.2f to %.1f MHz" % (band[0] / 1e6, band[1] / 1e6), ha="center", va="center", fontsize=mid, color="#8a7a5c", linespacing=1.2)
+    c.text(math.sqrt(band[0] * band[1]), -27, "the FPGA keeps\n%.2f to %.1f MHz" % (band[0] / 1e6, band[1] / 1e6), ha="center", va="center", fontsize=mid, color=GREEN, linespacing=1.2)
     # the baseband's gain, drawn from the full-scale line down
     c.plot(ln["f"], ln["gain"], color=INK, lw=2.8)
     c.text(1.25e4, -50, "gain after the mixer:\nhigh-pass twice, at 90 kHz", fontsize=mid, color=INK, ha="left", va="center", linespacing=1.2)
@@ -152,9 +152,9 @@ def main_figure(name="twin", ch="VV"):
         pe = 10 * np.log10(s["echo"])
         k = np.flatnonzero((ff > CH.beat(r - 60.0)) & (ff < CH.beat(r + 60.0)) & (pe > pe.max() - 40))   # the farm's own distances; beside them lies only the synthesizer's noise on these echoes
         fe, pe = ff[k[0]:k[-1] + 1], pe[k[0]:k[-1] + 1]
-        c.fill_between(fe, y0, pe, color=ECHO, alpha=0.22, lw=0)
-        c.plot(np.r_[fe[0], fe, fe[-1]], np.r_[y0, pe, y0], color=ECHO, lw=1.6)
-        c.text(s=label, color=ECHO, fontsize=mid, va="center", fontweight="medium", linespacing=1.2, **kw)
+        c.fill_between(fe, y0, pe, color=TONE, alpha=0.22, lw=0)
+        c.plot(np.r_[fe[0], fe, fe[-1]], np.r_[y0, pe, y0], color=TONE, lw=1.6)
+        c.text(s=label, color=TONE, fontsize=mid, va="center", fontweight="medium", linespacing=1.2, **kw)
     # the leakage, as it comes and as the converter gets it
     fl = ln["f_leak"]
     c.annotate("", (fl, ln["leak_out"] + 4.5), (fl, ln["leak_in"] - 4.5), arrowprops=dict(arrowstyle="-|>", color=LEAK_, lw=2.6, mutation_scale=24))

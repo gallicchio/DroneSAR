@@ -73,6 +73,8 @@ def strangers():
             s.set_visible(False)
         a.set_title(words, fontsize=12, weight="semibold", color=D.ORANGE if j == 2 else D.SOFT if j == 3 else D.INK, pad=5)
         a.text(0.985, 0.965, more, transform=a.transAxes, fontsize=11, weight="semibold", color="white", ha="right", va="top", bbox=dict(fc=(0, 0, 0, 0.66), ec="none", pad=2.5))
+        if j == 3:
+            D.scale(a)
     fig.text(0.985, 0.018, "simulated: the farm at 300 m, 100 mW; how much Wi-Fi there is over a real field is not known", fontsize=9.5, color=D.SOFT, ha="right", va="center")
     D.png("strangers", fig)
 

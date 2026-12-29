@@ -16,7 +16,7 @@ from draw import ECHO, INK, SENT, SOFT, plt
 
 def bounce():
     from fig_phase import field_map
-    names = [("smooth_H", "Smooth ground (lane, pond), H", "57 % goes on, nothing comes back"), ("rough_H", "Rough ground (field), H", "a little goes every way: some of it back to the drone"),
+    names = [("smooth_H", "Smooth ground (lane, pond), H", "57 % goes on (Fresnel: 58), nothing comes back"), ("rough_H", "Rough ground (field), H", "a little goes every way: some of it back to the drone"),
              ("wall_H", "Wall on the ground, H", "two mirrors at right angles: 60 % goes straight back"), ("wall_V", "The same wall, V", "Brewster's angle: the ground swallows it, 0.2 % comes back")]
     data = [np.load(os.path.join(R.BUILD, "bounce_%s.npz" % n[0])) for n in names]
     fig, ax = plt.subplots(2, 2, figsize=(9.8, 5.2), dpi=D.DPI)

@@ -204,6 +204,19 @@ def strip(name, w):
 SAID = {}                                               # id of a frame -> the caption that stood in it
 
 
+def scale(ax, metres=20, size=10.5, at=(0.025, 0.05), way="flight"):
+    """A bar of so many metres and the way the drone flew, in white, in a corner of a farm seen from above whose axes are metres (the drone flies along the bottom, to the right)."""
+    from matplotlib import patheffects
+    halo = [patheffects.withStroke(linewidth=2.6, foreground="black", alpha=0.75)]
+    (x0, x1), (y0, y1) = ax.get_xlim(), ax.get_ylim()
+    x, y = x0 + at[0] * (x1 - x0), y0 + at[1] * (y1 - y0)
+    ax.plot([x, x + metres], [y, y], color="white", lw=2.6, solid_capstyle="butt", zorder=8, path_effects=[patheffects.withStroke(linewidth=4.6, foreground="black", alpha=0.75)])
+    ax.text(x + metres / 2, y + 0.018 * (y1 - y0), "%d m" % metres, color="white", fontsize=size, ha="center", va="bottom", zorder=8, path_effects=halo)
+    if way:
+        ax.text(x + metres + 0.035 * (x1 - x0), y, way + " \u2192", color="white", fontsize=size, ha="left", va="center", zorder=8, path_effects=halo)
+    ax.set_xlim(x0, x1), ax.set_ylim(y0, y1)
+
+
 def outside(fig):
     """Every text that is cut off by the picture's edge, in a figure that has just been drawn."""
     w, h = fig.canvas.get_width_height()
