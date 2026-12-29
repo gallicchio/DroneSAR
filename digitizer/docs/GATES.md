@@ -28,7 +28,7 @@ added the evening before): the board had been held against its data sheets and n
 | 22, 24 to 32, 34 | RF lines | none here: the fastest line is a 125 MHz clock. The head has them |
 | 33 | ground under every accurate analog line | `tools/ground_check_d.py`, `layout_review_d.py` |
 | **35** | **every neck opened and the nets joined again** | **was missing. `tools/neck_check.py`, both halves.** None under its limit; the 1.1 V plane is 0.64 mm at its narrowest (0.14 before). Among the FPGA's vias, 0.8 mm apart, no gap can be over 0.25 mm: there each is asked for 0.15, and `sim/digitizer_supply_drop.py` asks 2 A/mm of all of them together. The changed gates still fail the old board |
-| 36 | every pad on an RF net as a capacitor | does not apply: nothing here is over 125 MHz but edges, and the converters' lines are millimetres long |
+| 36 | every pad on an RF net as a capacitor | does not apply, as 22: no RF line on this board |
 | return vias at fast vias | | `ground_check_d.py`, 1 mm |
 | drop on the extracted copper | | `sim/digitizer_supply_drop.py`; **now also the fullest via (0.47 A) and the densest copper (1.95 A/mm of 2)** |
 | pair skew | | `net_lengths_d.py` |
