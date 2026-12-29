@@ -15,7 +15,7 @@ from fig_phase import db, level
 
 def turns():
     """Who sends and who listens, sweep by sweep."""
-    fig = plt.figure(figsize=(9.8, 2.5), dpi=100)
+    fig = plt.figure(figsize=(9.8, 2.5), dpi=D.DPI)
     a = fig.add_axes((0.10, 0.2, 0.89, 0.74))
     ms = R.PRI * 1e3
     a.set(xlim=(0, 4 * ms + 0.02), ylim=(-0.1, 3.05), xlabel="time, ms", yticks=[0.4, 1.4, 2.4], xticks=[0, 1.1, 2.2, 3.3, 4.4])
@@ -40,7 +40,7 @@ KINDS = [("Three plates in a corner", [[1, 0], [0, 1]], "both come back alike"),
 def kinds():
     """What four kinds of thing do to a wave sent with its field level (H) or upright (V), drawn along the line of sight."""
     ax_h, ax_v = np.array([0.66, 0.50]), np.array([0.0, 1.0])                       # H goes into the page: drawn aslant
-    fig, ax = plt.subplots(2, 4, figsize=(10.4, 5.1), dpi=100)
+    fig, ax = plt.subplots(2, 4, figsize=(10.4, 5.1), dpi=D.DPI)
     fig.subplots_adjust(left=0.065, right=0.998, top=0.955, bottom=0.115, wspace=0.03, hspace=0.0)
     s = np.linspace(0, 5.2, 130)
     k = 2 * np.pi / 3.4
@@ -114,7 +114,7 @@ def images():
     hh, hv, vv = d["img"] * far[None, :, None] ** 2
     ex = (x[0], x[-1], y[0], y[-1])
     ref = level(hh, x, y)
-    fig, ax = plt.subplots(2, 2, figsize=(10.4, 8.6), dpi=100, sharex=True, sharey=True, layout="constrained")
+    fig, ax = plt.subplots(2, 2, figsize=(10.4, 8.6), dpi=D.DPI, sharex=True, sharey=True, layout="constrained")
     for a, im, name, up in ((ax[0, 0], hh, "HH: H sent, H received", 0), (ax[0, 1], vv, "VV: V sent, V received", 0), (ax[1, 0], hv, "HV and VH: the crossed echo (shown 9 dB brighter)", 9)):
         a.imshow(db(im, ref - up, -24, 17)[0], origin="lower", extent=ex, cmap="gray", vmin=0, vmax=1, interpolation="lanczos")
         a.set_title(name)

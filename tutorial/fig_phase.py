@@ -26,7 +26,7 @@ def sweep():
     s = d["a"][0, len(d["xh"]) // 2]
     prof = np.abs(R.profiles(s[None, None].astype(complex))[0, 0]) ** 2 * 1000
     r = R.distance()
-    fig = plt.figure(figsize=(11, 7.4), dpi=100, layout="constrained")
+    fig = plt.figure(figsize=(11, 7.4), dpi=D.DPI, layout="constrained")
     ax = fig.subplot_mosaic([["f", "z", "iq"], ["raw", "raw", "raw"], ["p", "p", "p"]], height_ratios=[1.05, 0.62, 1.15], width_ratios=[1, 1.05, 1.2])
     tau = 2 * R.R0 / R.C * 1e6
     a = ax["f"]
@@ -86,7 +86,7 @@ def phase():
     turns = 2 * (rr - R.R0) / R.LAM
     top = np.abs(prof).max()
     frames = []
-    fig = plt.figure(figsize=(9.6, 6.0), dpi=100)
+    fig = plt.figure(figsize=(9.6, 6.0), dpi=D.DPI)
     gs = fig.add_gridspec(2, 2, width_ratios=[1.45, 1], left=0.075, right=0.97, top=0.93, bottom=0.095, wspace=0.2, hspace=0.42)
     a, b, c, d = (fig.add_subplot(g) for g in gs)
     a.set(title="From above: the drone passes a corner reflector 300 m away", xlim=(-10, 10), ylim=(-0.2, 1.3), xlabel="along the track, m", yticks=[], xticks=[-8, -4, 0, 4, 8])
@@ -139,7 +139,7 @@ def rings():
     Q = np.stack([X.ravel(), Y.ravel(), 0 * X.ravel()], 1)
     each = np.stack([R.focus(prof[:, i:i + 1], xs[i:i + 1], Q, window=False)[0].reshape(X.shape) for i in range(len(xs))])
     each /= np.abs(each).max()                          # its phase at a spot: 4 pi / lambda times (the reflector's distance less the spot's). The picture is its real part
-    fig = plt.figure(figsize=(9.6, 6.1), dpi=100)
+    fig = plt.figure(figsize=(9.6, 6.1), dpi=D.DPI)
     gs = fig.add_gridspec(2, 2, width_ratios=[1.5, 1], height_ratios=[1, 1], left=0.075, right=0.975, top=0.93, bottom=0.095, wspace=0.17, hspace=0.42)
     a, b, c, d = (fig.add_subplot(g) for g in gs)
     ex = (x[0], x[-1], y[0] * 100, y[-1] * 100)
@@ -193,7 +193,7 @@ def walk():
     ones = [s * turn / size for s in sums]
     sums = [np.concatenate([[0], np.cumsum(s) / n]) for s in ones]
     names = ("As received", "Undone for the\nreflector's place", "Undone for a place\n0.25 m beside it", "Undone for a place\n1 m beside it")
-    fig, ax = plt.subplots(2, 4, figsize=(9.6, 5.0), dpi=100, height_ratios=[1, 2.0])
+    fig, ax = plt.subplots(2, 4, figsize=(9.6, 5.0), dpi=D.DPI, height_ratios=[1, 2.0])
     fig.subplots_adjust(left=0.01, right=0.99, top=0.83, bottom=0.02, wspace=0.05, hspace=0.12)
     lines, tips, txt, now = [], [], [], []
     for k, name in enumerate(names):
@@ -245,7 +245,7 @@ def matrix():
     xh, r = d["xh"], R.distance()
     p = R.profiles(d["a"][:1, ::6].astype(complex))[0]
     m = (r > 266) & (r < 339)
-    fig, (a, b, c) = plt.subplots(1, 3, figsize=(12.0, 4.4), dpi=100, width_ratios=[1.25, 1, 0.24], layout="constrained")
+    fig, (a, b, c) = plt.subplots(1, 3, figsize=(12.0, 4.4), dpi=D.DPI, width_ratios=[1.25, 1, 0.24], layout="constrained")
     v = 20 * np.log10(np.abs(p[:, m]).T + 1e-30)
     a.imshow(v, origin="lower", aspect="auto", extent=(xh[0], xh[-1], 266, 339), cmap="gray", vmin=np.percentile(v, 2), vmax=np.percentile(v, 99.7))
     a.set(title="Sizes: only stripes, every thing at its distance", xlabel="where the drone was, m", ylabel="distance, m")
@@ -286,7 +286,7 @@ def compare():
     sh = (len(y), len(x))
     shots = [("Sizes only, phase thrown away", R.focus(p, xh, Q, phase=False)[0].reshape(sh)), ("With the phase", R.focus(p, xh, Q)[0].reshape(sh)),
              ("With the phase, but the drone believed\n1 cm (rms) from where it was", R.focus(p, xh, Q, ys=wander)[0].reshape(sh))]
-    fig, ax = plt.subplots(1, 3, figsize=(12.6, 4.15), dpi=100, sharey=True, layout="constrained")
+    fig, ax = plt.subplots(1, 3, figsize=(12.6, 4.15), dpi=D.DPI, sharey=True, layout="constrained")
     for a, (name, im) in zip(ax, shots):
         g, _ = db(im, level(im, x, y), -20 if "only" in name else -26, 14 if "only" in name else 16)
         a.imshow(g, origin="lower", extent=(x[0], x[-1], y[0], y[-1]), cmap="gray", vmin=0, vmax=1, interpolation="lanczos")

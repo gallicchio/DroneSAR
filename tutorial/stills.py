@@ -13,6 +13,7 @@ import radar as R
 
 HERE, BUILD = R.HERE, R.BUILD
 FLYING = os.path.join(os.path.dirname(HERE), "mech", "build", "flying")
+K = int(os.environ.get("TUTORIAL_K", "2"))                # as tutorial/draw.py: twice the pixels, for a projector
 Y, S = R.Y0, 24.0                                       # the aircraft is drawn 24 times too large, or it would be a dot
 VIEWS = {
     "overview": dict(eye=(-95, -185, 150), at=(10, 140, 62), lens=54, scale=S, size=(960, 600)),
@@ -40,6 +41,7 @@ def main(argv):
     for v in which:
         w, h = VIEWS[v]["size"]
         k = 2 if quick else 1
+        w, h = w * K, h * K
         out = os.path.join(BUILD, v + ".png")
         log = open(out[:-4] + ".log", "w")
         runs.append((v, subprocess.Popen(["nice", "-n", "17", "blender", "-b", "-t", "5", "--python-exit-code", "1", "--python", os.path.join(HERE, "scene_farm.py"), "--",

@@ -30,6 +30,7 @@ PICTURES = {"stack": (("above", "stack_above", 1800, 1350), ("below", "stack_bel
             "flying": (("flying", "pod_flying", 1800, 1200),),
             "x6": (("x6", "pod_x6_front", 1800, 1350), ("x6back", "pod_x6_back", 1800, 1350)),
             "panel": (("panel", "panel_front", 1500, 1300), ("panelback", "panel_back", 1500, 1300))}
+SLIDES, BIG = os.path.join(R.ROOT, "docs", "slides"), 1          # slides: the same pictures twice as large, for a projector
 OURS = ("RJ45", "HR911130A", "XT60")                                    # bodies mech/pod.py draws from the makers' drawings
 
 
@@ -50,7 +51,10 @@ def ready(blender, pcb, stem, known):
 
 
 def main():
-    quick = "quick" in sys.argv
+    quick, slides = "quick" in sys.argv, "slides" in sys.argv
+    global BIG
+    BIG = 2 if slides else 1
+    os.makedirs(SLIDES, exist_ok=True)
     which = [w for w in PICTURES if w in sys.argv] or ["stack"]
     blender = shutil.which("blender") or sys.exit("blender is not installed (5.0 was used)")
     digi = DIGI if os.path.exists(DIGI) else SKETCH
@@ -67,7 +71,7 @@ def main():
             raw = os.path.join(WORK, name + ".png")
             if os.path.exists(raw):
                 os.remove(raw)
-            size, samples = ("%dx%d" % (x // 2, y // 2), "16") if quick else ("%dx%d" % (x, y), "128")
+            size, samples = ("%dx%d" % (x // 2, y // 2), "16") if quick else ("%dx%d" % (x * BIG, y * BIG), "128")
             log = open(os.path.join(WORK, name + ".log"), "w")
             runs.append((name, raw, subprocess.Popen(["nice", "-n", "19", blender, "-b", "-t", "5", "--python-exit-code", "1", "--python", os.path.join(HERE, "stack_scene.py"), "--",
                                                       folder, *blends, samples, "%s=%s@%s" % (view, raw, size)], stdout=log, stderr=subprocess.STDOUT)))
@@ -78,8 +82,9 @@ def main():
         im = Image.open(raw)
         im = im.crop(im.getchannel("A").point(lambda a: 255 if a > 8 else 0).getbbox())
         if not quick:
-            im = im.resize((1400, round(im.height * 1400 / im.width)), Image.LANCZOS).point(lambda v: min(255, (v + 3) // 6 * 6))
-        out = os.path.join(WORK if quick else OUT, name + (".quick.png" if quick else ".png"))
+            wide = 2400 if slides else 1400
+            im = im.resize((wide, round(im.height * wide / im.width)), Image.LANCZOS).point(lambda v: min(255, (v + 3) // 6 * 6))
+        out = os.path.join(WORK if quick else SLIDES if slides else OUT, name + (".quick.png" if quick else ".png"))
         im.save(out, optimize=True)
         print("%-12s %d x %d, %.1f MB" % (name, im.width, im.height, os.path.getsize(out) / 1e6))
 

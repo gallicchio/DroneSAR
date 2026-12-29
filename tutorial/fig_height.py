@@ -27,7 +27,7 @@ def layover():
     im, x, y = d["img"][0], d["x"], d["y"]
     (y0, y1), e, g = R.BARN["y"], R.BARN["eave"], R.BARN["ridge"]
     ym = (y0 + y1) / 2
-    fig, (a, b) = plt.subplots(2, 1, figsize=(9.8, 5.6), dpi=100, sharex=True, height_ratios=[1.25, 1], layout="constrained")
+    fig, (a, b) = plt.subplots(2, 1, figsize=(9.8, 5.6), dpi=D.DPI, sharex=True, height_ratios=[1.25, 1], layout="constrained")
     lands = lambda yy, zz: math.sqrt(math.hypot(R.Y0 + yy, R.H - zz) ** 2 - R.H ** 2) - R.Y0      # noqa: E731
     a.fill_between([-12, 36], -1.2, 0, color="#a9835a", alpha=0.45, lw=0), a.plot([-12, 36], [0, 0], color="#6d5030", lw=1.2)
     a.fill([y0, y0, ym, y1, y1], [0, e, g, e, 0], color="#d9b0a6", ec="#8c2f22", lw=1.6)
@@ -75,7 +75,7 @@ def fringes():
     (p, coh, k), (p2, coh2, k2) = pair(9, 5), pair(8, 6)
     amb, amb2 = 2 * np.pi / abs(k[len(y) // 2, 0]), 2 * np.pi / abs(k2[len(y) // 2, 0])
     print("a turn is %.2f m of height at %.1f m between the passes, %.2f m at %.1f m" % (amb, h[9] - h[5], amb2, h[8] - h[6]))
-    fig, (a, b, c) = plt.subplots(1, 3, figsize=(12.0, 4.5), dpi=100, width_ratios=[1.2, 0.2, 1.15], layout="constrained")
+    fig, (a, b, c) = plt.subplots(1, 3, figsize=(12.0, 4.5), dpi=D.DPI, width_ratios=[1.2, 0.2, 1.15], layout="constrained")
     cm = plt.get_cmap("twilight_shifted")
     pw = uniform_filter(np.abs(s[9]) ** 2, (9, 7))
     ok = np.clip((10 * np.log10(pw) - level(s[9], x, y) + 13) / 6, 0, 1)[..., None]
@@ -195,10 +195,10 @@ def voxels():
     col = cm(np.clip((pts[:, 2] - 0.6) / 8.5, 0, 1))[:, :3]
     col[pts[:, 2] < 0.8] = 0.62
     size = np.where(pts[:, 2] < 0.8, 0.17, 0.27) * (1 + np.clip(db, 0, 20) / 40)
-    W, H, SS = 760, 380, 2
+    W, H, SS = 760 * D.K, 380 * D.K, 2
     w, h = W * SS, H * SS
     edges = truth()
-    fig = plt.figure(figsize=(W / 100, 0.5), dpi=100)
+    fig = plt.figure(figsize=(W / D.DPI, 0.5), dpi=D.DPI)
     fig.text(0.012, 0.45, "Points found in space from sixteen passes. Thin lines: the barn and trees as they are", fontsize=11, va="center")
     ax = fig.add_axes((0.825, 0.50, 0.15, 0.22))
     ax.imshow(np.linspace(0, 1, 100)[None], aspect="auto", cmap=cm, extent=(0.6, 9.1, 0, 1))
@@ -222,7 +222,7 @@ def voxels():
         px, dep = proj(pts)
         _beads(img, zb, px, dep, F * size / dep, col)
         img = img.reshape(H, SS, W, SS, 3).mean((1, 3))
-        fig2 = plt.figure(figsize=(W / 100, H / 100), dpi=100)
+        fig2 = plt.figure(figsize=(W / D.DPI, H / D.DPI), dpi=D.DPI)
         a = fig2.add_axes((0, 0, 1, 1))
         a.imshow(img), a.set(xlim=(0, W), ylim=(H, 0)), a.axis("off")
         for e in edges:

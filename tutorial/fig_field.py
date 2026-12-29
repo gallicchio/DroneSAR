@@ -18,7 +18,7 @@ from draw import INK, SOFT, plt
 sys.path.insert(0, os.path.join(os.path.dirname(R.HERE), "antenna", "sim"))
 STEP = 5.0                                              # mm
 LO, HI = np.array([-190.0, -190.0, 10.0]), np.array([190.0, 190.0, 345.0])
-W, Hh = 480, 430
+W, Hh = 480 * D.K, 430 * D.K
 
 
 @nb.njit(parallel=True, fastmath=True, cache=True)
@@ -138,7 +138,7 @@ def leaving():
         mid = abs(e[len(d["x"]) // 2, len(d["y"]) // 2])                            # along the axis; the fall with distance is taken out
         fall = np.interp(r, d["z"], mid)
         scaled.append((e / fall).astype(np.complex128))
-    fig = plt.figure(figsize=(9.6, 0.42), dpi=100)
+    fig = plt.figure(figsize=(9.6, 0.42), dpi=D.DPI)
     fig.text(0.012, 0.4, "Into the H jack: the field lies along the track", fontsize=12, weight="medium", va="center")
     fig.text(0.512, 0.4, "Into the V jack: the field stands up", fontsize=12, weight="medium", va="center")
     head = D.shot(fig)
@@ -187,7 +187,7 @@ def patch():
         n = np.argmin(abs(z - h))
         print("at %4.1f mm: Ex to %6.0f, Ez to %6.0f V/m" % (h, abs(ex[:, n]).max(), abs(ez[:, n]).max()))
     show = lambda v: np.sign(v) * np.sqrt(abs(v) / 1500.0)                         # noqa: E731
-    fig = plt.figure(figsize=(9.6, 5.3), dpi=100)
+    fig = plt.figure(figsize=(9.6, 5.3), dpi=D.DPI)
     a = fig.add_axes((0.055, 0.10, 0.935, 0.82))
     im = a.imshow(show(ex.real).T, origin="lower", extent=(x[0], x[-1], z[0], z[-1]), cmap=field_map(33), vmin=-1, vmax=1, interpolation="bilinear", aspect="equal")
     step = 8

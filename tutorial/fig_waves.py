@@ -19,7 +19,7 @@ def bounce():
     names = [("smooth_H", "Smooth ground (lane, pond), H", "57 % goes on, nothing comes back"), ("rough_H", "Rough ground (field), H", "a little goes every way: some of it back to the drone"),
              ("wall_H", "Wall on the ground, H", "two mirrors at right angles: 60 % goes straight back"), ("wall_V", "The same wall, V", "Brewster's angle: the ground swallows it, 0.2 % comes back")]
     data = [np.load(os.path.join(R.BUILD, "bounce_%s.npz" % n[0])) for n in names]
-    fig, ax = plt.subplots(2, 2, figsize=(9.8, 5.2), dpi=100)
+    fig, ax = plt.subplots(2, 2, figsize=(9.8, 5.2), dpi=D.DPI)
     fig.subplots_adjust(left=0.012, right=0.988, top=0.945, bottom=0.015, wspace=0.03, hspace=0.17)
     cm, ims = field_map(33), []
     x0, x1, z0, z1 = 0.16, 2.88, 0.10, 1.30
@@ -75,8 +75,8 @@ def echo():
     d = np.load(os.path.join(R.BUILD, "samples.npz"))
     prof = np.abs(R.profiles(d["a"][:1, len(d["xh"]) // 2:][:, :1].astype(complex))[0, 0]) ** 2 * 1000
     late = 2 * R.distance() / R.C * 1e6
-    W, Hh = 800, 500
-    fig = plt.figure(figsize=(8.0, 1.74), dpi=100)
+    W, Hh = 800 * D.K, 500 * D.K
+    fig = plt.figure(figsize=(8.0, 1.74), dpi=D.DPI)
     a = fig.add_axes((0.075, 0.29, 0.905, 0.52))
     a.set(xlim=(0, 2.35), ylim=(-135, -88), xlabel="time since the shell left, µs", ylabel="dBm")
     a.xaxis.labelpad, a.yaxis.labelpad = 1, 1
@@ -124,13 +124,13 @@ def hero():
     c, e, x, y = d["c"], d["e"], d["x"], d["y"]
     from fig_phase import db, level
     n = len(c)
-    W, Hh = 440, 342
+    W, Hh = 440 * D.K, 342 * D.K
     full = (np.hanning(n + 2)[1:-1, None, None] * c).sum(0) / np.hanning(n + 2).sum()
     ref = level(full, x, y)
     p0 = s.at([[0, 0, R.H]])[0]
     top, hh = 0, s.h                                    # the right-hand part of the photograph, all of its height
     x0, x1 = s.w - int(s.h * W / Hh), s.w
-    fig = plt.figure(figsize=(9.0, 0.36), dpi=100)
+    fig = plt.figure(figsize=(9.0, 0.36), dpi=D.DPI)
     left, right = fig.text(0.004, 0.35, "", fontsize=12.5, weight="medium"), fig.text(0.5095, 0.35, "", fontsize=12.5, weight="medium")
     foot = [s.at([[xx, R.Y0 + yy, 0]])[0] for xx, yy in ((-45, -35), (45, -35), (45, 35), (-45, 35))]
     from matplotlib.path import Path
@@ -144,7 +144,7 @@ def hero():
         track = np.array([s.at([[u, 0, R.H]])[0] for u in np.linspace(e[0], pos, 60)])
         for u in track:
             i, j = int(round(u[0])), int(round(u[1]))
-            img[max(0, j - 1):j + 1, max(0, i - 1):i + 1] = 1.0
+            img[max(0, j - D.K):j + D.K, max(0, i - D.K):i + D.K] = 1.0
         hull = np.zeros(s.h * s.w, bool)
         for q in range(4):
             hull |= Path([p, foot[q], foot[(q + 1) % 4]]).contains_points(pts)
@@ -160,9 +160,9 @@ def hero():
         right.set_text("What its %d echoes make" % (min(round((pos - e[0]) / R.STEP) + 1, len(R.track(R.AP)))))
         pic = np.repeat(small(np.repeat(g[..., None], 3, 2), W, Hh)[..., :1], 3, 2)
         pic = (np.round(pic / 255.0 * 28) / 28 * 255).astype(np.uint8)
-        body = np.full((Hh, 900, 3), 255, np.uint8)
-        body[:, 2:2 + W] = small(img[top:top + hh, x0:x1], W, Hh)
-        body[:, 458:458 + W] = pic
+        body = np.full((Hh, 900 * D.K, 3), 255, np.uint8)
+        body[:, 2 * D.K:2 * D.K + W] = small(img[top:top + hh, x0:x1], W, Hh)
+        body[:, 458 * D.K:458 * D.K + W] = pic
         frames.append(np.vstack([D.shot(fig), body]))
     D.gif("hero", frames, fps=8, colours=128, dither="none", hold=20)
     from PIL import Image

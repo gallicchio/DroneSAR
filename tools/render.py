@@ -25,6 +25,7 @@ import board_info as BI                                                 # noqa: 
 import kienv                                                            # noqa: E402
 
 OUT = os.path.join(ROOT, "docs", "images")
+SLIDES, BIG = os.path.join(ROOT, "docs", "slides"), 1          # slides: the same pictures twice as large, for a projector
 WORK = os.path.join(ROOT, "head", "build", "render")
 STOCK, OURS = "${KICAD10_3DMODEL_DIR}/", "${KIPRJMOD}/lib/DroneSAR-C.3dshapes/"
 # bodies the footprints name and KiCad's library does not have -> one of the same outline and pin pitch (only the pad underneath differs)
@@ -104,14 +105,17 @@ def sheets():
 def main():
     if "sheets" in sys.argv:
         return sheets()
-    quick = "quick" in sys.argv
+    quick, slides = "quick" in sys.argv, "slides" in sys.argv
+    global BIG
+    BIG = 2 if slides else 1
+    os.makedirs(SLIDES, exist_ok=True)
     blender = shutil.which("blender") or sys.exit("blender is not installed (5.0 was used)")
     (glb, ink), runs = scene(), []
     for view, (name, w, h) in VIEWS.items():
         raw = os.path.join(WORK, name + ".png")
         if os.path.exists(raw):
             os.remove(raw)
-        size, samples = ("%dx%d" % (w // 2, h // 2), "24") if quick else ("%dx%d" % (w, h), "128")
+        size, samples = ("%dx%d" % (w // 2, h // 2), "24") if quick else ("%dx%d" % (w * BIG, h * BIG), "128")
         log = open(os.path.join(WORK, view + ".log"), "w")
         runs.append((name, raw, subprocess.Popen(["nice", "-n", "19", blender, "-b", "-t", "7", "--python-exit-code", "1", "--python", os.path.join(HERE, "render_scene.py"), "--",
                                                   glb, ink, samples, "%s=%s@%s" % (view, raw, size)], stdout=log, stderr=subprocess.STDOUT)))
@@ -122,8 +126,9 @@ def main():
         im = Image.open(raw)
         im = im.crop(im.getchannel("A").point(lambda a: 255 if a > 8 else 0).getbbox())
         if not quick:                                                   # smaller, and the last bits of the noise rounded off: a quarter of the bytes, the same picture
-            im = im.resize((1400, round(im.height * 1400 / im.width)), Image.LANCZOS).point(lambda v: min(255, (v + 3) // 6 * 6))
-        out = os.path.join(WORK if quick else OUT, name + (".quick.png" if quick else ".png"))
+            wide = 2400 if slides else 1400
+            im = im.resize((wide, round(im.height * wide / im.width)), Image.LANCZOS).point(lambda v: min(255, (v + 3) // 6 * 6))
+        out = os.path.join(WORK if quick else SLIDES if slides else OUT, name + (".quick.png" if quick else ".png"))
         im.save(out, optimize=True)
         print("%-10s %d x %d, %.1f MB" % (name, im.width, im.height, os.path.getsize(out) / 1e6))
     notes = [line for v in VIEWS for line in open(os.path.join(WORK, v + ".log")) if line.startswith("NOTE")]

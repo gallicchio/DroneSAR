@@ -16,6 +16,10 @@ import radar as R                                       # noqa: E402
 
 OUT = os.path.join(os.path.dirname(R.HERE), "docs", "images", "sar")
 os.makedirs(OUT, exist_ok=True)
+K = int(os.environ.get("TUTORIAL_K", "2"))                # every picture is drawn K times the pixels it had on 2026-12-26: the stills are kept so, for a projector;
+DPI = 100 * K                                           # an animation is halved again for the page's GIF, and kept whole as a film in docs/slides/
+SLIDES = os.path.join(os.path.dirname(R.HERE), "docs", "slides")
+os.makedirs(SLIDES, exist_ok=True)
 INK, SOFT, LINE, PAGE = "#191919", "#666666", "#e7e7e7", "#ffffff"
 BLUE, ORANGE, AQUA, YELLOW, MAGENTA, GREEN, VIOLET, RED = "#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"
 SENT, ECHO = BLUE, ORANGE                               # through the whole tutorial: what goes out is blue, what comes back is orange
@@ -165,6 +169,9 @@ def gif(name, frames, fps=12, colours=200, dither="bayer:bayer_scale=4", hold=0)
     """Frames (h, w, 3), bytes or 0..1, to docs/images/sar/<name>.gif with one palette for all of it."""
     frames = [f if f.dtype == np.uint8 else (np.clip(f, 0, 1) * 255 + 0.5).astype(np.uint8) for f in frames]
     frames += [frames[-1]] * hold
+    if K > 1:
+        film(name, frames, fps)
+        frames = [f.reshape(f.shape[0] // K, K, f.shape[1] // K, K, 3).mean((1, 3)).round().astype(np.uint8) for f in (g[:g.shape[0] // K * K, :g.shape[1] // K * K] for g in frames)]
     h, w = frames[0].shape[:2]
     out = os.path.join(OUT, name + ".gif")
     p = subprocess.Popen(["nice", "ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "%dx%d" % (w, h), "-r", str(fps), "-i", "-", "-filter_complex",
@@ -175,6 +182,21 @@ def gif(name, frames, fps=12, colours=200, dither="bayer:bayer_scale=4", hold=0)
     if p.wait():
         raise SystemExit("ffmpeg failed on " + name)
     print("%-26s %4d x %d, %3d frames, %.2f MB" % (name + ".gif", w, h, len(frames), os.path.getsize(out) / 1e6), flush=True)
+
+
+def film(name, frames, fps, folder=None):
+    """The same frames whole, as docs/slides/<name>.mp4: H.264, which every program for slides plays. The last frame stands for two seconds, so that a film that is not looped ends on its picture."""
+    h, w = frames[0].shape[:2]
+    out = os.path.join(folder or SLIDES, name + ".mp4")
+    p = subprocess.Popen(["nice", "ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "%dx%d" % (w, h), "-r", str(fps), "-i", "-", "-vf",
+                          "pad=ceil(iw/2)*2:ceil(ih/2)*2:color=white,tpad=stop_mode=clone:stop_duration=2", "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-pix_fmt", "yuv420p",
+                          "-movflags", "+faststart", out], stdin=subprocess.PIPE)
+    for f in frames:
+        p.stdin.write(f.tobytes())
+    p.stdin.close()
+    if p.wait():
+        raise SystemExit("ffmpeg failed on " + name)
+    print("%-26s %4d x %d, %3d frames, %.2f MB" % (name + ".mp4", w, h, len(frames), os.path.getsize(out) / 1e6), flush=True)
 
 
 def png(name, fig=None, img=None, colours=None):
