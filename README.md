@@ -494,6 +494,14 @@ same trick as the FFT of the first tutorial, done with two capacitors before the
 The filter removes the leakage's tone. It cannot remove the oscillator's noise that rides on the leakage, because that noise is spread over every pitch, the echoes' among them: at
 1 MHz from the carrier this oscillator's noise is 115 dB under it in each hertz, and on a leakage of this size that would stand 19 dB over the receiver's own noise.
 
+[![An oscillator's wandering phase, the same wander a delay ago, and their difference: nearly nothing for the leakage's 5 ns, the whole of it for an echo's 2 microseconds](docs/images/circuit/wander.gif)](docs/slides/wander.mp4)
+
+**For a first meeting with this.** No oscillator keeps perfect time: its phase wanders, slowly by much and quickly by little. A mixer does not see that wander itself. It sees
+the difference between the wave that comes in and the oscillator as it is at that moment, and here the wave that comes in *is* the oscillator, as it was a little earlier. If
+the detour was short, the oscillator has not had time to wander, the two agree, and the difference is nearly nothing: the film's first scene. Lengthen the detour and the
+difference grows, 6 dB for every doubling, until the two have nothing in common any more. It is why one laser, split in two and joined again, makes steady fringes where two
+lasers would not, as long as its two paths are nearly as long as each other.
+
 What saves it is that the mixer compares the leakage with **the same oscillator**. Write the oscillator's phase as $\phi(t)$. What reaches the mixer by the leakage is $\phi(t-\tau)$,
 and the mixer takes the difference:
 

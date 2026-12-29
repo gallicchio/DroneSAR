@@ -47,6 +47,7 @@ PARTS = [
         ("circuit/chord", "Idea 8. A chord taken apart: a Fourier transform turns the sum of many tones into a list of distances, in cells of 0.57 m that the sweep's width sets."),
     ]),
     ("2b. The circuit as a design: how the method becomes electronics", "README.md#the-same-as-a-design", [
+        ("circuit/wander", "For the picture of the two arms, as a film: an oscillator's wandering phase, the same wander a delay ago, and their difference. After the leakage's 5 ns nearly nothing is left (30 dB down at 1 MHz); after an echo's 2 microseconds, all of it."),
         ("circuit/chain", "The whole radar on one page: one oscillator feeds the transmitter and both mixers; two receivers, each I and Q; one clock."),
         ("circuit/loop", "The sweep is a straight line because a loop holds it to the clock, not because the oscillator is straight."),
         ("circuit/levels", "A ladder of powers: 1.6 mW becomes 100 mW on the way out, and 0.13 pW becomes 2 mV on the way back, with the leakage 62 dB over the echo in the same chain."),

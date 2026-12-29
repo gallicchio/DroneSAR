@@ -66,6 +66,7 @@ headline, and the small print in a corner says what kind of number it shows. **N
 
 | | says | files |
 |---|---|---|
+| <a href="images/circuit/wander.gif"><img src="images/circuit/wander.gif" width="300"></a> | For the picture of the two arms, as a film: an oscillator's wandering phase, the same wander a delay ago, and their difference. After the leakage's 5 ns nearly nothing is left (30 dB down at 1 MHz); after an echo's 2 microseconds, all of it. | [MP4](slides/wander.mp4)<br>[GIF](images/circuit/wander.gif) 1280 × 720 |
 | <a href="images/circuit/chain.png"><img src="images/circuit/chain.png" width="300"></a> | The whole radar on one page: one oscillator feeds the transmitter and both mixers; two receivers, each I and Q; one clock. | [PNG](images/circuit/chain.png) 2560 × 1440<br>[SVG](slides/chain.svg) |
 | <a href="images/circuit/loop.png"><img src="images/circuit/loop.png" width="300"></a> | The sweep is a straight line because a loop holds it to the clock, not because the oscillator is straight. | [PNG](images/circuit/loop.png) 2560 × 1320<br>[SVG](slides/loop.svg) |
 | <a href="images/circuit/levels.png"><img src="images/circuit/levels.png" width="300"></a> | A ladder of powers: 1.6 mW becomes 100 mW on the way out, and 0.13 pW becomes 2 mV on the way back, with the leakage 62 dB over the echo in the same chain. | [PNG](images/circuit/levels.png) 2560 × 1320<br>[SVG](slides/levels.svg) |
@@ -99,11 +100,11 @@ headline, and the small print in a corner says what kind of number it shows. **N
 | <a href="slides/head_3d.png"><img src="slides/head_3d.png" width="300"></a> | The RF head, DroneSAR-C: 100 by 58 mm, six layers, 333 parts. | [PNG](slides/head_3d.png) 2400 × 1519 |
 | <a href="slides/head_front.png"><img src="slides/head_front.png" width="300"></a> | Its front, the shield frames left off. | [PNG](slides/head_front.png) 2400 × 1480 |
 | <a href="slides/head_back.png"><img src="slides/head_back.png" width="300"></a> | Its back: ground, and the connector to the digitizer. | [PNG](slides/head_back.png) 2400 × 1480 |
-| <a href="images/stack_above.png"><img src="images/stack_above.png" width="300"></a> | The head on the digitizer on a Raspberry Pi 5. | [PNG](images/stack_above.png) 1400 × 951 |
-| <a href="images/stack_apart.png"><img src="images/stack_apart.png" width="300"></a> | The same drawn apart, seen from underneath, with the heat plate between. | [PNG](images/stack_apart.png) 1400 × 2254 |
-| <a href="images/pod_front.png"><img src="images/pod_front.png" width="300"></a> | The pod: the boards between two antenna panels, one to send and one to receive. | [PNG](images/pod_front.png) 1400 × 845 |
-| <a href="images/pod_back.png"><img src="images/pod_back.png" width="300"></a> | The pod from behind. | [PNG](images/pod_back.png) 1400 × 819 |
-| <a href="images/panel_front.png"><img src="images/panel_front.png" width="300"></a> | One antenna panel drawn apart: four patches, and the slots that feed them. | [PNG](images/panel_front.png) 1400 × 1196 |
-| <a href="images/panel_back.png"><img src="images/panel_back.png" width="300"></a> | The panel from behind: one network of lines for each polarization. | [PNG](images/panel_back.png) 1400 × 1197 |
-| <a href="images/pod_flying.png"><img src="images/pod_flying.png" width="300"></a> | Under a hexacopter that flies sideways, the beams in blue (a sketch). | [PNG](images/pod_flying.png) 1400 × 667 |
-| <a href="images/pod_x6_front.png"><img src="images/pod_x6_front.png" width="300"></a> | Under the battery of the first aircraft, hung from its two rails. | [PNG](images/pod_x6_front.png) 1400 × 1036 |
+| <a href="slides/stack_above.png"><img src="slides/stack_above.png" width="300"></a> | The head on the digitizer on a Raspberry Pi 5. | [PNG](slides/stack_above.png) 2400 × 1631 |
+| <a href="slides/stack_apart.png"><img src="slides/stack_apart.png" width="300"></a> | The same drawn apart, seen from underneath, with the heat plate between. | [PNG](slides/stack_apart.png) 2400 × 3863 |
+| <a href="slides/pod_front.png"><img src="slides/pod_front.png" width="300"></a> | The pod: the boards between two antenna panels, one to send and one to receive. | [PNG](slides/pod_front.png) 2400 × 1448 |
+| <a href="slides/pod_back.png"><img src="slides/pod_back.png" width="300"></a> | The pod from behind. | [PNG](slides/pod_back.png) 2400 × 1404 |
+| <a href="slides/panel_front.png"><img src="slides/panel_front.png" width="300"></a> | One antenna panel drawn apart: four patches, and the slots that feed them. | [PNG](slides/panel_front.png) 2400 × 2048 |
+| <a href="slides/panel_back.png"><img src="slides/panel_back.png" width="300"></a> | The panel from behind: one network of lines for each polarization. | [PNG](slides/panel_back.png) 2400 × 2050 |
+| <a href="slides/pod_flying.png"><img src="slides/pod_flying.png" width="300"></a> | Under a hexacopter that flies sideways, the beams in blue (a sketch). | [PNG](slides/pod_flying.png) 2400 × 1142 |
+| <a href="slides/pod_x6_front.png"><img src="slides/pod_x6_front.png" width="300"></a> | Under the battery of the first aircraft, hung from its two rails. | [PNG](slides/pod_x6_front.png) 2400 × 1775 |

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The second tutorial's films: python3 tutorial/anim_circuit.py [whole air first mixer delay arrow lock bits chord]  -> docs/images/circuit/<name>.gif and docs/slides/<name>.mp4 (a minute each).
+"""The second tutorial's films: python3 tutorial/anim_circuit.py [whole air first mixer delay arrow wander lock bits chord]  -> docs/images/circuit/<name>.gif and docs/slides/<name>.mp4 (a minute each).
 One film for each idea that a reader needs who meets these techniques for the first time: the air as a delay line; amplify first; a mixer multiplies; one distance, one pitch; two mixers
 make an arrow; a loop makes the sweep exact; from volts to numbers; a chord taken apart. Where a wave is drawn slower than it is, or made up for the picture, the film says so.
 The numbers are tutorial/circuit_numbers.py's, as in the stills of fig_circuit.py. COMPUTED, NOT MEASURED."""
@@ -939,7 +939,102 @@ def whole(frames=480):
     return out
 
 
-ALL = dict(whole=whole, air=air, first=first, mixer=mixer, delay=delay, arrow=arrow, lock=lock, bits=bits, chord=chord)
+def wander(frames=168):
+    """Why the oscillator's noise does not drown the echoes: the mixer compares the oscillator with itself a little earlier, and noise that is the same in both drops out.
+    Left: a wandering phase, the same wander a delay ago, and their difference, on one scale. Right: how much of the noise is left, by how fast it wanders: 4 sin^2(pi f tau).
+    The wander is drawn (a sum of slow tones, larger the slower, as an oscillator's is); the difference and the curve on the right are computed from it and from the delay."""
+    LEAK = "#d6336c"
+    rng = np.random.default_rng(7)
+    fk = np.exp(rng.uniform(math.log(0.12e6), math.log(3.2e6), 70))
+    ak = (0.3e6 / fk) * rng.uniform(0.6, 1.4, fk.size)
+    pk = rng.uniform(0, 2 * math.pi, fk.size)
+    tt = np.linspace(0, 12e-6, 1500)
+
+    def phi(x):
+        return (ak[:, None] * np.sin(2 * math.pi * fk[:, None] * x[None, :] + pk[:, None])).sum(0)
+
+    scale = np.abs(phi(tt)).max()
+    t_leak, t_echo = N.TAU, 2 * R.R0 / R.C
+    lo, hi = (N.ddc_numbers()[k] for k in ("lo", "hi"))
+    fo = np.logspace(4, 7, 1400)
+    fb = np.linspace(lo, hi, 4000)
+
+    def left(tau, f=None):
+        """dB of the oscillator's noise that is left: at one frequency, or on average over the band that is kept."""
+        x = 4 * np.sin(math.pi * (fb if f is None else f) * tau) ** 2
+        return 10 * math.log10(max(float(np.mean(x)), 1e-12))
+
+    fig = plt.figure(figsize=(12.8, 7.2), dpi=D.DPI)
+    G.head(fig, "Noise that both arms share cancels: why the oscillator need not be perfect",
+           "The mixer compares what comes in with the oscillator as it is now. What comes in is the same oscillator, a little earlier. Out comes only what changed in between.", x=0.03)
+    state = fig.text(0.03, 0.853, "", fontsize=12.5, weight="semibold", color=ECHO, va="center")
+    a = fig.add_axes((0.065, 0.465, 0.52, 0.28))
+    b = fig.add_axes((0.065, 0.115, 0.52, 0.28))
+    c = fig.add_axes((0.675, 0.115, 0.30, 0.63))
+    for ax in (a, b):
+        ax.set_xlim(0, 12), ax.set_ylim(-2.05, 2.05), ax.set_yticks([])
+        ax.axhline(0, color="#e7e7e7", lw=0.8, zorder=0)
+    a.set_xticklabels([])
+    b.set_xlabel("time, \u00b5s")
+    a.set_ylabel("the oscillator's phase"), b.set_ylabel("what the mixer gives")
+    now, = a.plot(tt * 1e6, phi(tt) / scale, color=SWEEP, lw=2.4)
+    then, = a.plot([], [], color=LEAK, lw=2.0)
+    a.text(0.0, 1.035, "as it is now", color=SWEEP, fontsize=10.5, transform=a.transAxes, va="bottom")
+    then_text = a.text(0.165, 1.035, "", color=LEAK, fontsize=10.5, transform=a.transAxes, va="bottom")
+    diff, = b.plot([], [], color=TONE, lw=2.4)
+    b.text(0.0, 1.035, "their difference, on the same scale", color=TONE, fontsize=10.5, transform=b.transAxes, va="bottom")
+    big = a.text(1.0, 1.035, "", fontsize=12.5, weight="semibold", color=INK, transform=a.transAxes, ha="right", va="bottom")
+    c.set_xscale("log")
+    c.set_xlim(1e4, 1e7), c.set_ylim(-82, 24)
+    c.set_yticks([-80, -60, -40, -20, 0])
+    c.set_xticks([1e4, 1e5, 1e6, 1e7], ["10 kHz", "100 kHz", "1 MHz", "10 MHz"])
+    c.set_ylabel("how much of the noise is left, dB"), c.set_xlabel("how fast the phase wanders")
+    c.axvspan(lo, hi, color="#eef6f1", lw=0)
+    c.text(math.sqrt(lo * hi), -79, "the band\nthat is kept", fontsize=9.6, color=SOFT, ha="center", va="bottom", linespacing=1.15)
+    c.axhline(0, color=SOFT, lw=0.9, ls=(0, (2, 2)))
+    c.text(1.15e4, -1.8, "all of it", fontsize=9.6, color=SOFT, va="top")
+    curve, = c.plot([], [], color=TONE, lw=2.2)
+    dot, = c.plot([], [], "o", color=INK, ms=7, zorder=5)
+    says = c.text(0.05, 0.975, "", fontsize=11.5, weight="semibold", color=INK, transform=c.transAxes, va="top", linespacing=1.25)
+    out = []
+
+    def show(tau, text):
+        d = phi(tt) - phi(tt - tau)
+        then.set_data(tt * 1e6, phi(tt - tau) / scale)
+        diff.set_data(tt * 1e6, d / scale)
+        ns = tau * 1e9
+        then_text.set_text("as it was %s ago" % ("%.0f ns" % ns if ns < 999.5 else "%.1f \u00b5s" % (ns / 1e3)))
+        big.set_text("%s later  \u00b7  %s more path" % ("%.0f ns" % ns if ns < 999.5 else "%.1f \u00b5s" % (ns / 1e3), "%.1f m" % (R.C * tau) if R.C * tau < 99.5 else "%.0f m" % (R.C * tau)))
+        curve.set_data(fo, np.maximum(10 * np.log10(4 * np.sin(math.pi * fo * tau) ** 2 + 1e-12), -200))
+        if tau * 1e6 < 0.2:                               # 1 MHz is still on the first rise of the curve
+            dot.set_data([1e6], [left(tau, 1e6)])
+            says.set_text("at 1 MHz:\n%.0f dB" % left(tau, 1e6))
+        else:
+            dot.set_data([], [])
+            says.set_text("over the band, on average:\n%+.0f dB" % left(tau))
+        state.set_text(text)
+        out.append(D.shot(fig))
+
+    n1, n2, n3 = 36, 60, 40
+    n4 = frames - n1 - n2 - n3
+    w1 = "1  The leakage left the oscillator %.0f ns ago. In %.0f ns its phase has hardly moved: the two curves lie on each other, and almost nothing is left." % (
+        t_leak * 1e9, t_leak * 1e9)
+    for _ in range(n1):
+        show(t_leak, w1)
+    for k in range(n2):
+        e = 0.5 - 0.5 * math.cos(math.pi * k / (n2 - 1))
+        show(t_leak * (t_echo / t_leak) ** e, "2  Make the detour longer. The copy slides back and the difference grows: 6 dB for every doubling of the delay, until nothing cancels.")
+    for _ in range(n3):
+        show(t_echo, "3  An echo from %.0f m left %.0f \u00b5s ago, and brings the whole of the noise. But the echo is so weak that its noise is far under the receiver's own." % (R.R0, t_echo * 1e6))
+    for _ in range(n4):
+        show(t_leak, "4  The loudest thing the receiver hears carries the least noise: %.0f dB less than the oscillator's own at 1 MHz, for %.1f m of path." % (
+            -left(t_leak, 1e6), R.C * t_leak))
+    plt.close(fig)
+    D.gif("wander", out, fps=12, colours=64, dither="none", hold=36, folder=OUT)
+    return out
+
+
+ALL = dict(whole=whole, air=air, first=first, mixer=mixer, delay=delay, arrow=arrow, wander=wander, lock=lock, bits=bits, chord=chord)
 
 if __name__ == "__main__":
     for n in sys.argv[1:] or ALL:
