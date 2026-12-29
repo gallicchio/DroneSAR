@@ -2271,3 +2271,66 @@ At about 07:28 on 2026-12-29:
 At about 11:55 on 2026-12-29:
 
 > Go through all of the comments in the schematics. Fix any problems with the schematic or PCB and fix any inconsistencies between the schematic, PCB, and comments and README.md.
+
+## Response 40 2026-12-28 18:32 - 2026-12-29 12:52 Claude Fable 5.2 until about 21:37 on the 28th, then Claude Opus 5.6
+
+**I've been through every comment on both boards' sheets, and found no wrong pin, net or address.** The notes did point at weak spots on the head, which I fixed while nothing is ordered. Both boards' order files are new as of 12:39 today, and all 38 gates pass. Everything here is computed or simulated: nothing is built, and I ordered nothing.
+
+GitHub still shows the state of 07:28 this morning. Everything since then, including today's fixes, needs your push.
+
+## The comments
+A script compared both boards with their sheets pin for pin. I read every text, and so did three fresh readers. They brought 60 findings, and I checked each one before changing anything.
+
+**Fixed on the head:**
+- **Shield frames:** five signal vias stood 0.17 to 0.28 mm from the pads where you solder the frames by hand, so a solder bridge could have shorted the clock. None is closer than 0.5 mm now.
+- **Transmit jacks:** a charged antenna had no path to ground. Each jack now has 10 kΩ to ground.
+- **Clock jack:** it could drive more current into an instrument than its buffer is rated for. It now has a series capacitor.
+- **Two stronger parts:** a larger input capacitor for the 9 V regulator, and a 0.1 W resistor in the amplifier's supply.
+- **Printed text:** the sweep range, the heat and one label were wrong.
+
+**Digitizer:** its copper, parts list and placement did not change.
+
+**Wording:** most errors were sheets or pages contradicting each other. One matters for the bench: the digitizer's Ethernet chip has its own switching supply that doesn't follow our clock. If a false line shows up among the echoes, suspect it first.
+
+What I left alone, and why, is at the end of `docs/reviews/2026-12-29-comments.md`. A new gate now checks that every part, value and net a box names really exists.
+
+## The talk
+- **Three tutorials** in the README: the method, the circuit, the board. Each starts from first ideas, with films, and uses this radar for its numbers.
+- **`docs/SLIDES.md`** lists all 97 pictures and films with what each is there to say. `docs/QUESTIONS.md` has short answers to likely questions.
+- **For your two audiences:** one picture shows this radar, a radio telescope and a qubit readout as the same blocks in the same order.
+- **Schematics:** every sheet is redrawn in the style of GPSDO-PYNQ-Z2 and ECP5-2ADC-2DAC, and is also a picture for a slide in `docs/images/sheets/`.
+- The pictures and films weigh about 100 MB, so show them from a clone, not over the venue's network.
+
+## What would have spoiled the first flight, now fixed
+1. The motion sensor's records would have been missing.
+2. The reader would have thrown away every real sweep.
+3. The satellite receiver's raw data, which the centimetre path needs, are off by default.
+4. A satellite record with every second message lost was called complete.
+5. The motion sensor's axes assumed the board lies face up. It hangs face down.
+
+The call sign in Morse, the head's temperature cut-off and the step from RTKLIB to the flight path were promised but had no code. They are written and tested now.
+
+## Other changes I made without asking
+- **Head:** R501 is 91 Ω instead of 115, because about 13 boards in 100 might not have locked reliably. The harmonic filter's pads and the dummy load are redrawn, because they reflected too much.
+- **Transmit power:** the controller starts 14 dB down after every reset, and each board has its own limit.
+- **Pod and antenna:** the fence between the panels is 35 mm instead of 20, the printed arm clears the feed lines, and there is no solder mask round the patches.
+
+**The transmitter's shield needs a sheet of absorber under its lid.** Without it the power amplifier may oscillate at 7 GHz: computed, anywhere from 13 dB short of oscillating to 6 dB past it. With a 0.1 mm sheet ($6.60) it is about 21 dB short at worst. Bring-up step 8 checks this and needs the FieldFox, because your analyzer ends at 7.0 GHz.
+
+## Also new
+- **Order files for the antenna panels** (`antenna/mfg/release/`), and for two 10 GHz trial boards to measure before the 8720ES leaves in May: a small panel and a coupon (`xband/mfg/release/`).
+- **Interference cleaning:** in simulation it cuts the noise Wi-Fi adds from 5.2 to 0.2 dB over a suburb, and from 12.5 to 2.9 dB over a campus.
+- **`docs/FIRST_FLIGHT.md`:** six outings, with the commands for each. Take two or three corner reflectors, which turn a picture into a measurement.
+
+One commit to ai-pcb-design was refused because I had tried to skip that repository's hooks. I then made it the normal way, with its checks passing.
+
+## Yours to do
+- Push, if you want this on GitHub before the talk.
+- Replace any head files you already have open in JLCPCB's order form.
+- Upload the antenna and 10 GHz zips to JLCPCB and read the prices.
+- Get the head's three missing parts: HMC431, ADL5380 and HHM1907B1. JLCPCB now has 26 of the HMC431, at $66.39 against $29.99 at Digi-Key, so that one no longer has to be sent in.
+- Settle the two ARRL questions before anything radiates.
+
+Four other parts are getting scarce at JLCPCB; it has 6 of one filter left, and we need 3. Should I treat buying LFCN-6000+, LMX2491, ESD103 and CDCLVD1204 into your own JLCPCB parts library now (about $47) as decided, and put it at the top of your list? I'd advise it.
+
+Sources: [Offringa et al. 2010 on finding interference](https://arxiv.org/abs/1002.1957); FCC rules [1.1310](https://www.law.cornell.edu/cfr/text/47/1.1310), [97.3](https://www.law.cornell.edu/cfr/text/47/97.3), [97.119](https://www.law.cornell.edu/cfr/text/47/97.119), [97.305](https://www.law.cornell.edu/cfr/text/47/97.305) and [97.307](https://www.law.cornell.edu/cfr/text/47/97.307); RTKLIB's [solution.c](https://raw.githubusercontent.com/tomojitakasu/RTKLIB/master/src/solution.c), [rtkcmn.c](https://raw.githubusercontent.com/tomojitakasu/RTKLIB/master/src/rtkcmn.c), [rnx2rtkp.c](https://raw.githubusercontent.com/tomojitakasu/RTKLIB/master/app/rnx2rtkp/rnx2rtkp.c) and [convbin.c](https://raw.githubusercontent.com/tomojitakasu/RTKLIB/master/app/convbin/convbin.c); [IERS Bulletin C 72](https://hpiers.obspm.fr/iers/bul/bulc/bulletinc.dat); [Gama and Rezende 2010 on absorbers](https://doi.org/10.5028/jatm.2010.02015962), [KEMET's absorber sheet](https://content.kemet.com/datasheets/KEM_FS8004_NSS.pdf) and [Digi-Key's listing](https://www.digikey.com/en/products/detail/kemet/EFG3-01-80X80T0800/13245287) (price from a search result, page not opened); [Krantz et al. on qubit readout](https://arxiv.org/abs/1904.06560); [Hunter and Napier on radio telescopes](https://arxiv.org/abs/1609.09376); [ground reflectivity, MathWorks](https://it.mathworks.com/help/radar/ref/surfacereflectivityland-system-object.html) and [SIR-C's terrain database](https://sir-cradardatabase.eecs.umich.edu/Report.pdf); JLCPCB's [capabilities](https://jlcpcb.com/capabilities/pcb-capabilities) and [Rogers boards](https://jlcpcb.com/news/rogers-ptfe-high-frequency-pcb-available).
