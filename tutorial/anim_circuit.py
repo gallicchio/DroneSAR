@@ -822,7 +822,7 @@ def chord(frames=190):
     fig = plt.figure(figsize=(12.8, 7.2), dpi=D.DPI)
     G.head(fig, "A chord taken apart: the first thing the computer does with the numbers",
            "Every reflector adds a tone of its own pitch. A Fourier transform asks of each pitch how much of it is in the sum, and a pitch is a distance: %.2f kHz for each metre." % (SLOPE / 1e3), x=0.03,
-           foot="computed; each sweep is faded in and out, which takes the ripples from the peaks and widens each from 0.57 to 0.81 m")
+           foot="computed; each sweep is faded in and out, which takes the ripples from the peaks and widens each from 0.50 to 0.81 m at half its power")
     state = fig.text(0.03, 0.853, "", fontsize=12.5, weight="semibold", color=ECHO, va="center")
     rows = []
     for j, name in enumerate(names):
@@ -1008,7 +1008,7 @@ def whole(frames=480):
     xs4 = (15.0, 43.0, 71.0, 99.0)
     # name, where, colour, the words under the title, the state line
     steps = [
-        ("clock", (xs4[0], rows[0]), G.CLOCK, "%.0f MHz" % (fs_ / 1e6), "1  A quartz clock ticks %.0f million times a second. Everything on both boards is counted in its ticks." % (fs_ / 1e6)),
+        ("clock", (xs4[0], rows[0]), G.CLOCK, "%.0f MHz" % (fs_ / 1e6), "1  A quartz clock ticks %.0f million times a second. The sweep, the samples and the time are all counted in its ticks." % (fs_ / 1e6)),
         ("loop and oscillator", (xs4[1], rows[0]), SWEEP, band, "2  A loop holds an oscillator to the clock and steps it upward: the sweep, %.0f MHz in %.0f millisecond." % (R.BW / 1e6, R.T * 1e3)),
         ("power amplifier", (xs4[2], rows[0]), SWEEP, si(R.PT), "3  An amplifier makes it %s, and a switch gives one sweep to the panel's H port and the next to its V port." % si(R.PT)),
         ("transmit panel", (xs4[3], rows[0]), SWEEP, "four patches", "4  Four copper patches turn the current into a wave: a beam 35 degrees wide, toward the ground beside the track."),
@@ -1300,7 +1300,7 @@ def add_up(frames=186):
     a.text(0.03, 0.115, "the echo alone: every arrow the same way", fontsize=10.3, color=ECHO, transform=a.transAxes, weight="semibold")
     a.text(0.03, 0.072, "noise alone would end near this circle", fontsize=10.3, color=SOFT, transform=a.transAxes)
     a.text(0.03, 0.029, "what is measured: both", fontsize=10.3, color=INK, transform=a.transAxes)
-    fig.text(0.04, 0.79, "The sum for the stone's distance, arrow by arrow", fontsize=11.5, color=INK, weight="semibold", va="bottom")
+    fig.text(0.04, 0.79, "The sum for the ball's distance, arrow by arrow", fontsize=11.5, color=INK, weight="semibold", va="bottom")
 
     b = fig.add_axes((0.485, 0.60, 0.495, 0.16))
     show_n = 150
@@ -1309,7 +1309,7 @@ def add_up(frames=186):
     b.set_xlim(0, show_n - 1), b.set_ylim(-2.6, 2.6), b.set_yticks([]), b.set_xticks([])
     b.axhline(0, color=LINE_, lw=0.8, zorder=0)
     fig.text(0.485, 0.79, "One sweep's first %d samples of %d" % (show_n, ns), fontsize=11.5, color=INK, weight="semibold", va="bottom")
-    fig.text(0.98, 0.79, "the stone's echo, to the same scale", fontsize=10.5, color=ECHO, weight="semibold", va="bottom", ha="right")
+    fig.text(0.98, 0.79, "the ball's echo, to the same scale", fontsize=10.5, color=ECHO, weight="semibold", va="bottom", ha="right")
 
     c = fig.add_axes((0.485, 0.105, 0.495, 0.385))
     c.set_xlim(dist[0], dist[-1]), c.set_ylim(-47, 50)
@@ -1350,9 +1350,9 @@ def add_up(frames=186):
         lab_o.set_text("added in step" if n > 1 else "")
         lab_g.set_text("powers averaged, the phase thrown away" if n > 1 else "")
         marks[0].set_text("corner, 30 cm"), marks[0].set_y(per + 10 * math.log10(ns) + 3)
-        marks[1].set_text("the stone" if 10 * math.log10(n) + small + 10 * math.log10(ns) > 3 else ""), marks[1].set_y(small + 10 * math.log10(ns) + 2)
+        marks[1].set_text("the ball" if 10 * math.log10(n) + small + 10 * math.log10(ns) > 3 else ""), marks[1].set_y(small + 10 * math.log10(ns) + 2)
         over = small + 10 * math.log10(ns) + 10 * math.log10(n)
-        readout.set_text("the stone's echo%s:\n%.0f dB %s the noise" % ("" if n == 1 else ", in step", abs(over), "over" if over > 0 else "under"))
+        readout.set_text("the ball's echo%s:\n%.0f dB %s the noise" % ("" if n == 1 else ", in step", abs(over), "over" if over > 0 else "under"))
 
     def shot(text):
         state.set_text(text)
@@ -1363,7 +1363,7 @@ def add_up(frames=186):
     profile(0)
     for _ in range(n1):
         walk(walk1, 1, a1, "samples")
-        shot("1  A stone of 4 cm, alone, 1 km away. In each sample of a sweep its echo is %.0f dB under the noise: an arrow 600 times shorter." % -small)
+        shot("1  A metal ball of 4 cm, alone, 1 km away. In each sample of a sweep its echo is %.0f dB under the noise: an arrow 600 times shorter." % -small)
     for k in range(n2):
         n = max(1, int(round(ns ** ((k + 1) / n2))))
         walk(walk1, n, a1, "samples")
@@ -1371,7 +1371,7 @@ def add_up(frames=186):
     profile(1)
     for _ in range(n3):
         walk(walk1, ns, a1, "samples")
-        shot("3  After a whole sweep a 30 cm reflector stands out already. The stone is still %.0f dB under the noise." % -(small + 10 * math.log10(ns)))
+        shot("3  After a whole sweep a 30 cm reflector stands out already. The ball is still %.0f dB under the noise." % -(small + 10 * math.log10(ns)))
     for k in range(n4):
         n = max(1, int(round(m ** (k / (n4 - 1)))))
         walk(walk2, n, A, "sweeps")

@@ -59,8 +59,8 @@ def draw(c):
     why(17.78, 154.94, "WHY 6 dB ARE THROWN AWAY BEFORE AN AMPLIFIER\n"
         "An oscillator changes its frequency when its load changes: this one by some 9 MHz. The pad and the amplifier's isolation stand between it and "
         "everything that switches or can be unplugged. The loop would correct such a push too, but only as fast as it is wide, some 300 kHz.", cols=52)
-    note(17.78, 180.34, "U4, QPL9503: the receivers' low-noise amplifier, used for its 21.6 dB (one part, three places). Here it just begins to compress, which steadies the level over the "
-         "sweep. 4.3 k sets its 56 mA, 18 nH feeds it, 0.2 and 0.4 pF match it at 5 to 6 GHz (its maker's board).", cols=52)
+    note(17.78, 180.34, "U4, QPL9503: the receivers' low-noise amplifier, used for its 21.6 dB (one part, three places). Here it just begins to compress. "
+         "4.3 k sets its 56 mA, 18 nH feeds it, 0.2 and 0.4 pF match it at 5 to 6 GHz (its maker's board).", cols=52)
     why(124.46, 154.94, "WHY A FILTER BEHIND IT\n"
         "A mixer answers to every frequency on its oscillator port. An oscillator and an amplifier near its limit also make twice and three times the sweep. FL1 passes 5150 to 5925 MHz and "
         "costs 0.6 dB.", cols=44)

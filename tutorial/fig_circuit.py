@@ -166,7 +166,7 @@ def chain():
     fx = (fx0 + fx1) / 2
     ax.text(fx, 66.5, "FPGA", fontsize=11.5, weight="semibold", ha="center", va="center", zorder=4)
     ax.text(fx, 63.0, "ECP5", fontsize=9.2, color=SOFT, ha="center", va="center", zorder=4)
-    ax.text(fx, 44.0, "starts each\nsweep\n\nkeeps the band\nthat holds\nechoes: one\nsample in 15\n\nstamps every\nsweep with time\nand place", fontsize=9.0, color=SOFT, ha="center", va="center", zorder=4, linespacing=1.3)
+    ax.text(fx, 44.0, "starts each\nsweep\n\nkeeps the band\nthat holds\nechoes: one\nsample in 15\n\nstamps every\npacket with its\nsweep and time", fontsize=9.0, color=SOFT, ha="center", va="center", zorder=4, linespacing=1.3)
     for mix, amp, adc, _ in rows:
         G.wire(ax, [adc.at("r"), (fx0, adc.cy)], BITS)
     gn = G.Box(ax, 116.6, 33.2, 14.2, 9.4, "GNSS, motion", "ZED-F9P, IMU", "", BITS, clock=True)
@@ -269,7 +269,7 @@ def levels():
     for i, p1 in ((2, L.SYNTH[2][2]), (8, L.TX[2][2])):
         a.plot([i - 0.5, i + 0.5], [p1, p1], color=LEAK, lw=2.2, solid_capstyle="butt", zorder=3)
     a.text(8, L.TX[2][2] + 1.0, "starts to bend\nat %+.0f" % L.TX[2][2], ha="center", va="bottom", fontsize=9.5, color=LEAK, linespacing=1.25)
-    a.annotate("driven to its bend on purpose:\na sweep has one size, so nothing\nis lost, and the level stays put", (1.62, y[2] + 0.3), (2.3, 31.0), fontsize=9.5, color=LEAK, ha="center", va="center", linespacing=1.25,
+    a.annotate("driven to its bend on purpose:\na sweep has one size, so nothing\nis lost, and it evens out a little", (1.62, y[2] + 0.3), (2.3, 31.0), fontsize=9.5, color=LEAK, ha="center", va="center", linespacing=1.25,
                arrowprops=dict(arrowstyle="-", color=LEAK, lw=1.0, shrinkB=2, shrinkA=2))
     a.annotate("the mixers'\nreference leaves\nhere, before the\nswitching", (5.3, y[5] + 0.4), (6.15, 22.5), fontsize=9.5, color=SWEEP, ha="center", va="center", linespacing=1.25,
                arrowprops=dict(arrowstyle="-", color=SWEEP, lw=1.0, shrinkB=2, shrinkA=2))
@@ -455,9 +455,9 @@ def timing():
     a.text(8, 4 * 1.25 + 0.95, "5920 MHz", fontsize=8.8, color=SOFT, va="center"), a.text(per * n + 10, 4 * 1.25, "5655", fontsize=8.8, color=SOFT, va="center", clip_on=False)
     for k in range(n):
         x0 = k * per
-        a.fill_between([x0 - 11 if k else x0, x0 + T + 4], 3 * 1.25, 3 * 1.25 + 0.85, color=TINT_SW, lw=0)
+        a.fill_between([x0 - 12 if k else x0, x0 + T + 6], 3 * 1.25, 3 * 1.25 + 0.85, color=TINT_SW, lw=0)
         pol = "H" if k % 2 == 0 else "V"
-        a.fill_between([x0, x0 + T + 5], 2 * 1.25, 2 * 1.25 + 0.85, color=TINT_SW if pol == "H" else "#dbe9fb", lw=0)
+        a.fill_between([x0, x0 + T + 7], 2 * 1.25, 2 * 1.25 + 0.85, color=TINT_SW if pol == "H" else "#dbe9fb", lw=0)
         a.text(x0 + T / 2, 2 * 1.25 + 0.42, "sends %s" % pol, ha="center", va="center", fontsize=10.5, color="#0d3f7c")
         a.text(x0 + T / 2, 3 * 1.25 + 0.42, "on", ha="center", va="center", fontsize=10.5, color="#0d3f7c")
         a.fill_between([x0, x0 + 1008], 1 * 1.25, 1 * 1.25 + 0.85, color="#d9f2ec", lw=0)
@@ -472,15 +472,14 @@ def timing():
     b = fig.add_axes((0.14, 0.09, 0.83, 0.26))
     b.set(xlim=(T - 12, per + 8), ylim=(-0.2, 4.4), yticks=[])
     b.spines["left"].set_visible(False)
-    ev = [(T, T + 4, "attenuator to 31.75 dB", 3, LEAK), (T + 4, T + 5.3, "", 3, LEAK), (T, T + back, "back to 5655 MHz", 1, SWEEP)]
-    steps = [(T, "sweep ends"), (T + 4.0, "amplifier off"), (T + 5.3, "antenna switched"), (T + back, "back at the start"), (per - 11, "amplifier on"), (per - 8, "attenuator to its setting"), (per, "next sweep starts")]
+    down, off, on = 3.0, 6.0, 12.0                      # us: the attenuator home, the amplifier off, on before the trigger (gateware/README.md, processing/chain.py; the antenna switches 1 us after "off")
     lanes = {"attenuator": 3.3, "amplifier": 2.2, "oscillator": 1.1}
-    b.fill_between([T - 12, T + 1.0], 3.3, 3.3 + 0.75, color=TINT_SW, lw=0), b.fill_between([per - 8, per + 8], 3.3, 3.3 + 0.75, color=TINT_SW, lw=0)
-    b.fill_between([T + 1.0, per - 8], 3.3, 3.3 + 0.75, color="#fbe3ec", lw=0)
-    b.text((T + 1 + per - 8) / 2, 3.3 + 0.37, "at 31.75 dB: nothing reaches the amplifier", ha="center", va="center", fontsize=10, color="#8e1f47")
-    b.fill_between([T - 12, T + 4.0], 2.2, 2.2 + 0.75, color=TINT_SW, lw=0), b.fill_between([per - 11, per + 8], 2.2, 2.2 + 0.75, color=TINT_SW, lw=0)
-    b.fill_between([T + 4.0, per - 11], 2.2, 2.2 + 0.75, color="#f1f1f1", lw=0)
-    b.text((T + 4 + per - 11) / 2, 2.2 + 0.37, "off, and the H/V switch moves while it is", ha="center", va="center", fontsize=10, color=SOFT)
+    b.fill_between([T - 12, T + down], 3.3, 3.3 + 0.75, color=TINT_SW, lw=0), b.fill_between([per - 8, per + 8], 3.3, 3.3 + 0.75, color=TINT_SW, lw=0)
+    b.fill_between([T + down, per - 8], 3.3, 3.3 + 0.75, color="#fbe3ec", lw=0)
+    b.text((T + down + per - 8) / 2, 3.3 + 0.37, "at 31.75 dB: nothing reaches the amplifier", ha="center", va="center", fontsize=10, color="#8e1f47")
+    b.fill_between([T - 12, T + off], 2.2, 2.2 + 0.75, color=TINT_SW, lw=0), b.fill_between([per - on, per + 8], 2.2, 2.2 + 0.75, color=TINT_SW, lw=0)
+    b.fill_between([T + off, per - on], 2.2, 2.2 + 0.75, color="#f1f1f1", lw=0)
+    b.text((T + off + per - on) / 2, 2.2 + 0.37, "off, and the H/V switch moves while it is", ha="center", va="center", fontsize=10, color=SOFT)
     b.text(T - 11, 2.2 + 0.37, "on", ha="left", va="center", fontsize=10, color="#0d3f7c"), b.text(per + 7, 2.2 + 0.37, "on", ha="right", va="center", fontsize=10, color="#0d3f7c")
     x = np.linspace(T - 12, per + 8, 600)
     fr = np.where(x < T, 1 + (x - T) / T, np.where(x < T + back, 1 - (x - T) / back, np.where(x < per, 0.0, (x - per) / T)))
@@ -518,9 +517,9 @@ def thin():
     a.set_yticks([0, -25, -50, -75, -100]), a.set_xticks([-6, -4, -2, 0, 2, 4, 6, 8, 10])
     a.grid(axis="y")
     a.text((lo + hi) / 2e6, -6.0, "kept: echoes\nfrom %.0f m\nto %.2f km" % (lo / SLOPE, hi / SLOPE / 1000), ha="center", va="top", fontsize=10, color="#00664f", linespacing=1.2)
-    a.text(-3.6, -14, "no echo can lie on this side of zero.\nIts power is kept as one number\na sweep: a watch on interference", fontsize=9.6, color=SOFT, ha="center", va="top", linespacing=1.3)
+    a.text(-3.6, -14, "no echo can lie on this side of zero.\nThe power of all of it is written\ninto each packet, as a watch", fontsize=9.6, color=SOFT, ha="center", va="top", linespacing=1.3)
     worst = -dd["folds"]
-    a.text(7.6, -40, "tinted red: what would fold\non to the echoes at the new\nsample rate. All of it is\n%.0f dB down or more" % -worst, fontsize=9.6, color="#8e1f47", ha="center", va="center", linespacing=1.3)
+    a.text(7.6, -40, "tinted red: what would fold\non to the echoes at the new\nsample rate. All of it is\n%.0f dB down or more (55 at the\nband's very edges)" % -worst, fontsize=9.6, color="#8e1f47", ha="center", va="center", linespacing=1.3)
     top = a.secondary_xaxis("top", functions=(lambda x: x * 1e6 / SLOPE / 1000, lambda x: x * 1000 * SLOPE / 1e6))
     top.set_xticks([0, 1, 2, 3, 4, 5, 6]), top.set_xlabel("distance, km", labelpad=7), top.spines["top"].set_visible(True)
     a.set_title("1  Turn %.3f MHz to zero, filter, keep one sample in %d" % (mid / 1e6, DD.R1 * DD.R2), pad=42)

@@ -15,12 +15,12 @@ over a millisecond, at 100 mW. The price is that the transmitter is on while the
 Raspberry Pi can write.
 
 **Could it be done passively, with the ground's own heat?** Not by flying one antenna past. In this band heat has a new phase after about 4 ns. Echoes can be added over eight seconds only
-because every sweep starts with the same phase. A passive telescope has to compare two places at the same moment. That is why it has many dishes, and why one dish and patience do not make a VLA.
+because each is compared with the very wave that was sent. A passive telescope has to compare two places at the same moment. That is why it has many dishes, and why one dish and patience do not make a VLA.
 
-**How sharp could it be?** Along the track, sharpness comes from the angles from which a thing is seen, not from its distance. Fly the 190 m in which it stays in a panel's beam, 300 m away, and it is 43 mm. This design
+**How sharp could it be?** Along the track, sharpness comes from the angles from which a thing is seen, not from its distance. Fly the 190 m in which it stays in a panel's beam, 300 m away, and it is 43 mm. The tutorial's farm
 stops at 40 m and 19 cm. In distance only the sweep's width counts: 0.57 m, because the band is that wide.
 
-**Does Wi-Fi not drown it?** Wi-Fi shares the band, and no filter can help. But a Wi-Fi channel stands still in frequency while the sweep runs past it: it is heard for a tenth of the sweep at most, as a short streak. The ground looks nearly the
+**Does Wi-Fi not drown it?** Wi-Fi shares the band, and no filter can help. But a Wi-Fi channel stands still in frequency while the sweep runs past it: one of 20 MHz is heard for a tenth of the sweep, as a short streak. The ground looks nearly the
 same from one sweep to the next, a stranger does not, so the streak can be found, and what the ground would have said there is worked out from everything else that was measured. In the simulation a suburb's Wi-Fi adds 5.2 dB of noise to
 the picture, and 0.2 are left after that; a campus's adds 12.5, and 2.9 are left. How much there really is above a field nobody has measured: the first flight will only listen.
 
@@ -42,14 +42,14 @@ high-pass filters do not mind: noise is at every pitch.
 **And as two elements of an interferometer?** Both receivers share one oscillator and one sampling clock, so they are coherent, over 3 MHz. They are wired to the two polarizations of one panel. With the second one on a panel of
 its own it would be a two-element interferometer for the Sun, and a good exercise. It has not been designed for that or tried.
 
-**Why not cool it?** The ground is at 290 K and the receiver adds 280. Perfect cooling would win 2.9 dB. Sending 250 mW and not 100 wins nearly 4.
+**Why not cool it?** The ground is at 290 K and the receiver adds 280. Perfect cooling would win 2.9 dB. Sending 250 mW and not 100 wins 3.4.
 
 ## For quantum physicists
 
 **Would squeezed light help?** No. Squeezing takes noise out of the vacuum's half photon. At 290 K and 5.8 GHz a mode holds about 1000 thermal photons, so the vacuum is not what one sees.
 
 **Would quantum illumination?** Not here. In theory it wins up to 6 dB in the error exponent, for a source with far less than one photon in each mode, seen against many thermal ones
-([Tan and others, 2008](https://arxiv.org/abs/0810.0534); how much of it survives in practice, and when, is [still argued about](https://arxiv.org/abs/2309.10071)). This radar sends 2.6 × 10¹⁹ photons in a sweep of 265,000 modes, 10¹⁴ in
+([Tan and others, 2008](https://arxiv.org/abs/0810.0534); how much of it survives in practice, and when, is [still argued about](https://arxiv.org/abs/2309.10071)). This radar sends 2.6 × 10¹⁹ photons in a sweep that has room for 265,000 modes, 10¹⁴ for
 each. Where one can simply send more photons, that is what helps.
 
 **Could this board read out a qubit?** In outline it is the warm end of such a chain: one oscillator for the tone and for the mixers, two quadratures, a known phase. Behind 40 dB of cold gain its own noise would count for

@@ -61,7 +61,7 @@ The page of the tutorials weighs about 100 MB, most of it films: for a talk take
 
 | | says | files |
 |---|---|---|
-| <a href="images/circuit/whole.gif"><img src="images/circuit/whole.gif" width="300"></a> | The one to show first: one sweep followed through the whole radar in thirteen steps, from the clock's tick to the picture of the ground, with what the signal is and how large at each. | [MP4](slides/whole.mp4) 92 s<br>[GIF](images/circuit/whole.gif) 1280 × 720 |
+| <a href="images/circuit/whole.gif"><img src="images/circuit/whole.gif" width="300"></a> | The one to show first: one sweep followed through the whole radar in thirteen steps, from the clock's tick to the picture of the ground, with what the signal is and how large at each. | [MP4](slides/whole.mp4) 93 s<br>[GIF](images/circuit/whole.gif) 1280 × 720 |
 | <a href="images/circuit/air.gif"><img src="images/circuit/air.gif" width="300"></a> | Idea 1. The air is a delay line: a piece of the sweep keeps its frequency while the oscillator climbs on, and it spreads twice on the way. | [MP4](slides/air.mp4) 28 s<br>[GIF](images/circuit/air.gif) 1280 × 720 |
 | <a href="images/circuit/first.gif"><img src="images/circuit/first.gif" width="300"></a> | Idea 2. Amplify first: every stage adds noise, and behind gain it hardly shows. With the amplifier first the receiver loses 2.9 dB of the gap between echo and noise; without it, 17.5. | [MP4](slides/first.mp4) 48 s<br>[GIF](images/circuit/first.gif) 1280 × 720 |
 | <a href="images/circuit/mixer.gif"><img src="images/circuit/mixer.gif" width="300"></a> | Idea 3. A mixer multiplies, and the product of two tones holds their difference: 5.8 GHz comes down to half a megahertz. | [MP4](slides/mixer.mp4) 16 s<br>[GIF](images/circuit/mixer.gif) 1280 × 720 |

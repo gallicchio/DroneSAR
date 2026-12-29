@@ -6,6 +6,7 @@ import math
 import os
 import sys
 
+import circuit_numbers as CN
 import radar as R
 
 k, h, c = R.B.K, 6.62607015e-34, 299792458.0
@@ -56,6 +57,7 @@ def say():
         ("what the Sun adds in the beam, K, at least", t_sun, "1.2 K"),
         ("the receiver's scatter in one second, K", sigma, "0.2 K"),
         ("thermal photons in a mode at 290 K", k * 290 / quantum, "about 1000", 60),
+        ("250 mW and not 100, less what the louder leakage costs, dB", 10 * math.log10(2.5) - (CN.L.leaky(24, CN.ISOLATION, CN.TAU) - CN.L.leaky(20, CN.ISOLATION, CN.TAU)), "3.4"),
         ("photons sent in one sweep, 1e19", sent / 1e19, "2.6 × 10¹⁹"),
         ("modes in one sweep, thousands", B * T / 1e3, "265,000"),
         ("photons sent in each, 1e14", sent / (B * T) / 1e14, "10¹⁴", 0.1),
