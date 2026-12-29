@@ -161,4 +161,5 @@ not derived again. Two rest on judgement, its own and ours: the w-term, now call
 
 Left as it is: in `twin` the curve of the gain stands on an axis of power against full scale. Two axes in one picture would be worse, and its own label says what it is.
 
-What this reader did not look at: the films `air`, `patch`, `leaving`, `bounce`, `phase`, `pol_kinds` and `voxels`, every SVG, and most of the older stills. It saw frames and no film running, so it could not judge how fast they go.
+What this reader did not look at: the films `air`, `patch`, `leaving`, `bounce`, `phase`, `pol_kinds` and `voxels`, every SVG, and most of the older stills. (The seven films were looked at once more by their maker the same night: in `bounce` the wall's foot struck
+the words under it, and `air` gave a power to three digits; both mended.) It saw frames and no film running, so it could not judge how fast they go.

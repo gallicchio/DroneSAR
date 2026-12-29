@@ -31,7 +31,8 @@ def bounce():
         a.fill_between(x, 0, d["top"][:n[0]], color="#a9835a", alpha=0.45, lw=0), a.plot(x, d["top"][:n[0]], color="#6d5030", lw=1.2)
         if d["metal"].any():
             i, k = np.where(d["metal"])
-            a.fill([i.min() * q, (i.max() + 1) * q, (i.max() + 1) * q, i.min() * q], [k.min() * q, k.min() * q, (k.max() + 1) * q, (k.max() + 1) * q], color="#4a4d52", lw=0, zorder=3)
+            foot = d["top"][i.min()]                                    # it goes on under the ground; drawn there it would strike the words
+            a.fill([i.min() * q, (i.max() + 1) * q, (i.max() + 1) * q, i.min() * q], [foot, foot, (k.max() + 1) * q, (k.max() + 1) * q], color="#4a4d52", lw=0, zorder=3)
         a.set(xlim=(x0, x1), ylim=(z0, z1), xticks=[], yticks=[], aspect="equal")
         a.set_title(title)
         a.text(x0 + 0.05, z0 + 0.045, note, fontsize=10.5, color=INK, va="center")

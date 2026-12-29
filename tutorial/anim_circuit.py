@@ -121,7 +121,8 @@ def delay(frames=96):
 
 
 def si(w):
-    """A power in words: watts with the prefix that leaves one to three digits before the point."""
+    """A power in words: watts with the prefix that leaves one to three digits before the point, two digits that count."""
+    w = float("%.2g" % w)
     for unit, k in (("W", 1.0), ("mW", 1e-3), ("\u00b5W", 1e-6), ("nW", 1e-9), ("pW", 1e-12)):
         if w >= 0.995 * k:
             return ("%.0f %s" if w >= 9.95 * k else "%.1f %s") % (w / k, unit)
