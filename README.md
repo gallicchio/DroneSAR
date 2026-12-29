@@ -648,16 +648,11 @@ positioning at its best. On the right, autofocus has found most of that error fr
 out as a tone. The notes on each sheet say why a part is there. [The head's whole schematic, 11 pages](docs/DroneSAR-C_schematic.pdf),
 and [the digitizer's, 13](docs/DroneSAR-D_schematic.pdf).
 
-![The top copper of the RF head](docs/images/head_top.png)
+[![One antenna patch with its two slots and feed lines](docs/images/antenna_element.png)](docs/images/antenna_element.png)
 
-**The top copper.** The signal goes round the board once: oscillator in the middle, transmitter to the left, the two receivers to the right as
-one drawing used twice. The lines are 50 ohm, 0.32 mm wide, with ground beside and under them. [docs/LAYOUT.md](docs/LAYOUT.md) takes the
-layout choice by choice.
+**One antenna patch, two polarizations**, solved in 3D with openEMS. Each slot in the ground feeds one polarization; in the T they form, almost nothing couples from one to the other: 44 dB or better. Four of them make a panel. ([docs/ANTENNA.md](docs/ANTENNA.md))
 
-| | |
-|---|---|
-| [![Frequency, tuning voltage and error of the loop over a sweep](docs/images/pll_sweep.png)](docs/images/pll_sweep.png) | [![One antenna patch with its two slots and feed lines](docs/images/antenna_element.png)](docs/images/antenna_element.png) |
-| **The sweep.** A phase-locked loop drives the oscillator up the band and back in 30 µs, and has settled again long before the next sweep. Any curve left in the ramp would blur range. ([`sim/pll_sweep.py`](sim/pll_sweep.py)) | **One antenna patch, two polarizations**, solved in 3D with openEMS. Each slot in the ground feeds one polarization; in the T they form, almost nothing couples from one to the other: 44 dB or better. Four of them make a panel. ([docs/ANTENNA.md](docs/ANTENNA.md)) |
+The top copper and the sweeping loop, which stood here, are now [the third](#how-the-board-is-made-for-it) and [the second tutorial](#2-a-sweep-held-to-a-clock).
 
 ## Where it stands
 
