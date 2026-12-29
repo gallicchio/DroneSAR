@@ -50,7 +50,8 @@ million samples are added in step.
     python3 processing/chain.py                          the chain's numbers, and what each distance meets on its way
     python3 processing/flight.py [prove]                  how far the track made from the receiver and the motion sensor is off, in 13 cases (20 s); prove: four planted faults
     python3 processing/selfcal.py [test|table|bare WHAT|TRACK ...]     the farm from a crooked flight, focused with nine tracks, before and after autofocus (3 min; its top says how to split it)
-    python3 -m dronesar_rec.gnss RECORDING OUT.ubx       (from firmware/) the receiver's raw file, for RTKLIB; its answer, brought to the picture's axes, are the FIXES of the next line
+    python3 -m dronesar_rec.gnss RECORDING OUT.ubx       (from firmware/) the receiver's raw file, for RTKLIB; its answer, a .pos file, goes through the next line
+    python3 processing/fixes.py SOLUTION.pos RECORDING look=350 [pass=1 OUT.fixes]        the straight passes in a flight; one of them as the FIXES that track.py takes. map IMAGE.npz FIXES OUT.kml: the picture on a map; test_fixes.py: made flights and a person's mistakes (5 s)
     python3 processing/track.py RECORDING FIXES OUT.track [heading=0] [base=no]       where the antennas were, from the recording's motion sensor and the fixes
     python3 processing/focus.py RECORDING OUT.track IMAGE.npz selfcal between=SEC,SEC png       one pass out of a long flight, with autofocus
     python3 processing/flown.py [again]                  a whole flight in wind, from the air to the picture (2.5 min); test_motion.py: the motion sensor's way alone (7 s)
@@ -215,6 +216,17 @@ And where nobody has put reflectors out (mm, after):
 - **For the first flights**: the base station, two or three corner reflectors on the ground, and the motion sensor's records kept raw.
 
 Not in it: one phase is found for each sweep and for the whole scene, right for a scene 90 m wide at 300 m and not for a kilometre of swath, where the error has to be found piece by piece, and targets that move.
+
+### From RTKLIB's answer to the track
+
+[`fixes.py`](fixes.py) stands between RTKLIB and `track.py`, and until 2026-12-29 nothing did: the documents said "brought to the picture's axes" and left it to the reader. Three things have to be right there, and a mistake in any of them is quiet:
+
+- **The second.** RTKLIB writes GPS time unless told otherwise, a recording counts UTC, and they are 18 s apart: 90 m of track at 5 m/s, and nothing later on would complain. The file's header says which it is, the receiver's raw data say how many seconds, and then
+  the solution is held against the plain positions that the receiver itself wrote into the recording with their UTC times. Not within 15 m: it stops, and says which shift would bring them together.
+- **The side.** The aircraft flies sideways, so "along the flight" does not say which way the pod points. The axes are set by where the antennas look: `look=` takes the compass bearing of the nose. The same axes serve a pass flown back.
+- **The pass.** Straight stretches at a steady speed are found and listed with their seconds; one is written out, with the 20 s on each side that the filter learns in.
+
+`fixes.py map` lays the finished picture on the ground for Google Earth. The made flight in wind (`flown.py`), its fixes written as RTKLIB would, went through the printed commands word by word and came out as the farm. [The whole way, from the bench](../docs/FIRST_FLIGHT.md).
 
 ### From a recording's own records
 

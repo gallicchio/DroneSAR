@@ -54,10 +54,13 @@ module tb_digi;
     i2c_chip #(.ADDR(7'h49)) c49 (.scl(mscl), .sda(msda), .here(1'b1));
     i2c_chip #(.ADDR(7'h50), .BYTES(1)) c50 (.scl(mscl), .sda(msda), .here(here));
     i2c_chip #(.ADDR(7'h48)) h48 (.scl(hscl), .sda(hsda), .here(v6h));
+    i2c_chip #(.ADDR(7'h49)) h49 (.scl(hscl), .sda(hsda), .here(v6h));
+    i2c_chip #(.ADDR(7'h50), .BYTES(1)) hrom (.scl(hscl), .sda(hsda), .here(v6h));
     mdio_chip phy (.mdc(mdc), .mdio(mdio), .rst_n(eth_rst));
     initial begin
         #1 c50.r[8'hFA] = 16'h00; c50.r[8'hFB] = 16'h04; c50.r[8'hFC] = 16'hA3; c50.r[8'hFD] = 16'h12; c50.r[8'hFE] = 16'h34; c50.r[8'hFF] = 16'h56;
-        c40.r[1] = 16'd4000; c40.r[2] = 16'd12800; c48.r[1] = 16'h8583; c49.r[1] = 16'h8583; h48.r[0] = 16'h1234;
+        c40.r[1] = 16'd4000; c40.r[2] = 16'd12800; c48.r[1] = 16'h8583; c49.r[1] = 16'h8583; h48.r[0] = 16'h1234; h49.r[0] = 16'd5600;
+        hrom.r[8'hFA] = 16'h00; hrom.r[8'hFB] = 16'h04; hrom.r[8'hFC] = 16'hA3; hrom.r[8'hFD] = 16'h65; hrom.r[8'hFE] = 16'h43; hrom.r[8'hFF] = 16'h21;
     end
 
     wire sync6, sync3, sync1, uart_tx, gtx, gmark, isck, isdi, ics, isdo, iint;
@@ -113,6 +116,7 @@ module tb_digi;
             12: begin ua.blur = arg / 10.0; ub.blur = arg / 10.0; end
             13: w.xr = phy.r[arg[4:0]];
             14: w.xr = {c49.r[1], c48.r[1]};
+            16: h48.r[0] = arg[15:0];
             15: begin if (arg[31]) c49.r[0] = arg[15:0]; else c48.r[0] = arg[15:0]; end
             default: ;
         endcase

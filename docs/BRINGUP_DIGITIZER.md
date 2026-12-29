@@ -80,6 +80,8 @@ antenna in their places on the aircraft, open sky, ten minutes each: signal stre
 more on GPS L1 alone is the crystals**: move the antenna up and away first, then copper foil under it, then the lead's ferrite. Nothing on the boards was shown to do this; it is the one meeting of our clocks with a receiver
 that the flight depends on.
 
+After that: [from the bench to the first image](FIRST_FLIGHT.md).
+
 ## What each reading decides
 
 - 1V1 lower at the FPGA than at TP4 by more than 20 mV, or the 3.57 V of step 5 too high: change the board before a second one is built.

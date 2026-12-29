@@ -5,6 +5,25 @@ its boundary spurs still; `dronesar_head/ctrl.py` drives the controller in [`../
 port. Python's standard library and, for a real port, pyserial. The tests are in `test/`; `../gateware/run_tests.sh` runs them
 with the gateware's own. Simulated, never yet run with a board.
 
+## The call sign
+
+`dronesar_head/morse.py` keys the operator's call sign with the head's own transmitter, 18 words a minute at 5787.5 MHz, as 47 CFR 97.119 asks: `fly.py` calls it before the first sweep and after the last. How a carrier can stand still under a controller that knows only
+sweeps: [the controller's page](../gateware/README.md#a-carrier-that-stands-still-the-call-sign-and-the-bench). Tried on a real FPGA, without a head.
+
+## What the head says of itself
+
+The head carries a thermometer beside its amplifier, a slow converter on the amplifier's own power detector, and a memory. Until 2026-12-29 nothing read them, though three documents spoke as if something did. `dronesar_rec/headboard.py`:
+
+    python3 -m dronesar_rec.headboard ADDRESS                                               which board it is, what it may send, how warm it is
+    python3 -m dronesar_rec.headboard ADDRESS label number=1 mw100=9.5 mw250=5.25           written once, at the end of step 7 of the bring-up; only100: an amplifier that stays at 100 mW
+
+- **The label is in the board, not on it.** One attenuator setting gives 15 to 30 dBm from board to board, so the settings for 100 and 250 mW belong to the board and travel with it. `fly.py --mw 100` looks them up; it refuses less attenuation than the label allows. An empty or
+  damaged label (it carries a check sum) means that nobody has measured this head, and the controller stays at 14 dB.
+- **It stops when the head is too warm**: 85 C at the thermometer. By `sim/plate.py` it reads 75 C with 250 mW on the drawn plate in 40 C air, and 93 to 98 C when an amplifier that is allowed its power reaches its maker's 170 C inside. The FPGA had such a guard for itself and
+  the amplifier, the hottest part of the radar, had none. The log goes on, so the flight is not lost. Computed; the first head will say how far the thermometer really lies below.
+- **One reading in ten seconds.** It is half a millisecond on two wires beside the receivers, and the pause between sweeps is a tenth: so it spoils a sweep, one of nine thousand. The rule was "nothing on the I2C while a sweep runs"; this is its one exception, and what it buys is
+  an amplifier that survives a covered fan.
+
 # The recorder
 
 `dronesar_rec/record.py` writes the digitizer's stream to a file: 25.7 MB/s for two receivers, 1.5 GB a minute, 15 GB for ten minutes of flight. It is meant for a Raspberry Pi 5 on the aircraft. Python's standard library only.

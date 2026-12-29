@@ -13,6 +13,7 @@ what was asked, what it changed, and where the reports are. **Everything is comp
 | the circuit | every part at its data sheet's limits, -40 to +85 C, both ends of the sweep; 400 to 1000 boards drawn at random | [circuit](2026-12-28-circuit.md) |
 | the head's copper | the 5.8 GHz lines as laid, with their pads, in windows, solved in 3D; then each shield whole, with its cover on | [field](2026-12-28-field.md) |
 | the antennas | the panels with the pod, the leads and the aircraft round them; what the boards' makers do not promise | [antenna](2026-12-28-antenna.md) |
+| the promises | every sentence of the plan and the interface that says "the firmware does", held against the code | below, "Promised and not there" |
 | the words | the three tutorials, read by somebody new to them | [tutorials](2026-12-28-tutorials.md) |
 
 ## What changed because of it
@@ -48,6 +49,16 @@ recording from end to end:
 3. The satellite receiver's raw data, which the path to centimetres rests on, are off in its default settings, and its default serial rate cannot carry them. `firmware/dronesar_rec/gnss.py` sets both.
 4. A receiver's record with every second message lost was called complete.
 5. The motion sensor's axes had been taken as if the board lay face up. It hangs face down.
+
+## Promised and not there
+
+Writing [the way from the bench to the first image](../FIRST_FLIGHT.md) step by step, with the command for each step, showed three things that the documents spoke of as done and no code did. A gate cannot see these: every test passed, because nobody had written the test either.
+
+1. **The call sign.** The plan and the rules page both said that the firmware sends it in Morse, as 47 CFR 97.119 asks. Nothing did, and the controller could not have: it lets the amplifier on only inside a sweep. It has a register for a standing carrier now, which the
+   bring-up's steps 7 and 8 also needed without anybody having noticed ([the controller's page](../../gateware/README.md#a-carrier-that-stands-still-the-call-sign-and-the-bench)). Tried on a real FPGA the same morning, without a head.
+2. **The head's thermometer, power detector and memory.** All three are on the board and were read by nobody. Now the board's own power limits stand in its memory, and the sweeps stop at 85 C beside the amplifier ([the firmware's page](../../firmware/README.md#what-the-head-says-of-itself)).
+3. **From RTKLIB to the track.** "Its answer, brought to the picture's axes": by whom? RTKLIB counts GPS time and the recording UTC, 18 s and 90 m of track apart, and nothing afterwards would have complained. `processing/fixes.py` does it, and holds the answer against what the receiver itself
+   wrote into the recording.
 
 ## What is still open, in the order of what it could cost
 

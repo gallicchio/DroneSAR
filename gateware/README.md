@@ -99,7 +99,8 @@ In the controller itself (each found by a test, and fixed):
 | `test/tb_uart.v` | The serial bridge: what is typed and what must come back, wrong lines refused |
 | `test/tb_smoke.v` | The controller alone with the least head there can be; prints the timeline above. Then sweeps are asked for on the switch's spare throw and none may be sent |
 | `test/tb_reset.v` | **A reset at every one of the 2400 clocks of a shortened period**: on the next clock every line is low, the one word that follows comes with the flag down, every register reads as at power-on |
-| `firmware/test/test_sim.py` | **The host's own Python against the design and the models**, through the lines a serial port would carry: wires and registers, sweeps on H and V, a burst, the board's own limits of power (14 dB until they are set, a key to set them, not while sweeps run), the load's rule, the chopper, the spare throw, LOCK lost in a sweep and between sweeps, a quiet host, refused writes, a synthesizer that does not sweep, the head's supply cut in the middle of a sweep. The models count four kinds of breach in the whole run, each expected and checked to be only that: the amplifier taken off at once when LOCK fell (V1), the instant the supply went (V13, V19), and the triggers the test itself sent to a synthesizer it had disabled (V21) |
+| `test/tb_key.v`, `test/prove_key.py` | The carrier that stands still: its walk, its limits, what is refused, LOCK falling under it at forty moments, a reset at sixty; and fourteen planted faults (3 min) |
+| `firmware/test/test_sim.py` | **The host's own Python against the design and the models**, through the lines a serial port would carry: wires and registers, a standing carrier and two letters of Morse, sweeps on H and V, a burst, the board's own limits of power (14 dB until they are set, a key to set them, not while sweeps run), the load's rule, the chopper, the spare throw, LOCK lost in a sweep and between sweeps, a quiet host, refused writes, a synthesizer that does not sweep, the head's supply cut in the middle of a sweep. The models count four kinds of breach in the whole run, each expected and checked to be only that: the amplifier taken off at once when LOCK fell (V1), the instant the supply went (V13, V19), and the triggers the test itself sent to a synthesizer it had disabled (V21) |
 | the same with `ALT` | The models told to read their data sheets the other way wherever those leave it open: read-back on the other edge and lowest bit first, clocks ignored while PLL_LE is high, the last byte acting at its eighth clock, a later and remembered trigger, the ramp started by RAMP_EN |
 
 ## On the bench
@@ -115,6 +116,7 @@ the header, the USB's serial channel. Then, from `firmware/`:
     h.set_limits(5.25)                                     # what step 7 of the bring-up measured on this board; without it 14 dB is the least that is used
     h.start(att_db=31.75, antennas=("load",), sweeps=1)    # one sweep with the amplifier on, into the load
     h.status()
+    h.tune(5787.5e6); h.carrier("load", 5)                 # a carrier that stands still, 5 s into the load at 31.75 dB
 
 LED 0 blinks while the head's clock is missing, and the serial port does not answer then.
 
@@ -128,6 +130,21 @@ have reached 100 mW over the whole sweep and 28 of them 250 mW, where 100 and 83
 - **What the host asks for never matters**: a sweep with less attenuation than the floor is sent with the floor's.
 
 The trade-off: a host that forgets `set_limits` gets a weak radar, not a broken one.
+
+### A carrier that stands still: the call sign, and the bench
+
+47 CFR 97.119 wants the operator's call sign at the end of a transmission and every ten minutes. The plan had promised it in Morse from the start, and on 2026-12-29 a search found no code that did it; worse, the controller could not have: it lets the amplifier
+on only inside a sweep that the synthesizer answers with its flag. The same rule stood in the way of the bring-up, whose steps 7 and 8 ask for a standing carrier. So there is one register more, `KEY`:
+
+- **A carrier for a stated time, 335 ms at most, that ends by itself.** A host that dies in the middle of a dash leaves nothing on the air. To hold a carrier longer it asks again.
+- **It is walked, not switched.** The amplifier's maker wants no signal at its input when it is switched on; and a carrier switched hard clicks far beside its frequency. So the amplifier comes on behind 31.75 dB, and the attenuator goes to its setting a quarter
+  decibel each 41 us (its maker's fastest), 3.6 ms for 22 dB, and home the same way. The part of the power that lies more than 5 kHz off falls from -35 to -54 dB (`sim/key_click.py`). A dot is 67 ms, so nobody hears the edges.
+- **Every rule of the sweeps holds**: the board's own limits, the load's, never on the spare throw, LOCK falling takes the amplifier off without waiting for a clock. It needs a key, as the limits do, and is refused while sweeps run.
+
+The trade-off against the cheaper way, a sweep without a slope chopped into dots by the host: that needs no new logic, but its flag blinks 909 times a second, so the listener hears a buzz with gaps and not a tone, and the host's timing decides when the amplifier goes off.
+Tests: `test/tb_key.v` (with `test/prove_key.py`: fourteen planted faults, each found), `firmware/test/test_sim.py` against the models of the chips, `firmware/test/test_digi.py` over the network, and `firmware/test/test_morse.py`, whose listener shares nothing with the
+sender and reads the letters back by their lengths. **And on a real FPGA, 2026-12-29, 06:47**: that board's board A, with LOCK pulled up and nothing on its sockets, spelled DE N0CALL at 18 words a minute; the amplifier's line, read over the serial port as
+fast as that goes, gave the same letters to the same decoder. What a listener hears of it needs a head.
 
 ### Before there is a head
 
@@ -180,10 +197,8 @@ What it reported, filed here the same hour; the first four were checked again in
 
 ## Not here yet
 
-- **The board's limits read from its own memory.** `Head.set_limits()` is given them by whoever starts the radar; they belong in the head's
-  serial-number memory, which nothing here reads yet (next line).
-- **The I2C to the head's thermometer, slow ADC and serial-number memory.** On the bench a USB adapter or the Raspberry Pi
-  reads them. The rule that nothing moves on I2C during a sweep will be the controller's to keep when it is added.
+- **The I2C to the head's thermometer, slow ADC and memory, on the bench design.** A USB adapter reads them there. With the digitizer they are read
+  since 2026-12-29, and the board's power limits come out of its own memory ([`../firmware/README.md`](../firmware/README.md#what-the-head-says-of-itself)).
 - **Recording.** `sweep_tick`, `sweep_gate`, `sweep_pol` and `sweep_ok` are what a recorder needs from here; the converters and
   what stores their samples are the digitizer's.
 - **A second look at the clock crossing in `clk_watch`** by a tool made for it, and the trigger's delay at a real pin (item 5).

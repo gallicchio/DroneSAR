@@ -143,12 +143,15 @@ high: about -4 dBm at H through the 30 dB attenuator. Then down in steps:
 | 8 dB | 20 dBm | 100 mW |
 | 4 dB | 24 dBm | 250 mW: no further |
 
+The commands (from `firmware/`, `h` as in [the controller's page](../gateware/README.md#on-the-bench)): `h.tune(5787.5e6)`, then `h.carrier("load", 5)` for the first line and `h.carrier("H", 20, att_db=20)` for the others: seconds, and
+decibels. It ends by itself, also when the program dies. The attenuator walks there and back within 4 ms.
+
 **The table is a typical amplifier's.** Its gain is 29.5 to 36 dB by its data sheet, and the oscillator and buffer before it vary too: the same setting can give
 15 to 30 dBm. Go down by what the analyzer shows, a step at a time, and **write down the setting that gives 24 dBm on this board: that, not 4 dB, is where its
 firmware stops**, and 4 dB more than it is what the dummy load takes for long. The amplifier's own detector says the same without an analyzer: the monitor
 converter's input for it reads 0.68 V at 22 dBm and 0.97 V at 28 dBm at the amplifier's pin (its data sheet's curve). **The controller must be told**:
-after every reset it uses 14 dB at least, whatever is asked. `Head.set_limits(14 - n)` opens the way for each step down (sweeps stopped); the last one, with this board's setting for 24 dBm, belongs on the
-board's label and in whatever starts the radar.
+after every reset it uses 14 dB at least, whatever is asked. `Head.set_limits(14 - n)` opens the way for each step down (sweeps stopped); the last one, this board's setting for 24 dBm, and the one
+for 20 dBm go into the board's own memory, where every later flight finds them: `python3 -m dronesar_rec.headboard ADDRESS label number=1 mw100=... mw250=...` once the digitizer is under it (on paper until then), with `only100` for an amplifier that stays at 100 mW (below).
 
 - The second and third harmonics, 11.6 and 17.4 GHz, are above the spectrum analyzer. The 8720ES (to 20 GHz) shows what the low-pass filter takes off there; the harmonics themselves need an
   analyzer that reaches them, borrowed, before anything radiates.
@@ -156,6 +159,7 @@ board's label and in whatever starts the radar.
   0.88 A at 600 mW. **A part whose current steps up by more than 0.42 A when PA_EN rises stays at 100 mW**: write it on the
   board and set its firmware's limit there. At 250 mW, on the drawn plate in 40 C air, a part at 0.45 A comes to 174 C where the maker allows 170; at 100 mW to 152 (`sim/plate.py`; 0.42 A is where
   the same model says 166).
+- **The call sign, into the load and the 30 dB attenuator**: `morse.identify(h, "N0CALL", "H", att_db=14)`. The spectrum analyzer in zero span at 5787.5 MHz shows the letters, 67 ms a dot; read them once against a table, with your own call sign.
 - V lies some 32 dB under H while H transmits, 27 at least: that is the switch's own figure at 6 GHz, and the limit of how pure a polarization this head can send. The thermometer inside the can tells the fan's story; watch it for ten minutes.
 
 **8. Can the transmitter be heard in the receivers?** First the shield frames, all power off ([LAYOUT.md](LAYOUT.md), "Soldering the frames"). Five signal vias stand 0.17 to 0.28 mm from their
@@ -170,7 +174,7 @@ lands with only solder mask over them, so measure to ground **before the frames 
 
 **Does the power amplifier hear itself under its cover?** The transmitter's cover first, before the other two. Under it is a box that rings at about 7.0 GHz by the field solver, where the amplifier still has 16 dB of
 gain; without absorber its own output comes back to it somewhere between 13 dB short of what makes an oscillator and 4 dB more than it takes ([the report](reviews/2026-12-28-field.md), section 3.5). So stick a piece of the absorber sheet, 36 by 23 mm, to
-the inside of that cover, and one to the inside of the receivers'. Then, with loads on both jacks, the 30 dB attenuator before the analyzer, the oscillator standing still at 5787.5 MHz, TX_SEL 01 and the attenuator at 31.75 dB:
+the inside of that cover, and one to the inside of the receivers'. Then, with loads on both jacks, the 30 dB attenuator before the analyzer, the oscillator standing still at 5787.5 MHz, TX_SEL 01 and the attenuator at 31.75 dB (`h.tune(5787.5e6)`, `h.carrier("H", 30)`):
 
 | | look for |
 |---|---|

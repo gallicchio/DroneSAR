@@ -5,7 +5,7 @@
 
 Parts: start (what is on after power-on, the board's address, the small buses, the rails), chain (head on, converters set, every sample of a sweep from the converters' pins to the
 packets), early and late (the same after another start, with faster and slower
-converters), order (refusals, the bench clock, a short), hot, eye (from which delay to which the converters' words are caught)."""
+converters), order (refusals, the bench clock, a short), hot, label (the head's own memory and thermometer), flight (fly.py from switch-on to switch-off), eye (from which delay to which the converters' words are caught)."""
 import concurrent.futures
 import os
 import re
@@ -21,7 +21,7 @@ import ddc_design                                                               
 import fastsim                                                                  # noqa: E402
 import test_core                                                                # noqa: E402
 from dronesar_head import ctrl                                                  # noqa: E402
-from dronesar_rec import digitizer as D, fly, gnss, stream                                 # noqa: E402
+from dronesar_rec import digitizer as D, fly, gnss, headboard, stream                              # noqa: E402
 from dronesar_rec.udpbus import BusError, UdpBus                                # noqa: E402
 from wire import Sock, Wire                                                     # noqa: E402
 
@@ -272,6 +272,30 @@ def part_hot(r):
     return 7
 
 
+def part_label(r):
+    """The head's own memory, thermometer and monitor, over its bus (headboard.py)."""
+    w, d = r.w, r.d
+    d.head(True)
+    b = headboard.HeadBoard(d)
+    need(b.label() is None and b.serial() == "0004A3654321", "an empty memory: %s, %s" % (b.label(), b.serial()))
+    w.x(16, 0x4B10)
+    warm = b.temperature()
+    w.x(16, 0xFFF0)
+    need((warm, b.temperature()) == (75.0625, -0.0625), "the thermometer: %s, %s" % (warm, b.temperature()))
+    need(abs(b.volts("9V") - 5600 * 0.125e-3 * 149.9 / 49.9) < 1e-9 and abs(b.volts("detector") - 0.7) < 1e-9, "the monitor: %.4f" % b.volts("9V"))
+    want = dict(band="C", number=7, mw100=9.5, mw250=5.25, load=9.25, only100=False)
+    need(b.write_label(7, 9.5, 5.25) == want == b.label(), "the label came back as %s" % b.label())
+    need((headboard.least(want), headboard.least(want, 8), headboard.setting(want, 100), headboard.setting(want, 250), headboard.least(None), headboard.least(None, 4)) == (5.25, 8, 9.5, 5.25, None, 4), "what follows from it")
+    weak = dict(want, only100=True)
+    need(headboard.least(weak) == 9.5, "a board that stays at 100 mW")
+    for f in (lambda: headboard.least(want, 5), lambda: headboard.setting(weak, 250), lambda: headboard.setting(want, 500), lambda: headboard.setting(None, 100), lambda: b.write_label(7, 5.25, 9.5), lambda: b.write_label(7, 9.6, 5.25)):
+        refused(f, "a wrong number was taken")
+    d.i2c_write(0x50, 6, 0x0101, D.HEAD_BUS)                                    # two bytes of it damaged: a limit of a quarter decibel
+    w.wait(100e-6)
+    need(b.label() is None and b.serial() == "0004A3654321", "a damaged label is believed: %s" % b.label())
+    return 12
+
+
 def part_flight(r):
     """fly.py from switch-on to switch-off: H and V in turn, the motion sensor's records beside the sweeps, and everything dark at the end."""
     w = r.w
@@ -283,8 +307,16 @@ def part_flight(r):
         w.x(15, (D.RAILS[name][0] == 0x49) << 31 | round((D.RAILS[name][3] or 1.0) / D.RAILS[name][2] / 4.096 * 32768))
         return ask(name)
     f.d.rail = rail
-    f.wake(verify=False, least_db=4)
+    f.d.head(True)
+    f.board.write_label(3, 9.5, 5.25)                                           # as the bring-up left it; the flight is told nothing
+    f.wake(verify=False)
+    need(f.h.limits() == (5.25, 9.25), "the head's own limits: %s" % (f.h.limits(),))
     need(w.x(4) >> 16 == 0 and f.h.status()["transmitted"] == 0, "something was transmitted while it woke")
+    f.h.sleep, was = (lambda s: w.wait(1e-6 if s == 0.001 else max(1e-6, s))), f.h.sleep     # a millisecond is the driver asking whether a word has gone: 280 words
+    f.h.tune = lambda hz: f.h.stop()                                            # the synthesizer stands still between sweeps too; 140 words twice over the simulated network are three minutes
+    fly.morse.elements = lambda text, all=fly.morse.elements: all(text)[:3]     # its first letter: test_morse.py reads the rest
+    f.sign("N0CALL", "H", 31.5, unit_s=0.05e-3)                                 # a thousandth of the real length, one step of the attenuator: the walk is tb_key.v's
+    need(w.x(4) >> 16 == 0 and not f.h.status()["faults"] and f.call, "after the call sign: %s" % f.h.status())
     UdpBus("10.0.0.2", sock=r.rec, timeout=400e-6).write(0x0210, 1)
     f.listen()
     w.wait(2.6e-3)
@@ -294,6 +326,10 @@ def part_flight(r):
     w.wait(2.4e-3)
     s = f.h.status()
     need(s["transmitted"] >= 3 and not s["faults"] and s["att_db"] == 10, "in the middle of it: %s" % s)
+    w.x(16, 0x5400)
+    need(f.warm() == 84.0 and not f.hot and f.h.status()["running"], "84 C is not too warm")
+    w.x(16, 0x5500)
+    need(f.warm() == 85.0 and f.hot and not f.h.status()["running"], "85 C beside the amplifier, and the sweeps go on")
     wrong = f.rest()
     need(not wrong, "at the end: %s" % wrong)
     need(w.x(3) & 0xF == 0 and w.x(4) & 0x1FF == 0, "something is still on")

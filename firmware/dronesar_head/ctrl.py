@@ -17,11 +17,13 @@ from . import lmx2491
 
 ID, CTRL, PERIOD, ATT, T_ON, LOCK_MIN, N_SWEEPS, WDOG = 0x00, 0x04, 0x08, 0x0C, 0x10, 0x14, 0x18, 0x1C
 STATUS, FAULT, SWEEPS, PA_SWEEPS, SKIPPED, T_RISE, T_FALL, SPI_TX, SPI_RX, FLAG_BY = 0x20, 0x24, 0x28, 0x2C, 0x30, 0x34, 0x38, 0x3C, 0x40, 0x44
-T_JITTER, WIRE_ERRS, LIMITS = 0x48, 0x4C, 0x50
+T_JITTER, WIRE_ERRS, LIMITS, KEY = 0x48, 0x4C, 0x50, 0x54
 LIMITS_KEY = 0x4C4D0000                                 # without it the core takes no limits: a stray word must not raise the power
+KEY_KEY = 0x4B450000                                    # nor may one switch a carrier on
+KEY_UNIT = 1024 / 50e6                                  # the carrier's time is counted in these, 14 bits of them: 335 ms at most
 ANTENNA = {"load": 0, "H": 1, "V": 2, "spare": 3}        # TX_SEL1, TX_SEL0 (docs/HEAD_INTERFACE.md)
-FAULTS = ["LOCK fell during a sweep", "no flag came", "the flag rose before the attenuator was set", "the host went quiet (watchdog)",
-          "a setting was refused (written while sweeps ran, or the limits without their key)", "a serial word was refused"]
+FAULTS = ["LOCK fell during a sweep", "no flag came", "the flag rose before the attenuator was set, or under a standing carrier", "the host went quiet (watchdog)",
+          "a setting was refused (written while sweeps ran, the limits without their key, or a carrier that may not be)", "a serial word was refused"]
 CLOCK = 50e6
 
 
@@ -188,6 +190,46 @@ class Head:
         """The host is still here: without this every `watchdog` sweeps the amplifier stays off. It arms nothing: a burst
         that has ended stays ended."""
         self.bus.write(WDOG, self.watchdog)
+
+    # ------------------------------------------------------------ a carrier that stands still
+    def wait_for_lock(self, seconds=0.1):
+        for _ in range(100):
+            if self.bus.read(STATUS) & (1 << 20):            # LOCK, and long enough
+                return
+            self.sleep(seconds / 100)
+        raise HeadError("the synthesizer does not lock")
+
+    def carrier(self, antenna="load", seconds=0.1, att_db=31.75):
+        """The amplifier on, the oscillator standing where tune() left it, for so long; returns when it is off again. For a bench (docs/BRINGUP.md, steps 7 and 8) and for
+        a call sign (morse.py). The core walks the attenuator there and back a quarter decibel at a time, and ends the carrier by itself: a longer one than 335 ms is asked for again
+        and again, so that it goes out if this program does."""
+        q = round(att_db * 4)
+        if not 0 <= q <= 127 or abs(q - att_db * 4) > 1e-9:
+            raise HeadError("the attenuator has steps of 0.25 dB from 0 to 31.75")
+        if ANTENNA[antenna] == 3:
+            raise HeadError("the spare throw ends in a sixteenth of a watt: nothing is transmitted into it")
+        f = self.bus.read(FAULT)
+        if f:
+            raise HeadError("faults stand: %s. clear_faults() once they are understood" % self.faults(f))
+        self.bus.write(ATT, q)
+        left, longest, renew = seconds, 0x3FFF * KEY_UNIT, 0.15
+        while True:
+            now = min(left, longest)
+            self.bus.write(KEY, KEY_KEY | ANTENNA[antenna] << 14 | max(1, round(now / KEY_UNIT)))
+            part = left if left <= longest else renew        # asked for again while more than half of it is left
+            self.sleep(part / 2)
+            v, f = self.bus.read(STATUS), self.bus.read(FAULT)
+            if f or not v & 4 or (v >> 3) & 3 != ANTENNA[antenna]:
+                raise HeadError("the carrier is not on: %s" % (", ".join(self.faults(f)) or "no fault is named; are sweeps running, or is LOCK low?"))
+            self.sleep(part / 2)
+            left -= part
+            if left <= 0:
+                break
+        for _ in range(200):                                 # the attenuator's way home: up to 5 ms
+            if not self.bus.read(KEY) & (1 << 15):
+                return
+            self.sleep(0.0002)
+        raise HeadError("the carrier did not end")
 
     def stop(self):
         """No more sweeps; the one that is being transmitted is finished properly. Returns when the core has come to rest."""

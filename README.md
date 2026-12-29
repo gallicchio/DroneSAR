@@ -965,7 +965,7 @@ The top copper and the sweeping loop, which stood here, are now [the third](#how
 | **Antennas** | a panel of four patches drawn and solved, and two of them side by side; not ordered ([docs/ANTENNA.md](docs/ANTENNA.md)) |
 | **DroneSAR-X**, a head for 10 GHz | a plan and candidate parts ([docs/XBAND.md](docs/XBAND.md)) |
 | **The pod** that carries it all | drawn, checked for clashes, not printed ([docs/MECHANICS.md](docs/MECHANICS.md)) |
-| **Flight** | first on a Tarot X6, once it works on the bench and on the ground |
+| **Flight** | first on a Tarot X6, once it works on the bench and on the ground: [six outings, from listening only to a picture on a map](docs/FIRST_FLIGHT.md) |
 
 ## Find your way
 
@@ -987,7 +987,8 @@ The top copper and the sweeping loop, which stood here, are now [the third](#how
 
 It is a radar, and no unlicensed rule in the United States covers one like it on an aircraft. It is designed for the US amateur 5 cm band, to be operated by a
 licensed amateur, with one question about that still to be confirmed, or under an experimental licence.
-[docs/reference/REGULATORY.md](docs/reference/REGULATORY.md) has the position and its sources. Work on the bench goes into cables and loads. If
+[docs/reference/REGULATORY.md](docs/reference/REGULATORY.md) has the position and its sources. Work on the bench goes into cables and loads. Over
+the air it says who it is: it stops sweeping, stands still at 5787.5 MHz and spells its operator's call sign in Morse, as the rules ask of every amateur station. If
 you build one, the rules where you are, are yours to check.
 
 ## Where it comes from

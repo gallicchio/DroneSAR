@@ -18,6 +18,10 @@
 //   - to go on transmitting when the host has gone quiet (WDOG sweeps without a write of WDOG);
 //   - to keep the amplifier on when the synthesizer does not answer the trigger with its flag within FLAG_BY.
 //
+// And one thing between sweeps: a carrier that stands still, for a call sign in Morse and for the bench (KEY). The amplifier comes on at
+// 31.75 dB, the attenuator then walks to its setting a quarter decibel at a time (41 us each, 4 ms for 24 dB), and back again before the
+// amplifier goes off: a carrier switched hard would click over the whole band. It ends by itself; to hold it, a host writes KEY again.
+//
 // At reset every output is low, which is the head's own resting state: amplifier off, switch on the dummy load, latches low.
 //
 // Registers (32 bits, one clock to write, the answer one clock after the address):
@@ -45,6 +49,10 @@
 //                     its bring-up (step 7). After a reset both are 56 (14 dB: the strongest board the data sheets allow then sends
 //                     about 0.2 W). A write counts only with 31:16 = 4C4D and not while running (fault 4): a stray word must not
 //                     raise the power
+//   54 KEY       rw   the carrier on for 13:0 times 20.48 us (at most 335 ms) into antenna 15:14 (0 load, 1 H, 2 V), with 31:16 = 4B45.
+//                     Again while it is on: that long from now. Refused (fault 4) while sweeps run, with a fault standing, without LOCK,
+//                     on the spare throw, and into another antenna than the one it is on. LIMITS hold here too, on the load always
+//                     the load's. A write of CTRL without ARM ends it. Read: 15 it is on or coming or going, 13:0 what is left
 //   4C WIRE_ERRS r    attenuator words since RUN that the synthesizer did not answer with 0x18 on MISO (each is a read of its register 0)
 //   48 T_JITTER  r    sweeps since RUN whose flag rose at another clock than the sweep before: the trigger is being taken at the
 //                     edge of the synthesizer's own clock, and should be moved (a delay at the pin)
@@ -89,7 +97,8 @@ module head_ctrl #(
     localparam QUIET   = 150;        // 1.6 us of settling and 1 us of quiet before the amplifier is switched (its maker's rule)
     localparam ATT_MAX = 7'd127;     // 31.75 dB
     localparam ATT_UNKNOWN = 7'd56;  // 14 dB: both limits of a board that nobody has measured
-    localparam [15:0] LIMITS_KEY = 16'h4C4D;
+    localparam [15:0] LIMITS_KEY = 16'h4C4D, KEY_KEY = 16'h4B45;
+    localparam KEY_STEP = 11'd2047;  // 41 us from one attenuator word to the next: its maker allows 25 kHz
     localparam LOAD_REST = 5'd16;    // sweeps of rest after one on the load with less than its limit
     localparam T_ON_MIN = 16'd400;   // 8 us: 1 us, the word (3.1 us), the settling (1.6 us), and room
     localparam PERIOD_MIN = 24'd2048;
@@ -144,7 +153,9 @@ module head_ctrl #(
 
     // ---------------------------------------------------------------- the amplifier's line
     // Cleared without waiting for a clock when LOCK is low while the flag is high: the pins themselves, not their synchronized copies.
-    wire kill = ramp_flag & ~lock;
+    // (With a standing carrier the flag is down, and `holding` stands for it.)
+    reg  holding;
+    wire kill = (ramp_flag | holding) & ~lock;
     reg  pa_r, pa_set, pa_clr;
     always @(posedge clk or posedge kill)
         if (kill)               pa_r <= 1'b0;
@@ -154,7 +165,7 @@ module head_ctrl #(
 
     // ---------------------------------------------------------------- the sweep
     localparam P_INIT = 0, P_INIT_W = 1, P_OFF = 2, P_ON_1US = 3, P_ATT_SET = 4, P_SETTLE = 5, P_ON = 6, P_BLANK_ATT = 7,
-               P_BLANK_WAIT = 8, P_OFF_WAIT = 9, P_EMERG = 10, P_EMERG_W = 11, P_EMERG_ATT = 12;
+               P_BLANK_WAIT = 8, P_OFF_WAIT = 9, P_EMERG = 10, P_EMERG_W = 11, P_EMERG_ATT = 12, P_KEY = 13;
     reg [3:0]  state;
     reg [15:0] cnt;
     reg [6:0]  att_now;
@@ -165,12 +176,19 @@ module head_ctrl #(
     reg [4:0]  load_rest;
     reg [6:0]  chop, sel_hold;
     reg [5:0]  trig_cnt;
+    reg        key_on;                            // a carrier is asked for, on, or going
+    reg [1:0]  key_ant;
+    reg [23:0] key_left;                          // clocks
+    reg [10:0] key_div;
+    reg [6:0]  key_att;
+    reg [10:0] sel_gap;                           // since the transmit switch last moved
 
     wire [6:0] att_eff   = (att < att_min) ? att_min : att;
     // where the transmit switch should stand while the amplifier is off: on the load unless sweeps are to be transmitted
-    wire [1:0] pol_want  = (running & arm) ? ((alt & which) ? pol_b : pol_a) : 2'b00;
+    wire [1:0] pol_want  = key_on ? key_ant : (running & arm) ? ((alt & which) ? pol_b : pol_a) : 2'b00;
+    wire [6:0] att_key   = (key_left == 24'd0) ? ATT_MAX : (key_ant == 2'b00 && att_eff < att_load) ? att_load : att_eff;      // where a standing carrier's attenuator walks to
     wire       pa_wanted = (state == P_ON_1US) | (state == P_ATT_SET) | (state == P_SETTLE) | (state == P_ON) |
-                           (state == P_BLANK_ATT) | (state == P_BLANK_WAIT);
+                           (state == P_BLANK_ATT) | (state == P_BLANK_WAIT) | (state == P_KEY);
     wire       at_on     = running & (period > {8'd0, t_on}) & (t == period - {8'd0, t_on});
     wire       load_low  = (tx_sel == 2'b00) & (att_eff < att_load);
     wire       wrap      = (t == period - 24'd1);
@@ -196,6 +214,7 @@ module head_ctrl #(
         load_rest <= 5'd0; chop <= 7'd0; chop_on <= 1'b0; cal_now <= 1'b0; cal_chop <= 1'b0; ramp_trig <= 1'b0; tx_sel <= 2'b00; sel_hold <= 7'd0; trig_cnt <= 6'd0;
         spi_start <= 1'b0; spi_word <= 24'd0; spi_le_att <= 1'b0; pa_set <= 1'b0; pa_clr <= 1'b0;
         sweep_tick <= 1'b0; sweep_pol <= 2'b00; sweep_ok <= 1'b0;
+        key_on <= 1'b0; key_ant <= 2'b00; key_left <= 24'd0; key_div <= 11'd0; key_att <= ATT_MAX; holding <= 1'b0; sel_gap <= 11'd0;
     end else begin
         spi_start <= 1'b0; pa_set <= 1'b0; pa_clr <= 1'b0; sweep_tick <= 1'b0;
 
@@ -219,7 +238,7 @@ module head_ctrl #(
             end
         end else begin
             t <= 24'd0;
-            if (run && period_ok && state == P_OFF && !spi_busy && !spi_start) begin     // not while a word of the host's is on the wires
+            if (run && period_ok && state == P_OFF && !spi_busy && !spi_start && !key_on) begin     // not while a word of the host's is on the wires
                 running <= 1'b1; which <= 1'b1; t <= period - 24'd1;      // the first trigger comes on the next clock; its sweep is
                 rise_seen <= 1'b0; jitter <= 16'd0; wire_errs <= 16'd0;
                 sel_hold <= US;                                           // never sent, and the one after it has antenna A. (The
@@ -249,6 +268,7 @@ module head_ctrl #(
         end
 
         if (cnt != 0) cnt <= cnt - 16'd1;
+        if (sel_gap != 0) sel_gap <= sel_gap - 11'd1;
 
         case (state)
             P_INIT: if (flag_s) cnt <= QUIET_WIRES;
@@ -261,13 +281,19 @@ module head_ctrl #(
                 // the switch moves only here, with the amplifier off for 1 us already, and then rests 1 us before it may move again
                 // or the amplifier may come on
                 if (sel_hold != 0) sel_hold <= sel_hold - 7'd1;
-                else if (tx_sel != pol_want) begin tx_sel <= pol_want; sel_hold <= US; end
+                // (nor twice within 41 us: its maker allows 25 kHz, and a stop and a start, or two dots, can come close together)
+                else if (tx_sel != pol_want && sel_gap == 0) begin tx_sel <= pol_want; sel_hold <= US; sel_gap <= KEY_STEP; end
                 if (at_on && go) begin
                     pa_set <= 1'b1; seen_flag <= 1'b0; cnt <= US; state <= P_ON_1US; cal_now <= cal;
                     if (load_low) load_rest <= LOAD_REST;
                 end
+                if (key_on) begin
+                    if (key_left == 0 || !lock_ok || fault != 0) key_on <= 1'b0;                     // ended, or LOCK went, before it began
+                    else if (tx_sel == key_ant && sel_hold == 0) begin pa_set <= 1'b1; cnt <= US; state <= P_ON_1US; key_div <= KEY_STEP; end
+                end
             end
-            P_ON_1US: if (cnt == 0) begin
+            P_ON_1US: if (cnt == 0 && key_on) begin holding <= 1'b1; state <= P_KEY; end
+            else if (cnt == 0) begin
                 spi_word <= att_word(att_eff); spi_le_att <= 1'b1; spi_start <= 1'b1; state <= P_ATT_SET;
             end
             P_ATT_SET: if (spi_done) begin att_now <= att_eff; cnt <= SETTLE; state <= P_SETTLE; end
@@ -281,9 +307,23 @@ module head_ctrl #(
                     spi_word <= att_word(ATT_MAX); spi_le_att <= 1'b1; spi_start <= 1'b1; state <= P_BLANK_ATT;
                 end else if (at_on) begin fault[1] <= 1'b1; state <= P_EMERG; end     // it came and never went
             end
+            // the carrier: its attenuator walks to where it should stand, and home again when the time is over
+            P_KEY: begin
+                if (key_left != 0) key_left <= key_left - 24'd1;
+                if (key_div != 0) key_div <= key_div - 11'd1;
+                if (spi_done) att_now <= key_att;
+                if (flag_s) begin fault[2] <= 1'b1; holding <= 1'b0; state <= P_EMERG; end           // the synthesizer is sweeping: this is no carrier
+                else if (key_div == 0 && !spi_busy && !spi_start) begin
+                    if (att_now != att_key) begin
+                        key_att <= (att_now > att_key) ? att_now - 7'd1 : att_now + 7'd1;
+                        spi_word <= att_word((att_now > att_key) ? att_now - 7'd1 : att_now + 7'd1); spi_le_att <= 1'b1; spi_start <= 1'b1; key_div <= KEY_STEP;
+                    end else if (key_left == 0) begin holding <= 1'b0; cnt <= QUIET; state <= P_BLANK_WAIT; end      // home, and 41 us have passed
+                end
+            end
             P_BLANK_ATT: if (spi_done) begin att_now <= ATT_MAX; cnt <= QUIET; state <= P_BLANK_WAIT; end
             P_BLANK_WAIT: if (cnt == 0) begin pa_clr <= 1'b1; cnt <= US; state <= P_OFF_WAIT; end
-            P_OFF_WAIT: if (cnt == 0) begin
+            P_OFF_WAIT: if (cnt == 0 && key_on) begin key_on <= 1'b0; state <= P_OFF; end
+            else if (cnt == 0) begin
                 pa_sweeps <= pa_sweeps + 32'd1; sweep_ok <= 1'b0;
                 if (n_sweeps != 0) begin
                     if (burst_left <= 16'd1) begin arm <= 1'b0; burst_left <= 16'd0; end
@@ -293,7 +333,7 @@ module head_ctrl #(
             end
             // something went wrong with the amplifier on: off at once, then tidy up when the wires may be used
             // (no trigger is given meanwhile: the flag must stay down for the word, and a sweep with nothing in it is no sweep)
-            P_EMERG: begin pa_clr <= 1'b1; arm <= 1'b0; sweep_ok <= 1'b0; cnt <= QUIET_WIRES; state <= P_EMERG_W; end
+            P_EMERG: begin pa_clr <= 1'b1; arm <= 1'b0; sweep_ok <= 1'b0; key_on <= 1'b0; key_left <= 24'd0; holding <= 1'b0; cnt <= QUIET_WIRES; state <= P_EMERG_W; end
             P_EMERG_W: if (flag_s) cnt <= QUIET_WIRES;
             else if (cnt == 0 && !spi_busy) begin
                 spi_word <= att_word(ATT_MAX); spi_le_att <= 1'b1; spi_start <= 1'b1; state <= P_EMERG_ATT;
@@ -307,7 +347,7 @@ module head_ctrl #(
         // the flag rose before the attenuator was at its setting: this sweep is not what it claims to be
         if (flag_rose && (state == P_ON_1US || state == P_ATT_SET || state == P_SETTLE)) fault[2] <= 1'b1;
         // the amplifier's line was cleared by the pins (LOCK fell in a sweep), or the synchronized copies say the same
-        if (pa_wanted && state != P_ON_1US && (!pa_r || (flag_s && !lock_s))) begin
+        if (pa_wanted && state != P_ON_1US && (!pa_r || ((flag_s || holding) && !lock_s))) begin
             fault[0] <= 1'b1; state <= P_EMERG;
         end
 
@@ -318,6 +358,7 @@ module head_ctrl #(
                 if (bus_wdata[0] && !period_ok) fault[4] <= 1'b1;
                 pol_a <= bus_wdata[5:4]; pol_b <= bus_wdata[7:6];
                 if (bus_wdata[1]) begin wd_left <= wdog; if (!arm) burst_left <= n_sweeps; end
+                else key_left <= 24'd0;
             end
             8'h08: if (running) fault[4] <= 1'b1; else period <= bus_wdata[23:0];
             8'h0C: att <= bus_wdata[6:0];
@@ -327,9 +368,12 @@ module head_ctrl #(
             8'h1C: begin wdog <= bus_wdata[15:0]; wd_left <= bus_wdata[15:0]; end      // "the host is still here"
             8'h24: fault <= fault & ~bus_wdata[5:0];
             8'h44: if (running) fault[4] <= 1'b1; else flag_by <= bus_wdata[15:0];
-            8'h50: if (running || run || state != P_OFF || bus_wdata[31:16] != LIMITS_KEY) fault[4] <= 1'b1;
+            8'h50: if (running || run || key_on || state != P_OFF || bus_wdata[31:16] != LIMITS_KEY) fault[4] <= 1'b1;
                    else begin att_min <= bus_wdata[6:0]; att_load <= bus_wdata[14:8]; end
-            8'h3C: if (running || run || spi_busy || state != P_OFF) fault[5] <= 1'b1;
+            8'h54: if (bus_wdata[31:16] != KEY_KEY || running || run || fault != 0 || !lock_ok || bus_wdata[15:14] == 2'b11 || spi_busy && !key_on
+                       || !(key_on ? (key_ant == bus_wdata[15:14] && key_left != 0) : state == P_OFF)) fault[4] <= 1'b1;
+                   else begin key_on <= 1'b1; key_ant <= bus_wdata[15:14]; key_left <= {bus_wdata[13:0], 10'd0}; end
+            8'h3C: if (running || run || key_on || spi_busy || state != P_OFF) fault[5] <= 1'b1;
                    else begin spi_word <= bus_wdata[23:0]; spi_le_att <= 1'b0; spi_start <= 1'b1; spi_seen <= 1'b0; end
             default: ;
         endcase
@@ -360,6 +404,7 @@ module head_ctrl #(
         8'h48: bus_rdata <= {16'd0, jitter};
         8'h4C: bus_rdata <= {16'd0, wire_errs};
         8'h50: bus_rdata <= {17'd0, att_load, 1'b0, att_min};
+        8'h54: bus_rdata <= {16'd0, key_on, 1'b0, key_left[23:10]};
         default: bus_rdata <= 32'd0;
     endcase
 endmodule

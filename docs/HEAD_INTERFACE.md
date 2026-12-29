@@ -132,7 +132,7 @@ for a low and 2.64 V or more for a high (0.2 and 0.8 of its supply, data sheet p
   setting that is flown.)
 - MISO, RAMP_FLAG and LOCK leave through 100 ohm. **They float until the synthesizer has been programmed** (its four multiplexed pins wake
   tri-stated): give the FPGA's three inputs pull-downs, and do not believe LOCK before the registers are written.
-- **Nothing on the serial wires or the I2C while a sweep runs.** Their edges would be in the echoes.
+- **Nothing on the serial wires or the I2C while a sweep runs.** Their edges would be in the echoes. (One exception: the thermometer, once in ten seconds, spoils one sweep of nine thousand; `firmware/dronesar_rec/headboard.py`.)
 
 **Two chips on one pair of serial wires.** The synthesizer has no chip select: with PLL_LE low it takes every clock as its own, and after a
 full word it goes on writing into its next lower register. Its data sheet does not say what clocks do while PLL_LE is high. So an attenuator
@@ -197,6 +197,9 @@ register table, read from the data sheet and not yet tried on a part. None of th
 **Never less attenuation than gives 250 mW on this very board.** That is the most this radar is meant to use: 4 dB on a typical board, anything from 0 to 14 on others. At 0 dB a typical amplifier could ask its
 regulator for the whole 1 A that is guaranteed. The controller's logic enforces it with a register that each board's bring-up fills (`LIMITS`, `gateware/rtl/head_ctrl.v`); until it is filled the least is 14 dB.
 
+**A carrier that stands still** is the one thing sent between sweeps: a call sign in Morse, and the bench's steps 7 and 8. The controller's register `KEY` asks for it (2026-12-29): the amplifier comes on at 31.75 dB, the attenuator walks to its setting a
+quarter decibel each 41 us and back again before the amplifier goes off, and it ends by itself after 335 ms at most unless it is asked for again. The limits above hold; LOCK falling takes the amplifier off at once, as in a sweep.
+
 ### What the controller's logic must also do
 
 Found on 2026-12-24 by writing that logic ([`gateware/`](../gateware/README.md)) and running it against models of the head's chips,
@@ -227,7 +230,9 @@ before any board. Each is a rule for whatever stands behind the head; none chang
   and counted, so the load carries a sixteenth of what the same setting would put into it without a pause.
 - **The antenna follows the count of triggers**, A and B in turn, whether or not a sweep is sent.
 - I2C has its 4.7 k pull-ups on the head: 0x48 thermometer, 0x49 slow ADC, 0x50 serial number and **128 bytes** for calibration (addresses 0x00 to 0x7F;
-  the upper half of the memory is read-only and ends in the serial number: its data sheet, 6.3).
+  the upper half of the memory is read-only and ends in the serial number: its data sheet, 6.3). **Its first sixteen bytes are the board's label** (2026-12-29): `DS`, version 1, the band's letter, the board's number (two bytes, high first), the attenuator's
+  settings in quarter decibels for 100 mW, for 250 mW and the least on the dummy load, a byte whose lowest bit says "stays at 100 mW", four empty, and a CRC-16 (CCITT, from FFFF) of the fourteen before it.
+- **85 C at the thermometer: stop sending.** It reads 93 to 98 C when an allowed amplifier reaches 170 C inside, by `sim/plate.py`.
 - **The slow ADC is set to its +-4.096 V range and to single inputs against ground** before it is believed: it wakes at +-2.048 V measuring input 0 against
   input 1, and two of its inputs (a third of the tuning voltage and a third of the 9 V rail) reach 3.0 V.
 

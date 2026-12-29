@@ -365,8 +365,10 @@ Not legal advice; what is called "our reading" is to be confirmed by Jason as li
   bandwidth. Weeks to months. The hardware is the same.
 - **What Part 97 asks of the design.**
   - The sweep, its retrace included, stays inside the band: 5 MHz guards and a blanked PA.
-  - The call sign every ten minutes and at the end (97.119): the firmware keys the carrier
-    in Morse at a fixed in-band frequency. The call sign is a setting, not in the source.
+  - The call sign every ten minutes and at the end (97.119): the head's own transmitter
+    sends it in Morse at 5787.5 MHz, 18 words a minute, before the first sweep and after the
+    last (`firmware/dronesar_head/morse.py`, simulated, 2026-12-29; until then this line
+    promised what no code did). The call sign is typed, not in the source.
   - The least power that does the job (97.313): a step attenuator, and the detector to
     report it.
   - Spurious emissions as low as practicable (97.307): a low-pass after the PA.
@@ -402,7 +404,7 @@ Not legal advice; what is called "our reading" is to be confirmed by Jason as li
 | 4 | **DroneSAR-D rev A** and the recorder software | Two receivers stream to disk with GNSS time on every sweep |
 | 4b (named 2026-12-26; **met on a model, 2026-12-28**: [`processing/`](processing/README.md), `python3 processing/test_roundtrip.py`. **The track from the receiver and the motion sensor, and autofocus: tried on a model, 2026-12-29** (0.9 mm with a base station, 0.2 to 0.5 mm after autofocus where something stands on the ground: [the drone's path](processing/README.md#the-drones-path)). **The whole way in one piece, a flight in wind to a recording to a track to a picture, with nothing else handed over: 2026-12-29**, `python3 processing/flown.py`; it found five faults that every earlier test had passed. Not yet: torchbp; a real recording) | **From a recording to an image**: a reader that takes `dronesar_rec`'s file, its triggers' times and the GNSS and motion records, and gives range profiles with a position each to the back-projection that the tutorial already has (`tutorial/radar.py`, torchbp). The pieces are joined | The tutorial's simulated farm, written out in the recorder's own format, comes back as the tutorial's image. It needs no hardware |
 | 5 | Ground SAR: a cart, a car or a rail, with RTK | A focused image with corner reflectors where they were put |
-| 6 | Flight on the X6: stripmap, then quad-pol | An image that matches the map |
+| 6 ([the way there, in six outings](docs/FIRST_FLIGHT.md)) | Flight on the X6: stripmap, then quad-pol | An image that matches the map |
 | 7 | Polarimetric calibration, interferometry, our own antennas, a smaller airframe, an X-band head | |
 
 Stages 3 and 5 are each a complete lab for a class.

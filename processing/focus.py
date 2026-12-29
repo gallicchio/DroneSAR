@@ -5,7 +5,8 @@
 
 RECORDING   what firmware/dronesar_rec/record.py wrote
 TRACK       where the antennas were: lines of "seconds of the UTC day, x, y, z" in metres, x along the flight, y across it toward the scene, z up (reader.load_track)
-IMAGE.npz   img[channel, y, x] complex, in root-watts at the antenna jack with the antennas' gains taken off (as tutorial/radar.py's `image`), x, y, names
+IMAGE.npz   img[channel, y, x] complex, in root-watts at the antenna jack with the antennas' gains taken off (as tutorial/radar.py's `image`), x, y (from `across`), names, across
+            On a map: fixes.py map
 across      how far across the track the picture's middle lies, m (the tutorial's farm: 279.106); half: half its size along and across; step: its grid
 sweep       plan: 5655 to 5920 MHz in 1 ms, the round numbers; registers: what the synthesizer's registers make, 264.943 MHz in 1 ms
 fill        how many sweeps in a row, lost with a packet, are put back from their neighbours (1; 0: none)
@@ -104,7 +105,7 @@ def main(argv):
         np.savez(opt["profiles"], **out)
         print("%s: %s, %d sweeps of %d distances each" % (opt["profiles"], ", ".join(names), *keep[names[0]][0].shape))
     img = img.reshape(len(names), len(y), len(x))
-    np.savez(words[2], img=img.astype(np.complex64), x=x, y=y, names=np.array(names), sweep=ramp.name)
+    np.savez(words[2], img=img.astype(np.complex64), x=x, y=y, names=np.array(names), sweep=ramp.name, across=float(opt.get("across", R.Y0)))
     print("%s: %s, %d by %d points, %.0f s" % (words[2], ", ".join(names), len(x), len(y), time.time() - t))
     if "png" in flags:
         import matplotlib

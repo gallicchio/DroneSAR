@@ -13,7 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.dirname(HERE))
 sys.path.insert(0, HERE)
-from dronesar_head import ctrl, lmx2491            # noqa: E402
+from dronesar_head import ctrl, lmx2491, morse     # noqa: E402
 from dronesar_head.ctrl import Head, HeadError     # noqa: E402
 from simbus import SimBus                          # noqa: E402
 
@@ -88,11 +88,43 @@ def main():
         check("at rest at the start frequency", round(bus.peek()["mhz"], 3), round(sweep.start_hz() / 1e6, 3))
         check("no rule broken so far", new_breaches(), {})
 
+        step("a carrier that stands still, and the call sign's keying")
+        h.tune(morse.MID_BAND)
+        h.wait_for_lock()
+        look = []
+
+        def watched(s):                                       # time passes in small pieces, and the amplifier is looked at after each
+            while s > 0:
+                bus.wait(min(s, 120e-6))
+                p = bus.peek()
+                look.append((p["pa_on"], p["att_qdb"], p["tx_throw"], round(p["mhz"], 1)))
+                s -= 120e-6
+        h.sleep = watched
+        h.carrier("H", 5e-3, 24)
+        on = [x for x in look if x[0]]
+        check("into H at 24 dB, in mid-band, for about 5 ms and the way home", (len(on) * 0.12, {x[2:] for x in on}, min(x[1] for x in on)),
+              lambda v: 5.0 < v[0] < 7.2 and v[1] == {(1, 5787.5)} and v[2] == 96)
+        look.clear()
+        morse.send(h, "AN", "V", 28, 1.6e-3)                  # dot dash, dash dot: units of 1.6 ms and not 67
+        marks = "".join("1" if x[0] else "0" for x in look).split("0")
+        marks = [len(m) for m in marks if m]
+        check("the letters A and N come out as short long, long short", [m > 1.6 * min(marks) for m in marks], [False, True, True, False])
+        h.sleep = bus.wait
+        check("off afterwards, the switch on the load, 31.75 dB", tuple(h.status()[k] for k in ("pa_en", "tx_sel", "att_db", "faults")), (0, 0, 31.75, []))
+        h.start(att_db=20, antennas=("H",), armed=False)      # triggers only
+        bus.write(ctrl.KEY, ctrl.KEY_KEY | 1 << 14 | 200)
+        check("no carrier while sweeps run", (h.status()["faults"], h.status()["pa_en"]), ([ctrl.FAULTS[4]], 0))
+        h.stop()
+        h.clear_faults()
+        check("no rule broken but the triggers that a standing synthesizer does not wait for", set(new_breaches()) <= {21})
+        h.program()
+
         step("sweeps, H and V in turn, 8 dB")
+        n0 = h.status()["sweeps"]
         h.start(att_db=8, antennas=("H", "V"))
         bus.wait(6.3 * PERIOD)
         st = h.status()
-        check("sweeps given and all but the first transmitted", (st["sweeps"], st["transmitted"], st["skipped"], st["faults"]),
+        check("sweeps given and all but the first transmitted", (st["sweeps"] - n0, st["transmitted"], st["skipped"], st["faults"]),
               lambda v: v[0] in (6, 7) and v[0] - 2 <= v[1] <= v[0] - 1 and v[2:] == (0, []))
         check("the flag rises 20 us after the trigger and falls at 1000", (round(st["flag_rise_us"]), round(st["flag_fall_us"])), (20, 1000))
         print("   flag seen %.2f us after the trigger, gone at %.2f us; trigger jitter count %d"

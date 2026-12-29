@@ -23,6 +23,8 @@ sys.path.insert(0, HERE)
 from dronesar_head import ctrl                              # noqa: E402
 from dronesar_head.ctrl import Head, HeadError, UartBus     # noqa: E402
 from simbus import SimBus                                   # noqa: E402
+from dronesar_head import morse                             # noqa: E402
+import test_morse                                           # noqa: E402
 
 LOCK = "lock" in sys.argv[2:]
 fails = []
@@ -182,6 +184,44 @@ def main():
         h.stop()
         h.clear_faults()
         check("at rest again", {k: h.status()[k] for k in ("pa_en", "tx_sel", "running", "att_db")}, dict(pa_en=0, tx_sel=0, running=0, att_db=31.75))
+
+        print("-- a carrier that stands still" + (", keyed with a call sign" if LOCK else ""))
+        if not LOCK:
+            bus.write(ctrl.KEY, ctrl.KEY_KEY | 1 << 14 | 1000)
+            check("refused without LOCK, the amplifier off", (h.status()["pa_en"], h.status()["faults"]), (0, [ctrl.FAULTS[4]]))
+            h.clear_faults()
+        else:
+            seen, now = [], [0.0]                            # the state of the amplifier's line as the design itself reports it, over and over
+
+            def watched(s):
+                end = now[0] + s if bus.sim else time.monotonic() + s
+                while True:
+                    a = now[0] if bus.sim else time.monotonic()
+                    if a >= end:
+                        return
+                    v = bus.read(ctrl.STATUS)
+                    b = a if bus.sim else time.monotonic()
+                    seen.append(((a + b) / 2, v >> 2 & 1, v >> 3 & 3, v >> 8 & 127))
+                    if bus.sim:
+                        bus.wait(20e-6)
+                        now[0] += 45e-6                      # and the 25 us that the asking takes at the simulated port's speed
+            h.sleep = watched
+            watched(1e-3)                                    # silence first: a mark begins with a change
+            morse.send(h, "AN" if bus.sim else "DE N0CALL", "H", 14 if not bus.sim else 31, 1.5e-3 if bus.sim else morse.unit(18))
+            watched(1e-3)
+            h.sleep = bus.wait
+            marks = []
+            for (t0, on0, _, _), (t1, on1, _, _) in zip(seen, seen[1:]):
+                if on1 and not on0:
+                    marks.append([(t0 + t1) / 2, None])
+                elif on0 and not on1 and marks:
+                    marks[-1][1] = (t0 + t1) / 2
+            heard, u = test_morse.listen(marks)
+            check("read back from the amplifier's line by another decoder: %r, a dot of %.1f ms" % (heard, 1e3 * u), heard, "AN" if bus.sim else "DE N0CALL")
+            check("into H and nowhere else, never under the limit; the attenuator walked through %d settings" % len({q for _, on, _, q in seen if on}),
+                  ({k for _, on, k, _ in seen if on}, min(q for _, on, _, q in seen if on)), ({1}, 4 * 31 if bus.sim else 4 * 14))
+            st = h.status()
+            check("and at rest again", (st["pa_en"], st["tx_sel"], st["att_db"], st["faults"]), (0, 0, 31.75, []))
     finally:
         bus.close()
     print("try_board: " + ("all ok" if not fails else "%d FAILED" % len(fails)))

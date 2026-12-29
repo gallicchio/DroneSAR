@@ -118,8 +118,8 @@ conventional licence for the field site in parallel.
 
 | rule | requirement | consequence |
 |---|---|---|
-| 97.119(a), (b) | Call sign at the end of each communication and at least every 10 minutes, by CW (20 words a minute at most from an automatic keyer), phone, or the digital code in use | The firmware keys the carrier in Morse at a fixed in-band frequency. The call sign is a setting |
-| 97.307(b) | Emissions confined to the band | 5 MHz guards; PA blanked during retrace and settling |
+| 97.119(a), (b) | Call sign at the end of each communication and at least every 10 minutes, by CW (20 words a minute at most from an automatic keyer), phone, or the digital code in use | The head keys its own carrier at 5787.5 MHz, 18 words a minute, before the first sweep and after the last; `fly.py` refuses an antenna without `--call`, and more than nine minutes in one recording (`firmware/dronesar_head/morse.py`; simulated, 2026-12-29). A CW emission is allowed on any frequency the operator may use (97.305(a), read 2026-12-29) |
+| 97.307(b) | Emissions confined to the band; no keyclick interference beside them | 5 MHz guards; PA blanked during retrace and settling. The Morse's edges are walked, 0.25 dB each 41 us: 1/280000 of its power lies more than 5 kHz off, a hard switch puts 1/3300 there (`sim/key_click.py`) |
 | 97.313(a) | Minimum power necessary | Step attenuator; the detector reports the power |
 | 97.307(c) | Spurious emissions as low as practicable | Low-pass after the PA |
 | 97.303(b) | No harmful interference to, and accept interference from, US Government radiolocation, in both bands | Amateurs are secondary; choose site and sub-band accordingly |

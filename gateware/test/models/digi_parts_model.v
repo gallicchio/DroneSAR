@@ -9,16 +9,17 @@ module DTR (input STARTPULSE, output DTROUT0, output DTROUT1, output DTROUT2, ou
     always @(posedge STARTPULSE) begin q[7] = 1'b0; #2000 q = {2'b10, temp}; end
 endmodule
 
-// A chip on an I2C bus: registers of 16 bits behind a pointer, or (BYTES) a memory of bytes.
-module i2c_chip #(parameter [6:0] ADDR = 7'h48, parameter BYTES = 0) (inout scl, inout sda, input here);
+// A chip on an I2C bus: registers of 16 bits behind a pointer, or (BYTES) a memory of bytes, which answers nobody for WRITING ns after it was written to and whose upper half cannot be.
+module i2c_chip #(parameter [6:0] ADDR = 7'h48, parameter BYTES = 0, parameter WRITING = 50000) (inout scl, inout sda, input here);
     reg [15:0] r [0:255];
     reg        act = 0, rd = 0, low = 0;
     reg [7:0]  sh, ptr = 0, hi, o;
     integer    cnt = 0, nb = 0, k, writes = 0;
+    realtime   deaf = 0;
     initial for (k = 0; k < 256; k = k + 1) r[k] = 0;
     assign sda = low ? 1'b0 : 1'bz;
-    always @(negedge sda) if (scl) begin act = here; cnt = 0; nb = 0; rd = 0; low = 0; end
-    always @(posedge sda) if (scl) begin act = 0; low = 0; end
+    always @(negedge sda) if (scl) begin act = here && $realtime >= deaf; cnt = 0; nb = 0; rd = 0; low = 0; end
+    always @(posedge sda) if (scl) begin if (act && !rd && BYTES != 0 && nb > 2) deaf = $realtime + WRITING; act = 0; low = 0; end
     always @(posedge scl) if (act) begin
         if (cnt < 8) sh = {sh[6:0], sda}; else if (rd && nb > 0 && sda) act = 0;
         cnt = cnt + 1;
@@ -28,7 +29,8 @@ module i2c_chip #(parameter [6:0] ADDR = 7'h48, parameter BYTES = 0) (inout scl,
             if (nb == 0) begin if (sh[7:1] == ADDR) begin low <= #300 1; rd = sh[0]; end else act = 0; end
             else if (!rd) begin
                 low <= #300 1;
-                if (nb == 1) ptr = sh; else if (nb == 2) hi = sh; else if (nb == 3) begin r[ptr] = {hi, sh}; writes = writes + 1; end
+                if (nb == 1) ptr = sh; else if (nb == 2) hi = sh; else if (nb == 3 && BYTES == 0) begin r[ptr] = {hi, sh}; writes = writes + 1; end
+                if (BYTES != 0 && nb >= 2 && ptr < 8'h80) r[ptr + nb - 2] = {8'd0, sh};
             end else low <= #300 0;
         end else if (cnt == 9 || (cnt > 0 && rd && nb > 0)) begin
             if (cnt == 9) begin cnt = 0; nb = nb + 1; end

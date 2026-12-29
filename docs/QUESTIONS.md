@@ -63,7 +63,8 @@ the noise of a second port. Here it comes in behind the first amplifier, where t
 **Is it safe?** At 250 mW a person in the middle of the beam meets the limit for the general public, 1 mW/cm² ([47 CFR 1.1310](https://www.law.cornell.edu/cfr/text/47/1.1310)), some 22 cm from the panel (by the formula for far away, which is rough so near). On the ground, 300 m away, 100 mW gives
 2.2 µW on a square metre.
 
-**Is it allowed?** By our reading, under an amateur licence in this band; one point is still to be confirmed, and until it is, nothing is sent: [the rules](reference/REGULATORY.md).
+**Is it allowed?** By our reading, under an amateur licence in this band; one point is still to be confirmed, and until it is, nothing is sent: [the rules](reference/REGULATORY.md). An amateur station has to say who it is, so before the first sweep and after the last the radar stands still on one
+frequency and sends its operator's call sign in Morse, six seconds each time.
 
 **Who designed it?** Jason Gallicchio decides and goes through every step; the scripts, the checks and most of the words are by Claude, an AI model. Every prompt and answer is in [the log](../CLAUDE_CODE_CHAT.md). Other models
 have reviewed it with nothing but the files, and found faults ([design_reviews/](../design_reviews/README.md)).
