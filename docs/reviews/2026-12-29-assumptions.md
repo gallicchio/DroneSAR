@@ -46,7 +46,7 @@ recording from end to end:
 
 | | why it is open | what settles it |
 |---|---|---|
-| how well the two panels are parted | 55.5 dB as solved with the aircraft, 56 asked at 250 mW; materials are estimates | the network analyzer on the first pod. If it says less: copper foil over the side plates (up to 4 dB in the solver), or 100 mW, which asks 52 dB |
+| how well the two panels are parted | 55.5 dB as solved with the aircraft, 56 asked at 250 mW; materials are estimates | the network analyzer on the first pod. If it says less: a whole sheet of metal, 90 by 98 mm, on each side (4 dB in the solver; foil on the small printed plates does nothing or harm), or 100 mW, which asks 52 dB |
 | the antenna's frequency | the solver was 0.8 % low against one measured antenna and did not reproduce another | two trial panels, a micrometer, shims |
 | how bright real ground is | the grass was the plan's own estimate until this night, -15 dB over the sine of the grazing angle. Published averages for farmland agree with it to 1 to 3 dB (`sim/system_budget.py` says which), and one field differs from another by 5. Flat bare land is 5 dB darker: at 300 m the picture has 35 dB of room for that, at 1 km 19 | the first image |
 | the path | good to 1 mm in the simulated flight with a base station, 6 without; propellers' shaking of the motion sensor is a guess | a flight with two or three corner reflectors in the scene, everything recorded raw |

@@ -103,7 +103,7 @@ air's part is a guess), with 40 C around it:
   Until 2026-12-28 the sheet reached 20 mm out, and the pair had been solved with nothing round it: -56.9 dB then, but -51.6 with the pod and -50.6 with the aircraft put in. The wave that goes over the
   sheet's front edge is the largest part of the leak, and 15 mm more of sheet took 5 dB off it each time. **What it costs:** 0.2 dB of gain, and a side lobe of V along the track 3 dB higher, at -16 dB. It weighs 19 g with its two printed rings, and 17 mm more across the track. It can be left out for the first flight and put on without taking anything apart but one side plate.
 - **The first thing to measure is this number**, with the network analyzer: TX V to RX 2, the pod hung in the open, with the fence and without. If it is worse than 46 dB with everything
-  mounted: first copper foil over both side plates and their windows, touching the leads' shields (whole metal sheets there gave 4 dB more in the solver, and cost no gain; the plates are smaller, so expect less); then the receiving panel 50 to 90 mm lower on longer arms where the aircraft's legs allow it, or less power for V.
+  mounted: first a whole sheet of aluminium on each side, 90 mm high and 98 deep, 56 mm from the fence, the leads' shields clamped to it where they pass (4 dB more in the solver, and no gain lost). **Foil on the printed side plates is not that**: plates of the drawn size taken as metal gave 0.9 dB, and with the Tarot under them took 1.4 away. Then the receiving panel 50 to 90 mm lower on longer arms where the aircraft's legs allow it, or less power for V.
 - **Nothing of metal stands within 13 mm of a panel's back** but the leads' own plugs: the feed lines are bare there. `mech/build.py` checks it at every lean.
 - **Why tubes:** the best distance and the best lean are not known until the panels are measured. On tubes both are set with a screwdriver, and the first experiment (coupling against distance) needs
   no new part. The lean is locked by a screw through a slot, not by friction.
@@ -227,7 +227,7 @@ the battery 14 mm lower, the rails' hangers 1 mm nearer to each arm), so the sha
 
 - The tubes carrying the panels: some 450 Hz (two glass tubes 10 by 8 mm, 35 GPa, 50 g a panel at 54 mm from the plate). Not the weak place.
 - **The side plates are**: 5 mm of PETG, swaying along the track with both panels on them, come to about 140 Hz, inside a multirotor's 50 to 200 Hz. In carbon-filled nylon or PETG some 200 Hz; as 3 mm aluminium
-  about 390. Print the first pair to try the fit, and tap it with the panels on before it flies.
+  about 390 (and the panels' isolation 1.4 dB worse, by the solver: [antenna report, 5.2](reviews/2026-12-28-antenna.md)). Print the first pair to try the fit, and tap it with the panels on before it flies.
 - **The plate under the Tarot's battery** (`sim/x6_plate.py`, finite elements, checked on a square plate with a known answer). An 18 inch propeller turns some 44 to 62 times a second here and its two
   blades pass at twice that (an estimate from the thrust). The lowest mode with the pod on it, feet free to tilt ... held flat:
 
