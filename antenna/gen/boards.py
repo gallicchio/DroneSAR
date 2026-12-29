@@ -238,14 +238,14 @@ def ink_x(b, g, S, f):
     b.arrow(S, 0.0, h - 5.0, 2.6)
     b.text("TOP", 5.0, h - 3.6, S, 1.6, bold=True)
     b.text("DroneSAR-X trial feed  rev %s" % REV, 0.0, -h + 3.4, S, 1.0)
-    b.text("RO4350B 0.508 mm; cut pins and legs to 0.5 mm in front", 0.0, -h + 1.6, S, 0.8)
+    b.text("RO4350B 0.508 mm; cut pins and legs to 0.8 mm in front", 0.0, -h + 1.6, S, 0.8)
     for n in "HV":
         x, y = g["jacks"][n]
         b.text(n, x + 5.4, y, S, 2.0, bold=True)
     b.arrow(f, 0.0, h - 5.0, 2.6)
     b.text("TOP", 5.0, h - 3.6, f, 1.6, bold=True)
     b.text("FRONT: patches %.1f mm above this side" % g["p"]["gap"], 0.0, -h + 3.4, f, 1.0)
-    b.text("pins and legs 0.5 mm high at most", 0.0, -h + 1.6, f, 0.8)
+    b.text("pins and legs 0.8 mm high at most", 0.0, -h + 1.6, f, 0.8)
 
 
 def ink_a(b, g, S, f):

@@ -458,5 +458,38 @@ Also switched off, with nothing found when on: isolated copper, dangling vias, h
 
 ## The X-band panel
 
-The same construction scaled by 0.565: [XBAND.md](XBAND.md) has its table. One difference of kind: at 10 GHz the feed board has to be
-the low-loss one, and the air gap is 1.7 mm, where the spacers' tolerance of 0.1 mm is 6 % and starts to count.
+For the second head ([XBAND.md](XBAND.md)): the same construction, every length times 0.565, 10.0 to 10.5 GHz. **A trial of 2 x 2, 62 mm square, is solved whole and its two boards and the order's files are made** (2026-12-29), so that it can be ordered
+with the C-band panels and measured on the 8720ES, which is here until May 2027.
+
+    $PY antenna/gen/boards.py band=x         its boards: DroneSAR-X_trial_feed, DroneSAR-X_trial_patch
+    $PY antenna/mfg/make_release.py band=x   the order's zips and notes
+    $PY antenna/sim/tol_join.py x            the table of thicknesses below
+
+| 10.0 to 10.5 GHz, the worst of the band (computed, without the copper's loss) | H jack | V jack |
+|---|---|---|
+| return loss | **15.1 dB** | **12.7 dB** |
+| gain straight ahead | 13.7 to 14.3 dBi | 13.3 to 13.5 dBi |
+| beam along the track x up and down | 32 to 34 x 34 to 37 deg | 35 to 39 x 28 to 31 deg |
+| crossed polarization within 20 deg of ahead | -21 dB | -20 dB |
+| backwards | -3 dBi | 0 to 1 dBi |
+| H jack to V jack | -32 dB | |
+
+**What does not scale is what had to be found.** Shrinking the drawing gave 10 dB of return loss, because the laminate stays 0.51 mm thick, the jack keeps its size and a via its diameter: at 10 GHz each is nearly twice as long in waves.
+
+1. The jack's own way in (pin, line on the front, via) returned 10.5 dB by itself. Fifteen shapes were tried: a front line of 1.2 mm where the C-band panel has 1.7 gives 14.4.
+2. With that, V came to 12.8 dB and H stayed at 10. So the panel was taken apart as the C-band one had been (`join.py`): the feed solved alone from both ends, the four patches alone, and the two joined. The feed was innocent. The slots of H showed 20 ohms too much of series
+   reactance, which is what the open stub behind a slot is there to cancel, and at 10 GHz its open end counts for more.
+3. The stub cut from 2.0 to 1.55 mm (V's from 1.35 to 1.25): the join foretold 17 dB for H, the whole solve gives 15.1 at worst and 38 at best.
+
+**The patch board's thickness counts for more here.** JLCPCB's +-0.1 mm is a quarter of 0.4 mm:
+
+| the patch board | moves H, V by | the worst return loss, H, V |
+|---|---|---|
+| 0.4 mm, 1.7 mm of air | | 15.1, 12.7 dB |
+| 0.3 mm | +230, +240 MHz | 9.5, 10.2 |
+| 0.3 mm, and the air set to 1.95 mm | +130, -5 | 13.6, 11.4 |
+| 0.5 mm | -230, -190 | 11.8, 10.2 |
+
+So the micrometer comes first here too, and the shim rings; at 10 dB a panel loses 0.5 dB and still works. One difference of kind to the C-band panel remains: the feed board has to be the low-loss one, since on FR-4 the lines to eight patches would lose 2.6 dB ([XBAND.md](XBAND.md)).
+
+Not solved: two of these beside each other, a finer mesh of the whole, the pod round it.

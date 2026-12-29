@@ -93,7 +93,8 @@ each step himself.
     python3 sim/antenna_plan.py      how many patches, what beam and gain, what the feed lines lose, where to point; x: for X-band (15 s)
     nice -n 19 $EM antenna/sim/element.py run NAME [key=value ...]   one dual-polarized patch solved in 3D (15 min on two threads; drive=2: its other port); show: the cases solved; draw F.png: its copper
     $EM antenna/gen/panel.py [draw FILE.png] [band=x]    the panel's copper checked against itself; band=x: the 10 GHz trial panel's (62 mm square), which solve_panel.py takes too
-    $EM antenna/gen/boards.py        the panel's two boards from panel.py's numbers, KiCad's rules, the plotted copper and mask held against them (15 s); prove: seven planted faults
+    $EM antenna/gen/boards.py        the panel's two boards from panel.py's numbers, KiCad's rules, the plotted copper and mask held against them (15 s); prove: seven planted faults; band=x: the 10 GHz trial panel's two boards
+    $EM antenna/mfg/make_release.py [band=x]    the order's files for the antenna panels, two bare boards each: zips read back against the solved shapes, notes after JLCPCB's form (10 s); prove: nine planted faults; --stale. **After a change of panel.py or boards.py make both again**
     nice -n 19 $EM antenna/sim/solve_panel.py whole NAME [drive=2]     the panel solved whole (20 min on two threads; its top lists the smaller pieces); couple.py: from panel to panel;
                                      join.py: what tolerances do; anchor.py: the solver against a measured antenna. **After a change of the panel run mech/build.py too**
     nice -n 10 $EM sim/field/can.py run tx|rx|syn    a whole shield with its cover on: does the amplifier under it hear itself, at the box's own ring? (an hour or two on eight threads); show NAME; test (1 s)

@@ -3,6 +3,7 @@
 
     PY=~/.local/micromamba/envs/em/bin/python
     $PY antenna/sim/tol_join.py            both jacks: every case that is solved, then the sums
+    $PY antenna/sim/tol_join.py x          the 10 GHz trial panel: its patch board 0.1 mm thinner or thicker
 
 The method is join.py's (its `tol` command): one patch is solved with one thing changed (solve_panel.py patch, or tol_solve.py patch for what that
 cannot change), the change of the impedance at its slot is added to the slot impedance that the whole panel has, and the solved feed carries it to
@@ -155,5 +156,21 @@ def main():
             print("| %s | " % k + " | ".join(cells) + " | %s |" % ("%s: %.1f dB" % (w, ok[w]) if w else ""))
 
 
+def xband():
+    """The trial panel at 10.0 to 10.5 GHz: the same sum with its own pieces (py_f, py_b: the feed; pz_whole: the panel; pzp: one patch)."""
+    f = np.arange(9.2, 11.3001, 0.005)
+    band = (f > 9.999) & (f < 10.501)
+    print("| jack | patch board | the patch's curve moves by | worst return loss, 10.0 to 10.5 GHz | at 10, 10.25, 10.5 |\n|---|---|---|---|---|")
+    for n in "HV":
+        fd, r = join.Feed("py_f" + n, "py_b" + n, n, f), join.load("pz_whole_" + n)
+        z0, b = fd.slots(join.at(r["s11"], r, f)), join.patch("pzp_%s_base" % n, f)
+        for what, k in (("0.4 mm, air 1.7, as drawn", None), ("0.3 mm", "tp03"), ("0.3 mm, and the air set to 1.95", "tp03_g195"), ("0.5 mm", "tp05")):
+            z = join.patch("pzp_%s_%s" % (n, k), f) if k else b
+            m = (f > 9.6) & (f < 10.9)
+            d = min((np.sum(abs(np.interp(f - q, f, b.real) + 1j * np.interp(f - q, f, b.imag) - z)[m] ** 2), q) for q in np.arange(-0.5, 0.501, 0.005))[1]
+            g = join.db(fd.jack(z0 + z - b))
+            print("| %s | %s | %+.0f MHz | %.1f dB | %s |" % (n, what, d * 1e3, -g[band].max(), ", ".join("%.1f" % -np.interp(q, f, g) for q in (10.0, 10.25, 10.5))))
+
+
 if __name__ == "__main__":
-    main()
+    xband() if "x" in sys.argv[1:] else main()

@@ -57,7 +57,7 @@ IF JLCPCB ASKS
 
 WHEN IT COMES
   1. Two jacks a board, Samtec SMA-J-P-H-ST-TH1, stand on the back (the side with H and V beside their places) and are soldered from the front.
-  2. Cut the pin and the legs to 0.8 mm in front: as delivered they reach 3.4 mm out, and the patch board is at 3 mm.
+  2. Cut the pin and the legs to 0.8 mm in front, as they stood in the solve: as delivered they reach 3.4 mm out, and the patch board is at 3 mm.
   3. A meter from each jack's pin to its body reads a short: right. That is the drain for static.
 
 Checked in the zip itself, against the shapes the field solver had: copper to 0.05 mm, slots, solder mask, every hole's place and size. KiCad's rules: 0 errors.

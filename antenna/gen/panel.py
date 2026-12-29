@@ -71,8 +71,8 @@ P = dict(
 # The same panel for 10.0 to 10.5 GHz (docs/XBAND.md): a trial of the design at the band where a line and a via are twice as long in waves. Every length
 # begins as the C-band one times 5.7875 / 10.25 and is then solved again; the laminate, the jack and the drills stay as they are.
 X = dict(
-    f0=10.25, flo=10.0, fhi=10.5, size=62.0, dx=19.76, dy=20.9, L=9.95, Ly=10.30, gap=1.7, tp=0.4,
-    ls=4.25, ws=0.45, lb=1.85, wb=0.45, off=1.70, lst=2.0, wst=1.10, tee=2.55, lsb=4.75, lbb=2.15, lstb=1.35, wstb=1.60,
+    f0=10.25, flo=10.0, fhi=10.5, size=62.0, dx=19.76, dy=20.9, L=9.87, Ly=10.38, gap=1.7, tp=0.4,
+    ls=4.25, ws=0.45, lb=1.85, wb=0.45, off=1.70, lst=1.55, wst=1.10, tee=2.55, lsb=4.75, lbb=2.15, lstb=1.25, wstb=1.60, wc=1.20,
     w50=1.10, w35=1.87, w71=0.60, w71v=0.66, lam=17.14, q35=5.4, q71=4.40, qdc=4.5, dcx=2.2, ybar=16.5, yout=22.7, xside=24.3,
     hole_at=27.5, posts=((0.0, 12.65), (0.0, -12.65), (18.2, 0.0), (-18.4, -4.6)),
 )

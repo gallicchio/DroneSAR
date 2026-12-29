@@ -306,7 +306,11 @@ FR-4, 1.7 mm of air, slots in the ground of a low-loss feed board. From `sim/ant
 | 4 x 4 | 80 x 84 mm | 19 x 18 degrees | 18.7 dBi | 16.0 dBi | 8 degrees |
 | 8 x 2 | 160 x 42 mm | 9 x 35 degrees | 18.5 dBi | 15.1 dBi | 3 degrees |
 
-**Taken: 4 x 2.** It is the C-band panel of eight shrunk: the same beam, so the same flying and the same swath, in a panel the size of a
+**The construction itself is tried first, as a panel of 2 x 2** (2026-12-29): the C-band panel of four shrunk, 62 mm square, solved whole, with its two boards drawn and the order's files made
+([ANTENNA.md](ANTENNA.md#the-x-band-panel)). 14.3 dBi at best (H), 13.3 to 13.5 (V), before the copper's loss. It asks the questions that only a built one answers (what this laminate, these slots and this jack do at 10 GHz) for the price of two small boards, while the
+8720ES is here. The panel of eight is it with another splitter in front, 2.6 dB more by the table above.
+
+**Taken for the radar: 4 x 2.** It is the C-band panel of eight shrunk: the same beam, so the same flying and the same swath, in a panel the size of a
 playing card. Sixteen patches would give 2.5 dB more each way, and pay for it either with a beam 9 degrees wide, which a small
 aircraft cannot hold on its track, or one 18 degrees high, which lights only half the swath from 110 m. **At 10 GHz the feed board has to
 be the low-loss one**: on FR-4 the lines to eight patches lose 2.6 dB, and the panel is no better than four patches.
@@ -358,8 +362,8 @@ triangular sweep, an octocopter at 50 to 150 m: this plan with a quarter of the 
 
 Changed on 2026-12-24 by two things Jason said (Prompt 8): no evaluation board, and the 8720ES only until May.
 
-1. **The X-band panel and a coupon of the head's stack-up, for the 8720ES while it is here.** The panel is the C-band one scaled
-   ([ANTENNA.md](ANTENNA.md)), so it follows the C-band panel's solve by days. The coupon carries what the field solves design:
+1. **The X-band panel and a coupon of the head's stack-up, for the 8720ES while it is here.** The trial panel is solved and its order's files are
+   made ([`antenna/mfg/release/`](../antenna/mfg/release/), 2026-12-29); order it with the C-band panels. The coupon is not begun. The coupon carries what the field solves design:
    a line, a pair of launches, the divider, the lands of both filters. Both are passive, and need no part whose data sheet is missing.
 2. ~~Jason opens the QPA0813's data sheet~~ Done 2026-12-24, and read: the transmitter section above. It adds a -5 V rail, a drain
    switch and an inverted enable to the schematic.

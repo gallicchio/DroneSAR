@@ -203,8 +203,8 @@ def form(kind, p, least):
 
 def shims(p):
     """[(thickness read, air to set, dB of return loss at the worst of the band or None)]. A thinner board makes the patch's frequency rise, more air makes it fall: 2.5 times as much air as board is missing. A thicker
-    board is left at the drawn air: less air brings the frequency back and spoils the match by as much. Solved for the C-band panel (sim/tol_join.py, both jacks, the worse one); the X-band panel is it but for the size."""
-    db = {} if B.XB else {-0.15: 12.6, -0.1: 13.6, 0.0: 16.4, 0.1: 13.4}
+    board is left at the drawn air: less air brings the frequency back and spoils the match by as much. Solved for each panel (sim/tol_join.py; x), both jacks, the worse one."""
+    db = {-0.1: 11.4, 0.0: 12.7, 0.1: 10.2} if B.XB else {-0.15: 12.6, -0.1: 13.6, 0.0: 16.4, 0.1: 13.4}
     return [(p["tp"] + d, p["gap"] - 2.5 * min(d, 0.0), db.get(d)) for d in ((-0.1, -0.05, 0.0, 0.05, 0.1) if B.XB else (-0.15, -0.1, -0.05, 0.0, 0.05, 0.1))]
 
 
@@ -240,7 +240,7 @@ def notes(kind, p, zipname, n):
     T += ["  Holes by tool, mm: " + ", ".join("%s %g x %d" % (pl, d, k) for (pl, d), k in sorted(tools.items())) + ".", "", "WHEN IT COMES"]
     if kind == "feed":
         T += ["  1. Two jacks a board, Samtec SMA-J-P-H-ST-TH1, stand on the back (the side with H and V beside their places) and are soldered from the front.",
-              "  2. Cut the pin and the legs to %.1f mm in front: as delivered they reach 3.4 mm out, and the patch board is at %.2g mm." % (0.8 if p["gap"] > 2 else 0.5, p["gap"]),
+              "  2. Cut the pin and the legs to 0.8 mm in front, as they stood in the solve: as delivered they reach 3.4 mm out, and the patch board is at %.2g mm." % p["gap"],
               "  3. A meter from each jack's pin to its body reads a short: right. That is the drain for static."]
     else:
         T += ["  1. MEASURE ITS THICKNESS with a micrometer, on the laminate in a window, before anything is put together. JLCPCB holds +-0.1 mm on a board this thin",
@@ -248,10 +248,8 @@ def notes(kind, p, zipname, n):
               "     Expect less than %g there: their figure is for the finished board, with copper and mask on both sides, and the antenna was computed with %g of laminate." % (p["tp"], p["tp"]),
               "  2. Set the air between the boards by it, with shims at all eight spacers (computed):", "",
               "        the board measures, mm   " + "  ".join("%.2f" % q[0] for q in shims(p)),
-              "        the air to set, mm       " + "  ".join("%.2f" % q[1] for q in shims(p))]
-        if not B.XB:
-            T += ["        return loss then, dB     " + "  ".join("%4s" % (q[2] or "") for q in shims(p)) + "    (the worst of the band and of both jacks; 10 still works)"]
-        T += ["",
+              "        the air to set, mm       " + "  ".join("%.2f" % q[1] for q in shims(p)),
+              "        return loss then, dB     " + "  ".join("%4s" % (q[2] or "") for q in shims(p)) + "    (the worst of the band and of both jacks; 10 still works)", "",
               "     Steel shim rings of 3 x 6 mm (DIN 988: 0.1, 0.2, 0.3, 0.5, 1.0 mm) stack to any of these on the four corner screws; the four inner screws are nylon, with printed rings.",
               "  3. The copper faces the feed board (it is printed there), the arrow and TOP the same way on both.",
               "  4. Then the network analyzer decides, and docs/ANTENNA.md has the table: too high or too low, what to do."]
