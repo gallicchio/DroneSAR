@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""The third tutorial's films: python3 tutorial/anim_board.py [journey line back]  -> docs/images/board/journey.gif, line_wave.gif, back.gif and docs/slides/NAME.mp4 (two minutes and one).
-line: what a 50 ohm line is and what a pad on it does, for a first meeting with transmission lines. back: where the current comes back in the plane, and what a slot costs. journey:
+"""The third tutorial's films: python3 tutorial/anim_board.py [journey line back walk_in load]  -> docs/images/board/journey.gif, line_wave.gif, back.gif, walk_in.gif, load.gif and docs/slides/NAME.mp4 (two minutes and one).
+line: what a 50 ohm line is and what a pad on it does, for a first meeting with transmission lines. back: where the current comes back in the plane, and what a slot costs. load: the end of a line, and why
+two resistors that make 50 ohms do not make a load at 5.8 GHz. walk_in: an echo's wave on receiver 1's own copper. journey:
 One sweep's way round the head's own copper: the clock, the sweep out to the jacks and across to the mixers, the echo in, the tone away to the digitizer.
 The copper is the board's (tutorial/board_shapes.py); the order in which it lights is the distance along the copper from where each signal begins, found here.
 It shows where things go, not how fast: on the board the sweep is everywhere within a nanosecond."""
@@ -518,7 +519,97 @@ def walk_in(turns=30, each=60):
     return out
 
 
-ALL = dict(journey=journey, line=line, back=back, walk_in=walk_in)
+def load():
+    """The end of a line, for someone to whom a resistor is a resistor. Two loads of 50 ohm side by side while the frequency climbs from 0.1 to 5.8 GHz: the wave on the line
+    in front of each, and the share of the power that turns back. The reflections are the field solver's at each frequency; the wave's pace is not to scale."""
+    import math
+
+    import echo_field as EF
+    PINK = "#d6336c"
+    import board_numbers as BN
+    S = BN.load_solves()
+    fig = plt.figure(figsize=(12.8, 7.2), dpi=D.DPI)
+    G.head(fig, "At 5.8 GHz a resistor is not only a resistor",
+           "The dummy load takes the transmitter's power when no antenna is to send. Two ways to make 50 ohms from resistors, both solved in 3D on this board.", x=0.03)
+    state = fig.text(0.03, 0.853, "", fontsize=12.5, weight="semibold", color=ECHO, va="center")
+    side = {}
+    for name, x0, title in (("pair", 0.035, "two of 100 \u03a9, side by side"), ("ladder", 0.525, "a ladder of five small ones: the one on the board")):
+        fig.text(x0, 0.797, title, fontsize=12.5, weight="semibold", color=INK, va="center")
+        a = fig.add_axes((x0, 0.60, 0.44, 0.175))
+        a.set_xlim(0, 44), a.set_ylim(-9.5, 8), a.axis("off")
+        line = dict(color=INK, lw=2.2, solid_capstyle="round", zorder=2)
+
+        def shunt(x, text, a=a, line=line):
+            a.plot([x, x], [3, 0.5], **line), a.plot([x, x], [-5, -7], **line)
+            a.add_patch(plt.Rectangle((x - 1.1, -5), 2.2, 5.5, fc="white", ec=INK, lw=1.8, zorder=3))
+            a.plot([x - 1.5, x + 1.5], [-7, -7], color=INK, lw=2.6)
+            a.text(x + 1.7, -2.3, text, fontsize=11, color=INK, va="center")
+
+        def series(x, text, a=a):
+            a.add_patch(plt.Rectangle((x - 2.4, 1.9), 4.8, 2.2, fc="white", ec=INK, lw=1.8, zorder=3))
+            a.text(x, 5.6, text, fontsize=11, color=INK, ha="center", va="center")
+        if name == "pair":
+            a.plot([0, 34], [3, 3], **line), shunt(27, "100"), shunt(34, "100")
+        else:
+            a.plot([0, 38], [3, 3], **line), shunt(14, "200"), series(20, "16.5"), shunt(26, "100"), series(32, "22"), shunt(38, "49.9")
+        a.annotate("", (9, 5.6), (2, 5.6), arrowprops=dict(arrowstyle="-|>", color=SWEEP, lw=2.2))
+        b = fig.add_axes((x0, 0.405, 0.44, 0.175))
+        b.set_xlim(-60, 0), b.set_ylim(-2.0, 2.0), b.axis("off"), b.axhline(0, color="#e7e7e7", lw=0.8, zorder=0)
+        env = [b.fill_between([0], [0], [0])]
+        wave, = b.plot([], [], color=SWEEP, lw=2.4, zorder=3)
+        share = fig.text(x0, 0.383, "", fontsize=12.5, weight="semibold", color=INK, va="center")
+        side[name] = (b, env, wave, share)
+    fig.text(0.475, 0.383, "the voltage along 60 mm of the line before it;\npale: how far it swings", fontsize=9.2, color=SOFT, ha="right", va="center", linespacing=1.15)
+    c = fig.add_axes((0.075, 0.10, 0.90, 0.225))
+    c.set_xlim(0, 8), c.set_ylim(0, 70), c.set_yticks([0, 25, 50]), c.set_yticklabels(["0", "25 %", "50 %"])
+    c.set_xlabel("frequency, GHz", labelpad=1), c.set_ylabel("power that\nturns back", fontsize=10)
+    c.axvspan(5.655, 5.920, color="#dbe9fb", lw=0), c.text(5.98, 8.5, "the sweep", fontsize=10.5, color=SOFT, va="center")
+    curves = {}
+    for name, col in (("pair", PINK), ("ladder", "#0ca678")):
+        f, g, _ = S[name]
+        curves[name] = (c.plot([], [], color=col, lw=2.8)[0], c.plot([], [], "o", ms=9, color=col)[0], f, 100 * abs(g) ** 2)
+    c.text(4.35, 46, "two side by side", fontsize=11.5, color=INK, ha="right", va="center")
+    c.text(4.35, 8.5, "the ladder", fontsize=11.5, color=INK, ha="right", va="center")
+    xs = np.linspace(-60, 0, 700)
+    lam58 = EF.numbers()["wave"]                          # mm on this line at 5.8 GHz
+    out = []
+
+    def show(i, ghz, words):
+        k = 2 * math.pi / (lam58 * 5.7875 / ghz)
+        ph = 2 * math.pi * i / 26.0
+        for name, (b, env, wave, share) in side.items():
+            f, g, _ = S[name]
+            gam = np.interp(ghz, f, g.real) + 1j * np.interp(ghz, f, g.imag)
+            v = np.exp(-1j * k * xs) + gam * np.exp(1j * k * xs)
+            env[0].remove()
+            env[0] = b.fill_between(xs, -abs(v), abs(v), color=SWEEP, alpha=0.13, lw=0)
+            wave.set_data(xs, (v * np.exp(1j * ph)).real)
+            back = 100 * abs(gam) ** 2
+            share.set_text("%.0f %% of the power turns back" % back if back >= 1.5 else "%.1f %% of the power turns back" % back)
+            line, dot, fq, p = curves[name]
+            line.set_data(fq[fq <= ghz], p[fq <= ghz]), dot.set_data([ghz], [np.interp(ghz, fq, p)])
+        state.set_text(words)
+        out.append(D.shot(fig))
+
+    i = 0
+    for _ in range(34):
+        show(i, 0.1, "1  At 0.1 GHz both are 50 ohms, as the line is: the wave goes in, becomes heat, and nothing comes back.")
+        i += 1
+    for ghz in np.linspace(0.1, 5.7875, 96):
+        show(i, ghz, "2  Faster. A pad is also a capacitor to the ground below it, and a resistor's body with its via is also a coil.")
+        i += 1
+    for _ in range(46):
+        show(i, 5.7875, "3  At 5.8 GHz the pair is about 10 ohms, not 50: half of the power turns round. No ohmmeter would have told.")
+        i += 1
+    for _ in range(46):
+        show(i, 5.7875, "4  In the ladder each rung takes its share on the way, so little reaches the end, and little can come back.")
+        i += 1
+    plt.close(fig)
+    D.gif("load", out, fps=12, colours=96, dither="none", hold=36, folder=FB.OUT)
+    return out
+
+
+ALL = dict(journey=journey, line=line, back=back, walk_in=walk_in, load=load)
 
 if __name__ == "__main__":
     for n in sys.argv[1:] or ALL:

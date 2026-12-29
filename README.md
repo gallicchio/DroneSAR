@@ -704,6 +704,16 @@ three times as far, and are a 50 ohm line again. Return loss 27.9 dB, loss 0.20 
 sensitivity lost.** Three shapes of the cut were solved beside the whole ground: one under each pad alone gave 17.6 dB, one under both
 pads 22.6, and this one, a little longer, 27.9. A smaller opening of the same kind lies under every other part that stands in a line.
 
+[![Two loads of 50 ohms while the frequency climbs from 0.1 to 5.8 GHz: in front of two resistors side by side half of the wave turns back, in front of a ladder of five almost nothing](docs/images/board/load.gif)](docs/slides/load.mp4)
+
+**And where a line ends?** When neither antenna is to send, a switch leads the transmitter's power into resistors, the dummy load, where it becomes heat. A line of 50 ohms ends quietly in a
+resistor of 50 ohms: the wave cannot tell it from more line, and nothing turns back. Two resistors of 100 ohms side by side make 50, so that is what this board had first. At 5.8 GHz they are about 10 ohms, and **51 %
+of the power turns back**. Every pad is also a capacitor to the ground below it, and every resistor's body, with the via that takes it to ground, is also a coil of about 1 nH, which at this frequency
+is 38 ohms by itself. Making the pads smaller helps with the capacitor and leaves the coil. The cure is not a better resistor but a gentler end: **a ladder of five small ones, in which the wave loses a part of its power at
+every rung**. Little reaches the last one, so little can come back from it: under 1 % in the whole band. The microwave attenuators in a cryostat are built on the same thought.
+
+No check of this board had asked for it, since at low frequency both are 50 ohms. The field solver found it on 2026-12-28, and the check that now looks at every pad on such a line came out of it.
+
 ### 4. Three shields, each too small to ring
 
 [![The lowest resonance of each shield frame that Laird makes, beside the sweep's band](docs/images/board/cans.png)](docs/images/board/cans.png)

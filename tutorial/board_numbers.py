@@ -15,6 +15,17 @@ for p in ("sim", "tools"):
 COVER = (92.7, 33.0, 6.0)                                # mm: one cover over all three frames' ground, head/gen/place.py's SH1 to SH3
 
 
+def load_solves():
+    """{name: (frequencies in GHz, reflection)} of the two dummy loads as the field solver saw them on this board (sim/field/stretches.py, windows ld and ldn): the pair of
+    100 ohm resistors in 0805 that was drawn first, and the ladder of five that is on the board."""
+    out = {}
+    for name, f in (("pair", "ld_49785fa558_p1.npz"), ("ladder", "ldn_cd41cb9572_p1.npz")):
+        q = np.load(os.path.join(ROOT, "sim", "em_lib", "data", "em3d", f), allow_pickle=True)
+        z = q["v1"] / q["i1"]
+        out[name] = (q["f"] / 1e9, (z - 50) / (z + 50), z)
+    return out
+
+
 def s_params(name):
     """(GHz, S11, S21) of a stored 3D solve of sim/field/groups.py."""
     d = np.load(os.path.join(ROOT, "sim", "em_lib", "data", "em3d", name + "_p1.npz"), allow_pickle=True)
@@ -58,10 +69,16 @@ def say():
     rc = RC.said()
     import echo_field as EF
     ef = EF.numbers()
+    loads = {n: (100 * float(np.interp(5.7875, f, abs(g) ** 2)), float(np.interp(5.7875, f, abs(z))) if n == "pair" else 100 * float((abs(g) ** 2)[(f > 5.6) & (f < 5.97)].max()))
+             for n, (f, g, z) in load_solves().items()}
+    assert loads["ladder"][1] < 1, "the page says that under 1 % turns back from the ladder"
     assert ef["unlike"] < 0.5 and ef["off"] < 2, "the page calls the pair after the balun equally large and always opposite"        # dB, degrees
     return [
         ("a wavelength on the board's line at mid-sweep, mm", ef["wave"], "29 mm, the length", None),
         ("the first amplifier's gain, in voltage", ef["gain"], "12 times larger", None),
+        ("two of 100 ohm side by side: of the power turns back, %", loads["pair"][0], "51 %\nof the power turns back", None),
+        ("what the two are at 5.8 GHz, ohm, in size", loads["pair"][1], "10 ohms, and", 1.0),
+        ("1 nH at 5.8 GHz, ohm", 2 * math.pi * 5.7875e9 * 1.05e-9, "38 ohms by itself", None),
         ("an echo of 0.13 pW on 50 ohm, millionths of a volt", ef["volt"], "2.5 millionths", None),
         ("return loss with layer 2 whole, dB", whole[0], "11.9 dB", None),
         ("with the cut, dB", cut[0], "27.9 dB", None),

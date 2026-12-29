@@ -79,8 +79,9 @@ parts only.
 | at | computed | window |
 |---|---|---|
 | the demodulators' LO pins | -1 to +2 dBm | -6 to +6 |
-| the synthesizer's Fin | 0 to +3.5 dBm | -5 to +5 |
+| the synthesizer's Fin | +1 to +4.4 dBm (its tap is 91 ohm since 2026-12-28) | -5 to +5 |
 | the amplifier's input, attenuator at 0 dB | -3 to -1 dBm | under +5 |
+| from the amplifier to a transmit jack, the copper and its reflections alone | 0.5 dB to H, 0.7 to V; -3.3 to +1.8 as the phases fall | the level plan has 0.4; 1.0 in the middle stops the build |
 
 The level over the 275 MHz of a sweep changes by 0.3 dB, 0.6 at worst. That matters: a ripple of 0.5 dB from crest to trough makes a false echo on each side of the true one, 37 dB under it.
 

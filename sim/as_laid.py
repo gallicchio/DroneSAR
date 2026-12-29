@@ -33,6 +33,9 @@ PORTS = {
     "T31.1": (10.0, "the same"), "U13.5": (12.0, "PE42442 data sheet, active port, near 6 GHz"), "U14.5": (20.0, "SKY13351 data sheet to 3 GHz: 25; less here"),
     "U14.1": (20.0, "the same"), "J3.1": (20.0, "estimate for jack and launch"), "J4.1": (20.0, "the same"),
     "FL20.1": (15.0, "DEA165538"), "FL30.1": (15.0, "DEA165538"), "J5.1": (15.0, "estimate for a cable on the MMCX"),
+    "U12.13": (8.0, "QPA9501 data sheet, output, typical"), "FL2.1": (19.4, "LFCN-6000+ data sheet, 6 GHz: VSWR 1.24"), "FL2.3": (19.4, "the same"),
+    "U13.22": (12.0, "PE42442 data sheet, active port, near 6 GHz"), "U13.14": (12.0, "the same"), "U13.11": (12.0, "the same"),
+    "J1.1": (20.0, "estimate for jack and launch, and a matched antenna"), "J2.1": (20.0, "the same"),
 }
 CDIODE = 0.13e-12                                       # ESD103-B1, typical
 
@@ -224,6 +227,16 @@ def main():
         nets = ["ANT_R%d" % tap, "CAL_%d" % tap]
         r = run("Receive jack %s to its filter" % jack[:2], nets, [d, "R143%d" % tap, "R142%d" % tap], jack, [fl])
         bad += ["%s: %.1f dB before the filter" % (jack, r[fl][1])] * int(r[fl][1] < -0.6)
+    # The way out. A chip's own loss is its line in the level plan; here is what the copper between them takes, and what their reflections do to each other over it. Every pad counts
+    # as a piece of line: that this is so is gate 36's to say (tools/rf_gates.py), and the field solve's (docs/reviews/2026-12-28-field.md).
+    way = [("The amplifier to the harmonic filter", ["PA_OUT", "PA_F"], ["C1209"], "U12.13", "FL2.1"), ("The harmonic filter to the four-way switch", ["TX_SW"], ["R1301"], "FL2.3", "U13.22"),
+           ("The four-way switch to jack H", ["TX_H", "ANT_H"], ["C1303"], "U13.14", "J1.1"), ("The four-way switch to jack V", ["TX_V", "ANT_V"], ["C1304"], "U13.11", "J2.1")]
+    got = {b: run(title, nets, refs, a, [b])[b] for title, nets, refs, a, b in way}
+    plan = next(s[1] for s in LP.TX if s[0] == "line and jack")
+    for jack in ("J1.1", "J2.1"):
+        q = [got["FL2.1"][k] + got["U13.22"][k] + got[jack][k] for k in (0, 1, 2)]
+        print("\nThe copper from the amplifier to jack %s: %.1f dB in the middle, %.1f to %.1f; the level plan has %.1f for line and jack." % ("HV"[jack == "J2.1"], q[1], q[0], q[2], plan))
+        bad += ["the way out to %s takes %.1f dB, 0.6 more than the plan" % (jack, q[1])] * int(q[1] < plan - 0.6)
     cal = ["TX_LOAD", "LOAD_A", "LOAD_B", "CAL_A", "CAL_B", "CAL_C", "CAL_D", "STAR_141", "CAL_1", "CAL_2", "ANT_R1", "ANT_R2"]
     # the switch U14 between its pins 5 and 1 is a short piece with 0.5 dB, added below
     r1 = run("Calibration, the PA's load to the switch", cal[:5], ["R1401", "R1402", "R1403", "R1405", "R1406", "R1407", "C1401"], "U13.5", ["U14.5"])
