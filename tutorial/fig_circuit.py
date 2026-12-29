@@ -487,8 +487,61 @@ def timing():
     G.save(fig, "timing", OUT)
 
 
+def thin():
+    """What the FPGA does to the samples: one side of zero, one sample in fifteen, a fourteenth of the bytes."""
+    sys.path.insert(0, os.path.join(ROOT, "gateware", "dsp"))
+    import ddc_design as DD
+    h = DD.design()
+    mid = DD.FS / DD.NCO
+    out = DD.FS / DD.R1 / DD.R2
+
+    def resp(f):
+        k = np.arange(DD.TAPS) - (DD.TAPS - 1) / 2
+        return np.abs(np.exp(-2j * np.pi * np.outer((np.asarray(f) - mid) / (DD.FS / DD.R1), k)) @ h) * DD.cic(np.asarray(f) - mid)
+
+    fig = plt.figure(figsize=(12.8, 6.6), dpi=D.DPI)
+    a = fig.add_axes((0.065, 0.13, 0.60, 0.585))
+    f = np.linspace(-7e6, 11e6, 3600)
+    y = 20 * np.log10(np.maximum(resp(f), 1e-7))
+    lo, hi = 0.22e6, 3.12e6
+    flo, fhi = lo + 0.05e6, hi - 0.05e6                  # the band that gateware/dsp/ddc_design.py asks to be clean: the last 50 kHz at each end are the filter's skirt
+    for k in (-2, -1, 1, 2, 3):                          # what a sample rate of 3.33 MS/s would lay on top of it
+        a.axvspan((flo + k * out) / 1e6, (fhi + k * out) / 1e6, color="#fbe3ec", lw=0)
+    a.axvspan(lo / 1e6, hi / 1e6, color="#e3f6f1", lw=0)
+    a.plot(f / 1e6, y, color=INK, lw=2.0)
+    a.axvline(0, color="#bdbdbd", lw=1.0)
+    a.set(xlim=(-7, 11), ylim=(-112, 9), xlabel="frequency of the tone, MHz (I + jQ tells the two sides of zero apart)", ylabel="what the filter lets through, dB")
+    a.set_yticks([0, -25, -50, -75, -100]), a.set_xticks([-6, -4, -2, 0, 2, 4, 6, 8, 10])
+    a.grid(axis="y")
+    a.text((lo + hi) / 2e6, 4.0, "kept: echoes from\n%.0f m to %.2f km" % (lo / SLOPE, hi / SLOPE / 1000), ha="center", va="center", fontsize=10, color="#00664f", linespacing=1.2)
+    a.text(-3.6, -14, "no echo can lie on this side of zero.\nIts power is kept as one number\na sweep: a watch on interference", fontsize=9.6, color=SOFT, ha="center", va="top", linespacing=1.3)
+    worst = 20 * math.log10(max(resp(np.linspace(flo + k * out, fhi + k * out, 400)).max() for k in (-3, -2, -1, 1, 2, 3, 4, 5, 6)))
+    a.text(7.6, -40, "tinted red: what would fold\non to the echoes at the new\nsample rate. All of it is\n%.0f dB down or more" % -worst, fontsize=9.6, color="#8e1f47", ha="center", va="center", linespacing=1.3)
+    top = a.secondary_xaxis("top", functions=(lambda x: x * 1e6 / SLOPE / 1000, lambda x: x * 1000 * SLOPE / 1e6))
+    top.set_xticks([0, 1, 2, 3, 4, 5, 6]), top.set_xlabel("distance, km", labelpad=7), top.spines["top"].set_visible(True)
+    a.set_title("1  Turn %.3f MHz to zero, filter, keep one sample in %d" % (mid / 1e6, DD.R1 * DD.R2), pad=42)
+    # ---- the bytes
+    b = fig.add_axes((0.745, 0.13, 0.235, 0.585))
+    raw = 4 * 14 * DD.FS / 8 / 1e6
+    kept = 21 * (160 * 2 * 4 + 64) / R.PRI / 1e6
+    rows = [("off the four converters", raw, BITS), ("a gigabit line carries", 118.0, "#c9ced4"), ("after the FPGA", kept, TONE)]
+    for i, (name, v, colour) in enumerate(rows):
+        yy = 2 - i
+        b.barh(yy, v, height=0.46, color=colour, lw=0)
+        b.text(0, yy + 0.33, name, fontsize=10.5, va="bottom", ha="left")
+        b.text(v + 6, yy, "%.0f" % v if v > 50 else "%.1f" % v, fontsize=10.5, va="center", ha="left", weight="semibold")
+    b.set(xlim=(0, 400), ylim=(-0.5, 2.75), yticks=[], xlabel="million bytes a second")
+    b.set_xticks([0, 100, 200, 300])
+    b.spines["left"].set_visible(False)
+    b.set_title("2  The bytes", pad=42)
+    G.head(fig, "The FPGA keeps the one band that can hold an echo: %.0f MB/s become %.1f" % (raw, kept),
+           "Two receivers, each I and Q at 50 million samples a second, go in; %.2f million complex samples a second for each receiver come out, flat to 0.03 dB over the band." % (out / 1e6), x=0.03)
+    G.save(fig, "thin", OUT)
+    return dict(worst=-worst, raw=raw, kept=kept)
+
+
 TINT_SW = "#cfe2f9"
-ALL = dict(chain=chain, band=band, levels=levels, arms=arms, loop=loop, timing=timing)
+ALL = dict(chain=chain, band=band, levels=levels, arms=arms, loop=loop, timing=timing, thin=thin)
 
 if __name__ == "__main__":
     for n in sys.argv[1:] or ALL:
