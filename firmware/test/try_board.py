@@ -155,11 +155,17 @@ def main():
             check("909.09 a second, to 0.1 %", rate, lambda r: abs(r / 909.0909 - 1) < 1e-3)
         bus.write(ctrl.PERIOD, 60000)
         check("a period written meanwhile is refused, and said", (bus.read(ctrl.PERIOD), h.faults(bus.read(ctrl.FAULT))),
-              (55000, ["a setting was written while sweeps ran"]))
+              (55000, [ctrl.FAULTS[4]]))
         h.stop()
         h.clear_faults()
         st = h.status()
         check("none was transmitted, and it stops", (st["transmitted"], st["running"], st["pa_en"], st["faults"]), (0, 0, 0, []))
+
+        bus.write(ctrl.LIMITS, 0)
+        check("the limits after a reset are 14 dB, and a write without their key is refused", (h.limits(), h.status()["faults"]), ((14, 14), [ctrl.FAULTS[4]]))
+        h.clear_faults()
+        h.set_limits(4.75)
+        check("this board's own are taken", h.limits(), (4.75, 8.75))
 
         print("-- transmission asked for, into the load's throw" + (", with LOCK" if LOCK else ", without LOCK"))
         h.start(att_db=20, antennas=("load",), watchdog=8)

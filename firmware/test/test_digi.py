@@ -166,6 +166,7 @@ def programmed(r, wires=False):
         h.check_wires()                                                         # it resets the synthesizer: before its registers are written
     h.program(verify=False)
     r.bus.write(ctrl.FAULT, 0x3F)
+    h.set_limits(4)                                                            # a typical board's
     return h
 
 

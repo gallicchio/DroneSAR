@@ -4,6 +4,7 @@
     h = Head(UartBus("/dev/ttyUSB0"))
     h.check_wires()                 # the synthesizer answers 0x18 from register 0
     h.program()                     # the sweep's registers, written and read back
+    h.set_limits(least_db=4.75)     # what step 7 of docs/BRINGUP.md found on this board; without it the core stops at 14 dB
     h.start(att_db=8, antennas=("load",), sweeps=1)
 
 A bus is anything with write(address, value) and read(address). UartBus speaks to uart_bridge.v; the tests give Head the simulated
@@ -16,10 +17,11 @@ from . import lmx2491
 
 ID, CTRL, PERIOD, ATT, T_ON, LOCK_MIN, N_SWEEPS, WDOG = 0x00, 0x04, 0x08, 0x0C, 0x10, 0x14, 0x18, 0x1C
 STATUS, FAULT, SWEEPS, PA_SWEEPS, SKIPPED, T_RISE, T_FALL, SPI_TX, SPI_RX, FLAG_BY = 0x20, 0x24, 0x28, 0x2C, 0x30, 0x34, 0x38, 0x3C, 0x40, 0x44
-T_JITTER, WIRE_ERRS = 0x48, 0x4C
+T_JITTER, WIRE_ERRS, LIMITS = 0x48, 0x4C, 0x50
+LIMITS_KEY = 0x4C4D0000                                 # without it the core takes no limits: a stray word must not raise the power
 ANTENNA = {"load": 0, "H": 1, "V": 2, "spare": 3}        # TX_SEL1, TX_SEL0 (docs/HEAD_INTERFACE.md)
 FAULTS = ["LOCK fell during a sweep", "no flag came", "the flag rose before the attenuator was set", "the host went quiet (watchdog)",
-          "a setting was written while sweeps ran", "a serial word was refused"]
+          "a setting was refused (written while sweeps ran, or the limits without their key)", "a serial word was refused"]
 CLOCK = 50e6
 
 
@@ -141,9 +143,27 @@ class Head:
         self.sweep, self.period = sweep, period
         return sweep
 
+    def set_limits(self, least_db, load_db=None):
+        """This board's own limits, as its bring-up found them (docs/BRINGUP.md, step 7). least_db: the attenuation at which it sends
+        250 mW, the least that the core will ever use; load_db: the least on the dummy load for more than single sweeps, 4 dB above it
+        if not given. Until this is called, and after every reset, both are 14 dB: one setting gives 15 to 30 dBm from board to board.
+        Not while sweeps run."""
+        load_db = min(least_db + 4, 31.75) if load_db is None else load_db
+        q = [round(v * 4) for v in (least_db, load_db)]
+        if not all(0 <= k <= 127 and abs(k - v * 4) < 1e-9 for k, v in zip(q, (least_db, load_db))) or q[1] < q[0]:
+            raise HeadError("limits are steps of 0.25 dB from 0 to 31.75, the load's not under the other")
+        self.bus.write(LIMITS, LIMITS_KEY | q[1] << 8 | q[0])
+        if self.bus.read(LIMITS) != (q[1] << 8 | q[0]):
+            raise HeadError("the core did not take the limits: stop the sweeps first")
+
+    def limits(self):
+        """(least attenuation, least on the dummy load), dB, as the core has them now."""
+        v = self.bus.read(LIMITS)
+        return (v & 127) / 4, (v >> 8 & 127) / 4
+
     def start(self, att_db=31.75, antennas=("load",), sweeps=0, cal=False, armed=True, watchdog=2048):
         """Sweeps begin. One antenna, or two in turn; `sweeps` transmitted and then the amplifier stays off (0: until stop());
-        armed=False: triggers only, nothing transmitted. The core uses 4 dB if less is asked."""
+        armed=False: triggers only, nothing transmitted. The core uses its limit if less is asked (set_limits)."""
         q = round(att_db * 4)
         if not 0 <= q <= 127 or abs(q - att_db * 4) > 1e-9:
             raise HeadError("the attenuator has steps of 0.25 dB from 0 to 31.75")

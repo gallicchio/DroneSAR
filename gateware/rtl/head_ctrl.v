@@ -10,8 +10,9 @@
 //      RAMP_FLAG falls        the attenuator to 31.75 dB, 3 us, PA_EN low, 1 us, the transmit switch to the next sweep's antenna
 //
 // and what it refuses, whatever the host writes:
-//   - less than 4 dB in the attenuator with the amplifier on (the 5 V regulator's limit);
-//   - less than 8 dB on the dummy load more often than one sweep in sixteen (the load is two eighth-watt resistors);
+//   - less attenuation with the amplifier on than this board's own limit (LIMITS; 14 dB until the host has written it);
+//   - less than this board's limit for the dummy load, on the load, more often than one sweep in sixteen (its five resistors
+//     are of a sixteenth of a watt each, and 0.25 W is all they take);
 //   - a change of the transmit switch with the amplifier on; a change of the amplifier with a signal at its input;
 //   - a word on the serial wires while a sweep's flag is high, or a host's word while sweeps run;
 //   - to go on transmitting when the host has gone quiet (WDOG sweeps without a write of WDOG);
@@ -24,7 +25,7 @@
 //   04 CTRL      rw   0 RUN  1 ARM (the amplifier may be switched on)  2 CAL (chop the calibration path; on the load throw only)
 //                     3 ALT (antenna A and B in turn)  5:4 antenna A  7:6 antenna B   (0 load, 1 H, 2 V, 3 spare)
 //   08 PERIOD    rw   clocks from trigger to trigger (55000: 1100 us). Not while running
-//   0C ATT       rw   quarter decibels, 0 to 127. Used as 16 (4 dB) if less
+//   0C ATT       rw   quarter decibels, 0 to 127. The limit of LIMITS is used if it is less
 //   10 T_ON      rw   clocks before the trigger at which the amplifier is switched on (600: 12 us; at least 400). Not while running
 //   14 LOCK_MIN  rw   clocks that LOCK must have been high (250: 5 us). Not while running
 //   18 N_SWEEPS  rw   ARM clears itself after this many transmitted sweeps; 0: no limit
@@ -39,6 +40,11 @@
 //   3C SPI_TX    w    a 24-bit word to the synthesizer, PLL_LE pulsed after it. Only while not running
 //   40 SPI_RX    r    7:0 MISO sampled in SCK's low half, bits 17 to 24; 15:8 in its high half; 16 busy; 17 a word has finished
 //   44 FLAG_BY   rw   clocks after the trigger by which RAMP_FLAG must have risen in a transmitted sweep (2000: 40 us). Not while running
+//   50 LIMITS    rw   6:0 the least attenuation with the amplifier on, 14:8 the least on the dummy load for as long as wanted,
+//                     quarter decibels. One setting gives 15 to 30 dBm from board to board, so these are the board's own, found at
+//                     its bring-up (step 7). After a reset both are 56 (14 dB: the strongest board the data sheets allow then sends
+//                     about 0.2 W). A write counts only with 31:16 = 4C4D and not while running (fault 4): a stray word must not
+//                     raise the power
 //   4C WIRE_ERRS r    attenuator words since RUN that the synthesizer did not answer with 0x18 on MISO (each is a read of its register 0)
 //   48 T_JITTER  r    sweeps since RUN whose flag rose at another clock than the sweep before: the trigger is being taken at the
 //                     edge of the synthesizer's own clock, and should be moved (a delay at the pin)
@@ -82,9 +88,9 @@ module head_ctrl #(
     localparam SETTLE  = 80;         // the attenuator settles in 1.6 us (its data sheet, table 3)
     localparam QUIET   = 150;        // 1.6 us of settling and 1 us of quiet before the amplifier is switched (its maker's rule)
     localparam ATT_MAX = 7'd127;     // 31.75 dB
-    localparam ATT_MIN = 7'd16;      // 4 dB
-    localparam ATT_LOAD = 7'd32;     // 8 dB
-    localparam LOAD_REST = 5'd16;    // sweeps of rest after one on the load with less than 8 dB
+    localparam ATT_UNKNOWN = 7'd56;  // 14 dB: both limits of a board that nobody has measured
+    localparam [15:0] LIMITS_KEY = 16'h4C4D;
+    localparam LOAD_REST = 5'd16;    // sweeps of rest after one on the load with less than its limit
     localparam T_ON_MIN = 16'd400;   // 8 us: 1 us, the word (3.1 us), the settling (1.6 us), and room
     localparam PERIOD_MIN = 24'd2048;
     localparam QUIET_WIRES = 16'd4096;  // 82 us with the flag down before a word is sent unasked: a trigger given just before a reset is
@@ -107,7 +113,7 @@ module head_ctrl #(
     reg        run, arm, cal, alt;
     reg [1:0]  pol_a, pol_b;
     reg [23:0] period;
-    reg [6:0]  att;
+    reg [6:0]  att, att_min, att_load;
     reg [15:0] t_on, lock_min, n_sweeps, wdog, flag_by;
     reg [5:0]  fault;
     reg [31:0] sweeps, pa_sweeps, skipped;
@@ -160,13 +166,13 @@ module head_ctrl #(
     reg [6:0]  chop, sel_hold;
     reg [5:0]  trig_cnt;
 
-    wire [6:0] att_eff   = (att < ATT_MIN) ? ATT_MIN : att;
+    wire [6:0] att_eff   = (att < att_min) ? att_min : att;
     // where the transmit switch should stand while the amplifier is off: on the load unless sweeps are to be transmitted
     wire [1:0] pol_want  = (running & arm) ? ((alt & which) ? pol_b : pol_a) : 2'b00;
     wire       pa_wanted = (state == P_ON_1US) | (state == P_ATT_SET) | (state == P_SETTLE) | (state == P_ON) |
                            (state == P_BLANK_ATT) | (state == P_BLANK_WAIT);
     wire       at_on     = running & (period > {8'd0, t_on}) & (t == period - {8'd0, t_on});
-    wire       load_low  = (tx_sel == 2'b00) & (att_eff < ATT_LOAD);
+    wire       load_low  = (tx_sel == 2'b00) & (att_eff < att_load);
     wire       wrap      = (t == period - 24'd1);
     wire       host_spi  = bus_we & (bus_addr == 8'h3C);
     // may the amplifier be switched on for the next trigger's sweep?
@@ -182,7 +188,7 @@ module head_ctrl #(
 
     always @(posedge clk) if (rst) begin
         run <= 1'b0; arm <= 1'b0; cal <= 1'b0; alt <= 1'b0; pol_a <= 2'b00; pol_b <= 2'b00;
-        period <= 24'd55000; att <= ATT_MAX; t_on <= 16'd600; lock_min <= 16'd250; n_sweeps <= 16'd0; wdog <= 16'd2048;
+        period <= 24'd55000; att <= ATT_MAX; att_min <= ATT_UNKNOWN; att_load <= ATT_UNKNOWN; t_on <= 16'd600; lock_min <= 16'd250; n_sweeps <= 16'd0; wdog <= 16'd2048;
         flag_by <= 16'd2000; rise_seen <= 1'b0; jitter <= 16'd0; wire_errs <= 16'd0;
         fault <= 6'd0; sweeps <= 32'd0; pa_sweeps <= 32'd0; skipped <= 32'd0; t_rise <= 24'd0; t_fall <= 24'd0; spi_seen <= 1'b0;
         running <= 1'b0; t <= 24'd0; lock_cnt <= 16'd0; burst_left <= 16'd0; wd_left <= 16'd0;
@@ -321,6 +327,8 @@ module head_ctrl #(
             8'h1C: begin wdog <= bus_wdata[15:0]; wd_left <= bus_wdata[15:0]; end      // "the host is still here"
             8'h24: fault <= fault & ~bus_wdata[5:0];
             8'h44: if (running) fault[4] <= 1'b1; else flag_by <= bus_wdata[15:0];
+            8'h50: if (running || run || state != P_OFF || bus_wdata[31:16] != LIMITS_KEY) fault[4] <= 1'b1;
+                   else begin att_min <= bus_wdata[6:0]; att_load <= bus_wdata[14:8]; end
             8'h3C: if (running || run || spi_busy || state != P_OFF) fault[5] <= 1'b1;
                    else begin spi_word <= bus_wdata[23:0]; spi_le_att <= 1'b0; spi_start <= 1'b1; spi_seen <= 1'b0; end
             default: ;
@@ -351,6 +359,7 @@ module head_ctrl #(
         8'h44: bus_rdata <= {16'd0, flag_by};
         8'h48: bus_rdata <= {16'd0, jitter};
         8'h4C: bus_rdata <= {16'd0, wire_errs};
+        8'h50: bus_rdata <= {17'd0, att_load, 1'b0, att_min};
         default: bus_rdata <= 32'd0;
     endcase
 endmodule

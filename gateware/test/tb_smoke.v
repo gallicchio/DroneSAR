@@ -36,6 +36,10 @@ module tb_smoke;
         #200000;
         rd(8'h00); rd(8'h20);
         wr(8'h3C, 24'h800000); #5000; rd(8'h40);
+        wr(8'h50, 32'h0000_2010);                        // limits without their key: refused
+        if (dut.att_min !== 56 || dut.att_load !== 56 || dut.fault !== 6'h10) begin $display("FAIL: the limits were taken without their key"); $finish; end
+        wr(8'h24, 32'h3F);
+        wr(8'h50, 32'h4C4D_2010);                        // this board's: 4 dB, 8 on the load
         wr(8'h0C, 32);                                   // 8 dB
         wr(8'h04, 32'h0000_009B);                        // run, arm, alternate H (1) and V (2)
         #4500000;

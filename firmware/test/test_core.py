@@ -85,6 +85,7 @@ class Rig:
         self.head.check_wires()
         self.head.program(verify=False)                                         # reading every register back is test_sim.py's
         self.bus.write(ctrl.FAULT, 0x3F)
+        self.head.set_limits(4)                                                 # a typical board's
 
     def go(self, ctrl_bits, **start):
         self.bus.write(0x0104, ctrl_bits)

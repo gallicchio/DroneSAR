@@ -59,7 +59,7 @@ module tb_reset;
             quiet = 1; words = 0;
             repeat (5700) @(negedge clk);                                               // the flag is down by now, 82 us have passed, and the word has gone
             if (words != 1 || att != 127) begin fails = fails + 1; $display("FAIL k=%0d: %0d attenuator words after the reset, the last %0d", k, words, att); end
-            expect(8'h04, 0); expect(8'h08, 55000); expect(8'h0C, 127); expect(8'h24, 0); expect(8'h28, 0); expect(8'h2C, 0);
+            expect(8'h04, 0); expect(8'h08, 55000); expect(8'h0C, 127); expect(8'h50, 32'h0000_3838); expect(8'h24, 0); expect(8'h28, 0); expect(8'h2C, 0);
             expect(8'h20, 32'h0012_7F81);                                               // at rest, attenuator known and at 31.75 dB, LOCK high
         end
         if (fails) $display("tb_reset: %0d FAILED", fails);

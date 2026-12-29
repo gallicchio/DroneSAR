@@ -194,8 +194,8 @@ register table, read from the data sheet and not yet tried on a part. None of th
   a free check of the wires. 4 dB is 0x08, 31.75 dB is 0xFE. Pulse PLL_LE after every word. ATT_LE stays low while the synthesizer is
   written, because the attenuator's shift register then holds whatever went by.
 
-**Never less than 4 dB in the attenuator.** It is the 250 mW this radar is meant to use at most. At 0 dB the amplifier could ask its regulator
-for the whole 1 A that is guaranteed. The digitizer's firmware enforces it.
+**Never less attenuation than gives 250 mW on this very board.** That is the most this radar is meant to use: 4 dB on a typical board, anything from 0 to 14 on others. At 0 dB a typical amplifier could ask its
+regulator for the whole 1 A that is guaranteed. The controller's logic enforces it with a register that each board's bring-up fills (`LIMITS`, `gateware/rtl/head_ctrl.v`); until it is filled the least is 14 dB.
 
 ### What the controller's logic must also do
 
@@ -223,7 +223,7 @@ before any board. Each is a rule for whatever stands behind the head; none chang
   every 10 ns. Made from the head's clock the trigger always falls at the same place between two of those edges, but where depends
   on the FPGA's pin and the wires. If it is at an edge, sweeps start 10 ns early or late at random. The controller counts the
   sweeps whose flag came at another clock than the sweep before (T_JITTER); if that counts, delay the trigger at its pin.
-- **The dummy load's rule, as the logic keeps it**: with less than 8 dB one sweep in sixteen is sent and the rest are skipped
+- **The dummy load's rule, as the logic keeps it**: with less than the board's limit for the load (4 dB over its limit for the antennas: 8 dB on a typical board, 14 until it is set) one sweep in sixteen is sent and the rest are skipped
   and counted, so the load carries a sixteenth of what the same setting would put into it without a pause.
 - **The antenna follows the count of triggers**, A and B in turn, whether or not a sweep is sent.
 - I2C has its 4.7 k pull-ups on the head: 0x48 thermometer, 0x49 slow ADC, 0x50 serial number and **128 bytes** for calibration (addresses 0x00 to 0x7F;

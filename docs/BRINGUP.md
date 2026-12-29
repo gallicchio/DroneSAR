@@ -140,13 +140,14 @@ high: about -4 dBm at H through the 30 dB attenuator. Then down in steps:
 |---|---|---|
 | 20 dB | 8 dBm | |
 | 8 dB | 20 dBm | 100 mW |
-| 4 dB | 24 dBm | 250 mW; the firmware stops here |
+| 4 dB | 24 dBm | 250 mW: no further |
 
 **The table is a typical amplifier's.** Its gain is 29.5 to 36 dB by its data sheet, and the oscillator and buffer before it vary too: the same setting can give
 15 to 30 dBm. Go down by what the analyzer shows, a step at a time, and **write down the setting that gives 24 dBm on this board: that, not 4 dB, is where its
 firmware stops**, and 4 dB more than it is what the dummy load takes for long. The amplifier's own detector says the same without an analyzer: the monitor
-converter's input for it reads 0.68 V at 22 dBm and 0.97 V at 28 dBm at the amplifier's pin (its data sheet's curve). The controller's two limits (4 dB, and
-8 dB on the load) are fixed numbers today.
+converter's input for it reads 0.68 V at 22 dBm and 0.97 V at 28 dBm at the amplifier's pin (its data sheet's curve). **The controller must be told**:
+after every reset it uses 14 dB at least, whatever is asked. `Head.set_limits(14 - n)` opens the way for each step down (sweeps stopped); the last one, with this board's setting for 24 dBm, belongs on the
+board's label and in whatever starts the radar.
 
 - The second and third harmonics, 11.6 and 17.4 GHz, are above the spectrum analyzer. The 8720ES (to 20 GHz) shows what the low-pass filter takes off there; the harmonics themselves need an
   analyzer that reaches them, borrowed, before anything radiates.

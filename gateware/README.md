@@ -99,7 +99,7 @@ In the controller itself (each found by a test, and fixed):
 | `test/tb_uart.v` | The serial bridge: what is typed and what must come back, wrong lines refused |
 | `test/tb_smoke.v` | The controller alone with the least head there can be; prints the timeline above. Then sweeps are asked for on the switch's spare throw and none may be sent |
 | `test/tb_reset.v` | **A reset at every one of the 2400 clocks of a shortened period**: on the next clock every line is low, the one word that follows comes with the flag down, every register reads as at power-on |
-| `firmware/test/test_sim.py` | **The host's own Python against the design and the models**, through the lines a serial port would carry: wires and registers, sweeps on H and V, a burst, the 4 dB floor, the load's rule, the chopper, the spare throw, LOCK lost in a sweep and between sweeps, a quiet host, refused writes, a synthesizer that does not sweep, the head's supply cut in the middle of a sweep. The models count four kinds of breach in the whole run, each expected and checked to be only that: the amplifier taken off at once when LOCK fell (V1), the instant the supply went (V13, V19), and the triggers the test itself sent to a synthesizer it had disabled (V21) |
+| `firmware/test/test_sim.py` | **The host's own Python against the design and the models**, through the lines a serial port would carry: wires and registers, sweeps on H and V, a burst, the board's own limits of power (14 dB until they are set, a key to set them, not while sweeps run), the load's rule, the chopper, the spare throw, LOCK lost in a sweep and between sweeps, a quiet host, refused writes, a synthesizer that does not sweep, the head's supply cut in the middle of a sweep. The models count four kinds of breach in the whole run, each expected and checked to be only that: the amplifier taken off at once when LOCK fell (V1), the instant the supply went (V13, V19), and the triggers the test itself sent to a synthesizer it had disabled (V21) |
 | the same with `ALT` | The models told to read their data sheets the other way wherever those leave it open: read-back on the other edge and lowest bit first, clocks ignored while PLL_LE is high, the last byte acting at its eighth clock, a later and remembered trigger, the ramp started by RAMP_EN |
 
 ## On the bench
@@ -112,10 +112,22 @@ the header, the USB's serial channel. Then, from `firmware/`:
     h.check_wires()                                        # register 0 answers 0x18
     h.program(lmx2491.Sweep(low_hz=None))                  # the first time with the ramp's limits wide open
     h.start(armed=False)                                   # triggers only: look at SYN on the analyzer
+    h.set_limits(5.25)                                     # what step 7 of the bring-up measured on this board; without it 14 dB is the least that is used
     h.start(att_db=31.75, antennas=("load",), sweeps=1)    # one sweep with the amplifier on, into the load
     h.status()
 
 LED 0 blinks while the head's clock is missing, and the serial port does not answer then.
+
+### How much power a board may send is the board's own number
+
+One attenuator setting gives 15 to 30 dBm from board to board, by the parts' limits. Until 2026-12-28 the controller held a fixed floor of 4 dB. That fits a typical amplifier and nobody else: 84 boards in 100 would
+have reached 100 mW over the whole sweep and 28 of them 250 mW, where 100 and 83 do with their own number, and the strongest would have sent 2 W at 4 dB (`sim/tolerance.py`). So the floor is a register, `LIMITS`:
+
+- **After every reset it is 14 dB**, for the antennas and for the dummy load: safe on the strongest board. A power cut, a lost clock or a new bit file all bring it back.
+- **It changes only by a write that carries a key** (`4C4D` in its upper half) and only while no sweeps run. A stray word changes nothing and is reported as a fault.
+- **What the host asks for never matters**: a sweep with less attenuation than the floor is sent with the floor's.
+
+The trade-off: a host that forgets `set_limits` gets a weak radar, not a broken one.
 
 ### Before there is a head
 
@@ -168,12 +180,8 @@ What it reported, filed here the same hour; the first four were checked again in
 
 ## Not here yet
 
-- **The two limits as settings of the board.** 4 dB and 8 dB are fixed numbers, right for a typical amplifier. Its gain varies by
-  6.5 dB from part to part, so each board's own limits come from its bring-up (step 7) and belong in two registers that the
-  driver writes from the board's calibration memory. How much it matters (`sim/tolerance.py`, 2026-12-28, from the parts' limits): with
-  the fixed 4 dB, 84 boards in 100 reach 100 mW over the whole sweep and 28 reach 250 mW, where 100 and 83 would with their own number; and
-  the strongest board sends 2 W at 4 dB, so the fixed floor does not protect it either.
-
+- **The board's limits read from its own memory.** `Head.set_limits()` is given them by whoever starts the radar; they belong in the head's
+  serial-number memory, which nothing here reads yet (next line).
 - **The I2C to the head's thermometer, slow ADC and serial-number memory.** On the bench a USB adapter or the Raspberry Pi
   reads them. The rule that nothing moves on I2C during a sweep will be the controller's to keep when it is added.
 - **Recording.** `sweep_tick`, `sweep_gate`, `sweep_pol` and `sweep_ok` are what a recorder needs from here; the converters and

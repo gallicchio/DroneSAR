@@ -4,7 +4,7 @@
 // Two clocks do the work. `clk` is this board's own 25 MHz: the bus, the Ethernet's commands, everything that must go on when the head is off. `clk50` is the head's:
 // the sweeps, the converters, every time stamp. The head's clock may be missing, late or stopped; clk_watch.v decides, and page 0 and 1 then answer with an error.
 //
-//   0000 to 004C  head_ctrl.v's registers, as they are
+//   0000 to 0050  head_ctrl.v's registers, as they are
 //   01xx          this file, on the head's clock (below)
 //   02xx          this file, on the board's own clock (below)
 //   03xx          left to the top level: the digitizer's housekeeping, or the bench's echo generator

@@ -45,6 +45,9 @@ def build():
     subprocess.run(["iverilog", "-g2005", "-o", VVP] + (["-DALT"] if ALT else []) + src, check=True)
 
 
+LIMITS_WERE = (4, 8)                                      # a typical board's: 250 mW at 4 dB, and 8 on the load
+
+
 def main():
     build()
     bus = SimBus(VVP, log=os.path.join(GW, "build", NAME + ".log"))
@@ -68,6 +71,9 @@ def main():
         check("amplifier off, switch on the load, attenuator known and at 31.75 dB", (st["pa_en"], st["tx_sel"], st["att_db"]), (0, 0, 31.75))
         check("the model agrees", {k: bus.peek()[k] for k in ("att_qdb", "tx_throw", "pa_on")}, dict(att_qdb=127, tx_throw=0, pa_on=0))
         check("LOCK is not believed before the synthesizer is programmed", st["lock"], 0)
+        check("until it is told the board's own limits it takes 14 dB for both", h.limits(), (14, 14))
+        h.set_limits(4)
+        check("and then this board's", h.limits(), LIMITS_WERE)
         check("lines a person might type", [bus.raw("r 00"), bus.raw("X"), bus.raw("W 0C 7F")], ["44534331", "?", "?"])
 
         step("the serial wires and the synthesizer's registers")
@@ -116,13 +122,27 @@ def main():
         check("and the host's sign of life does not start it again", (h.status()["transmitted"] - n0, bus.read(ctrl.CTRL) & 3), (3, 1))
         h.stop()
 
-        step("less than 4 dB is asked")
-        h.start(att_db=1, antennas=("V",))
-        least = 127
-        for _ in range(80):
-            least = min(least, bus.peek()["att_qdb"])
-            bus.wait(31e-6)
-        check("the attenuator never goes under 4 dB", least, 16)
+        step("less than the board's limit is asked: a board that nobody has measured, then one whose 250 mW are at 4 dB")
+        for limit in (None, 4):
+            if limit is None:
+                h.bus.write(ctrl.LIMITS, 0)                  # a stray word: without the key it changes nothing
+                check("a write of the limits without the key is refused", (h.limits(), h.status()["faults"]), (LIMITS_WERE, [ctrl.FAULTS[4]]))
+                h.clear_faults()
+                h.set_limits(14, 14)
+            else:
+                h.set_limits(limit)
+            h.start(att_db=1, antennas=("V",))
+            least = 127
+            for _ in range(80):
+                least = min(least, bus.peek()["att_qdb"])
+                bus.wait(31e-6)
+            check("the attenuator never goes under %s dB" % (limit or 14), least, 4 * (limit or 14))
+            if limit:
+                h.bus.write(ctrl.LIMITS, ctrl.LIMITS_KEY)     # with the key, but while sweeps run
+                check("nor are they taken while sweeps run", (h.limits(), h.status()["faults"]), ((4, 8), [ctrl.FAULTS[4]]))
+                h.stop()
+                h.clear_faults()
+            h.stop()
         h.stop()
         check("no rule broken", new_breaches(), {})
 
@@ -226,14 +246,14 @@ def main():
 
         step("writes that are refused while sweeps run")
         bus.write(ctrl.PERIOD, 60000)
-        check("the period", (bus.read(ctrl.PERIOD), h.faults(bus.read(ctrl.FAULT))), (55000, ["a setting was written while sweeps ran"]))
+        check("the period", (bus.read(ctrl.PERIOD), h.faults(bus.read(ctrl.FAULT))), (55000, [ctrl.FAULTS[4]]))
         bus.write(ctrl.SPI_TX, lmx2491.write_word(58, 0x10))
-        check("a word to the synthesizer", h.faults(bus.read(ctrl.FAULT)), ["a setting was written while sweeps ran", "a serial word was refused"])
+        check("a word to the synthesizer", h.faults(bus.read(ctrl.FAULT)), [ctrl.FAULTS[4], "a serial word was refused"])
         h.stop()
         h.clear_faults()
         bus.write(ctrl.PERIOD, 1000)
         bus.write(ctrl.CTRL, 3)
-        check("RUN with a period too short", (bus.read(ctrl.CTRL) & 1, h.faults(bus.read(ctrl.FAULT))), (0, ["a setting was written while sweeps ran"]))
+        check("RUN with a period too short", (bus.read(ctrl.CTRL) & 1, h.faults(bus.read(ctrl.FAULT))), (0, [ctrl.FAULTS[4]]))
         h.stop()
         h.clear_faults()
         bus.write(ctrl.PERIOD, 55000)
