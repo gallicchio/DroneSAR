@@ -303,8 +303,14 @@ def part_log(r):
     told = gnss.settings(**gnss.FLIGHT)
     gnss.send(b, told, lambda s: w.wait(50e-6))
     w.wait(7e-3)
+    own = w.x(11)                                                                # so many sets at the sensor's own rate; from here on each comes 14 us before a sweep
+    w.x(15, 1)
+    w.wait(3.5e-3)
+    aimed = w.x(11) - own
+    w.x(15, 0)
     b.write(ctrl.CTRL, 0)
     w.wait(1.2e-3)
+    need(aimed >= 2, "the motion sensor was to come just before a sweep, and did %d times" % aimed)
     late = b.read(0x014C) >> 16
     need(late == 1, "%d of the motion sensor's readings counted as late, not the first alone" % late)
     b.write(0x0104, 0)
@@ -328,7 +334,7 @@ def part_log(r):
         need(x[2] + y[2][:6] == bytes((n + 16 * k) & 0xFF for k in range(14)) and y[2][6] == 7, "the motion sensor's numbers: %s %s" % (x[2].hex(), y[2].hex()))
     seen = [x[2][0] for x in a]
     need(seen == list(range(seen[0], seen[0] + len(seen))) and seen[0] <= 3 and w.x(11) - seen[-1] <= 1, "sets of numbers %s of %d" % (seen, w.x(11)))
-    d = np.diff([x[1] for x in a])[1:]                                          # the first was found standing: its time is when it was found
+    d = np.diff([x[1] for x in a if x[2][0] <= own])[1:]                        # the first was found standing: its time is when it was found
     need((np.abs(d - 60000) < 1700).all(), "INT1's times: %s apart" % d)
     need(w.x(8) == 0, "the motion sensor's wires moved %d times during a sweep" % w.x(8))
     heard = bytes(iter(lambda: w.x(14), 256))

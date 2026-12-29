@@ -87,6 +87,7 @@ module tb_core;
             12: over = (arg == 15) ? 4'd0 : 4'd1 << arg[1:0];
             13: hold = arg[0];
             14: if (gr != gw) begin w.xr = gch[gr % 256]; gr = gr + 1; end else w.xr = 256;
+            15: imu.aim = arg[0];
             default: ;
         endcase
         -> w.xdone;
