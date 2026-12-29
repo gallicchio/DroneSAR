@@ -587,7 +587,7 @@ The sweep is stepped by a 50 MHz crystal oscillator on the head. The same oscill
 last, and counts the arrival of the satellite receiver's pulse each second. So a sample's place in a sweep is built never to move by even a fraction of a tick, and the phase of an echo can be
 compared between sweeps, which is all the first tutorial rests on, and between flights, which is what its section on height rests on.
 
-The clock stands beside the synthesizer and not on the digitizer, because the synthesizer multiplies its clock's noise by 116 and the converters by nothing.
+The clock stands on this board, on the synthesizer's own ground and 19 mm from it, and not on the digitizer, because the synthesizer multiplies its clock's noise by 116 and the converters by nothing.
 
 Between two sweeps there are 100 µs, and an order to keep. The power amplifier's maker wants no signal at its input while it is switched on or off, and the H/V switch must not move
 under power. So the attenuator goes to its full 31.75 dB first, then the amplifier off, then the switch; the oscillator flies back in 31 µs and settles; then the amplifier on, and last
@@ -830,7 +830,7 @@ Nobody drew this board. The circuit is a Python file that names every part, pin 
 schematic from it, place the parts, lay every 50 ohm line by a plan, hand the rest to a router, and write the files a factory is sent: some 9,200 lines in 34 files for the head.
 A change is made in a script, and everything after it is made again, in one to two minutes.
 
-That makes checking cheap, and the checks are where the work went. Both boards pass 37 gates, 21 of them the head's: the design rules, the ground under every line, what etching and
+That makes checking cheap, and the checks are where the work went. Both boards pass 38 gates, 22 of them the head's: the design rules, the ground under every line, what etching and
 solder mask do at the factory's tolerances, the voltage lost in each supply, the heat, and at the end the order's own files read back against the circuit, as a tester would
 see the finished board.
 
@@ -937,7 +937,7 @@ heat and the weight.
 | Receiver gain, jack to connector | | 54.8 dB | TBD | [docs/SYSTEM.md](docs/SYSTEM.md) |
 | Error of the sweep | | 0.03 kHz rms; false echoes 77 dB down at 300 m | TBD | [`pll_sweep.py`](sim/pll_sweep.py) |
 | Phase noise, 100 kHz from the carrier | | -103 dBc/Hz | TBD | the same |
-| Fastest flight, two polarizations | 5 m/s | 9.3 m/s: then an echo comes every 20 mm of each polarization, which is enough for an image to one side whatever the beam lets in | TBD | [`system_budget.py`](sim/system_budget.py) |
+| Fastest flight, two polarizations | 5 m/s | 9.3 m/s: by a stricter rule than the 43 mm of [the first tutorial](#how-a-flight-becomes-an-image), an echo every 20 mm of each polarization | TBD | [`system_budget.py`](sim/system_budget.py) |
 | Data to the recorder | | 25.7 MB/s, as the FPGA packs it | 25.7 MB/s from a development board over Ethernet, nothing dropped; no head yet | [gateware/](gateware/README.md#the-digitizers-gateware) |
 | Power from the battery, 4S to 6S | | 14 W, 20 at most, without the recorder | TBD | [`digitizer_power.py`](sim/digitizer_power.py) |
 | Size of the head | | 100 by 58 mm, six layers, 339 parts | | [docs/LAYOUT.md](docs/LAYOUT.md), [`circuit.py`](head/gen/circuit.py) |

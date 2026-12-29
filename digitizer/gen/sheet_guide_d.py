@@ -45,7 +45,7 @@ def draw(c):
          "- The head stays off until every supply here has been measured.\n"
          "- Pin 40 of J2 is the battery, whenever the battery is in.\n"
          "- Drive nothing into J7, J8 or J2 while the board is off.\n"
-         "- USB does not feed it.\n"
+         "- USB does not feed it: the battery's plug first, then the cable.\n"
          "- docs/BRINGUP_DIGITIZER.md has the first eleven steps, and what each should show.", cols=52, size=1.8)
     text(297.18, 246.38, "Drawn from gen/circuit.py: change that, never these files.", size=1.27, italic=True)
     sch.EXTRA += out

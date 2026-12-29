@@ -157,7 +157,7 @@ def synthesizer(c):
     """A 5.5 to 6.1 GHz oscillator locked to the clock by a synthesizer that ramps by itself. The oscillator's tuning pin wants up to
     5.5 V when hot and the charge pump stops short of 5, so an op amp on 9 V is the loop filter's integrator: the pump then works into
     a node that never moves. The op amp inverts, so the pump's polarity bit is set to negative (CPPOL = 1).
-    Loop: 250 to 330 kHz wide, 68 degrees (sim/pll_sweep.py)."""
+    Loop: 250 to 335 kHz wide, 68 degrees (sim/pll_sweep.py)."""
     c.block = "synthesizer"
     c.add("U1", lib.lmx2491(), GND="GND", DAP="GND", Fin="FIN", **{"Fin*": "FIN_N", "OSCin": "OSCIN", "OSCin*": "OSCIN_N"},
           Vcc="3V3_PLL", Vcp="5V_CP", CE="PLL_CE", CLK="SCK_R", DATA="MOSI_R", LE="PLL_LE_R", TRIG1="RAMP_TRIG_R", TRIG2="LOCK_R",

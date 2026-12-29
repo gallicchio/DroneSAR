@@ -24,7 +24,7 @@ the one RF board here.** Each row says which script asks, or why the gate does n
 | **21** | **ground holes in every exposed pad** | **`tools/rf_gates.py`, by chip: 25 under the amplifier, 9 under the switch, the attenuator, the oscillator and each mixer** |
 | 22 | every launch | `tools/ground_check.py` on the filled board; `tools/plotted.py head` holds the plotted files to the same nets and gaps |
 | **23** | **every page is filled** | **was not so, on either board: the assembly drawings filled a third of their page. `tools/fit_pdf.py`, CostasLink's, now fits them in both releases** |
-| **24** | **RF nets against the shortest tree** | **`tools/rf_gates.py`: the worst is TX_H, 12.6 mm where 9.2 would do** |
+| **24** | **RF nets against the shortest tree** | **`tools/rf_gates.py`: the worst is TX_H, 11.9 mm where 8.7 would do** |
 | 25 | every RF path simulated as laid | `sim/as_laid.py`, `sim/field/groups.py`: within the windows of the data sheets |
 | **26** | **bypass parts close to the pins they serve** | **`tools/rf_gates.py`: 19 supply pins, the farthest 1.17 mm from its capacitor (the amplifier's pin 9), the rest within 0.84** |
 | 27 | a via in every shunt's ground pad | `tools/ground_check.py`: 20 shunts, the farthest 0.05 mm |
@@ -36,6 +36,8 @@ the one RF board here.** Each row says which script asks, or why the gate does n
 | **33** | **ground beside every quiet line** | **`tools/rf_gates.py`: 72 runs of the baseband and the tuning voltage, none with less than 95 % (its own pins' openings left out)** |
 | 34 | the plotted copper | `tools/plotted.py head`, in the release |
 | **36** | **no pad on an RF line is a capacitor: at most 0.05 pF over the line it stands in, as a plate over the ground below; and whole ground on In2 under every opening in In1** | **`tools/rf_gates.py`, since 2026-12-28.** The rule was kept for the 0402 parts and asked of nothing else: a field solve found the harmonic filter's lands at 0.48 pF and the dummy load at 3 dB of return loss. Now 0.01 pF at most. The plates' figure is 1.3 to 1.5 times too low (edges), so this gate finds a wrong pad; it does not say how a pad behaves |
+| **by hand** | **no via that is not ground within 0.5 mm of a land that is soldered by hand** | **`tools/rf_gates.py`, since 2026-12-29: the shield frames' lands, the nearest at 0.53 mm.** Five stood at 0.17 to 0.28 |
+| **5, 23** | **what the sheets' boxes name is on the board** | **`tools/sheet_words.py`, since 2026-12-29: references, part names, values, nets, addresses, files; and the sheets against the board, pin for pin.** Whether a sentence is true only a reader can say ([the report](../../docs/reviews/2026-12-29-comments.md)) |
 | under metal | nothing but ground, or copper under ink, below a jack's body | `tools/under_metal.py`, in the release |
 
 What the list cannot settle: no RF number of this board is measured.

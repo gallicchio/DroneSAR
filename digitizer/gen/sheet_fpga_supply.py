@@ -33,4 +33,4 @@ def draw(c):
         "- Banks 0 and 1, the top, take the head's lines, the satellite receiver's and the autopilot's: they may be driven while the FPGA has no supply.\n"
         "- Bank 8 is configuration and nothing else.", cols=80, size=1.8)
     note(297.18, 181.61, "WHICH COMES FIRST\nIt starts to read its memory once 1.1 V, 2.5 V and bank 8's 3.3 V are up, and bank 8 must not be the last of the three, since the memory hangs on it (data sheet, 3.5). "
-         "It cannot be: the 2.5 V is made from the 3.3 V.", cols=60, size=1.8)
+         "It cannot be: the 2.5 V is made from the 3.3 V. And the pins' supplies come with the core's, not after it: 3.3 V and 1.1 V start on one signal and at one pace, 470 nF each.", cols=60, size=1.8)

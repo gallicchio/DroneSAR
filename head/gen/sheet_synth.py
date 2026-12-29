@@ -143,7 +143,7 @@ def draw(c):
         "Hot, the oscillator wants 5.5 V to reach the top of the sweep. A charge pump on 5 V stops short of that; an op amp on 9 V does not. And the pump then works "
         "into a node that never moves, half its supply, so its pushes up and down stay alike.", cols=36)
     sig(341.63, 81.28, "TUNING VOLTAGE, VTUNE\nA sawtooth of 2.5 V, 909 times a second; between 2.3 and 5.5 V on a typical part, 0.8 and 8.3 at the corners", cols=30, at=(t[0] + 8 * G, vt[1]))
-    note(203.2, 80.01, "250 to 330 kHz wide, 68 degrees of margin: it has settled 7 us after the sweep turns (sim/pll_sweep.py). C302 is C0G: X7R is a microphone on a drone.", cols=30)
+    note(203.2, 80.01, "250 to 335 kHz wide, 68 degrees of margin: it has settled 7 us after the sweep turns (sim/pll_sweep.py). C302 is C0G: X7R is a microphone on a drone.", cols=30)
     sig(255.27, 134.62, "FROM THE BUFFER\n%+.0f dBm" % N.LINE, cols=20)
     why(203.2, 160.02, "HOW A CRYSTAL OF 50 MHz STEERS 5.8 GHz\n"
         "The chip divides what comes back here by N, compares it with the doubled clock, and pushes until both edges fall together: the output is N times 100 MHz. To sweep, it changes N "

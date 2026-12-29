@@ -92,7 +92,7 @@ polarizations at once. So ECP5-2ADC-2DAC rev A, with two channels, can record qu
 ## Clock
 
 The head owns the clock. The synthesizer multiplies the clock's noise by 116; the converters do not multiply it at all, so the oscillator
-belongs beside the synthesizer. The digitizer runs its converters and FPGA from the pair, terminated in 100 ohm at its end. Every sample
+belongs on the synthesizer's board. The digitizer runs its converters and FPGA from the pair, terminated in 100 ohm at its end. Every sample
 then has a fixed place in the sweep, and no beat between two clocks can appear in an image. The GNSS second is counted in this clock, which
 is also how its true frequency is known.
 

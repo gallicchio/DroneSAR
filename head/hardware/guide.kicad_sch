@@ -66,7 +66,7 @@
 	(text "sweeps, H and V in turn: at 5 m/s the drone moves 5.5 mm from one to the next" (exclude_from_sim no) (at 261.6200 60.9600 0) (effects (font (size 1.80 1.80)) (justify left bottom)) (uuid "6d5c53b3-e286-9595-6e9b-f724d119ab01"))
 	(text "1.77 kHz for a metre" (exclude_from_sim no) (at 208.2800 66.0400 0) (effects (font (size 1.80 1.80) (bold yes)) (justify left bottom)) (uuid "6d35a1bb-1cc8-9e0b-8b6a-f6841da789c4"))
 	(text "530 kHz for 300 m, 2.65 MHz for 1.5 km; the filters end at 5.6 MHz, 3.2 km" (exclude_from_sim no) (at 261.6200 66.0400 0) (effects (font (size 1.80 1.80)) (justify left bottom)) (uuid "18529f2a-cc93-cb78-85fa-e888b9d51057"))
-	(text "94 mW, 240 mW" (exclude_from_sim no) (at 208.2800 71.1200 0) (effects (font (size 1.80 1.80) (bold yes)) (justify left bottom)) (uuid "c91c4165-c95b-7e8a-cbe4-34bd419afd92"))
+	(text "94 mW, 236 mW" (exclude_from_sim no) (at 208.2800 71.1200 0) (effects (font (size 1.80 1.80) (bold yes)) (justify left bottom)) (uuid "534df2a5-354e-18b1-9a45-554d697c50a5"))
 	(text "at the antenna jack with the attenuator at 8 and at 4 dB, a typical board. Measure each: the" (exclude_from_sim no) (at 261.6200 71.1200 0) (effects (font (size 1.80 1.80)) (justify left bottom)) (uuid "6c8f35c9-527b-3848-b3dd-339c5d1fe8c3"))
 	(text "amplifier's gain differs by 6.5 dB from part to part" (exclude_from_sim no) (at 261.6200 74.9300 0) (effects (font (size 1.80 1.80)) (justify left bottom)) (uuid "2dbccc3b-f821-7679-1d86-a1eb4cab7d1b"))
 	(text "2.9 dB" (exclude_from_sim no) (at 208.2800 80.0100 0) (effects (font (size 1.80 1.80) (bold yes)) (justify left bottom)) (uuid "eed9a983-dd14-5920-af4d-263a382b39fb"))

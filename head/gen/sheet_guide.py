@@ -29,7 +29,7 @@ def draw(c):
         ("5655 to 5920 MHz, 1 ms", "one sweep. Its width sets what can be told apart: c/2B = %.2f m" % (N.C / 2 / N.B)),
         ("909 a second", "sweeps, H and V in turn: at 5 m/s the drone moves 5.5 mm from one to the next"),
         ("%.2f kHz for a metre" % (N.PER_M / 1e3), "%s for 300 m, %s for 1.5 km; the filters end at 5.6 MHz, 3.2 km" % (N.tone(300), N.tone(1500))),
-        ("%s mW, %s mW" % (N.round_mw(a8), N.round_mw(a4)), "at the antenna jack with the attenuator at 8 and at 4 dB, a typical board. Measure each: the amplifier's gain differs by 6.5 dB from part to part"),
+        ("%.0f mW, %.0f mW" % (N.mw(a8), N.mw(a4)), "at the antenna jack with the attenuator at 8 and at 4 dB, a typical board. Measure each: the amplifier's gain differs by 6.5 dB from part to part"),
         ("%.1f dB" % N.NF, "noise figure from the antenna jack: how far the receiver is from an ideal one"),
         ("%.0f dB" % N.TO_PAIR, "gain from the antenna jack to the pair at the connector"),
         ("%.0f dB" % N.high_pass(1.3e3), "taken off the transmitter's own leakage by the two high-pass filters"),

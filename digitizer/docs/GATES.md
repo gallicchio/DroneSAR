@@ -42,6 +42,7 @@ added the evening before): the board had been held against its data sheets and n
 | **10 (2026-12-26)** | **the printed date** | **said 2026-12-24 on a board changed on the 26th. `tools/release_age.py` holds it against git, and the release stops on it** |
 | **23 (2026-12-26)** | **every page is filled** | **the assembly drawings filled a third of their page. `tools/fit_pdf.py`, in the release** |
 | 14, the currents and capacitors (2026-12-26) | | the necks and drops now take each rail's current from the circuit's own sum and stop when they were given less; every regulator's output capacitance is held to its sheet |
+| **5, 23 (2026-12-29)** | **what the sheets' boxes name is on the board** | **`tools/sheet_words.py`: references, part names, values, nets, addresses, files; and the sheets against the board, pin for pin. Whether a sentence is true only a reader can say ([the report](../../docs/reviews/2026-12-29-comments.md))** |
 | 3.3 V for the Ethernet chip (2026-12-26) | rises in 0.5 to 100 ms | `sim/digitizer_power.py`: 5.0 ms, 3.9 to 6.4 |
 
 `python3 tools/gates.py` runs every one of these for both boards, side by side in half a minute; `--prove` adds the planted faults. A check in `tools/` that nobody runs makes it fail.

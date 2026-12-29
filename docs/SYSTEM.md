@@ -166,7 +166,7 @@ Both leave out ground clutter, the antennas' pattern, phase noise, leakage and t
 Three more came up on the way:
 
 - **The clock is on the head, not on the digitizer** (PLAN.md had it the other way). The synthesizer multiplies its clock's noise by 116
-  and the converters by nothing, so it sits beside the synthesizer and the digitizer gets a copy.
+  and the converters by nothing, so it sits on the synthesizer's board and the digitizer gets a copy.
 - **One low-noise amplifier per receiver, not two.** One with 21.6 dB already sets the noise figure. A second would bring the leakage 22 dB
   nearer the mixer's limit.
 - **The calibration path is chopped.** With its chips and filters it is some 2 ns long (an estimate from before the layout; its longest piece of copper as laid, 83 mm, is

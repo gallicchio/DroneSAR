@@ -210,7 +210,7 @@ def five():
     whole = (0, 0, BW, BH)
     north, east = (0, 0, 40, 8.2), (93.0, 0, BW, 40)
     cols = [
-        ("A sweep that is a\nstraight line in time", "an oscillator in a loop,\nheld to the clock", "%.2f kHz rms of 265,000" % lp["rms"], "In the middle, under a shield\nof its own, the clock beside it",
+        ("A sweep that is a\nstraight line in time", "an oscillator in a loop,\nheld to the clock", "%.2f kHz rms of 265,000" % lp["rms"], "In the middle, under a shield\nof its own, the clock close by",
          [("F.Cu loop", SWEEP, box["SH2"]), ("F.Cu sweep", SWEEP, box["SH2"]), ("F.Cu clock", CLOCK, whole)], ["SH2"]),
         ("Echoes that stand\nover the noise", "an amplifier out,\na quieter one in", "0.6 W at most; %.1f dB of noise" % v["nf"], "The amplifier west, a plate behind it;\neach receiver's 12 mm from its jack",
          [("F.Cu sweep", SWEEP, box["SH1"]), ("F.Cu echo", ECHO, whole)], ["SH1"]),
@@ -218,7 +218,7 @@ def five():
          [("F.Cu sweep", SWEEP, box["SH3"]), ("F.Cu tone", TONE, whole), ("In2.Cu tone", TONE, whole), ("In3.Cu tone", TONE, whole)], ["SH3"]),
         ("To listen\nwhile it sends", "two antennas, and filters\nthat sort by pitch", "%.0f dB off the leakage" % cut, "Strong and weak on different\nedges, 70 mm apart, three shields",
          [("F.Cu sweep", SWEEP, north), ("F.Cu echo", ECHO, east)], ["SH1", "SH2", "SH3"]),
-        ("A phase to compare\nfrom sweep to sweep", "one clock for the sweep,\nthe samples and the time", "%s ticks from sweep to sweep" % format(int(round(R.PRI * 50e6)), ","), "The clock beside the synthesizer;\na copy goes down the connector",
+        ("A phase to compare\nfrom sweep to sweep", "one clock for the sweep,\nthe samples and the time", "%s ticks from sweep to sweep" % format(int(round(R.PRI * 50e6)), ","), "The clock on the synthesizer's board;\na copy goes down the connector",
          [("F.Cu clock", CLOCK, whole), ("In2.Cu clock", CLOCK, whole)], []),
     ]
     w, s = 28.4, 0.278
