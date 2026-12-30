@@ -233,7 +233,7 @@ def transmitter(c):
           RFC="TX_SW", RF1="TX_H", RF2="TX_V", RF3="TX_NC", RF4="TX_LOAD")
     c.two("C1301", C("100n"), "3V3_D", "GND")
     c.two("C1302", C("100p"), "3V3_D", "GND")
-    c.two("R1302", R("49R9"), "TX_NC", "GND")               # an 0402, a sixteenth of a watt: the amplifier is never on with the switch here (HEAD_INTERFACE.md)
+    c.two("R1302", R("49R9 0.2W"), "TX_NC", "GND")          # an 0402: the amplifier is never on with the switch here (HEAD_INTERFACE.md)
     c.two("C1303", C("10p RF"), "TX_H", "ANT_H")
     c.two("C1304", C("10p RF"), "TX_V", "ANT_V")
     c.two("R1303", R("10k"), "ANT_H", "GND")                # an antenna or a lead may be charged, and behind a 10 pF capacitor it would stay so
@@ -249,12 +249,13 @@ def calibration(c):
     c.block = "calibration"
     # The dummy load: a ladder that uses the power up step by step, 43 ohm at DC with the tap. A resistor to ground is a load at 5.8 GHz only as far as its own nanohenry and its lands
     # let it be one: two of 100 ohm in 0805 returned 3 dB, four of 200 ohm in 0402 8 dB, both solved (docs/reviews/2026-12-28-field.md). No part of the
-    # ladder takes more than a quarter of the power: 1/16 W parts, so 24 dBm at most into this throw
-    c.two("R1401", R("200R"), "TX_LOAD", "GND")
+    # ladder takes more than 28 % of the power. Four of a fifth of a watt (a sixteenth until 2026-12-29) and one of a tenth, in 0402: half a watt, 27 dBm, at most into this throw, set by R1402, of
+    # which nobody in stock has a stronger one
+    c.two("R1401", R("200R 0.2W"), "TX_LOAD", "GND")
     c.two("R1402", R("16R5"), "TX_LOAD", "LOAD_A")
-    c.two("R1405", R("100R"), "LOAD_A", "GND")
-    c.two("R1406", R("22R"), "LOAD_A", "LOAD_B")
-    c.two("R1407", R("49R9"), "LOAD_B", "GND")
+    c.two("R1405", R("100R 0.2W"), "LOAD_A", "GND")
+    c.two("R1406", R("22R 0.2W"), "LOAD_A", "LOAD_B")
+    c.two("R1407", R("49R9 0.2W"), "LOAD_B", "GND")
     c.two("R1403", R("1k"), "TX_LOAD", "CAL_A")             # about 25 dB down
     c.two("C1401", C("10p RF"), "CAL_A", "CAL_B")
     c.add("U14", lib.sky13351(), IN="CAL_B", OUT1="CAL_C", OUT2="CAL_P", GND="GND", VCTL1="CHOP_N", VCTL2="CHOP")     # VCTL2 high: OUT1. At rest OUT2, the load

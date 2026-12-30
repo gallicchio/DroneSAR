@@ -33,9 +33,9 @@ def draw(c):
     tag(a[0] + 0.3 * G, yl, "LOAD_A", size=0.8)
     down("R1405", *a2)
     b = ser("R1406", *a2, lead=3 * G, text="inline")
-    b2 = (b[0] + 3 * G, yl)
+    b2 = (b[0] + 5 * G, yl)
     W(b, b2)
-    tag(b[0] + 0.3 * G, yl, "LOAD_B", size=0.8)
+    tag(b[0] + 2.3 * G, yl, "LOAD_B", size=0.8)
     down("R1407", *b2)
     e2 = ser("C1401", *e, lead=6 * G, text="inline")
     tag(e[0] + G, y, "CAL_A", size=0.8)
@@ -90,7 +90,7 @@ def draw(c):
     why(17.78, 134.62, "WHY FIVE RESISTORS AND NOT ONE\n"
         "At 5.8 GHz a resistor to ground is also its own length of wire. Two of 100 ohm in 0805 sent half the power back, four of 200 ohm in 0402 a sixth, "
         "this ladder less than a hundredth: each solved in 3D on this board's copper. What reaches the last one is weak, so its faults are too.", cols=56)
-    warn(17.78, 160.02, "A SIXTEENTH OF A WATT EACH\n14 dB of attenuation or more here until this board is measured; then what keeps the load at 0.1 W.", cols=66, size=1.27)
+    warn(17.78, 160.02, "HALF A WATT AT MOST\n14 dB of attenuation or more here until this board is measured; then what keeps the load under 0.25 W, half of what it bears.", cols=66, size=1.27)
     note(118.11, 140.97, "U14, SKY13351: changes over in 0.1 us, where others take more than 1. At rest it sends the sample into R1404 and not to the receivers. 100 pF at each control pin hold it still at 5.8 GHz.", cols=52)
     why(313.69, 57.15, "WHY IT ENTERS AT THE ANTENNA'S LINE\n"
         "Everything a real echo passes is then in the measurement: filter, amplifier, mixer, baseband, converter. And both receivers get the same signal at the same moment, "

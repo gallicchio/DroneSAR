@@ -107,7 +107,7 @@ for a low and 2.64 V or more for a high (0.2 and 0.8 of its supply, data sheet p
 | ATT_LE | low | PE43711: the last 8 bits before ATT_LE rises, **lowest bit first**, at 10 MHz or slower. It wakes at 31.75 dB. How to share the wires: below |
 | RAMP_TRIG | low | rising edge starts the sweep the synthesizer has been loaded with |
 | PA_EN | low | high: the amplifier is on. When to change it: below |
-| TX_SEL1, TX_SEL0 | 00 | 01: H antenna. 10: V antenna. 00: the dummy load and the calibration path. 11: a spare throw, 50 ohm, **never with the amplifier on**: its resistor is one 0402, a sixteenth of a watt, and 8 dB would put a ninth of a watt into it (the controller's logic refuses). Change them only with PA_EN low, at most 25,000 times a second |
+| TX_SEL1, TX_SEL0 | 00 | 01: H antenna. 10: V antenna. 00: the dummy load and the calibration path. 11: a spare throw, 50 ohm, **never with the amplifier on**: its resistor is one 0402 of a fifth of a watt, and 4 dB would put 0.3 W into it (the controller's logic refuses). Change them only with PA_EN low, at most 25,000 times a second |
 | CAL_CHOP | low | some 500 kHz in a calibration sweep; else low, which is off |
 
 - Each has 330 ohm in series and 10 k to ground on the head. **Unplugged, or with an FPGA that is not configured, nothing is sent**: the
@@ -121,11 +121,12 @@ for a low and 2.64 V or more for a high (0.2 and 0.8 of its supply, data sheet p
   lists the five at every build, in a state of its own ("head unpowered, its controller powered and driving"), as notes: until
   2026-12-24 it took the digitizer's outputs to be powered from the head's V6 and saw nothing. (An outside review that day, finding
   F-01, named the four; the corrected check found the fifth. A buffer on the head that tolerates a driven input without supply,
-  one more part and a new layout of that corner, is the other answer: Jason took the rule alone on 2026-12-24, and the buffer is marked for a rev B.)
+  one more part and a new layout of that corner, is the other answer: Jason took the rule alone on 2026-12-24. It was looked at once more on 2026-12-29, before the order, and left out: the only free place is
+  west of the header and four of the five lines stand 6 to 10 mm east of it, so each would cross the corner twice; larger resistors would slow the clock's edge until a bit might count twice. Both controllers hold the lines low, and that is tested.)
   **SDA and SCL are open drain and have no pull-up on the controller's side**: the head's own 4.7 k to its 3.3 V are their only source, so they are low when
   the head has no power. The memory on them may be 1 V over its supply at most; a bus held high from outside would pass that.
-- **On the dummy load: 8 dB of attenuation or more for as long as wanted, less only for single sweeps.** The load is a ladder of five resistors of a
-  sixteenth of a watt, none of which takes more than a quarter of the power; at 8 dB it takes 0.10 W, at 4 dB all of its 0.25. **Those are a typical amplifier's figures.** Its gain is 29.5 to 36 dB by its data sheet and its drive varies by some 8 dB more, so one
+- **On the dummy load: 8 dB of attenuation or more for as long as wanted, less only for single sweeps.** The load is a ladder of five resistors, none of
+  which takes more than 28 % of the power: four of a fifth of a watt and one of a tenth (all but that one a sixteenth until 2026-12-29). It bears half a watt and gets 0.10 W at 8 dB, 0.25 at 4: twice what the rule lets it have. **Those are a typical amplifier's figures.** Its gain is 29.5 to 36 dB by its data sheet and its drive varies by some 8 dB more, so one
   setting gives 15 to 30 dBm from board to board (the walk of every path, 2026-12-24): "4 dB is 250 mW" and "8 dB is safe on the load" hold only once step 7 of
   the bring-up has measured this board. Until then: 14 dB or more on the load for anything longer than a sweep, and the attenuator is set from the analyzer
   or the amplifier's detector, not from the table. (The first version said 31.75 dB only. But a calibration then sees the amplifier 24 dB under its working level and the attenuator in another state: calibrate at the

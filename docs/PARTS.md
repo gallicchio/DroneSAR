@@ -99,12 +99,11 @@ parts, so before the order it is worth a pass to merge odd resistor values.
 Marked by Jason on 2026-12-24: **the amplifier stays as it is for the first boards, unless a better one is in stock right before the
 build**, and a change of amplifier is the first item of a possible rev B. The second (2026-12-24, after the outside review): a buffer
 that tolerates a driven input without supply, between the header and the five lines that must not be high while the head has no power
-(SCK, MOSI, PLL_LE, RAMP_TRIG, PA_EN); the first boards keep that as a rule of the interface. From the walk of every path (2026-12-24):
-an 0805 for the spare throw's resistor, or none and the throw left unused.
-From the review by eye (2026-12-24, evening): a shrouded header, or "V12 26 V" and "1" printed at J20's ends on the top; the two
-warnings (loads on both transmit jacks, moving air) on the top too.
+(SCK, MOSI, PLL_LE, RAMP_TRIG, PA_EN); the first boards keep that as a rule of the interface. **Looked at again before the order (Prompt 41, 2026-12-29) and left there**: the only free place for it is west of the header, four
+of the five lines stand 6 to 10 mm east of it, and that corner has passed every check as it is ([HEAD_INTERFACE.md](HEAD_INTERFACE.md)). From the review by eye (2026-12-24, evening): a shrouded header.
 **Taken off this list and done while nothing is ordered:** three ground vias under FL2 (2026-12-28, solved in 3D); and on 2026-12-29 10 k to ground at each transmit jack, a capacitor in series with the CLK jack,
-and no signal via within 0.5 mm of a shield frame's land ([`reviews/2026-12-29-comments.md`](reviews/2026-12-29-comments.md)).
+and no signal via within 0.5 mm of a shield frame's land ([`reviews/2026-12-29-comments.md`](reviews/2026-12-29-comments.md)); the same evening resistors of a fifth of a watt in the dummy load and on the spare throw,
+and on the top "V12: 26 V MAX", the header's corner numbers, and the two warnings (loads on both transmit jacks, moving air).
 From the shared guide's gates (2026-12-25, held against the digitizer first): three fiducials on the head's own face. It relies on those of JLCPCB's rails, which is the house's normal way.
 
 | what | why | what would be wanted | what it costs |

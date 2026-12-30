@@ -12,7 +12,7 @@
 // and what it refuses, whatever the host writes:
 //   - less attenuation with the amplifier on than this board's own limit (LIMITS; 14 dB until the host has written it);
 //   - less than this board's limit for the dummy load, on the load, more often than one sweep in sixteen (its five resistors
-//     are of a sixteenth of a watt each, and 0.25 W is all they take);
+//     bear half a watt together, and 0.25 W is what the rule lets them have);
 //   - a change of the transmit switch with the amplifier on; a change of the amplifier with a signal at its input;
 //   - a word on the serial wires while a sweep's flag is high, or a host's word while sweeps run;
 //   - to go on transmitting when the host has gone quiet (WDOG sweeps without a write of WDOG);
@@ -194,7 +194,7 @@ module head_ctrl #(
     wire       wrap      = (t == period - 24'd1);
     wire       host_spi  = bus_we & (bus_addr == 8'h3C);
     // may the amplifier be switched on for the next trigger's sweep?
-    // never on the spare throw: its 50 ohm is one 0402, a sixteenth of a watt, and 8 dB puts a ninth of a watt into it (found by
+    // never on the spare throw: its 50 ohm is one 0402 of a fifth of a watt, and 4 dB puts 0.3 W into it (found by
     // a walk of every path against the data sheets, 2026-12-24). Sweeps asked for there are skipped and counted
     wire       spare     = (pol_want == 2'b11) | (tx_sel == 2'b11);
     wire       go        = run & arm & lock_ok & (fault == 6'd0) & (tx_sel == pol_want) & (sel_hold == 7'd0) & ~(load_low & (load_rest != 5'd0)) & ~spare;

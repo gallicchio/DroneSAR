@@ -127,7 +127,7 @@ def draw(c):
         "Sent H and V in turn and heard both ways at once: HH, HV, VH, VV, four pictures from one amplifier. Two would each want measuring. The price is half the sweeps: %.0f a second each way, where "
         "an image at 5 m/s needs 243." % (909.09 / 2), cols=32)
     note(140.97, 248.92, "U13, PE42442, 33 dBm.\nSEL1 SEL0: 00 dummy load (at rest), 01 H, 10 V, 11 spare.\nR1301: it wants 0 V on its microwave pins. R1303 and R1304: an antenna that has charged itself gets rid of it.", cols=40)
-    warn(241.3, 261.62, "THE SPARE THROW NEVER WITH THE AMPLIFIER ON\nR1302 bears a sixteenth of a watt. The controller's logic refuses.", cols=48)
+    warn(241.3, 261.62, "THE SPARE THROW NEVER WITH THE AMPLIFIER ON\nR1302 bears a fifth of a watt. The controller's logic refuses.", cols=48)
     why(17.78, 175.26, "WHY NOTHING IS SENT UNTIL IT IS TOLD\n"
         "Three things keep a fresh or unplugged board silent: PA_EN lies low through 10 k, which would do by itself; the switch rests on the dummy load; the attenuator wakes at 31.75 dB, which leaves 0.4 mW.\n"
         "A radar that wakes sending also sends with no antenna on it, and with a hand at the jack.", cols=66, size=1.6)

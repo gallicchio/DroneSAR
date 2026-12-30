@@ -80,8 +80,8 @@ def draw(c):
         "10 k: with nothing plugged in, or an FPGA not awake yet, each line rests where nothing is sent.\n"
         "330 ohm: a line driven while this board has no supply pushes 10 mA at most into a sleeping chip.", cols=70)
     warn(228.6, 134.62, "NO LINE HIGH WHILE THIS BOARD HAS NO POWER\n"
-         "SCK, MOSI, PLL_LE, RAMP_TRIG and PA_EN end in chips that do not allow it, and the 330 ohm bound the current but do not make it right. The controller keeps the rule in logic; a buffer here "
-         "is marked for a second version.", cols=78)
+         "SCK, MOSI, PLL_LE, RAMP_TRIG and PA_EN end in chips that do not allow it, and the 330 ohm bound the current but do not make it right. Both controllers keep the rule in logic, and it is "
+         "tested; a buffer here would be the other way.", cols=78)
     note(325.12, 91.44, "All three float until the synthesizer has been programmed: do not believe LOCK before that.", cols=50)
     note(17.78, 215.9, "U51, 24AA025E48, address 0x50: a number that no other board has, and 128 bytes for this head's own label: its number, and the attenuator's settings that give 100 and 250 mW on it.", cols=54)
     why(17.78, 233.68, "WHY THE LABEL IS ON THE BOARD\nChange the head and the right numbers come with it.", cols=60)

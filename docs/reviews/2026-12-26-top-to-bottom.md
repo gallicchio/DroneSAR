@@ -52,7 +52,7 @@ through the shared list of gates, which nobody had done, and found the last two 
 | ~~Ground pour on the head up to 8.4 mm from a via~~ | **wrong, and mended the same night (row 7): 7.3 mm of it stood beside a transmit jack** |
 | The FPGA's design uses seven of the chip's eight clock trees | enough. The build stops above eight; since this evening it also asks whether every clock that was given a tree was routed on it (`gateware/check_clocks.py`): on another board one was not, and nothing said so |
 | The digitizer's coils saturate before their converters' limits act | only with a supply shorted on the board |
-| USB plugged in with the board off puts about 1 mA into the USB chip's reset pin | FTDI's own circuit |
+| USB plugged in with the board off puts about 1 mA into the USB chip's reset pin | the divider FTDI draws at PWRSAV# |
 
 ## Found right
 

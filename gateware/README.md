@@ -54,7 +54,7 @@ The choices in it, each with what it costs:
   The controller only measures what comes back: T_RISE and T_FALL are the flag's times in clocks, and FLAG_BY is how long it waits
   for the flag before it calls the synthesizer dead.
 - **What it refuses**, whatever is written: under 4 dB with the amplifier on; under 8 dB on the dummy load more than one sweep
-  in sixteen; the amplifier on the switch's spare throw at all (its resistor is a sixteenth of a watt; sweeps asked for there are
+  in sixteen; the amplifier on the switch's spare throw at all (its resistor bears a fifth of a watt; sweeps asked for there are
   counted in SKIPPED); a move of the switch with the amplifier on; a word on the serial wires during a flag; a word of the host's while
   sweeps run; to go on when the host is quiet for WDOG sweeps.
 
@@ -245,6 +245,19 @@ them through that board's DACs, two cables and its ADCs, receiver 2 straight fro
 | the mirror image of a tone | 91 dB down when computed; **26 to 43 dB down through the converters**, because Q comes 5.1 to 5.6 ns after I on that board (two chips, two clocks). The time is the same at every frequency from 0.4 to 3 MHz, so it can be taken out in software. The digitizer has I and Q in one chip |
 | the clock taken away | its registers answer with an error, the rest goes on, nothing starts again by itself |
 | `house.v`'s small buses | the RTL8211F answers on MDIO with its number, a clock chip on I2C, the thermometer says 50 C |
+
+**In silence, 2026-12-29, 17:05.** The question before the order: the RTL8211F makes its own 1.0 V with a switching converter that follows no clock of ours; does it stand among the echoes? The same board and design, its DACs
+playing nothing, two recordings of 7,350 sweeps, their spectra averaged (0 to 3.33 MHz, bins of 1 kHz):
+
+| seen | level, of full scale | |
+|---|---|---|
+| the floor | -110.5 dB | the head's own noise will stand at about -106 (computed: 125 nV/rtHz on a converter of 1 V peak) |
+| 585 to 586 kHz, and faintly twice and three times that | -103 dB | free-running: it moved 1 kHz between the two runs |
+| 19, 42, 103 and 121 kHz | -103 to -109 dB | under 0.2 MHz, where the ground is nearer than any flight |
+
+**The line at 586 kHz may be the Ethernet chip's or one of that board's own converters': which, is not known** (without the Ethernet chip there is no stream to look at). It does not matter for the order: from sweep to sweep it does not add in step
+(its steady part is 40 dB lower), so it is noise in one or two cells of distance, some 4 dB more than the head's own, and `processing/interference.py` finds such a line and weighs it out. It says what couples on that layout, not on ours: the first
+digitizer's own silence is worth a recording (`docs/BRINGUP_DIGITIZER.md`).
 
 ## What testing it found
 

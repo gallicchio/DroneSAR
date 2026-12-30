@@ -6366,11 +6366,11 @@
 		)
 		(comp
 			(ref "R1302")
-			(value "49R9")
+			(value "49R9 0.2W")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "LCSC") "C25120")
+					(name "LCSC") "C844112")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
 				(field
@@ -6387,7 +6387,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C25120")
+				(value "C844112")
 			)
 			(property
 				(name "Sheetname")
@@ -7257,11 +7257,11 @@
 		)
 		(comp
 			(ref "R1401")
-			(value "200R")
+			(value "200R 0.2W")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "LCSC") "C25087")
+					(name "LCSC") "C313368")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
 				(field
@@ -7278,7 +7278,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C25087")
+				(value "C313368")
 			)
 			(property
 				(name "Sheetname")
@@ -7497,11 +7497,11 @@
 		)
 		(comp
 			(ref "R1405")
-			(value "100R")
+			(value "100R 0.2W")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "LCSC") "C25076")
+					(name "LCSC") "C844502")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
 				(field
@@ -7518,7 +7518,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C25076")
+				(value "C844502")
 			)
 			(property
 				(name "Sheetname")
@@ -7557,11 +7557,11 @@
 		)
 		(comp
 			(ref "R1406")
-			(value "22R")
+			(value "22R 0.2W")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "LCSC") "C25092")
+					(name "LCSC") "C313374")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
 				(field
@@ -7578,7 +7578,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C25092")
+				(value "C313374")
 			)
 			(property
 				(name "Sheetname")
@@ -7617,11 +7617,11 @@
 		)
 		(comp
 			(ref "R1407")
-			(value "49R9")
+			(value "49R9 0.2W")
 			(footprint "Resistor_SMD:R_0402_1005Metric")
 			(fields
 				(field
-					(name "LCSC") "C25120")
+					(name "LCSC") "C844112")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0402_1005Metric")
 				(field
@@ -7638,7 +7638,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C25120")
+				(value "C844112")
 			)
 			(property
 				(name "Sheetname")
@@ -7660,7 +7660,7 @@
 				(names "/calibration/")
 				(tstamps "/63a18d86-cc88-d14b-9b91-18f359f07948/")
 			)
-			(tstamps "b143f6ae-b919-3586-ebb6-476f0ca03a63")
+			(tstamps "a014d3f9-8128-0636-3d55-0a221146342e")
 			(units
 				(unit
 					(name "A")

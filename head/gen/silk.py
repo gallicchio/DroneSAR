@@ -434,6 +434,17 @@ def labels(S, fps, B):
                     h=1.0)
     apply.lost = [p for p in S.problems if p.startswith("label")]        # a jack, a rail or a limit without its name: gen/board.py ends with an error
     n = len(S.problems)
+    # what a hand at the bench must see without turning the board over, as room allows: the corner pins of the header, and two rules
+    for num in ("1", "2", "39", "40"):
+        x, y = PL.pin("J20", num)
+        S.label_any(num, [(x + dx, y + dy) for dx, dy in ((0, 1.75), (0, -1.75), (1.7, 0), (-1.7, 0), (2.0, 0), (-2.0, 0))], h=0.8, w=0.7)
+    field = [(x / 2, y / 2) for y in range(4, 113) for x in range(16, 190) if y < 15 or y > 74]      # under a can's lid nobody reads it
+    for text in ("V12: 26 V MAX", "50 OHM ON TX H AND V BEFORE PA ON", "MOVING AIR: 8.4 W"):
+        near = PL.pin("J20", "40") if text[0] == "V" else (50, 6) if text[0] == "5" else (62, 47)
+        S.label_any(text, sorted(field, key=lambda p: (p[0] - near[0]) ** 2 + (p[1] - near[1]) ** 2), h=0.8, w=0.7)
+    if len(S.problems) > n:
+        print("silk: no room on top for %s" % "; ".join(p.split(" at ")[0] for p in S.problems[n:]))
+        del S.problems[n:]
     for ref, what in WHAT.items():                      # as room allows
         x, y, hx, hy = size(fps, ref, S)
         around(S, what, x, y, hx, hy, h=0.8, w=0.7)

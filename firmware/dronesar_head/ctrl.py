@@ -175,7 +175,7 @@ class Head:
         if cal and a != [0]:
             raise HeadError("the calibration path is behind the load's throw")
         if armed and 3 in a:
-            raise HeadError("the spare throw ends in a sixteenth of a watt: nothing is transmitted into it (armed=False moves the switch there)")
+            raise HeadError("the spare throw ends in one small resistor: nothing is transmitted into it (armed=False moves the switch there)")
         f = self.bus.read(FAULT)
         if f:
             raise HeadError("faults stand: %s. clear_faults() once they are understood" % self.faults(f))
@@ -207,7 +207,7 @@ class Head:
         if not 0 <= q <= 127 or abs(q - att_db * 4) > 1e-9:
             raise HeadError("the attenuator has steps of 0.25 dB from 0 to 31.75")
         if ANTENNA[antenna] == 3:
-            raise HeadError("the spare throw ends in a sixteenth of a watt: nothing is transmitted into it")
+            raise HeadError("the spare throw ends in one small resistor: nothing is transmitted into it")
         f = self.bus.read(FAULT)
         if f:
             raise HeadError("faults stand: %s. clear_faults() once they are understood" % self.faults(f))
