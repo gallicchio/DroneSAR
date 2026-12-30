@@ -253,9 +253,9 @@ playing nothing, two recordings of 7,350 sweeps, their spectra averaged (0 to 3.
 |---|---|---|
 | the floor | -110.5 dB | the head's own noise will stand at about -106 (computed: 125 nV/rtHz on a converter of 1 V peak) |
 | 585 to 586 kHz, and faintly twice and three times that | -103 dB | free-running: it moved 1 kHz between the two runs |
-| 19, 42, 103 and 121 kHz | -103 to -109 dB | under 0.2 MHz, where the ground is nearer than any flight |
+| 19, 42, 103 and 121 kHz | -103 to -109 dB | under 0.2 MHz, where the ground is nearer than any flight. The one at 121 kHz is there with the Ethernet chip held in reset too (that board's own session, minutes later): not that chip's |
 
-**The line at 586 kHz may be the Ethernet chip's or one of that board's own converters': which, is not known** (without the Ethernet chip there is no stream to look at). It does not matter for the order: from sweep to sweep it does not add in step
+**The line at 586 kHz may be the Ethernet chip's or one of that board's own converters': which, is not known** (without the Ethernet chip there is no stream to look at; that board's session looked with another design, chip on and chip in reset, and saw no such line in either, down to -102 dB). It does not matter for the order: from sweep to sweep it does not add in step
 (its steady part is 40 dB lower), so it is noise in one or two cells of distance, some 4 dB more than the head's own, and `processing/interference.py` finds such a line and weighs it out. It says what couples on that layout, not on ours: the first
 digitizer's own silence is worth a recording (`docs/BRINGUP_DIGITIZER.md`).
 

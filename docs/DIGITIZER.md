@@ -3,7 +3,7 @@
 The board under the radio head. It takes the head's four signals, turns them into numbers at 50 MS/s, thins them out, and sends them to the
 recorder by Ethernet with the time and the motion they belong to. It also feeds and commands the head.
 
-**Status, 2026-12-29: the circuit is checked (`digitizer/gen/circuit.py`, 436 parts, 338 nets) and drawn: 13 sheets and a block diagram
+**Status, 2026-12-29: the circuit is checked (`digitizer/gen/circuit.py`, 437 parts, 339 nets) and drawn: 13 sheets and a block diagram
 (`digitizer/hardware/DroneSAR-D.kicad_sch`), KiCad's rules 0 errors and 0 warnings, its netlist the same as the circuit's, pin for pin. The board is laid out and
 routed (`DroneSAR-D.kicad_pcb`): KiCad's rules 0 errors, 0 warnings, 0 open. Two reviewers who did not draw it have read it, its FPGA design is written and simulated ([gateware/README.md](../gateware/README.md#the-digitizers-gateware)), and its order files are made. Nothing is ordered. Every number here is computed or from a data sheet; nothing is measured.**
 Parts for one board cost $149 at JLCPCB's prices that day, half of it the two converters.
@@ -149,7 +149,7 @@ and so are several of the loads.
 6. A pin that is only read is an `input`, never an `inout` left alone or assigned a plain `1'bz`: yosys ties such a bit to 0, and the FPGA then drives the pin low. The build
    stops on it with `gateware/check_inout.py`, as the head's does. (Found on ECP5-2ADC-2DAC, 2026-12-24; tried here with the same yosys)
 7. After `HEAD_EN` the head's lines wait 30 ms. After an overvoltage the head's switch raises no flag: take `HEAD_EN` low and lift it again.
-8. `ETH_RST` low for 10 ms by the FPGA (R4031 with C4031 alone hold it for 4.4 only, where the chip's sheet asks 10), then 110 ms before its registers are touched, C4031's 5 ms and the sheet's window of 100 among them. The gigabit lines need `SLEWRATE=FAST`. **The chip's straps already put 2 ns on both clocks** (TXDLY and RXDLY high): send clock and
+8. The Ethernet chip's reset is made twice. R4031 with C4031 (4.7 k, 4.7 uF) hold it low for some 20 ms after power, 12 with the capacitor at its least, where the chip's sheet asks 10: so it is right even while the FPGA still loads. Then `ETH_RST` holds it low for 20 ms more, and 130 ms pass before its registers are touched, 22 for the capacitor to fill and the sheet's window of 100 among them. **R4037, 330 ohm, stands between the FPGA's pin and the capacitor**, so that the pin does not empty it with nothing in between. (Until 2026-12-29: 1 uF, 4.4 ms, no resistor. The session of ECP5-2ADC-2DAC, which has the same chip, saw it.) The gigabit lines need `SLEWRATE=FAST`. **The chip's straps already put 2 ns on both clocks** (TXDLY and RXDLY high): send clock and
    data edge on edge, and never shift the received clock by 2 ns again. What the receiving side wants is a small delay of the data, for the FPGA's own clock tree, as on ECP5-2ADC-2DAC (its REVB row 9).
 9. No pull-up on `IMU_INT1`: the motion sensor reads that pin as it wakes. At most 8 global clocks.
 10. The headers J7 and J8 are not on the FPGA's top side: drive nothing into them while the board is off.
