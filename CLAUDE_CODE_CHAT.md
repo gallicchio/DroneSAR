@@ -2376,3 +2376,34 @@ has the same test.
 The digitizer's order is still meant to follow the head's bench test.
 
 Sources: [TI INA237](https://www.ti.com/lit/ds/symlink/ina237.pdf), [Vishay CRCW-HP](https://www.vishay.com/docs/20043/crcwhpe3.pdf); Realtek's RTL8211F and FTDI's FT2232H data sheets, from the project's own folder; JLCPCB's stock, asked at 17:11 to 17:13.
+
+## Relayed by another session (2026-12-30, about 09:48)
+
+Not typed here. The session that keeps the shared list of parts wrote that Jason is buying parts at JLCPCB this morning and had asked it to check with every board's session; that the head's ESD diode, ESD103-B1-02EL, had only 3 free where the
+order takes 4; and asked whether our part of the list still stands.
+
+## Response 2026-12-30 09:48 - 10:03 Claude Opus 5.6
+
+**The head has a different ESD diode, and its order files are new: use the ones made today at 09:57.** They are in `head/mfg/release`. JLCPCB had 3 of the old diode free this morning and places no fewer than 5, so the head could not have been ordered with it.
+
+- **The new part:** Littelfuse SP3522-01ETG (C1976555, $0.07, 25,017 free), one on each receive jack. Its data sheet gives the same body and terminals, so it sits on the same pads.
+- **What it costs:** 0.01 dB of the received signal, by a new 3D simulation; nothing is measured. It protects lines up to 7 V instead of 15 V, which is still far above anything a receive jack should see. Its sheet gives a typical capacitance and no maximum.
+- **What changed in the files:** the diode's line in the parts list and the date printed on the board. I compared the old and new plots: copper, mask, paste, holes and placement are the same. If you uploaded yesterday's files, replace both the Gerbers and the
+  parts list. The estimate for two heads is now $1,023.
+- **The digitizer's files** were remade too, because the two boards share a parts library. Nothing in its Gerbers, parts list or placement changed.
+
+All 38 board checks pass.
+
+**What to buy for the head** (the shared list, `~/pcbs/GLOBAL_SOURCING.md`, has this)
+
+| Part | Buy | Where | Free this morning |
+|---|---|---|---|
+| ADL5380ACPZ-R7 (C579152) | 5 | Global Sourcing; the head can't be built without it | 1 |
+| HHM1907B1 (C531388) | 12 | Global Sourcing; the head can't be built without it | 6 |
+| LMX2491RTWR (C2651213) | 3 | shelf, about $24 | 35 |
+| LFCN-6000+ (C879870) | none now | it is back in stock | 105 |
+
+**Your decision: where to buy three HMC431LP4ETR (C661863), the oscillator.** I would take Global Sourcing if your account shows it clearly below the shelf price of about $68; Digi-Key had it at $29.99 on the 24th. Otherwise buy three from the shelf now, about $205. The shelf went from 2 to
+26 on the 28th, so it may not hold until the ADL5380 arrives in January.
+
+Tell me what you buy and I'll mark it in the lists.
