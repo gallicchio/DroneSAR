@@ -2407,3 +2407,30 @@ All 38 board checks pass.
 26 on the 28th, so it may not hold until the ADL5380 arrives in January.
 
 Tell me what you buy and I'll mark it in the lists.
+
+## Relayed by another session (2026-12-30, about 10:44)
+
+Not typed here. The session that keeps the shared list wrote that Jason ordered the head's scarce parts at JLCPCB at about 10:35: from the shelf 2 HMC431LP4ETR and 3 LMX2491RTWR; as pre-orders, which JLCPCB confirms within 48 hours, 5 ADL5380ACPZ-R7
+and 80 HHM1907B1. Global Sourcing did not offer the HMC431.
+
+## Response 2026-12-30 10:44 - 10:49 Claude Opus 5.6
+
+**Your purchase covers all the scarce parts of the head, and the project now says so. Don't order the head yet:** two of the four parts are pre-orders that JLCPCB has still to confirm, by about January 1.
+
+| Part | Bought | Two boards take | State |
+|---|---|---|---|
+| HMC431LP4ETR, oscillator | 2 | 2 | yours; no spare |
+| LMX2491RTWR, synthesizer | 3 | 2 | yours |
+| ADL5380ACPZ-R7, demodulator | 5 | 4 | pre-order, not confirmed |
+| HHM1907B1, balun | 80 | 8 | pre-order, not confirmed |
+
+- **No spare oscillator is acceptable.** JLCPCB's record for this part asks for no extra pieces, and it still had 24 on the shelf at 10:44 if one is lost.
+- **When you order the head,** wait until all four parts show under "My parts lib" in your account. On the parts page, take them from there and not from the shelf. Take 4 of the ADL5380, since 3 of the 8 there are CostasLink-FMC's.
+- **The order files were made again** at 10:47, because their notes still told you to buy these parts and send them in. The Gerbers, parts list and placement file are the same as at 09:57, so nothing you may have uploaded since then has to be replaced.
+- **The estimate stays at $1,023** for two heads. About $247 of it, before duty, is for these four parts at the catalogue's price; you have paid for them, so the cart should come out lower.
+
+All 38 board checks pass.
+
+**Still to buy for the head,** from a distributor and soldered by hand: the edge jacks, the shield frames with their covers, the absorber sheet and the 2 x 20 header. The numbers are in `docs/PARTS.md`.
+
+Tell me when JLCPCB confirms or refunds the two pre-orders, and I'll update the notes.
