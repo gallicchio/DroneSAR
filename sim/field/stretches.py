@@ -38,7 +38,7 @@ THREADS = int(os.environ.get("EM_THREADS", "6"))
 # a wire-wound 18 nH choke (LQW15AN18NJ00D) above its resonance, 4.5 GHz by the distributors' listings (head/docs/GATES.md, gate 28): the
 # coil with the capacitance across it that puts the resonance there. 990 ohm of capacitor at 5.8 GHz.
 CHOKE = (18e-9, 1 / ((2 * np.pi * 4.5e9) ** 2 * 18e-9))
-C_DIODE = 0.13e-12                                                      # ESD103-B1, typical; 0.2 at most
+C_DIODE = 0.15e-12                                                      # SP3522-01ETG, typical at 3 GHz; its sheet gives no maximum
 
 
 def values(pcb):
@@ -57,7 +57,7 @@ def values(pcb):
             q = re.match(r"([\d.]+)([pnu])(\d*)$", v)
             if q and "0402" in m.group(1):
                 out[r] = ("C", float(q.group(1) + ("." + q.group(3) if q.group(3) else "")) * {"p": 1e-12, "n": 1e-9, "u": 1e-6}[q.group(2)])
-        elif re.match(r"D\d", r) and v.startswith("ESD103"):
+        elif re.match(r"D\d", r) and v.startswith("SP3522"):
             out[r] = ("D", C_DIODE)
         elif re.match(r"L\d", r) and v == "18n":
             out[r] = ("L", CHOKE)

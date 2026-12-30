@@ -211,9 +211,10 @@ def shield(kind):
 
 
 def esd_rf():
-    """Infineon ESD103-B1-02EL: +-15 V working, 0.13 pF typical and 0.2 pF maximum (as on BenchRF)."""
-    p = two_pin("D", "ESD103-B1", lcsc="C535146")
-    p.mpn, p.footprint = "ESD103-B1-02EL E6327", LIB + ":Infineon_TSLP-2-20"
+    """Littelfuse SP3522-01ETG: two-way, +-7 V working, 0.15 pF typical at 3 GHz (the sheet gives no maximum). Until 2026-12-30 Infineon's
+    ESD103-B1-02EL, as on BenchRF: 3 were left. The body and the terminals are the same by both makers' drawings, so the lands stay."""
+    p = two_pin("D", "SP3522-01E", lcsc="C1976555")
+    p.mpn, p.footprint = "SP3522-01ETG", LIB + ":Infineon_TSLP-2-20"
     return p
 
 

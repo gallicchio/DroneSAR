@@ -22,12 +22,14 @@ for d in ("head/gen", "tools", "sim/em_lib"):
 os.environ.setdefault("EM_SCRATCH", os.path.join(ROOT, "head", "build", "em"))
 PCB = os.environ.get("EM_BOARD") or os.path.join(ROOT, "head", "hardware", "DroneSAR-C.kicad_pcb")
 OUT = os.path.join(ROOT, "sim", "em_lib", "data", "em3d")
-C_DIODE = 0.13e-12                                      # ESD103-B1, typical; 0.2 at most
+C_DIODE = {"d": 0.15e-12}                               # case d: the SP3522-01ETG on the board since 2026-12-30, typical at 3 GHz
+C_FIRST = 0.13e-12                                      # the others: the ESD103-B1 it replaced, typical; the openings were compared with that one
 # In1's opening on the board, mm: x0, y0, x1, y1
 OPEN = {"none": [],
         "a": [(93.75, 10.85, 95.30, 12.27)],                                    # under both signal pads and the line between
         "b": [(93.75, 11.20, 94.45, 12.27), (94.60, 10.85, 95.30, 11.80)],      # each part's own
         "c": [(93.55, 10.85, 95.50, 12.27)]}
+OPEN["d"] = OPEN["c"]                                   # the board as it is
 LINE_Y, REAL = 11.5, (92.6, 95.70)                      # the real copper between these; the launch and the can's wall are solved apart
 RECT = (90.6, 9.4, 97.7, 13.9)
 
@@ -67,7 +69,7 @@ def rx(o):
     B.items = dict(tracks=tracks, vias=vias, pads=pads, fills=[("F.Cu", "GND", g) for g in top] + [("In1.Cu", "GND", g) for g in in1]
                    + [("In2.Cu", "GND", box(80, -10, 110, 40))])
     M = em3d.Model(B, RECT, z_floor="In2.Cu", focus=[(93.6, 10.2, 95.5, 12.9)], res_fine=0.06, res_mid=0.15, nets_only=["ANT_R1", "CAL_1"])
-    M.part("D20", "C", C_DIODE, size="0201")
+    M.part("D20", "C", C_DIODE.get(o, C_FIRST), size="0201")
     M.part("R1431", "R", 1000.0)
     M.line_port(1, "ANT_R1", "x1")
     M.line_port(2, "ANT_R1", "x0")
@@ -86,7 +88,7 @@ if __name__ == "__main__":
         kind, o = sys.argv[2].split("_")
         print({"rx": rx}[kind](o).run(sys.argv[2], excite=1, dry="dry" in sys.argv, f_max=10e9))
     else:
-        for n in sorted(x[:-7] for x in os.listdir(OUT) if x.endswith("_p1.npz")):
+        for n in ["rx_" + o for o in OPEN if os.path.exists(os.path.join(OUT, "rx_%s_p1.npz" % o))]:
             f, s11, s21, z = result(n)
             at = lambda s, g: 20 * np.log10(abs(s[np.argmin(abs(f - g * 1e9))]))            # noqa: E731
             print("%-10s line %.1f ohm; return loss, dB: %s; through at 5.8 GHz %.2f dB" % (n, z, ", ".join("%.1f GHz %.1f" % (g, -at(s11, g))

@@ -772,7 +772,8 @@ and 0.49 dB was lost in all.
 The cure breaks the rule of section 2 on purpose: layer 2 is cut away under those two pads, 1.95 by 1.42 mm, a fifteenth of a wavelength. The pads then see the next copper down,
 three times as far, and are a 50 ohm line again. Return loss 27.9 dB, loss 0.20 dB: **0.3 dB of every echo won back, before the first amplifier, where a decibel lost is a decibel of
 sensitivity lost.** Three shapes of the cut were solved beside the whole ground: one under each pad alone gave 17.6 dB, one under both
-pads 22.6, and this one, a little longer, 27.9. Openings of the same kind lie under most of the other parts that stand in a line.
+pads 22.6, and this one, a little longer, 27.9. (All four were solved with the diode the board had then, of 0.13 pF. The one it has since 2026-12-30 is of 0.15 pF: 24.4 dB, and 0.21 dB lost.)
+Openings of the same kind lie under most of the other parts that stand in a line.
 
 [![Two loads of 50 ohms while the frequency climbs from 0.1 to 5.8 GHz: in front of two resistors side by side half of the power turns back, in front of a ladder of five almost nothing](docs/images/board/load.gif)](docs/slides/load.mp4)
 

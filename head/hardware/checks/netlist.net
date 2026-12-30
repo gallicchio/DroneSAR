@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "../DroneSAR-C.kicad_sch")
-		(date "2026-12-29")
+		(date "2026-12-30")
 		(tool "Eeschema 10.0.7")
 		(textvar
 			(name "DATE") "2026-12-29")
@@ -16,7 +16,7 @@
 				(title "DroneSAR-C: the block diagram")
 				(company "Jason Gallicchio with Claude")
 				(rev "A")
-				(date "2026-12-29")
+				(date "2026-12-30")
 				(source "DroneSAR-C.kicad_sch")
 				(comment
 					(number "1")
@@ -64,7 +64,7 @@
 				(title "DroneSAR-C: read this first")
 				(company "Jason Gallicchio with Claude")
 				(rev "A")
-				(date "2026-12-29")
+				(date "2026-12-30")
 				(source "guide.kicad_sch")
 				(comment
 					(number "1")
@@ -112,7 +112,7 @@
 				(title "DroneSAR-C: the clock and the sweeping synthesizer")
 				(company "Jason Gallicchio with Claude")
 				(rev "A")
-				(date "2026-12-29")
+				(date "2026-12-30")
 				(source "synthesizer.kicad_sch")
 				(comment
 					(number "1")
@@ -160,7 +160,7 @@
 				(title "DroneSAR-C: the sweep's buffer, filter and splitters")
 				(company "Jason Gallicchio with Claude")
 				(rev "A")
-				(date "2026-12-29")
+				(date "2026-12-30")
 				(source "oscillator.kicad_sch")
 				(comment
 					(number "1")
@@ -208,7 +208,7 @@
 				(title "DroneSAR-C: the transmitter")
 				(company "Jason Gallicchio with Claude")
 				(rev "A")
-				(date "2026-12-29")
+				(date "2026-12-30")
 				(source "transmitter.kicad_sch")
 				(comment
 					(number "1")
@@ -256,7 +256,7 @@
 				(title "DroneSAR-C: the calibration path")
 				(company "Jason Gallicchio with Claude")
 				(rev "A")
-				(date "2026-12-29")
+				(date "2026-12-30")
 				(source "calibration.kicad_sch")
 				(comment
 					(number "1")
@@ -304,7 +304,7 @@
 				(title "DroneSAR-C: receiver 1: filter, amplifier, I/Q mixer")
 				(company "Jason Gallicchio with Claude")
 				(rev "A")
-				(date "2026-12-29")
+				(date "2026-12-30")
 				(source "receiver_1.kicad_sch")
 				(comment
 					(number "1")
@@ -352,7 +352,7 @@
 				(title "DroneSAR-C: receiver 1: baseband amplifiers")
 				(company "Jason Gallicchio with Claude")
 				(rev "A")
-				(date "2026-12-29")
+				(date "2026-12-30")
 				(source "baseband_1.kicad_sch")
 				(comment
 					(number "1")
@@ -400,7 +400,7 @@
 				(title "DroneSAR-C: receiver 2: filter, amplifier, I/Q mixer")
 				(company "Jason Gallicchio with Claude")
 				(rev "A")
-				(date "2026-12-29")
+				(date "2026-12-30")
 				(source "receiver_2.kicad_sch")
 				(comment
 					(number "1")
@@ -448,7 +448,7 @@
 				(title "DroneSAR-C: receiver 2: baseband amplifiers")
 				(company "Jason Gallicchio with Claude")
 				(rev "A")
-				(date "2026-12-29")
+				(date "2026-12-30")
 				(source "baseband_2.kicad_sch")
 				(comment
 					(number "1")
@@ -496,7 +496,7 @@
 				(title "DroneSAR-C: the digitizer's connector and housekeeping")
 				(company "Jason Gallicchio with Claude")
 				(rev "A")
-				(date "2026-12-29")
+				(date "2026-12-30")
 				(source "connector.kicad_sch")
 				(comment
 					(number "1")
@@ -544,7 +544,7 @@
 				(title "DroneSAR-C: supplies")
 				(company "Jason Gallicchio with Claude")
 				(rev "A")
-				(date "2026-12-29")
+				(date "2026-12-30")
 				(source "power.kicad_sch")
 				(comment
 					(number "1")
@@ -9245,11 +9245,11 @@
 		)
 		(comp
 			(ref "D20")
-			(value "ESD103-B1")
+			(value "SP3522-01E")
 			(footprint "DroneSAR-C:Infineon_TSLP-2-20")
 			(fields
 				(field
-					(name "LCSC") "C535146")
+					(name "LCSC") "C1976555")
 				(field
 					(name "Footprint") "DroneSAR-C:Infineon_TSLP-2-20")
 				(field
@@ -9266,7 +9266,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C535146")
+				(value "C1976555")
 			)
 			(property
 				(name "Sheetname")
@@ -13344,11 +13344,11 @@
 		)
 		(comp
 			(ref "D30")
-			(value "ESD103-B1")
+			(value "SP3522-01E")
 			(footprint "DroneSAR-C:Infineon_TSLP-2-20")
 			(fields
 				(field
-					(name "LCSC") "C535146")
+					(name "LCSC") "C1976555")
 				(field
 					(name "Footprint") "DroneSAR-C:Infineon_TSLP-2-20")
 				(field
@@ -13365,7 +13365,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C535146")
+				(value "C1976555")
 			)
 			(property
 				(name "Sheetname")

@@ -57,6 +57,7 @@ lost for good. The first layout had no opening under them. The circuit calculati
 | open under each part, 0.70 mm wide | 17.6 | 0.27 |
 | open under both, 1.55 by 1.42 mm | 22.6 | 0.22 |
 | **open under both, 1.95 by 1.42 mm** | **27.9** | **0.20** |
+| the same, with the diode of 0.15 pF in place of 0.13 since 2026-12-30 | 24.4 | 0.21 |
 
 The last 0.2 dB are the tap itself: 1 k beside a 50 ohm line.
 

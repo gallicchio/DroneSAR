@@ -25,7 +25,7 @@ FREQS = np.linspace(5.65e9, 5.925e9, 12)
 DRAWS = 400
 HALF = 0.5                                              # mm of line for each half of an 0402 part
 Z_OPEN = 84.0                                           # ohm: a line, or a hanging part's pad, over an opening of rfplan.GROUPS; fitted by group_check()
-SOLVED = {3.0e9: 31.5, 5.0e9: 29.3, 5.8e9: 27.9}         # dB of return loss of D20 and R1431 on their line, sim/field/groups.py rx_c
+SOLVED = {3.0e9: 29.6, 5.0e9: 26.0, 5.8e9: 24.4}         # dB of return loss of D20 and R1431 on their line, sim/field/groups.py rx_d
 # pin: return loss in dB, where the figure is from
 PORTS = {
     "FL1.3": (15.0, "DEA165538 data sheet: 12 least, 17 typical"), "U11.5": (15.0, "PE43711 data sheet, figure 7, read by eye"),
@@ -37,7 +37,7 @@ PORTS = {
     "U13.22": (12.0, "PE42442 data sheet, active port, near 6 GHz"), "U13.14": (12.0, "the same"), "U13.11": (12.0, "the same"),
     "J1.1": (20.0, "estimate for jack and launch, and a matched antenna"), "J2.1": (20.0, "the same"),
 }
-CDIODE = 0.13e-12                                       # ESD103-B1, typical
+CDIODE = 0.15e-12                                       # SP3522-01ETG, typical at 3 GHz
 
 
 def value(s):
@@ -123,7 +123,7 @@ class Net:
                 self.ends[name] = via[near]
         for r in refs:
             p = C.parts[r]
-            kind, v = ("C", CDIODE) if p.value.startswith("ESD103") else value(p.value)
+            kind, v = ("C", CDIODE) if p.value.startswith("SP3522") else value(p.value)
             a, b = (self.ends.get("%s.%s" % (r, k)) if n != "GND" else -1 for k, n in sorted(p.net.items(), key=lambda t: str(t[0])))
             z = Z_OPEN if any(r in name.split(" and ") for name, _ in RP.GROUPS) else stack.LINE_Z0
             self.parts.append((a, b, kind, v, z))

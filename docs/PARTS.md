@@ -59,6 +59,10 @@ ESD103-B1-02EL 75, then 74; on the digitizer the clock buffer CDCLVD1204RGTR 660
 these may not last so long. Parts in stock can be bought into the account's own library at JLCPCB, where they stay ours and are used by the later order; they are not taken back. Three of each of the
 first two and of the clock buffer, and five diodes, are about $47: **Jason's choice, and advised.** `python3 tools/consign.py` asks for every line of both boards (half a minute).
 
+**On 2026-12-30 at 09:50 the diode had 3 free, and JLCPCB places no fewer than 5: the head now has Littelfuse's SP3522-01ETG** (C1976555, 25,017 free, $0.07). Its body and terminals are the same by both makers' drawings, so no copper
+moved. What it gives up: 0.15 pF where the other has 0.13, which costs 0.01 dB before the first amplifier (solved in 3D, `sim/field/groups.py` case rx_d), 7 V of working voltage where the other has 15 (nothing stands on the line: it
+rests at 0 V, and 7 V is the peak of half a watt in 50 ohm), and its sheet gives no maximum for the capacitance. The filter LFCN-6000+ was back to 105 free the same morning; the LMX2491 stood at 35.
+
 **Two ways to get the first three to JLCPCB** (its [help](https://jlcpcb.com/help/article/how-to-use-jlcpcb-global-sourcing-parts-service) [pages](https://jlcpcb.com/help/article/how-to-consign-parts-to-jlcpcb), read 2026-12-26; the terms side by side are in
 ai-pcb-design's `guide/parts/sourcing-and-choosing.md`):
 

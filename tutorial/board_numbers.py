@@ -65,7 +65,7 @@ def say():
     """(what, its value, the words README.md must hold, how far the value may be from the words)."""
     import can_modes as CM
     import plate as PT
-    whole, cut = at_58("rx_none"), at_58("rx_c")
+    whole, cut, today = at_58("rx_none"), at_58("rx_c"), at_58("rx_d")
     modes = cover_modes()
     bare = PT.solve(25, 5, 25, 250, False, False, False)
     with_plate = PT.solve(25, 8, 25, 250, False, True, True)
@@ -92,6 +92,8 @@ def say():
         ("with the cut, dB", cut[0], "27.9 dB", None),
         ("loss with layer 2 whole, dB", whole[1], "0.49 dB", None),
         ("with the cut, dB", cut[1], "0.20 dB", None),
+        ("with the diode on the board since 2026-12-30, dB", today[0], "24.4 dB", None),
+        ("and its loss, dB", today[1], "0.21 dB", None),
         ("what the cut wins, dB", whole[1] - cut[1], "0.3 dB", None),
         ("the larger frame's first resonance, GHz", CM.first_mode(*CM.FRAMES[CM.CHOSEN["transmitter"]])[1], "7.0 GHz", None),
         ("the smaller frame's, GHz", CM.first_mode(*CM.FRAMES[CM.CHOSEN["synthesizer"]])[1], "7.9 GHz", None),
