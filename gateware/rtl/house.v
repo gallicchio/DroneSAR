@@ -51,15 +51,15 @@ module house #(
 );
     reg [15:0] div = 16'd0;
     reg        ms = 1'b0;
-    reg [6:0]  up = 7'd0;                       // milliseconds since the start
+    reg [7:0]  up = 8'd0;                       // milliseconds since the start
     always @(posedge clk) begin
         div <= (div == MS - 1) ? 16'd0 : div + 16'd1; ms <= (div == MS - 1);
-        if (ms && up != 7'd127) up <= up + 7'd1;
+        if (ms && up != 8'd255) up <= up + 8'd1;
     end
-    // the Ethernet chip's sheet, 7.17 and 9.3: reset low for 10 ms at least, then 100 ms (its note 6) before a register is touched. R4031 with C4031 lifts the pin
-    // some 5 ms after this lets go: 10 + 5 + 100, and a little
-    assign eth_rst_low = (up < 7'd10);
-    wire eth_ready = (up >= 7'd120);
+    // the Ethernet chip's sheet, 7.17 and 9.3: reset low for 10 ms at least, then 100 ms (its note 6) before a register is touched. C4031, 4.7 uF, is emptied through R4037 in some 3 ms and
+    // filled again through R4031 in some 22: 20 ms of holding are 17 of reset, and the registers open 100 ms after the pin is up, and a little
+    assign eth_rst_low = (up < 8'd20);
+    wire eth_ready = (up >= 8'd150);
     reg [1:0] sw = 2'b00, fl = 2'b11;
     always @(posedge clk) begin sw <= {sw[0], sweeping}; fl <= {fl[0], head_flt_n}; end
 

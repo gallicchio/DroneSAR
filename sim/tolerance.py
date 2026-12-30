@@ -873,7 +873,7 @@ def supplies_block():
         return v if v <= vbr_hot else vbr_hot + 1.07 * (v - vbr_hot) / (100 + 1.07)
     row(blk, "a full 6S pack plugged in live: through Q1, and behind it", "%.0f A, %.1f V (the likeliest lead: 0.4 uH, 30 mohm; C101 0.1 ohm)" % next((r[0], r[2]) for r in runs if r[5:] == (0.4e-6, 0.030, 0.1)),
         "%.0f A and %.1f V in the likely cases; %.0f A and %.1f V in its hardest corner" % (max(r[0] for r in likely), max(r[2] for r in likely), max(r[0] for r in runs), max(r[2] for r in runs)),
-        "200 A for 300 us (Q1); 40 V (INA226); 65 V (TPS54560)", True, max(r[0] for r in likely) <= PI.PULSE and max(r[2] for r in runs) <= PI.VOLTS,
+        "200 A for 300 us (Q1); 60 V (Q1); 65 V (TPS54560); 85 V (INA237)", True, max(r[0] for r in likely) <= PI.PULSE and max(r[2] for r in runs) <= PI.VOLTS,
         "sim/plug_in.py run(), every corner of its own table")
     row(blk, "the head's 9 V regulator's input then", "%.1f V" % clamp(max(r[2] for r in likely)), "%.1f V if the lead rings to twice the pack (50.4 V), the suppressor hot" % clamp(50.4),
         "<= 35 V in use, 36 V at most", True, clamp(50.4) <= 35.0, "TPS7A4901 6.1 and 6.3; SMAJ26A; head/gen/circuit.py's comment at R4003")

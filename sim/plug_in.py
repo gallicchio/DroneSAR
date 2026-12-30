@@ -6,7 +6,7 @@
 The contacts of an XT60 meet, and the pack charges C101 (100 uF, electrolytic) and the ceramic capacitors through the lead's inductance, the fuse and the
 diode inside Q1: its channel is still off, since R101 (100k) opens the gate in half a millisecond. This circuit is stepped in time. COMPUTED, NOT MEASURED:
 the lead (0.15 to 1 uH, 10 to 30 milliohm with the pack) and C101's series resistance (20 milliohm to 0.3 ohm; its listing gives none) are guesses, so all
-their corners are run. Limits: SQD50P06-15L 200 A for 300 us, in channel and diode; F1, Littelfuse 0440005, melts at 4.76 A2s; INA226 40 V; TPS54560 65 V.
+their corners are run. Limits: SQD50P06-15L 200 A for 300 us, in channel and diode; F1, Littelfuse 0440005, melts at 4.76 A2s; TPS54560 65 V; INA237 85 V (an INA226, 40 V, until 2026-12-29).
 What the numbers changed: Q1 was an AOD409 until 2026-12-26, whose limit in pulses is 60 A.
 """
 import itertools
@@ -14,7 +14,7 @@ import sys
 
 PACK, CERAMIC, BULK = 25.2, 5e-6, 100e-6                                # a full 6S pack; what the ceramic ones keep at 25 V (estimate); C101
 FUSE, SHUNT, DIODE = 0.012, 0.010, (0.7, 0.006)                         # ohm; ohm; the diode's volts and ohm (its sheet: 0.8 V typical at 50 A)
-PULSE, MELT, VOLTS = 200.0, 4.76, 40.0
+PULSE, MELT, VOLTS = 200.0, 4.76, 60.0
 
 
 def run(lead, ohms, esr, dt=2e-9, end=60e-6):

@@ -6,7 +6,7 @@
 	(paper "A3")
 	(title_block
 		(title "DroneSAR-D: the head's connector and its supply")
-		(date "2026-12-28")
+		(date "2026-12-29")
 		(rev "A")
 		(company "Jason Gallicchio with Claude")
 		(comment 1 "Drawn by digitizer/gen/sheet_head.py from the circuit: a view, not the source")

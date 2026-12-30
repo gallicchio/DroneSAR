@@ -88,7 +88,7 @@ def lay(board, clear):
         board.track(net, "F.Cu", [(x, y), v])
         board.via(net, *v, *fine)
         board.via(net, *r, *stack.VIA)
-    for net, y in (("ETH_RST", 43.9), ("ETH_MDC", 44.35), ("ETH_MDIO", 43.9)):          # three slow pins beside them, shut in by the USB pair: down at once
+    for net, y in (("PHYRSTB", 43.9), ("ETH_MDC", 44.35), ("ETH_MDIO", 43.9)):          # three slow pins beside them, shut in by the USB pair: down at once
         x, y0 = at(net, "U40.")
         board.track(net, "F.Cu", [(x, y0), (x, y)])
         board.via(net, x, y, *fine)

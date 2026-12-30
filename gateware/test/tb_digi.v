@@ -59,7 +59,7 @@ module tb_digi;
     mdio_chip phy (.mdc(mdc), .mdio(mdio), .rst_n(eth_rst));
     initial begin
         #1 c50.r[8'hFA] = 16'h00; c50.r[8'hFB] = 16'h04; c50.r[8'hFC] = 16'hA3; c50.r[8'hFD] = 16'h12; c50.r[8'hFE] = 16'h34; c50.r[8'hFF] = 16'h56;
-        c40.r[1] = 16'd4000; c40.r[2] = 16'd12800; c48.r[1] = 16'h8583; c49.r[1] = 16'h8583; h48.r[0] = 16'h1234; h49.r[0] = 16'd5600;
+        c40.r[4] = 16'd2000; c40.r[5] = 16'd5120; c48.r[1] = 16'h8583; c49.r[1] = 16'h8583; h48.r[0] = 16'h1234; h49.r[0] = 16'd5600;
         hrom.r[8'hFA] = 16'h00; hrom.r[8'hFB] = 16'h04; hrom.r[8'hFC] = 16'hA3; hrom.r[8'hFD] = 16'h65; hrom.r[8'hFE] = 16'h43; hrom.r[8'hFF] = 16'h21;
     end
 

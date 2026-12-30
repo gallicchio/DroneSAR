@@ -6,7 +6,7 @@
 	(paper "A3")
 	(title_block
 		(title "DroneSAR-D: read this first")
-		(date "2026-12-28")
+		(date "2026-12-29")
 		(rev "A")
 		(company "Jason Gallicchio with Claude")
 		(comment 1 "Drawn by digitizer/gen/sheet_guide_d.py from the circuit: a view, not the source")
@@ -318,18 +318,6 @@
 			(justify left bottom)
 		)
 		(uuid "2cadc478-186a-7418-8507-c8a8a56dec54")
-	)
-	(text "436 parts, 338 nets"
-		(exclude_from_sim no)
-		(at 208.28 106.68 0)
-		(effects
-			(font
-				(size 2.2 2.2)
-				(bold yes)
-			)
-			(justify left bottom)
-		)
-		(uuid "36569b9a-5dfe-0c5d-4722-28ba2193bdb0")
 	)
 	(text "is the band kept: echoes to 1.8 km, flat to 0.03 dB"
 		(exclude_from_sim no)
@@ -1349,6 +1337,18 @@
 			(justify left bottom)
 		)
 		(uuid "e8a429db-7593-e770-3097-b7945002919a")
+	)
+	(text "437 parts, 339 nets"
+		(exclude_from_sim no)
+		(at 208.28 106.68 0)
+		(effects
+			(font
+				(size 2.2 2.2)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "ea916673-760e-bbde-8be6-86c0e91eef2c")
 	)
 	(text "head > receiver 2"
 		(exclude_from_sim no)

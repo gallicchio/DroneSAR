@@ -33,7 +33,7 @@ A["TPS54560"] = dict(w=25.4, left=["2"] + gap(5) + ["3"] + gap(5) + ["4"], right
 A["TPS62913"] = dict(w=25.4, left=["6"] + gap(4) + ["1"] + gap(5) + ["10"] + gap(3) + ["8"], right=["2", N, N, "3"] + gap(4) + ["9"] + gap(6) + ["5"], bottom=["4", "7"])
 for _v in ("TPS7A2018", "LP5907-2.5"):
     A[_v] = dict(w=17.78, left=["1", N, N, "3"], right=["5"], bottom=["2"], hide=["4"])
-A["INA226"] = dict(w=22.86, left=["10", N, N, N, "9", N, "8", N, N, "2", "1"], right=["4", N, "5", N, "3"], top=["6"], bottom=["7"])
+A["INA237"] = dict(w=22.86, left=["10", N, N, N, "9", N, "8", N, N, "2", "1"], right=["4", N, "5", N, "3"], top=["6"], bottom=["7"])
 
 # ---- the head
 A["TPS259470A"] = dict(w=45.72, left=["5"] + gap(4) + ["2"] + gap(5) + ["1"], right=["6"] + gap(6) + ["4", N, N, "3"], bottom=["9"] + gap(4) + ["7"] + gap(4) + ["10"] + gap(4) + ["8"])

@@ -187,7 +187,7 @@ def region(ref, block):
 
 PLANES = {"GND", "3V3", "1V1", "1V8D", "2V5", "1V8A"}                   # reached through a pad's own via: no pull
 WEIGHTS = {"VIN*": 3, "VBAT": 1.5, "U1_SW": 4, "V6": 0.6, "V6_S": 1, "V6H": 1, "U?_SW": 4, "U40_SW": 4, "1V0": 0.5, "1V8_USB": 0.4, "3V3_USB": 0.4, "3V3_ETH": 0.4, "1V8A_?": 0.4,
-           "VOCM": 0.2, "3V3_DRV": 0.2, "2V5_CLK": 0.6, "MDI*": 2, "Y?_*": 3, "ETH_*": 1.0, "ETH_RST": 0.3, "ETH_INT": 0.3, "ETH_LED?": 0.3, "ETH_MD*": 0.5, "PHY_*": 1.2, "AD?_*": 1.0, "U2?_D*": 2, "U2?_OR": 2,
+           "VOCM": 0.2, "3V3_DRV": 0.2, "2V5_CLK": 0.6, "MDI*": 2, "Y?_*": 3, "ETH_*": 1.0, "ETH_RST": 0.3, "PHYRSTB": 0.3, "ETH_INT": 0.3, "ETH_LED?": 0.3, "ETH_MD*": 0.5, "PHY_*": 1.2, "AD?_*": 1.0, "U2?_D*": 2, "U2?_OR": 2,
            "CK*": 1.5, "CLK*": 1.0, "CLK_SEL": 0.2, "TEST_CLK": 0.3, "MON_*": 0.15, "M_*": 0.6, "LED*": 0.3, "IMU_*": 0.5, "GNSS_*": 0.3, "J5_*": 0.8, "J6_*": 0.8, "U64_A": 1, "IO?": 0.2, "X?": 0.2, "UART*": 0.3,
            "SYNC?": 0.3, "HEAD_*": 0.3, "DRV_EN": 0.1, "ADC_*": 0.4, "VBAT_H": 0.5, "USB_*": 2, "USB_RST": 0.3, "VBUS": 0.6, "CC?": 1, "TCK": 0.5, "T??": 0.4, "FT_*": 1, "FL_*": 1, "EE_*": 0.6}
 

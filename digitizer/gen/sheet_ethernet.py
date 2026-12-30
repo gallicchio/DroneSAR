@@ -28,7 +28,12 @@ def draw(c):
         tag((e[0] + 0.5 * G) if s[0] == "T" else (e[0] + 0.3 * G), a[1], "PHY_" + s, size=0.8)
     for s, part in (("MDC", None), ("MDIO", "R4021"), ("INT", "R4022"), ("RST", "R4031")):
         a, b = xy(f, "ETH_" + s), xy(u, {"INT": "INTB", "RST": "PHYRSTB"}.get(s, s))
-        W(a, b)
+        if s == "RST":                                                   # 330 ohm at the FPGA's end, before the capacitor
+            e = ser("R4037", *a, lead=5 * G, text="inline", fsize=0.9)
+            W(e, b)
+            tag(e[0] + 0.3 * G, a[1], "PHYRSTB", size=0.8)
+        else:
+            W(a, b)
         tag(a[0] + 0.5 * G, a[1], "ETH_" + s, size=0.8)
         if part:
             up(part, a[0] + 14 * G, a[1], rise=0)
@@ -109,7 +114,7 @@ def draw(c):
                 word(x - 7 * G, ys + (6.6 + 0.9 * i) * G, w_)
     sig(97.79, 92.71, "3.3 V LOGIC\na gigabit a second each way", cols=30)
     sig(212.09, 92.71, "FOUR PAIRS, 100 ohm EACH\n125 million symbols a second on every one, both ways at once", cols=36)
-    note(205.74, 220.98, "U40, RTL8211F, as on ECP5-2ADC-2DAC, where it runs.\n- LED0 high, LED1 and LED2 low at its reset: its lines to the FPGA run from 3.3 V.\n- 4.7 k and 1 uF hold its reset low 5 ms or so; then the FPGA holds it for the 10 ms that its sheet asks.", cols=44)
+    note(205.74, 220.98, "U40, RTL8211F, as on ECP5-2ADC-2DAC, where it runs.\n- LED0 high, LED1 and LED2 low at its reset: its lines to the FPGA run from 3.3 V.\n- Its sheet asks 10 ms of reset. 4.7 k and 4.7 uF make some 20; then the FPGA makes 20 more. 330 ohm lets its pin empty that capacitor gently.", cols=44)
     note(335.28, 157.48, "J3, HR911130A. A transformer in each pair: no wire of a pair joins the two ends. Ground at C4051 takes what both wires of a pair have in common.", cols=50)
     warn(207.01, 48.26, "THIS CONVERTER KEEPS NO CLOCK OF OURS\nIts ripple does not go with the average sweep: the first suspect for a line among the echoes.", cols=42)
     warn(335.28, 181.61, "NOT PROVEN YET\nIts 14 pins are read, twice, from its maker's drawing. No board of ours has used it: try one in the bare board first.\nIts green lamp says 100 Mb/s, its yellow 1000: at full speed the green stays dark.", cols=50)

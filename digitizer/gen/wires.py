@@ -28,7 +28,7 @@ WIRES = [
     ("U40", 9, "J3", 8, 0), ("U40", 10, "J3", 9, 0),
     ("U40", 18, "U10", "E14", 1), ("U40", 17, "U10", "D14", 1), ("U40", 16, "U10", "B16", 1), ("U40", 15, "U10", "B15", 1), ("U40", 19, "U10", "E16", 1),
     ("U40", 20, "U10", "F16", 1), ("U40", 25, "U10", "F15", 1), ("U40", 24, "U10", "D16", 1), ("U40", 23, "U10", "C16", 1), ("U40", 22, "U10", "C15", 1),
-    ("U40", 26, "U10", "G16", 1), ("U40", 27, "U10", "K16", 1), ("U40", 13, "U10", "G15", 0), ("U40", 14, "U10", "R16", 0),
+    ("U40", 26, "U10", "G16", 1), ("U40", 27, "U10", "K16", 1), ("U40", 13, "U10", "G15", 0), ("U40", 14, "U10", "R16", 0), ("U40", 12, "U10", "J15", 1),
     # the converters' serial port (ad9251: 45 clock, 44 data, 46 select)
     ("U21", 45, "U10", "F4", 0), ("U22", 45, "U10", "F4", 0), ("U21", 44, "U10", "G5", 0), ("U22", 44, "U10", "G5", 0), ("U21", 46, "U10", "F3", 0), ("U22", 46, "U10", "R3", 0),
     # the motion sensor (ism330dhcx table 1: 1 data out, 12 select, 13 clock, 14 data in)
@@ -59,11 +59,11 @@ BETWEEN = [("100R", "CLKP", "CLKN"), ("100R", "CLK50P", "CLK50N"), ("100R", "CKA
            ("3n3", "SYNC3", "U2_SY"), ("3n3", "SYNC1", "U3_SY"),
            ("4k7", "3V3", "TMS"), ("4k7", "3V3", "TDI"), ("10k", "3V3", "FL_CS"), ("10k", "3V3", "FL_D2"), ("10k", "3V3", "FL_D3"), ("4k7", "VBUS", "USB_RST"), ("10k", "USB_RST", "GND"),
            ("10k", "3V3", "EE_DO"), ("10k", "3V3", "EE_CLK"), ("10k", "3V3", "EE_CS"), ("100k", "GNSS_RX", "3V3"), ("100k", "GNSS_PPS", "GND"), ("100k", "U64_A", "3V3"),
-           ("2u2 power", "U40_SW", "1V0")]
+           ("2u2 power", "U40_SW", "1V0"), ("330R", "ETH_RST", "PHYRSTB"), ("4u7", "PHYRSTB", "GND")]
 for _rail, _node in (("V6", "M_V6"), ("V6H", "M_V6H"), ("3V3", "M_3V3")):
     BETWEEN += [("100k", _rail, _node), ("49k9", _node, "GND")]
 BETWEEN += [("100k", _r, _n) for _r, _n in (("1V1", "M_1V1"), ("1V8A", "M_1V8A"), ("1V8D", "M_1V8D"), ("2V5", "M_2V5"), ("U7_ILM", "M_ILM"))]
-PULLED_ELSEWHERE = {"SDA": "on the head", "SCL": "on the head", "ETH_RST": "", "DONE": "", "INITN": ""}
+PULLED_ELSEWHERE = {"SDA": "on the head", "SCL": "on the head", "PHYRSTB": "", "ETH_RST": "", "DONE": "", "INITN": ""}
 
 # small chips whole, pin number to net, read again from each data sheet's own table or figure
 PINS = {
@@ -77,7 +77,7 @@ PINS = {
     "J3": {1: "J3_CT", 10: "GND", 11: "J3_G", 12: "GND", 13: "GND", 14: "J3_Y"},
     "U40": {28: "3V3", 29: "3V3_ETH", 30: "U40_SW", 31: "ETH_INT", 32: "ETH_LED0", 33: "ETH_LED1", 34: "ETH_LED2", 36: "Y2_A", 37: "Y2_B"},
     "U50": {2: "Y3_A", 3: "Y3_B", 4: "3V3_USB", 9: "3V3_USB", 14: "USB_RST", 49: "1V8_USB", 50: "3V3"},
-    "U8": {1: "GND", 2: "GND", 4: "MON_SDA", 5: "MON_SCL", 6: "3V3", 8: "VBAT"},                                                    # ina226 table 4-1, DGS
+    "U8": {1: "GND", 2: "GND", 4: "MON_SDA", 5: "MON_SCL", 6: "3V3", 8: "VBAT"},                                                    # ina237 table 5-1, DGS
     "U61": {1: "GND", 4: "M_V6", 5: "M_V6H", 6: "M_3V3", 7: "M_1V1", 9: "MON_SDA", 10: "MON_SCL"},                                 # ads1115 section 6, DGS
     "U62": {1: "3V3", 4: "M_1V8A", 5: "M_1V8D", 6: "M_2V5", 7: "M_ILM", 9: "MON_SDA", 10: "MON_SCL"},
     "U63": {1: "MON_SCL", 2: "GND", 3: "MON_SDA", 6: "3V3"},                                                                         # 24aa025e48 page 1, SOT-23

@@ -6,7 +6,7 @@
 	(paper "A3")
 	(title_block
 		(title "DroneSAR-D: battery in, 6 V out")
-		(date "2026-12-28")
+		(date "2026-12-29")
 		(rev "A")
 		(company "Jason Gallicchio with Claude")
 		(comment 1 "Drawn by digitizer/gen/sheet_battery.py from the circuit: a view, not the source")
@@ -829,7 +829,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "DroneSAR-D:INA226"
+		(symbol "DroneSAR-D:INA237"
 			(pin_names
 				(offset 0.762)
 			)
@@ -848,7 +848,7 @@
 					)
 				)
 			)
-			(property "Value" "INA226"
+			(property "Value" "INA237"
 				(at 0 -21.59 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -880,7 +880,7 @@
 					)
 				)
 			)
-			(property "Description" "current and voltage monitor"
+			(property "Description" "current and voltage monitor, 85 V"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -891,7 +891,7 @@
 					)
 				)
 			)
-			(symbol "INA226_0_1"
+			(symbol "INA237_0_1"
 				(rectangle
 					(start -12.7 15.24)
 					(end 12.7 -15.24)
@@ -904,7 +904,7 @@
 					)
 				)
 			)
-			(symbol "INA226_1_1"
+			(symbol "INA237_1_1"
 				(pin passive line
 					(at -17.78 -12.7 0)
 					(length 5.08)
@@ -3053,10 +3053,10 @@
 		)
 		(uuid "34c79f54-55ea-40ac-1aab-3282d864689b")
 	)
-	(text_box "D1 holds a surge at 42 V; U1 stands 65, U8 breaks at 40\n(computed: 34 at most when a pack is plugged in). It is\nbehind Q1: before it, a pack put in backwards would blow\nthe fuse through D1.\n- C101 is an electrolytic on purpose: its losses quiet the\n  ring of a long lead."
+	(text_box "D1 holds a surge at 42 V; U1 stands 65, U8 85 (computed:\n34 at most when a pack is plugged in). It is behind Q1:\nbefore it, a pack put in backwards would blow the fuse\nthrough D1.\n- C101 is an electrolytic on purpose: its losses quiet the\n  ring of a long lead."
 		(exclude_from_sim no)
 		(at 115.57 55.88 0)
-		(size 64.77 13.97)
+		(size 66.04 13.97)
 		(margins 0.9525 0.9525 0.9525 0.9525)
 		(stroke
 			(width 0)
@@ -3094,6 +3094,27 @@
 			(justify left top)
 		)
 		(uuid "4e693dc8-e467-4369-9c70-867357c63133")
+	)
+	(text_box "U8, INA237, address 0x40. 10 milliohm: 1.7 A\nis 17 mV. It counts what this board and the\nhead take, and nothing else. Its sense pins\nstand 85 V: more than D1 can let through."
+		(exclude_from_sim no)
+		(at 134.62 127 0)
+		(size 52.07 10.16)
+		(margins 0.9525 0.9525 0.9525 0.9525)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill
+			(type color)
+			(color 255 255 194 1)
+		)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "69a0cfcc-f3c9-2970-e5b8-2f9fbd540f31")
 	)
 	(text_box "WHY A CONVERTER MAY SWITCH IN THE MIDDLE OF THE ECHOES\nEchoes are tones from 0.2 to 3.1 MHz, and so is the ripple of any converter with\nparts of a reasonable size. It is filtered, and what is left is made to keep\ntime. 500 kHz is the head's 50 MHz over 100, and from one sweep to the next,\n1100 us, exactly 550 of its cycles go by: the ripple is the same in every sweep.\nWhat is the same in every sweep does not come from the ground, and it goes when\nthe average sweep is taken off. The other two converters do the same at 1 MHz."
 		(exclude_from_sim no)
@@ -3136,27 +3157,6 @@
 			(justify left top)
 		)
 		(uuid "8cecfa5a-d9f3-729c-3dd8-0b1a2edddf9b")
-	)
-	(text_box "U8, INA226, address 0x40. 10 milliohm: 1.7 A\nis 17 mV. It counts what this board and the\nhead take, and nothing else. Its sense pins\nare made for 36 V, and break at 40."
-		(exclude_from_sim no)
-		(at 134.62 127 0)
-		(size 52.07 10.16)
-		(margins 0.9525 0.9525 0.9525 0.9525)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(fill
-			(type color)
-			(color 255 255 194 1)
-		)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "9ba8bfc3-7be4-e3ba-1ad9-496ea754516e")
 	)
 	(text_box "A FUSE AT THE PACK, TOO\nF1 can break 50 A, and a flight pack\ngives more. F1 saves this board; the\nfuse at the pack saves the lead and\nthe aircraft."
 		(exclude_from_sim no)
@@ -7234,7 +7234,7 @@
 		)
 	)
 	(symbol
-		(lib_id "DroneSAR-D:INA226")
+		(lib_id "DroneSAR-D:INA237")
 		(at 76.2 152.4 0)
 		(mirror y)
 		(unit 1)
@@ -7256,7 +7256,7 @@
 				(justify right bottom)
 			)
 		)
-		(property "Value" "INA226"
+		(property "Value" "INA237"
 			(at 63.5 168.91 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7303,7 +7303,7 @@
 				(justify left)
 			)
 		)
-		(property "LCSC" "C2653835"
+		(property "LCSC" "C2864837"
 			(at 76.2 152.4 0)
 			(hide yes)
 			(show_name no)

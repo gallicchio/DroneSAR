@@ -6672,7 +6672,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(symbol "INA226"
+	(symbol "INA237"
 		(pin_names
 			(offset 0.762)
 		)
@@ -6687,7 +6687,7 @@
 				)
 			)
 		)
-		(property "Value" "INA226"
+		(property "Value" "INA237"
 			(at 0 -21.59 0)
 			(effects
 				(font
@@ -6713,7 +6713,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "current and voltage monitor"
+		(property "Description" "current and voltage monitor, 85 V"
 			(at 0 0 0)
 			(effects
 				(font
@@ -6722,7 +6722,7 @@
 				(hide yes)
 			)
 		)
-		(symbol "INA226_0_1"
+		(symbol "INA237_0_1"
 			(rectangle
 				(start -12.70 15.24)
 				(end 12.70 -15.24)
@@ -6735,7 +6735,7 @@
 				)
 			)
 		)
-		(symbol "INA226_1_1"
+		(symbol "INA237_1_1"
 			(pin passive line
 				(at -17.78 12.70 0)
 				(length 5.08)

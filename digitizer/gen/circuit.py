@@ -271,7 +271,7 @@ def ethernet(c):
         c.two("R40%02d" % (k + 7), R("22R"), "PHY_" + s, "ETH_" + s)
         lines[s] = "PHY_" + s
     mdi = {"MDI%d%s" % (k, s): "MDI%d%s" % (k, t) for k in range(4) for s, t in (("+", "P"), ("-", "N"))}
-    c.add("U40", D.rtl8211f(), AVDD33="3V3_ETH", DVDD33="3V3_ETH", DVDD_RG="3V3", AVDD10="1V0", DVDD10="1V0", REG_OUT="U40_SW", EP="GND", PHYRSTB="ETH_RST", MDC="ETH_MDC",
+    c.add("U40", D.rtl8211f(), AVDD33="3V3_ETH", DVDD33="3V3_ETH", DVDD_RG="3V3", AVDD10="1V0", DVDD10="1V0", REG_OUT="U40_SW", EP="GND", PHYRSTB="PHYRSTB", MDC="ETH_MDC",
           MDIO="ETH_MDIO", INTB="ETH_INT", LED0="ETH_LED0", LED1="ETH_LED1", LED2="ETH_LED2", XTAL_IN="Y2_A", XTAL_OUT="Y2_B", RSET="U40_RSET", **lines, **mdi)
     c.regulator("U40", "REG_OUT", "1V0", 1.0, 0.03, "3V3", kind="buck", dropout=1.0, eff=0.8)
     c.two("L40", D.coil("2u2 power", "SWPA4030S2R2NT", "C279948", "Inductor_SMD:L_Sunlord_SWPA4030S"), "U40_SW", "1V0")
@@ -280,8 +280,11 @@ def ethernet(c):
     bypass(c, 4021, "3V3", [C("100n")])
     for k, net in enumerate(("ETH_MDIO", "ETH_INT", "PHY_RXD0", "PHY_RXD1", "PHY_RXD3", "ETH_LED0")):       # the last four are read as settings at its reset
         c.two("R402%d" % (k + 1), R("4k7"), "3V3", net)
-    c.two("R4031", R("4k7"), "3V3", "ETH_RST")
-    c.two("C4031", C("1u"), "ETH_RST", "GND")
+    # its reset: low for 10 ms at least (its sheet, 7.17). 4.7 k with 4.7 uF make 20 by themselves, 12 with the capacitor at its least; the FPGA then holds it low again, through 330 ohm, so that its
+    # pin does not empty the capacitor with nothing between (until 2026-12-29: 1 uF, 4.4 ms, no resistor. Seen by the session of ECP5-2ADC-2DAC)
+    c.two("R4031", R("4k7"), "3V3", "PHYRSTB")
+    c.two("C4031", C("4u7"), "PHYRSTB", "GND")
+    c.two("R4037", R("330R"), "ETH_RST", "PHYRSTB")
     c.two("R4032", R("2k49"), "U40_RSET", "GND")
     c.two("R4033", R("4k7"), "ETH_LED1", "GND")
     c.two("R4034", R("4k7"), "ETH_LED2", "GND")
@@ -309,6 +312,8 @@ def usb(c):
         c.two("R500%d" % (k + 1), R("33R"), "FT_" + s, s)
     c.two("R5004", R("33R"), "TDO", "FT_TDO")
     c.two("R5005", R("12k"), "U50_REF", "GND")
+    # not weaker, though 1.1 mA then flows into the chip with the cable in and the board off: an input of this chip may have a pull-up of 40 k inside (its sheet, table 5.3), and with no cable this
+    # divider has to hold the pin low against it. 10 k leave 0.7 V at the worst; 47 k would leave 1.8, and the chip would wake on the JTAG lines in flight
     c.two("R5006", R("4k7"), "VBUS", "USB_RST")
     c.two("R5007", R("10k"), "USB_RST", "GND")
     bypass(c, 5001, "1V8_USB", [C("4u7"), C("100n"), C("100n"), C("100n")])
@@ -362,7 +367,7 @@ def housekeeping(c):
     c.block = "housekeeping"
     c.two("R6101", R("4k7"), "3V3", "MON_SDA")
     c.two("R6102", R("4k7"), "3V3", "MON_SCL")
-    c.add("U8", D.ina226(), VS="3V3", GND="GND", A0="GND", A1="GND", SDA="MON_SDA", SCL="MON_SCL", **{"IN+": "U8_P", "IN-": "U8_N"}, VBUS="VBAT")               # 0x40; VBUS draws 30 uA: behind R802 that read as 30 mA
+    c.add("U8", D.ina237(), VS="3V3", GND="GND", A0="GND", A1="GND", SDA="MON_SDA", SCL="MON_SCL", **{"IN+": "U8_P", "IN-": "U8_N"}, VBUS="VBAT")               # 0x40; VBUS draws 30 uA: behind R802 that read as 30 mA
     c.two("R801", R("10R"), "VIN_P", "U8_P")
     c.two("R802", R("10R"), "VBAT", "U8_N")
     c.two("C801", C("100n 50V", "0603"), "U8_P", "U8_N")

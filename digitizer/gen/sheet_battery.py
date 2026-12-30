@@ -147,9 +147,9 @@ def draw(c):
     warn(64.77, 53.34, "A FUSE AT THE PACK, TOO\nF1 can break 50 A, and a flight pack gives more. F1 saves this board; the fuse at the pack saves the lead and the aircraft.", cols=38)
     note(17.78, 91.44, "Q1, a P-channel transistor, 60 V, its drain to the battery. Its own diode conducts first, then the gate is pulled 12 V under the source and the channel takes over. Turned round, "
          "both stay shut.\n- D3: the gate stands 20 V, a full pack is 25.", cols=46)
-    note(115.57, 55.88, "D1 holds a surge at 42 V; U1 stands 65, U8 breaks at 40 (computed: 34 at most when a pack is plugged in). It is behind Q1: before it, a pack put in backwards would blow the fuse through D1.\n"
+    note(115.57, 55.88, "D1 holds a surge at 42 V; U1 stands 65, U8 85 (computed: 34 at most when a pack is plugged in). It is behind Q1: before it, a pack put in backwards would blow the fuse through D1.\n"
          "- C101 is an electrolytic on purpose: its losses quiet the ring of a long lead.", cols=58)
-    note(134.62, 127.0, "U8, INA226, address 0x40. 10 milliohm: 1.7 A is 17 mV. It counts what this board and the head take, and nothing else. Its sense pins are made for 36 V, and break at 40.", cols=44)
+    note(134.62, 127.0, "U8, INA237, address 0x40. 10 milliohm: 1.7 A is 17 mV. It counts what this board and the head take, and nothing else. Its sense pins stand 85 V: more than D1 can let through.", cols=44)
     why(134.62, 149.86, "WHY VBUS HAS A WIRE OF ITS OWN\n30 uA flow into that pin. Through R802 they would be 0.3 mV across it, and the meter would show 30 mA that nobody takes.", cols=44)
     why(17.78, 124.46, "WHY A METER\nWhat this takes from the flight battery is the first thing a pilot asks. The recorder's software asks every ten seconds.", cols=28)
     sig(332.74, 71.12, "6 V OUT\n6.12 V: 0.5 A here and 1.5 A to the head; 2.8 A at most", cols=40)

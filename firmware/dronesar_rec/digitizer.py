@@ -97,9 +97,9 @@ class Digitizer:
         return {n: self.rail(n) for n in RAILS}
 
     def battery(self):
-        """Volts and amperes at the battery's plug (INA226: 1.25 mV and 2.5 uV a step)."""
-        i = self.i2c_read(0x40, 1)
-        return self.i2c_read(0x40, 2) * 1.25e-3, (i - 65536 if i > 32767 else i) * 2.5e-6 / SHUNT
+        """Volts and amperes at the battery's plug (INA237, its sheet 7.6.1: register 5 in steps of 3.125 mV, register 4 of 5 uV; it converts from the start by itself)."""
+        i = self.i2c_read(0x40, 4)
+        return self.i2c_read(0x40, 5) * 3.125e-3, (i - 65536 if i > 32767 else i) * 5e-6 / SHUNT
 
     def temperature(self):
         """The FPGA's thermometer now, and the highest since the faults were last cleared."""

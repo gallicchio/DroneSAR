@@ -309,16 +309,15 @@ def ism330():
                     current={"VDD": 1.5}, provisional=False, cite="ism330dhcx_C2655101.pdf table 1, mode 1", desc="accelerometer and gyroscope")
 
 
-def ina226():
-    """The battery's voltage and current. Its sense pins stand 36 V in use and 40 V at most, whatever its supply. The automotive grade: the plain one, INA226AIDGSR (C49851, $0.66), was sold
-    out at JLCPCB on 2026-12-26 and 2,517 short. The same chip by both data sheets: pins, limits, thresholds, registers, package. Go back when C49851 is there again: this line, then
-    draw.py, dboard.py and the release."""
+def ina237():
+    """The battery's voltage and current. Its sense pins and VBUS stand 85 V, whatever its supply. Until 2026-12-29 this was an INA226, which breaks at 40, 2 V under what D1 may let through: the same ten pins on
+    the same land, other registers (firmware/dronesar_rec/digitizer.py)."""
     pins = [Pin(1, "A1", ANA), Pin(2, "A0", ANA), Pin(3, "ALERT", NC), Pin(4, "SDA", OD, "VS"),
-            Pin(5, "SCL", IN, "VS", vih=Level(frac=0.7), vil=Level(frac=0.3), abs_v=6.0, above_rail=0.3), Pin(6, "VS", PWR), Pin(7, "GND", GND),
+            Pin(5, "SCL", IN, "VS", vih=Level(v=1.2), vil=Level(v=0.4), abs_v=6.0), Pin(6, "VS", PWR), Pin(7, "GND", GND),
             Pin(8, "VBUS", ANA), Pin(9, "IN-", ANA), Pin(10, "IN+", ANA)]
-    return PartType("INA226", pins, mpn="INA226AQDGSRQ1", lcsc="C2653835", footprint="Package_SO:MSOP-10_3x3mm_P0.5mm",
-                    supplies={"VS": dict(vmin=2.7, vmax=5.5, absmax=6.0, cite="ina226-q1 5.1, 5.5")}, current={"VS": 0.42}, provisional=False,
-                    cite="ina226-q1_C2653835.pdf tables 4-1, 5.1, 5.5", desc="current and voltage monitor")
+    return PartType("INA237", pins, mpn="INA237AIDGSR", lcsc="C2864837", footprint="Package_SO:MSOP-10_3x3mm_P0.5mm",
+                    supplies={"VS": dict(vmin=2.7, vmax=5.5, absmax=6.0, cite="ina237 6.1, 6.3")}, current={"VS": 0.75}, provisional=False,
+                    cite="ina237_C2864837.pdf tables 5-1, 6.1, 6.5", desc="current and voltage monitor, 85 V")
 
 
 def lvc1g17():
