@@ -18,14 +18,16 @@ sys.path[:0] = [os.path.join(ROOT, "head", "gen"), os.path.join(ROOT, "tools")]
 
 BOARDS = 2                                              # assembled boards in the order
 ORDERED = ""                                            # the day the head was ordered from JLCPCB, as 2027-01-31: from then on nothing here is needed
-# mpn -> how many to buy (the boards' and the spares), and how far it is: "to buy", "applied", "bought", "sent", "at JLCPCB"
-STATE = {"HMC431LP4ETR": (3, "to buy"), "ADL5380ACPZ-R7": (5, "to buy"), "HHM1907B1": (12, "to buy")}
+# mpn -> how many (the boards' and the spares), and how far it is: "to buy", "pre-ordered ...", "bought ...", "sent", "at JLCPCB". Jason bought on 2026-12-30, about 10:35 (~/pcbs/GLOBAL_SOURCING.md).
+# JLCPCB confirms a pre-order within 48 hours. When it has, write "bought" here and in head/gen/lib.py CONSIGN; if it refunds one, "to buy"
+STATE = {"HMC431LP4ETR": (2, "bought on 2026-12-30"), "LMX2491RTWR": (3, "bought on 2026-12-30"), "ADL5380ACPZ-R7": (5, "pre-ordered on 2026-12-30, not confirmed yet"),
+         "HHM1907B1": (80, "pre-ordered on 2026-12-30, not confirmed yet")}
 # what Jason solders himself: number -> how many to buy, spares among them. The covers go with their frames, one each.
 LAB = {"132322": 10, "BMI-S-205-F": 6, "BMI-S-205-C": 6, "BMI-S-203-F": 3, "BMI-S-203-C": 3, "PZ254V-12-40P": 3}
 LAB_BOUGHT = {}                                         # number -> how many were bought, as {"132322": 10}
 FEW = 1000                                              # fewer free than this: shown
 ORDERED_D = ""                                          # the same for the digitizer. It consigns nothing (2026-12-25); its short and thin parts are asked of its own release script
-THIN = {"LMX2491RTWR": 3, "LFCN-6000+": 3}                # on JLCPCB's shelf, but few: how many must be free there, one spare among them, or they are sent in too
+THIN = {"LFCN-6000+": 3}                # on JLCPCB's shelf, but few: how many must be free there, one spare among them, or they are sent in too
 
 
 def verdict(used, marked, buy, state, stock, ordered):
@@ -42,7 +44,7 @@ def verdict(used, marked, buy, state, stock, ordered):
     if buy < used:
         return "CHECK", "%d to buy are fewer than the %d the boards take" % (buy, used)
     if state != "to buy":
-        return "CHECK", "%s already: do not buy it again" % state
+        return "CHECK", "%d %s (the boards take %d): do not buy it again" % (buy, state, used)
     if stock is not None and stock >= buy:
         return "CHECK", "JLCPCB has %d free today and %d are wanted: buying there may be simpler; JLCPCB does not mix the two sources for one part" % (stock, buy)
     return "NEEDED", "buy %d (the boards take %d); free at JLCPCB: %s" % (buy, used, "not asked" if stock is None else "%d" % stock)

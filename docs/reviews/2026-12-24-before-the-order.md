@@ -106,7 +106,9 @@ In the order I would bet on them, with what stands against each. None is known t
 
 Before paying:
 
-1. **Three parts have to reach JLCPCB. Look first whether its Global Sourcing buys them for you** ([PARTS.md](../PARTS.md), "Two ways", 2026-12-26). If not: **apply to JLCPCB to send them in, and buy them once it agrees** (table in [PARTS.md](../PARTS.md), with the export numbers to name; `python3 tools/consign.py` says if each is
+1. **Bought on 2026-12-30, at JLCPCB itself:** HMC431LP4ETR x 2 and LMX2491RTWR x 3 from its shelf; ADL5380ACPZ-R7 x 5 and HHM1907B1 x 80 as a pre-order, confirmed or refunded within 48 hours. **Wait until all four lie in the account under
+   My parts lib, and take them from there on the order's parts page.** The rest of this step is what was planned before, for a pre-order that falls through; the jacks, frames and header are still to buy.
+   **Three parts have to reach JLCPCB. Look first whether its Global Sourcing buys them for you** ([PARTS.md](../PARTS.md), "Two ways", 2026-12-26). If not: **apply to JLCPCB to send them in, and buy them once it agrees** (table in [PARTS.md](../PARTS.md), with the export numbers to name; `python3 tools/consign.py` says if each is
    still needed): for JLCPCB, HMC431LP4E x 3, ADL5380ACPZ x 5 (none free there since 2026-12-28), HHM1907B1 x 12, and send them as consigned parts; for the lab, ten
    132322 jacks, the three frames with covers (their drawings were read and their feet laid on the board's lands on 2026-12-24, evening: they fit), the header. Wait until the three show in JLCPCB's account.
    Meanwhile the thin parts of the shelf can be bought into the account's own library, so that they are still there: [PARTS.md](../PARTS.md), "Going from the shelf" (2026-12-28).

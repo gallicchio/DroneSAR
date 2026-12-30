@@ -4,8 +4,8 @@
     python3 tools/bom.py [boards]          (default 2 assembled boards) -> head/docs/BOM.md; exit 1 if a line cannot be bought
     python3 tools/bom.py digitizer [boards]                             -> digitizer/docs/BOM.md, the same for the second board
 
-Prices are the parts alone, at the quantity the boards need: no attrition, no feeder fees, no assembly. A part in lib.CONSIGN is bought
-elsewhere and sent to them: its price here is the one found by hand on the date in BOUGHT.
+Prices are the parts alone, at the quantity the boards need: no attrition, no feeder fees, no assembly. A part in lib.CONSIGN comes from
+Jason's own library at JLCPCB, bought ahead: its price here is still the catalogue's of today, not what was paid.
 """
 import collections
 import json
@@ -20,9 +20,6 @@ import circuit                                                          # noqa: 
 import lib                                                              # noqa: E402
 import parts_survey as S                                                # noqa: E402
 
-# parts bought elsewhere: USD each, where, when
-BOUGHT = {"HMC431LP4ETR": (30.0, "DigiKey 29.99, Newark about 25 to 31, 2026-12-23"), "ADL5380ACPZ-R7": (17.96, "DigiKey 17.96, 2026-12-24"),
-          "HHM1907B1": (0.22, "DigiKey 0.22 from ten, 2026-12-24")}
 # soldered by hand: frame and cover together, USD, from listings a web search showed on 2026-12-24 (DigiKey, element14): to check when ordering
 HAND_NOTE = "DigiKey's list, thousands in stock; single frames up to 2.5 elsewhere; 2026-12-24"
 HAND_USD = {"BMI-S-203-F": (1.35 + 0.72, HAND_NOTE), "BMI-S-205-F": (1.24 + 0.66, HAND_NOTE),
@@ -65,9 +62,7 @@ def main():
             continue
         asked.append(ts[:16].replace("T", " "))
         if mpn in lib.CONSIGN:
-            other, note = BOUGHT[mpn]
-            usd = other or usd
-            where = "**buy and consign**: %s; %s" % (lib.CONSIGN[mpn], note)
+            where = "**from Jason's own library at JLCPCB**: %s" % lib.CONSIGN[mpn]
         elif p is None or free < buy:
             where = "**cannot be ordered today**"
             bad.append(mpn)

@@ -490,7 +490,7 @@ Tasks 1 to 5 (stage 0's models, the survey, the interface, the schematic) were d
    our own antennas, started; an X-band head and its antennas, started; power from one XT60, 4S to 6S.
 1. Jason reads the schematic (`head/hardware/DroneSAR-C.kicad_sch`) and the layout with [docs/LAYOUT.md](docs/LAYOUT.md), and asks.
 2. **The order of the head.** It is reviewed and ready to submit (2026-12-24): the six steps that are Jason's are at the end of
-   [docs/reviews/2026-12-24-before-the-order.md](docs/reviews/2026-12-24-before-the-order.md). In short: buy the three parts to consign and the
+   [docs/reviews/2026-12-24-before-the-order.md](docs/reviews/2026-12-24-before-the-order.md). In short: wait until the four parts bought at JLCPCB on 2026-12-30 lie in the account's own library (two are pre-orders, not confirmed yet), buy the
    jacks, frames and header that are soldered by hand ([docs/PARTS.md](docs/PARTS.md)); build the release again on the day; read the placement
    preview against `PLACEMENT_CHECKS.txt`; read the drilling charge off the cart; look for the filled holes in the production file.
 3. The digitizer, DroneSAR-D: **circuit, sheets, routed board and order files are made, checked and reviewed twice (2026-12-25, [docs/DIGITIZER.md](docs/DIGITIZER.md)).** Its gateware is written, and its core has run on ECP5-2ADC-2DAC

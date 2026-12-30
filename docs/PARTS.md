@@ -36,18 +36,16 @@ check on the day), and three 2x20 headers, 2.54 mm. The header stands on the bac
 
 ## To buy
 
-For two assembled boards, with one spare of each expensive part and a few of each small one. The first three are sent to JLCPCB (consigned), and
-the order waits until they show in the account there. **Apply before buying** (JLCPCB's terms say a part with an export number may be sent back or
-thrown away, and its representative asked for an application first: ai-pcb-design's sourcing page, 2026-12-24). Name the number: sellers list the ADL5380 as
-ECCN 5A991 (.b at Newark, .b.1 at LCSC, .g at Farnell) and the other two as EAR99; web searches of 2026-12-24, not the makers' word. `python3 tools/consign.py` says
-whether each is still needed; `~/pcbs/CONSIGNMENT.md` gathers them with those of the other boards. The jacks, the frames and the header are soldered by hand and go to the lab: `python3 tools/consign.py --lab` counts them, and
+For two assembled boards. **The parts that JLCPCB has few or none of were bought there by Jason on 2026-12-30:** the oscillator and the synthesizer from its shelf, the demodulator and the balun as a pre-order, which JLCPCB confirms or refunds within
+48 hours. They lie in his own library there (Parts Manager, My parts lib), and **the order waits until all four show in it**; on the order's parts page they are taken from there, this board's share only. `python3 tools/consign.py` says how far each is; `~/pcbs/CONSIGNMENT.md` gathers them with those of the other boards. The jacks, the frames and the header are soldered by hand and go to the lab: `python3 tools/consign.py --lab` counts them, and
 `~/pcbs/BUY_FOR_LAB.md` gathers them with those of the other boards.
 
 | part | a board | buy | why not from JLCPCB | from |
 |---|---|---|---|---|
-| HMC431LP4ETR | 1 | 3 | 2 in stock until 2026-12-28; 26 that evening, at $66.39 each: the way out if the parcel is late | DigiKey, $29.99; Newark had 37 |
-| ADL5380ACPZ-R7 | 2 | 5 | 1 free (2026-12-28 in the evening; none that morning, 3 on 2026-12-26) | DigiKey, $17.96; from 10 $14.27, so ten cost less than eight. CostasLink-FMC's rev C takes 3 of the same: one purchase could serve both |
-| HHM1907B1 | 4 | 12 | 7 in stock, 6 free | DigiKey, $0.22 from 10 |
+| HMC431LP4ETR | 1 | **2 bought** | 2 in stock until 2026-12-28, 26 that evening; Global Sourcing did not offer it. **No spare:** JLCPCB's record asks for none (its loss number is 0) and pre-ordered or shelf pieces of one number go together, so its shelf (24 left that day) is the reserve | JLCPCB's shelf |
+| LMX2491RTWR | 1 | **3 bought** | it was going from the shelf: 37, 35, 32 | JLCPCB's shelf |
+| ADL5380ACPZ-R7 | 2 | **5 pre-ordered**, not confirmed yet | 1 free | JLCPCB; 3 more in the same purchase are CostasLink-FMC's. If it falls through: DigiKey, $17.96 on 2026-12-24 |
+| HHM1907B1 | 4 | **80 pre-ordered**, not confirmed yet | 1 free; 80 is the least it pre-orders | JLCPCB. If it falls through: DigiKey, $0.22 from 10 |
 | Amphenol 132322 | 4 | 10 | soldered by hand (2026-12-24): they stand past two adjacent edges, where JLCPCB rails two opposite ones, and they had 1 | Digi-Key ACX1652-ND: $10.49, from 10 $8.92, from 50 $7.96 (2026-12-26, asked by BenchRF, which takes 76: buy together) |
 | Laird BMI-S-205-F and its cover -C | 2 | 6 | soldered by hand after the first tests | DigiKey, about $1.90 the pair |
 | Laird BMI-S-203-F and its cover -C | 1 | 3 | the same | DigiKey, about $2.07 the pair |
@@ -57,13 +55,13 @@ whether each is still needed; `~/pcbs/CONSIGNMENT.md` gathers them with those of
 **Going from the shelf while the order waits** (free on 2026-12-26 in the morning, and at 00:30 on 2026-12-28): the filter LFCN-6000+ 14, then 6; the synthesizer LMX2491 37, then 35; the ESD diode
 ESD103-B1-02EL 75, then 74; on the digitizer the clock buffer CDCLVD1204RGTR 660, then 49 (its twin on a small reel, CDCLVD1204RGTT, C701728, has 10). The three parts above take weeks to arrive, and
 these may not last so long. Parts in stock can be bought into the account's own library at JLCPCB, where they stay ours and are used by the later order; they are not taken back. Three of each of the
-first two and of the clock buffer, and five diodes, are about $47: **Jason's choice, and advised.** `python3 tools/consign.py` asks for every line of both boards (half a minute).
+first two and of the clock buffer, and five diodes, are about $47: **Jason's choice, and advised.** `python3 tools/consign.py` asks for every line of both boards (half a minute). *(What was bought in the end is in the table above: of these, the LMX2491.)*
 
 **On 2026-12-30 at 09:50 the diode had 3 free, and JLCPCB places no fewer than 5: the head now has Littelfuse's SP3522-01ETG** (C1976555, 25,017 free, $0.07). Its body and terminals are the same by both makers' drawings, so no copper
 moved. What it gives up: 0.15 pF where the other has 0.13, which costs 0.01 dB before the first amplifier (solved in 3D, `sim/field/groups.py` case rx_d), 7 V of working voltage where the other has 15 (nothing stands on the line: it
 rests at 0 V, and 7 V is the peak of half a watt in 50 ohm), and its sheet gives no maximum for the capacitance. The filter LFCN-6000+ was back to 105 free the same morning; the LMX2491 stood at 35.
 
-**Two ways to get the first three to JLCPCB** (its [help](https://jlcpcb.com/help/article/how-to-use-jlcpcb-global-sourcing-parts-service) [pages](https://jlcpcb.com/help/article/how-to-consign-parts-to-jlcpcb), read 2026-12-26; the terms side by side are in
+**If a pre-order falls through: two other ways to get a part to JLCPCB** (its [help](https://jlcpcb.com/help/article/how-to-use-jlcpcb-global-sourcing-parts-service) [pages](https://jlcpcb.com/help/article/how-to-consign-parts-to-jlcpcb), read 2026-12-26; the terms side by side are in
 ai-pcb-design's `guide/parts/sourcing-and-choosing.md`):
 
 | | Global Sourcing: they buy the part from a distributor | Consigning: Jason buys it and sends it |

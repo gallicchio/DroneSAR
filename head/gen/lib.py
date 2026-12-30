@@ -3,7 +3,7 @@
 
 Parts shared with Jason's other boards come from their checked transcriptions (gen/parts/*.json, copied from CostasLink-FMC
 and BenchRF). The rest are typed here from the data sheets listed in docs/DATASHEETS.md; the file named in `cite` is the one
-read. `consign=True` marks a part JLCPCB cannot supply in the quantity needed: Jason buys it and sends it to them.
+read. CONSIGN names the parts that do not come from JLCPCB's shelf on the day of the order but from Jason's own library there: bought ahead, or sent in.
 """
 import json
 import os
@@ -17,7 +17,7 @@ from model import (PartType, Pin, Level, two_pin, PWR, GND, IN, OUT, IO, OD, PAS
 
 LIB = BI.NAME
 QFN24_PSEMI = LIB + ":pSemi_QFN-24-1EP_4x4mm_P0.5mm_EP2.75mm"
-CONSIGN = {}                                            # mpn -> why
+CONSIGN = {}                                            # mpn -> how far it is; the head's order notes print it, tools/consign.py has the numbers
 HAND = {}                                               # mpn -> what Jason buys and solders himself: not on JLCPCB's list
 
 # value|package -> [JLCPCB code, maker's number], chosen by tools/pick_passives.py from JLCPCB's shelf
@@ -112,7 +112,7 @@ def header():
 def hmc431():
     """5.5 to 6.1 GHz oscillator with its buffer. Every pin the table calls N/C may be grounded, and is: that is the pad's
     way out through the ring."""
-    CONSIGN["HMC431LP4ETR"] = "2 in stock at JLCPCB; Newark 37 and DigiKey on 2026-12-23"
+    CONSIGN["HMC431LP4ETR"] = "2 bought from the shelf on 2026-12-30: just what two boards take, no spare"
     named = {15: ("GND", GND), 16: ("RFOUT", ANA), 20: ("VCC", PWR), 22: ("VTUNE", ANA)}
     pins = [Pin(n, *named.get(n, ("NC", GND))) for n in range(1, 25)] + [Pin(25, "EP", GND)]
     return PartType("HMC431LP4E", pins, mpn="HMC431LP4ETR", lcsc="C661863",
@@ -131,6 +131,7 @@ def lmx2491():
              Pin(13, "CE", IN, "Vcc", **ci), Pin(14, "CLK", IN, "Vcc", **ci), Pin(15, "DATA", IN, "Vcc", **ci),
              Pin(16, "LE", IN, "Vcc", **ci), Pin(17, "MUXout", OUT, "Vcc", **co), Pin(20, "TRIG1", IN, "Vcc", **ci),
              Pin(21, "TRIG2", OUT, "Vcc", **co), Pin(22, "Vcp", PWR), Pin(23, "Rset", NC), Pin(24, "CPout", ANA), Pin(25, "DAP", GND)]
+    CONSIGN["LMX2491RTWR"] = "3 bought from the shelf on 2026-12-30, two boards take 2"
     return PartType("LMX2491", sorted(pins, key=lambda p: int(p.num)), mpn="LMX2491RTWR", lcsc="C2651213",
                     footprint="Package_DFN_QFN:Texas_RTW_WQFN-24-1EP_4x4mm_P0.5mm_EP2.7x2.7mm",
                     supplies={"Vcc": dict(vmin=3.15, vmax=3.45, absmax=3.6, cite="lmx2491.pdf 6.5: 3.15 to 3.45 V"),
@@ -195,7 +196,7 @@ def lpf():
 
 
 def balun():
-    CONSIGN["HHM1907B1"] = "7 in stock at JLCPCB on 2026-12-23, four a board"
+    CONSIGN["HHM1907B1"] = "80 pre-ordered on 2026-12-30, the least it sells so; not confirmed yet; two boards take 8"
     return PartType("HHM1907B1", [Pin(1, "UNBAL", ANA), Pin(2, "BAL1", ANA), Pin(3, "BAL2", ANA), Pin(4, "GND", GND)], mpn="HHM1907B1",
                     lcsc="C531388", footprint=LIB + ":Balun_TDK_HHM1907B1", prefix="T", provisional=False,
                     cite="hhm1907b1_C531388.pdf", desc="1:1 balun, 4.9 to 5.95 GHz")
@@ -332,7 +333,7 @@ def from_json(key, ep, footprint=None):
 
 
 def adl5380():
-    CONSIGN["ADL5380ACPZ-R7"] = "none free at JLCPCB on 2026-12-28 (3 on 2026-12-26), two a board"
+    CONSIGN["ADL5380ACPZ-R7"] = "5 pre-ordered on 2026-12-30, not confirmed yet; two boards take 4. Others there are another board's"
     return from_json("adl5380", "25")
 
 

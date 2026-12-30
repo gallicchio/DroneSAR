@@ -688,7 +688,8 @@ def money(smt, boards, assembled, refresh):
     k = RP.W * RP.H / 100 / ECP5_AREA * boards / 5.0
     rows = [(n, v * k if grows else v) for n, v, grows in PCB_LINES]
     cnt = collections.Counter(r["lcsc"] for r in smt)
-    parts, ext, lines, thin = 0.0, 0, [], []
+    parts, ext, lines, thin, own = 0.0, 0, [], [], 0.0
+    ours = {i.type.lcsc for i in CI.build().parts.values() if i.type.mpn in lib.CONSIGN}
     for c, n in sorted(cnt.items(), key=lambda t: -t[1]):
         p, ts = jlc_api.by_code(c, refresh=refresh)
         buy = max(n * assembled + int(p.get("lossNumber") or 0), int(p.get("leastPatchNumber") or 0))
@@ -696,7 +697,8 @@ def money(smt, boards, assembled, refresh):
         free = min(int(p.get("stockCount") or 0), int(p.get("canPresaleNumber") if p.get("canPresaleNumber") is not None else 10 ** 9))
         ext += lt not in ("Basic", "Preferred")
         parts += price * buy
-        if free < 3 * buy:
+        own += price * buy * (c in ours)
+        if free < 3 * buy and c not in ours:
             thin.append("%s %s: %d free, %d to buy" % (c, p.get("componentModelEn", ""), free, buy))
         lines.append([c, n, lt, free, buy, "%.4f" % price, "%.2f" % (price * buy), ts, p.get("componentModelEn", "")])
     pads = pad_counts()
@@ -711,11 +713,11 @@ def money(smt, boards, assembled, refresh):
     rows = [(n, round(v, 2)) for n, v in rows]          # the total is of the lines as printed
     goods = sum(v for _, v in rows)
     rows += [("US duty, 35 % (JLCPCB collects it)", round(goods * DUTY, 2)), ("shipping, est.", SHIPPING)]
-    return rows + [("TOTAL", sum(v for _, v in rows))], lines, thin, ext
+    return rows + [("TOTAL", sum(v for _, v in rows))], lines, thin, ext, own
 
 
 def notes(smt, by, fits, unchecked, moved, boards, assembled, refresh, drc, nf, fp_verdict, gfiles):
-    rows, lines, thin, ext = money(smt, boards, assembled, refresh)
+    rows, lines, thin, ext, own = money(smt, boards, assembled, refresh)
     with open(os.path.join(OUT, "cost_estimate.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["LCSC", "a board", "library", "free stock", "to buy for %d" % assembled, "unit US$", "US$", "asked", "part"])
@@ -734,8 +736,8 @@ def notes(smt, by, fits, unchecked, moved, boards, assembled, refresh, drc, nf, 
     b = dict(zip=NAME + "_gerbers.zip", bom=NAME + "_bom.csv", cpl=NAME + "_cpl_jlcpcb_upload.csv", w=RP.W, h=RP.H, boards=boards, assembled=assembled, stackup=BI.STACKUP,
              thickness=ST.THICKNESS, min_hole=min(plated), via_pad=ST.VIA_D, sizes=sizes, in_pads=sum(inpad.values()), rails=rails())
     N = ["%s rev %s: FABRICATION NOTES (written %s; design date %s)" % (NAME, BI.REV, datetime.date.today().isoformat(), BI.DATE), "",
-         "BEFORE THE FORM: buy these parts and send them to JLCPCB (Parts Manager, consigned parts), and wait until they show there",
-         "  (the figures are of the day named; today's are under THIN STOCK):",
+         "BEFORE THE FORM: these parts were bought ahead. Wait until all of them lie in the account's Parts Manager, under My parts lib;",
+         "  on the parts page take them from there, not from the shelf, and no more than the boards need:",
          ] + ["    %-16s %s" % (m, w) for m, w in sorted(lib.CONSIGN.items())] + ["", "THE ORDER FORM, line by line", ""] + order_form.lines(b)
     N += ["3. The parts page must say %d codes (%d of them Extended) for %d placements, all confirmed, no shortage." % (len(by), ext, len(smt)),
           "   Not in those files and soldered by hand afterwards (hand_solder.csv): %s." % ", ".join(by_hand),
@@ -755,6 +757,7 @@ def notes(smt, by, fits, unchecked, moved, boards, assembled, refresh, drc, nf, 
     N += ["COST, US$, estimated for %d boards of which %d assembled" % (boards, assembled)]
     N += ["  %-46s %9.2f" % r for r in rows]
     N += ["  a working board: %.0f" % (rows[-1][1] / assembled), "  Fees: a real cart for the same stack-up, 2026-10-09, scaled to this board's area. Not in it: the drilling charge.",
+          "  In it: %.0f, before duty, for the parts bought ahead, at today's catalogue prices. They are paid: the cart should not ask for them again." % own,
           "  The table is cost_estimate.csv; its sum is multiplied by what that cart added to its own parts.", ""]
     N += ["THIN STOCK (less than three times what this order buys):"] + (["  " + t for t in thin] or ["  none"]) + [""]
     N += ["WATCH (Jason, 2026-12-24: the amplifier stays as it is unless a better one is in stock right before the build):"] + watch(refresh) + [""]

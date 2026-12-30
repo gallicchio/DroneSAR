@@ -1,22 +1,22 @@
 # DroneSAR-C: bill of materials
 
-Written by `python3 tools/bom.py 2` from the circuit and JLCPCB's records, asked 2026-12-30 09:50 to 2026-12-30 09:51; do not edit.
+Written by `python3 tools/bom.py 2` from the circuit and JLCPCB's records, asked 2026-12-30 09:50 to 2026-12-30 10:44; do not edit.
 USD, parts alone: no attrition, feeder fees or assembly.
 "Free" is what a new order can have: the shelf less what other orders hold, below nothing when more is promised than there is.
 
-**329 parts in 87 lines, 66 of them not in JLCPCB's basic set; $181 a board in parts.**
+**329 parts in 87 lines, 66 of them not in JLCPCB's basic set; $230 a board in parts.**
 
-Cannot be ordered today: none. Under 100 free: LMX2491RTWR.
+Cannot be ordered today: none. Under 100 free: none.
 
 | value | part | JLCPCB | a board | each | a board, USD | shelf | free | |
 |---|---|---|---:|---:|---:|---:|---:|---|
-| ADL5380 | ADL5380ACPZ-R7 | C579152 | 2 | 17.960 | 35.92 | 1 | 1 | **buy and consign**: none free at JLCPCB on 2026-12-28 (3 on 2026-12-26), two a board; DigiKey 17.96, 2026-12-24 |
-| HMC431LP4E | HMC431LP4ETR | C661863 | 1 | 30.000 | 30.00 | 26 | 26 | **buy and consign**: 2 in stock at JLCPCB; Newark 37 and DigiKey on 2026-12-23; DigiKey 29.99, Newark about 25 to 31, 2026-12-23 |
+| HMC431LP4E | HMC431LP4ETR | C661863 | 1 | 68.202 | 68.20 | 24 | 24 | **from Jason's own library at JLCPCB**: 2 bought from the shelf on 2026-12-30: just what two boards take, no spare |
+| ADL5380 | ADL5380ACPZ-R7 | C579152 | 2 | 23.332 | 46.66 | 1 | 1 | **from Jason's own library at JLCPCB**: 5 pre-ordered on 2026-12-30, not confirmed yet; two boards take 4. Others there are another board's |
 | THS4541 | THS4541QRGTRQ1 | C2868716 | 4 | 6.250 | 25.00 | 2918 | 2909 |  |
 | QPL9503 | QPL9503TR7 | C470924 | 3 | 5.095 | 15.28 | 911 | 890 |  |
 | SMA | 132322 | none | 4 | 3.78 | 15.13 | | | **buy, solder by hand**: end-launch SMA jack: pushed on to the board's edge, soldered on both faces; the price is LCSC's, where 1 was in stock on 2026-12-23: buy at a distributor, not priced there yet |
 | TPS7A4700 | TPS7A4700RGWR | C114839 | 2 | 5.504 | 11.01 | 8006 | 7658 |  |
-| LMX2491 | LMX2491RTWR | C2651213 | 1 | 8.076 | 8.08 | 35 | 35 | **under 100** |
+| LMX2491 | LMX2491RTWR | C2651213 | 1 | 8.076 | 8.08 | 32 | 32 | **from Jason's own library at JLCPCB**: 3 bought from the shelf on 2026-12-30, two boards take 2 |
 | QPA9501 | QPA9501TR13 | C2911573 | 1 | 6.917 | 6.92 | 473 | 472 |  |
 | PE42442 | PE42442A-Z | C470913 | 1 | 5.118 | 5.12 | 200 | 198 |  |
 | PE43711 | PE43711B-Z | C470929 | 1 | 4.113 | 4.11 | 956 | 941 |  |
@@ -27,9 +27,9 @@ Cannot be ordered today: none. Under 100 free: LMX2491RTWR.
 | TPS7A4901 | TPS7A4901DGNR | C16430 | 1 | 1.597 | 1.60 | 26981 | 26275 |  |
 | OPA1611 | OPA1611AIDR | C86723 | 1 | 1.584 | 1.58 | 13373 | 13277 |  |
 | ADS1115 | ADS1115IDGSR | C37593 | 1 | 1.185 | 1.18 | 27354 | 24938 |  |
-| HHM1907B1 | HHM1907B1 | C531388 | 4 | 0.220 | 0.88 | 7 | 6 | **buy and consign**: 7 in stock at JLCPCB on 2026-12-23, four a board; DigiKey 0.22 from ten, 2026-12-24 |
 | SN65LVDS1 | SN65LVDS1DBVR | C465731 | 1 | 0.723 | 0.72 | 11122 | 10995 |  |
 | SKY13351 | SKY13351-378LF | C129189 | 1 | 0.709 | 0.71 | 4508 | 4463 |  |
+| HHM1907B1 | HHM1907B1 | C531388 | 4 | 0.145 | 0.58 | 2 | 1 | **from Jason's own library at JLCPCB**: 80 pre-ordered on 2026-12-30, the least it sells so; not confirmed yet; two boards take 8 |
 | 24AA025E48 | 24AA025E48T-I/OT | C129895 | 1 | 0.551 | 0.55 | 7126 | 7037 |  |
 | BPF 5.5GHz | DEA165538BT-2263A1-H | C2835388 | 3 | 0.167 | 0.50 | 2604 | 2601 |  |
 | 50 MHz | OT2EL4C4JI-111OLP-50M | C5203552 | 1 | 0.478 | 0.48 | 106605 | 101664 |  |

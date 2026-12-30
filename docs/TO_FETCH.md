@@ -62,8 +62,8 @@ Each with why it matters and what waits on it. Papers and other people's files g
 
 ## To buy
 
-The table is in [PARTS.md](PARTS.md): three parts to send to JLCPCB, and the jacks, frames and header that are soldered by hand. Prices for the
-ADL5380, the HHM1907B1 and the SMA jack are still to be had from a distributor.
+The table is in [PARTS.md](PARTS.md): the jacks, frames and header that are soldered by hand are still to be bought. The four parts that JLCPCB has few of were
+bought there on 2026-12-30; two of them are pre-orders that it has still to confirm.
 
 ## Before the order is paid
 
