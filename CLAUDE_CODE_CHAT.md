@@ -2338,3 +2338,41 @@ Sources: [Offringa et al. 2010 on finding interference](https://arxiv.org/abs/10
 ## Prompt 41 (2026-12-29, 16:53)
 
 > Fix the reset issue and anything else before I order
+
+## Response 41 2026-12-29 16:53 - 17:30 Claude Opus 5.6
+
+**The reset is fixed on the digitizer, and so is everything else from the "second version" lists that was cheap to change now and impossible after the order.** Both boards pass all 49 gates and proofs and both sets of order files are new: if any of
+the old ones is open in JLCPCB's form, upload again. Nothing is ordered or pushed.
+
+**Digitizer**
+
+- **The Ethernet chip's reset.** Its data sheet asks for at least 10 ms; the board gave 4.4. The capacitor is now 4.7 uF, which gives about 20 ms (12 at the capacitor's worst). A new 330 ohm resistor, R4037, stops the FPGA's pin from emptying that
+  capacitor with nothing in between. The FPGA's own hold is longer to match. This is computed and simulated, not measured.
+- **The battery meter** broke at 40 V, 2 V below what the surge suppressor in front of it can let through. It is now an INA237: same pins, 85 V, and cheaper. The driver reads its different registers.
+
+**Head**
+
+- **The dummy load** now bears about 0.5 W instead of about 0.25. Four resistors in it, and the one on the switch's spare position, went from 1/16 W to 0.2 W in the same size. The limits in the controller stay, now with a margin of two.
+- **Printed on the top as well as the back:** "V12: 26 V MAX", the header's corner pin numbers, "50 OHM ON TX H AND V BEFORE PA ON", and "MOVING AIR: 8.4 W".
+- No track, via, pad or copper area moved, so the earlier field simulations still hold.
+
+**One doubt tested on real hardware.** The Ethernet chip makes its own 1.0 V with a converter that follows no clock of ours, so it could show up among the echoes. I recorded silence on the ECP5-2ADC-2DAC board, which has the same chip. The strongest
+stray line was at 586 kHz, about 2 dB above the noise the head will bring in that one cell. At that size it affects one or two range cells, so I kept the design. I don't know which part makes the line, and the digitizer's layout is different: the bring-up
+has the same test.
+
+**Left alone, on purpose**
+
+- **The buffer for the five control lines.** The only free place is on the wrong side of the header, so four of the five lines would cross that corner twice. Both controllers already hold those lines low when the head has no power, and that is tested.
+- **The USB chip's reset resistors.** I meant to make them larger, but then the chip could wake by itself in flight and disturb the FPGA's programming lines.
+- **The 1 W amplifier.** None of the four alternatives is in stock today.
+- **The Ethernet jack's pins** are still read only from a drawing. Try one jack in a bare digitizer board before relying on it.
+
+**Before you order the head**
+
+1. Three parts still have to reach JLCPCB, by Global Sourcing or sent in: HMC431LP4ETR (3), ADL5380ACPZ-R7 (5) and HHM1907B1 (12). JLCPCB has 26 of the HMC431 today at $66 each, against about $30 at Digi-Key: dearer, but simpler.
+2. The harmonic filter LFCN-6000+ is running out: 14 free on the 26th, 6 on the 28th, 5 today, and you need 3. I would buy three into your JLCPCB parts library now, rather than wait for the other parts.
+3. Then upload the new files and follow `head/mfg/release/FABRICATION_NOTES.txt` line by line. The estimate for two heads is $1,021.
+
+The digitizer's order is still meant to follow the head's bench test.
+
+Sources: [TI INA237](https://www.ti.com/lit/ds/symlink/ina237.pdf), [Vishay CRCW-HP](https://www.vishay.com/docs/20043/crcwhpe3.pdf); Realtek's RTL8211F and FTDI's FT2232H data sheets, from the project's own folder; JLCPCB's stock, asked at 17:11 to 17:13.
