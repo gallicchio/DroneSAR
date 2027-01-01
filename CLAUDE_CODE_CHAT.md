@@ -2518,3 +2518,22 @@ Not typed here. The session of ECP5-2ADC-2DAC passed on what Jason had typed the
 **Your pre-order of five covers this:** two for the digitizer, with no spare, and three for the other board. I don't know yet whether the order went through. Tell me when JLCPCB confirms or refuses it, and I'll update the notes. The digitizer's order still follows the head's bench test, so nothing waits on this today.
 
 Sources: Lattice's pinout tables FPGA-SC-02033 and FPGA-SC-02034; JLCPCB's parts search, 22:09.
+
+## Relayed by another session (2026-12-31, about 22:29)
+
+Not typed here. The session of ECP5-2ADC-2DAC wrote that Jason ordered at JLCPCB at about 22:27: 5 LFE5U-45F-7BG256I as a pre-order, 2 of them for the digitizer, and from the shelf 2 CDCLVD1204RGTR, both for the digitizer, because only 48 were free.
+
+## Response 2026-12-31 22:29 - 22:30 Claude Opus 5.6
+
+**Your order of tonight is in the digitizer's notes: two FPGAs of the five you pre-ordered, and the two clock buffers you bought from the shelf.** Don't order the digitizer until both parts lie under "My parts lib" in your JLCPCB account.
+
+| Part | Ordered | Two boards take | State |
+|---|---|---|---|
+| LFE5U-45F-7BG256I, FPGA | 5 | 2 (ECP5-2ADC-2DAC takes 2 more) | pre-order; JLCPCB confirms or refuses by about January 2, then about 11 days |
+| CDCLVD1204RGTR, clock buffer | 2 | 2 | bought from the shelf; no spare, 48 were free there |
+
+- **The fifth FPGA is the spare for both boards.** There is none beyond that.
+- **The digitizer's order files were made again,** because their notes name what is bought ahead. Gerbers, parts list and placement files are the same as an hour ago.
+- **The estimate of $984 for two boards still counts these parts,** about $65 before duty at catalogue prices. You have paid for them, so the cart should come out lower.
+
+If JLCPCB refuses the FPGA, the version with the 25F is ready. The session that passed this on will tell me JLCPCB's answer when it hears it.
