@@ -2501,3 +2501,20 @@ If you say yes, I'll change the part, the gateware build and the order files. Un
 Do you want the digitizer to use the LFE5U-45F?
 
 Sources: Lattice's pinout tables FPGA-SC-02033 (25F) and FPGA-SC-02034 (45F); JLCPCB's parts search, 21:57; nextpnr-ecp5 on `digi_top` and on `gateware/digitizer_pins.py`'s test.
+
+## Relayed by another session (2026-12-31, about 22:03)
+
+Not typed here. The session of ECP5-2ADC-2DAC passed on what Jason had typed there: "Tell DroneSAR to upgrade to the 45F. I'll try to order 5 now." Two of the five are for the digitizer. It wrote what the same change had taken on its own board, and that JLCPCB may still refuse the pre-order.
+
+## Response 2026-12-31 22:03 - 22:24 Claude Opus 5.6
+
+**The digitizer now has the larger FPGA, LFE5U-45F-7BG256I, as you told the ECP5-2ADC-2DAC session, and its order files are made again.** No copper moved. I have ordered nothing.
+
+- **What changed in the files:** the chip's name and code in the parts list, and the date printed on the board. Copper, mask, paste, drill and placement files are the same as before. The estimate goes from $968 to $984 for two assembled boards.
+- **What was checked:** Lattice's pin tables agree on all 256 balls. The gateware builds for the new chip and met every clock in four placements, and its simulated test passes. All 38 board checks pass. None of it has run in a real 45F.
+- **More room is not more power.** I checked the 1.1 V copper and the FPGA's heat for 1 A on its core, and both are right at their limits there. The present gateware should draw about 0.44 A, an estimate. A much larger design could ask for more than 1 A, so that limit is now a written rule for the gateware.
+- **If JLCPCB refuses the chip,** the version with the 25F is the git tag `digitizer-25F`, and its order files are in `digitizer/mfg/release_25F`. All of its parts were on the shelf on December 30.
+
+**Your pre-order of five covers this:** two for the digitizer, with no spare, and three for the other board. I don't know yet whether the order went through. Tell me when JLCPCB confirms or refuses it, and I'll update the notes. The digitizer's order still follows the head's bench test, so nothing waits on this today.
+
+Sources: Lattice's pinout tables FPGA-SC-02033 and FPGA-SC-02034; JLCPCB's parts search, 22:09.
