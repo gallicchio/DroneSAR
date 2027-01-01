@@ -39,7 +39,8 @@ def from_json(key, ep, footprint=None):
 # ---- the FPGA --------------------------------------------------------------------------------------------------------
 # mpn -> how far it is: parts that JLCPCB's shelf does not have and that are taken from Jason's own library there ("My parts lib"). The release does not stop on them and says so in its notes;
 # tools/consign.py prints it. When JLCPCB confirms, write "bought"; if it refuses, the git tag digitizer-25F is the board with the smaller FPGA, all of it on the shelf
-AHEAD = {"LFE5U-45F-7BG256I": "5 to be pre-ordered by Jason on 2026-12-31, not confirmed yet; two boards take 2. The other 3 are ECP5-2ADC-2DAC's"}
+AHEAD = {"LFE5U-45F-7BG256I": "5 pre-ordered on 2026-12-31, not confirmed yet; two boards take 2. ECP5-2ADC-2DAC takes 2 more; the fifth is the spare of both",
+         "CDCLVD1204RGTR": "2 bought from the shelf on 2026-12-31; two boards take 2, no spare. The other 3 there are CostasLink-FMC's"}
 
 
 def balls():

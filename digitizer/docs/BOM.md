@@ -6,17 +6,17 @@ USD at the quantity 2 boards need, parts alone: no attrition, feeder fees or ass
 
 **428 parts in 97 lines, 65 of them Extended (JLCPCB asks a feeder's fee for each); $158 a board in parts.**
 
-Cannot be ordered today: none. Under 100 free: CDCLVD1204RGTR.
+Cannot be ordered today: none. Under 100 free: none.
 
 | value | part | JLCPCB | where | a board | each | a board, USD | shelf | free | |
 |---|---|---|---|---:|---:|---:|---:|---:|---|
 | AD9251-80 | AD9251BCPZ-80 | C653380 | U21, U22 | 2 | 37.360 | 74.72 | 199 | 194 |  |
-| LFE5U-45F | LFE5U-45F-7BG256I | C1550826 | U10 | 1 | 28.766 | 28.77 | 1 | 0 | **from Jason's own library at JLCPCB**: 5 to be pre-ordered by Jason on 2026-12-31, not confirmed yet; two boards take 2. The other 3 are ECP5-2ADC-2DAC's |
+| LFE5U-45F | LFE5U-45F-7BG256I | C1550826 | U10 | 1 | 28.766 | 28.77 | 1 | 0 | **from Jason's own library at JLCPCB**: 5 pre-ordered on 2026-12-31, not confirmed yet; two boards take 2. ECP5-2ADC-2DAC takes 2 more; the fifth is the spare of both |
 | FT2232HL | FT2232HL-REEL | C27882 | U50 | 1 | 10.384 | 10.38 | 843 | 667 |  |
 | THS4521 | THS4521IDGKR | C170157 | U31, U33, U32, U34 | 4 | 1.491 | 5.96 | 14375 | 14176 |  |
 | ISM330DHCX | ISM330DHCXTR | C2655101 | U60 | 1 | 4.988 | 4.99 | 7502 | 7409 |  |
 | TPS62913 | TPS62913RPUR | C5189914 | U2, U3 | 2 | 2.359 | 4.72 | 11537 | 11476 |  |
-| CDCLVD1204 | CDCLVD1204RGTR | C485561 | U20 | 1 | 3.872 | 3.87 | 53 | 48 | **under 100** |
+| CDCLVD1204 | CDCLVD1204RGTR | C485561 | U20 | 1 | 3.872 | 3.87 | 53 | 48 | **from Jason's own library at JLCPCB**: 2 bought from the shelf on 2026-12-31; two boards take 2, no spare. The other 3 there are CostasLink-FMC's |
 | HR911130A | HR911130A | C54408 | J3 | 1 | 2.695 | 2.69 | 26248 | 21501 |  |
 | ADS1115 | ADS1115IDGSR | C37593 | U61, U62 | 2 | 1.186 | 2.37 | 25567 | 23022 |  |
 | W25Q128JVS | W25Q128JVSIQ | C97521 | U11 | 1 | 2.164 | 2.16 | 93397 | 72838 | basic |
