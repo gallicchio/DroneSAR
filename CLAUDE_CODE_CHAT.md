@@ -2434,3 +2434,26 @@ All 38 board checks pass.
 **Still to buy for the head,** from a distributor and soldered by hand: the edge jacks, the shield frames with their covers, the absorber sheet and the 2 x 20 header. The numbers are in `docs/PARTS.md`.
 
 Tell me when JLCPCB confirms or refunds the two pre-orders, and I'll update the notes.
+
+## Relayed by another session (2026-12-31, about 21:43)
+
+Not typed here. The session that keeps the shared list wrote that JLCPCB has refused two of Jason's nine pre-orders, neither of them this board's; that the ADL5380ACPZ-R7 and the HHM1907B1 are still neither confirmed nor refused; and that "Low Stock Alert" lines came for
+LMX2491RTWR, HMC431LP4ETR and HHM1907B1. It asked what this board would do if either pre-order is refused, and that nothing be bought.
+
+## Response 2026-12-31 21:43 - 21:46 Claude Opus 5.6
+
+**If JLCPCB refuses either of the head's two pre-orders, there is now a way out for each, and neither changes the board's copper.** JLCPCB has refused two of your nine pre-orders, but neither is for this board. Ours, 5 ADL5380 and 80 HHM1907B1, are still unanswered as far as the other session knows.
+
+| If refused | What I would do | Free at JLCPCB, 21:44 |
+|---|---|---|
+| ADL5380ACPZ-R7, demodulator | Buy 4 from the shelf the same day. CostasLink-FMC needs 2 more | 10 (it was 1 on December 30) |
+| HHM1907B1, balun | Look for 12 under Global Sourcing first, or send them in. Either takes weeks | 1 |
+| The same balun, if that fails | Use TDK's HHM1908A2 (C531389) from the shelf; 8 are needed | 57 |
+
+- **The second balun fits but is not equal.** TDK's two data sheets show the same body, pads, pin functions and band (4.9 to 5.95 GHz). Its balanced side is 100 ohm, though, where the mixer wants 50. I estimate between 0.8 dB better and 1.7 dB worse at each mixer port. That isn't simulated or measured, and I would simulate it before advising the change.
+- **Don't buy replacements before a refusal.** JLCPCB's terms say a pre-order can't be cancelled once its quotation is finished, so you could end up paying for both.
+- **The "Low Stock Alert" lines are probably not refusals.** The oscillator and the synthesizer came from the shelf, so there is nothing left to refuse, and JLCPCB still has 22 and 31 of them. The alert may be counting your own small library, but its help pages don't mention it.
+
+**When you're next in your JLCPCB account,** look at "Parts Order History", which should show where the two pre-orders stand. Tell me what it says and I'll update the notes. Until then, don't order the head.
+
+Sources: JLCPCB's parts search, 21:44; its help on [the parts library](https://jlcpcb.com/help/article/how-to-build-your-own-parts-library-in-jlcpcb) and [pre-order terms](https://jlcpcb.com/help/article/pre-ordering-parts-terms-conditions); TDK's data sheets of the HHM1907B1 (April 2015) and the HHM1908A2 (October 2017); the ADL5380's.

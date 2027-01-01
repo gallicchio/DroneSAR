@@ -21,6 +21,7 @@ distributor serves a stub for theirs. All read on 2026-12-23.
 | DEA165538BT-2263A1 | `dea165538-2263_C2835388.pdf` | All |
 | LFCN-6000+ | `lfcn-6000_C879870.pdf` | All (one page) |
 | HHM1907B1 | `hhm1907b1_C531388.pdf` | All |
+| HHM1908A2, the balun's possible stand-in, not on the board | `hhm1908a2_C531389.pdf` | Read 2026-12-31: body, lands, terminals and band as the HHM1907B1's; balanced side 100 ohm and not 50; 0.26 dB typical, 0.55 at most; amplitude 1.6 dB and phase 2.7 degrees off balance, typical |
 | ADL5380 | `adl5380.pdf` | 5.8 GHz table, curves for the ADJ pin and oscillator level, interfaces |
 | THS4541 | `ths4541_C2868716.pdf` | Pins of the 16-pin package, limits, noise, common-mode ranges |
 | OPA1611 | `opa1611_C86723.pdf` | Pins, limits, input range |

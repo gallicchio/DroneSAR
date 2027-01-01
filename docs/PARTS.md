@@ -44,8 +44,8 @@ For two assembled boards. **The parts that JLCPCB has few or none of were bought
 |---|---|---|---|---|
 | HMC431LP4ETR | 1 | **2 bought** | 2 in stock until 2026-12-28, 26 that evening; Global Sourcing did not offer it. **No spare:** JLCPCB's record asks for none (its loss number is 0) and pre-ordered or shelf pieces of one number go together, so its shelf (24 left that day) is the reserve | JLCPCB's shelf |
 | LMX2491RTWR | 1 | **3 bought** | it was going from the shelf: 37, 35, 32 | JLCPCB's shelf |
-| ADL5380ACPZ-R7 | 2 | **5 pre-ordered**, not confirmed yet | 1 free | JLCPCB; 3 more in the same purchase are CostasLink-FMC's. If it falls through: DigiKey, $17.96 on 2026-12-24 |
-| HHM1907B1 | 4 | **80 pre-ordered**, not confirmed yet | 1 free; 80 is the least it pre-orders | JLCPCB. If it falls through: DigiKey, $0.22 from 10 |
+| ADL5380ACPZ-R7 | 2 | **5 pre-ordered**, not confirmed yet | 1 free | JLCPCB; 3 more in the same purchase are CostasLink-FMC's. If it falls through: its shelf, 10 free on 2026-12-31 (two boards take 4, CostasLink-FMC 2); then DigiKey, $17.96 on 2026-12-24 |
+| HHM1907B1 | 4 | **80 pre-ordered**, not confirmed yet | 1 free; 80 is the least it pre-orders | JLCPCB. If it falls through: the same part by Global Sourcing or sent in, 12 of them (DigiKey, $0.22 from 10); then HHM1908A2, [below](#if-the-balun-cannot-be-had) |
 | Amphenol 132322 | 4 | 10 | soldered by hand (2026-12-24): they stand past two adjacent edges, where JLCPCB rails two opposite ones, and they had 1 | Digi-Key ACX1652-ND: $10.49, from 10 $8.92, from 50 $7.96 (2026-12-26, asked by BenchRF, which takes 76: buy together) |
 | Laird BMI-S-205-F and its cover -C | 2 | 6 | soldered by hand after the first tests | DigiKey, about $1.90 the pair |
 | Laird BMI-S-203-F and its cover -C | 1 | 3 | the same | DigiKey, about $2.07 the pair |
@@ -60,6 +60,11 @@ first two and of the clock buffer, and five diodes, are about $47: **Jason's cho
 **On 2026-12-30 at 09:50 the diode had 3 free, and JLCPCB places no fewer than 5: the head now has Littelfuse's SP3522-01ETG** (C1976555, 25,017 free, $0.07). Its body and terminals are the same by both makers' drawings, so no copper
 moved. What it gives up: 0.15 pF where the other has 0.13, which costs 0.01 dB before the first amplifier (solved in 3D, `sim/field/groups.py` case rx_d), 7 V of working voltage where the other has 15 (nothing stands on the line: it
 rests at 0 V, and 7 V is the peak of half a watt in 50 ohm), and its sheet gives no maximum for the capacitance. The filter LFCN-6000+ was back to 105 free the same morning; the LMX2491 stood at 35.
+
+<a id="if-the-balun-cannot-be-had"></a>**If the balun HHM1907B1 cannot be had: TDK's HHM1908A2** (C531389, 57 free on 2026-12-31, $0.20) goes on the same lands. By TDK's two data sheets the body, the land pattern, the terminals' functions and the band, 4.9 to 5.95 GHz,
+are the same, so no copper moves. What differs: its balanced side is 100 ohm, and the ADL5380's inputs want 50. The demodulator's input gives back 7.5 dB at 5.8 GHz in a 50 ohm system (its data sheet, typical); fed from 100 ohm the loss by
+mismatch is 0.05 to 2.5 dB, by the phase, where it is 0.85 now: **between 0.8 dB better and 1.7 dB worse at each of the mixer's two ports, an estimate** (the data sheet has no such figure for the oscillator's port in its table; the same was taken).
+The receiver has 19.6 dB of gain before it and would hardly notice; the oscillator's drive is the one to look at, since it is already 0.6 dB short at one corner of the tolerances ([review](reviews/2026-12-28-circuit.md)). **Simulate that before changing to it.**
 
 **If a pre-order falls through: two other ways to get a part to JLCPCB** (its [help](https://jlcpcb.com/help/article/how-to-use-jlcpcb-global-sourcing-parts-service) [pages](https://jlcpcb.com/help/article/how-to-consign-parts-to-jlcpcb), read 2026-12-26; the terms side by side are in
 ai-pcb-design's `guide/parts/sourcing-and-choosing.md`):
