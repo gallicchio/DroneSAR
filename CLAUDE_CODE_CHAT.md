@@ -2537,3 +2537,16 @@ Not typed here. The session of ECP5-2ADC-2DAC wrote that Jason ordered at JLCPCB
 - **The estimate of $984 for two boards still counts these parts,** about $65 before duty at catalogue prices. You have paid for them, so the cart should come out lower.
 
 If JLCPCB refuses the FPGA, the version with the 25F is ready. The session that passed this on will tell me JLCPCB's answer when it hears it.
+
+## Relayed by another session (2027-01-01, about 10:28)
+
+Not typed here. The session that keeps the shared list wrote that JLCPCB has named its final price for the 80 pre-ordered HHM1907B1, higher than what was prepaid: it buys them once Jason has paid the difference, by 2027-01-18, and cancels otherwise. Whether it is paid is not known.
+
+## Response 2027-01-01 10:28 - 10:29 Claude Opus 5.6
+
+**I'd pay JLCPCB the difference for the 80 baluns, and today rather than near the deadline.** Its final price is higher than what you prepaid, and it buys them only once the difference is paid. If that hasn't happened by January 18, it cancels. If you have already paid, tell me and I'll mark them as bought.
+
+- **Why pay:** the head can't be built without this part, and 80 is the fewest JLCPCB will pre-order. The stand-in on its shelf, TDK's HHM1908A2, fits the pads, but it has the wrong impedance on one side and isn't simulated.
+- **Why soon:** delivery takes 19 working days. If those count from your payment, paying today gives about January 28. Paying on January 18 gives February 12 at the earliest, and the Spring Festival on February 6 would push that later.
+
+The other pre-order for the head, the ADL5380, has no answer that I know of. Until both parts show under "My parts lib", don't order the head.
