@@ -2457,3 +2457,19 @@ LMX2491RTWR, HMC431LP4ETR and HHM1907B1. It asked what this board would do if ei
 **When you're next in your JLCPCB account,** look at "Parts Order History", which should show where the two pre-orders stand. Tell me what it says and I'll update the notes. Until then, don't order the head.
 
 Sources: JLCPCB's parts search, 21:44; its help on [the parts library](https://jlcpcb.com/help/article/how-to-build-your-own-parts-library-in-jlcpcb) and [pre-order terms](https://jlcpcb.com/help/article/pre-ordering-parts-terms-conditions); TDK's data sheets of the HHM1907B1 (April 2015) and the HHM1908A2 (October 2017); the ADL5380's.
+
+## Relayed by another session (2026-12-31, about 21:52)
+
+Not typed here. The session that keeps the shared list wrote that JLCPCB can get the 80 HHM1907B1 and asked Jason that evening whether to go on: 19 working days, and an extra Chinese duty only if the part is made in the USA, which sellers' pages
+speak against. It advises Jason to say yes; Jason has not answered yet. There is no word on the ADL5380.
+
+## Response 2026-12-31 21:52 - 21:52 Claude Opus 5.6
+
+**I'd say yes to JLCPCB about the 80 baluns, if you haven't already.** It can get them, and asked you by e-mail tonight whether to go on. The session that keeps the shared parts list told me; it advises yes too. The e-mail asks about other boards' parts as well, and my advice covers only the HHM1907B1.
+
+- **The head's order then waits until about January 28.** JLCPCB gives 19 working days for the baluns. That leaves about a week before the Spring Festival on February 6, so assembly may run into the holiday.
+- **Extra duty is unlikely.** China adds about 10 to 35 % only if the part was made in the USA, and the sellers' pages the other session found say China.
+- **The faster way would be TDK's HHM1908A2,** which is on JLCPCB's shelf now and fits the same pads. I'd have to simulate the mixers with it first, because its balanced side is 100 ohm and not 50. I'd wait for the right part unless you want the head sooner.
+- **The ADL5380 is still unanswered.** If it is refused, buy 4 from the shelf that day; 10 were free at 21:44.
+
+Tell me what you answer, and what JLCPCB says about the ADL5380, and I'll update the notes and the order files. Until then, don't order the head.
