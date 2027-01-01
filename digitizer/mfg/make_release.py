@@ -460,7 +460,7 @@ def notes(out, B, smt, by, edge, table, pairs, boards, assembled, drc, few, gfil
          "BEFORE THE FORM: every %spart is free to order at JLCPCB in the numbers needed." % ("other " if ahead() else "")]
     if ahead():
         N[-1:] = ["BEFORE THE FORM: what is named here is bought ahead. Wait until it lies in the account's Parts Manager, under My parts lib; on the parts page take it from",
-                  "  there, and no more than the boards need:"] + ["    %-18s %s: %s" % (m, c, w) for c, (m, w) in sorted(ahead().items())] + ["  " + N[-1][17:].capitalize()]
+                  "  there, and no more than the boards need:"] + ["    %-18s %s: %s" % (m, c, w) for c, (m, w) in sorted(ahead().items())] + ["  E" + N[-1][18:]]
     N += ["", "THE ORDER FORM, line by line", ""] + OF.lines(b)
     N += ["3. The parts page must say %d codes (%d of them Extended) for %d placements, all confirmed, no shortage. Nothing is left for a hand to solder." % (len(by), ext, len(smt)),
           "4. The placement preview: hold it against PLACEMENT_CHECKS.txt, the bottom too. Stop if a part stands off its pads or is turned.",
