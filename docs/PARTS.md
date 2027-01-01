@@ -52,6 +52,9 @@ For two assembled boards. **The parts that JLCPCB has few or none of were bought
 | KEMET EFG3(01)-80X80T0800, absorber sheet 80 x 80 x 0.1 mm with adhesive | two pieces of 36 x 23 mm | 1 | stuck inside the covers of the transmitter and the receivers (2026-12-29; [why](reviews/2026-12-28-field.md), section 3.5) | DigiKey, $6.60, 24 there by a web search of 2026-12-29 |
 | 2 x 20 header, 2.54 mm (PZ254V-12-40P or any like it) | 1 | 3 | on the back: a second assembly side costs more than soldering it | any |
 
+**For the digitizer one part is bought ahead: its FPGA, LFE5U-45F-7BG256I** (C1550826), of which JLCPCB has none. Jason was about to pre-order 5 on 2026-12-31: 2 for two boards, without a spare, and 3 for ECP5-2ADC-2DAC. Not confirmed yet; if it is refused, the
+LFE5U-25F-7BG256I (C1550762, 658 free) goes on the same pads: git tag `digitizer-25F`. How far it is stands in `AHEAD`, `digitizer/gen/dlib.py`, and `python3 tools/consign.py` prints it.
+
 **Going from the shelf while the order waits** (free on 2026-12-26 in the morning, and at 00:30 on 2026-12-28): the filter LFCN-6000+ 14, then 6; the synthesizer LMX2491 37, then 35; the ESD diode
 ESD103-B1-02EL 75, then 74; on the digitizer the clock buffer CDCLVD1204RGTR 660, then 49 (its twin on a small reel, CDCLVD1204RGTT, C701728, has 10). The three parts above take weeks to arrive, and
 these may not last so long. Parts in stock can be bought into the account's own library at JLCPCB, where they stay ours and are used by the later order; they are not taken back. Three of each of the

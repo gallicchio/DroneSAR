@@ -80,7 +80,7 @@ Many of the loads behind that are estimates, marked in the script.
 
 ## FPGA and what leaves the board
 
-LFE5U-25F in the 256-ball package, as on ECP5-2ADC-2DAC. `digitizer/gen/fpga.py` says which signal is on which ball, and why each bank has the voltage
+LFE5U-45F in the 256-ball package; ECP5-2ADC-2DAC has the smaller LFE5U-25F in the same one. `digitizer/gen/fpga.py` says which signal is on which ball, and why each bank has the voltage
 it has. The lines to the head, to the satellite receiver and to the autopilot are on the top side, which may be driven while the FPGA has no supply; the plugs for the bench (JTAG, serial) are elsewhere.
 
 | block | choice | why, and the trade-off |
@@ -92,10 +92,14 @@ it has. The lines to the head, to the satellite receiver and to the autopilot ar
 | Autopilot | a second six-way plug, listening only | Only the autopilot's transmit line is connected, into a buffer. A check fails if any other pin ever is |
 | Recorder | nothing on this board feeds it | It keeps a 5 V converter of its own, so its trouble and ours stay apart |
 
-**A larger FPGA would fit the same pads: LFE5U-45F-7BG256I** (C1550826). Looked at on 2026-12-31; whether the board takes it is Jason's choice, and until then it is the 25F. In Lattice's two pinout tables (FPGA-SC-02033, -02034) all 256 balls have the same supply, bank and pair
-partner; A2, A15, B1, B2, B3, B14, B15 and B16 gain an input for a clock generator and B15 loses one of the slave serial port's, none of which we use. Our pin test and the finished gateware were placed in it by nextpnr: every clock is met, 38 % of the look-up
-tables where the 25F has 70, 21 of 72 multipliers where it has 21 of 28, a bit file of 0.5 MB. Never run in a real one. It draws about 39 mA more at rest at 1.1 V (Lattice's table, as another board's session read it), of 1 A allowed for. For: room that cannot be added once the chip is soldered. Against: $4.70 more
-each, none on JLCPCB's shelf (the 25F: 658), and nothing written so far needs it. To change: the part in `digitizer/gen/dlib.py`, `--45k` in `gateware/build.sh` and `gateware/digitizer_pins.py` (whose right edge is then column 90), the texts, and the release.
+**The FPGA is the LFE5U-45F since 2026-12-31** (Jason: "Tell DroneSAR to upgrade to the 45F"), for the LFE5U-25F on the same pads. What it gives: 44 k logic cells for 24 k, 72 multipliers for 28, 108 blocks of memory for 56, four clock generators for
+two. Nothing written so far needs them; a ball grid cannot be changed for a larger one later. In Lattice's two pinout tables (FPGA-SC-02033, -02034) all 256 balls have the same supply, bank and pair partner. A2, A15, B1, B2, B3, B14, B15 and B16
+gain an input for a clock generator and B15 loses one of the slave serial port's, none of which we use. So no track moved: the board file differs in the chip's name and code, and in the date.
+
+- **More room is not more power.** The 45F takes about 39 mA more at rest at 1.1 V (Lattice's table, as the session of ECP5-2ADC-2DAC read it). The copper of that supply and the heat are checked for 1 A on the core, and both are at their limit there (below, and under Heat). So
+  1 A stays the ceiling, and it is rule 12 for the FPGA's design. The estimate for the present gateware is 0.44 A.
+- **A bit file is for one of the two chips**: the JTAG number is 0x41112043, the 25F's 0x41111043.
+- **JLCPCB has none on its shelf**: it is bought ahead (C1550826, $28.77 by its catalogue, the 25F $24.06), and may be refused. Then the git tag `digitizer-25F` is this board with the smaller chip, of which 658 were free that day; the gateware fits that one too.
 
 ## How the circuit was checked
 
@@ -131,14 +135,14 @@ and so are several of the loads.
 
 | case | heat | board, mean and hottest | D2 junction | U1 junction | U10 junction | U4 junction | U40 junction | U21 board | U60 board | nearest to its limit |
 |---|---|---|---|---|---|---|---|---|---|---|
-| the bench, still air of 25 C, no head | 4.0 W | 56, 65 C | 72 C | 66 C | 65 C | 69 C | 68 C | 55 C | 58 C | U60: 58 of 85 C |
-| in the stack, moving air of 40 C under it, the plate at 75 C over it | 4.0 W | 66, 75 C | 82 C | 76 C | 76 C | 80 C | 78 C | 66 C | 69 C | U60: 69 of 85 C |
-| the same, every part at its most at once | 6.5 W | 79, 93 C | 103 C | 94 C | 100 C | 91 C | 95 C | 78 C | 85 C | U10: 100 of 100 C **over: U10** |
-| in the stack with no fan, 40 C, the plate at 110 C | 4.0 W | 104, 114 C | 121 C | 114 C | 114 C | 117 C | 116 C | 104 C | 107 C | U60: 107 of 85 C **over: U10 U21 U22 U50 U20 U60 Y1** |
+| the bench, still air of 25 C, no head | 4.1 W | 56, 65 C | 72 C | 66 C | 66 C | 69 C | 68 C | 55 C | 59 C | U60: 59 of 85 C |
+| in the stack, moving air of 40 C under it, the plate at 75 C over it | 4.1 W | 66, 75 C | 82 C | 76 C | 76 C | 80 C | 78 C | 66 C | 69 C | U60: 69 of 85 C |
+| the same, every part at its most at once | 6.5 W | 78, 92 C | 103 C | 94 C | 100 C | 91 C | 95 C | 78 C | 84 C | U10: 100 of 100 C |
+| in the stack with no fan, 40 C, the plate at 110 C | 4.1 W | 104, 114 C | 121 C | 114 C | 114 C | 117 C | 116 C | 104 C | 107 C | U60: 107 of 85 C **over: U10 U21 U22 U50 U20 U60 Y1** |
 
 - **On the bench it needs no fan. In the stack it needs the same moving air as the head**: with it the board stands 26 degrees over the air, some 20 from its own 4 W and 6 from the head's plate over it.
   Without it the lower face cannot give those 4 W away and seven parts pass their limits.
-- **The FPGA is the one to watch.** Its limit is 100 C, and with a full design and every other part at its most it gets there. The ECP5 has a thermometer of its own (the DTR block): the gateware reads it,
+- **The FPGA is the one to watch.** Its limit is 100 C, and with 1 A on its core and every other part at its most it gets there. The ECP5 has a thermometer of its own (the DTR block): the gateware reads it,
   reports it, and takes the head's supply away at 95 C.
 - The Ethernet chip's sheet also asks for air of no more than 70 C. In the gap beside the plate that is not far off, which is one more reason to keep the gap's north side open.
 
@@ -160,8 +164,9 @@ and so are several of the loads.
 10. The headers J7 and J8 are not on the FPGA's top side: drive nothing into them while the board is off.
 11. Read the FPGA's own thermometer (DTR) once a second, send it with the monitors' readings, and take `HEAD_EN` low at 95 C. (Its code 45, by the table in Lattice's note FPGA-TN-02210, read in its older edition TN1266 of 2015;
     the note gives no accuracy. On ECP5-2ADC-2DAC it read 50 C on 2026-12-25)
+12. **The core draws 1 A at most.** Its copper and the heat are checked for no more, and the 45F has room for a design that asks more. Before a much larger one flies: read the DTR thermometer and the battery's current, which the board reports, with that design and with the present one.
 
-All eleven are kept by `gateware/rtl/house.v` and `digi_top.v`, and `firmware/test/test_digi.py` tries them against models (2026-12-25).
+The first eleven are kept by `gateware/rtl/house.v` and `digi_top.v`, and `firmware/test/test_digi.py` tries them against models (2026-12-25).
 
 ## The board
 
@@ -191,7 +196,7 @@ green ones what is on the wire, red ones what to mind.
 [`digitizer/docs/LAYOUT_REVIEW.md`](../digitizer/docs/LAYOUT_REVIEW.md) holds the board against each data sheet's layout section, with distances measured in the file: 53 rules, 13 not followed, each with
 its reason. The loss along each supply's copper is computed (`sim/digitizer_supply_drop.py`): at most 22 mV of 60 allowed on the head's 6 V, 14 of 50 on the board's own, 6 of 20 on the FPGA's 1.1 V.
 The same script asks that no via carries over 1 A (the fullest has 0.47) and that no inner copper carries over 2 A/mm. **The core's 1.1 V is at 1.95 of those 2**, among the FPGA's vias, if the core
-draws 1 A; the estimate for a real design is 0.4.
+draws 1 A; the estimate for the present design is 0.44.
 
 **The balls were tried with the real tools** (`gateware/digitizer_pins.py`, 2026-12-25): a design that does nothing useful and uses all 109 signal lines with the cells the real one needs. nextpnr places,
 routes and packs it; the slowest margin is 153 MHz where 100 is asked. nextpnr also accepts a double-rate cell on balls that have none, so the script checks that itself.

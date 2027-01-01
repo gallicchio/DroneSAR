@@ -1,7 +1,7 @@
 {
  "$schema": "https://schemas.kicad.org/drc.v1.json",
  "coordinate_units": "mm",
- "date": "2026-12-29T00:00:00",
+ "date": "2026-12-31T00:00:00",
  "ignored_checks": [
   {
    "description": "Footprint has no courtyard defined",
@@ -96,7 +96,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PT67A-PadB14))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PT85A-PadB14))",
    "items": [
     {
      "description": "Pad B14 [<no net>] of U10 on F.Cu",
@@ -126,7 +126,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PT22A-PadC6))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PT31A-PadC6))",
    "items": [
     {
      "description": "Pad C6 [<no net>] of U10 on F.Cu",
@@ -141,7 +141,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PT27A-PadC7))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PT36A-PadC7))",
    "items": [
     {
      "description": "Pad C7 [<no net>] of U10 on F.Cu",
@@ -156,7 +156,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PT44B-PadC10))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PT53B-PadC10))",
    "items": [
     {
      "description": "Pad C10 [<no net>] of U10 on F.Cu",
@@ -171,7 +171,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PT49B-PadC11))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PT58B-PadC11))",
    "items": [
     {
      "description": "Pad C11 [<no net>] of U10 on F.Cu",
@@ -186,7 +186,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PT60B-PadC13))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PT78B-PadC13))",
    "items": [
     {
      "description": "Pad C13 [<no net>] of U10 on F.Cu",
@@ -201,7 +201,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PT33B-PadD8))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PT42B-PadD8))",
    "items": [
     {
      "description": "Pad D8 [<no net>] of U10 on F.Cu",
@@ -216,7 +216,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PT40A-PadD9))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PT49A-PadD9))",
    "items": [
     {
      "description": "Pad D9 [<no net>] of U10 on F.Cu",
@@ -231,7 +231,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PT47A-PadD10))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PT56A-PadD10))",
    "items": [
     {
      "description": "Pad D10 [<no net>] of U10 on F.Cu",
@@ -246,7 +246,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PT51A-PadD11))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PT69A-PadD11))",
    "items": [
     {
      "description": "Pad D11 [<no net>] of U10 on F.Cu",
@@ -261,7 +261,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PL8B-PadE2))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PL17B-PadE2))",
    "items": [
     {
      "description": "Pad E2 [<no net>] of U10 on F.Cu",
@@ -321,7 +321,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PT24A-PadE7))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PT33A-PadE7))",
    "items": [
     {
      "description": "Pad E7 [<no net>] of U10 on F.Cu",
@@ -336,7 +336,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PT33A-PadE8))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PT42A-PadE8))",
    "items": [
     {
      "description": "Pad E8 [<no net>] of U10 on F.Cu",
@@ -351,7 +351,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PT40B-PadE9))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PT49B-PadE9))",
    "items": [
     {
      "description": "Pad E9 [<no net>] of U10 on F.Cu",
@@ -366,7 +366,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PT47B-PadE10))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PT56B-PadE10))",
    "items": [
     {
      "description": "Pad E10 [<no net>] of U10 on F.Cu",
@@ -381,7 +381,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PT51B-PadE11))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PT69B-PadE11))",
    "items": [
     {
      "description": "Pad E11 [<no net>] of U10 on F.Cu",
@@ -396,7 +396,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PL11C-PadF2))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PL20C-PadF2))",
    "items": [
     {
      "description": "Pad F2 [<no net>] of U10 on F.Cu",
@@ -411,7 +411,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PR8C-PadF13))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PR17C-PadF13))",
    "items": [
     {
      "description": "Pad F13 [<no net>] of U10 on F.Cu",
@@ -426,7 +426,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PR5D-PadF14))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PR14D-PadF14))",
    "items": [
     {
      "description": "Pad F14 [<no net>] of U10 on F.Cu",
@@ -441,7 +441,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PL14C-PadG3))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PL23C-PadG3))",
    "items": [
     {
      "description": "Pad G3 [<no net>] of U10 on F.Cu",
@@ -456,7 +456,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PL11B-PadG4))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PL20B-PadG4))",
    "items": [
     {
      "description": "Pad G4 [<no net>] of U10 on F.Cu",
@@ -471,7 +471,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PR11A-PadG12))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PR20A-PadG12))",
    "items": [
     {
      "description": "Pad G12 [<no net>] of U10 on F.Cu",
@@ -486,7 +486,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PR11B-PadG13))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PR20B-PadG13))",
    "items": [
     {
      "description": "Pad G13 [<no net>] of U10 on F.Cu",
@@ -501,7 +501,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PR14C-PadG14))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PR23C-PadG14))",
    "items": [
     {
      "description": "Pad G14 [<no net>] of U10 on F.Cu",
@@ -516,7 +516,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PL14D-PadH3))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PL23D-PadH3))",
    "items": [
     {
      "description": "Pad H3 [<no net>] of U10 on F.Cu",
@@ -531,7 +531,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PL17B-PadH4))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PL26B-PadH4))",
    "items": [
     {
      "description": "Pad H4 [<no net>] of U10 on F.Cu",
@@ -546,7 +546,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PL17A-PadH5))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PL26A-PadH5))",
    "items": [
     {
      "description": "Pad H5 [<no net>] of U10 on F.Cu",
@@ -561,7 +561,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PR17A-PadH12))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PR26A-PadH12))",
    "items": [
     {
      "description": "Pad H12 [<no net>] of U10 on F.Cu",
@@ -576,7 +576,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PR17B-PadH13))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PR26B-PadH13))",
    "items": [
     {
      "description": "Pad H13 [<no net>] of U10 on F.Cu",
@@ -591,7 +591,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PR14D-PadH14))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PR23D-PadH14))",
    "items": [
     {
      "description": "Pad H14 [<no net>] of U10 on F.Cu",
@@ -606,7 +606,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PL20C-PadJ3))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PL29C-PadJ3))",
    "items": [
     {
      "description": "Pad J3 [<no net>] of U10 on F.Cu",
@@ -621,7 +621,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PL17C-PadJ4))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PL26C-PadJ4))",
    "items": [
     {
      "description": "Pad J4 [<no net>] of U10 on F.Cu",
@@ -636,7 +636,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PL17D-PadJ5))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PL26D-PadJ5))",
    "items": [
     {
      "description": "Pad J5 [<no net>] of U10 on F.Cu",
@@ -651,7 +651,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PR17D-PadJ12))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PR26D-PadJ12))",
    "items": [
     {
      "description": "Pad J12 [<no net>] of U10 on F.Cu",
@@ -666,7 +666,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PR17C-PadJ13))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PR26C-PadJ13))",
    "items": [
     {
      "description": "Pad J13 [<no net>] of U10 on F.Cu",
@@ -681,7 +681,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PR20C-PadJ14))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PR29C-PadJ14))",
    "items": [
     {
      "description": "Pad J14 [<no net>] of U10 on F.Cu",
@@ -696,7 +696,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PL20D-PadK3))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PL29D-PadK3))",
    "items": [
     {
      "description": "Pad K3 [<no net>] of U10 on F.Cu",
@@ -711,7 +711,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PL29B-PadK5))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PL38B-PadK5))",
    "items": [
     {
      "description": "Pad K5 [<no net>] of U10 on F.Cu",
@@ -726,7 +726,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PR29B-PadK12))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PR38B-PadK12))",
    "items": [
     {
      "description": "Pad K12 [<no net>] of U10 on F.Cu",
@@ -741,7 +741,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PR29A-PadK13))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PR38A-PadK13))",
    "items": [
     {
      "description": "Pad K13 [<no net>] of U10 on F.Cu",
@@ -756,7 +756,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PR20D-PadK14))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PR29D-PadK14))",
    "items": [
     {
      "description": "Pad K14 [<no net>] of U10 on F.Cu",
@@ -771,7 +771,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PR23D-PadK15))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PR32D-PadK15))",
    "items": [
     {
      "description": "Pad K15 [<no net>] of U10 on F.Cu",
@@ -786,7 +786,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PL29C-PadL4))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PL38C-PadL4))",
    "items": [
     {
      "description": "Pad L4 [<no net>] of U10 on F.Cu",
@@ -801,7 +801,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PL29D-PadL5))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PL38D-PadL5))",
    "items": [
     {
      "description": "Pad L5 [<no net>] of U10 on F.Cu",
@@ -816,7 +816,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PR29D-PadL12))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PR38D-PadL12))",
    "items": [
     {
      "description": "Pad L12 [<no net>] of U10 on F.Cu",
@@ -831,7 +831,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PR29C-PadL13))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PR38C-PadL13))",
    "items": [
     {
      "description": "Pad L13 [<no net>] of U10 on F.Cu",
@@ -846,7 +846,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PR32C-PadL14))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PR41C-PadL14))",
    "items": [
     {
      "description": "Pad L14 [<no net>] of U10 on F.Cu",
@@ -861,7 +861,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PL35C-PadM4))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PL44C-PadM4))",
    "items": [
     {
      "description": "Pad M4 [<no net>] of U10 on F.Cu",
@@ -876,7 +876,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PL44C-PadM5))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PL65C-PadM5))",
    "items": [
     {
      "description": "Pad M5 [<no net>] of U10 on F.Cu",
@@ -891,7 +891,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PL47A-PadM6))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PL68A-PadM6))",
    "items": [
     {
      "description": "Pad M6 [<no net>] of U10 on F.Cu",
@@ -936,7 +936,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PR47A-PadM11))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PR68A-PadM11))",
    "items": [
     {
      "description": "Pad M11 [<no net>] of U10 on F.Cu",
@@ -951,7 +951,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PR44C-PadM12))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PR65C-PadM12))",
    "items": [
     {
      "description": "Pad M12 [<no net>] of U10 on F.Cu",
@@ -966,7 +966,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PR35C-PadM13))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PR44C-PadM13))",
    "items": [
     {
      "description": "Pad M13 [<no net>] of U10 on F.Cu",
@@ -981,7 +981,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PL38A-PadN4))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PL59A-PadN4))",
    "items": [
     {
      "description": "Pad N4 [<no net>] of U10 on F.Cu",
@@ -996,7 +996,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PL44D-PadN5))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PL65D-PadN5))",
    "items": [
     {
      "description": "Pad N5 [<no net>] of U10 on F.Cu",
@@ -1011,7 +1011,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PL47B-PadN6))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PL68B-PadN6))",
    "items": [
     {
      "description": "Pad N6 [<no net>] of U10 on F.Cu",
@@ -1026,7 +1026,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PR47B-PadN11))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PR68B-PadN11))",
    "items": [
     {
      "description": "Pad N11 [<no net>] of U10 on F.Cu",
@@ -1041,7 +1041,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PR44D-PadN12))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PR65D-PadN12))",
    "items": [
     {
      "description": "Pad N12 [<no net>] of U10 on F.Cu",
@@ -1056,7 +1056,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PR38A-PadN13))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PR59A-PadN13))",
    "items": [
     {
      "description": "Pad N13 [<no net>] of U10 on F.Cu",
@@ -1071,7 +1071,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PR35D-PadN14))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PR44D-PadN14))",
    "items": [
     {
      "description": "Pad N14 [<no net>] of U10 on F.Cu",
@@ -1086,7 +1086,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PL38B-PadP3))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PL59B-PadP3))",
    "items": [
     {
      "description": "Pad P3 [<no net>] of U10 on F.Cu",
@@ -1101,7 +1101,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PL41A-PadP4))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PL62A-PadP4))",
    "items": [
     {
      "description": "Pad P4 [<no net>] of U10 on F.Cu",
@@ -1116,7 +1116,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PL47D-PadP5))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PL68D-PadP5))",
    "items": [
     {
      "description": "Pad P5 [<no net>] of U10 on F.Cu",
@@ -1131,7 +1131,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PL47C-PadP6))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PL68C-PadP6))",
    "items": [
     {
      "description": "Pad P6 [<no net>] of U10 on F.Cu",
@@ -1176,7 +1176,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PR47C-PadP11))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PR68C-PadP11))",
    "items": [
     {
      "description": "Pad P11 [<no net>] of U10 on F.Cu",
@@ -1191,7 +1191,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PR47D-PadP12))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PR68D-PadP12))",
    "items": [
     {
      "description": "Pad P12 [<no net>] of U10 on F.Cu",
@@ -1206,7 +1206,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PR41A-PadP13))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PR62A-PadP13))",
    "items": [
     {
      "description": "Pad P13 [<no net>] of U10 on F.Cu",
@@ -1221,7 +1221,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PL44A-PadR5))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PL65A-PadR5))",
    "items": [
     {
      "description": "Pad R5 [<no net>] of U10 on F.Cu",
@@ -1281,7 +1281,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PR44A-PadR12))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PR65A-PadR12))",
    "items": [
     {
      "description": "Pad R12 [<no net>] of U10 on F.Cu",
@@ -1296,7 +1296,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PR41C-PadR13))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PR62C-PadR13))",
    "items": [
     {
      "description": "Pad R13 [<no net>] of U10 on F.Cu",
@@ -1311,7 +1311,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PL44B-PadT4))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PL65B-PadT4))",
    "items": [
     {
      "description": "Pad T4 [<no net>] of U10 on F.Cu",
@@ -1341,7 +1341,7 @@
    "type": "net_conflict"
   },
   {
-   "description": "Pad missing net given by schematic (unconnected-(U10C-PR44B-PadT13))",
+   "description": "Pad missing net given by schematic (unconnected-(U10C-PR65B-PadT13))",
    "items": [
     {
      "description": "Pad T13 [<no net>] of U10 on F.Cu",

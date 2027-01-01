@@ -2,10 +2,10 @@
 	(version "E")
 	(design
 		(source "../DroneSAR-D.kicad_sch")
-		(date "2026-12-29")
+		(date "2026-12-31")
 		(tool "Eeschema 10.0.7")
 		(textvar
-			(name "DATE") "2026-12-29")
+			(name "DATE") "2026-12-31")
 		(textvar
 			(name "REV") "A")
 		(sheet
@@ -16,7 +16,7 @@
 				(title "DroneSAR-D: the block diagram")
 				(company "Jason Gallicchio with Claude")
 				(rev "A")
-				(date "2026-12-29")
+				(date "2026-12-31")
 				(source "DroneSAR-D.kicad_sch")
 				(comment
 					(number "1")
@@ -64,7 +64,7 @@
 				(title "DroneSAR-D: read this first")
 				(company "Jason Gallicchio with Claude")
 				(rev "A")
-				(date "2026-12-29")
+				(date "2026-12-31")
 				(source "guide.kicad_sch")
 				(comment
 					(number "1")
@@ -112,7 +112,7 @@
 				(title "DroneSAR-D: the head's connector and its supply")
 				(company "Jason Gallicchio with Claude")
 				(rev "A")
-				(date "2026-12-29")
+				(date "2026-12-31")
 				(source "head.kicad_sch")
 				(comment
 					(number "1")
@@ -160,7 +160,7 @@
 				(title "DroneSAR-D: one clock, and what the converters share")
 				(company "Jason Gallicchio with Claude")
 				(rev "A")
-				(date "2026-12-29")
+				(date "2026-12-31")
 				(source "clock.kicad_sch")
 				(comment
 					(number "1")
@@ -208,7 +208,7 @@
 				(title "DroneSAR-D: receiver 1: from the head's pairs to numbers")
 				(company "Jason Gallicchio with Claude")
 				(rev "A")
-				(date "2026-12-29")
+				(date "2026-12-31")
 				(source "receiver_1.kicad_sch")
 				(comment
 					(number "1")
@@ -256,7 +256,7 @@
 				(title "DroneSAR-D: receiver 2: from the head's pairs to numbers")
 				(company "Jason Gallicchio with Claude")
 				(rev "A")
-				(date "2026-12-29")
+				(date "2026-12-31")
 				(source "receiver_2.kicad_sch")
 				(comment
 					(number "1")
@@ -304,7 +304,7 @@
 				(title "DroneSAR-D: the FPGA: memory, JTAG, lamps, spare pins")
 				(company "Jason Gallicchio with Claude")
 				(rev "A")
-				(date "2026-12-29")
+				(date "2026-12-31")
 				(source "fpga.kicad_sch")
 				(comment
 					(number "1")
@@ -352,7 +352,7 @@
 				(title "DroneSAR-D: the FPGA's supplies")
 				(company "Jason Gallicchio with Claude")
 				(rev "A")
-				(date "2026-12-29")
+				(date "2026-12-31")
 				(source "fpga_supply.kicad_sch")
 				(comment
 					(number "1")
@@ -400,7 +400,7 @@
 				(title "DroneSAR-D: Ethernet to the recorder")
 				(company "Jason Gallicchio with Claude")
 				(rev "A")
-				(date "2026-12-29")
+				(date "2026-12-31")
 				(source "ethernet.kicad_sch")
 				(comment
 					(number "1")
@@ -448,7 +448,7 @@
 				(title "DroneSAR-D: USB: programming and a serial line")
 				(company "Jason Gallicchio with Claude")
 				(rev "A")
-				(date "2026-12-29")
+				(date "2026-12-31")
 				(source "usb.kicad_sch")
 				(comment
 					(number "1")
@@ -496,7 +496,7 @@
 				(title "DroneSAR-D: where the aircraft was")
 				(company "Jason Gallicchio with Claude")
 				(rev "A")
-				(date "2026-12-29")
+				(date "2026-12-31")
 				(source "navigation.kicad_sch")
 				(comment
 					(number "1")
@@ -544,7 +544,7 @@
 				(title "DroneSAR-D: battery in, 6 V out")
 				(company "Jason Gallicchio with Claude")
 				(rev "A")
-				(date "2026-12-29")
+				(date "2026-12-31")
 				(source "battery.kicad_sch")
 				(comment
 					(number "1")
@@ -592,7 +592,7 @@
 				(title "DroneSAR-D: 3.3 V, 1.1 V and the quiet supplies")
 				(company "Jason Gallicchio with Claude")
 				(rev "A")
-				(date "2026-12-29")
+				(date "2026-12-31")
 				(source "supplies.kicad_sch")
 				(comment
 					(number "1")
@@ -640,7 +640,7 @@
 				(title "DroneSAR-D: the monitor: every rail, and test pads")
 				(company "Jason Gallicchio with Claude")
 				(rev "A")
-				(date "2026-12-29")
+				(date "2026-12-31")
 				(source "monitor.kicad_sch")
 				(comment
 					(number "1")
@@ -1886,11 +1886,11 @@
 		)
 		(comp
 			(ref "U10")
-			(value "LFE5U-25F")
+			(value "LFE5U-45F")
 			(footprint "DroneSAR-D:BGA-256_14.0x14.0mm_Layout16x16_P0.8mm_Ball0.45mm_Pad0.32mm_NSMD")
 			(fields
 				(field
-					(name "LCSC") "C1550762")
+					(name "LCSC") "C1550826")
 				(field
 					(name "Footprint") "DroneSAR-D:BGA-256_14.0x14.0mm_Layout16x16_P0.8mm_Ball0.45mm_Pad0.32mm_NSMD")
 				(field
@@ -1902,12 +1902,12 @@
 			)
 			(libsource
 				(lib "DroneSAR-D")
-				(part "LFE5U-25F")
-				(description "FPGA, 24k LUT")
+				(part "LFE5U-45F")
+				(description "FPGA, 44k LUT")
 			)
 			(property
 				(name "LCSC")
-				(value "C1550762")
+				(value "C1550826")
 			)
 			(property
 				(name "Sheetname")
@@ -30786,13 +30786,13 @@
 		)
 		(libpart
 			(lib "DroneSAR-D")
-			(part "LFE5U-25F")
-			(description "FPGA, 24k LUT")
+			(part "LFE5U-45F")
+			(description "FPGA, 44k LUT")
 			(fields
 				(field
 					(name "Reference") "U")
 				(field
-					(name "Value") "LFE5U-25F")
+					(name "Value") "LFE5U-45F")
 				(field
 					(name "Footprint")
 				)
@@ -30800,7 +30800,7 @@
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "FPGA, 24k LUT")
+					(name "Description") "FPGA, 44k LUT")
 			)
 			(pins
 				(pin
@@ -30950,7 +30950,7 @@
 				)
 				(pin
 					(num "B14")
-					(name "PT67A")
+					(name "PT85A")
 					(type "no_connect")
 				)
 				(pin
@@ -30990,12 +30990,12 @@
 				)
 				(pin
 					(num "C6")
-					(name "PT22A")
+					(name "PT31A")
 					(type "no_connect")
 				)
 				(pin
 					(num "C7")
-					(name "PT27A")
+					(name "PT36A")
 					(type "no_connect")
 				)
 				(pin
@@ -31010,12 +31010,12 @@
 				)
 				(pin
 					(num "C10")
-					(name "PT44B")
+					(name "PT53B")
 					(type "no_connect")
 				)
 				(pin
 					(num "C11")
-					(name "PT49B")
+					(name "PT58B")
 					(type "no_connect")
 				)
 				(pin
@@ -31025,7 +31025,7 @@
 				)
 				(pin
 					(num "C13")
-					(name "PT60B")
+					(name "PT78B")
 					(type "no_connect")
 				)
 				(pin
@@ -31080,22 +31080,22 @@
 				)
 				(pin
 					(num "D8")
-					(name "PT33B")
+					(name "PT42B")
 					(type "no_connect")
 				)
 				(pin
 					(num "D9")
-					(name "PT40A")
+					(name "PT49A")
 					(type "no_connect")
 				)
 				(pin
 					(num "D10")
-					(name "PT47A")
+					(name "PT56A")
 					(type "no_connect")
 				)
 				(pin
 					(num "D11")
-					(name "PT51A")
+					(name "PT69A")
 					(type "no_connect")
 				)
 				(pin
@@ -31130,7 +31130,7 @@
 				)
 				(pin
 					(num "E2")
-					(name "PL8B")
+					(name "PL17B")
 					(type "no_connect")
 				)
 				(pin
@@ -31155,27 +31155,27 @@
 				)
 				(pin
 					(num "E7")
-					(name "PT24A")
-					(type "no_connect")
-				)
-				(pin
-					(num "E8")
 					(name "PT33A")
 					(type "no_connect")
 				)
 				(pin
+					(num "E8")
+					(name "PT42A")
+					(type "no_connect")
+				)
+				(pin
 					(num "E9")
-					(name "PT40B")
+					(name "PT49B")
 					(type "no_connect")
 				)
 				(pin
 					(num "E10")
-					(name "PT47B")
+					(name "PT56B")
 					(type "no_connect")
 				)
 				(pin
 					(num "E11")
-					(name "PT51B")
+					(name "PT69B")
 					(type "no_connect")
 				)
 				(pin
@@ -31210,7 +31210,7 @@
 				)
 				(pin
 					(num "F2")
-					(name "PL11C")
+					(name "PL20C")
 					(type "no_connect")
 				)
 				(pin
@@ -31265,12 +31265,12 @@
 				)
 				(pin
 					(num "F13")
-					(name "PR8C")
+					(name "PR17C")
 					(type "no_connect")
 				)
 				(pin
 					(num "F14")
-					(name "PR5D")
+					(name "PR14D")
 					(type "no_connect")
 				)
 				(pin
@@ -31295,12 +31295,12 @@
 				)
 				(pin
 					(num "G3")
-					(name "PL14C")
+					(name "PL23C")
 					(type "no_connect")
 				)
 				(pin
 					(num "G4")
-					(name "PL11B")
+					(name "PL20B")
 					(type "no_connect")
 				)
 				(pin
@@ -31340,17 +31340,17 @@
 				)
 				(pin
 					(num "G12")
-					(name "PR11A")
+					(name "PR20A")
 					(type "no_connect")
 				)
 				(pin
 					(num "G13")
-					(name "PR11B")
+					(name "PR20B")
 					(type "no_connect")
 				)
 				(pin
 					(num "G14")
-					(name "PR14C")
+					(name "PR23C")
 					(type "no_connect")
 				)
 				(pin
@@ -31375,17 +31375,17 @@
 				)
 				(pin
 					(num "H3")
-					(name "PL14D")
+					(name "PL23D")
 					(type "no_connect")
 				)
 				(pin
 					(num "H4")
-					(name "PL17B")
+					(name "PL26B")
 					(type "no_connect")
 				)
 				(pin
 					(num "H5")
-					(name "PL17A")
+					(name "PL26A")
 					(type "no_connect")
 				)
 				(pin
@@ -31420,17 +31420,17 @@
 				)
 				(pin
 					(num "H12")
-					(name "PR17A")
+					(name "PR26A")
 					(type "no_connect")
 				)
 				(pin
 					(num "H13")
-					(name "PR17B")
+					(name "PR26B")
 					(type "no_connect")
 				)
 				(pin
 					(num "H14")
-					(name "PR14D")
+					(name "PR23D")
 					(type "no_connect")
 				)
 				(pin
@@ -31455,17 +31455,17 @@
 				)
 				(pin
 					(num "J3")
-					(name "PL20C")
+					(name "PL29C")
 					(type "no_connect")
 				)
 				(pin
 					(num "J4")
-					(name "PL17C")
+					(name "PL26C")
 					(type "no_connect")
 				)
 				(pin
 					(num "J5")
-					(name "PL17D")
+					(name "PL26D")
 					(type "no_connect")
 				)
 				(pin
@@ -31500,17 +31500,17 @@
 				)
 				(pin
 					(num "J12")
-					(name "PR17D")
+					(name "PR26D")
 					(type "no_connect")
 				)
 				(pin
 					(num "J13")
-					(name "PR17C")
+					(name "PR26C")
 					(type "no_connect")
 				)
 				(pin
 					(num "J14")
-					(name "PR20C")
+					(name "PR29C")
 					(type "no_connect")
 				)
 				(pin
@@ -31535,7 +31535,7 @@
 				)
 				(pin
 					(num "K3")
-					(name "PL20D")
+					(name "PL29D")
 					(type "no_connect")
 				)
 				(pin
@@ -31545,7 +31545,7 @@
 				)
 				(pin
 					(num "K5")
-					(name "PL29B")
+					(name "PL38B")
 					(type "no_connect")
 				)
 				(pin
@@ -31580,22 +31580,22 @@
 				)
 				(pin
 					(num "K12")
-					(name "PR29B")
+					(name "PR38B")
 					(type "no_connect")
 				)
 				(pin
 					(num "K13")
-					(name "PR29A")
+					(name "PR38A")
 					(type "no_connect")
 				)
 				(pin
 					(num "K14")
-					(name "PR20D")
+					(name "PR29D")
 					(type "no_connect")
 				)
 				(pin
 					(num "K15")
-					(name "PR23D")
+					(name "PR32D")
 					(type "no_connect")
 				)
 				(pin
@@ -31620,12 +31620,12 @@
 				)
 				(pin
 					(num "L4")
-					(name "PL29C")
+					(name "PL38C")
 					(type "no_connect")
 				)
 				(pin
 					(num "L5")
-					(name "PL29D")
+					(name "PL38D")
 					(type "no_connect")
 				)
 				(pin
@@ -31660,17 +31660,17 @@
 				)
 				(pin
 					(num "L12")
-					(name "PR29D")
+					(name "PR38D")
 					(type "no_connect")
 				)
 				(pin
 					(num "L13")
-					(name "PR29C")
+					(name "PR38C")
 					(type "no_connect")
 				)
 				(pin
 					(num "L14")
-					(name "PR32C")
+					(name "PR41C")
 					(type "no_connect")
 				)
 				(pin
@@ -31700,17 +31700,17 @@
 				)
 				(pin
 					(num "M4")
-					(name "PL35C")
-					(type "no_connect")
-				)
-				(pin
-					(num "M5")
 					(name "PL44C")
 					(type "no_connect")
 				)
 				(pin
+					(num "M5")
+					(name "PL65C")
+					(type "no_connect")
+				)
+				(pin
 					(num "M6")
-					(name "PL47A")
+					(name "PL68A")
 					(type "no_connect")
 				)
 				(pin
@@ -31735,17 +31735,17 @@
 				)
 				(pin
 					(num "M11")
-					(name "PR47A")
+					(name "PR68A")
 					(type "no_connect")
 				)
 				(pin
 					(num "M12")
-					(name "PR44C")
+					(name "PR65C")
 					(type "no_connect")
 				)
 				(pin
 					(num "M13")
-					(name "PR35C")
+					(name "PR44C")
 					(type "no_connect")
 				)
 				(pin
@@ -31780,17 +31780,17 @@
 				)
 				(pin
 					(num "N4")
-					(name "PL38A")
+					(name "PL59A")
 					(type "no_connect")
 				)
 				(pin
 					(num "N5")
-					(name "PL44D")
+					(name "PL65D")
 					(type "no_connect")
 				)
 				(pin
 					(num "N6")
-					(name "PL47B")
+					(name "PL68B")
 					(type "no_connect")
 				)
 				(pin
@@ -31815,22 +31815,22 @@
 				)
 				(pin
 					(num "N11")
-					(name "PR47B")
+					(name "PR68B")
 					(type "no_connect")
 				)
 				(pin
 					(num "N12")
-					(name "PR44D")
+					(name "PR65D")
 					(type "no_connect")
 				)
 				(pin
 					(num "N13")
-					(name "PR38A")
+					(name "PR59A")
 					(type "no_connect")
 				)
 				(pin
 					(num "N14")
-					(name "PR35D")
+					(name "PR44D")
 					(type "no_connect")
 				)
 				(pin
@@ -31855,22 +31855,22 @@
 				)
 				(pin
 					(num "P3")
-					(name "PL38B")
+					(name "PL59B")
 					(type "no_connect")
 				)
 				(pin
 					(num "P4")
-					(name "PL41A")
+					(name "PL62A")
 					(type "no_connect")
 				)
 				(pin
 					(num "P5")
-					(name "PL47D")
+					(name "PL68D")
 					(type "no_connect")
 				)
 				(pin
 					(num "P6")
-					(name "PL47C")
+					(name "PL68C")
 					(type "no_connect")
 				)
 				(pin
@@ -31895,17 +31895,17 @@
 				)
 				(pin
 					(num "P11")
-					(name "PR47C")
+					(name "PR68C")
 					(type "no_connect")
 				)
 				(pin
 					(num "P12")
-					(name "PR47D")
+					(name "PR68D")
 					(type "no_connect")
 				)
 				(pin
 					(num "P13")
-					(name "PR41A")
+					(name "PR62A")
 					(type "no_connect")
 				)
 				(pin
@@ -31945,7 +31945,7 @@
 				)
 				(pin
 					(num "R5")
-					(name "PL44A")
+					(name "PL65A")
 					(type "no_connect")
 				)
 				(pin
@@ -31980,12 +31980,12 @@
 				)
 				(pin
 					(num "R12")
-					(name "PR44A")
+					(name "PR65A")
 					(type "no_connect")
 				)
 				(pin
 					(num "R13")
-					(name "PR41C")
+					(name "PR62C")
 					(type "no_connect")
 				)
 				(pin
@@ -32020,7 +32020,7 @@
 				)
 				(pin
 					(num "T4")
-					(name "PL44B")
+					(name "PL65B")
 					(type "no_connect")
 				)
 				(pin
@@ -32065,7 +32065,7 @@
 				)
 				(pin
 					(num "T13")
-					(name "PR44B")
+					(name "PR65B")
 					(type "no_connect")
 				)
 				(pin
@@ -42734,628 +42734,628 @@
 		)
 		(net
 			(code "360")
-			(name "unconnected-(U10C-PL8B-PadE2)")
+			(name "unconnected-(U10C-PL17B-PadE2)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "E2")
-				(pinfunction "PL8B_E2")
+				(pinfunction "PL17B_E2")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "361")
-			(name "unconnected-(U10C-PL11B-PadG4)")
+			(name "unconnected-(U10C-PL20B-PadG4)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "G4")
-				(pinfunction "PL11B_G4")
+				(pinfunction "PL20B_G4")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "362")
-			(name "unconnected-(U10C-PL11C-PadF2)")
+			(name "unconnected-(U10C-PL20C-PadF2)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "F2")
-				(pinfunction "PL11C_F2")
+				(pinfunction "PL20C_F2")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "363")
-			(name "unconnected-(U10C-PL14C-PadG3)")
+			(name "unconnected-(U10C-PL23C-PadG3)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "G3")
-				(pinfunction "PL14C_G3")
+				(pinfunction "PL23C_G3")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "364")
-			(name "unconnected-(U10C-PL14D-PadH3)")
+			(name "unconnected-(U10C-PL23D-PadH3)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "H3")
-				(pinfunction "PL14D_H3")
+				(pinfunction "PL23D_H3")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "365")
-			(name "unconnected-(U10C-PL17A-PadH5)")
+			(name "unconnected-(U10C-PL26A-PadH5)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "H5")
-				(pinfunction "PL17A_H5")
+				(pinfunction "PL26A_H5")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "366")
-			(name "unconnected-(U10C-PL17B-PadH4)")
+			(name "unconnected-(U10C-PL26B-PadH4)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "H4")
-				(pinfunction "PL17B_H4")
+				(pinfunction "PL26B_H4")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "367")
-			(name "unconnected-(U10C-PL17C-PadJ4)")
+			(name "unconnected-(U10C-PL26C-PadJ4)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "J4")
-				(pinfunction "PL17C_J4")
+				(pinfunction "PL26C_J4")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "368")
-			(name "unconnected-(U10C-PL17D-PadJ5)")
+			(name "unconnected-(U10C-PL26D-PadJ5)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "J5")
-				(pinfunction "PL17D_J5")
+				(pinfunction "PL26D_J5")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "369")
-			(name "unconnected-(U10C-PL20C-PadJ3)")
+			(name "unconnected-(U10C-PL29C-PadJ3)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "J3")
-				(pinfunction "PL20C_J3")
+				(pinfunction "PL29C_J3")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "370")
-			(name "unconnected-(U10C-PL20D-PadK3)")
+			(name "unconnected-(U10C-PL29D-PadK3)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "K3")
-				(pinfunction "PL20D_K3")
+				(pinfunction "PL29D_K3")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "371")
-			(name "unconnected-(U10C-PL29B-PadK5)")
+			(name "unconnected-(U10C-PL38B-PadK5)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "K5")
-				(pinfunction "PL29B_K5")
+				(pinfunction "PL38B_K5")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "372")
-			(name "unconnected-(U10C-PL29C-PadL4)")
+			(name "unconnected-(U10C-PL38C-PadL4)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "L4")
-				(pinfunction "PL29C_L4")
+				(pinfunction "PL38C_L4")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "373")
-			(name "unconnected-(U10C-PL29D-PadL5)")
+			(name "unconnected-(U10C-PL38D-PadL5)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "L5")
-				(pinfunction "PL29D_L5")
+				(pinfunction "PL38D_L5")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "374")
-			(name "unconnected-(U10C-PL35C-PadM4)")
+			(name "unconnected-(U10C-PL44C-PadM4)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "M4")
-				(pinfunction "PL35C_M4")
+				(pinfunction "PL44C_M4")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "375")
-			(name "unconnected-(U10C-PL38A-PadN4)")
+			(name "unconnected-(U10C-PL59A-PadN4)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "N4")
-				(pinfunction "PL38A_N4")
+				(pinfunction "PL59A_N4")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "376")
-			(name "unconnected-(U10C-PL38B-PadP3)")
+			(name "unconnected-(U10C-PL59B-PadP3)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "P3")
-				(pinfunction "PL38B_P3")
+				(pinfunction "PL59B_P3")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "377")
-			(name "unconnected-(U10C-PL41A-PadP4)")
+			(name "unconnected-(U10C-PL62A-PadP4)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "P4")
-				(pinfunction "PL41A_P4")
+				(pinfunction "PL62A_P4")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "378")
-			(name "unconnected-(U10C-PL44A-PadR5)")
+			(name "unconnected-(U10C-PL65A-PadR5)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "R5")
-				(pinfunction "PL44A_R5")
+				(pinfunction "PL65A_R5")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "379")
-			(name "unconnected-(U10C-PL44B-PadT4)")
+			(name "unconnected-(U10C-PL65B-PadT4)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "T4")
-				(pinfunction "PL44B_T4")
+				(pinfunction "PL65B_T4")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "380")
-			(name "unconnected-(U10C-PL44C-PadM5)")
+			(name "unconnected-(U10C-PL65C-PadM5)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "M5")
-				(pinfunction "PL44C_M5")
+				(pinfunction "PL65C_M5")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "381")
-			(name "unconnected-(U10C-PL44D-PadN5)")
+			(name "unconnected-(U10C-PL65D-PadN5)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "N5")
-				(pinfunction "PL44D_N5")
+				(pinfunction "PL65D_N5")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "382")
-			(name "unconnected-(U10C-PL47A-PadM6)")
+			(name "unconnected-(U10C-PL68A-PadM6)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "M6")
-				(pinfunction "PL47A_M6")
+				(pinfunction "PL68A_M6")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "383")
-			(name "unconnected-(U10C-PL47B-PadN6)")
+			(name "unconnected-(U10C-PL68B-PadN6)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "N6")
-				(pinfunction "PL47B_N6")
+				(pinfunction "PL68B_N6")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "384")
-			(name "unconnected-(U10C-PL47C-PadP6)")
+			(name "unconnected-(U10C-PL68C-PadP6)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "P6")
-				(pinfunction "PL47C_P6")
+				(pinfunction "PL68C_P6")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "385")
-			(name "unconnected-(U10C-PL47D-PadP5)")
+			(name "unconnected-(U10C-PL68D-PadP5)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "P5")
-				(pinfunction "PL47D_P5")
+				(pinfunction "PL68D_P5")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "386")
-			(name "unconnected-(U10C-PR5D-PadF14)")
+			(name "unconnected-(U10C-PR14D-PadF14)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "F14")
-				(pinfunction "PR5D_F14")
+				(pinfunction "PR14D_F14")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "387")
-			(name "unconnected-(U10C-PR8C-PadF13)")
+			(name "unconnected-(U10C-PR17C-PadF13)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "F13")
-				(pinfunction "PR8C_F13")
+				(pinfunction "PR17C_F13")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "388")
-			(name "unconnected-(U10C-PR11A-PadG12)")
+			(name "unconnected-(U10C-PR20A-PadG12)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "G12")
-				(pinfunction "PR11A_G12")
+				(pinfunction "PR20A_G12")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "389")
-			(name "unconnected-(U10C-PR11B-PadG13)")
+			(name "unconnected-(U10C-PR20B-PadG13)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "G13")
-				(pinfunction "PR11B_G13")
+				(pinfunction "PR20B_G13")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "390")
-			(name "unconnected-(U10C-PR14C-PadG14)")
+			(name "unconnected-(U10C-PR23C-PadG14)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "G14")
-				(pinfunction "PR14C_G14")
+				(pinfunction "PR23C_G14")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "391")
-			(name "unconnected-(U10C-PR14D-PadH14)")
+			(name "unconnected-(U10C-PR23D-PadH14)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "H14")
-				(pinfunction "PR14D_H14")
+				(pinfunction "PR23D_H14")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "392")
-			(name "unconnected-(U10C-PR17A-PadH12)")
+			(name "unconnected-(U10C-PR26A-PadH12)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "H12")
-				(pinfunction "PR17A_H12")
+				(pinfunction "PR26A_H12")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "393")
-			(name "unconnected-(U10C-PR17B-PadH13)")
+			(name "unconnected-(U10C-PR26B-PadH13)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "H13")
-				(pinfunction "PR17B_H13")
+				(pinfunction "PR26B_H13")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "394")
-			(name "unconnected-(U10C-PR17C-PadJ13)")
+			(name "unconnected-(U10C-PR26C-PadJ13)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "J13")
-				(pinfunction "PR17C_J13")
+				(pinfunction "PR26C_J13")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "395")
-			(name "unconnected-(U10C-PR17D-PadJ12)")
+			(name "unconnected-(U10C-PR26D-PadJ12)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "J12")
-				(pinfunction "PR17D_J12")
+				(pinfunction "PR26D_J12")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "396")
-			(name "unconnected-(U10C-PR20C-PadJ14)")
+			(name "unconnected-(U10C-PR29C-PadJ14)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "J14")
-				(pinfunction "PR20C_J14")
+				(pinfunction "PR29C_J14")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "397")
-			(name "unconnected-(U10C-PR20D-PadK14)")
+			(name "unconnected-(U10C-PR29D-PadK14)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "K14")
-				(pinfunction "PR20D_K14")
+				(pinfunction "PR29D_K14")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "398")
-			(name "unconnected-(U10C-PR23D-PadK15)")
+			(name "unconnected-(U10C-PR32D-PadK15)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "K15")
-				(pinfunction "PR23D_K15")
+				(pinfunction "PR32D_K15")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "399")
-			(name "unconnected-(U10C-PR29A-PadK13)")
+			(name "unconnected-(U10C-PR38A-PadK13)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "K13")
-				(pinfunction "PR29A_K13")
+				(pinfunction "PR38A_K13")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "400")
-			(name "unconnected-(U10C-PR29B-PadK12)")
+			(name "unconnected-(U10C-PR38B-PadK12)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "K12")
-				(pinfunction "PR29B_K12")
+				(pinfunction "PR38B_K12")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "401")
-			(name "unconnected-(U10C-PR29C-PadL13)")
+			(name "unconnected-(U10C-PR38C-PadL13)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "L13")
-				(pinfunction "PR29C_L13")
+				(pinfunction "PR38C_L13")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "402")
-			(name "unconnected-(U10C-PR29D-PadL12)")
+			(name "unconnected-(U10C-PR38D-PadL12)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "L12")
-				(pinfunction "PR29D_L12")
+				(pinfunction "PR38D_L12")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "403")
-			(name "unconnected-(U10C-PR32C-PadL14)")
+			(name "unconnected-(U10C-PR41C-PadL14)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "L14")
-				(pinfunction "PR32C_L14")
+				(pinfunction "PR41C_L14")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "404")
-			(name "unconnected-(U10C-PR35C-PadM13)")
+			(name "unconnected-(U10C-PR44C-PadM13)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "M13")
-				(pinfunction "PR35C_M13")
+				(pinfunction "PR44C_M13")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "405")
-			(name "unconnected-(U10C-PR35D-PadN14)")
+			(name "unconnected-(U10C-PR44D-PadN14)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "N14")
-				(pinfunction "PR35D_N14")
+				(pinfunction "PR44D_N14")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "406")
-			(name "unconnected-(U10C-PR38A-PadN13)")
+			(name "unconnected-(U10C-PR59A-PadN13)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "N13")
-				(pinfunction "PR38A_N13")
+				(pinfunction "PR59A_N13")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "407")
-			(name "unconnected-(U10C-PR41A-PadP13)")
+			(name "unconnected-(U10C-PR62A-PadP13)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "P13")
-				(pinfunction "PR41A_P13")
+				(pinfunction "PR62A_P13")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "408")
-			(name "unconnected-(U10C-PR41C-PadR13)")
+			(name "unconnected-(U10C-PR62C-PadR13)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "R13")
-				(pinfunction "PR41C_R13")
+				(pinfunction "PR62C_R13")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "409")
-			(name "unconnected-(U10C-PR44A-PadR12)")
+			(name "unconnected-(U10C-PR65A-PadR12)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "R12")
-				(pinfunction "PR44A_R12")
+				(pinfunction "PR65A_R12")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "410")
-			(name "unconnected-(U10C-PR44B-PadT13)")
+			(name "unconnected-(U10C-PR65B-PadT13)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "T13")
-				(pinfunction "PR44B_T13")
+				(pinfunction "PR65B_T13")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "411")
-			(name "unconnected-(U10C-PR44C-PadM12)")
+			(name "unconnected-(U10C-PR65C-PadM12)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "M12")
-				(pinfunction "PR44C_M12")
+				(pinfunction "PR65C_M12")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "412")
-			(name "unconnected-(U10C-PR44D-PadN12)")
+			(name "unconnected-(U10C-PR65D-PadN12)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "N12")
-				(pinfunction "PR44D_N12")
+				(pinfunction "PR65D_N12")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "413")
-			(name "unconnected-(U10C-PR47A-PadM11)")
+			(name "unconnected-(U10C-PR68A-PadM11)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "M11")
-				(pinfunction "PR47A_M11")
+				(pinfunction "PR68A_M11")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "414")
-			(name "unconnected-(U10C-PR47B-PadN11)")
+			(name "unconnected-(U10C-PR68B-PadN11)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "N11")
-				(pinfunction "PR47B_N11")
+				(pinfunction "PR68B_N11")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "415")
-			(name "unconnected-(U10C-PR47C-PadP11)")
+			(name "unconnected-(U10C-PR68C-PadP11)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "P11")
-				(pinfunction "PR47C_P11")
+				(pinfunction "PR68C_P11")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "416")
-			(name "unconnected-(U10C-PR47D-PadP12)")
+			(name "unconnected-(U10C-PR68D-PadP12)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "P12")
-				(pinfunction "PR47D_P12")
+				(pinfunction "PR68D_P12")
 				(pintype "no_connect")
 			)
 		)
@@ -43438,166 +43438,166 @@
 		)
 		(net
 			(code "424")
-			(name "unconnected-(U10C-PT22A-PadC6)")
+			(name "unconnected-(U10C-PT31A-PadC6)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "C6")
-				(pinfunction "PT22A_C6")
+				(pinfunction "PT31A_C6")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "425")
-			(name "unconnected-(U10C-PT24A-PadE7)")
+			(name "unconnected-(U10C-PT33A-PadE7)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "E7")
-				(pinfunction "PT24A_E7")
+				(pinfunction "PT33A_E7")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "426")
-			(name "unconnected-(U10C-PT27A-PadC7)")
+			(name "unconnected-(U10C-PT36A-PadC7)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "C7")
-				(pinfunction "PT27A_C7")
+				(pinfunction "PT36A_C7")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "427")
-			(name "unconnected-(U10C-PT33A-PadE8)")
+			(name "unconnected-(U10C-PT42A-PadE8)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "E8")
-				(pinfunction "PT33A_E8")
+				(pinfunction "PT42A_E8")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "428")
-			(name "unconnected-(U10C-PT33B-PadD8)")
+			(name "unconnected-(U10C-PT42B-PadD8)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "D8")
-				(pinfunction "PT33B_D8")
+				(pinfunction "PT42B_D8")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "429")
-			(name "unconnected-(U10C-PT40A-PadD9)")
+			(name "unconnected-(U10C-PT49A-PadD9)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "D9")
-				(pinfunction "PT40A_D9")
+				(pinfunction "PT49A_D9")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "430")
-			(name "unconnected-(U10C-PT40B-PadE9)")
+			(name "unconnected-(U10C-PT49B-PadE9)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "E9")
-				(pinfunction "PT40B_E9")
+				(pinfunction "PT49B_E9")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "431")
-			(name "unconnected-(U10C-PT44B-PadC10)")
+			(name "unconnected-(U10C-PT53B-PadC10)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "C10")
-				(pinfunction "PT44B_C10")
+				(pinfunction "PT53B_C10")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "432")
-			(name "unconnected-(U10C-PT47A-PadD10)")
+			(name "unconnected-(U10C-PT56A-PadD10)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "D10")
-				(pinfunction "PT47A_D10")
+				(pinfunction "PT56A_D10")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "433")
-			(name "unconnected-(U10C-PT47B-PadE10)")
+			(name "unconnected-(U10C-PT56B-PadE10)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "E10")
-				(pinfunction "PT47B_E10")
+				(pinfunction "PT56B_E10")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "434")
-			(name "unconnected-(U10C-PT49B-PadC11)")
+			(name "unconnected-(U10C-PT58B-PadC11)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "C11")
-				(pinfunction "PT49B_C11")
+				(pinfunction "PT58B_C11")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "435")
-			(name "unconnected-(U10C-PT51A-PadD11)")
+			(name "unconnected-(U10C-PT69A-PadD11)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "D11")
-				(pinfunction "PT51A_D11")
+				(pinfunction "PT69A_D11")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "436")
-			(name "unconnected-(U10C-PT51B-PadE11)")
+			(name "unconnected-(U10C-PT69B-PadE11)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "E11")
-				(pinfunction "PT51B_E11")
+				(pinfunction "PT69B_E11")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "437")
-			(name "unconnected-(U10C-PT60B-PadC13)")
+			(name "unconnected-(U10C-PT78B-PadC13)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "C13")
-				(pinfunction "PT60B_C13")
+				(pinfunction "PT78B_C13")
 				(pintype "no_connect")
 			)
 		)
 		(net
 			(code "438")
-			(name "unconnected-(U10C-PT67A-PadB14)")
+			(name "unconnected-(U10C-PT85A-PadB14)")
 			(class "Default")
 			(node
 				(ref "U10")
 				(pin "B14")
-				(pinfunction "PT67A_B14")
+				(pinfunction "PT85A_B14")
 				(pintype "no_connect")
 			)
 		)

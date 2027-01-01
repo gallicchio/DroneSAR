@@ -270,10 +270,17 @@ def values(smt, refresh):
 ask, supply = parts_survey.fresh, parts_survey.supply    # the same question for both boards since 2026-12-28
 
 
+def ahead():
+    """{code: (maker's number, how far it is)} of the parts on this board that come from Jason's own library at JLCPCB (dlib.AHEAD)."""
+    return {p.type.lcsc: (p.type.mpn, CI.D.AHEAD[p.type.mpn]) for p in CI.build().parts.values() if p.type.mpn in CI.D.AHEAD and not p.dnp}
+
+
 def stock(smt, assembled):
     """[faults], [the parts of which there are few]."""
-    bad, few = [], []
+    bad, few, ours = [], [], ahead()
     for c, n in collections.Counter(r["lcsc"] for r in smt).items():
+        if c in ours:                                                   # from Jason's own library at JLCPCB: the notes say to wait for it
+            continue
         p, ts, free, buy = supply(c, n, assembled)
         what = "%s %s (%s): %d free of %d on the shelf, %d to buy, asked %s" % (c, p.get("componentModelEn"), ",".join(r["ref"] for r in smt if r["lcsc"] == c), free, p.get("stockCount") or 0, buy,
                                                                                 ts[:16].replace("T", " "))
@@ -450,7 +457,10 @@ def notes(out, B, smt, by, edge, table, pairs, boards, assembled, drc, few, gfil
     m2 = total / (W * H_MM * 1e-6)
     sock = next(r["ref"] for r in smt if r["fp"].startswith("PinSocket"))
     N = ["%s rev %s: FABRICATION NOTES (written %s; design date %s)" % (NAME, BI.REV, datetime.date.today().isoformat(), BI.DATE), "",
-         "BEFORE THE FORM: every part is free to order at JLCPCB in the numbers needed."]
+         "BEFORE THE FORM: every %spart is free to order at JLCPCB in the numbers needed." % ("other " if ahead() else "")]
+    if ahead():
+        N[-1:] = ["BEFORE THE FORM: what is named here is bought ahead. Wait until it lies in the account's Parts Manager, under My parts lib; on the parts page take it from",
+                  "  there, and no more than the boards need:"] + ["    %-18s %s: %s" % (m, c, w) for c, (m, w) in sorted(ahead().items())] + ["  " + N[-1][17:].capitalize()]
     N += ["", "THE ORDER FORM, line by line", ""] + OF.lines(b)
     N += ["3. The parts page must say %d codes (%d of them Extended) for %d placements, all confirmed, no shortage. Nothing is left for a hand to solder." % (len(by), ext, len(smt)),
           "4. The placement preview: hold it against PLACEMENT_CHECKS.txt, the bottom too. Stop if a part stands off its pads or is turned.",
@@ -620,8 +630,12 @@ def shelf(boards=2):
     """The parts of which JLCPCB has few, asked now: tools/consign.py prints this under the head's."""
     codes = collections.Counter(p.type.lcsc for r, p in CI.build().parts.items() if p.type.prefix != "TP" and not p.dnp)
     ask(codes)
+    ours = ahead()
     for c, n in sorted(codes.items()):
         p, ts, free, buy = supply(c, n, boards)
+        if c in ours:
+            print("%-10s %-15s %-8s %s; free at JLCPCB: %d" % (("CHECK", ours[c][0], c, ours[c][1], free)))
+            continue
         if free < max(FEW, 20 * buy):
             print("%-10s %-15s %-8s %d free at JLCPCB, %d to buy, asked %s%s" % ("shelf ok" if free >= buy else "NEEDED", p.get("componentModelEn"), c, free, buy, ts[:16].replace("T", " "),
                                                                                 "" if free >= buy else ". Buy and consign it, or change it"))

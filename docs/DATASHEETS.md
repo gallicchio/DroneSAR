@@ -47,7 +47,7 @@ Read on 2026-12-24 unless a row says otherwise. "Another board" means that the p
 | AD9251-80 | `ad9251.pdf` (Analog Devices' own) | Pins, limits, supplies, input range, output timing, registers 0x08 to 0x18 and 0xFF; pin table from another board |
 | THS4521 | `ths4521_C170157.pdf` | Pins (DGK), limits, the 3.3 V table, common-mode range at 3.3 and 5 V, enable |
 | CDCLVD1204 | `cdclvd1204_C485561.pdf` | Pins, input thresholds and terminations; pin table from another board |
-| LFE5U-25F | `FPGA-SC-02033-2-0-ECP5U-25-Pinout.csv`, Lattice FPGA-DS-02012 and FPGA-TN-02032 | Every ball of the 256-ball package, levels, which banks take LVDS and which may be driven unpowered |
+| LFE5U-45F (until 2026-12-31 the LFE5U-25F) | `FPGA-SC-02034-3-0-ECP5U-45-Pinout.csv`, `FPGA-SC-02033-2-0-ECP5U-25-Pinout.csv`, Lattice FPGA-DS-02012 and FPGA-TN-02032 | Every ball of the 256-ball package, levels, which banks take LVDS and which may be driven unpowered |
 | TPS54560 | `tps54560_C31966.pdf` | Pins, start threshold, clock input, compensation, tables |
 | TPS62913 | `tps62913_C5189914.pdf` | Pins, tables, clock input, S-CONF, output filter, feedback resistors |
 | TPS259470 | `tps259470_C3662799.pdf` | Tables, thresholds; pin table from another board |

@@ -90,7 +90,7 @@ def run(use, tag="digitizer_pins"):
     open(at + ".lpf", "w").write(lpf(use))
     said = ""
     for cmd in (["yosys", "-q", "-p", "read_verilog %s.v; synth_ecp5 -top digitizer_pins -json %s.json" % (at, at)],
-                ["nextpnr-ecp5", "--25k", "--package", "CABGA256", "--speed", "6", "--json", at + ".json", "--lpf", at + ".lpf", "--textcfg", at + ".config", "--threads", "2"],
+                ["nextpnr-ecp5", "--45k", "--package", "CABGA256", "--speed", "6", "--json", at + ".json", "--lpf", at + ".lpf", "--textcfg", at + ".config", "--threads", "2"],
                 ["ecppack", "--compress", at + ".config", at + ".bit"]):
         p = subprocess.run(["nice", "-n", "15"] + cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
         said += p.stdout
@@ -98,7 +98,7 @@ def run(use, tag="digitizer_pins"):
             return False, said
     # nextpnr places a double-rate cell anywhere. Bank 8 has none (ECP5-2ADC-2DAC rev A, on hardware), and the full ones are at the left and right edges only
     at_edge = re.findall(r"IOLOGIC component (\w+) connected to PIO Bel X(\d+)/Y(\d+)", said)
-    wrong = [n for n, x, y in at_edge if x not in ("0", "72")]
+    wrong = [n for n, x, y in at_edge if x not in ("0", "90")]
     if wrong or len(at_edge) != len(ADC + RX + TX) + 1:
         return False, said + "\nERROR: double-rate cells not at the left or right edge: %s (%d of %d found)" % (", ".join(wrong), len(at_edge), len(ADC + RX + TX) + 1)
     return True, said

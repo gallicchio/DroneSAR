@@ -46,7 +46,7 @@ Turned round (limit 0.1 A), nothing: no current at all.
 On the oscilloscope: V6, 3V3 and 1V1 rise once and without a step back, 3V3 in about 5 ms; **2V5 rises no faster than 30 mV in a microsecond**, which is what the FPGA's sheet allows. Then 16.8 V and 25.2 V, with the same
 readings.
 
-**3. JTAG.** With USB, then with J7 and the USB cable pulled out (or pin 6 of J7 grounded: it holds the USB chip in reset, which would otherwise drive the same wires): the FPGA answers with its number (`openFPGALoader --detect`). Load a design that blinks into the FPGA, then into the memory, and take the power away: it has to come back by itself.
+**3. JTAG.** With USB, then with J7 and the USB cable pulled out (or pin 6 of J7 grounded: it holds the USB chip in reset, which would otherwise drive the same wires): the FPGA answers with its number (`openFPGALoader --detect`): 0x41112043, the LFE5U-45F's; 0x41111043 is an LFE5U-25F, for which our bit file is not. Load a design that blinks into the FPGA, then into the memory, and take the power away: it has to come back by itself.
 
 **4. Every supply read by the board itself**: the three monitors at 0x40, 0x48 and 0x49, against a voltmeter. The battery's current against the bench supply's display.
 

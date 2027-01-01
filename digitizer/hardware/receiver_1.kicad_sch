@@ -6,7 +6,7 @@
 	(paper "A3")
 	(title_block
 		(title "DroneSAR-D: receiver 1: from the head's pairs to numbers")
-		(date "2026-12-29")
+		(date "2026-12-31")
 		(rev "A")
 		(company "Jason Gallicchio with Claude")
 		(comment 1 "Drawn by digitizer/gen/sheet_receiver.py from the circuit: a view, not the source")
@@ -1764,7 +1764,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "DroneSAR-D:LFE5U-25F"
+		(symbol "DroneSAR-D:LFE5U-45F"
 			(pin_names
 				(offset 0.762)
 			)
@@ -1783,7 +1783,7 @@
 					)
 				)
 			)
-			(property "Value" "LFE5U-25F"
+			(property "Value" "LFE5U-45F"
 				(at 0 -82.55 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1815,7 +1815,7 @@
 					)
 				)
 			)
-			(property "Description" "FPGA, 24k LUT"
+			(property "Description" "FPGA, 44k LUT"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1826,7 +1826,7 @@
 					)
 				)
 			)
-			(symbol "LFE5U-25F_1_1"
+			(symbol "LFE5U-45F_1_1"
 				(rectangle
 					(start -20.32 58.42)
 					(end 20.32 -58.42)
@@ -2143,7 +2143,7 @@
 					)
 				)
 			)
-			(symbol "LFE5U-25F_2_1"
+			(symbol "LFE5U-45F_2_1"
 				(rectangle
 					(start -20.32 38.1)
 					(end 20.32 -38.1)
@@ -2406,7 +2406,7 @@
 					)
 				)
 			)
-			(symbol "LFE5U-25F_3_1"
+			(symbol "LFE5U-45F_3_1"
 				(rectangle
 					(start -35.56 15.24)
 					(end 35.56 -15.24)
@@ -2523,7 +2523,7 @@
 					(at -29.21 2.54 0)
 					(length 0)
 					(hide yes)
-					(name "PT67A"
+					(name "PT85A"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -2561,7 +2561,7 @@
 					(at -26.67 2.54 0)
 					(length 0)
 					(hide yes)
-					(name "PT22A"
+					(name "PT31A"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -2580,7 +2580,7 @@
 					(at -25.4 2.54 0)
 					(length 0)
 					(hide yes)
-					(name "PT27A"
+					(name "PT36A"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -2599,7 +2599,7 @@
 					(at -24.13 2.54 0)
 					(length 0)
 					(hide yes)
-					(name "PT44B"
+					(name "PT53B"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -2618,7 +2618,7 @@
 					(at -22.86 2.54 0)
 					(length 0)
 					(hide yes)
-					(name "PT49B"
+					(name "PT58B"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -2637,7 +2637,7 @@
 					(at -21.59 2.54 0)
 					(length 0)
 					(hide yes)
-					(name "PT60B"
+					(name "PT78B"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -2674,7 +2674,7 @@
 					(at -20.32 2.54 0)
 					(length 0)
 					(hide yes)
-					(name "PT33B"
+					(name "PT42B"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -2693,7 +2693,7 @@
 					(at -19.05 2.54 0)
 					(length 0)
 					(hide yes)
-					(name "PT40A"
+					(name "PT49A"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -2712,7 +2712,7 @@
 					(at -17.78 2.54 0)
 					(length 0)
 					(hide yes)
-					(name "PT47A"
+					(name "PT56A"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -2731,7 +2731,7 @@
 					(at -16.51 2.54 0)
 					(length 0)
 					(hide yes)
-					(name "PT51A"
+					(name "PT69A"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -2768,7 +2768,7 @@
 					(at -15.24 2.54 0)
 					(length 0)
 					(hide yes)
-					(name "PL8B"
+					(name "PL17B"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -2844,7 +2844,7 @@
 					(at -10.16 2.54 0)
 					(length 0)
 					(hide yes)
-					(name "PT24A"
+					(name "PT33A"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -2863,7 +2863,7 @@
 					(at -8.89 2.54 0)
 					(length 0)
 					(hide yes)
-					(name "PT33A"
+					(name "PT42A"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -2882,7 +2882,7 @@
 					(at -7.62 2.54 0)
 					(length 0)
 					(hide yes)
-					(name "PT40B"
+					(name "PT49B"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -2901,7 +2901,7 @@
 					(at -6.35 2.54 0)
 					(length 0)
 					(hide yes)
-					(name "PT47B"
+					(name "PT56B"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -2920,7 +2920,7 @@
 					(at -5.08 2.54 0)
 					(length 0)
 					(hide yes)
-					(name "PT51B"
+					(name "PT69B"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -2939,7 +2939,7 @@
 					(at -3.81 2.54 0)
 					(length 0)
 					(hide yes)
-					(name "PL11C"
+					(name "PL20C"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -3066,7 +3066,7 @@
 					(at -2.54 2.54 0)
 					(length 0)
 					(hide yes)
-					(name "PR8C"
+					(name "PR17C"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -3085,7 +3085,7 @@
 					(at -1.27 2.54 0)
 					(length 0)
 					(hide yes)
-					(name "PR5D"
+					(name "PR14D"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -3104,7 +3104,7 @@
 					(at 0 2.54 0)
 					(length 0)
 					(hide yes)
-					(name "PL14C"
+					(name "PL23C"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -3123,7 +3123,7 @@
 					(at 1.27 2.54 0)
 					(length 0)
 					(hide yes)
-					(name "PL11B"
+					(name "PL20B"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -3250,7 +3250,7 @@
 					(at 2.54 2.54 0)
 					(length 0)
 					(hide yes)
-					(name "PR11A"
+					(name "PR20A"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -3269,7 +3269,7 @@
 					(at 3.81 2.54 0)
 					(length 0)
 					(hide yes)
-					(name "PR11B"
+					(name "PR20B"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -3288,7 +3288,7 @@
 					(at 5.08 2.54 0)
 					(length 0)
 					(hide yes)
-					(name "PR14C"
+					(name "PR23C"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -3325,7 +3325,7 @@
 					(at 6.35 2.54 0)
 					(length 0)
 					(hide yes)
-					(name "PL14D"
+					(name "PL23D"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -3344,7 +3344,7 @@
 					(at 7.62 2.54 0)
 					(length 0)
 					(hide yes)
-					(name "PL17B"
+					(name "PL26B"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -3363,7 +3363,7 @@
 					(at 8.89 2.54 0)
 					(length 0)
 					(hide yes)
-					(name "PL17A"
+					(name "PL26A"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -3490,7 +3490,7 @@
 					(at 10.16 2.54 0)
 					(length 0)
 					(hide yes)
-					(name "PR17A"
+					(name "PR26A"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -3509,7 +3509,7 @@
 					(at 11.43 2.54 0)
 					(length 0)
 					(hide yes)
-					(name "PR17B"
+					(name "PR26B"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -3528,7 +3528,7 @@
 					(at 12.7 2.54 0)
 					(length 0)
 					(hide yes)
-					(name "PR14D"
+					(name "PR23D"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -3565,7 +3565,7 @@
 					(at 13.97 2.54 0)
 					(length 0)
 					(hide yes)
-					(name "PL20C"
+					(name "PL29C"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -3584,7 +3584,7 @@
 					(at 15.24 2.54 0)
 					(length 0)
 					(hide yes)
-					(name "PL17C"
+					(name "PL26C"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -3603,7 +3603,7 @@
 					(at 16.51 2.54 0)
 					(length 0)
 					(hide yes)
-					(name "PL17D"
+					(name "PL26D"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -3730,7 +3730,7 @@
 					(at 17.78 2.54 0)
 					(length 0)
 					(hide yes)
-					(name "PR17D"
+					(name "PR26D"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -3749,7 +3749,7 @@
 					(at 19.05 2.54 0)
 					(length 0)
 					(hide yes)
-					(name "PR17C"
+					(name "PR26C"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -3768,7 +3768,7 @@
 					(at 20.32 2.54 0)
 					(length 0)
 					(hide yes)
-					(name "PR20C"
+					(name "PR29C"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -3787,7 +3787,7 @@
 					(at 21.59 2.54 0)
 					(length 0)
 					(hide yes)
-					(name "PL20D"
+					(name "PL29D"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -3806,7 +3806,7 @@
 					(at 22.86 2.54 0)
 					(length 0)
 					(hide yes)
-					(name "PL29B"
+					(name "PL38B"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -3933,7 +3933,7 @@
 					(at -33.02 3.81 0)
 					(length 0)
 					(hide yes)
-					(name "PR29B"
+					(name "PR38B"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -3952,7 +3952,7 @@
 					(at -31.75 3.81 0)
 					(length 0)
 					(hide yes)
-					(name "PR29A"
+					(name "PR38A"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -3971,7 +3971,7 @@
 					(at -30.48 3.81 0)
 					(length 0)
 					(hide yes)
-					(name "PR20D"
+					(name "PR29D"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -3990,7 +3990,7 @@
 					(at -29.21 3.81 0)
 					(length 0)
 					(hide yes)
-					(name "PR23D"
+					(name "PR32D"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -4009,7 +4009,7 @@
 					(at -27.94 3.81 0)
 					(length 0)
 					(hide yes)
-					(name "PL29C"
+					(name "PL38C"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -4028,7 +4028,7 @@
 					(at -26.67 3.81 0)
 					(length 0)
 					(hide yes)
-					(name "PL29D"
+					(name "PL38D"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -4155,7 +4155,7 @@
 					(at -25.4 3.81 0)
 					(length 0)
 					(hide yes)
-					(name "PR29D"
+					(name "PR38D"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -4174,7 +4174,7 @@
 					(at -24.13 3.81 0)
 					(length 0)
 					(hide yes)
-					(name "PR29C"
+					(name "PR38C"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -4193,7 +4193,7 @@
 					(at -22.86 3.81 0)
 					(length 0)
 					(hide yes)
-					(name "PR32C"
+					(name "PR41C"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -4212,7 +4212,7 @@
 					(at -21.59 3.81 0)
 					(length 0)
 					(hide yes)
-					(name "PL35C"
+					(name "PL44C"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -4231,7 +4231,7 @@
 					(at -20.32 3.81 0)
 					(length 0)
 					(hide yes)
-					(name "PL44C"
+					(name "PL65C"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -4250,7 +4250,7 @@
 					(at -19.05 3.81 0)
 					(length 0)
 					(hide yes)
-					(name "PL47A"
+					(name "PL68A"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -4307,7 +4307,7 @@
 					(at -15.24 3.81 0)
 					(length 0)
 					(hide yes)
-					(name "PR47A"
+					(name "PR68A"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -4326,7 +4326,7 @@
 					(at -13.97 3.81 0)
 					(length 0)
 					(hide yes)
-					(name "PR44C"
+					(name "PR65C"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -4345,7 +4345,7 @@
 					(at -12.7 3.81 0)
 					(length 0)
 					(hide yes)
-					(name "PR35C"
+					(name "PR44C"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -4382,7 +4382,7 @@
 					(at -11.43 3.81 0)
 					(length 0)
 					(hide yes)
-					(name "PL38A"
+					(name "PL59A"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -4401,7 +4401,7 @@
 					(at -10.16 3.81 0)
 					(length 0)
 					(hide yes)
-					(name "PL44D"
+					(name "PL65D"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -4420,7 +4420,7 @@
 					(at -8.89 3.81 0)
 					(length 0)
 					(hide yes)
-					(name "PL47B"
+					(name "PL68B"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -4439,7 +4439,7 @@
 					(at -7.62 3.81 0)
 					(length 0)
 					(hide yes)
-					(name "PR47B"
+					(name "PR68B"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -4458,7 +4458,7 @@
 					(at -6.35 3.81 0)
 					(length 0)
 					(hide yes)
-					(name "PR44D"
+					(name "PR65D"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -4477,7 +4477,7 @@
 					(at -5.08 3.81 0)
 					(length 0)
 					(hide yes)
-					(name "PR38A"
+					(name "PR59A"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -4496,7 +4496,7 @@
 					(at -3.81 3.81 0)
 					(length 0)
 					(hide yes)
-					(name "PR35D"
+					(name "PR44D"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -4533,7 +4533,7 @@
 					(at -2.54 3.81 0)
 					(length 0)
 					(hide yes)
-					(name "PL38B"
+					(name "PL59B"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -4552,7 +4552,7 @@
 					(at -1.27 3.81 0)
 					(length 0)
 					(hide yes)
-					(name "PL41A"
+					(name "PL62A"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -4571,7 +4571,7 @@
 					(at 0 3.81 0)
 					(length 0)
 					(hide yes)
-					(name "PL47D"
+					(name "PL68D"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -4590,7 +4590,7 @@
 					(at 1.27 3.81 0)
 					(length 0)
 					(hide yes)
-					(name "PL47C"
+					(name "PL68C"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -4647,7 +4647,7 @@
 					(at 5.08 3.81 0)
 					(length 0)
 					(hide yes)
-					(name "PR47C"
+					(name "PR68C"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -4666,7 +4666,7 @@
 					(at 6.35 3.81 0)
 					(length 0)
 					(hide yes)
-					(name "PR47D"
+					(name "PR68D"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -4685,7 +4685,7 @@
 					(at 7.62 3.81 0)
 					(length 0)
 					(hide yes)
-					(name "PR41A"
+					(name "PR62A"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -4704,7 +4704,7 @@
 					(at 8.89 3.81 0)
 					(length 0)
 					(hide yes)
-					(name "PL44A"
+					(name "PL65A"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -4780,7 +4780,7 @@
 					(at 13.97 3.81 0)
 					(length 0)
 					(hide yes)
-					(name "PR44A"
+					(name "PR65A"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -4799,7 +4799,7 @@
 					(at 15.24 3.81 0)
 					(length 0)
 					(hide yes)
-					(name "PR41C"
+					(name "PR62C"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -4836,7 +4836,7 @@
 					(at 16.51 3.81 0)
 					(length 0)
 					(hide yes)
-					(name "PL44B"
+					(name "PL65B"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -4910,7 +4910,7 @@
 					(at 19.05 3.81 0)
 					(length 0)
 					(hide yes)
-					(name "PR44B"
+					(name "PR65B"
 						(effects
 							(font
 								(size 1.02 1.02)
@@ -4944,7 +4944,7 @@
 					)
 				)
 			)
-			(symbol "LFE5U-25F_4_1"
+			(symbol "LFE5U-45F_4_1"
 				(rectangle
 					(start -15.24 43.18)
 					(end 15.24 -43.18)
@@ -5261,7 +5261,7 @@
 					)
 				)
 			)
-			(symbol "LFE5U-25F_5_1"
+			(symbol "LFE5U-45F_5_1"
 				(rectangle
 					(start -15.24 43.18)
 					(end 15.24 -43.18)
@@ -5578,7 +5578,7 @@
 					)
 				)
 			)
-			(symbol "LFE5U-25F_6_1"
+			(symbol "LFE5U-45F_6_1"
 				(rectangle
 					(start -20.32 22.86)
 					(end 20.32 -22.86)
@@ -5769,7 +5769,7 @@
 					)
 				)
 			)
-			(symbol "LFE5U-25F_7_1"
+			(symbol "LFE5U-45F_7_1"
 				(rectangle
 					(start -20.32 46.99)
 					(end 20.32 -46.99)
@@ -6086,7 +6086,7 @@
 					)
 				)
 			)
-			(symbol "LFE5U-25F_8_1"
+			(symbol "LFE5U-45F_8_1"
 				(rectangle
 					(start -15.24 60.96)
 					(end 15.24 -60.96)
@@ -6403,7 +6403,7 @@
 					)
 				)
 			)
-			(symbol "LFE5U-25F_9_1"
+			(symbol "LFE5U-45F_9_1"
 				(rectangle
 					(start -15.24 10.16)
 					(end 15.24 -10.16)
@@ -6486,7 +6486,7 @@
 					)
 				)
 			)
-			(symbol "LFE5U-25F_10_1"
+			(symbol "LFE5U-45F_10_1"
 				(rectangle
 					(start -15.24 76.2)
 					(end 15.24 -76.2)
@@ -6713,7 +6713,7 @@
 					)
 				)
 			)
-			(symbol "LFE5U-25F_11_1"
+			(symbol "LFE5U-45F_11_1"
 				(rectangle
 					(start -15.24 12.7)
 					(end 15.24 -12.7)
@@ -6796,7 +6796,7 @@
 					)
 				)
 			)
-			(symbol "LFE5U-25F_12_1"
+			(symbol "LFE5U-45F_12_1"
 				(rectangle
 					(start -15.24 8.89)
 					(end 15.24 -8.89)
@@ -20199,7 +20199,7 @@
 		)
 	)
 	(symbol
-		(lib_id "DroneSAR-D:LFE5U-25F")
+		(lib_id "DroneSAR-D:LFE5U-45F")
 		(at 314.96 124.46 0)
 		(unit 4)
 		(body_style 1)
@@ -20220,7 +20220,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "LFE5U-25F"
+		(property "Value" "LFE5U-45F"
 			(at 299.72 168.91 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20267,7 +20267,7 @@
 				(justify left)
 			)
 		)
-		(property "LCSC" "C1550762"
+		(property "LCSC" "C1550826"
 			(at 314.96 124.46 0)
 			(hide yes)
 			(show_name no)

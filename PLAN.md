@@ -256,7 +256,7 @@ Second board. **Its circuit was made on 2026-12-24 and passes its checks; each c
 until the head's interface was tried on the bench. The paper design costs nothing, and it asks the interface questions while the head is
 still not ordered: it found two that wanted an answer in writing and none that changes the head. **Its order still waits for the bench.**
 
-- ECP5 (LFE5U-25F, 256 balls), flash, FT2232H and gigabit PHY as on ECP5-2ADC-2DAC, with that board's list of faults applied.
+- ECP5 (LFE5U-45F, 256 balls; the LFE5U-25F until 2026-12-31), flash, FT2232H and gigabit PHY as on ECP5-2ADC-2DAC, with that board's list of faults applied.
 - **Four channels: two AD9251** (dual, 14 bits, parallel). The other candidate, one quad with serial outputs, was out of stock in every make surveyed.
 - The head's 50 MHz, fanned out to the converters and the FPGA; the converters are never clocked through the FPGA.
 - GNSS by a plug for one of Jason's SparkFun ZED-F9P modules; a motion sensor on the board; a listen-only plug for the autopilot.

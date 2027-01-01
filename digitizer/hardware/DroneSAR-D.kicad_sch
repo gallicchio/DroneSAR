@@ -6,7 +6,7 @@
 	(paper "A3")
 	(title_block
 		(title "DroneSAR-D: the block diagram")
-		(date "2026-12-29")
+		(date "2026-12-31")
 		(rev "A")
 		(company "Jason Gallicchio with Claude")
 		(comment 1 "Drawn by digitizer/gen/sch_diagram.py: a view of the circuit, not the source")
@@ -607,6 +607,17 @@
 		)
 		(uuid "4f94bbf0-9332-870c-8139-0ce11552c343")
 	)
+	(text "An ECP5 with 44 k logic cells, its"
+		(exclude_from_sim no)
+		(at 210.82 76.2 0)
+		(effects
+			(font
+				(size 1.9 1.9)
+			)
+			(justify left bottom)
+		)
+		(uuid "503c26c0-79d2-5046-aa58-2e7a88127746")
+	)
 	(text "supply."
 		(exclude_from_sim no)
 		(at 119.38 133.35 0)
@@ -617,17 +628,6 @@
 			(justify left bottom)
 		)
 		(uuid "50556e88-78ce-953b-7626-f38bf3292a7d")
-	)
-	(text "An ECP5 with 24 k logic cells, its"
-		(exclude_from_sim no)
-		(at 210.82 76.2 0)
-		(effects
-			(font
-				(size 1.9 1.9)
-			)
-			(justify left bottom)
-		)
-		(uuid "56439227-38f9-2443-c5ac-a69da2655c68")
 	)
 	(text "mean, what to mind, and where each"
 		(exclude_from_sim no)

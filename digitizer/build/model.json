@@ -6,10 +6,10 @@
   "1V0": 0.0,
   "1V8_USB": 0.0,
   "3V3": 0.6775,
-  "1V1": 0.4,
+  "1V1": 0.44,
   "V6H": 1.5,
-  "V6": 2.0073,
-  "VIN": 0.9623,
+  "V6": 2.0154,
+  "VIN": 0.9661,
   "VBUS": 0.0,
   "GNSS_OUT": 0.0
  },
@@ -3031,11 +3031,11 @@
    }
   },
   "U10": {
-   "value": "LFE5U-25F",
-   "type": "LFE5U-25F",
+   "value": "LFE5U-45F",
+   "type": "LFE5U-45F",
    "block": "fpga",
    "dnp": false,
-   "lcsc": "C1550762",
+   "lcsc": "C1550826",
    "footprint": "DroneSAR-D:BGA-256_14.0x14.0mm_Layout16x16_P0.8mm_Ball0.45mm_Pad0.32mm_NSMD",
    "pins": {
     "B1": "ADA_D0",

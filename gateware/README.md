@@ -275,8 +275,9 @@ digitizer's own silence is worth a recording (`docs/BRINGUP_DIGITIZER.md`).
 
 ## In the digitizer's own FPGA
 
-`./build.sh digi_top` places it on the board's own balls in the LFE5U-25F: 69 % of the look-up tables, 45 % of the flip-flops, 27 of 56 memories, 21 of 28 multipliers, 7 global clocks of 8. Four placements with different
-seeds all meet every clock: 131 to 156 MHz where the network needs 125, 86 to 96 where the head's clock is 50. The script refuses what nextpnr lets pass: broken hold times, pads
+`./build.sh digi_top` places it on the board's own balls in the LFE5U-45F: 39 % of the look-up tables, 25 % of the flip-flops, 27 of 108 memories, 21 of 72 multipliers, 7 global clocks of 8. Four placements with different
+seeds all meet every clock: 136 to 161 MHz where the network needs 125, 77 to 82 where the head's clock is 50 (2026-12-31). In the LFE5U-25F, which the board had until that day, it was 70 %, 45 %, 27 of 56 and 21 of 28, and it met them too. **It has run in neither on a
+digitizer; its core has run in the 25F of ECP5-2ADC-2DAC.** The script refuses what nextpnr lets pass: broken hold times, pads
 that are not the board's pins, a ninth global clock.
 
 **The one crossing that no tool checks** is from the converter's clock to the head's, which are one oscillator a fixed time apart. The converter's word is new 8 to 9 ns after an edge of the head's clock, by its data sheet and the

@@ -9,7 +9,7 @@
 	(paper "A4")
 	(title_block
 		(title "DroneSAR-D")
-		(date "2026-12-29")
+		(date "2026-12-31")
 		(rev "A")
 	)
 	(layers
@@ -34975,7 +34975,7 @@
 				)
 			)
 		)
-		(property "Value" "LFE5U-25F"
+		(property "Value" "LFE5U-45F"
 			(at 0 8.2 180)
 			(layer "F.Fab")
 			(uuid "fb0452e1-294f-4e24-84dd-9250abc4e80c")
@@ -35012,7 +35012,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C1550762"
+		(property "LCSC" "C1550826"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -35023,7 +35023,7 @@
 				)
 			)
 		)
-		(property "MPN" "LFE5U-25F-7BG256I"
+		(property "MPN" "LFE5U-45F-7BG256I"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -81006,7 +81006,7 @@
 			)
 		)
 	)
-	(gr_text "rev A  2026-12-29"
+	(gr_text "rev A  2026-12-31"
 		(at 229.5 153.6 0)
 		(layer "F.SilkS")
 		(uuid "34430b50-0833-405c-8415-598f7a0a11e9")
@@ -82087,7 +82087,7 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "2026-12-29   rev A"
+	(gr_text "2026-12-31   rev A"
 		(at 206 123.6 0)
 		(layer "B.SilkS")
 		(uuid "54546331-9b75-4077-8981-a39207d905a0")

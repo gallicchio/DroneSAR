@@ -4,7 +4,7 @@ from sch_more import *      # noqa: F401,F403
 
 PAPER = "A3"
 TITLE = "the FPGA: memory, JTAG, lamps, spare pins"
-SAYS = "An ECP5 with 24 k logic cells, its memory, JTAG, its own 25 MHz, four lamps and eight spare pins. Its other pins are on the sheets they serve."
+SAYS = "An ECP5 with 44 k logic cells, its memory, JTAG, its own 25 MHz, four lamps and eight spare pins. Its other pins are on the sheets they serve."
 
 
 def draw(c):
@@ -97,9 +97,9 @@ def draw(c):
     why(X, 45.72, "WHY AN FPGA, AND THIS ONE\n"
         "Four converters pour out 350 megabytes a second, in step with the sweep, without a pause. A processor cannot promise that; wires and counters can. The ECP5 is large enough, its tools are free and open, and "
         "ECP5-2ADC-2DAC had proven its memory, JTAG and Ethernet.", cols=66)
-    note(X, 83.82, "U10, LFE5U-25F, 256 balls, 24 k logic cells. On these sheets it is drawn in twelve parts, each beside what it serves, so that its lines are wires and not names to look for on another page.", cols=66)
+    note(X, 83.82, "U10, LFE5U-45F, 256 balls, 44 k logic cells. On these sheets it is drawn in twelve parts, each beside what it serves, so that its lines are wires and not names to look for on another page.", cols=66)
     note(X, 107.95, "- CFG = 010: it is the master, and reads U11 over a serial port.\n"
-         "- U11, W25Q128, 128 Mbit: one design takes less than 6.\n"
+         "- U11, W25Q128, 128 Mbit: one design takes less than 9.\n"
          "- 4.7 k lifts PROGRAMN, INITN and DONE. A low on PROGRAMN makes it start again; 100 nF keep a spark from doing so.\n"
          "- 1 k on the clock and 10 k on the data, as Lattice asks (FPGA-TN-02039): nothing floats before it wakes.\n"
          "- 33 ohm on the way of the memory's clock: one clean edge.", cols=66)

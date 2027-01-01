@@ -29,7 +29,7 @@ PARTS = {
     "U2": (0.21, 0.30, 22.2, 2.0, 125, "junction", "TPS62913 at 88 %, two thirds of the loss"), "L2": (0.09, 0.13, 20.0, 4.0, 125, "part", "the other third"),
     "U3": (0.05, 0.11, 22.2, 2.0, 125, "junction", "the same"), "U4": (0.24, 0.26, 54.4, 2.0, 125, "junction", "TPS7A2018, 1.5 V at 171 mA"),
     "U5": (0.04, 0.08, 54.4, 2.0, 125, "junction", "the same"), "U6": (0.06, 0.09, 45.8, 2.0, 125, "junction", "LP5907"),
-    "U7": (0.07, 0.12, 25.0, 2.0, 125, "junction", "TPS259470, 28 milliohm"), "U10": (0.62, 1.40, 10.0, 12.0, 100, "junction", "ECP5; K/W a guess, most for a full part"),
+    "U7": (0.07, 0.12, 25.0, 2.0, 125, "junction", "TPS259470, 28 milliohm"), "U10": (0.66, 1.40, 10.0, 12.0, 100, "junction", "ECP5; K/W a guess, most for the ceiling of 1 A on its core"),
     "U21": (0.16, 0.18, 12.0, 6.0, 85, "board", "AD9251, 85 C around it"), "U22": (0.16, 0.18, 12.0, 6.0, 85, "board", "the same"),
     "U40": (0.50, 0.66, 10.0, 4.0, 125, "junction", "RTL8211F-CG; its heat and its K/W are estimates. Its sheet also asks for no more than 70 C of air"), "U50": (0.20, 0.33, 15.0, 8.0, 85, "board", "FT2232HL"),
     "U20": (0.10, 0.15, 20.1, 2.0, 85, "board", "CDCLVD1204"), "Q1": (0.03, 0.08, 1.1, 6.0, 150, "junction", "SQD50P06-15L, 26 milliohm warm"),

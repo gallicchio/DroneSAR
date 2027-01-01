@@ -49,7 +49,7 @@ LOADS = {
     "1V8A": [("two converters, analog", 161, 171, "AD9251: 80.5 and 85.5 each at 80 MS/s, less at 50")],
     "1V8D": [("two converters' outputs, 14 lines each at 100 Mb/s", 15, 30, "est."), ("FPGA, two banks", 10, 20, "est.")],
     "2V5": [("clock buffer", 40, 58, "CDCLVD1204"), ("FPGA, auxiliary", 30, 60, "est.")],
-    "1V1": [("FPGA core", 400, 1000, "est.; the most is for a full part")],
+    "1V1": [("FPGA core", 440, 1000, "est.; the most is a ceiling for the FPGA's design: what the copper and the heat are checked for")],
 }
 LDO = {"1V8A": (1.8, 0.300), "1V8D": (1.8, 0.300), "2V5": (2.5, 0.250)}   # each from 3V3: V, A at most
 THETA = {"SOT-23-5": 190.0, "HSOP-8": 42.0, "VQFN-HR-10": 80.0}           # K/W on a real board, est. from the sheets' JEDEC figures

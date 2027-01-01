@@ -37,8 +37,14 @@ def from_json(key, ep, footprint=None):
 
 
 # ---- the FPGA --------------------------------------------------------------------------------------------------------
+# mpn -> how far it is: parts that JLCPCB's shelf does not have and that are taken from Jason's own library there ("My parts lib"). The release does not stop on them and says so in its notes;
+# tools/consign.py prints it. When JLCPCB confirms, write "bought"; if it refuses, the git tag digitizer-25F is the board with the smaller FPGA, all of it on the shelf
+AHEAD = {"LFE5U-45F-7BG256I": "5 to be pre-ordered by Jason on 2026-12-31, not confirmed yet; two boards take 2. The other 3 are ECP5-2ADC-2DAC's"}
+
+
 def balls():
-    return list(csv.DictReader(open(os.path.join(HERE, "tables", "lfe5u25_bg256.csv"))))
+    """Lattice's pinout table of the LFE5U-45F (FPGA-SC-02034 3.0), its 256-ball column. lfe5u25_bg256.csv is the 25F's (FPGA-SC-02033), which the board had until 2026-12-31."""
+    return list(csv.DictReader(open(os.path.join(HERE, "tables", "lfe5u45_bg256.csv"))))
 
 
 def ecp5(use, volts):
@@ -81,12 +87,12 @@ def ecp5(use, volts):
             pins.append(Pin(n, name, NC))
     io = {"VCCIO" + k: dict(vmin=3.135 if v == "3.3" else 1.71, vmax=3.465 if v == "3.3" else 1.89, absmax=3.63, cite="ECP5 data sheet, table 3.11")
           for k, v in volts.items()}
-    return PartType("LFE5U-25F", pins, mpn="LFE5U-25F-7BG256I", lcsc="C1550762",
+    return PartType("LFE5U-45F", pins, mpn="LFE5U-45F-7BG256I", lcsc="C1550826",
                     footprint="DroneSAR-D:BGA-256_14.0x14.0mm_Layout16x16_P0.8mm_Ball0.45mm_Pad0.32mm_NSMD",   # KiCad's with less mask opened: footprints_d.py
                     supplies=dict(io, VCC=dict(vmin=1.045, vmax=1.155, absmax=1.32, cite="ECP5 data sheet, table 3.2"),
                                   VCCAUX=dict(vmin=2.375, vmax=2.625, absmax=2.75, cite="ECP5 data sheet, table 3.2")),
-                    current={"VCC": 400.0, "VCCAUX": 30.0, "VCCIO2": 30.0, "VCCIO7": 10.0}, provisional=False,
-                    cite="Lattice FPGA-SC-02033 (pins), FPGA-DS-02012 (levels), FPGA-TN-02032 (banks); currents estimated", desc="FPGA, 24k LUT")
+                    current={"VCC": 440.0, "VCCAUX": 30.0, "VCCIO2": 30.0, "VCCIO7": 10.0}, provisional=False,
+                    cite="Lattice FPGA-SC-02034 (pins), FPGA-DS-02012 (levels), FPGA-TN-02032 (banks); currents estimated", desc="FPGA, 44k LUT")
 
 
 def flash():

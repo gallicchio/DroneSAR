@@ -59,6 +59,7 @@ __pycache__/
 
 # The digitizer's order files: made again on the day of the order.
 /digitizer/mfg/release/
+/digitizer/mfg/release_25F/
 
 # The tutorial's solved fields, simulated samples and single frames.
 /tutorial/build/

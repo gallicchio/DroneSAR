@@ -112,7 +112,9 @@ def digitizer(boards):
         ext += kind == "Extended"
         total += usd * len(who)
         note = [] if kind == "Extended" else [kind.lower()]
-        if free < buy:
+        if mpn in circuit.D.AHEAD:
+            note.append("**from Jason's own library at JLCPCB**: " + circuit.D.AHEAD[mpn])
+        elif free < buy:
             note.append("**cannot be ordered today**")
             short.append(mpn)
         elif free < 100:

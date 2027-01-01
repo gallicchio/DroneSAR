@@ -93,7 +93,7 @@ def define(ptype):
         sch.UNIT_OF[lid] = {p["num"]: 1 for p in pins}
         assert set(sch.UNIT_OF[lid]) == {p.num for p in ptype.pins}, ptype.value
         return lid
-    if ptype.value == "LFE5U-25F":
+    if ptype.value == "LFE5U-45F":
         return define_fpga(ptype)
     return _define(ptype)
 

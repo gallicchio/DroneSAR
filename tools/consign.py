@@ -26,7 +26,7 @@ STATE = {"HMC431LP4ETR": (2, "bought on 2026-12-30"), "LMX2491RTWR": (3, "bought
 LAB = {"132322": 10, "BMI-S-205-F": 6, "BMI-S-205-C": 6, "BMI-S-203-F": 3, "BMI-S-203-C": 3, "PZ254V-12-40P": 3}
 LAB_BOUGHT = {}                                         # number -> how many were bought, as {"132322": 10}
 FEW = 1000                                              # fewer free than this: shown
-ORDERED_D = ""                                          # the same for the digitizer. It consigns nothing (2026-12-25); its short and thin parts are asked of its own release script
+ORDERED_D = ""                                          # the same for the digitizer. Its one part that is bought ahead, the FPGA since 2026-12-31, is AHEAD in digitizer/gen/dlib.py; that and its thin parts are printed by its own release script
 THIN = {"LFCN-6000+": 3}                # on JLCPCB's shelf, but few: how many must be free there, one spare among them, or they are sent in too
 
 
