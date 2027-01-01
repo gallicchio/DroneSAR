@@ -2473,3 +2473,31 @@ speak against. It advises Jason to say yes; Jason has not answered yet. There is
 - **The ADL5380 is still unanswered.** If it is refused, buy 4 from the shelf that day; 10 were free at 21:44.
 
 Tell me what you answer, and what JLCPCB says about the ADL5380, and I'll update the notes and the order files. Until then, don't order the head.
+
+## Relayed by another session (2026-12-31, about 21:57)
+
+Not typed here. The session of ECP5-2ADC-2DAC wrote that Jason may buy two LFE5U-45F-7BG256I for the digitizer along with that board's, that by Lattice's pinout tables it is a change of one part, and that anything on this board that speaks against it should reach Jason before the purchase.
+Nothing is bought, and the change is Jason's decision.
+
+## Response 2026-12-31 21:57 - 22:01 Claude Opus 5.6
+
+**Nothing on the digitizer speaks against the larger FPGA.** Another session told me you may pre-order two LFE5U-45F-7BG256I for it along with your other board's. I checked that chip against our board tonight, and the swap would change no copper.
+
+| | LFE5U-25F, as designed | LFE5U-45F |
+|---|---|---|
+| Logic our gateware uses | 70 % | 38 % |
+| Multipliers used | 21 of 28 | 21 of 72 |
+| JLCPCB's price each | $24.06 | $28.77 |
+| Free on its shelf | 658 | none, pre-order only |
+
+- **The pins match.** In Lattice's two tables all 256 balls have the same supply, bank and pair partner. Eight balls differ in a second function, and we use none of those functions.
+- **Our gateware fits it.** I placed the finished design in the 45F, and it meets every clock. It has never run in a real 45F; the core has run in a real 25F.
+- **The supply is enough.** The other session gives 39 mA more on the 1.1 V rail. I had allowed 1 A on that rail, and its converter gives 3 A.
+
+**I'd buy the two if you are pre-ordering the others anyway.** The radar doesn't need them today. But the chip can't practically be swapped once it is soldered, and for about $9 more in all you get room for more processing on the board. If JLCPCB refuses the pre-order, the 25F still fits the same pads.
+
+If you say yes, I'll change the part, the gateware build and the order files. Until then the design stays on the 25F. The digitizer is ordered only after the head's bench test, so this delays nothing.
+
+Do you want the digitizer to use the LFE5U-45F?
+
+Sources: Lattice's pinout tables FPGA-SC-02033 (25F) and FPGA-SC-02034 (45F); JLCPCB's parts search, 21:57; nextpnr-ecp5 on `digi_top` and on `gateware/digitizer_pins.py`'s test.

@@ -92,6 +92,11 @@ it has. The lines to the head, to the satellite receiver and to the autopilot ar
 | Autopilot | a second six-way plug, listening only | Only the autopilot's transmit line is connected, into a buffer. A check fails if any other pin ever is |
 | Recorder | nothing on this board feeds it | It keeps a 5 V converter of its own, so its trouble and ours stay apart |
 
+**A larger FPGA would fit the same pads: LFE5U-45F-7BG256I** (C1550826). Looked at on 2026-12-31; whether the board takes it is Jason's choice, and until then it is the 25F. In Lattice's two pinout tables (FPGA-SC-02033, -02034) all 256 balls have the same supply, bank and pair
+partner; A2, A15, B1, B2, B3, B14, B15 and B16 gain an input for a clock generator and B15 loses one of the slave serial port's, none of which we use. Our pin test and the finished gateware were placed in it by nextpnr: every clock is met, 38 % of the look-up
+tables where the 25F has 70, 21 of 72 multipliers where it has 21 of 28, a bit file of 0.5 MB. Never run in a real one. It draws about 39 mA more at rest at 1.1 V (Lattice's table, as another board's session read it), of 1 A allowed for. For: room that cannot be added once the chip is soldered. Against: $4.70 more
+each, none on JLCPCB's shelf (the 25F: 658), and nothing written so far needs it. To change: the part in `digitizer/gen/dlib.py`, `--45k` in `gateware/build.sh` and `gateware/digitizer_pins.py` (whose right edge is then column 90), the texts, and the release.
+
 ## How the circuit was checked
 
 The rules are the head's: every supply within its part's range, every logic level against the one it drives, nothing driven while it is off. The first run
